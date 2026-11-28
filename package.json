@@ -1,7 +1,7 @@
 {
   "name": "ai-design-system",
   "private": true,
-  "version": "0.6.0",
+  "version": "0.7.0",
   "type": "module",
   "workspaces": [
     "packages/tokens",
@@ -27,8 +27,9 @@
     "test:browser": "playwright test",
     "check:packages": "node scripts/check-packages.mjs",
     "check": "npm run build:tokens && npm run typecheck && npm test && npm run build && npm run build:react && npm run build:examples && node scripts/build-registry.mjs --check",
-    "pack:ui": "npm run build:ui && npm pack --workspace @ai-design-system/tokens --workspace @ai-design-system/styles --workspace @ai-design-system/effects --workspace @ai-design-system/stream --pack-destination . && npm pack --workspace @ai-design-system/ui --pack-destination .",
-    "pack:react": "npm run build:tokens && npm run build:react && npm pack --workspace @ai-design-system/tokens --workspace @ai-design-system/styles --workspace @ai-design-system/effects --workspace @ai-design-system/stream --workspace @ai-design-system/react --pack-destination ."
+    "pack:ui": "npm run build:ui && node -e \"require('node:fs').mkdirSync('dist/packs',{recursive:true})\" && npm pack --workspace @ai-design-system/tokens --workspace @ai-design-system/styles --workspace @ai-design-system/effects --workspace @ai-design-system/stream --workspace @ai-design-system/ui --pack-destination dist/packs",
+    "pack:react": "npm run build:tokens && npm run build:react && node -e \"require('node:fs').mkdirSync('dist/packs',{recursive:true})\" && npm pack --workspace @ai-design-system/tokens --workspace @ai-design-system/styles --workspace @ai-design-system/effects --workspace @ai-design-system/stream --workspace @ai-design-system/react --pack-destination dist/packs",
+    "pack:all": "npm run build:ui && npm run build:react && node -e \"require('node:fs').mkdirSync('dist/packs',{recursive:true})\" && npm pack --workspace @ai-design-system/tokens --workspace @ai-design-system/styles --workspace @ai-design-system/effects --workspace @ai-design-system/stream --workspace @ai-design-system/ui --workspace @ai-design-system/react --pack-destination dist/packs"
   },
   "dependencies": {
     "@lucide/vue": "1.70.0",
@@ -36,6 +37,14 @@
     "vue": "3.5.35"
   },
   "devDependencies": {
+    "@fontsource-variable/fraunces": "5.3.0",
+    "@fontsource-variable/geist": "5.3.0",
+    "@fontsource-variable/manrope": "5.3.0",
+    "@fontsource-variable/noto-sans-sc": "5.3.1",
+    "@fontsource-variable/noto-serif-sc": "5.3.1",
+    "@fontsource-variable/space-grotesk": "5.3.0",
+    "@fontsource/ibm-plex-mono": "5.3.0",
+    "@fontsource/lxgw-wenkai": "5.3.0",
     "@playwright/test": "^1.65.0",
     "@types/node": "24.10.1",
     "@types/react-dom": "19.3.0",

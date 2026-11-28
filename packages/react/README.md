@@ -1,13 +1,17 @@
-# React adapter 0.2
+# React adapter 0.7.0
 
-18 owned components: UiTheme, UiButton, UiInput, UiTextarea, UiSurface, UiTable, UiBackdrop, UiAuthCharacters, UiAuthLayout, UiGlowBorder, UiSignalOrbit, UiCommandDock, UiTerminal, UiTimeline, UiAiComposer, UiAiSuggestion, UiToolActivity, UiTaskLog. Query current types with `npm run ui -- show --framework react UiTaskLog`; examples import the built package.
+32 owned components organized into three subpath entries (`@ai-design-system/react/core`, `/ai`, `/effects`, plus the full root barrel `.`):
 
-Import `@ai-design-system/react/style.css` once. It uses the same @ai-design-system/styles, @ai-design-system/tokens and @ai-design-system/effects as Vue. Optional SSE framing/session helpers come from @ai-design-system/stream. The adapter does not bundle Vue or fonts. Add only the fonts the host uses.
+- **core (`@ai-design-system/react/core`)**: `UiTheme`, `themeAttributes`, `useUiThemeAttributes`, `UiButton`, `UiSurface`, `UiBadge`, `UiPanel`, `UiAlert`, `UiEmptyState`, `UiField`, `UiInput`, `UiTextarea`, `UiSelect`, `UiCheckbox`, `UiSwitch`, `UiRadioGroup`, `UiTabs`, `UiDialog`, `UiDrawer`, `UiTable`, `UiPagination`, `UiDataTable`.
+- **effects (`@ai-design-system/react/effects`)**: `UiBackdrop`, `UiAuthCharacters`, `UiGlowBorder`, `UiAuthLayout`, `UiSignalOrbit`, `UiCommandDock`, `UiTerminal`, `UiTimeline`.
+- **ai (`@ai-design-system/react/ai`)**: `UiAiComposer`, `UiAiSuggestion`, `UiToolActivity`, `UiTaskLog`.
 
-Button/Input/Textarea/Surface/Table forward refs and their native attributes; other components have their own typed props. UiInput/UiTextarea are native inputs: host labels, errors and controlled value/onChange remain host-owned. UiAiComposer uses value/onValueChange; UiTaskLog uses optional onCancel/onResume/onPause/onRetry callbacks, not Vue events/canCancel props. UiBackdrop retries via retryKey. Full API is in registry/manifest.json and dist declarations.
+Query exact props and boundaries with `npm run ui -- show --framework react UiDataTable` or `npm run ui -- list --framework react --layer core`.
 
-Use UiTheme or themeAttributes on a .ui-theme ancestor. Body portals require the same attributes; examples/react/App.tsx exercises a native host-owned dialog. This package does not implement UiDialog, UiDataTable, Vue's UiLayout, or the liquid-refraction runtime. Next.js SSR/hydration and native environments still require real target verification.
+Import layered CSS (`@ai-design-system/react/core.css`, `languages.css`, `effects.css`, `ai.css`) or `@ai-design-system/react/style.css` once. It shares `@ai-design-system/styles`, `@ai-design-system/tokens`, and `@ai-design-system/effects` with Vue. Optional SSE framing/session helpers live in `@ai-design-system/stream`. The adapter does not bundle Vue or fonts; install only the `@fontsource/*` fonts your host uses.
 
-Examples cover settings failure/retry and a browser-simulated task stream. Neither the AI controls nor a terminal-looking view executes a model, business tool or system Shell. The real integration protocol is documented in @ai-design-system/stream.
+`UiButton`, `UiInput`, `UiTextarea`, `UiSelect`, `UiSurface`, and `UiTable` forward refs and native attributes. `UiInput` / `UiTextarea` accept optional `label` / `hint` / `error` / `onValueChange` while staying compatible with bare controlled inputs. `UiDialog` and `UiDrawer` portal into `document.body` and automatically propagate `.ui-theme` attributes via `useUiThemeAttributes()`. `UiAiComposer` uses `value/onValueChange`; `UiTaskLog` uses optional `onCancel/onResume/onPause/onRetry` callbacks; `UiBackdrop` retries via `retryKey`.
 
-Sources and notices: repository docs/design-absorption.md and @ai-design-system/styles/THIRD_PARTY_NOTICES.md. Original studio components are currently Vue-only.
+`UiLayout`, liquid-refraction `UiLens`, and original studio components (`UiStudio*`) remain Vue-only. Next.js SSR/hydration and native environments still require real target verification.
+
+Sources and notices: `docs/design-absorption.md` and `@ai-design-system/styles/THIRD_PARTY_NOTICES.md`.

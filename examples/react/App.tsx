@@ -1,19 +1,35 @@
-import { useEffect, useRef, useState } from "react";
-import { createPortal } from "react-dom";
+import { useEffect, useState } from "react";
 import {
   UiTheme,
   UiInput,
   UiTextarea,
   UiButton,
+  UiBadge,
+  UiPanel,
+  UiAlert,
+  UiSelect,
+  UiCheckbox,
+  UiSwitch,
+  UiRadioGroup,
+  UiTabs,
+  UiDialog,
+  UiDrawer,
+  UiDataTable,
   UiAuthLayout,
   UiBackdrop,
   UiAuthCharacters,
   UiCommandDock,
-  themeAttributes,
   type UiThemeOptions,
 } from "@ai-design-system/react";
 import TaskExample from "./TaskExample";
 import { defaults, readSettings, saveSettings } from "../shared/settings";
+
+const sampleNodes = [
+  { id: "sh", name: "上海网关", region: "华东", latency: 18, status: "在线" },
+  { id: "sg", name: "新加坡节点", region: "亚太", latency: 42, status: "在线" },
+  { id: "jp", name: "东京备援", region: "亚太", latency: null, status: "待检" },
+];
+
 export default function App() {
   const key = "ai-design-system-integration-react-v1",
     [draft, setDraft] = useState({ ...defaults }),
@@ -21,19 +37,24 @@ export default function App() {
     [message, setMessage] = useState(""),
     [dark, setDark] = useState(false),
     [open, setOpen] = useState(false),
+    [drawerOpen, setDrawerOpen] = useState(false),
     [focus, setFocus] = useState(false),
     [layout, setLayout] = useState<"split" | "centered">("split"),
     [field, setField] = useState(false),
+    [notify, setNotify] = useState(true),
+    [agree, setAgree] = useState(true),
+    [plan, setPlan] = useState("team"),
+    [tab, setTab] = useState("nodes"),
     [progress, setProgress] = useState(0),
-    [view, setView] = useState("profile"),
-    dialog = useRef<HTMLDialogElement>(null),
-    returnFocus = useRef<HTMLElement | null>(null);
+    [view, setView] = useState("profile");
+
   const theme: UiThemeOptions = {
     skin: "console",
     design: "astryx",
     palette: "cobalt",
     mode: dark ? "dark" : "light",
   };
+
   function load() {
     try {
       setDraft(readSettings(key));
@@ -46,6 +67,7 @@ export default function App() {
       );
     }
   }
+
   async function save() {
     if (status === "saving") return;
     setStatus("saving");
@@ -58,45 +80,35 @@ export default function App() {
       setMessage("保存失败，草稿已保留。" + (error as Error).message);
     }
   }
+
   useEffect(load, []);
-  useEffect(() => {
-    if (open && !dialog.current?.open) {
-      returnFocus.current = document.activeElement as HTMLElement;
-      dialog.current?.showModal();
-    } else if (!open && dialog.current?.open) {
-      dialog.current.close();
-      returnFocus.current?.focus();
-    }
-  }, [open]);
+
   return (
     <UiTheme theme={theme} className="integration-page">
       <header className="integration-header">
         <h1>React · 真实包接入</h1>
-        <UiButton type="button" onClick={() => setDark(!dark)}>
-          {dark ? "切换浅色" : "切换深色"}
-        </UiButton>
+        <div className="integration-actions">
+          <UiBadge tone="info">React Admin</UiBadge>
+          <UiButton type="button" onClick={() => setDark(!dark)}>
+            {dark ? "切换浅色" : "切换深色"}
+          </UiButton>
+        </div>
       </header>
       <div className="integration-actions">
-        <label>
-          入口布局{" "}
-          <select
-            value={layout}
-            onChange={(event) =>
-              setLayout(event.target.value as "split" | "centered")
-            }
-          >
-            <option value="split">左右分屏</option>
-            <option value="centered">中央浮层</option>
-          </select>
-        </label>
-        <label>
-          <input
-            type="checkbox"
-            checked={field}
-            onChange={(event) => setField(event.target.checked)}
-          />
-          五形态粒子背景
-        </label>
+        <UiSelect
+          label="入口布局"
+          value={layout}
+          options={[
+            { value: "split", label: "左右分屏" },
+            { value: "centered", label: "中央浮层" },
+          ]}
+          onValueChange={(val) => setLayout(val as "split" | "centered")}
+        />
+        <UiSwitch
+          label="五形态粒子背景"
+          checked={field}
+          onCheckedChange={setField}
+        />
         {field && (
           <label>
             形态进度{" "}
@@ -158,34 +170,44 @@ export default function App() {
             void save();
           }}
         >
-          <label htmlFor="react-name">
-            工作室名称
-            <UiInput
-              id="react-name"
-              required
-              value={draft.name}
-              onChange={(event) =>
-                setDraft({ ...draft, name: event.target.value })
-              }
-              onFocus={() => setFocus(true)}
-              onBlur={() => setFocus(false)}
-            />
-          </label>
-          <label htmlFor="react-note">
-            介绍
-            <UiTextarea
-              id="react-note"
-              rows={3}
-              value={draft.note}
-              onChange={(event) =>
-                setDraft({ ...draft, note: event.target.value })
-              }
-            />
-          </label>
+          <UiInput
+            label="工作室名称"
+            required
+            value={draft.name}
+            onValueChange={(value) => setDraft({ ...draft, name: value })}
+            onFocus={() => setFocus(true)}
+            onBlur={() => setFocus(false)}
+          />
+          <UiTextarea
+            label="介绍"
+            rows={3}
+            value={draft.note}
+            onValueChange={(value) => setDraft({ ...draft, note: value })}
+          />
+          <UiRadioGroup
+            label="部署形态"
+            variant="segment"
+            value={plan}
+            onValueChange={setPlan}
+            options={[
+              { value: "personal", label: "个人" },
+              { value: "team", label: "团队" },
+            ]}
+          />
+          <UiCheckbox
+            label="启用变更通知"
+            checked={notify}
+            onCheckedChange={setNotify}
+          />
+          <UiCheckbox
+            label="确认本地存储规则"
+            checked={agree}
+            onCheckedChange={setAgree}
+          />
           <div className="integration-actions">
             <UiButton
               type="submit"
-              disabled={status === "saving"}
+              disabled={status === "saving" || !agree}
               aria-busy={status === "saving"}
             >
               {status === "saving" ? "保存中" : "保存到本机"}
@@ -197,53 +219,123 @@ export default function App() {
             >
               查看预览
             </UiButton>
+            <UiButton
+              type="button"
+              variant="outline"
+              onClick={() => setDrawerOpen(true)}
+            >
+              管理抽屉
+            </UiButton>
           </div>
         </form>
         <p hidden={view !== "about"} className="integration-muted">
-          React 使用原生 input 标签关联，受控 value/onChange。弹层为宿主原生
-          dialog；通过 themeAttributes 传播到 body portal。
+          React 包现已覆盖基础表单、选择、页签、弹层抽屉与数据表格，并与 Vue 共用同一套 CSS 与主题属性传播。
         </p>
         {message && (
-          <div
-            className="integration-message"
-            data-error={status === "error" || status === "read-error"}
-            role="status"
-          >
-            {message}
-            <div className="integration-actions">
-              {status === "error" && (
-                <UiButton type="button" onClick={save}>
-                  重试保存
-                </UiButton>
-              )}
-              {status === "read-error" && (
-                <UiButton type="button" onClick={load}>
-                  重试读取
-                </UiButton>
-              )}
-            </div>
-          </div>
+          <UiAlert
+            title={
+              status === "error" || status === "read-error"
+                ? "操作未完成"
+                : "本地状态"
+            }
+            description={message}
+            tone={
+              status === "error" || status === "read-error"
+                ? "danger"
+                : "success"
+            }
+            live
+            action={
+              <>
+                {status === "error" && (
+                  <UiButton type="button" onClick={save}>
+                    重试保存
+                  </UiButton>
+                )}
+                {status === "read-error" && (
+                  <UiButton type="button" onClick={load}>
+                    重试读取
+                  </UiButton>
+                )}
+              </>
+            }
+          />
         )}
-        {createPortal(
-          <dialog
-            {...themeAttributes(theme)}
-            ref={dialog}
-            className="ui-theme integration-native-dialog"
-            aria-labelledby="react-preview-title"
-            aria-describedby="react-preview-description"
-            onClose={() => setOpen(false)}
-          >
-            <h2 id="react-preview-title">工作室预览</h2>
-            <p id="react-preview-description">查看当前草稿，关闭后继续编辑。</p>
-            <strong>{draft.name}</strong>
-            <p>{draft.note}</p>
+        <UiDialog
+          open={open}
+          onOpenChange={setOpen}
+          title="工作室预览"
+          description="查看当前草稿，关闭后继续编辑。"
+          footer={
             <UiButton type="button" onClick={() => setOpen(false)}>
               继续编辑
             </UiButton>
-          </dialog>,
-          document.body,
-        )}
+          }
+        >
+          <strong>{draft.name}</strong>
+          <p>{draft.note}</p>
+        </UiDialog>
+        <UiDrawer
+          open={drawerOpen}
+          onOpenChange={setDrawerOpen}
+          title="配置详情抽屉"
+          description="检查当前生效参数。"
+          footer={
+            <UiButton type="button" onClick={() => setDrawerOpen(false)}>
+              关闭
+            </UiButton>
+          }
+        >
+          <p>当前方案：{plan}</p>
+        </UiDrawer>
       </UiAuthLayout>
+
+      <UiPanel
+        title="React 管理端数据视图"
+        description="共用 core.css 与 table-model 逻辑"
+        actions={<UiBadge color="blue">32 Components</UiBadge>}
+      >
+        <UiTabs
+          label="工作区视图"
+          value={tab}
+          onValueChange={setTab}
+          variant="segment"
+          items={[
+            {
+              value: "nodes",
+              label: "节点清单",
+              content: (
+                <UiDataTable
+                  caption="节点列表"
+                  rowKey="id"
+                  selectable
+                  rows={sampleNodes}
+                  columns={[
+                    { key: "name", label: "名称", sortable: true },
+                    { key: "region", label: "区域" },
+                    {
+                      key: "latency",
+                      label: "延迟(ms)",
+                      sortable: true,
+                      numeric: true,
+                    },
+                    { key: "status", label: "状态" },
+                  ]}
+                />
+              ),
+            },
+            {
+              value: "summary",
+              label: "接入边界",
+              content: (
+                <p className="integration-muted">
+                  支持客户端筛选、排序、分页和跨页稳定勾选；manual 模式可接服务端接口。
+                </p>
+              ),
+            },
+          ]}
+        />
+      </UiPanel>
       <TaskExample />
     </UiTheme>
   );

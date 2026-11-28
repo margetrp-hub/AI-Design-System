@@ -1,0 +1,135 @@
+<script setup lang="ts">
+import { ref } from "vue";
+import {
+  UiCombobox,
+  UiSwitch,
+  UiDropdownMenu,
+  UiButton,
+  UiTabs,
+  UiSeparator,
+  UiBreadcrumbs,
+  UiAccordion,
+} from "@ai-design-system/ui";
+import { MoreHorizontal } from "@lucide/vue";
+import DemoCard from "../DemoCard.vue";
+import { demoComboError, demoMenus, demoOptions } from "./demo-state";
+
+const selection = ref("team");
+const tab = ref("all");
+const segment = ref("month");
+const expanded = ref(["sharing"]);
+const menuResult = ref("尚未执行操作");
+
+const accordionItems = [
+  {
+    value: "sharing",
+    title: "组件如何跨项目共享？",
+    description:
+      "安装同一个包，在项目中组合组件；业务权限、请求和数据归项目管理。",
+  },
+  {
+    value: "theme",
+    title: "改主题需要改页面吗？",
+    description:
+      "切换 UiTheme 上的风格、配色与深浅色，菜单和弹窗继承相同主题。",
+  },
+  {
+    value: "platform",
+    title: "哪些平台现在可以直接用？",
+    description:
+      "Vue 和 React 分别提供组件包，覆盖范围不同。Next.js、Electron 需验证宿主；Uni-app、React Native 目前共享设计值。",
+  },
+];
+</script>
+
+<template>
+  <div class="demo-grid">
+    <DemoCard
+      title="搜索选择器"
+      names="UiCombobox"
+      :code="`<UiCombobox v-model=&quot;selected&quot; label=&quot;空间&quot; :options=&quot;options&quot;\n  :error=&quot;error&quot; @retry=&quot;reload&quot; />`"
+    >
+      <div class="form-stack">
+        <UiCombobox
+          v-model="selection"
+          label="选择空间"
+          :options="demoOptions"
+          :error="demoComboError ? '示例请求失败，保留当前选择。' : undefined"
+          @retry="demoComboError = false"
+        />
+        <span class="muted small">选择值：{{ selection || "未选择" }}</span>
+        <UiSwitch v-model="demoComboError" label="模拟选项加载失败" />
+        <p class="muted small">
+          输入搜索；方向键移动，Enter 选择，Escape 关闭。无匹配时显示空结果。
+        </p>
+      </div>
+    </DemoCard>
+    <DemoCard
+      title="命令菜单"
+      names="UiDropdownMenu"
+      :code="`<UiDropdownMenu :items=&quot;actions&quot; @select=&quot;runAction&quot;>\n  <UiButton>更多操作</UiButton>\n</UiDropdownMenu>`"
+    >
+      <div class="form-stack">
+        <UiDropdownMenu
+          :items="demoMenus"
+          label="当前空间"
+          @select="menuResult = '已选择：' + $event"
+        >
+          <UiButton>更多操作 <MoreHorizontal /></UiButton>
+        </UiDropdownMenu>
+        <p class="demo-result" role="status">{{ menuResult }}</p>
+        <p class="muted small">
+          菜单触发动作。导出为禁用项，危险动作有分隔；示例仅回传动作 ID。
+        </p>
+      </div>
+    </DemoCard>
+    <DemoCard
+      title="页签与分段选择"
+      names="UiTabs"
+      :code="`<UiTabs v-model=&quot;tab&quot; label=&quot;资源状态&quot; :items=&quot;tabs&quot;>\n  <template #all>全部内容</template>\n</UiTabs>`"
+    >
+      <UiTabs
+        v-model="tab"
+        label="资源状态"
+        :items="[
+          { value: 'all', label: '全部资源' },
+          { value: 'active', label: '使用中' },
+          { value: 'disabled', label: '未开放', disabled: true },
+        ]"
+      >
+        <template #all><p>全部资源 · 26 个空间</p></template>
+        <template #active><p>使用中 · 19 个空间</p></template>
+      </UiTabs>
+      <UiSeparator />
+      <UiTabs
+        v-model="segment"
+        variant="segment"
+        label="统计时段"
+        :items="[
+          { value: 'week', label: '本周' },
+          { value: 'month', label: '本月' },
+          { value: 'year', label: '本年' },
+        ]"
+      >
+        <template #default="{ value }">
+          <span class="muted small">当前时段：{{ value }}</span>
+        </template>
+      </UiTabs>
+    </DemoCard>
+    <DemoCard
+      title="逐层展开"
+      names="UiAccordion · UiBreadcrumbs · UiSeparator"
+      :code="`<UiAccordion v-model=&quot;expanded&quot; :items=&quot;items&quot; />\n<UiBreadcrumbs :items=&quot;[{label:'项目'},{label:'设置'}]&quot; />`"
+    >
+      <UiBreadcrumbs
+        :items="[
+          { label: '工作空间' },
+          { label: '项目设置' },
+          { label: '共享组件' },
+        ]"
+      />
+      <UiSeparator />
+      <UiAccordion v-model="expanded" :items="accordionItems" />
+    </DemoCard>
+  </div>
+</template>

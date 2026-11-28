@@ -1,6 +1,6 @@
 import { createApp } from "vue";
 import "../../../packages/ui/src/style.css";
-import "../../../packages/ui/src/fonts.css";
+import "./fonts.css";
 import "./studio.css";
 import "./library.css";
 const { default: App } = await (new URLSearchParams(location.search).has("case")

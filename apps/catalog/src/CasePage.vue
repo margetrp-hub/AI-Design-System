@@ -1,12 +1,13 @@
 <script setup lang="ts">
-import {
-  UiDesignCase,
-  designCases,
-  type DesignCaseId,
-} from "@ai-design-system/ui";
+import UiDesignCase from "./cases/DesignCase.vue";
+import { designCases, type DesignCaseId } from "./cases/design-cases";
+import "./cases/design-cases.css";
+import "./fonts.css";
 const requested = new URLSearchParams(location.search).get("case");
 const selected = designCases.find((item) => item.id === requested);
-if (selected) document.title = selected.name + " · AI Design System";
+if (selected) {
+  document.title = selected.name + " · AI Design System";
+}
 </script>
 <template>
   <UiDesignCase v-if="selected" :case-id="selected.id as DesignCaseId" />

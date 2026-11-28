@@ -1,6 +1,6 @@
 # AI Design System · 设计契约
 
-版本：0.6，2026-11-17。设计值以 [tokens.json](packages/tokens/tokens.json) 为唯一事实源；组件接口以 [components.md](docs/components.md) 为准。支持自由组合的完整视觉语言，颜色变化或几个圆角参数不等于新风格。实际支持平台及验证见 [verification.md](docs/verification.md)。
+版本：0.7.0，2026-11-29。设计值以 [tokens.json](packages/tokens/tokens.json) 为唯一事实源；组件接口以 [components.md](docs/components.md) 与 [registry/manifest.json](registry/manifest.json) 为准。支持自由组合的完整视觉语言，颜色变化或几个圆角参数不等于新风格。核心样式拆分为 `core / languages / effects / ai / studio` 五层，字体包由宿主按需单独安装，16 个完整案例归属工坊演示。实际支持平台及验证见 [verification.md](docs/verification.md)。
 
 ## 完整视觉语言与独立搭配
 
@@ -36,11 +36,11 @@ UiSurface 和 UiLayout 导航内部的 UiLens 独立生成圆角矩形法向位�
 
 正文和标题分别由 `font` / `headingFont` 选择：系统、Geist、Noto 中文黑体、Noto 中文宋体、IBM Plex Mono、Manrope、Space Grotesk、Fraunces、霞鹜文楷。前四种拉丁展示字体用 Noto 中文补齐；Fraunces 配中文宋体。中文显示不是英文家族字体本身的能力。
 
-Geist 适合界面，Manrope 适合轻工具，Space Grotesk 适合科技标题，Fraunces 适合展示衬线，Plex Mono 适合数字/代码，Noto 适合长中文，文楷适合书写气质标题/阅读。这些是选用建议，不强加给每个页面。固定依赖和OFL许可在包声明；`fonts.css`可选导入，生产按需加载。文楷完整字重较大，不能为了字体数量把所有资源预加载。
+Geist 适合界面，Manrope 适合轻工具，Space Grotesk 适合科技标题，Fraunces 适合展示衬线，Plex Mono 适合数字/代码，Noto 适合长中文，文楷适合书写气质标题/阅读。这些是选用建议，不强加给每个页面。字体依赖与 OFL 许可保留在工坊 `devDependencies` 中；`@ai-design-system/ui` 不强绑字体二进制，生产项目按需安装所需 `@fontsource/*` 包或系统字体回退，工坊按选择动态加载以控制首屏体积。
 
-### 可消费的十种页面骨架
+### 可消费的十四种页面骨架
 
-`UiLayout` 的 header/navigation/default/aside/footer 插槽由宿主管内容，切换布局不重建这些输入。布局基于容器宽度降为上下排列，所有 aside 内容保持可达。
+`UiLayout` 的 header/navigation/default/aside/footer 插槽由宿主管内容，切换布局不重建这些输入。布局基于容器宽度降为上下排列，所有 aside 内容保持可达。基础十种骨架外加下方 `0.4` 补齐的 `board` / `command-center` / `showcase` / `studio`，共十四种。
 
 | 骨架 | 适合什么任务 | 主要关系 |
 | --- | --- | --- |

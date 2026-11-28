@@ -1,5 +1,19 @@
 # Verification
 
+## Release · 0.7.0 · 2026-11-29 (local-only, unpushed)
+
+Converged the repository into layered, consumer-ready packages and cleaned up legacy local clutter across `packages/*`, `apps/catalog`, `scripts/*`, and docs.
+
+| Area | Change & Result |
+| --- | --- |
+| Package & CSS layering | Unified all 6 workspace packages (`tokens`, `styles`, `effects`, `stream`, `ui`, `react`) at `0.7.0`; consolidated 16 fragmented CSS files into 5 layers (`core.css`, `languages.css`, `effects.css`, `ai.css`, `studio.css`, plus `components.css` compatibility alias); added subpath exports (`./core`, `./ai`, `./effects`, `./studio`) and externalized internal `@ai-design-system/*` dependencies in `packages/ui/vite.config.ts`. |
+| Showcase & font decoupling | Moved the 16 interactive design cases (`DesignCase.vue`, `design-cases.ts`, `design-cases.css`) out of `@ai-design-system/ui` / `styles` into `apps/catalog/src/cases/`; removed all 8 `@fontsource*` packages from `@ai-design-system/ui` `dependencies` into root `devDependencies` (workshop `apps/catalog/src/fonts.css` retains static font declarations while core packages carry zero font dependencies). |
+| Vue & React exports | Organized `packages/ui/src/` into 11 domain folders (68 production Vue exports); expanded `@ai-design-system/react` from 18 to 32 components (`UiBadge`, `UiPanel`, `UiAlert`, `UiEmptyState`, `UiField`, `UiSelect`, `UiCheckbox`, `UiSwitch`, `UiRadioGroup`, `UiTabs`, `UiDialog`, `UiDrawer`, `UiPagination`, `UiDataTable`) with shared `.ui-*` CSS and portal theme propagation. |
+| Source & Node checks | `npm run build:registry`, `npm run check` (`build:tokens`, `typecheck`, 16/16 Node tests including React SSR/subpath/table-model checks, `build` with 8 font OFL notices, `build:react`, `build:examples`, `build-registry --check`), and `npm run ui -- doctor / list --layer core / show` all passed. |
+| Browser regression | `npm run test:browser` passed **42 / 42** in 5.1 minutes (Chromium / Edge) after fixing Vue 3.5 `useId()` async-boundary collisions (`CatalogNavigation.vue`, `UiRadioGroup.vue`, `UiPinInput.vue`), restoring shared workshop layout rules to `library.css`, and updating the dynamic React component count check. |
+| Independent package check | `npm run check:packages` packed all 6 `0.7.0` tarballs to `dist/packs/` (0 `.tgz` files left at repo root), verified isolated installation in `.consumer-check`, byte-for-byte file match, and Vue/React consumer typechecks + production builds. |
+| Legacy hygiene | Archived 42 local `.git/info/exclude` leftovers (legacy `catalog/`, `packs/`, old screenshots/acceptance docs, obsolete `server/catalog-*` & `design-stream*`, `tests/catalog.test.mjs`) to `lab/ops/design-assets-legacy-archive-20261129/` while preserving `server/task-demo.mjs` and local `codex/design-assets` history. |
+
 ## Navigation update · 2026-11-17
 
 The workshop now uses overview/page-case entries, four collapsible asset categories and a separate installation footer. Desktop and mobile use the same component and route map; existing hash links remain valid. Packages, versions and release assets are unchanged.

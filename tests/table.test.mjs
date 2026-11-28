@@ -5,7 +5,7 @@ import {
   sortRows,
   toggleSelection,
   paginationState,
-} from "../packages/ui/src/table-model.ts";
+} from "../packages/ui/src/core/table-model.ts";
 const rows = [
   { id: 1, name: "空间10", amount: 10 },
   { id: 2, name: "空间2", amount: null },

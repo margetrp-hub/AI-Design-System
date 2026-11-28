@@ -1,6 +1,6 @@
 {
   "name": "@ai-design-system/ui",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "private": true,
   "description": "Local shared Vue controls and scoped multi-style CSS",
   "type": "module",
@@ -11,10 +11,30 @@
       "types": "./dist/index.d.ts",
       "import": "./dist/design-ui.js"
     },
+    "./core": {
+      "types": "./dist/core.d.ts",
+      "import": "./dist/core.js"
+    },
+    "./ai": {
+      "types": "./dist/ai.d.ts",
+      "import": "./dist/ai.js"
+    },
+    "./effects": {
+      "types": "./dist/effects.d.ts",
+      "import": "./dist/effects.js"
+    },
+    "./studio": {
+      "types": "./dist/studio.d.ts",
+      "import": "./dist/studio.js"
+    },
     "./style.css": "./src/style.css",
     "./tokens.css": "./src/tokens.css",
-    "./components.css": "./src/components.css",
-    "./fonts.css": "./src/fonts.css"
+    "./core.css": "./src/core.css",
+    "./languages.css": "./src/languages.css",
+    "./effects.css": "./src/effects.css",
+    "./ai.css": "./src/ai.css",
+    "./studio.css": "./src/studio.css",
+    "./components.css": "./src/components.css"
   },
   "files": [
     "dist",
@@ -26,18 +46,10 @@
     "**/*.css"
   ],
   "dependencies": {
-    "@ai-design-system/effects": "0.1.1",
-    "@fontsource-variable/fraunces": "5.3.0",
-    "@fontsource-variable/geist": "5.3.0",
-    "@fontsource-variable/manrope": "5.3.0",
-    "@fontsource-variable/noto-sans-sc": "5.3.1",
-    "@fontsource-variable/noto-serif-sc": "5.3.1",
-    "@fontsource-variable/space-grotesk": "5.3.0",
-    "@fontsource/ibm-plex-mono": "5.3.0",
-    "@fontsource/lxgw-wenkai": "5.3.0",
-    "@ai-design-system/tokens": "0.5.0",
-    "@ai-design-system/styles": "0.6.0",
-    "@ai-design-system/stream": "0.1.0"
+    "@ai-design-system/effects": "0.7.0",
+    "@ai-design-system/tokens": "0.7.0",
+    "@ai-design-system/styles": "0.7.0",
+    "@ai-design-system/stream": "0.7.0"
   },
   "peerDependencies": {
     "reka-ui": "^2.11.0",

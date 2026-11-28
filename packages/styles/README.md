@@ -1,5 +1,11 @@
 # Shared web CSS
 
-The single component-style owner for the Vue and React adapters. Token values remain in `@ai-design-system/tokens`; this package owns control/surface/layout CSS without importing a framework or fonts. Vue's former CSS entry points forward here for compatibility. React primitives use the same classes and attributes.
+The single component-style owner for the Vue and React adapters, organized into five clean layers:
 
-Portals must inherit a `.ui-theme` scope and its data attributes. Browser focus and overlays remain owned by the host's mature primitives. Import this stylesheet once, optionally in the host's component cascade layer so explicit business layout utilities remain effective. Native platforms do not consume web CSS.
+- `core.css`: primitives, forms, choice controls, navigation, overlays, tables, pagination, and settings groups (`components.css` kept as a compatibility alias).
+- `languages.css`: 13 visual languages (including Astryx-inspired `astryx`), page layout skeletons, and composition tokens.
+- `effects.css`: expressive motion, motion surfaces, backdrops, auth console recipe, and showcase patterns.
+- `ai.css`: in-page AI composer, suggestions, tool activity, and SSE task log shells.
+- `studio.css`: original studio space, avatar, and workbench styles.
+
+Token values remain in `@ai-design-system/tokens`; this package does not import any JS framework, demo cases, or fonts. Import `@ai-design-system/styles/style.css` once for all layers, or import only the layers your app uses. Portals must inherit a `.ui-theme` scope and its data attributes.

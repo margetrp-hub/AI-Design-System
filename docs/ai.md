@@ -4,16 +4,17 @@
 
 ```sh
 npm run ui -- doctor
+npm run ui -- list --framework react --layer core
 npm run ui -- find --framework vue 日志
+npm run ui -- show --framework react UiDataTable
 npm run ui -- show --framework react UiTaskLog
-npm run ui -- list --framework vue
 ```
 
-registry/manifest.json 从导出和类型声明生成，包含 props、events、slots、v-model、例子、版本、依赖和实现边界。registry/tasks.json 按实际任务组合现有组件。用途关键词在 usage.mjs 维护，接口不手填。
+`registry/manifest.json` 从导出和类型声明生成，包含 `layer`（`core` / `ai` / `effects` / `studio`）、推荐 `importPath`、props、events、slots、v-model、例子、版本、依赖和实现边界。`registry/tasks.json` 按实际任务组合现有组件。用途关键词在 `usage.mjs` 维护，接口不手填。
 
-退出码 0 为成功，2 为参数错误，3 为无实现/无匹配，4 为缺少索引或源码指纹过期。stale 时运行 npm run build:registry 再查询。find 按空格分词做 AND 匹配，中文用单个关键词更方便。
+退出码 0 为成功，2 为参数错误，3 为无实现/无匹配，4 为缺少索引或源码指纹过期。stale 时运行 `npm run build:registry` 再查询。`find` 按空格分词做 AND 匹配，中文用单个关键词更方便；可配合 `--layer` 过滤核心控件与扩展特效。
 
-Vue 的 UiAiComposer 用 v-model，React 用 value/onValueChange；React UiTaskLog 根据 onCancel 是否存在显示取消操作。React 没有 UiDialog、UiLayout、UiDataTable 或栖间组件，不能从 Vue 同名推断支持。
+Vue 的 `UiAiComposer` 用 `v-model`，React 用 `value/onValueChange`；React `UiTaskLog` 根据 `onCancel` 是否存在显示取消操作。React `0.7.0` 已补齐 `UiBadge`、`UiPanel`、`UiAlert`、`UiEmptyState`、`UiField`、`UiSelect`、`UiCheckbox`、`UiSwitch`、`UiRadioGroup`、`UiTabs`、`UiDialog`、`UiDrawer`、`UiPagination`、`UiDataTable`（共 32 个导出），仍不含 `UiLayout`、液态折射运行时和栖间空间组件，不能从 Vue 同名推断支持。
 
 examples/vue 和 examples/react 从包导入，无源码 alias。npm run check:packages 将 tgz 安装到独立消费环境，逐文件检查，再构建示例。
 

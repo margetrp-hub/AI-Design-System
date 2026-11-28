@@ -131,7 +131,7 @@ const language = computed({
 const json = computed(() => JSON.stringify(draft.value, null, 2));
 const code = computed(
   () =>
-    `<script setup>\nimport { UiTheme, UiLayout, UiPanel, UiSurface } from '@ai-design-system/ui'\nimport '@ai-design-system/ui/style.css'\nimport '@ai-design-system/ui/fonts.css'\nconst theme = ${JSON.stringify(draft.value.theme, null, 2)}\nconst override = ${JSON.stringify(draft.value.override, null, 2)}\n<\/script>\n<template>\n  <UiTheme v-bind="theme">\n    <UiLayout pattern="${draft.value.layout}">\n      <template #header>你的产品</template>\n      <template #navigation>项目导航</template>\n      <UiSurface><h2>工作区域</h2>你的内容</UiSurface>\n      <UiTheme v-bind="{...theme,...override}">\n        <UiPanel title="局部搭配">你的内容</UiPanel>\n      </UiTheme>\n      <template #aside>属性或详情</template>\n    </UiLayout>\n  </UiTheme>\n</template>`,
+    `<script setup>\nimport { UiTheme, UiLayout, UiPanel, UiSurface } from '@ai-design-system/ui'\nimport '@ai-design-system/ui/core.css'\nimport '@ai-design-system/ui/languages.css'\n/* 按需安装对应 @fontsource/* 字体包，或使用系统字体回退 */\nconst theme = ${JSON.stringify(draft.value.theme, null, 2)}\nconst override = ${JSON.stringify(draft.value.override, null, 2)}\n<\/script>\n<template>\n  <UiTheme v-bind="theme">\n    <UiLayout pattern="${draft.value.layout}">\n      <template #header>你的产品</template>\n      <template #navigation>项目导航</template>\n      <UiSurface><h2>工作区域</h2>你的内容</UiSurface>\n      <UiTheme v-bind="{...theme,...override}">\n        <UiPanel title="局部搭配">你的内容</UiPanel>\n      </UiTheme>\n      <template #aside>属性或详情</template>\n    </UiLayout>\n  </UiTheme>\n</template>`,
 );
 function choose() {
   const [kind, index] = selected.value.split(":");

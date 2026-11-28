@@ -12,7 +12,7 @@ const allowed = ["find", "show", "list", "doctor"];
 if (!allowed.includes(command))
   fail(
     "invalid",
-    "Usage: npm run ui -- <find|show|list> --framework <vue|react> [query]; npm run ui -- doctor",
+    "Usage: npm run ui -- <find|show|list> --framework <vue|react> [--layer <core|ai|effects|studio>] [query]; npm run ui -- doctor",
   );
 if (!existsSync(manifestPath))
   fail("stale", "Missing registry. Run npm run build:registry.", undefined, 4);
@@ -42,6 +42,11 @@ if (command === "doctor") {
 const at = args.indexOf("--framework"),
   framework = at < 0 ? undefined : args[at + 1];
 if (at >= 0) args.splice(at, 2);
+const layerAt = args.indexOf("--layer"),
+  layer = layerAt < 0 ? undefined : args[layerAt + 1];
+if (layerAt >= 0) args.splice(layerAt, 2);
+if (layer && !["core", "ai", "effects", "studio"].includes(layer))
+  fail("invalid", "Layer must be one of: core, ai, effects, studio.");
 if (!framework)
   fail("invalid", "Specify --framework vue or --framework react; APIs differ.");
 if (!["vue", "react"].includes(framework))
@@ -53,15 +58,24 @@ if (!["vue", "react"].includes(framework))
   );
 if (args.some((x) => x.startsWith("--"))) fail("invalid", "Unknown argument");
 const query = args.join(" ").trim(),
-  items = manifest.items.filter((x) => x.framework === framework);
+  items = manifest.items.filter(
+    (x) => x.framework === framework && (!layer || x.layer === layer),
+  );
 if (command === "list") {
   if (query) fail("invalid", "list takes no query");
   output({
     state: "matched",
     framework,
+    ...(layer ? { layer } : {}),
     items: items
       .filter((x) => x.kind === "component")
-      .map(({ id, name, purpose }) => ({ id, name, purpose })),
+      .map(({ id, name, layer: itemLayer, importPath, purpose }) => ({
+        id,
+        name,
+        layer: itemLayer,
+        importPath,
+        purpose,
+      })),
   });
   process.exit(0);
 }
@@ -87,7 +101,7 @@ const words = query.toLowerCase().split(/\s+/),
     (item) =>
       item.kind === "component" &&
       words.every((word) =>
-        [item.name, item.purpose, ...item.keywords]
+        [item.name, item.purpose, item.layer ?? "", ...item.keywords]
           .join(" ")
           .toLowerCase()
           .includes(word),
@@ -97,15 +111,18 @@ if (!matches.length)
   fail(
     "unavailable",
     "No matching component. Try another term or inspect the framework list.",
-    { framework, query },
+    { framework, ...(layer ? { layer } : {}), query },
     3,
   );
 output({
   state: "matched",
   framework,
-  items: matches.map(({ id, name, purpose, source, examples, limits }) => ({
+  ...(layer ? { layer } : {}),
+  items: matches.map(({ id, name, layer: itemLayer, importPath, purpose, source, examples, limits }) => ({
     id,
     name,
+    layer: itemLayer,
+    importPath,
     purpose,
     source,
     examples,

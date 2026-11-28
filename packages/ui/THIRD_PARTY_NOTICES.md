@@ -8,9 +8,9 @@ The shadcn source ownership and semantic-token approach informed the API convent
 
 Original code is distributed under the repository's MIT license. The shared styles package retains the Magic UI notice for its adapted orbit composition. Original studio characters and furniture contain no workstation-teacher code or artwork.
 
-## 0.3 fonts and reference mechanisms
+## Workshop fonts and reference mechanisms
 
-Optional `fonts.css` imports fixed Fontsource packages: Geist Variable 5.3.0, Noto Sans SC Variable 5.3.1, Noto Serif SC Variable 5.3.1, IBM Plex Mono 5.3.0, Manrope Variable 5.3.0, Space Grotesk Variable 5.3.0, Fraunces Variable 5.3.0, LXGW WenKai 5.3.0. Each package retains its own SIL Open Font License 1.1 and copyright notice. Font binaries are dependency assets, not copied into this repository. Consumers must retain those notices when distributing bundled font files.
+The catalog workshop (`apps/catalog`) uses Fontsource packages from root `devDependencies`: Geist Variable 5.3.0, Noto Sans SC Variable 5.3.1, Noto Serif SC Variable 5.3.1, IBM Plex Mono 5.3.0, Manrope Variable 5.3.0, Space Grotesk Variable 5.3.0, Fraunces Variable 5.3.0, LXGW WenKai 5.3.0. Each package retains its own SIL Open Font License 1.1 and copyright notice. Core UI packages do not bundle font binaries; consumers install only the font packages they choose and retain those notices when distributing bundled font files.
 
 LeiBox tactile/gradient/fluted descriptions, NeoBrutalism, Carbon, Apple Materials, rdev/liquid-glass-react, Aceternity and Magic UI inform the mechanisms documented in DESIGN.md. No source from these effects or paid templates was copied. UiLens computes its own rounded rectangle normal displacement map; it is a Web approximation with browser-dependent support, not Apple's native implementation. This statement does not grant any license to upstream branded assets or restricted community submissions.
 

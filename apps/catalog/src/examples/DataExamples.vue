@@ -1,0 +1,167 @@
+<script setup lang="ts">
+import { ref } from "vue";
+import {
+  UiMetadataList,
+  UiBadge,
+  UiDataTable,
+  UiSelect,
+  UiButton,
+  UiPagination,
+  UiTable,
+  useToast,
+} from "@ai-design-system/ui";
+import DemoCard from "../DemoCard.vue";
+import { demoSelectedRows } from "./demo-state";
+
+const toast = useToast();
+const paging = ref(1);
+const pagingSize = ref(10);
+const tableState = ref("ready");
+const tableQuery = ref("");
+
+const rows = Array.from({ length: 26 }, (_, i) => ({
+  id: "WS-" + String(i + 1).padStart(3, "0"),
+  name:
+    ["产品设计", "研发工作台", "运营后台", "客户支持", "资源中心"][i % 5] +
+    " " +
+    (i + 1),
+  owner: ["林晓", "陈默", "周禾"][i % 3],
+  status: i % 4 === 0 ? "待处理" : "使用中",
+  usage: i === 5 ? null : Math.round((i + 1) * 124.35),
+}));
+
+const columns = [
+  { key: "name", label: "空间名称", sortable: true },
+  { key: "owner", label: "负责人", sortable: true },
+  { key: "status", label: "状态", sortable: true },
+  { key: "usage", label: "用量", sortable: true, numeric: true },
+  { key: "id", label: "操作" },
+] as const;
+</script>
+
+<template>
+  <DemoCard
+    title="信息摘要"
+    names="UiMetadataList"
+    code='<UiMetadataList label="任务信息" :items="facts"><template #status><UiBadge tone="success">已完成</UiBadge></template></UiMetadataList>'
+  >
+    <UiMetadataList
+      label="任务信息"
+      :items="[
+        {
+          id: 'name',
+          label: '任务',
+          value: '跨团队的设计组件与多语言界面可用性检查',
+        },
+        { id: 'status', label: '状态', value: '已完成' },
+        { id: 'errors', label: '错误', value: 0 },
+        { id: 'owner', label: '复核人', value: null },
+      ]"
+    >
+      <template #status><UiBadge tone="success">已完成</UiBadge></template>
+    </UiMetadataList>
+  </DemoCard>
+  <DemoCard
+    title="一张可工作的表格"
+    names="UiDataTable · UiTable · UiPagination"
+    :code="`<UiDataTable :rows=&quot;rows&quot; :columns=&quot;columns&quot; row-key=&quot;id&quot;\n  caption=&quot;空间列表&quot; selectable v-model:selected=&quot;selected&quot;\n  :loading=&quot;loading&quot; :error=&quot;error&quot; @retry=&quot;loadRows&quot;>\n  <template #cell-status=&quot;{value}&quot;><UiBadge>{{ value }}</UiBadge></template>\n</UiDataTable>`"
+  >
+    <UiDataTable
+      v-model:selected="demoSelectedRows"
+      v-model:query="tableQuery"
+      :rows="tableState === 'empty' ? [] : rows"
+      :columns="columns"
+      row-key="id"
+      caption="演示空间列表"
+      selectable
+      :loading="tableState === 'refreshing'"
+      :error="
+        tableState === 'error'
+          ? '失败状态演示。已有记录和选择保持可见。'
+          : undefined
+      "
+      @retry="tableState = 'ready'"
+    >
+      <template #toolbar>
+        <UiSelect
+          v-model="tableState"
+          label="状态演示"
+          :options="[
+            { value: 'ready', label: '正常数据' },
+            { value: 'refreshing', label: '刷新中' },
+            { value: 'error', label: '加载失败' },
+            { value: 'empty', label: '空记录' },
+          ]"
+        />
+      </template>
+      <template #cell-status="{ value }">
+        <UiBadge :tone="value === '使用中' ? 'success' : 'warning'">
+          {{ value }}
+        </UiBadge>
+      </template>
+      <template #cell-id="{ row }">
+        <UiButton
+          size="sm"
+          variant="ghost"
+          @click="
+            toast.notify({
+              title: String(row.name),
+              description: '记录 ID：' + String(row.id),
+            })
+          "
+        >
+          查看
+        </UiButton>
+      </template>
+      <template #selection="{ ids }">
+        <UiButton
+          size="sm"
+          :disabled="!ids.length"
+          @click="
+            toast.notify({
+              title: '已读取 ' + ids.length + ' 项选择',
+              description: ids.join('、'),
+            })
+          "
+        >
+          读取选中项
+        </UiButton>
+      </template>
+    </UiDataTable>
+  </DemoCard>
+  <div class="demo-grid supplementary">
+    <DemoCard
+      title="分页可以独立使用"
+      names="UiPagination"
+      :code="`<UiPagination v-model=&quot;page&quot; v-model:page-size=&quot;pageSize&quot; :total=&quot;126&quot; />`"
+    >
+      <UiPagination
+        v-model="paging"
+        v-model:page-size="pagingSize"
+        :total="126"
+      />
+    </DemoCard>
+    <DemoCard
+      title="只需要表面时"
+      names="UiTable · UiPanel"
+      :code="`<UiTable caption=&quot;计量单位&quot;>\n  <template #head><tr><th>项目</th><th>单位</th></tr></template>\n  <tr><td>用量</td><td>次</td></tr>\n</UiTable>`"
+    >
+      <UiTable caption="示例计量单位">
+        <template #head>
+          <tr>
+            <th scope="col">项目</th>
+            <th scope="col">单位</th>
+          </tr>
+        </template>
+        <tr>
+          <td>空间容量</td>
+          <td>GB</td>
+        </tr>
+        <tr>
+          <td>请求用量</td>
+          <td>次</td>
+        </tr>
+      </UiTable>
+    </DemoCard>
+  </div>
+</template>

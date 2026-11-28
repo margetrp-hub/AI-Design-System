@@ -11,9 +11,9 @@
     {
       "id": "responsive-case",
       "frameworks": ["vue"],
-      "components": ["UiDesignCase", "UiViewportFrame"],
+      "components": ["UiViewportFrame"],
       "example": "apps/catalog/src/CaseExamples.vue",
-      "note": "Original page interpretations. Frame loads a host-supplied trusted page URL; viewport presets preserve the mounted page."
+      "note": "16 full design case studies live in apps/catalog as workshop showcases, not in the core package. UiViewportFrame loads a host-supplied trusted page URL while preserving internal state."
     },
     {
       "id": "grouped-settings",
@@ -89,6 +89,22 @@
       "components": ["UiTheme", "UiLayout", "UiSurface"],
       "example": "apps/catalog/src/DesignComposer.vue",
       "note": "Choose layout, language, palette, font, material and motion independently."
+    },
+    {
+      "id": "admin-data-view",
+      "frameworks": ["vue", "react"],
+      "components": [
+        "UiDataTable",
+        "UiPagination",
+        "UiTabs",
+        "UiDialog",
+        "UiDrawer",
+        "UiSelect",
+        "UiBadge",
+        "UiAlert"
+      ],
+      "example": "examples/react/App.tsx",
+      "note": "Admin list, tabs, drawer/dialog details and inline recovery in both Vue and React."
     }
   ]
 }

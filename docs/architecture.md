@@ -13,14 +13,16 @@
 
 | 层 | 职责 | owner |
 | --- | --- | --- |
-| Foundations | 语义色、尺寸、字体、密度、时间 | packages/tokens |
-| Visual languages | 导航、几何、材质、文字层级的成套关系 | styles、ui/composition.ts |
-| Components | 交互单元与状态接口 | ui、react |
-| Patterns | 页面骨架、登录/助手/任务组合 | UiLayout、AuthLayout、StudioWorkbench、examples |
-| Effects & scenes | 背景、角色、空间与文字 | effects、styles、框架包装 |
-| Agent contract | 找到实现、查询类型、选择组合 | registry、docs/ai.md、skills |
+| Foundations | 语义色、尺寸、字体栈、密度、时间 | packages/tokens |
+| Visual languages | 导航、几何、材质、文字层级的成套关系 | styles/languages.css、ui/src/core/composition.ts |
+| Core Components | 基础交互单元、表单、导航、弹层、数据表 | ui/core、react/core、styles/core.css |
+| Patterns | 十四种页面骨架、登录/助手/任务组合 | UiLayout、AuthLayout、StudioWorkbench、examples |
+| Effects & scenes | 背景、角色、空间与文字 | effects、styles/effects.css、ui/effects、react/effects |
+| AI & Task Log | 对话输入、修改建议、工具状态、SSE 日志 | stream、styles/ai.css、ui/ai、react/ai |
+| Workshop Cases | 16 个完整交互案例页（仅工坊展示） | apps/catalog/src/cases |
+| Agent contract | 找到实现、查询类型、选择分层与组合 | registry、scripts/ui.mjs、docs/ai.md、skills |
 
-站点直接展示组件实现；规则用 Markdown，接口从源码提取。新增设计先决定是变体、组合还是独立组件。视觉语言不是配色包，骨架不是业务应用，原生 token 不是原生组件。
+站点直接展示组件实现；规则用 Markdown，接口从源码提取。新增设计先决定是变体、组合还是独立组件。视觉语言不是配色包，骨架不是业务应用，原生 token 不是原生组件，工坊案例不侵入消费核心包。
 
 ## 工坊导航
 

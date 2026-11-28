@@ -13,6 +13,7 @@ import { fileURLToPath } from "node:url";
 // Generated consumer fixtures live in the existing ignored validation area.
 // They install tarballs, never workspace links or aliases to package source.
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const packDir = path.join(root, "dist", "packs");
 const consumer = path.join(root, ".consumer-check");
 const npmCli = process.env.npm_execpath;
 if (!npmCli) throw Error("Run through npm run check:packages.");
@@ -30,13 +31,14 @@ const npm = (args, cwd, capture = false) =>
     stdio: capture ? ["ignore", "pipe", "pipe"] : "inherit",
     encoding: "utf8",
   });
+mkdirSync(packDir, { recursive: true });
 const packed = JSON.parse(
   npm(
     [
       "pack",
       ...packages.map((name) => `--workspace=@ai-design-system/${name}`),
       "--pack-destination",
-      root,
+      packDir,
       "--json",
     ],
     root,
@@ -48,7 +50,7 @@ const installedVersion = (name) =>
     readFileSync(path.join(root, "node_modules", name, "package.json"), "utf8"),
   ).version;
 const dependencies = Object.fromEntries(
-  packed.map((pkg) => [pkg.name, `file:../${pkg.filename}`]),
+  packed.map((pkg) => [pkg.name, `file:../dist/packs/${pkg.filename}`]),
 );
 for (const name of ["vue", "reka-ui", "react", "react-dom"])
   dependencies[name] = installedVersion(name);
@@ -93,7 +95,7 @@ npm(
     "install",
     "--no-audit",
     "--no-fund",
-    ...packed.map((pkg) => `../${pkg.filename}`),
+    ...packed.map((pkg) => `../dist/packs/${pkg.filename}`),
   ],
   consumer,
 );
@@ -123,7 +125,7 @@ const evidence = packed.map((pkg) => ({
   filename: pkg.filename,
   bytes: pkg.size,
   sha256: createHash("sha256")
-    .update(readFileSync(path.join(root, pkg.filename)))
+    .update(readFileSync(path.join(packDir, pkg.filename)))
     .digest("hex"),
 }));
 writeFileSync(

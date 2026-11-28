@@ -7,6 +7,13 @@ import tokensPackage from "../../../packages/tokens/package.json";
 import stylesPackage from "../../../packages/styles/package.json";
 import effectsPackage from "../../../packages/effects/package.json";
 import streamPackage from "../../../packages/stream/package.json";
+import releaseManifest from "../../../registry/manifest.json";
+const vueCount = releaseManifest.items.filter(
+  (item) => item.framework === "vue" && item.kind === "component",
+).length;
+const reactCount = releaseManifest.items.filter(
+  (item) => item.framework === "react" && item.kind === "component",
+).length;
 const framework = ref<"vue" | "react">("vue");
 const repo = "https://github.com/margetrp-hub/AI-Design-System";
 const install = computed(
@@ -27,21 +34,21 @@ const install = computed(
 );
 const example = computed(() =>
   framework.value === "vue"
-    ? `<script setup lang="ts">\nimport { UiTheme, UiButton } from '@ai-design-system/ui'\nimport '@ai-design-system/ui/style.css'\n<` +
+    ? `<script setup lang="ts">\nimport { UiTheme, UiButton } from '@ai-design-system/ui/core'\nimport '@ai-design-system/ui/core.css'\nimport '@ai-design-system/ui/languages.css'\n<` +
       `/script>\n\n<template>\n  <UiTheme design="industrial" palette="jade" mode="light">\n    <UiButton variant="primary">开始创作</UiButton>\n  </UiTheme>\n</template>`
-    : `import { UiTheme, UiButton } from '@ai-design-system/react'\nimport '@ai-design-system/react/style.css'\n\nexport default function App() {\n  return (\n    <UiTheme theme={{ design: 'industrial', palette: 'jade', mode: 'light' }}>\n      <UiButton variant="primary">开始创作</UiButton>\n    </UiTheme>\n  )\n}`,
+    : `import { UiTheme, UiButton } from '@ai-design-system/react/core'\nimport '@ai-design-system/react/core.css'\nimport '@ai-design-system/react/languages.css'\n\nexport default function App() {\n  return (\n    <UiTheme theme={{ design: 'industrial', palette: 'jade', mode: 'light' }}>\n      <UiButton variant="primary">开始创作</UiButton>\n    </UiTheme>\n  )\n}`,
 );
 </script>
 <template>
   <section class="install-guide">
     <div class="install-frameworks" role="group" aria-label="选择接入框架">
       <button :aria-pressed="framework === 'vue'" @click="framework = 'vue'">
-        Vue 3 <span>69 个组件</span></button
+        Vue 3 <span>{{ vueCount }} 个组件</span></button
       ><button
         :aria-pressed="framework === 'react'"
         @click="framework = 'react'"
       >
-        React <span>18 个组件</span>
+        React <span>{{ reactCount }} 个组件</span>
       </button>
     </div>
     <div class="install-columns">
@@ -81,14 +88,13 @@ const example = computed(() =>
           <div>
             <dt>Vue / Vite</dt>
             <dd>
-              表单、导航、弹层、十四种骨架、完整案例、动效、AI 与任务日志。
+              表单、导航、弹层、十四种骨架、动效、AI 与任务日志；支持按 core / ai / effects / studio 分层导入（字体包按需单独安装）。
             </dd>
           </div>
           <div>
             <dt>React</dt>
             <dd>
-              基础控件、背景、角色、AI 与任务日志。接口与 Vue
-              分开；完整案例、UiLayout 和 Vue 浮层未提供 React 对应实现。
+              基础表单、选择、页签、弹窗抽屉、数据表格、背景、角色、AI 与任务日志；与 Vue 共用分层 CSS。UiLayout 与栖间空间组件目前仅提供 Vue 实现。
             </dd>
           </div>
           <div>

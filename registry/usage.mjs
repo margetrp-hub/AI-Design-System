@@ -4,11 +4,6 @@ export const usage = Object.fromEntries(
     ["UiNumberInput", "带步进、上下限和本地化格式的数值输入", "number stepper 数值 数量 席位 额度 小数 Astryx 素构"],
     ["UiMetadataList", "资源、订单或 AI 结果的语义信息摘要", "metadata 摘要 信息 键值 属性 Astryx 素构"],
     [
-      "UiDesignCase",
-      "独立页面设计语言与交互演绎，虚构数据",
-      "case 案例 Apple Vercel IBM Stripe Spotify Notion Linear Figma Airbnb Shopify Claude Supabase NVIDIA Nike Miro Slack",
-    ],
-    [
       "UiViewportFrame",
       "按真实 CSS 视口尺寸预览页面，保留内部状态",
       "viewport 分辨率 响应式 iframe 网格 预览 手机 平板",
@@ -179,7 +174,7 @@ export const usage = Object.fromEntries(
 export const limits = {
   vue: {
     UiTheme: [
-      "只提供作用域；页面宿主设置canvas背景。字体另导入fonts.css或所需字体。",
+      "只提供作用域；页面宿主设置canvas背景。字体由消费方按需安装对应 @fontsource/* 包，不随核心 UI 强制打包。",
     ],
     UiDialog: [
       "必须提供title/description。草稿保护由preventClose/closeRequest接到宿主动作。",
@@ -204,18 +199,29 @@ export const limits = {
   react: {
     UiTheme: [
       "使用theme对象属性。当前只设置实体材质，不提供Vue液态折射运行时。",
-      "字体资源由宿主导入。body portal需传播主题属性，参见React示例。",
+      "字体资源由宿主按需导入。body portal可通过useUiThemeAttributes()或UiDialog/UiDrawer自动传播主题属性。",
     ],
     UiButton: [
       "无loading属性；宿主设置disabled/aria-busy和等待文字。",
       '原生button默认提交行为仍存在；非提交按钮明确type="button"。',
     ],
     UiInput: [
-      "透传原生input属性；标签、错误关联和受控value/onChange由宿主提供。",
+      "支持可选label/hint/error与onValueChange，也兼容原生input受控与非受控用法。",
     ],
-    UiTextarea: ["透传原生textarea属性；标签和错误关联由宿主提供。"],
+    UiTextarea: [
+      "支持可选label/hint/error与onValueChange，也兼容原生textarea受控与非受控用法。",
+    ],
+    UiDialog: [
+      "必须提供title/description；通过Portal继承UiTheme属性。草稿保护由preventClose/onCloseRequest接到宿主动作。",
+    ],
+    UiDrawer: [
+      "复用UiDialog生命周期，默认从右侧展开（side='right' | 'bottom'）。",
+    ],
+    UiDataTable: [
+      "支持客户端筛选/排序/分页/跨页选中；manual模式由宿主请求和维护服务端结果。",
+    ],
     UiSurface: ["仅div表面；无Vue material/decoration属性和折射运行时。"],
-    UiTable: ["仅原生table样式；排序、分页、选择和请求由宿主实现。"],
+    UiTable: ["支持可选caption滚动容器或原生table语义。"],
     UiTaskLog: [
       "受控日志视图；以onCancel/onResume/onPause/onRetry是否提供决定动作可见，不使用Vue canCancel属性。",
       "不执行Shell；SSE连接与任务执行是两种状态。",

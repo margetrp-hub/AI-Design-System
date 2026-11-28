@@ -10,11 +10,20 @@ export default defineConfig({
   ),
   plugins: [vue()],
   resolve: {
-    alias: {
-      "@ai-design-system/ui": fileURLToPath(
-        new URL("./packages/ui/src/index.ts", import.meta.url),
-      ),
-    },
+    alias: [
+      {
+        find: /^@ai-design-system\/ui\/(core|ai|effects|studio)$/,
+        replacement: fileURLToPath(
+          new URL("./packages/ui/src/$1.ts", import.meta.url),
+        ),
+      },
+      {
+        find: "@ai-design-system/ui",
+        replacement: fileURLToPath(
+          new URL("./packages/ui/src/index.ts", import.meta.url),
+        ),
+      },
+    ],
   },
   build: { outDir: "../../dist/catalog", emptyOutDir: true },
   server: { host: "127.0.0.1", port: 4318, strictPort: true },

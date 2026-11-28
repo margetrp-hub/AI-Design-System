@@ -6,15 +6,16 @@ import { fileURLToPath } from "node:url";
 // with the static site as well as preserving the package dependency notices.
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const destination = path.join(root, "dist/catalog/licenses");
-const ui = JSON.parse(readFileSync(path.join(root, "packages/ui/package.json"), "utf8"));
-const fonts = Object.keys(ui.dependencies).filter((name) => name.startsWith("@fontsource"));
+const rootPkg = JSON.parse(readFileSync(path.join(root, "package.json"), "utf8"));
+const fontDeps = { ...(rootPkg.dependencies ?? {}), ...(rootPkg.devDependencies ?? {}) };
+const fonts = Object.keys(fontDeps).filter((name) => name.startsWith("@fontsource"));
 mkdirSync(destination, { recursive: true });
 copyFileSync(path.join(root, "LICENSE"), path.join(destination, "MIT.txt"));
 copyFileSync(path.join(root, "packages/styles/THIRD_PARTY_NOTICES.md"), path.join(destination, "third-party.txt"));
 const links = fonts.map((name) => {
   const filename = name.split("/")[1] + ".txt";
   copyFileSync(path.join(root, "node_modules", name, "LICENSE"), path.join(destination, filename));
-  return `<li><a href="${filename}">${name} ${ui.dependencies[name]}</a></li>`;
+  return `<li><a href="${filename}">${name} ${fontDeps[name]}</a></li>`;
 });
 writeFileSync(path.join(destination, "index.html"), `<!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width">

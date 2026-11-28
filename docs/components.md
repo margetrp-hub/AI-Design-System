@@ -1,6 +1,6 @@
-# AI Design System 组件接口 · 0.6
+# AI Design System 组件接口 · 0.7
 
-Vue 入口 `@ai-design-system/ui`，React 入口 `@ai-design-system/react`，分别导入包的 `style.css`。当前69个Vue、18个React组件导出，共用 `@ai-design-system/styles`；API表和可操作示例见[在线工坊](https://margetrp-hub.github.io/AI-Design-System/)。源码维护在 `packages/ui/src` 与 `packages/react/src`，示例直接使用包组件。React只支持其实际导出，下面Vue控件不自动成为React接口。
+Vue 入口 `@ai-design-system/ui`（支持 `/core`、`/ai`、`/effects`、`/studio` 子路径），React 入口 `@ai-design-system/react`（支持 `/core`、`/ai`、`/effects` 子路径），共用 `@ai-design-system/styles` 的五层样式（`core.css / languages.css / effects.css / ai.css / studio.css` 或全量 `style.css`）。当前 68 个 Vue、32 个 React 生产组件导出；API 表和可操作示例见[在线工坊](https://margetrp-hub.github.io/AI-Design-System/)。源码维护在 `packages/ui/src/<domain>/` 与 `packages/react/src/`，16 个完整案例页面归属工坊 `apps/catalog/src/cases/`。React 已补齐表单/选择/页签/弹层抽屉/数据表格，其余 Vue 专有布局与空间组件仍以 `registry/manifest.json` 为准。
 
 ## 0.6 数值、选择与摘要
 
@@ -18,8 +18,7 @@ Vue 入口 `@ai-design-system/ui`，React 入口 `@ai-design-system/react`，分
 
 | 导出 | 接口与边界 |
 | --- | --- |
-| UiDesignCase | `caseId` 为 `designCases` 的16种ID，`theme` 可覆写主题，`preview` 为缩略呈现；`action` 事件。虚构内容和浏览器模拟，用于设计研究，不包含业务后端。 |
-| UiViewportFrame | `src`、`title`；独立 iframe 保留页面状态，支持390/768/1366/1440/1920预设、自定义宽高、连续宽度、方向、网格和适应/原尺寸。消费方传可信演示URL；不是DPR或原生设备模拟器。 |
+| UiViewportFrame | `src`、`title`；独立 iframe 保留页面状态，支持390/768/1366/1440/1920预设、自定义宽高、连续宽度、方向、网格和适应/原尺寸。消费方传可信演示URL；不是DPR或原生设备模拟器。16 个完整案例页面现归属工坊 `apps/catalog/src/cases/`，不再打入核心组件包。 |
 | UiSettingsSection | `title`、可选 `description`、默认插槽；短设置行对齐、分组和留白。宿主负责字段、保存、错误与草稿。 |
 | UiMotionSurface | `effect: tilt / magnetic / reveal`、`disabled`、默认插槽；稳定外层命中范围，内部展示层变化，支持减少动态及清理。 |
 | UiTextScramble | `text`、`replay`、`duration`；字素分段、短时解码、完整无障碍文本，减少动态直接显示最终值。不要用于金额、错误或日志正文。 |
@@ -42,7 +41,7 @@ UiTheme 新增 `design`、`font`、`headingFont`、`material`、`glassVariant`�
 
 `DesignRecipe = {version:1,name,layout,theme,override}`；`parseDesignRecipe(objectOrJson)`验证字段、枚举、字号1–1.2、透明度0–100与名称，返回规范配置，出错抛异常，不接受任意CSS/HTML。局部使用 `<UiTheme v-bind="{...recipe.theme,...recipe.override}">`。`layoutGuides` 给出任务建议和来源。
 
-库CSS还提供 `.ui-section` / `.ui-section-heading`（连续编辑区）和 `.ui-scene`（整页背景），这些类依赖最近UiTheme的视觉语言；无须复制预览页CSS。字体需另导入 `@ai-design-system/ui/fonts.css` 或具体Fontsource家族，详见接入文档。
+库CSS还提供 `.ui-section` / `.ui-section-heading`（连续编辑区）和 `.ui-scene`（整页背景），这些类依赖最近UiTheme的视觉语言；无须复制预览页CSS。核心包不强绑字体，请按需安装对应 `@fontsource/*` 家族或使用系统字体回退，详见接入文档。
 
 conversation 的默认桌面高度为680px，可在布局元素覆盖 `--ui-layout-height`；输入放footer，消息放默认slot，列表放navigation，辅助状态放aside。手机改成自然高度，消息区有480px滚动上限；宿主持有每个会话的消息/草稿并决定滚动、发送和请求状态。聚焦入口可省略navigation与aside；split省略navigation时仍保持双栏。
 
@@ -182,4 +181,4 @@ conversation 的默认桌面高度为680px，可在布局元素覆盖 `--ui-layo
 
 任务日志的Vue动作用 canCancel/canResume/canPause/canRetry 控制并监听事件；React使用可选onCancel/onResume/onPause/onRetry。maxVisible默认500，entries是宿主保留的日志；复制涵盖所有保留的匹配项而非只有可见的500条。每条都有稳定id、time、level、message；HTML和ANSI不会被执行。详见 [传输协议与保留策略](../packages/stream/README.md)。
 
-新增的原创 Vue 组件：UiStudioAvatar（name/color/state/size）、UiStudioScene（members/selectedId/select）、UiStudioWorkbench（header/default/inspector/footer）、UiWordSwitch（words/interval/paused）、UiFoldedNote（title/label/v-model:open/default/detail）。均在基础 UI 包中，示例见 apps/catalog/src/StudioExamples.vue。旧非商业复刻包已移除。
+新增的原创 Vue 组件：UiStudioAvatar（name/color/state/size）、UiStudioScene（members/selectedId/select）、UiStudioWorkbench（header/default/inspector/footer）、UiWordSwitch（words/interval/paused）、UiFoldedNote（title/label/v-model:open/default/detail）。分别位于 `studio`、`effects`、`core` 子路径导出，示例见 apps/catalog/src/StudioExamples.vue。旧非商业复刻包已移除。

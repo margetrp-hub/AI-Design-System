@@ -10,8 +10,13 @@ import {
   UiBackdrop,
   UiAuthCharacters,
   UiCommandDock,
-  UiDesignCase, UiSettingsSection, UiMotionSurface, UiTextScramble,
-  UiNumberInput, UiMetadataList, UiRadioGroup,
+  UiDataTable,
+  UiSettingsSection,
+  UiMotionSurface,
+  UiTextScramble,
+  UiNumberInput,
+  UiMetadataList,
+  UiRadioGroup,
 } from "@ai-design-system/ui";
 import { defaults, readSettings, saveSettings } from "../shared/settings";
 const key = "ai-design-system-integration-vue-v1",
@@ -170,6 +175,11 @@ onMounted(load);
     <UiMetadataList label="接入摘要" :items="[{ id: 'seats', label: '席位', value: seats }, { id: 'fee', label: '服务费', value: 0 }]" />
     <UiSettingsSection title="复用设置分组"><UiInput v-model="draft.name" label="分组内名称" /></UiSettingsSection>
     <UiMotionSurface effect="tilt"><UiTextScramble text="REUSABLE BY DESIGN" /></UiMotionSurface>
-    <UiDesignCase case-id="vercel" />
+    <UiDataTable
+      caption="节点配置"
+      row-key="id"
+      :columns="[{ key: 'name', label: '节点', sortable: true }, { key: 'status', label: '状态' }]"
+      :rows="[{ id: 'sh', name: '上海节点', status: '可用' }, { id: 'sg', name: '新加坡节点', status: '待核对' }]"
+    />
   </UiTheme>
 </template>

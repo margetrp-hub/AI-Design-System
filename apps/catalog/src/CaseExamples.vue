@@ -2,12 +2,20 @@
 import { computed, nextTick, onMounted, onUnmounted, ref, watch } from "vue";
 import { ArrowLeft, ArrowUpRight, Search, X } from "@lucide/vue";
 import {
-  UiDesignCase,
   UiViewportFrame,
   UiButton,
   UiCopyButton,
-  designCases,
 } from "@ai-design-system/ui";
+import UiDesignCase from "./cases/DesignCase.vue";
+import { designCases } from "./cases/design-cases";
+import "./cases.css";
+import "./cases/design-cases.css";
+import manifest from "../../../registry/manifest.json";
+const vueSourceMap = Object.fromEntries(
+  manifest.items
+    .filter((item) => item.framework === "vue" && item.kind === "component")
+    .map((item) => [item.name, item.source]),
+);
 
 const categories = [
   "全部",
@@ -63,11 +71,13 @@ const src = computed(() => {
 const shareUrl = computed(
   () => new URL(caseHref(selected.value), location.href).href,
 );
-const code = computed(
-  () =>
-    `<script setup lang="ts">\nimport { UiDesignCase } from '@ai-design-system/ui'\nimport '@ai-design-system/ui/style.css'\n<` +
-    `/script>\n\n<template>\n  <UiDesignCase case-id="${selected.value}" />\n</template>`,
-);
+const code = computed(() => {
+  const names = (current.value?.components ?? ["UiTheme", "UiLayout"]).join(", ");
+  return (
+    `<script setup lang="ts">\n/* 参考案例：${selected.value}（来自设计工坊独立页面案例） */\nimport { ${names} } from '@ai-design-system/ui'\nimport '@ai-design-system/ui/core.css'\nimport '@ai-design-system/ui/languages.css'\n<` +
+    `/script>\n\n<template>\n  <!-- 基于 ${current.value?.name ?? selected.value} 组合真实业务组件 -->\n</template>`
+  );
+});
 const brief = computed(() =>
   current.value
     ? [
@@ -178,9 +188,8 @@ onUnmounted(() => window.removeEventListener("hashchange", readRoute));
               v-for="name in current.components"
               :key="name"
               :href="
-                'https://github.com/margetrp-hub/AI-Design-System/blob/main/packages/ui/src/' +
-                name +
-                '.vue'
+                'https://github.com/margetrp-hub/AI-Design-System/blob/main/' +
+                (vueSourceMap[name] ?? 'packages/ui/src/index.ts')
               "
               target="_blank"
               rel="noopener"

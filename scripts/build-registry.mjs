@@ -81,9 +81,10 @@ export function buildManifest() {
       dependencies: pkg.dependencies ?? {},
       peerDependencies: pkg.peerDependencies ?? {},
       styles: `${pkg.name}/style.css`,
-      ...(framework === "vue"
-        ? { optionalFonts: `${pkg.name}/fonts.css` }
-        : {}),
+      styleLayers:
+        framework === "vue"
+          ? ["core.css", "languages.css", "effects.css", "ai.css", "studio.css"]
+          : ["core.css", "languages.css", "effects.css", "ai.css"],
     };
     const program = ts.createProgram([path.join(root, declaration)], options),
       checker = program.getTypeChecker();
@@ -140,11 +141,31 @@ export function buildManifest() {
       );
       const sourceFile = component
         ? framework === "vue"
-          ? `${dir}/src/${name}.vue`
+          ? declarationFile
+              .replace("/dist/", "/src/")
+              .replace(/\.vue\.d\.ts$/, ".vue")
           : declarationFile
               .replace("/dist/", "/src/")
               .replace(/\.d\.ts$/, ".tsx")
         : entry;
+      const layer = component
+        ? framework === "vue"
+          ? sourceFile.includes("/src/ai/")
+            ? "ai"
+            : sourceFile.includes("/src/studio/")
+              ? "studio"
+              : sourceFile.includes("/src/effects/") ||
+                  sourceFile.includes("/src/motion/")
+                ? "effects"
+                : "core"
+          : sourceFile.endsWith("/ai.tsx") ||
+              sourceFile.endsWith("/task-log.tsx")
+            ? "ai"
+            : sourceFile.endsWith("/effects.tsx") ||
+                sourceFile.endsWith("/showcase.tsx")
+              ? "effects"
+              : "core"
+        : undefined;
       let props = [],
         events = [],
         slots = [],
@@ -269,6 +290,8 @@ export function buildManifest() {
         declaration: declarationFile,
         ...(component
           ? {
+              layer,
+              importPath: `${pkg.name}/${layer}`,
               ...usage[name],
               ...(framework === "react" &&
               ["UiInput", "UiTextarea"].includes(name)
@@ -304,7 +327,15 @@ export function buildManifest() {
     "examples/react/App.tsx",
     "examples/react/TaskExample.tsx",
     "apps/catalog/src/ComponentExamples.vue",
+    "apps/catalog/src/examples/OverviewExamples.vue",
+    "apps/catalog/src/examples/FormsExamples.vue",
+    "apps/catalog/src/examples/NavigationExamples.vue",
+    "apps/catalog/src/examples/OverlaysExamples.vue",
+    "apps/catalog/src/examples/FeedbackExamples.vue",
+    "apps/catalog/src/examples/DataExamples.vue",
     "apps/catalog/src/AdditionalExamples.vue",
+    "apps/catalog/src/SettingsExamples.vue",
+    "apps/catalog/src/ChoiceExamples.vue",
     "apps/catalog/src/MotionExamples.vue",
     "apps/catalog/src/DesignComposer.vue",
     "apps/catalog/src/ColorExamples.vue",
@@ -312,6 +343,7 @@ export function buildManifest() {
     "apps/catalog/src/AiExamples.vue",
     "apps/catalog/src/TaskLogExamples.vue",
     "apps/catalog/src/StudioExamples.vue",
+    "apps/catalog/src/CaseExamples.vue",
   ];
   for (const file of exampleFiles)
     if (existsSync(path.join(root, file))) {

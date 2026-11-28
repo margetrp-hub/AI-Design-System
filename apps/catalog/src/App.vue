@@ -50,14 +50,21 @@ import {
   MessageSquare,
   Terminal,
 } from "@lucide/vue";
-import ComponentExamples from "./ComponentExamples.vue";
-import ColorExamples from "./ColorExamples.vue";
-import MotionExamples from "./MotionExamples.vue";
-import DesignComposer from "./DesignComposer.vue";
-import AssetExamples from "./AssetExamples.vue";
-import AiExamples from "./AiExamples.vue";
-import TaskLogExamples from "./TaskLogExamples.vue";
-import "./cases.css";
+const ComponentExamples = defineAsyncComponent(
+  () => import("./ComponentExamples.vue"),
+);
+const ColorExamples = defineAsyncComponent(() => import("./ColorExamples.vue"));
+const MotionExamples = defineAsyncComponent(
+  () => import("./MotionExamples.vue"),
+);
+const DesignComposer = defineAsyncComponent(
+  () => import("./DesignComposer.vue"),
+);
+const AssetExamples = defineAsyncComponent(() => import("./AssetExamples.vue"));
+const AiExamples = defineAsyncComponent(() => import("./AiExamples.vue"));
+const TaskLogExamples = defineAsyncComponent(
+  () => import("./TaskLogExamples.vue"),
+);
 const CaseExamples = defineAsyncComponent(() => import("./CaseExamples.vue"));
 import "./assets.css";
 const StudioExamples = defineAsyncComponent(
@@ -66,10 +73,17 @@ const StudioExamples = defineAsyncComponent(
 import LanguagePicker from "./LanguagePicker.vue";
 import DemoCard from "./DemoCard.vue";
 import CatalogNavigation from "./CatalogNavigation.vue";
-import InstallGuide from "./InstallGuide.vue";
+const InstallGuide = defineAsyncComponent(() => import("./InstallGuide.vue"));
 import { skins } from "./data";
 import { components, palettes, groups } from "./library";
 import release from "../../../package.json";
+import manifest from "../../../registry/manifest.json";
+const vueCount = manifest.items.filter(
+  (item) => item.framework === "vue" && item.kind === "component",
+).length;
+const reactCount = manifest.items.filter(
+  (item) => item.framework === "react" && item.kind === "component",
+).length;
 const initialView = () => {
   const path = location.hash.slice(1).split(/[/?]/)[0];
   return groups.some((g) => g.id === path) ? path : "overview";
@@ -283,7 +297,7 @@ watch(view, () => {
             <p>{{ currentGroup.description }}</p>
           </div>
           <span v-if="view === 'overview'" class="edition-mark"
-            >69 VUE · 18 REACT</span
+            >{{ vueCount }} VUE · {{ reactCount }} REACT</span
           >
         </div>
         <div

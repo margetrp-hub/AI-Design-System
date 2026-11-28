@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { validateFileBatch } from "../packages/ui/src/files.ts";
+import { validateFileBatch } from "../packages/ui/src/core/files.ts";
 const file = (name, type, size = 10) => ({ name, type, size, lastModified: 1 });
 const options = {
   accept: ".txt,image/*",

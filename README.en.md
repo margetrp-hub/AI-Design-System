@@ -6,9 +6,9 @@ A personal design workshop made reusable: Vue and React components, complete vis
 
 ![Original studio scene](docs/screenshots/studio.png)
 
-69 Vue and 18 React components share tokens, CSS and visual effects. Compose 13 visual languages with independent palettes, fonts, materials, transparency and density. Vue includes 14 page layouts and original studio scene components. Explore animation, in-page AI, suggestion review, and macOS / Windows task-log appearances.
+68 Vue and 32 React production components share tokens, five-layer CSS (`core / languages / effects / ai / studio`), and visual effects, with subpath entries (`core`, `ai`, `effects`, `studio`) and on-demand fonts. Compose 13 visual languages with independent palettes, fonts, materials, transparency and density. Vue includes 14 page layouts and original studio scene components; React now covers core admin controls (`UiSelect`, `UiCheckbox`, `UiSwitch`, `UiRadioGroup`, `UiTabs`, `UiDialog`, `UiDrawer`, `UiPagination`, `UiDataTable`, `UiBadge`, `UiPanel`, `UiAlert`, `UiEmptyState`, `UiField`) alongside auth/effects, in-page AI and task logs.
 
-The Astryx-inspired direction adds flat inset surfaces, deliberate type and rounded actions. Original Vue controls include a localized number stepper, semantic metadata lists, and card/segmented variants of the existing radio group. [Try the controls](https://margetrp-hub.github.io/AI-Design-System/#forms). No Astryx code, branding or images are bundled; React receives the shared visual language, not the new Vue controls.
+The Astryx-inspired direction adds flat inset surfaces, deliberate type and rounded actions. Original Vue controls include a localized number stepper, semantic metadata lists, and card/segmented variants of the existing radio group. [Try the controls](https://margetrp-hub.github.io/AI-Design-System/#forms). No Astryx code, branding or images are bundled; React shares the visual language and `UiRadioGroup` card/segment variants.
 
 ![Astryx-inspired controls](docs/screenshots/astryx.jpg)
 
@@ -33,7 +33,7 @@ npm run dev
 
 Requires Node.js 22.12+. Visit `http://127.0.0.1:4318`. Built with Vite, TypeScript, Vue and scoped CSS. No Tailwind requirement. Vue uses Reka UI primitives; React has its own typed interfaces and shares the visual foundations.
 
-Build tarballs with `npm run pack:ui` or `npm run pack:react`. Install the generated tokens, styles, effects, stream and framework tarballs together. Packages are not yet on the npm registry. [Integration](docs/integration.md) · [Releases](https://github.com/margetrp-hub/AI-Design-System/releases).
+Build tarballs into `dist/packs/` with `npm run pack:ui`, `npm run pack:react`, or `npm run pack:all`. Install the generated tokens, styles, effects, stream and framework `0.7.0` tarballs together, and import only the subpath/CSS layers you need (fonts are installed separately by the host on demand). Packages are not yet on the npm registry. [Integration](docs/integration.md) · [Releases](https://github.com/margetrp-hub/AI-Design-System/releases).
 
 ![Visual language composer](docs/screenshots/composer.png)
 
@@ -41,8 +41,9 @@ Copy `skills/ai-design-system` into your agent's skill directory and invoke `$ai
 
 ```sh
 npm run ui -- doctor
+npm run ui -- list --framework react --layer core
 npm run ui -- find --framework vue scene
-npm run ui -- show --framework react UiTaskLog
+npm run ui -- show --framework react UiDataTable
 ```
 
 ![Terminal design example](docs/screenshots/terminal.png)

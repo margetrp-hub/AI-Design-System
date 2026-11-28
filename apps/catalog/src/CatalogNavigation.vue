@@ -46,7 +46,7 @@ function toggle(label: string) {
             type="button"
             class="catalog-group-toggle"
             :aria-expanded="expanded.has(section.label)"
-            :aria-controls="navId + '-' + index"
+            :aria-controls="navId + '-group-' + index"
             :data-active="section.ids.includes(active) || undefined"
             @click="toggle(section.label)"
           >
@@ -61,7 +61,7 @@ function toggle(label: string) {
           </button>
         </h2>
         <div
-          :id="navId + '-' + index"
+          :id="navId + '-group-' + index"
           v-show="!section.label || expanded.has(section.label)"
           class="catalog-nav-links"
         >

@@ -16,11 +16,12 @@ From the checkout:
 
 ```sh
 npm run ui -- doctor
+npm run ui -- list --framework react --layer core
 npm run ui -- find --framework vue 日志
-npm run ui -- show --framework react UiTaskLog
+npm run ui -- show --framework react UiDataTable
 ```
 
-`registry/manifest.json` is generated from source and declarations; `registry/tasks.json` maps common tasks to existing components. Use the actual framework. Exit 3 means no implementation, not permission to assume the other framework's API. Exit 4 means stale/missing metadata: run `npm run build:registry`, review, then query again.
+`registry/manifest.json` is generated from source and declarations with `layer` (`core` / `ai` / `effects` / `studio`) and recommended `importPath`; `registry/tasks.json` maps common tasks to existing components. Use the actual framework and prefer layered imports (`@ai-design-system/ui/core`, `@ai-design-system/react/core` with `core.css` + `languages.css`). Exit 3 means no implementation, not permission to assume the other framework's API. Exit 4 means stale/missing metadata: run `npm run build:registry`, review, then query again.
 
 ## Choose the design, then implement
 
