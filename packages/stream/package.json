@@ -13,6 +13,7 @@
   "files": [
     "index.js",
     "index.d.ts",
+    "ag-ui.js",
     "README.md",
     "task.js",
     "LICENSE"

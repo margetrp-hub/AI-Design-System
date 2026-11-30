@@ -1,5 +1,12 @@
 /** SSE framing only. EOF is not a business-success signal; the host requires its own done event. */
 export { createTaskLogSession } from "./task.js";
+export {
+  AG_UI_EVENT_TYPES,
+  parseAgUiEvent,
+  openAgUiStream,
+  applyJsonPatch,
+  createAgUiSession,
+} from "./ag-ui.js";
 export async function* readSse(
   response,
   { signal, maxEventBytes = 1024 * 1024 } = {},

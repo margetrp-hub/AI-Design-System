@@ -1,7 +1,14 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { createServer } from "node:http";
-import { readSse, createTaskLogSession } from "../packages/stream/index.js";
+import {
+  readSse,
+  createTaskLogSession,
+  AG_UI_EVENT_TYPES,
+  parseAgUiEvent,
+  applyJsonPatch,
+  createAgUiSession,
+} from "../packages/stream/index.js";
 import { createTaskDemo } from "../server/task-demo.mjs";
 
 function response(text, chunkSize = 1) {
@@ -169,4 +176,149 @@ test("real task SSE: completion, interruption replay, failure retry, cancel rece
   assert.equal(snapshot.status, "success");
   assert.match(snapshot.error, /取消未确认/);
   rejectCancel = false;
+});
+
+test("AG-UI event stream reduces lifecycle, messages, tool calls, activity and state patches", async () => {
+  const frames = [
+    { type: AG_UI_EVENT_TYPES.RUN_STARTED, threadId: "t-1", runId: "r-1" },
+    { type: AG_UI_EVENT_TYPES.STEP_STARTED, stepName: "plan" },
+    { type: AG_UI_EVENT_TYPES.TEXT_MESSAGE_START, messageId: "m-1", role: "assistant" },
+    { type: AG_UI_EVENT_TYPES.TEXT_MESSAGE_CONTENT, messageId: "m-1", delta: "正在" },
+    { type: AG_UI_EVENT_TYPES.TEXT_MESSAGE_CONTENT, messageId: "m-1", delta: "核对" },
+    { type: AG_UI_EVENT_TYPES.TEXT_MESSAGE_END, messageId: "m-1" },
+    { type: AG_UI_EVENT_TYPES.TOOL_CALL_START, toolCallId: "tc-1", toolCallName: "queryMetrics", parentMessageId: "m-1" },
+    { type: AG_UI_EVENT_TYPES.TOOL_CALL_ARGS, toolCallId: "tc-1", delta: '{"host":' },
+    { type: AG_UI_EVENT_TYPES.TOOL_CALL_ARGS, toolCallId: "tc-1", delta: '"sg"}' },
+    { type: AG_UI_EVENT_TYPES.TOOL_CALL_END, toolCallId: "tc-1" },
+    { type: AG_UI_EVENT_TYPES.TOOL_CALL_RESULT, toolCallId: "tc-1", content: "ok" },
+    { type: AG_UI_EVENT_TYPES.STATE_SNAPSHOT, snapshot: { count: 1, items: ["a"] } },
+    {
+      type: AG_UI_EVENT_TYPES.STATE_DELTA,
+      delta: [
+        { op: "replace", path: "/count", value: 2 },
+        { op: "add", path: "/items/-", value: "b" },
+      ],
+    },
+    { type: AG_UI_EVENT_TYPES.ACTIVITY_SNAPSHOT, content: { phase: "verifying" } },
+    { type: AG_UI_EVENT_TYPES.STEP_FINISHED, stepName: "plan" },
+    { type: AG_UI_EVENT_TYPES.RUN_FINISHED, threadId: "t-1", runId: "r-1" },
+  ]
+    .map((item, idx) => `id: ${idx + 1}\ndata: ${JSON.stringify(item)}\n\n`)
+    .join("");
+
+  let latest;
+  const session = createAgUiSession({
+    url: "https://example.test/ag-ui",
+    fetcher: async () => response(frames, 7),
+    onChange: (snap) => {
+      latest = snap;
+    },
+  });
+
+  await session.run({ threadId: "t-1", runId: "r-1" });
+  assert.equal(latest.status, "finished");
+  assert.equal(latest.connection, "idle");
+  assert.equal(latest.threadId, "t-1");
+  assert.equal(latest.runId, "r-1");
+  assert.deepEqual(latest.steps, [{ name: "plan", status: "finished" }]);
+  assert.deepEqual(latest.messages, [
+    { id: "m-1", role: "assistant", content: "正在核对", streaming: false },
+  ]);
+  assert.deepEqual(latest.toolCalls, [
+    {
+      id: "tc-1",
+      name: "queryMetrics",
+      parentMessageId: "m-1",
+      args: '{"host":"sg"}',
+      result: "ok",
+      status: "completed",
+    },
+  ]);
+  assert.deepEqual(latest.state, { count: 2, items: ["a", "b"] });
+  assert.deepEqual(latest.activity, { phase: "verifying" });
+});
+
+test("AG-UI marks premature EOF without terminal event as unknown and handles RUN_ERROR / abort", async () => {
+  let latest;
+  const premature = createAgUiSession({
+    url: "https://example.test/ag-ui",
+    fetcher: async () =>
+      response(
+        `data: ${JSON.stringify({ type: AG_UI_EVENT_TYPES.RUN_STARTED, threadId: "t-2", runId: "r-2" })}\n\n`,
+      ),
+    onChange: (snap) => {
+      latest = snap;
+    },
+  });
+  await premature.run({ threadId: "t-2", runId: "r-2" });
+  assert.equal(latest.status, "unknown");
+  assert.equal(latest.connection, "disconnected");
+  assert.match(latest.error, /终态尚未确认/);
+
+  const errored = createAgUiSession({
+    url: "https://example.test/ag-ui",
+    fetcher: async () =>
+      response(
+        `data: ${JSON.stringify({ type: AG_UI_EVENT_TYPES.RUN_STARTED, threadId: "t-3", runId: "r-3" })}\n\n` +
+          `data: ${JSON.stringify({ type: AG_UI_EVENT_TYPES.RUN_ERROR, message: "Backend failed" })}\n\n`,
+      ),
+    onChange: (snap) => {
+      latest = snap;
+    },
+  });
+  await errored.run({ threadId: "t-3", runId: "r-3" });
+  assert.equal(latest.status, "error");
+  assert.equal(latest.connection, "idle");
+  assert.equal(latest.error, "Backend failed");
+
+  const abortedSession = createAgUiSession({
+    url: "https://example.test/ag-ui",
+    fetcher: async (_url, init) =>
+      new Response(
+        new ReadableStream({
+          start(c) {
+            c.enqueue(
+              new TextEncoder().encode(
+                `data: ${JSON.stringify({ type: AG_UI_EVENT_TYPES.RUN_STARTED, threadId: "t-4", runId: "r-4" })}\n\n`,
+              ),
+            );
+          },
+          cancel() {},
+        }),
+        { headers: { "Content-Type": "text/event-stream" } },
+      ),
+    onChange: (snap) => {
+      latest = snap;
+    },
+  });
+  const pending = abortedSession.run({ threadId: "t-4", runId: "r-4" });
+  await new Promise((r) => setTimeout(r, 20));
+  abortedSession.abort();
+  await pending;
+  assert.equal(latest.connection, "disconnected");
+  assert.equal(latest.status, "unknown");
+});
+
+test("AG-UI applyJsonPatch clones safely, supports add/replace/remove, and rejects unsafe paths", () => {
+  const original = { a: 1, nested: { list: ["x", "y"] } };
+  const patched = applyJsonPatch(original, [
+    { op: "add", path: "/nested/flag", value: true },
+    { op: "replace", path: "/nested/list/1", value: "z" },
+    { op: "remove", path: "/a" },
+  ]);
+  assert.deepEqual(original, { a: 1, nested: { list: ["x", "y"] } });
+  assert.deepEqual(patched, { nested: { list: ["x", "z"], flag: true } });
+
+  assert.throws(
+    () => applyJsonPatch({}, [{ op: "add", path: "/__proto__/polluted", value: true }]),
+    /Unsafe JSON patch path/,
+  );
+  assert.throws(
+    () => applyJsonPatch({}, [{ op: "add", path: "/constructor/prototype/x", value: 1 }]),
+    /Unsafe JSON patch path/,
+  );
+  assert.throws(
+    () => parseAgUiEvent({ event: "message", data: '{"type":"UNKNOWN_EVENT"}' }),
+    /Unsupported AG-UI event type/,
+  );
 });

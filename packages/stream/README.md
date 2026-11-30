@@ -55,3 +55,26 @@ UiTaskLog pins its bounded reading window when following is paused, even if new 
 The workshop and package examples use examples/shared/demo-stream.ts, a browser-only simulated transport injected through the optional fetcher property of openSse/createTaskLogSession. No network request, source inspection or background job is performed. Normal, disconnect, failure, replay and cancellation states are design fixtures. Closing the view disposes all fixture timers. Static hosting works without a service.
 
 The default fetcher is the real Fetch API. Production consumers supply their own endpoints and business payload validation. Framing is tested against actual streamed HTTP bytes in tests/stream.test.mjs; online UI simulations do not prove production integration. Reference: [WHATWG SSE](https://html.spec.whatwg.org/multipage/server-sent-events.html).
+
+## Optional AG-UI event adapter
+
+`@ai-design-system/stream` includes a zero-dependency adapter aligned with the core event taxonomy of `ag-ui-protocol/ag-ui` (`RUN_STARTED`, `RUN_FINISHED`, `RUN_ERROR`, `STEP_STARTED`, `STEP_FINISHED`, `TEXT_MESSAGE_*`, `TOOL_CALL_*`, `STATE_SNAPSHOT`, `STATE_DELTA`, `ACTIVITY_SNAPSHOT`, `RAW`, `CUSTOM`).
+
+```ts
+import { createAgUiSession } from '@ai-design-system/stream'
+
+const session = createAgUiSession({
+  url: '/api/agent/run',
+  headers: () => ({ Authorization: `Bearer ${currentToken()}` }),
+  onChange: (snapshot) => render(snapshot),
+})
+
+await session.run({
+  threadId,
+  messages: [{ id: 'u1', role: 'user', content: 'Summarize status' }],
+})
+```
+
+- `openAgUiStream(url, options)` / `parseAgUiEvent(sseEvent)` parse and validate AG-UI JSON frames on top of `openSse`.
+- `applyJsonPatch(state, operations)` handles safe RFC 6902 `add` / `replace` / `remove` deltas on deep clones and rejects prototype-polluting pointer segments.
+- `createAgUiSession` separates transport `connection` from run `status`, never retries a `POST` run automatically, and marks premature EOF without `RUN_FINISHED` or `RUN_ERROR` as `status: "unknown"` with `connection: "disconnected"`. Thread persistence and cancellation remain server-owned.

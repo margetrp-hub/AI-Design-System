@@ -60,6 +60,14 @@ UiWordSwitch 和 UiFoldedNote 分别吸收文字切换、纸张折角与渐进�
 
 这些学习材料用于现有资产的改进，未按视频新增完整案例。视频画面留在私有学习区，公开仓库只保留来源与综合结论。
 
+## 2026-12-01 协议、工具链与迁移配方吸收
+
+| 来源 | 吸收内容与落位 | 使用边界 |
+| --- | --- | --- |
+| [`ag-ui-protocol/ag-ui`](https://github.com/ag-ui-protocol/ag-ui) | 在 `@ai-design-system/stream` 新增零依赖模块 `packages/stream/ag-ui.js`，导出 `AG_UI_EVENT_TYPES`、`parseAgUiEvent`、`openAgUiStream`、防原型污染的 `applyJsonPatch` 与 `createAgUiSession` | 严格区分传输 `connection` 与运行 `status`，缺 `RUN_FINISHED` / `RUN_ERROR` 的提前 EOF 标为 `unknown`，不自动重试 `POST`；线程持久化与取消权仍在服务端 |
+| [`Seokwoooo/lucian-uxui`](https://github.com/Seokwoooo/lucian-uxui)（MIT） | 吸收其“按组件编号/名称直达 + 锁定交互结构并自动继承宿主主题色”的迁移工作流，在 `scripts/ui.mjs` 实现 `prompt` 子命令（含 `--raw`） | 后台管理端优先使用本库自有组件；独立营销/展示区块按需使用外部控件时须保留 MIT 单行归属注释并映射回宿主语义 token，不引入两套并存设计体系 |
+| [`GoogleChrome/modern-web-guidance`](https://github.com/GoogleChrome/modern-web-guidance) | 作为配套前端现代 Web 平台底座规范使用，引导优先采用原生 HTML/CSS/浏览器能力 | 保持独立技能配合使用，不硬编码进组件包运行时 |
+
 ## 完整页面案例
 
 完整案例是另一类资产：`UiDesignCase` 根据 awesome-design-md 固定修订中 Apple、Vercel、IBM、Stripe、Spotify、Notion、Linear、Figma、Airbnb、Shopify、Claude、Supabase、NVIDIA、Nike、Miro、Slack 的分析，独立实现产品画廊、部署、资源表、商业叙事、媒体、文档、看板、画布等16个页面。营销关系被转译到对应任务，不宣称还原品牌真实产品；Notion等文档场景尤其是本库的任务化演绎。每项保留参考链接与接入代码。
