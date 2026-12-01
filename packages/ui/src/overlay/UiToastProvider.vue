@@ -8,7 +8,7 @@ import {
   ToastClose,
   ToastViewport,
 } from "reka-ui";
-import { themeAttrs, useUiTheme } from "../core/theme";
+import { portalThemeProps, useUiTheme } from "../core/theme";
 import { toastKey, type ToastOptions, type ToastApi } from "../core/toast";
 withDefaults(defineProps<{ duration?: number; label?: string }>(), {
   duration: 5000,
@@ -39,7 +39,7 @@ defineExpose(api);
       :notify="api.notify"
       :dismiss="api.dismiss"
       :clear="api.clear" /><Teleport to="body"
-      ><div class="ui-theme ui-portal" v-bind="themeAttrs(theme)">
+      ><div v-bind="portalThemeProps(theme, 'ui-portal')">
         <ToastRoot
           v-for="item in items"
           :key="item.id"

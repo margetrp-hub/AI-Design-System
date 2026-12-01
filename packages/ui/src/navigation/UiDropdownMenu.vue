@@ -8,7 +8,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuLabel,
 } from "reka-ui";
-import { themeAttrs, useUiTheme } from "../core/theme";
+import { portalThemeProps, useUiTheme } from "../core/theme";
 import type { UiMenuItem } from "../core/types";
 defineProps<{ items: ReadonlyArray<UiMenuItem>; label?: string }>();
 const emit = defineEmits<{ select: [id: string] }>();
@@ -19,8 +19,7 @@ const theme = useUiTheme();
     ><DropdownMenuTrigger as-child><slot /></DropdownMenuTrigger
     ><DropdownMenuPortal
       ><DropdownMenuContent
-        class="ui-theme ui-menu"
-        v-bind="themeAttrs(theme)"
+        v-bind="portalThemeProps(theme, 'ui-menu')"
         :side-offset="6"
         :collision-padding="12"
         align="end"

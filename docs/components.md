@@ -1,6 +1,6 @@
-# AI Design System 组件接口 · 0.7
+# AI Design System 组件接口 · 0.8
 
-Vue 入口 `@ai-design-system/ui`（支持 `/core`、`/ai`、`/effects`、`/studio` 子路径），React 入口 `@ai-design-system/react`（支持 `/core`、`/ai`、`/effects` 子路径），共用 `@ai-design-system/styles` 的五层样式（`core.css / languages.css / effects.css / ai.css / studio.css` 或全量 `style.css`）。当前 68 个 Vue、32 个 React 生产组件导出；API 表和可操作示例见[在线工坊](https://margetrp-hub.github.io/AI-Design-System/)。源码维护在 `packages/ui/src/<domain>/` 与 `packages/react/src/`，16 个完整案例页面归属工坊 `apps/catalog/src/cases/`。React 已补齐表单/选择/页签/弹层抽屉/数据表格，其余 Vue 专有布局与空间组件仍以 `registry/manifest.json` 为准。
+Vue 入口 `@ai-design-system/ui`（支持 `/core`、`/ai`、`/effects`、`/studio` 子路径），React 入口 `@ai-design-system/react`（支持 `/core`、`/ai`、`/effects` 子路径），共用 `@ai-design-system/styles` 的五层样式（`core.css / languages.css / effects.css / ai.css / studio.css` 或全量 `style.css`）。当前 69 个 Vue、38 个 React 生产组件导出；API 表和可操作示例见[在线工坊](https://margetrp-hub.github.io/AI-Design-System/)。源码维护在 `packages/ui/src/<domain>/` 与 `packages/react/src/`，16 个完整案例页面归属工坊 `apps/catalog/src/cases/`。React 已补齐基础表单/数值步进/设置分组/摘要/选择/页签/Tooltip·Popover·Popconfirm/弹窗抽屉/数据表格，其余 Vue 专有布局与空间组件仍以 `registry/manifest.json` 为准。
 
 ## 0.6 数值、选择与摘要
 
@@ -49,7 +49,7 @@ conversation 的默认桌面高度为680px，可在布局元素覆盖 `--ui-layo
 
 | 导出 | 关键接口 | 行为 |
 | --- | --- | --- |
-| UiButton | variant: primary / secondary / ghost / danger；size: sm / md；loading；disabled | 默认 type=button；加载防重复 |
+| UiButton | variant: primary / secondary / outline / ghost / danger / link；size: sm / md / lg / icon*；loading；block；holdDuration；@holdConfirm | 默认 type=button；加载防重复；block 支持长译文自动换行；holdDuration 支持可取消长按确认 |
 | UiInput | v-model: string；label；hint；error；required | 原生 input 属性透传，关联标签与错误 |
 | UiTextarea | 同上；rows | 原生多行输入、保留调整高度能力 |
 | UiField | label；hint；error；required；slot {id, describedby, invalid} | 复用字段外壳，宿主将 slot 属性传入自定义控件 |
@@ -78,6 +78,7 @@ conversation 的默认桌面高度为680px，可在布局元素覆盖 `--ui-layo
 | --- | --- | --- |
 | UiTooltip | text；side；delay；默认 slot 为触发器 | hover / focus 说明，非交互内容 |
 | UiPopover | v-model:open；label；side；align；trigger / default / close slots | 交互弹出层，碰撞、主题继承；default slot 提供 close() |
+| UiPopconfirm | v-model:open；title；description；tone；confirmLabel；cancelLabel；loading；@confirm / @cancel | 贴近触发点的二次确认气泡（`role="alertdialog"`），减少视线跳转；复杂编辑改用 UiDialog |
 | UiDialog | v-model:open；title；description；preventClose；returnFocus；@closeRequest | 草稿保护，焦点约束与返回；trigger / footer slots |
 | UiDrawer | 同 Dialog；side: right / bottom | 复用 Dialog 生命周期；不是拖拽手势式移动端 sheet |
 | UiBadge | tone: neutral / accent / info / success / warning / danger；color?: CategoryColor | color 用于分类；非 neutral 的 tone 优先，必须提供文字 |

@@ -60,8 +60,9 @@ export function getNativeTokens(
   options?: TokenOptions & { scale?: number; reducedMotion?: boolean },
 ): {
   colors: Record<string, string>;
-  radii: { control: number; panel: number };
+  radii: { control: number; panel: number; inner: number };
   spacing: number[];
+  iconSizes: { sm: number; md: number; lg: number; xl: number };
   typography: { body: number; caption: number; title: number };
   sizes: { controlMinHeight: number; rowMinHeight: number; inset: number };
   motionMs: { fast: number; normal: number; enter: number };

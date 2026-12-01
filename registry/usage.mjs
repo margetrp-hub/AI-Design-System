@@ -16,12 +16,12 @@ export const usage = Object.fromEntries(
     [
       "UiMotionSurface",
       "指针倾斜、磁吸与进入视野显现",
-      "motion tilt magnetic reveal 磁吸 倾斜 动效",
+      "motion tilt magnetic reveal 磁吸 倾斜 动效 3d-tilt magnetic-button hover-lift scroll-reveal",
     ],
     [
       "UiTextScramble",
       "短文字解码动效与减少动态支持",
-      "text scramble 文字 解码 动效",
+      "text scramble 文字 解码 动效 text-scramble",
     ],
     [
       "UiStudioAvatar",
@@ -49,7 +49,7 @@ export const usage = Object.fromEntries(
       "主题作用域：视觉语言、明暗、配色和字体",
       "theme 主题 风格 配色 字体 暗色",
     ],
-    ["UiButton", "执行动作、提交与禁用", "button 按钮 保存 提交 loading"],
+    ["UiButton", "执行动作、提交、长按确认与多语言自适应", "button 按钮 保存 提交 loading hold-to-confirm 长按确认 i18n"],
     ["UiInput", "带标签的单行输入", "input 输入 表单 设置"],
     ["UiTextarea", "多行文本输入", "textarea 输入 长文本 描述"],
     ["UiSelect", "有限选项的原生下拉选择", "select 选择 下拉 表单"],
@@ -71,6 +71,11 @@ export const usage = Object.fromEntries(
     ["UiTooltip", "非交互的简短说明", "tooltip 提示"],
     ["UiPopover", "带交互的轻浮层", "popover 浮层 选择"],
     [
+      "UiPopconfirm",
+      "贴近触发点的轻量操作二次确认气泡",
+      "popconfirm 气泡确认 就近确认 删除确认 二次确认 浮层",
+    ],
+    [
       "UiDialog",
       "聚焦任务弹窗、草稿保护与焦点返回",
       "dialog 弹窗 对话框 编辑 焦点",
@@ -80,7 +85,7 @@ export const usage = Object.fromEntries(
     ["UiBadge", "分类和语义状态标签", "badge 标签 状态 分类"],
     ["UiAlert", "持续展示错误、提示与恢复动作", "alert 提示 错误 重试"],
     ["UiToastProvider", "短消息通知的作用域", "toast 通知 成功 错误"],
-    ["UiSkeleton", "加载占位，不代表业务进度", "skeleton 骨架屏 占位 等待"],
+    ["UiSkeleton", "加载占位，不代表业务进度", "skeleton 骨架屏 占位 等待 shimmer 流光骨架"],
     ["UiProgress", "已知进度或未知时长", "progress 进度 等待 加载"],
     ["UiAvatar", "头像与姓名回退", "avatar 头像"],
     ["UiEmptyState", "空结果与下一步动作", "empty 空状态 空结果"],
@@ -112,9 +117,9 @@ export const usage = Object.fromEntries(
       "内容表面、透明材质与装饰",
       "surface 卡片 表面 玻璃 glass 装饰",
     ],
-    ["UiTextReveal", "文字逐字、逐词或逐行显现", "text 文字 动画 显现"],
-    ["UiNumberTicker", "可中断的数字变化", "number 数字 动画"],
-    ["UiSpotlight", "指针与焦点光斑", "spotlight 光斑 动效"],
+    ["UiTextReveal", "文字逐字、逐词或逐行显现", "text 文字 动画 显现 typewriter 打字机 stagger"],
+    ["UiNumberTicker", "可中断的数字变化", "number 数字 动画 countup 数字递增"],
+    ["UiSpotlight", "指针与焦点光斑", "spotlight 光斑 动效 聚光灯"],
     ["UiMarquee", "可播放、暂停的流动内容", "marquee 跑马灯 流动 动画"],
     [
       "UiAsyncState",
@@ -136,7 +141,7 @@ export const usage = Object.fromEntries(
       "响应式左右分屏或全幅背景中央表单入口",
       "auth login 登录 管理员 注册 兑换 分屏 居中 split centered",
     ],
-    ["UiGlowBorder", "可暂停的流光边框", "glow 流光 边框 动效"],
+    ["UiGlowBorder", "可暂停的流光边框", "glow 流光 边框 动效 border-beam 边缘流光"],
     [
       "UiSignalOrbit",
       "轨道关系展示与固定位置的选择操作",
@@ -194,6 +199,10 @@ export const limits = {
     UiAiComposer: [
       "不连接模型，不自动清空草稿；submit/stop由宿主拥有，SSE示例使用真实流但固定演示内容。",
     ],
+    UiPopover: ["贴近触发点的交互浮层；点击外部或 Escape 返回焦点。"],
+    UiPopconfirm: [
+      "贴近触发点的轻量操作二次确认；复杂编辑或不可逆多步确认改用 UiDialog。",
+    ],
     UiBackdrop: ["WebGL失败保留CSS背景；通过组件暴露的retry重建。"],
   },
   react: {
@@ -202,8 +211,11 @@ export const limits = {
       "字体资源由宿主按需导入。body portal可通过useUiThemeAttributes()或UiDialog/UiDrawer自动传播主题属性。",
     ],
     UiButton: [
-      "无loading属性；宿主设置disabled/aria-busy和等待文字。",
-      '原生button默认提交行为仍存在；非提交按钮明确type="button"。',
+      "支持 loading、block 多语言折行与 holdDuration 长按确认，默认透传原生属性。",
+      'asChild 为 true 时保持单一子节点透传；非提交按钮明确 type="button"。',
+    ],
+    UiPopconfirm: [
+      "贴近触发点的轻量操作二次确认气泡，支持 Escape 与点击外部关闭并归还焦点。",
     ],
     UiInput: [
       "支持可选label/hint/error与onValueChange，也兼容原生input受控与非受控用法。",

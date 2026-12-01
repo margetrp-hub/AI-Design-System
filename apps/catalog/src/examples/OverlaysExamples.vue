@@ -4,6 +4,7 @@ import {
   UiTooltip,
   UiButton,
   UiPopover,
+  UiPopconfirm,
   UiSwitch,
   UiSelect,
   UiDrawer,
@@ -29,6 +30,7 @@ import {
 const drawerOpen = ref(false);
 const sheetOpen = ref(false);
 const popoverOpen = ref(false);
+const popconfirmResult = ref("");
 </script>
 
 <template>
@@ -62,6 +64,31 @@ const popoverOpen = ref(false);
         </UiPopover>
       </div>
       <p class="muted small">交互浮层可以聚焦、关闭并回到触发点。</p>
+    </DemoCard>
+    <DemoCard
+      title="就近气泡确认"
+      names="UiPopconfirm"
+      :code="`<UiPopconfirm title=&quot;移除成员访客权限？&quot;\n  description=&quot;撤销后对方将无法查看当前共享工作区。&quot;\n  confirm-label=&quot;移除权限&quot;\n  @confirm=&quot;removeMember&quot;>\n  <template #trigger><UiButton variant=&quot;danger&quot;>移除协作者</UiButton></template>\n</UiPopconfirm>`"
+    >
+      <div class="ui-actions">
+        <UiPopconfirm
+          title="移除成员访客权限？"
+          description="撤销后对方将无法查看当前共享工作区。"
+          confirm-label="移除权限"
+          @confirm="popconfirmResult = '已就近确认移除协作者权限。'"
+          @cancel="popconfirmResult = '已取消移除。'"
+        >
+          <template #trigger>
+            <UiButton variant="danger">移除协作者</UiButton>
+          </template>
+        </UiPopconfirm>
+      </div>
+      <p class="muted small">
+        低频破坏性微操作在按钮旁就近确认，不抢走全屏上下文。
+      </p>
+      <p v-if="popconfirmResult" class="demo-result" role="status">
+        {{ popconfirmResult }}
+      </p>
     </DemoCard>
     <DemoCard
       title="短编辑与草稿保护"

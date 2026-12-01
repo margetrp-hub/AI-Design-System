@@ -8,11 +8,11 @@ function fail(state, message, detail, code = 2) {
   output({ state, message, ...detail });
   process.exit(code);
 }
-const allowed = ["find", "show", "list", "prompt", "doctor"];
+const allowed = ["find", "show", "list", "prompt", "install", "doctor"];
 if (!allowed.includes(command))
   fail(
     "invalid",
-    "Usage: npm run ui -- <find|show|list|prompt> --framework <vue|react> [--layer <core|ai|effects|studio>] [--raw] [query]; npm run ui -- doctor",
+    "Usage: npm run ui -- <find|show|list|prompt|install> --framework <vue|react> [--layer <core|ai|effects|studio>] [--dir vendor] [--raw] [query]; npm run ui -- doctor",
   );
 if (!existsSync(manifestPath))
   fail("stale", "Missing registry. Run npm run build:registry.", undefined, 4);
@@ -59,13 +59,69 @@ if (!["vue", "react"].includes(framework))
 const rawAt = args.indexOf("--raw"),
   raw = rawAt >= 0;
 if (rawAt >= 0) args.splice(rawAt, 1);
-if (raw && command !== "prompt")
-  fail("invalid", "--raw is only supported with prompt");
+if (raw && !["prompt", "install"].includes(command))
+  fail("invalid", "--raw is only supported with prompt or install");
+const dirAt = args.indexOf("--dir"),
+  dirArg = dirAt < 0 ? "vendor" : args[dirAt + 1];
+if (dirAt >= 0) args.splice(dirAt, 2);
+if (dirAt >= 0 && command !== "install")
+  fail("invalid", "--dir is only supported with install");
+if (!dirArg || dirArg.startsWith("--"))
+  fail("invalid", "--dir requires a directory path");
 if (args.some((x) => x.startsWith("--"))) fail("invalid", "Unknown argument");
 const query = args.join(" ").trim(),
   items = manifest.items.filter(
     (x) => x.framework === framework && (!layer || x.layer === layer),
   );
+if (command === "install") {
+  if (query) fail("invalid", "install takes no query");
+  const pkgMeta = manifest.packages[framework];
+  const version = pkgMeta.version;
+  const cleanDir = dirArg.replaceAll("\\", "/").replace(/\/+$/, "") || ".";
+  const prefix = cleanDir === "." ? "./" : `${cleanDir}/`;
+  const names = ["tokens", "styles", "effects", "stream", framework === "vue" ? "ui" : "react"];
+  const tarballs = names.map((name) => `ai-design-system-${name}-${version}.tgz`);
+  const pnpmOverrides = Object.fromEntries(
+    names.map((name, idx) => [`@ai-design-system/${name}`, `file:${prefix}${tarballs[idx]}`]),
+  );
+  const pkgPrefix = pkgMeta.name;
+  const styleImports = {
+    standard: [
+      `${pkgPrefix}/tokens.css`,
+      `${pkgPrefix}/core.css`,
+      `${pkgPrefix}/languages.css`,
+    ],
+    layered: `${pkgPrefix}/layered.css`,
+  };
+  const npmCommand = `npm install ${tarballs.map((f) => `${prefix}${f}`).join(" ")}`;
+  const promptText = [
+    `# AI-Design-System 离线包安装配方（${framework} v${version}）`,
+    `- tarballs 目录：\`${cleanDir}\``,
+    `- npm 一键安装：\`${npmCommand}\``,
+    `- pnpm 必填配置（避免解析远程 npm 404，需同时写入 \`dependencies\` 与 \`pnpm.overrides\`）：`,
+    "```json",
+    JSON.stringify({ dependencies: pnpmOverrides, pnpm: { overrides: pnpmOverrides } }, null, 2),
+    "```",
+    `- 样式导入：`,
+    `  - 标准顺序：${styleImports.standard.map((s) => `\`${s}\``).join(" → ")}`,
+    `  - Tailwind CSS v4 推荐单行入口（置于 \`@import "tailwindcss";\` 之后）：\`@import "${styleImports.layered}";\``,
+    `  - 说明：\`html.ui-theme\` 不覆写根元素 \`1rem\`，Portal 在无 \`<UiTheme>\` 包裹时会自动继承 \`<html>\` 暗黑/配色属性。`,
+  ].join("\n");
+  if (raw) console.log(promptText);
+  else
+    output({
+      state: "matched",
+      framework,
+      package: pkgMeta,
+      dir: cleanDir,
+      tarballs,
+      npmCommand,
+      pnpmOverrides,
+      styleImports,
+      prompt: promptText,
+    });
+  process.exit(0);
+}
 if (command === "list") {
   if (query) fail("invalid", "list takes no query");
   output({
@@ -102,7 +158,9 @@ if (command === "show" || command === "prompt") {
     output({ state: "matched", package: manifest.packages[framework], item });
     process.exit(0);
   }
+  const pkgPrefix = framework === "vue" ? "@ai-design-system/ui" : "@ai-design-system/react";
   const styleImports = [
+    "@ai-design-system/tokens/tokens.css",
     "@ai-design-system/styles/core.css",
     "@ai-design-system/styles/languages.css",
   ];
@@ -154,9 +212,9 @@ if (command === "show" || command === "prompt") {
   }
   lines.push(
     `- 迁移与主题自适应约束：`,
-    `  1. 复用宿主当前已选的 visual language 与语义 CSS tokens，禁止硬编码颜色、圆角或覆盖基础字号体系。`,
-    `  2. 必须完整接入目标页面的真实状态机：empty / pending / error / recovery，禁止用定时器模拟业务终态。`,
-    `  3. 保持键盘导航、可见焦点环与 \`prefers-reduced-motion\` 降级可用。`,
+    `  1. 先探测宿主现有框架、样式入口与 UiTheme 配置，复用宿主已选 visual language 与语义 CSS tokens，按前景/背景及状态角色检查对比度，禁止硬编码颜色、圆角或覆盖基础字号；若宿主使用 Tailwind CSS v4，可直接导入 \`${pkgPrefix}/layered.css\` 保留 utilities 优先级，挂在 \`html.ui-theme\` 时不会篡改 \`1rem\`。`,
+    `  2. 遵循固定图标容器档位（16/24/32/40px）、4/8px 间距网格、同心圆角（max(0px, outerRadius - padding)）与行内图标对齐首行文字中心。`,
+    `  3. 多语言长译文采用按钮自适应增宽、操作栏折行或 block 按钮增高，禁止缩小字号硬塞；完整接入 empty / pending / error / recovery 状态机并保持键盘导航与 prefers-reduced-motion 可用。`,
   );
   const prompt = lines.join("\n");
   if (raw) console.log(prompt);

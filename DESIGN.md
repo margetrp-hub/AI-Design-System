@@ -1,6 +1,6 @@
 # AI Design System · 设计契约
 
-版本：0.7.0，2026-11-29。设计值以 [tokens.json](packages/tokens/tokens.json) 为唯一事实源；组件接口以 [components.md](docs/components.md) 与 [registry/manifest.json](registry/manifest.json) 为准。支持自由组合的完整视觉语言，颜色变化或几个圆角参数不等于新风格。核心样式拆分为 `core / languages / effects / ai / studio` 五层，字体包由宿主按需单独安装，16 个完整案例归属工坊演示。实际支持平台及验证见 [verification.md](docs/verification.md)。
+版本：0.8.0，2026-12-01。设计值以 [tokens.json](packages/tokens/tokens.json) 为唯一事实源；组件接口以 [components.md](docs/components.md) 与 [registry/manifest.json](registry/manifest.json) 为准。支持自由组合的完整视觉语言，颜色变化或几个圆角参数不等于新风格。核心样式拆分为 `core / languages / effects / ai / studio` 五层，字体包由宿主按需单独安装，16 个完整案例归属工坊演示。实际支持平台及验证见 [verification.md](docs/verification.md)。
 
 ## 完整视觉语言与独立搭配
 

@@ -103,8 +103,8 @@ export const groups = [
     label: "浮层与面板",
     title: "浮层与面板",
     description: "从轻量说明到集中编辑，焦点、关闭和上下文一起处理。",
-    short: "提示、弹出层、对话框与抽屉",
-    count: 4,
+    short: "提示、弹出层、气泡确认与抽屉",
+    count: 5,
   },
   {
     id: "feedback",
@@ -266,8 +266,8 @@ export const components = [
   {
     name: "UiButton",
     group: "forms",
-    api: "variant / size / loading / disabled",
-    detail: "原生动作；默认 button，加载时防止重复触发",
+    api: "variant / size / loading / block / holdDuration / @hold-confirm",
+    detail: "原生动作、多语言自适应与可取消长按确认，默认 button 防误交",
   },
   {
     name: "UiInput",
@@ -364,6 +364,12 @@ export const components = [
     group: "overlays",
     api: "v-model:open / label / trigger slot",
     detail: "交互浮层、主题继承、Escape 与触发点恢复",
+  },
+  {
+    name: "UiPopconfirm",
+    group: "overlays",
+    api: "v-model:open / title / tone / confirmLabel / @confirm / @cancel",
+    detail: "贴近触发点的二次确认气泡，避免视线跳到屏幕中央",
   },
   {
     name: "UiDialog",

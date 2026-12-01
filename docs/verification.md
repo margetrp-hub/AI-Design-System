@@ -1,6 +1,20 @@
 # Verification
 
-## Release · 0.7.0 · 2026-11-29 (local-only, unpushed)
+## Release · 0.8.0 · 2026-12-01
+
+Absorbed and code-converged all 23 user-shared Douyin UI/UX & AI-design references (22 unique entries + 1 duplicate short link `hv67X-x3hv8`), closing structural geometry, motion easing, cross-framework feedback parity, and host-adaptation rules across tokens, styles, Vue/React packages, registry, CLI, and docs.
+
+| Area | Change & Result |
+| --- | --- |
+| Package & token geometry | Unified root and all 6 workspace packages (`tokens`, `styles`, `effects`, `stream`, `ui`, `react`) at `0.8.0`; added fixed icon container steps `16/24/32/40px` (`--ui-icon-sm/md/lg/xl`, `getNativeTokens().iconSizes`), completed `4/8px` spacing grid (`space-5: 20px`, `space-10: 40px`), added concentric radius derivation (`--ui-inner-radius`, `radii.inner`, `.ui-concentric`, `.ui-panel-inset`), first-line icon vertical alignment helpers (`.ui-media-list`, `.ui-media-row`), and 5 semantic motion easing curves (`ease-in`, `ease-out`, `ease-in-out`, `ease-spring`, `linear`). |
+| Vue & React components (107 exports) | Expanded Vue exports from 68 to **69** and React exports from 32 to **38**: added cross-framework `UiPopconfirm` (completing `Tooltip -> Toast -> Alert -> Popconfirm -> Dialog/Drawer`); added `block` (multi-line height-adaptive wrapping) and cancellable `holdDuration` / `holdConfirm` progress bar to both Vue & React `UiButton` (plus React `loading` parity); added `UiMetadataList`, `UiNumberInput`, `UiSettingsSection`, `UiTooltip`, and `UiPopover` to `@ai-design-system/react`. |
+| Registry, CLI, Skill & Docs | Expanded `registry/usage.mjs` search tags with 16 motion keywords and `popconfirm`; updated `scripts/ui.mjs prompt` with `tokens.css` + `layered.css` guidance and added `npm run ui -- install` to generate `pnpm.overrides` offline tarball configs; auto-cleaned prior tarballs in `pack:*`; updated `InstallGuide.vue`, `DesignComposer.vue`, `docs/integration.md`, `skills/ai-design-system/references/integration.md`, and `packages/tokens/README.md`; recorded all 23 references in `docs/design-absorption.md`. |
+| Consumer hardening & CSS layering | Scoped root font-size via `.ui-theme:not(:root), :where(:root.ui-theme) body` so global `html.ui-theme` preserves host `1rem`; lowered `core.css` reset selectors to `:where(.ui-theme)` and colocated `data-tone="info"` rules; added `./tokens.css` and Tailwind CSS v4 `./layered.css` exports across `@ai-design-system/{styles,ui,react}`; unified Vue 7-portal (`portalThemeProps`) and React 4-portal (`useUiPortalThemeProps`) global `html.ui-theme` inheritance without reverting dark/palette mode; expanded React `UiThemeOptions`/`themeAttributes` (`material`, `glassVariant`, `transparency`, `decoration`, `buttonFeel`), defaulted React `UiButton` `type="button"`, added scroll/resize repositioning on `UiTooltip`/`UiPopover`/`UiPopconfirm`, and added `className` forwarding to React AI components. |
+| Source & Node checks | `npm run build:registry`, `npm run check` (`build:tokens`, `typecheck`, **26 / 26** Node unit tests, catalog Vite build + 8 font OFL notices, `build:react`, `build:examples`, `build-registry --check`), and `npm run ui -- doctor` (`state: "ready"`, `components: 107`) / `ui install` all passed. |
+| Browser regression | `npm run test:browser` passed **43 / 43** (Chromium / Edge), covering the new `UiPopconfirm` + `UiButton` hold-duration journey, updated `InstallGuide.vue`, and `tests/composition.spec.ts` CDP initialization (`prefers-reduced-transparency: no-preference`). |
+| Independent package check | `npm run check:packages` packed all 6 `0.8.0` tarballs to `dist/packs/` (`"state": "verified"`), verified isolated `.consumer-check` installation, byte-for-byte source parity, and Vue/React consumer typechecks + production builds (0 `.tgz` files at repo root; prior `0.7.0` tarballs cleaned from `dist/packs/`). |
+
+## Release · 0.7.0 · 2026-11-29 (pushed to origin/main)
 
 Converged the repository into layered, consumer-ready packages and cleaned up legacy local clutter across `packages/*`, `apps/catalog`, `scripts/*`, and docs.
 

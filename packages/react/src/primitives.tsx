@@ -2,19 +2,33 @@
 import {
   createContext,
   useContext,
+  useEffect,
+  useRef,
+  useState,
   forwardRef,
   type ComponentPropsWithoutRef,
   type CSSProperties,
   type ReactNode,
 } from "react";
 import { Slot } from "@radix-ui/react-slot";
-import type { CategoryColor, TokenOptions } from "@ai-design-system/tokens";
+import type {
+  ButtonFeel,
+  CategoryColor,
+  Decoration,
+  Material,
+  TokenOptions,
+} from "@ai-design-system/tokens";
 
 export interface UiThemeOptions extends TokenOptions {
   scale?: number;
+  material?: Material;
+  glassVariant?: "clear" | "regular";
+  transparency?: number;
+  decoration?: Decoration;
+  buttonFeel?: ButtonFeel;
 }
 
-const ThemeContext = createContext<UiThemeOptions>({});
+const ThemeContext = createContext<UiThemeOptions | null>(null);
 export const classes = (...values: (string | undefined | false)[]) =>
   values.filter(Boolean).join(" ");
 
@@ -27,16 +41,40 @@ export function themeAttributes(theme: UiThemeOptions = {}) {
     "data-ui-design": theme.design,
     "data-ui-font": theme.font ?? "geist",
     "data-ui-heading-font": theme.headingFont ?? "geist",
+    "data-ui-material": theme.material ?? "solid",
+    "data-ui-glass": theme.glassVariant ?? "regular",
+    "data-ui-decoration": theme.decoration ?? "none",
+    "data-ui-button-feel": theme.buttonFeel ?? "standard",
     "data-ui-motion": theme.motion ?? "standard",
-    "data-ui-material": "solid",
     style: {
       "--ui-font-scale": Math.max(1, Math.min(1.2, theme.scale ?? 1)),
+      "--ui-glass-tint": `${100 - Math.max(0, Math.min(100, theme.transparency ?? 72))}%`,
     } as CSSProperties,
   };
 }
 
 export function useUiThemeAttributes() {
-  return themeAttributes(useContext(ThemeContext));
+  return themeAttributes(useContext(ThemeContext) ?? {});
+}
+
+export function useUiPortalThemeProps(extraClass = "ui-portal") {
+  const ctx = useContext(ThemeContext);
+  if (ctx) {
+    return {
+      className: classes("ui-theme", extraClass),
+      ...themeAttributes(ctx),
+    };
+  }
+  if (
+    typeof document !== "undefined" &&
+    document.documentElement.classList.contains("ui-theme")
+  ) {
+    return { className: extraClass };
+  }
+  return {
+    className: classes("ui-theme", extraClass),
+    ...themeAttributes(),
+  };
 }
 
 export function UiTheme({
@@ -67,6 +105,10 @@ export function UiTheme({
 export interface UiButtonProps extends ComponentPropsWithoutRef<"button"> {
   variant?: "primary" | "secondary" | "outline" | "ghost" | "danger" | "link";
   size?: "default" | "sm" | "lg" | "icon" | "icon-sm" | "icon-lg";
+  loading?: boolean;
+  block?: boolean;
+  holdDuration?: number;
+  onHoldConfirm?: () => void;
   asChild?: boolean;
 }
 
@@ -76,20 +118,140 @@ export const UiButton = forwardRef<HTMLButtonElement, UiButtonProps>(
       className,
       variant = "primary",
       size = "default",
+      loading = false,
+      disabled = false,
+      block = false,
+      holdDuration = 0,
+      onHoldConfirm,
       asChild = false,
+      type = "button",
+      children,
+      style,
+      onPointerDown,
+      onPointerUp,
+      onPointerLeave,
+      onPointerCancel,
+      onKeyDown,
+      onKeyUp,
+      onBlur,
       ...props
     },
     ref,
   ) {
-    const Component = asChild ? Slot : "button";
+    const [holdProgress, setHoldProgress] = useState(0);
+    const rafRef = useRef<number | null>(null);
+    const startTimeRef = useRef(0);
+    const confirmRef = useRef(onHoldConfirm);
+    confirmRef.current = onHoldConfirm;
+
+    function cancelHold() {
+      if (rafRef.current !== null) {
+        cancelAnimationFrame(rafRef.current);
+        rafRef.current = null;
+      }
+      setHoldProgress(0);
+    }
+
+    function tickHold(now: number) {
+      if (!holdDuration || holdDuration <= 0) {
+        cancelHold();
+        return;
+      }
+      const ratio = Math.min(1, (now - startTimeRef.current) / holdDuration);
+      setHoldProgress(ratio);
+      if (ratio >= 1) {
+        rafRef.current = null;
+        setHoldProgress(0);
+        confirmRef.current?.();
+        return;
+      }
+      rafRef.current = requestAnimationFrame(tickHold);
+    }
+
+    function startHold() {
+      if (!holdDuration || holdDuration <= 0 || disabled || loading) return;
+      if (rafRef.current !== null) return;
+      startTimeRef.current = performance.now();
+      setHoldProgress(0);
+      rafRef.current = requestAnimationFrame(tickHold);
+    }
+
+    useEffect(() => cancelHold, []);
+
+    if (asChild) {
+      return (
+        <Slot
+          {...props}
+          ref={ref}
+          className={classes("ui-button", className)}
+          data-variant={variant}
+          data-size={size}
+          data-block={block || undefined}
+          style={style}
+        >
+          {children}
+        </Slot>
+      );
+    }
+
+    const isHold = Boolean(holdDuration && holdDuration > 0);
     return (
-      <Component
+      <button
         {...props}
         ref={ref}
+        type={type}
         className={classes("ui-button", className)}
         data-variant={variant}
         data-size={size}
-      />
+        data-block={block || undefined}
+        data-hold={isHold ? "true" : undefined}
+        disabled={disabled || loading}
+        aria-busy={loading || undefined}
+        style={
+          isHold
+            ? ({ ...style, "--ui-hold-progress": String(holdProgress) } as CSSProperties)
+            : style
+        }
+        onPointerDown={(event) => {
+          onPointerDown?.(event);
+          if (event.button === 0) startHold();
+        }}
+        onPointerUp={(event) => {
+          onPointerUp?.(event);
+          cancelHold();
+        }}
+        onPointerLeave={(event) => {
+          onPointerLeave?.(event);
+          cancelHold();
+        }}
+        onPointerCancel={(event) => {
+          onPointerCancel?.(event);
+          cancelHold();
+        }}
+        onKeyDown={(event) => {
+          onKeyDown?.(event);
+          if (event.key === "Escape") {
+            cancelHold();
+            return;
+          }
+          if (isHold && (event.key === " " || event.key === "Enter")) {
+            event.preventDefault();
+            if (!event.repeat) startHold();
+          }
+        }}
+        onKeyUp={(event) => {
+          onKeyUp?.(event);
+          if (event.key === " " || event.key === "Enter") cancelHold();
+        }}
+        onBlur={(event) => {
+          onBlur?.(event);
+          cancelHold();
+        }}
+      >
+        {isHold ? <span className="ui-button-hold-bar" aria-hidden="true" /> : null}
+        {loading ? <span className="ui-spinner" aria-hidden="true" /> : null}
+        {children}
+      </button>
     );
   },
 );
@@ -223,5 +385,48 @@ export function UiEmptyState({
       <p>{description}</p>
       {children}
     </div>
+  );
+}
+
+export interface MetadataItem {
+  id: string;
+  label: string;
+  value: string | number | null | undefined;
+}
+
+export interface UiMetadataListProps extends ComponentPropsWithoutRef<"dl"> {
+  items: ReadonlyArray<MetadataItem>;
+  label: string;
+  emptyText?: string;
+  renderValue?: (item: MetadataItem) => ReactNode;
+}
+
+export function UiMetadataList({
+  items,
+  label,
+  emptyText = "未提供",
+  renderValue,
+  className,
+  ...props
+}: UiMetadataListProps) {
+  return (
+    <dl
+      {...props}
+      className={classes("ui-metadata-list", className)}
+      aria-label={label}
+    >
+      {items.map((item) => (
+        <div key={item.id}>
+          <dt>{item.label}</dt>
+          <dd>
+            {renderValue
+              ? renderValue(item)
+              : item.value === null || item.value === undefined || item.value === ""
+                ? emptyText
+                : item.value}
+          </dd>
+        </div>
+      ))}
+    </dl>
   );
 }

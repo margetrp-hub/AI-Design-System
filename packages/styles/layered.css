@@ -1,0 +1,4 @@
+/* Tailwind CSS v4 / CSS Cascade Layers friendly entry: keeps utilities higher priority. */
+@import "@ai-design-system/tokens/tokens.css" layer(base);
+@import "./core.css" layer(components);
+@import "./languages.css" layer(components);

@@ -11,7 +11,7 @@ import {
   ComboboxItem,
   ComboboxItemIndicator,
 } from "reka-ui";
-import { themeAttrs, useUiTheme } from "../core/theme";
+import { portalThemeProps, useUiTheme } from "../core/theme";
 import type { UiOption } from "../core/types";
 import UiButton from "../primitives/UiButton.vue";
 const model = defineModel<string>({ default: "" });
@@ -88,8 +88,7 @@ function display(value: unknown) {
         ></ComboboxAnchor
       ><ComboboxPortal
         ><ComboboxContent
-          class="ui-theme ui-menu ui-combobox-menu"
-          v-bind="themeAttrs(theme)"
+          v-bind="portalThemeProps(theme, 'ui-menu ui-combobox-menu')"
           position="popper"
           :side-offset="6"
           :collision-padding="12"

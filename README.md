@@ -12,7 +12,7 @@
 
 | 资产 | 内容 |
 | --- | --- |
-| 基础组件 | 68 个 Vue、32 个 React 生产组件；表单、导航、弹层、数据表、反馈、AI 与终端日志（支持 `core / ai / effects / studio` 分层按需导入） |
+| 基础组件 | 69 个 Vue、38 个 React 生产组件；表单、导航、弹层（含 `UiPopconfirm` 气泡确认）、数据表、反馈、AI 与终端日志（支持 `core / ai / effects / studio` 分层按需导入） |
 | 完整视觉语言 | 静序、硬线、工造、流璃、书页、云塑、光域、墨界、格构、声场、织光、彩阶、素构 |
 | 自由组合 | 配色、字体、布局、材质、透明度、字号、密度、装饰与动效分别可选；导出组合 JSON |
 | 页面骨架 | 14 种 Vue 布局：后台、主从、工作台、阅读、分屏、设置、会话、看板、创作空间等 |
@@ -58,7 +58,7 @@ npm run dev
 
 ## 在自己的项目中使用
 
-运行 `npm run pack:ui`、`npm run pack:react` 或 `npm run pack:all`（产物统一输出至 `dist/packs/`），在消费方一次安装生成的 tokens、styles、effects、stream 和框架包五个 `0.7.0` tgz。推荐按分层导入组件与 CSS（`core` / `ai` / `effects` / `studio`），字体包按需由消费方自行安装。详见 [接入指南](docs/integration.md)。
+运行 `npm run pack:ui`、`npm run pack:react` 或 `npm run pack:all`（产物统一输出至 `dist/packs/`），在消费方一次安装生成的 tokens、styles、effects、stream 和框架包五个 `0.8.0` tgz。推荐按分层导入组件与 CSS（`core` / `ai` / `effects` / `studio`），字体包按需由消费方自行安装。详见 [接入指南](docs/integration.md)。
 
 ```vue
 <script setup lang="ts">
@@ -73,7 +73,7 @@ import '@ai-design-system/ui/languages.css'
 </template>
 ```
 
-React 使用 `@ai-design-system/react/core`（已覆盖表单、选择、页签、弹窗抽屉、数据表格及 `style.css`/`core.css`）。包可自行构建或从 [Releases](https://github.com/margetrp-hub/AI-Design-System/releases) 下载；目前未发布到 npm registry。类型和 API 以 [组件清单](registry/manifest.json) 为准，同名 Vue / React 组件不保证接口完全相同。
+React 使用 `@ai-design-system/react/core`（已覆盖表单、数值步进、设置分组、信息摘要、选择、页签、提示气泡/确认框、弹窗抽屉、数据表格及 `style.css`/`core.css`）。包可自行构建或从 [Releases](https://github.com/margetrp-hub/AI-Design-System/releases) 下载；目前未发布到 npm registry。类型和 API 以 [组件清单](registry/manifest.json) 为准，同名 Vue / React 组件不保证接口完全相同。
 
 ## 让 AI 直接使用
 

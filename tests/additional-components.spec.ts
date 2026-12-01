@@ -179,3 +179,39 @@ test("resizable keyboard, pointer and reset preserve content when stacked", asyn
     ),
   ).toBe(true);
 });
+
+test("UiPopconfirm confirms inline and UiButton requires full hold duration", async ({
+  page,
+}) => {
+  await nav(page, "浮层与面板");
+  const trigger = page.getByRole("button", { name: "移除协作者" });
+  await trigger.click();
+  const pop = page.getByRole("alertdialog", { name: "移除成员访客权限？" });
+  await expect(pop).toBeVisible();
+  await pop.getByRole("button", { name: "移除权限" }).click();
+  await expect(page.getByText("已就近确认移除协作者权限。")).toBeVisible();
+
+  await nav(page, "资产总览");
+  await page.getByRole("button", { name: "切换德语长译文" }).click();
+  const blockBtn = page.getByRole("button", {
+    name: /Herunterladen und lokale/,
+  });
+  await expect(blockBtn).toBeVisible();
+  expect(
+    await blockBtn.evaluate((el) => el.scrollWidth <= el.clientWidth + 1),
+  ).toBe(true);
+
+  const holdBtn = page.getByRole("button", { name: "按住 1.2 秒清空草稿" });
+  const box = await holdBtn.boundingBox();
+  await page.mouse.move(box!.x + box!.width / 2, box!.y + box!.height / 2);
+  await page.mouse.down();
+  await page.waitForTimeout(300);
+  await page.mouse.up();
+  await expect(page.getByText("已完成长按确认重置。")).toHaveCount(0);
+
+  await page.mouse.move(box!.x + box!.width / 2, box!.y + box!.height / 2);
+  await page.mouse.down();
+  await page.waitForTimeout(1450);
+  await page.mouse.up();
+  await expect(page.getByText("已完成长按确认重置。")).toBeVisible();
+});

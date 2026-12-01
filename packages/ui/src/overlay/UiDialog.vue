@@ -10,7 +10,7 @@ import {
   DialogTrigger,
   DialogClose,
 } from "reka-ui";
-import { themeAttrs, useUiTheme } from "../core/theme";
+import { portalThemeProps, useUiTheme } from "../core/theme";
 import UiButton from "../primitives/UiButton.vue";
 const open = defineModel<boolean>("open", { default: false });
 const props = defineProps<{
@@ -22,7 +22,7 @@ const props = defineProps<{
 }>();
 const emit = defineEmits<{ closeRequest: [] }>();
 const theme = useUiTheme();
-const attrs = computed(() => themeAttrs(theme?.value));
+const attrs = computed(() => portalThemeProps(theme?.value, "ui-portal"));
 let opener: HTMLElement | null = null;
 watch(
   open,
@@ -53,7 +53,7 @@ function restoreFocus(event: Event) {
       ><slot name="trigger"
     /></DialogTrigger>
     <DialogPortal>
-      <div class="ui-theme ui-portal" v-bind="attrs">
+      <div v-bind="attrs">
         <DialogOverlay class="ui-overlay" />
         <DialogContent
           class="ui-dialog"

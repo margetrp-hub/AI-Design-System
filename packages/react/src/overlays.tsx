@@ -1,14 +1,16 @@
 "use client";
 import {
+  useCallback,
   useEffect,
   useId,
   useRef,
   useState,
+  type CSSProperties,
   type KeyboardEvent,
   type ReactNode,
 } from "react";
 import { createPortal } from "react-dom";
-import { classes, useUiThemeAttributes, UiButton } from "./primitives.js";
+import { classes, useUiPortalThemeProps, UiButton } from "./primitives.js";
 
 export interface UiTabItem {
   value: string;
@@ -153,7 +155,7 @@ export function UiDialog({
 }: UiDialogProps) {
   const titleId = useId();
   const descriptionId = useId();
-  const themeAttrs = useUiThemeAttributes();
+  const portalProps = useUiPortalThemeProps();
   const dialogRef = useRef<HTMLDivElement>(null);
   const openerRef = useRef<HTMLElement | null>(null);
   const wasOpen = useRef(false);
@@ -202,7 +204,7 @@ export function UiDialog({
   if (!open || typeof document === "undefined") return null;
 
   return createPortal(
-    <div className="ui-theme ui-portal" {...themeAttrs}>
+    <div {...portalProps}>
       <div className="ui-overlay" onClick={requestClose} />
       <div
         ref={dialogRef}
@@ -247,4 +249,437 @@ export interface UiDrawerProps extends Omit<UiDialogProps, "placement"> {
 
 export function UiDrawer({ side = "right", ...props }: UiDrawerProps) {
   return <UiDialog {...props} placement={side} />;
+}
+
+export type FloatingSide = "top" | "right" | "bottom" | "left";
+export type FloatingAlign = "start" | "center" | "end";
+
+function computeFloatingStyle(
+  anchor: HTMLElement | null,
+  side: FloatingSide,
+  align: FloatingAlign,
+  widthHint = 280,
+): CSSProperties {
+  const base: CSSProperties = {
+    position: "fixed",
+    top: 12,
+    left: 12,
+    zIndex: "calc(var(--ui-overlay-z) + 10)" as unknown as number,
+  };
+  if (!anchor || typeof window === "undefined") return base;
+  const r = anchor.getBoundingClientRect();
+  const vw = window.innerWidth;
+  const vh = window.innerHeight;
+  const gap = 8;
+  let top = r.bottom + gap;
+  let left = r.left;
+  let tx = "0";
+  let ty = "0";
+
+  if (side === "top") {
+    top = Math.max(12, r.top - gap);
+    ty = "-100%";
+  } else if (side === "bottom") {
+    top = Math.min(vh - 60, r.bottom + gap);
+  } else if (side === "left") {
+    left = Math.max(12, r.left - gap);
+    top = r.top + r.height / 2;
+    tx = "-100%";
+    ty = "-50%";
+  } else if (side === "right") {
+    left = Math.min(vw - widthHint - 12, r.right + gap);
+    top = r.top + r.height / 2;
+    ty = "-50%";
+  }
+
+  if (side === "top" || side === "bottom") {
+    if (align === "start") {
+      left = Math.max(12, Math.min(vw - widthHint - 12, r.left));
+    } else if (align === "end") {
+      left = Math.max(widthHint + 12, Math.min(vw - 12, r.right));
+      tx = "-100%";
+    } else {
+      left = Math.max(widthHint / 2 + 12, Math.min(vw - widthHint / 2 - 12, r.left + r.width / 2));
+      tx = "-50%";
+    }
+  }
+
+  return {
+    ...base,
+    top: Math.round(top),
+    left: Math.round(left),
+    transform: tx !== "0" || ty !== "0" ? `translate(${tx}, ${ty})` : undefined,
+  };
+}
+
+function focusTriggerTarget(anchor: HTMLElement | null) {
+  const target = anchor?.querySelector<HTMLElement>(
+    'button:not([disabled]), [href], input:not([disabled]), [tabindex]:not([tabindex="-1"])',
+  ) ?? anchor;
+  if (target?.isConnected) target.focus();
+}
+
+export interface UiTooltipProps {
+  text: string;
+  side?: FloatingSide;
+  children: ReactNode;
+  className?: string;
+}
+
+export function UiTooltip({
+  text,
+  side = "top",
+  children,
+  className,
+}: UiTooltipProps) {
+  const tipId = useId();
+  const [open, setOpen] = useState(false);
+  const [floatingStyle, setFloatingStyle] = useState<CSSProperties>(() =>
+    computeFloatingStyle(null, side, "center", 220),
+  );
+  const anchorRef = useRef<HTMLSpanElement>(null);
+  const portalProps = useUiPortalThemeProps();
+
+  const updatePos = useCallback(() => {
+    setFloatingStyle(computeFloatingStyle(anchorRef.current, side, "center", 220));
+  }, [side]);
+
+  useEffect(() => {
+    if (!open || typeof document === "undefined") return;
+    updatePos();
+    const onKeyDown = (event: globalThis.KeyboardEvent) => {
+      if (event.key === "Escape") setOpen(false);
+    };
+    document.addEventListener("keydown", onKeyDown);
+    window.addEventListener("resize", updatePos);
+    window.addEventListener("scroll", updatePos, true);
+    return () => {
+      document.removeEventListener("keydown", onKeyDown);
+      window.removeEventListener("resize", updatePos);
+      window.removeEventListener("scroll", updatePos, true);
+    };
+  }, [open, updatePos]);
+
+  return (
+    <span
+      ref={anchorRef}
+      style={{ display: "inline-flex" }}
+      aria-describedby={open ? tipId : undefined}
+      onMouseEnter={() => {
+        updatePos();
+        setOpen(true);
+      }}
+      onMouseLeave={() => setOpen(false)}
+      onFocus={() => {
+        updatePos();
+        setOpen(true);
+      }}
+      onBlur={() => setOpen(false)}
+    >
+      {children}
+      {open &&
+        typeof document !== "undefined" &&
+        createPortal(
+          <div {...portalProps}>
+            <div style={floatingStyle}>
+              <div
+                id={tipId}
+                role="tooltip"
+                data-state="delayed-open"
+                className={classes("ui-tooltip", className)}
+              >
+                {text}
+              </div>
+            </div>
+          </div>,
+          document.body,
+        )}
+    </span>
+  );
+}
+
+export interface UiPopoverProps {
+  label: string;
+  trigger: ReactNode;
+  open?: boolean;
+  defaultOpen?: boolean;
+  onOpenChange?: (open: boolean) => void;
+  side?: FloatingSide;
+  align?: FloatingAlign;
+  children?: ReactNode | ((controls: { close: () => void }) => ReactNode);
+  className?: string;
+}
+
+export function UiPopover({
+  label,
+  trigger,
+  open,
+  defaultOpen = false,
+  onOpenChange,
+  side = "bottom",
+  align = "start",
+  children,
+  className,
+}: UiPopoverProps) {
+  const titleId = useId();
+  const [internal, setInternal] = useState(defaultOpen);
+  const currentOpen = open !== undefined ? open : internal;
+  const [floatingStyle, setFloatingStyle] = useState<CSSProperties>(() =>
+    computeFloatingStyle(null, side, align, 320),
+  );
+  const anchorRef = useRef<HTMLSpanElement>(null);
+  const contentRef = useRef<HTMLDivElement>(null);
+  const portalProps = useUiPortalThemeProps();
+
+  const setOpenState = useCallback(
+    (next: boolean, restore = false) => {
+      if (open === undefined) setInternal(next);
+      onOpenChange?.(next);
+      if (!next && restore) focusTriggerTarget(anchorRef.current);
+    },
+    [open, onOpenChange],
+  );
+
+  const updatePos = useCallback(() => {
+    setFloatingStyle(computeFloatingStyle(anchorRef.current, side, align, 320));
+  }, [side, align]);
+
+  useEffect(() => {
+    if (!currentOpen || typeof document === "undefined") return;
+    updatePos();
+    const onKeyDown = (event: globalThis.KeyboardEvent) => {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        setOpenState(false, true);
+      }
+    };
+    const onPointerDown = (event: PointerEvent) => {
+      const target = event.target as Node | null;
+      if (
+        target &&
+        !anchorRef.current?.contains(target) &&
+        !contentRef.current?.contains(target)
+      ) {
+        setOpenState(false, false);
+      }
+    };
+    document.addEventListener("keydown", onKeyDown);
+    document.addEventListener("pointerdown", onPointerDown);
+    window.addEventListener("resize", updatePos);
+    window.addEventListener("scroll", updatePos, true);
+    return () => {
+      document.removeEventListener("keydown", onKeyDown);
+      document.removeEventListener("pointerdown", onPointerDown);
+      window.removeEventListener("resize", updatePos);
+      window.removeEventListener("scroll", updatePos, true);
+    };
+  }, [currentOpen, updatePos, setOpenState]);
+
+  return (
+    <>
+      <span
+        ref={anchorRef}
+        style={{ display: "inline-flex" }}
+        aria-expanded={currentOpen}
+        onClick={() => setOpenState(!currentOpen, currentOpen)}
+      >
+        {trigger}
+      </span>
+      {currentOpen &&
+        typeof document !== "undefined" &&
+        createPortal(
+          <div {...portalProps}>
+            <div style={floatingStyle}>
+              <div
+                ref={contentRef}
+                role="dialog"
+                aria-labelledby={titleId}
+                data-state="open"
+                className={classes("ui-popover", className)}
+              >
+                <span id={titleId} className="ui-sr-only">
+                  {label}
+                </span>
+                {typeof children === "function"
+                  ? children({ close: () => setOpenState(false, true) })
+                  : children}
+              </div>
+            </div>
+          </div>,
+          document.body,
+        )}
+    </>
+  );
+}
+
+export interface UiPopconfirmProps {
+  title: string;
+  description?: string;
+  trigger: ReactNode;
+  open?: boolean;
+  defaultOpen?: boolean;
+  onOpenChange?: (open: boolean) => void;
+  confirmLabel?: string;
+  cancelLabel?: string;
+  tone?: "default" | "warning" | "danger";
+  side?: FloatingSide;
+  align?: FloatingAlign;
+  loading?: boolean;
+  disabled?: boolean;
+  closeOnConfirm?: boolean;
+  onConfirm?: () => void;
+  onCancel?: () => void;
+  children?: ReactNode;
+  className?: string;
+}
+
+export function UiPopconfirm({
+  title,
+  description,
+  trigger,
+  open,
+  defaultOpen = false,
+  onOpenChange,
+  confirmLabel = "确认",
+  cancelLabel = "取消",
+  tone = "danger",
+  side = "top",
+  align = "center",
+  loading = false,
+  disabled = false,
+  closeOnConfirm = true,
+  onConfirm,
+  onCancel,
+  children,
+  className,
+}: UiPopconfirmProps) {
+  const titleId = useId();
+  const descId = useId();
+  const [internal, setInternal] = useState(defaultOpen);
+  const currentOpen = open !== undefined ? open : internal;
+  const [floatingStyle, setFloatingStyle] = useState<CSSProperties>(() =>
+    computeFloatingStyle(null, side, align, 296),
+  );
+  const anchorRef = useRef<HTMLSpanElement>(null);
+  const contentRef = useRef<HTMLDivElement>(null);
+  const cancelBtnRef = useRef<HTMLButtonElement>(null);
+  const portalProps = useUiPortalThemeProps();
+
+  const setOpenState = useCallback(
+    (next: boolean, restore = false) => {
+      if (open === undefined) setInternal(next);
+      onOpenChange?.(next);
+      if (!next && restore) focusTriggerTarget(anchorRef.current);
+    },
+    [open, onOpenChange],
+  );
+
+  const updatePos = useCallback(() => {
+    setFloatingStyle(computeFloatingStyle(anchorRef.current, side, align, 296));
+  }, [side, align]);
+
+  useEffect(() => {
+    if (!currentOpen || typeof document === "undefined") return;
+    updatePos();
+    const timer = requestAnimationFrame(() => cancelBtnRef.current?.focus());
+    const onKeyDown = (event: globalThis.KeyboardEvent) => {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        onCancel?.();
+        setOpenState(false, true);
+      }
+    };
+    const onPointerDown = (event: PointerEvent) => {
+      const target = event.target as Node | null;
+      if (
+        target &&
+        !anchorRef.current?.contains(target) &&
+        !contentRef.current?.contains(target)
+      ) {
+        setOpenState(false, false);
+      }
+    };
+    document.addEventListener("keydown", onKeyDown);
+    document.addEventListener("pointerdown", onPointerDown);
+    window.addEventListener("resize", updatePos);
+    window.addEventListener("scroll", updatePos, true);
+    return () => {
+      cancelAnimationFrame(timer);
+      document.removeEventListener("keydown", onKeyDown);
+      document.removeEventListener("pointerdown", onPointerDown);
+      window.removeEventListener("resize", updatePos);
+      window.removeEventListener("scroll", updatePos, true);
+    };
+  }, [currentOpen, updatePos, onCancel, setOpenState]);
+
+  return (
+    <>
+      <span
+        ref={anchorRef}
+        style={{ display: "inline-flex" }}
+        aria-expanded={currentOpen}
+        onClick={() => setOpenState(!currentOpen, currentOpen)}
+      >
+        {trigger}
+      </span>
+      {currentOpen &&
+        typeof document !== "undefined" &&
+        createPortal(
+          <div {...portalProps}>
+            <div style={floatingStyle}>
+              <div
+                ref={contentRef}
+                role="alertdialog"
+                aria-labelledby={titleId}
+                aria-describedby={description ? descId : undefined}
+                data-tone={tone}
+                data-state="open"
+                className={classes("ui-popconfirm", className)}
+              >
+                <div className="ui-popconfirm-head">
+                  <span className="ui-popconfirm-icon" aria-hidden="true">
+                    {tone === "default" ? "i" : "!"}
+                  </span>
+                  <div className="ui-popconfirm-copy">
+                    <strong id={titleId}>{title}</strong>
+                    {description && <p id={descId}>{description}</p>}
+                    {children}
+                  </div>
+                </div>
+                <div className="ui-popconfirm-actions">
+                  <UiButton
+                    ref={cancelBtnRef}
+                    type="button"
+                    size="sm"
+                    variant="secondary"
+                    disabled={loading}
+                    onClick={() => {
+                      onCancel?.();
+                      setOpenState(false, true);
+                    }}
+                  >
+                    {cancelLabel}
+                  </UiButton>
+                  <UiButton
+                    type="button"
+                    size="sm"
+                    variant={tone === "danger" ? "danger" : "primary"}
+                    loading={loading}
+                    disabled={disabled}
+                    onClick={() => {
+                      if (disabled || loading) return;
+                      onConfirm?.();
+                      if (closeOnConfirm) setOpenState(false, true);
+                    }}
+                  >
+                    {confirmLabel}
+                  </UiButton>
+                </div>
+              </div>
+            </div>
+          </div>,
+          document.body,
+        )}
+    </>
+  );
 }

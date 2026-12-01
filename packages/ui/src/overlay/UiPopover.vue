@@ -7,7 +7,7 @@ import {
   PopoverContent,
   PopoverClose,
 } from "reka-ui";
-import { themeAttrs, useUiTheme } from "../core/theme";
+import { portalThemeProps, useUiTheme } from "../core/theme";
 const open = defineModel<boolean>("open", { default: false });
 withDefaults(
   defineProps<{
@@ -31,8 +31,7 @@ const titleId = useId();
         :side-offset="8"
         :collision-padding="12"
         ><div
-          class="ui-theme ui-popover"
-          v-bind="themeAttrs(theme)"
+          v-bind="portalThemeProps(theme, 'ui-popover')"
           :aria-labelledby="titleId"
         >
           <span :id="titleId" class="ui-sr-only">{{ label }}</span

@@ -34,10 +34,26 @@ const install = computed(
 );
 const example = computed(() =>
   framework.value === "vue"
-    ? `<script setup lang="ts">\nimport { UiTheme, UiButton } from '@ai-design-system/ui/core'\nimport '@ai-design-system/ui/core.css'\nimport '@ai-design-system/ui/languages.css'\n<` +
+    ? `<script setup lang="ts">\nimport { UiTheme, UiButton } from '@ai-design-system/ui/core'\nimport '@ai-design-system/ui/tokens.css'\nimport '@ai-design-system/ui/core.css'\nimport '@ai-design-system/ui/languages.css'\n/* 若宿主使用 Tailwind CSS v4，可替换为：import '@ai-design-system/ui/layered.css' */\n<` +
       `/script>\n\n<template>\n  <UiTheme design="industrial" palette="jade" mode="light">\n    <UiButton variant="primary">开始创作</UiButton>\n  </UiTheme>\n</template>`
-    : `import { UiTheme, UiButton } from '@ai-design-system/react/core'\nimport '@ai-design-system/react/core.css'\nimport '@ai-design-system/react/languages.css'\n\nexport default function App() {\n  return (\n    <UiTheme theme={{ design: 'industrial', palette: 'jade', mode: 'light' }}>\n      <UiButton variant="primary">开始创作</UiButton>\n    </UiTheme>\n  )\n}`,
+    : `import { UiTheme, UiButton } from '@ai-design-system/react/core'\nimport '@ai-design-system/react/tokens.css'\nimport '@ai-design-system/react/core.css'\nimport '@ai-design-system/react/languages.css'\n/* 若宿主使用 Tailwind CSS v4，在 globals.css 用 @import '@ai-design-system/react/layered.css'; */\n\nexport default function App() {\n  return (\n    <UiTheme theme={{ design: 'industrial', palette: 'jade', mode: 'light' }}>\n      <UiButton variant="primary">开始创作</UiButton>\n    </UiTheme>\n  )\n}`,
 );
+const pnpmOverrides = computed(() => {
+  const active = [
+    tokensPackage,
+    stylesPackage,
+    effectsPackage,
+    streamPackage,
+    framework.value === "vue" ? vuePackage : reactPackage,
+  ];
+  const entries = Object.fromEntries(
+    active.map((pkg) => [
+      pkg.name,
+      `file:vendor/${pkg.name.replace("@", "").replace("/", "-")}-${pkg.version}.tgz`,
+    ]),
+  );
+  return JSON.stringify({ dependencies: entries, pnpm: { overrides: entries } }, null, 2);
+});
 </script>
 <template>
   <section class="install-guide">
@@ -73,6 +89,10 @@ const example = computed(() =>
             <UiCopyButton :text="install" label="复制安装命令" />
           </div>
           <pre class="install-command"><code>{{ install }}</code></pre>
+          <p>
+            若使用 <strong>pnpm</strong> 离线消费（tgz 放到 <code>vendor/</code>），需在 <code>package.json</code> 同步写入 <code>pnpm.overrides</code>，否则子包互相引用会在公共源报 404：
+          </p>
+          <pre class="install-pnpm-overrides"><code>{{ pnpmOverrides }}</code></pre>
         </section>
         <section>
           <div class="install-section-heading">
@@ -123,6 +143,7 @@ const example = computed(() =>
           >获取最新设计 Skill ↗</a
         >
         <pre><code>npm run ui -- doctor
+npm run ui -- install --framework {{ framework }}
 npm run ui -- find --framework {{ framework }} 日志</code></pre>
         <a
           :href="repo + '/blob/main/docs/integration.md'"
@@ -192,7 +213,8 @@ npm run ui -- find --framework {{ framework }} 日志</code></pre>
   border-radius: 8px;
   font: 12px/1.9 var(--ui-font-mono);
 }
-.install-columns .install-command {
+.install-columns .install-command,
+.install-columns .install-pnpm-overrides {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }

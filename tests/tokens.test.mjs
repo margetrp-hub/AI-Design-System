@@ -1,5 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
 import { resolveTokens, getNativeTokens } from '../packages/tokens/runtime.js'
 import { definitions } from '../packages/tokens/definitions.js'
 function luminance(hex) {const c=hex.slice(1).match(/../g).map(v=>parseInt(v,16)/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4);return c[0]*.2126+c[1]*.7152+c[2]*.0722}
@@ -45,4 +46,24 @@ test('visual languages, fonts and motion resolve independently of palette and re
   assert.equal(getNativeTokens({design}).radii.panel,parseFloat(t['panel-radius']))
  }
  assert.throws(()=>resolveTokens({design:'imaginary'}));assert.throws(()=>resolveTokens({font:'uninstalled'}))
+})
+
+test('concentric radius, icon container steps, spacing grid and motion easing curves resolve cleanly',()=>{
+  for(const design of Object.keys(definitions.designs)){
+    const n=getNativeTokens({design})
+    assert.equal(n.radii.inner,Math.max(0,n.radii.panel-n.sizes.inset),`${design} concentric inner radius`)
+  }
+  assert.equal(getNativeTokens({design:'carbon'}).radii.inner,0)
+  assert.equal(getNativeTokens({design:'material'}).radii.inner,8)
+  const base=getNativeTokens()
+  assert.deepEqual(base.iconSizes,{sm:16,md:24,lg:32,xl:40})
+  assert.ok(base.spacing.every((step)=>step%4===0))
+  assert.equal(resolveTokens({motion:'none'})['ease-spring'],'linear')
+})
+
+test('html.ui-theme preserves root rem while applying body and scoped font-size',()=>{
+  const css=readFileSync(new URL('../packages/tokens/tokens.css',import.meta.url),'utf8')
+  const baseBlock=css.match(/^\.ui-theme\s*\{[^}]*\}/m)?.[0] ?? ''
+  assert.equal(baseBlock.includes('font-size:'),false,'.ui-theme root rule must not override html 1rem font-size')
+  assert.match(css,/\.ui-theme:not\(:root\),\s*:where\(:root\.ui-theme\) body\s*\{\s*font-size:calc\(var\(--ui-font-base\)\*var\(--ui-font-scale\)\);\s*\}/)
 })

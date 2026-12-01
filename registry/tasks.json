@@ -3,10 +3,17 @@
   "tasks": [
     {
       "id": "configuration-summary",
-      "frameworks": ["vue"],
+      "frameworks": ["vue", "react"],
       "components": ["UiNumberInput", "UiRadioGroup", "UiMetadataList"],
       "example": "apps/catalog/src/ChoiceExamples.vue",
       "note": "Astryx-inspired original controls. Choose a value with cards/segments, edit quantity, then review facts. Demo estimates do not create orders; host owns validation and submission."
+    },
+    {
+      "id": "contextual-confirmation",
+      "frameworks": ["vue", "react"],
+      "components": ["UiTooltip", "UiAlert", "UiPopconfirm", "UiDialog", "UiDrawer"],
+      "example": "apps/catalog/src/examples/OverlaysExamples.vue",
+      "note": "Choose disclosure level by disruption: tooltip -> alert -> inline popconfirm -> centered dialog -> drawer."
     },
     {
       "id": "responsive-case",
@@ -17,7 +24,7 @@
     },
     {
       "id": "grouped-settings",
-      "frameworks": ["vue"],
+      "frameworks": ["vue", "react"],
       "components": ["UiSettingsSection", "UiInput", "UiSelect", "UiSwitch"],
       "example": "apps/catalog/src/SettingsExamples.vue",
       "note": "Video lessons inform alignment and grouping, not new cases. Host owns saving; keep drafts and retry on failure."

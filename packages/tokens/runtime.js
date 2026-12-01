@@ -17,8 +17,9 @@ export function getNativeTokens(options={}) {
   for(const key of ['canvas','surface','raised','soft','text','muted','border','input-border','accent','on-accent','accent-soft','info','info-soft','success','success-soft','warning','warning-soft','danger','danger-soft','backdrop',...Object.keys(t).filter(key=>key.startsWith('category-'))]) colors[key]=t[key]
   return {
     colors,
-    radii:{control:parseFloat(t.radius),panel:parseFloat(t['panel-radius'])},
-    spacing:[1,2,3,4,6,8].map(step=>parseFloat(t[`space-${step}`])),
+    radii:{control:parseFloat(t.radius),panel:parseFloat(t['panel-radius']),inner:Math.max(0,parseFloat(t['panel-radius'])-parseFloat(t.inset))},
+    spacing:[1,2,3,4,5,6,8,10].map(step=>parseFloat(t[`space-${step}`])),
+    iconSizes:{sm:parseFloat(t['icon-sm']),md:parseFloat(t['icon-md']),lg:parseFloat(t['icon-lg']),xl:parseFloat(t['icon-xl'])},
     typography:{body:parseFloat(t['font-base'])*scale,caption:parseFloat(t['font-caption'])*scale,title:parseFloat(t['font-title'])*scale},
     sizes:{controlMinHeight:Math.max(44,parseFloat(t.control)),rowMinHeight:Math.max(44,parseFloat(t.row)),inset:parseFloat(t.inset)},
     motionMs:{fast:options.reducedMotion?0:parseFloat(t.fast),normal:options.reducedMotion?0:parseFloat(t.normal),enter:options.reducedMotion?0:parseFloat(t.enter)}

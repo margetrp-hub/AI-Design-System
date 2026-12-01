@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { existsSync, readFileSync } from "node:fs";
 import { createElement as h } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import {
@@ -13,9 +14,9 @@ import * as ReactCore from "../packages/react/dist/core.js";
 import * as ReactAi from "../packages/react/dist/ai-entry.js";
 import * as ReactEffects from "../packages/react/dist/effects-entry.js";
 
-test("React subpath exports expose all 32 components without overlap errors", () => {
+test("React subpath exports expose all 38 components without overlap errors", () => {
   const names = Object.keys(ReactAll).filter((key) => /^Ui[A-Z]/.test(key));
-  assert.equal(names.length, 32, `Expected 32 Ui* exports, got ${names.length}: ${names.join(", ")}`);
+  assert.equal(names.length, 38, `Expected 38 Ui* exports, got ${names.length}: ${names.join(", ")}`);
   assert.ok("UiDataTable" in ReactCore);
   assert.ok("UiDialog" in ReactCore);
   assert.ok("UiDrawer" in ReactCore);
@@ -24,6 +25,12 @@ test("React subpath exports expose all 32 components without overlap errors", ()
   assert.ok("UiCheckbox" in ReactCore);
   assert.ok("UiSwitch" in ReactCore);
   assert.ok("UiRadioGroup" in ReactCore);
+  assert.ok("UiMetadataList" in ReactCore);
+  assert.ok("UiNumberInput" in ReactCore);
+  assert.ok("UiSettingsSection" in ReactCore);
+  assert.ok("UiTooltip" in ReactCore);
+  assert.ok("UiPopover" in ReactCore);
+  assert.ok("UiPopconfirm" in ReactCore);
   assert.ok("UiTaskLog" in ReactAi);
   assert.ok("UiBackdrop" in ReactEffects);
 });
@@ -81,6 +88,43 @@ test("React SSR renders admin controls with matching .ui-* CSS classes and ARIA 
             { value: "two", label: "第二页" },
           ],
         }),
+        h(ReactCore.UiSettingsSection, {
+          title: "基础配额",
+          description: "校验分组容器与数字步进器",
+        },
+          h(ReactCore.UiNumberInput, {
+            label: "席位数",
+            defaultValue: 5,
+            min: 1,
+            max: 20,
+            unit: "席",
+            error: "配额不足",
+          }),
+        ),
+        h(ReactCore.UiMetadataList, {
+          label: "摘要测试",
+          items: [
+            { id: "zero", label: "零值", value: 0 },
+            { id: "empty", label: "空值", value: "" },
+          ],
+        }),
+        h(ReactCore.UiButton, {
+          type: "button",
+          loading: true,
+          block: true,
+          holdDuration: 1000,
+        }, "执行同步"),
+        h(ReactCore.UiTooltip, {
+          text: "说明提示",
+        }, h("span", null, "锚点")),
+        h(ReactCore.UiPopover, {
+          label: "设置弹出层",
+          trigger: h("button", { type: "button" }, "打开浮层"),
+        }),
+        h(ReactCore.UiPopconfirm, {
+          title: "确认移除？",
+          trigger: h("button", { type: "button" }, "移除"),
+        }),
         h(ReactCore.UiDataTable, {
           caption: "测试表",
           rowKey: "id",
@@ -108,6 +152,75 @@ test("React SSR renders admin controls with matching .ui-* CSS classes and ARIA 
   assert.match(html, /role="tablist"/);
   assert.match(html, /class="ui-data-table"/);
   assert.match(html, /class="ui-pagination"/);
+  assert.match(html, /class="ui-settings-section"/);
+  assert.match(html, /class="ui-number-input"/);
+  assert.match(html, /class="ui-number-unit"/);
+  assert.match(html, /class="ui-metadata-list"/);
+  assert.match(html, /<dd>0<\/dd>/);
+  assert.match(html, /<dd>未提供<\/dd>/);
+  assert.match(html, /class="ui-spinner"/);
+  assert.match(html, /class="ui-button-hold-bar"/);
+  assert.match(html, /data-block="true"/);
+  assert.match(html, /<button[^>]*type="button"[^>]*class="ui-button"[^>]*>[\s\S]*?执行同步<\/button>/);
+});
+
+test("React themeAttributes, AI className forwarding and layered CSS exports work cleanly", () => {
+  const defaultBtn = renderToStaticMarkup(h(ReactCore.UiButton, null, "默认按钮"));
+  assert.match(defaultBtn, /^<button type="button" class="ui-button"[^>]*>默认按钮<\/button>$/);
+  const attrs = ReactCore.themeAttributes({
+    design: "glass",
+    material: "liquid",
+    transparency: 88,
+    glassVariant: "clear",
+    decoration: "gradient",
+    buttonFeel: "tactile",
+  });
+  assert.equal(attrs["data-ui-material"], "liquid");
+  assert.equal(attrs["data-ui-glass"], "clear");
+  assert.equal(attrs["data-ui-decoration"], "gradient");
+  assert.equal(attrs["data-ui-button-feel"], "tactile");
+  assert.equal(attrs.style["--ui-glass-tint"], "12%");
+
+  const aiHtml = renderToStaticMarkup(
+    h(
+      "div",
+      null,
+      h(ReactAi.UiAiComposer, {
+        value: "",
+        onValueChange: () => {},
+        onSubmit: () => {},
+        className: "host-composer",
+      }),
+      h(ReactAi.UiAiSuggestion, {
+        before: "a",
+        after: "b",
+        onApply: () => {},
+        onDismiss: () => {},
+        className: "host-suggestion",
+      }),
+      h(ReactAi.UiToolActivity, {
+        title: "检查",
+        status: "running",
+        className: "host-activity",
+      }),
+    ),
+  );
+  assert.match(aiHtml, /class="ui-ai-composer host-composer"/);
+  assert.match(aiHtml, /class="ui-ai-suggestion host-suggestion"/);
+  assert.match(aiHtml, /class="ui-tool-activity host-activity"/);
+
+  for (const [pkgFile, files] of [
+    ["packages/styles/package.json", ["tokens.css", "layered.css"]],
+    ["packages/ui/package.json", ["tokens.css", "layered.css"]],
+    ["packages/react/package.json", ["tokens.css", "layered.css"]],
+  ]) {
+    const pkg = JSON.parse(readFileSync(new URL(`../${pkgFile}`, import.meta.url), "utf8"));
+    for (const file of files) {
+      assert.ok(`./${file}` in pkg.exports, `${pkgFile} missing ./${file} export`);
+      const target = pkg.exports[`./${file}`].replace(/^\.\//, "");
+      assert.ok(existsSync(new URL(`../${pkgFile.replace(/\/package\.json$/, "")}/${target}`, import.meta.url)));
+    }
+  }
 });
 
 test("React table-model retains numeric sorting, filtering, selection and pagination bounds", () => {

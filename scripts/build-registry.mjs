@@ -81,6 +81,7 @@ export function buildManifest() {
       dependencies: pkg.dependencies ?? {},
       peerDependencies: pkg.peerDependencies ?? {},
       styles: `${pkg.name}/style.css`,
+      layeredStyles: `${pkg.name}/layered.css`,
       styleLayers:
         framework === "vue"
           ? ["core.css", "languages.css", "effects.css", "ai.css", "studio.css"]

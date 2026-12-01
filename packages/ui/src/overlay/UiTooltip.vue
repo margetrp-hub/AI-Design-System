@@ -6,7 +6,7 @@ import {
   TooltipPortal,
   TooltipContent,
 } from "reka-ui";
-import { themeAttrs, useUiTheme } from "../core/theme";
+import { portalThemeProps, useUiTheme } from "../core/theme";
 withDefaults(
   defineProps<{
     text: string;
@@ -23,8 +23,7 @@ const theme = useUiTheme();
       ><TooltipTrigger as-child><slot /></TooltipTrigger
       ><TooltipPortal
         ><TooltipContent
-          class="ui-theme ui-tooltip"
-          v-bind="themeAttrs(theme)"
+          v-bind="portalThemeProps(theme, 'ui-tooltip')"
           :side="side"
           :side-offset="7"
           :collision-padding="12"

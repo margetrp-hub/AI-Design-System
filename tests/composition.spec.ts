@@ -73,6 +73,8 @@ test('all typography choices load actual font resources',async({page})=>{
  }
 })
 test('liquid transparency changes surfaces and portals, with refraction and accessible fallback',async({page})=>{
+ const cdp=await page.context().newCDPSession(page)
+ await cdp.send('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-transparency',value:'no-preference'}]})
  await page.goto('/#compose');await page.getByRole('combobox',{name:'整套方案',exact:true}).selectOption('preset:3')
  await expect(page.locator('.ui-lens[data-refraction="true"]').first()).toBeAttached()
  const slider=page.getByRole('slider',{name:'玻璃透明度'});await slider.focus();await slider.press('End')
@@ -85,7 +87,7 @@ test('liquid transparency changes surfaces and portals, with refraction and acce
  const background=page.getByRole('slider',{name:'背景位置'});await background.focus();await background.press('End');await expect(background).toHaveAttribute('aria-valuenow','100')
  await page.getByRole('button',{name:'编辑工作室',exact:true}).click();await expect(page.locator('.ui-portal').filter({has:page.getByRole('dialog',{name:'编辑工作室',exact:true})})).toHaveAttribute('data-ui-material','liquid');await page.keyboard.press('Escape')
  await page.emulateMedia({reducedMotion:'reduce'});await slider.focus();await slider.press('End')
- const cdp=await page.context().newCDPSession(page);await cdp.send('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-transparency',value:'reduce'}]})
+ await cdp.send('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-transparency',value:'reduce'}]})
  await expect(page.locator('.ui-lens').first()).toHaveCSS('display','none');await expect(page.locator('.sample-local-override .ui-panel')).toHaveCSS('background-color','rgb(253, 254, 254)')
  await expect(page.locator('.ui-layout-header')).toHaveCSS('background-color','rgb(253, 254, 254)')
 })

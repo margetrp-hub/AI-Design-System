@@ -4,22 +4,26 @@
 
 更新本地 tgz 后，若已经运行的 Vite 仍展示旧接口，用 `vite --force` 重启消费方以刷新依赖预构建；单纯刷新浏览器不会保证清掉旧依赖缓存。打包应在构建完成后执行，避免读取正在生成的声明文件。
 
-0.7.0 全仓锁步同一版本号：Vue 需要 `tokens`、`styles`、`effects`、`stream`、`ui` 五个 `0.7.0` 包；React 将 `ui` 换为 `react` 0.7.0。在放有这些包的目录执行：
+0.8.0 全仓锁步同一版本号：Vue 需要 `tokens`、`styles`、`effects`、`stream`、`ui` 五个 `0.8.0` 包；React 将 `ui` 换为 `react` 0.8.0。在放有这些包的目录执行：
 
 ```sh
-npm install ./ai-design-system-tokens-0.7.0.tgz ./ai-design-system-styles-0.7.0.tgz ./ai-design-system-effects-0.7.0.tgz ./ai-design-system-stream-0.7.0.tgz ./ai-design-system-ui-0.7.0.tgz
+npm install ./ai-design-system-tokens-0.8.0.tgz ./ai-design-system-styles-0.8.0.tgz ./ai-design-system-effects-0.8.0.tgz ./ai-design-system-stream-0.8.0.tgz ./ai-design-system-ui-0.8.0.tgz
 ```
+
+> **pnpm 离线防坑**：由于包内相互引用锁定了版本 `"0.8.0"`，使用 `pnpm` 安装本地 `.tgz`（如置于 `vendor/`）时，必须在消费项目 `package.json` 的 `dependencies` 与 `pnpm.overrides` 中**同时**覆盖全部 5 个包的 `file:` 路径，避免 pnpm 回源公共 npm registry 报 404；可直接执行 `npm run ui -- install --framework <vue|react> --dir vendor --raw` 生成配置片段。
 
 ### 按分层导入（推荐）
 
 两套框架及 `@ai-design-system/styles` 均提供全量入口与按需分层入口，避免业务后台背上用不到的案例、特效或空间样式：
 
 - **JS 子路径**：`@ai-design-system/ui/core`（基础控件/表单/导航/弹层/数据表/布局）、`/ai`、`/effects`、`/studio`；React 对应 `@ai-design-system/react/core`、`/ai`、`/effects`（根入口 `.` 继续聚合全量导出）。
-- **CSS 五层**：`@ai-design-system/ui/core.css`、`languages.css`、`effects.css`、`ai.css`、`studio.css`（React 提供前四层与 `style.css` 全量入口）。
+- **CSS 分层**：分层导入时须先引入 `tokens.css`（`@ai-design-system/ui/tokens.css` 或 `@ai-design-system/react/tokens.css`），再按需引入 `core.css`、`languages.css`、`effects.css`、`ai.css`、`studio.css`（或全量 `style.css`）。
+- **Tailwind CSS v4 开箱入口**：在 `globals.css` / 入口样式 `@import "tailwindcss";` 之后直接导入 `@ai-design-system/react/layered.css`（或 `@ai-design-system/ui/layered.css`），内部已将 `tokens.css` 置于 `layer(base)`、将 `core.css` + `languages.css` 置于 `layer(components)`，防止组件规则压过 `@layer utilities`。
 
 ```vue
 <script setup lang="ts">
 import { UiTheme, UiButton, UiLayout } from '@ai-design-system/ui/core'
+import '@ai-design-system/ui/tokens.css'
 import '@ai-design-system/ui/core.css'
 import '@ai-design-system/ui/languages.css'
 </script>
@@ -33,9 +37,9 @@ import '@ai-design-system/ui/languages.css'
 </template>
 ```
 
-`UiTheme` 是作用域，不为所有嵌套容器强铺背景；页面根设置 `background:var(--ui-canvas)` 和 `color:var(--ui-text)`。弹层必须继承主题属性。不要同时导入两套全局 reset。
+`UiTheme` 是作用域，不为所有嵌套容器强铺背景；页面根设置 `background:var(--ui-canvas)` 和 `color:var(--ui-text)`。当宿主选择直接将 `.ui-theme` 挂在 `<html>`（即 `html.ui-theme`）进行全站主题切换时：`tokens.css` 不会覆盖根元素 `1rem`（字号仅作用于 `.ui-theme:not(:root)` 与 `:where(:root.ui-theme) body`）；且无祖先 `<UiTheme>` 包裹时，Vue 与 React 的内置弹层（`UiDialog`、`UiDrawer`、`UiPopover`、`UiPopconfirm`、`UiTooltip` 等）挂载到 `body` 的 Portal 会自动继承 `<html>` 上的暗色、配色与视觉语言，不会被重置回浅色默认。不要同时导入两套全局 reset。
 
-React 导入 `@ai-design-system/react/core.css` + `languages.css`（或全量 `style.css`），用 `UiTheme` 或 `themeAttributes` 设置作用域；`UiDialog` / `UiDrawer` 会自动通过 Portal 传播主题属性，自定义原生 Portal 可调用 `useUiThemeAttributes()`。
+React 标准接入可按顺序导入 `tokens.css` + `core.css` + `languages.css`（或 Tailwind v4 使用 `@ai-design-system/react/layered.css`，全量则导入 `style.css`），用 `<UiTheme theme={...}>` 或 `themeAttributes` 设置作用域；`UiDialog`、`UiDrawer`、`UiTooltip`、`UiPopover` 与 `UiPopconfirm` 会自动继承 `<UiTheme>` 或全局 `html.ui-theme`，自定义原生 Portal 可调用 `useUiPortalThemeProps()`（推荐）或 `useUiThemeAttributes()`。
 
 字体解耦：`@ai-design-system/ui` 不再强绑 `@fontsource/*` 二进制依赖。消费方按需单独安装所需的 `@fontsource/*` 包并在入口导入，保留对应 OFL 许可；不安装时回退系统字体栈。标题和正文用 `headingFont`/`font` 分别选择。
 

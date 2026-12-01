@@ -429,3 +429,219 @@ export function UiRadioGroup({
     </fieldset>
   );
 }
+
+export interface UiSettingsSectionProps {
+  title: string;
+  description?: string;
+  children?: ReactNode;
+  className?: string;
+}
+
+export function UiSettingsSection({
+  title,
+  description,
+  children,
+  className,
+}: UiSettingsSectionProps) {
+  const id = useId();
+  return (
+    <section
+      className={classes("ui-settings-section", className)}
+      aria-labelledby={id}
+    >
+      <div className="ui-settings-section-heading">
+        <h3 id={id}>{title}</h3>
+        {description && <p>{description}</p>}
+      </div>
+      <div className="ui-settings-section-fields">{children}</div>
+    </section>
+  );
+}
+
+export interface UiNumberInputProps {
+  label: string;
+  value?: number;
+  defaultValue?: number;
+  onValueChange?: (value: number | undefined) => void;
+  hint?: string;
+  error?: string;
+  min?: number;
+  max?: number;
+  step?: number;
+  unit?: string;
+  locale?: string;
+  formatOptions?: Intl.NumberFormatOptions;
+  name?: string;
+  disabled?: boolean;
+  readOnly?: boolean;
+  required?: boolean;
+  className?: string;
+}
+
+function snapAndClampNumber(
+  raw: number,
+  min?: number,
+  max?: number,
+  step = 1,
+): number | undefined {
+  if (!Number.isFinite(raw)) return undefined;
+  const safeStep = step > 0 ? step : 1;
+  const stepStr = String(safeStep);
+  const decimals = stepStr.includes(".") ? stepStr.split(".")[1].length : 0;
+  const base = min ?? 0;
+  let next = base + Math.round((raw - base) / safeStep) * safeStep;
+  if (decimals > 0) next = Number(next.toFixed(decimals));
+  if (min !== undefined && next < min) next = min;
+  if (max !== undefined && next > max) next = max;
+  return next;
+}
+
+export function UiNumberInput({
+  label,
+  value,
+  defaultValue,
+  onValueChange,
+  hint,
+  error,
+  min,
+  max,
+  step = 1,
+  unit,
+  locale = "zh-CN",
+  formatOptions,
+  name,
+  disabled = false,
+  readOnly = false,
+  required = false,
+  className,
+}: UiNumberInputProps) {
+  const [internal, setInternal] = useState<number | undefined>(defaultValue);
+  const current = value !== undefined ? value : internal;
+  const [focused, setFocused] = useState(false);
+  const [draft, setDraft] = useState(
+    current === undefined ? "" : String(current),
+  );
+
+  function commitNumber(next: number | undefined) {
+    if (value === undefined) setInternal(next);
+    onValueChange?.(next);
+  }
+
+  function commitDraft(text: string) {
+    const cleaned = text.trim().replace(/,/g, "");
+    if (!cleaned) {
+      commitNumber(undefined);
+      return;
+    }
+    const parsed = Number(cleaned);
+    if (!Number.isFinite(parsed)) {
+      setDraft(current === undefined ? "" : String(current));
+      return;
+    }
+    const clamped = snapAndClampNumber(parsed, min, max, step);
+    commitNumber(clamped);
+    setDraft(clamped === undefined ? "" : String(clamped));
+  }
+
+  function stepBy(delta: number) {
+    if (disabled || readOnly) return;
+    const origin = current ?? min ?? 0;
+    const clamped = snapAndClampNumber(origin + delta, min, max, step);
+    commitNumber(clamped);
+    if (focused) setDraft(clamped === undefined ? "" : String(clamped));
+  }
+
+  const formatted =
+    current === undefined
+      ? ""
+      : new Intl.NumberFormat(locale, formatOptions).format(current);
+
+  return (
+    <UiField label={label} hint={hint} error={error} required={required}>
+      {(field) => (
+        <div
+          className={classes("ui-number-input", className)}
+          data-invalid={field.invalid || undefined}
+          data-disabled={disabled || undefined}
+        >
+          <button
+            type="button"
+            className="ui-number-step"
+            aria-label={`减少${label}`}
+            disabled={
+              disabled ||
+              readOnly ||
+              (min !== undefined && current !== undefined && current <= min)
+            }
+            onClick={() => stepBy(-step)}
+          >
+            −
+          </button>
+          <input
+            id={field.id}
+            name={name}
+            type="text"
+            inputMode="decimal"
+            role="spinbutton"
+            className="ui-number-value"
+            disabled={disabled}
+            readOnly={readOnly}
+            required={required}
+            aria-invalid={field.invalid || undefined}
+            aria-required={required || undefined}
+            aria-valuemin={min}
+            aria-valuemax={max}
+            aria-valuenow={current}
+            aria-describedby={
+              [field.describedby, unit ? `${field.id}-unit` : undefined]
+                .filter(Boolean)
+                .join(" ") || undefined
+            }
+            value={focused ? draft : formatted}
+            onFocus={() => {
+              setFocused(true);
+              setDraft(current === undefined ? "" : String(current));
+            }}
+            onChange={(event) => {
+              setDraft(event.target.value);
+            }}
+            onBlur={() => {
+              setFocused(false);
+              if (!readOnly) commitDraft(draft);
+            }}
+            onKeyDown={(event) => {
+              if (event.key === "ArrowUp") {
+                event.preventDefault();
+                stepBy(step);
+              } else if (event.key === "ArrowDown") {
+                event.preventDefault();
+                stepBy(-step);
+              } else if (event.key === "Enter" && !readOnly) {
+                event.preventDefault();
+                commitDraft(draft);
+              }
+            }}
+          />
+          {unit && (
+            <span id={`${field.id}-unit`} className="ui-number-unit">
+              {unit}
+            </span>
+          )}
+          <button
+            type="button"
+            className="ui-number-step"
+            aria-label={`增加${label}`}
+            disabled={
+              disabled ||
+              readOnly ||
+              (max !== undefined && current !== undefined && current >= max)
+            }
+            onClick={() => stepBy(step)}
+          >
+            +
+          </button>
+        </div>
+      )}
+    </UiField>
+  );
+}

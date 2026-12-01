@@ -68,6 +68,18 @@ UiWordSwitch 和 UiFoldedNote 分别吸收文字切换、纸张折角与渐进�
 | [`Seokwoooo/lucian-uxui`](https://github.com/Seokwoooo/lucian-uxui)（MIT） | 吸收其“按组件编号/名称直达 + 锁定交互结构并自动继承宿主主题色”的迁移工作流，在 `scripts/ui.mjs` 实现 `prompt` 子命令（含 `--raw`） | 后台管理端优先使用本库自有组件；独立营销/展示区块按需使用外部控件时须保留 MIT 单行归属注释并映射回宿主语义 token，不引入两套并存设计体系 |
 | [`GoogleChrome/modern-web-guidance`](https://github.com/GoogleChrome/modern-web-guidance) | 作为配套前端现代 Web 平台底座规范使用，引导优先采用原生 HTML/CSS/浏览器能力 | 保持独立技能配合使用，不硬编码进组件包运行时 |
 
+## 2026-12-01（v0.8.0）22 条视频经验全景复核与结构/跨端收敛
+
+本轮核对完用户汇总的 23 条抖音参考（去重 1 条重复短链，实为 22 条独立内容），补充核验新近 4 条视频，并将此前仅写在文档边界中的交互与结构规范真正收敛进双框架代码、Token 与共享样式：
+
+| 来源 | 新核验要点与本轮代码落位 | 使用边界 |
+| --- | --- | --- |
+| [北笙Ai：Uiverse / galaxy 开源组件库](https://v.douyin.com/p7N9bIrWX-k/) | 核验 MIT 协议的 `Uiverse.io / galaxy`（纯 CSS / Tailwind、按标签检索、自带悬停/加载微交互、即拷即用代码片段）；对应补强 `registry/usage.mjs` 的 16 种动效检索词典与工坊代码复制工作流 | 不整包引入其外部样式片段；只吸收其“按场景/标签直达与微交互即查即用”索引体验 |
+| [费纸张：4 个调整让 UI 更有高级感](https://v.douyin.com/_gXaK2Luc6k/) | 提取结构几何四法则并在 `tokens.json` / `build-tokens.mjs` / `core.css` 代码化：固定图标容器档位（`icon-sm/md/lg/xl` = `16/24/32/40px`，`.ui-color-icon[data-size]`）、`4/8px` 间距网格（补齐 `space-5`/`space-10`）、同心圆角公式（`--ui-inner-radius: max(0px, calc(var(--ui-panel-radius) - var(--ui-inset)))`、`.ui-concentric` / `.ui-panel-inset`）与左对齐行内图标首行垂直居中（`.ui-media-list` / `.ui-media-row`） | 作为默认结构变量约束进入 Token 与 CSS 工具类，保留业务组件原有显式覆盖权 |
+| [西瓜同学：第13集 高级审美 Dashboard](https://v.douyin.com/GnJ3E91_z5U/) | 拆解“弥散铺底 + 半透明/实体面板 + 1px 描边”三层分离与“UI 设计 Skill + 术语 Skill”双驱动；收敛入 `skills/ai-design-system/references/visual-language.md` 与 `scripts/ui.mjs` 的宿主自适应提示 | 非对称/大留白看板按信息优先级分配网格，不把装饰性大圆角强加于高密度数据表格 |
+| [IV先生：480 网页控件（lucian-uxui-prompt）](https://v.douyin.com/PxG7KycTo9U/) | 提取“按分类选控件 → 检查宿主框架/样式/主题 → 继承宿主语义色与文案落位”三步迁移工作流，强化 `scripts/ui.mjs prompt` 输出约束 | 管理后台继续优先使用本库自有 Vue/React 组件，不并存两套设计系统 |
+| 历史 18 条复核闭环（小刷AI全栈、设计师PPM、SpicyTater、林逸AIGC 等） | 新增跨框架 `UiPopconfirm`（补齐 `Tooltip → Toast → Alert → Popconfirm → Dialog/Drawer` 五级反馈阶梯）；在 `tokens` 与 `core.css` 落地 5 类语义运动曲线（`--ui-ease-in` / `-out` / `-in-out` / `-spring`）；双端 `UiButton` 新增 `block` 多语言自适应增高与 `holdDuration` 可取消长按确认；React 包补齐 `UiNumberInput`、`UiMetadataList`、`UiSettingsSection`、`UiTooltip`、`UiPopover`、`UiPopconfirm`（导出由 32 升至 38 个，Vue 升至 69 个） | 装饰性长按/弹簧反馈不替代后端真实确认与状态回执；Next.js/RN 仍待各自宿主实际验证 |
+
 ## 完整页面案例
 
 完整案例是另一类资产：`UiDesignCase` 根据 awesome-design-md 固定修订中 Apple、Vercel、IBM、Stripe、Spotify、Notion、Linear、Figma、Airbnb、Shopify、Claude、Supabase、NVIDIA、Nike、Miro、Slack 的分析，独立实现产品画廊、部署、资源表、商业叙事、媒体、文档、看板、画布等16个页面。营销关系被转译到对应任务，不宣称还原品牌真实产品；Notion等文档场景尤其是本库的任务化演绎。每项保留参考链接与接入代码。

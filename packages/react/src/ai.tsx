@@ -1,5 +1,6 @@
 "use client";
 import { useId, useRef, type ReactNode } from "react";
+import { classes } from "./primitives.js";
 export interface UiAiComposerProps {
   value: string;
   onValueChange: (value: string) => void;
@@ -13,6 +14,7 @@ export interface UiAiComposerProps {
   suggestions?: string[];
   tools?: ReactNode;
   attachments?: ReactNode;
+  className?: string;
 }
 export function UiAiComposer({
   value,
@@ -27,6 +29,7 @@ export function UiAiComposer({
   suggestions = [],
   tools,
   attachments,
+  className,
 }: UiAiComposerProps) {
   const id = useId(),
     composing = useRef(false);
@@ -35,7 +38,7 @@ export function UiAiComposer({
       onSubmit(value.trim());
   }
   return (
-    <div className="ui-ai-composer">
+    <div className={classes("ui-ai-composer", className)}>
       {!!suggestions.length && (
         <div className="ui-ai-suggestions" aria-label="可选提示词">
           {suggestions.map((s) => (
@@ -134,6 +137,7 @@ export interface UiAiSuggestionProps {
   onDismiss: () => void;
   onRetry?: () => void;
   meta?: ReactNode;
+  className?: string;
 }
 export function UiAiSuggestion({
   before,
@@ -145,9 +149,10 @@ export function UiAiSuggestion({
   onDismiss,
   onRetry,
   meta,
+  className,
 }: UiAiSuggestionProps) {
   return (
-    <section className="ui-ai-suggestion" aria-label={title}>
+    <section className={classes("ui-ai-suggestion", className)} aria-label={title}>
       <header>
         <span className="ui-ai-mark" aria-hidden="true">
           ✳
@@ -211,6 +216,7 @@ export interface UiToolActivityProps {
   onApprove?: () => void;
   onReject?: () => void;
   children?: ReactNode;
+  className?: string;
 }
 const labels = {
   running: "执行中",
@@ -232,10 +238,11 @@ export function UiToolActivity({
   onApprove,
   onReject,
   children,
+  className,
 }: UiToolActivityProps) {
   return (
     <section
-      className="ui-tool-activity"
+      className={classes("ui-tool-activity", className)}
       data-status={status}
       aria-label={title}
     >

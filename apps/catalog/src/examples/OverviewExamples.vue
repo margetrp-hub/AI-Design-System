@@ -33,6 +33,8 @@ const emit = defineEmits<{ navigate: [view: string] }>();
 const toast = useToast();
 const selection = ref("team");
 const segment = ref("month");
+const holdResult = ref("");
+const deLang = ref(false);
 const vueCount = manifest.items.filter(
   (item) => item.framework === "vue" && item.kind === "component",
 ).length;
@@ -132,6 +134,59 @@ const vueCount = manifest.items.filter(
         <UiButton variant="ghost" @click="emit('navigate', 'overlays')">
           试试弹层 <ArrowUpRight />
         </UiButton>
+      </div>
+    </UiPanel>
+    <UiPanel
+      title="结构几何与交互韧性"
+      description="统一 32px 图标档位、同心圆角、首行垂直居中与长按/多语言自适应"
+    >
+      <div class="ui-concentric">
+        <div class="ui-panel-inset">
+          <div class="ui-media-list">
+            <div class="ui-media-row">
+              <span class="ui-color-icon" data-color="blue" data-size="lg">
+                <ArrowRight />
+              </span>
+              <div class="ui-media-copy">
+                <strong>共享组件与同心圆角</strong>
+                <small>内圆角由外圆角减去容器内边距自动推导（--ui-inner-radius），行内图标始终对齐首行文字中心。</small>
+              </div>
+            </div>
+            <div class="ui-media-row">
+              <span class="ui-color-icon" data-color="teal" data-size="lg">
+                <MoreHorizontal />
+              </span>
+              <div class="ui-media-copy">
+                <strong>多语言与长按防误触</strong>
+                <small>长译文按钮启用 block 自适应增高不裁切；高危清理动作支持按满 1200ms 才触发确认。</small>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="ui-actions" style="margin-top: var(--ui-space-3)">
+          <UiButton
+            variant="secondary"
+            size="sm"
+            @click="deLang = !deLang"
+          >
+            {{ deLang ? "切换中文标签" : "切换德语长译文" }}
+          </UiButton>
+          <UiButton
+            variant="danger"
+            :hold-duration="1200"
+            @hold-confirm="holdResult = '已完成长按确认重置。'"
+          >
+            按住 1.2 秒清空草稿
+          </UiButton>
+        </div>
+        <div style="margin-top: var(--ui-space-3)">
+          <UiButton variant="primary" block @click="holdResult = deLang ? 'Herunterladen und lokale Einstellungen synchronisieren' : '同步当前设计变量'">
+            {{ deLang ? "Herunterladen und lokale Design-Tokens sofort synchronisieren" : "邀请团队成员协同" }}
+          </UiButton>
+        </div>
+        <p v-if="holdResult" class="demo-result" role="status">
+          {{ holdResult }}
+        </p>
       </div>
     </UiPanel>
   </div>

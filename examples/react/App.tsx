@@ -14,6 +14,10 @@ import {
   UiTabs,
   UiDialog,
   UiDrawer,
+  UiSettingsSection,
+  UiNumberInput,
+  UiMetadataList,
+  UiPopconfirm,
   UiDataTable,
   UiAuthLayout,
   UiBackdrop,
@@ -45,6 +49,8 @@ export default function App() {
     [agree, setAgree] = useState(true),
     [plan, setPlan] = useState("team"),
     [tab, setTab] = useState("nodes"),
+    [seats, setSeats] = useState<number | undefined>(5),
+    [lastNotice, setLastNotice] = useState(""),
     [progress, setProgress] = useState(0),
     [view, setView] = useState("profile");
 
@@ -293,8 +299,48 @@ export default function App() {
       <UiPanel
         title="React 管理端数据视图"
         description="共用 core.css 与 table-model 逻辑"
-        actions={<UiBadge color="blue">32 Components</UiBadge>}
+        actions={
+          <>
+            <UiBadge color="blue">38 Components</UiBadge>
+            <UiPopconfirm
+              title="确认重置示例席位？"
+              description="将恢复为默认 5 席位并清空提示记录。"
+              confirmLabel="确认重置"
+              onConfirm={() => {
+                setSeats(5);
+                setLastNotice("已就近重置示例席位。");
+              }}
+              trigger={
+                <UiButton type="button" size="sm" variant="secondary">
+                  重置席位
+                </UiButton>
+              }
+            />
+          </>
+        }
       >
+        <UiSettingsSection
+          title="配额与摘要"
+          description="与 Vue 共享同一套设置对齐和数值步进约束"
+        >
+          <UiNumberInput
+            label="并发席位"
+            value={seats}
+            onValueChange={setSeats}
+            min={1}
+            max={100}
+            step={1}
+            unit="席"
+          />
+        </UiSettingsSection>
+        <UiMetadataList
+          label="当前配置摘要"
+          items={[
+            { id: "plan", label: "部署方案", value: plan === "team" ? "团队版" : "个人版" },
+            { id: "seats", label: "席位配额", value: seats },
+            { id: "note", label: "最近动作", value: lastNotice },
+          ]}
+        />
         <UiTabs
           label="工作区视图"
           value={tab}

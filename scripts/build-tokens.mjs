@@ -12,8 +12,10 @@ let css =
 css += rule(
   ".ui-theme",
   data.base,
-  "  --ui-font-scale:1; color-scheme:light; color:var(--ui-text); font-family:var(--ui-font-sans); font-size:calc(var(--ui-font-base)*var(--ui-font-scale)); line-height:1.6; font-variant-numeric:tabular-nums; -webkit-font-smoothing:antialiased;\n",
+  "  --ui-inner-radius:max(0px,calc(var(--ui-panel-radius) - var(--ui-inset))); --ui-font-scale:1; color-scheme:light; color:var(--ui-text); font-family:var(--ui-font-sans); line-height:1.6; font-variant-numeric:tabular-nums; -webkit-font-smoothing:antialiased;\n",
 );
+css +=
+  ".ui-theme:not(:root), :where(:root.ui-theme) body { font-size:calc(var(--ui-font-base)*var(--ui-font-scale)); }\n";
 css += rule(
   ".ui-theme[data-ui-mode='dark']",
   data.dark,
@@ -76,7 +78,7 @@ for (const [font, values] of Object.entries(data.fonts)) {
 for (const [motion, values] of Object.entries(data.motions))
   css += rule(`.ui-theme[data-ui-motion='${motion}']`, values);
 css +=
-  "@media(pointer:coarse) { .ui-theme { --ui-control:44px; } }\n@media(prefers-reduced-motion:reduce) { .ui-theme { --ui-fast:0ms; --ui-normal:0ms; --ui-enter:0ms; } }\n";
+  "@media(pointer:coarse) { .ui-theme { --ui-control:44px; } }\n@media(prefers-reduced-motion:reduce) { .ui-theme { --ui-fast:0ms; --ui-normal:0ms; --ui-enter:0ms; --ui-ease-spring:linear; } }\n";
 const definitions = `// Generated from tokens.json. Do not edit.\nexport const definitions = ${JSON.stringify(data, null, 2)};\n`;
 for (const [name, content] of [
   ["tokens.css", css],

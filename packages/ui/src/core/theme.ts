@@ -43,3 +43,13 @@ export function themeAttrs(theme?: Theme) {
     style: { "--ui-font-scale": Math.max(1, Math.min(1.2, theme?.scale ?? 1)), "--ui-glass-tint": `${100-Math.max(0,Math.min(100,theme?.transparency??72))}%` },
   };
 }
+export function portalThemeProps(theme?: Theme, extraClass = "ui-portal") {
+  if (theme) return { class: ["ui-theme", extraClass], ...themeAttrs(theme) };
+  if (
+    typeof document !== "undefined" &&
+    document.documentElement.classList.contains("ui-theme")
+  ) {
+    return { class: extraClass };
+  }
+  return { class: ["ui-theme", extraClass], ...themeAttrs() };
+}
