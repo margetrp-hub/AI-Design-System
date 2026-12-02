@@ -29,7 +29,7 @@ Vue 入口 `@ai-design-system/ui`（支持 `/core`、`/ai`、`/effects`、`/stud
 
 | 导出 / 契约 | 关键接口 | 已实现行为 |
 | --- | --- | --- |
-| UiLayout | pattern: sidebar / topbar / master-detail / workbench / editorial / bento / settings / split / focused / conversation；label；header/navigation/default/aside/footer slots | 容器响应布局；插槽内容保持挂载，aside 不隐藏；conversation 独立滚动、底部输入slot；不提供路由或业务数据 |
+| UiLayout | pattern: sidebar / topbar / master-detail / workbench / editorial / bento / settings / split / focused / conversation / board / command-center / showcase / studio；label；header/navigation/default/aside/footer slots | 容器响应布局；插槽内容保持挂载，aside 不隐藏；conversation 独立滚动、底部输入slot；不提供路由或业务数据 |
 | UiSurface | decoration: none / gradient / fluted / grid；material: solid / frosted / glass / liquid；glassVariant: clear / regular | 参考装饰表面；未传值时跟随主题；液态层只折射背景，不移动文字 |
 | UiTextReveal | text；effect: fade / rise / blur；by: word / character / line；replay；duration | 字词行错峰；重播/替换文本不留下旧内容；完整文字只读屏一次 |
 | UiNumberTicker | value；duration；decimals；locale；label | 有限数字更新可中断衔接；非有限值显示横线；读屏获取准确终值 |
@@ -49,7 +49,7 @@ conversation 的默认桌面高度为680px，可在布局元素覆盖 `--ui-layo
 
 | 导出 | 关键接口 | 行为 |
 | --- | --- | --- |
-| UiButton | variant: primary / secondary / outline / ghost / danger / link；size: sm / md / lg / icon*；loading；block；holdDuration；@holdConfirm | 默认 type=button；加载防重复；block 支持长译文自动换行；holdDuration 支持可取消长按确认 |
+| UiButton | variant: primary / secondary / outline / ghost / danger / link；size: sm / md / lg / icon*；loading；block；holdDuration；@holdConfirm | 默认 variant=secondary（Vue/React 一致），默认 type=button；加载防重复；block 支持长译文自动换行；holdDuration 支持可取消长按确认，asChild 时同样透传禁用状态（aria-disabled）、忙碌与长按状态 |
 | UiInput | v-model: string；label；hint；error；required | 原生 input 属性透传，关联标签与错误 |
 | UiTextarea | 同上；rows | 原生多行输入、保留调整高度能力 |
 | UiField | label；hint；error；required；slot {id, describedby, invalid} | 复用字段外壳，宿主将 slot 属性传入自定义控件 |

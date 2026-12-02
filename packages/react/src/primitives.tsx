@@ -8,6 +8,9 @@ import {
   forwardRef,
   type ComponentPropsWithoutRef,
   type CSSProperties,
+  type FocusEvent as ReactFocusEvent,
+  type KeyboardEvent as ReactKeyboardEvent,
+  type PointerEvent as ReactPointerEvent,
   type ReactNode,
 } from "react";
 import { Slot } from "@radix-ui/react-slot";
@@ -116,7 +119,7 @@ export const UiButton = forwardRef<HTMLButtonElement, UiButtonProps>(
   function UiButton(
     {
       className,
-      variant = "primary",
+      variant = "secondary",
       size = "default",
       loading = false,
       disabled = false,
@@ -178,6 +181,7 @@ export const UiButton = forwardRef<HTMLButtonElement, UiButtonProps>(
 
     useEffect(() => cancelHold, []);
 
+    const isHold = Boolean(holdDuration && holdDuration > 0);
     if (asChild) {
       return (
         <Slot
@@ -187,14 +191,55 @@ export const UiButton = forwardRef<HTMLButtonElement, UiButtonProps>(
           data-variant={variant}
           data-size={size}
           data-block={block || undefined}
-          style={style}
+          data-hold={isHold ? "true" : undefined}
+          aria-disabled={disabled || loading || undefined}
+          aria-busy={loading || undefined}
+          style={
+            isHold
+              ? ({ ...style, "--ui-hold-progress": String(holdProgress) } as CSSProperties)
+              : style
+          }
+          onPointerDown={(event) => {
+            onPointerDown?.(event as unknown as ReactPointerEvent<HTMLButtonElement>);
+            if (event.button === 0) startHold();
+          }}
+          onPointerUp={(event) => {
+            onPointerUp?.(event as unknown as ReactPointerEvent<HTMLButtonElement>);
+            cancelHold();
+          }}
+          onPointerLeave={(event) => {
+            onPointerLeave?.(event as unknown as ReactPointerEvent<HTMLButtonElement>);
+            cancelHold();
+          }}
+          onPointerCancel={(event) => {
+            onPointerCancel?.(event as unknown as ReactPointerEvent<HTMLButtonElement>);
+            cancelHold();
+          }}
+          onKeyDown={(event) => {
+            onKeyDown?.(event as unknown as ReactKeyboardEvent<HTMLButtonElement>);
+            if (event.key === "Escape") {
+              cancelHold();
+              return;
+            }
+            if (isHold && (event.key === " " || event.key === "Enter")) {
+              event.preventDefault();
+              if (!event.repeat) startHold();
+            }
+          }}
+          onKeyUp={(event) => {
+            onKeyUp?.(event as unknown as ReactKeyboardEvent<HTMLButtonElement>);
+            if (event.key === " " || event.key === "Enter") cancelHold();
+          }}
+          onBlur={(event) => {
+            onBlur?.(event as unknown as ReactFocusEvent<HTMLButtonElement>);
+            cancelHold();
+          }}
         >
           {children}
         </Slot>
       );
     }
 
-    const isHold = Boolean(holdDuration && holdDuration > 0);
     return (
       <button
         {...props}
