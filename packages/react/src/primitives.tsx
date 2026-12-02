@@ -34,7 +34,7 @@ export const classes = (...values: (string | undefined | false)[]) =>
 
 export function themeAttributes(theme: UiThemeOptions = {}) {
   return {
-    "data-ui-skin": theme.skin ?? "pearl",
+    "data-ui-skin": theme.skin ?? "console",
     "data-ui-mode": theme.mode ?? "light",
     "data-ui-density": theme.density ?? "comfortable",
     "data-ui-palette": theme.palette ?? "default",

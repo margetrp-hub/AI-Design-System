@@ -6,8 +6,8 @@ defineProps<{kind:'list'|'workbench'|'settings'}>()
 const query=ref(''), selected=ref('a'), detail=ref(false), detailTrigger=ref<HTMLElement|null>(null), displayName=ref('我的工作空间'), email=ref(''), alerts=ref(true), copied=ref('')
 const records=[
   {id:'a',name:'共享组件接口',owner:'基础组件',status:'已整理',tone:'success',date:'11月13日',description:'统一按钮、输入、表格表面与弹层接口。项目领域组件继续保留自己的语义。'},
-  {id:'b',name:'示例 工作站风格',owner:'工作站',status:'迁移中',tone:'accent',date:'11月13日',description:'记录当前医疗灰白蓝方向。临床风险、权限和迁移结果仍由项目负责。'},
-  {id:'c',name:'Pearl 金额与层级',owner:'账户用量',status:'待复核',tone:'warning',date:'11月12日',description:'在黑金与独立深色表面中保持金额可读，单位与辅助说明分层。'}
+  {id:'b',name:'示例 工作站风格',owner:'工作站',status:'迁移中',tone:'accent',date:'11月13日',description:'记录通用灰白蓝工作站方向。业务规则、权限和迁移结果仍由项目负责。'},
+  {id:'c',name:'账户金额与层级',owner:'账户用量',status:'待复核',tone:'warning',date:'11月12日',description:'在深浅表面中保持金额可读，单位与辅助说明分层。'}
 ] as const
 const visible=computed(()=>records.filter(item=>item.name.includes(query.value)||item.owner.includes(query.value)))
 const current=computed(()=>records.find(item=>item.id===selected.value)!)

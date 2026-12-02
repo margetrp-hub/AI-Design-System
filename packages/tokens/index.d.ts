@@ -46,7 +46,7 @@ export type Decoration = "none" | "gradient" | "fluted" | "grid";
 export type ButtonFeel = "standard" | "tactile" | "flat";
 export type MotionPreset = "standard" | "crisp" | "soft" | "none";
 export interface TokenOptions {
-  skin?: "console" | "clinical" | "pearl";
+  skin?: "console" | "workspace" | "warm";
   mode?: "light" | "dark";
   density?: "comfortable" | "compact";
   palette?: Palette;

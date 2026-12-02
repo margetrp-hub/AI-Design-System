@@ -268,7 +268,7 @@ if (command === "install") {
   };
   const npmCommand = `npm install ${tarballs.map((f) => `${prefix}${f}`).join(" ")}`;
   const promptText = [
-    `# AI-Design-System 离线包安装配方（${framework} v${version}）`,
+    `# OHLao Craft UI 离线包安装配方（${framework} v${version}）`,
     `- tarballs 目录：\`${cleanDir}\``,
     `- npm 一键安装：\`${npmCommand}\``,
     `- pnpm 必填配置（避免解析远程 npm 404，需同时写入 \`dependencies\` 与 \`pnpm.overrides\`）：`,
@@ -448,7 +448,7 @@ if (command === "show" || command === "prompt") {
     styleImports.push(`@ai-design-system/styles/${item.layer}.css`);
   const importPath = item.importPath ?? item.package;
   const lines = [
-    `# AI-Design-System 组件迁移配方：${item.name} (${item.id})`,
+    `# OHLao Craft UI 组件迁移配方：${item.name} (${item.id})`,
     `- 适用框架：${framework}（包：${item.package} v${item.version}）`,
     `- 用途：${item.purpose ?? item.name}`,
     `- 组件导入：\`import { ${item.name} } from '${importPath}'\``,

@@ -34,6 +34,20 @@ export {
   type UiMessageFeedbackProps,
 } from "./ai/agent.js";
 
+export {
+  UiContextMeter,
+  UiAgentQueue,
+  UiAgentHandoffCard,
+  UiPromptCompare,
+  type ContextSegment,
+  type UiContextMeterProps,
+  type AgentQueueItem,
+  type UiAgentQueueProps,
+  type UiAgentHandoffCardProps,
+  type PromptCompareVariant,
+  type UiPromptCompareProps,
+} from "./ai/multi-agent.js";
+
 export type {
   TaskLogEntry,
   TaskStatus,

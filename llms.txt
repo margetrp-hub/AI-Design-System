@@ -1,4 +1,4 @@
-# AI Design System
+# OHLao Craft UI
 
 Reusable Vue/React design workshop, with visual languages, layouts, motion and browser-simulated AI examples.
 

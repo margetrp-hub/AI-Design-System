@@ -14,9 +14,9 @@ import * as ReactCore from "../packages/react/dist/core.js";
 import * as ReactAi from "../packages/react/dist/ai-entry.js";
 import * as ReactEffects from "../packages/react/dist/effects-entry.js";
 
-test("React subpath exports expose all 70 components without overlap errors", () => {
+test("React subpath exports expose all 100 components without overlap errors", () => {
   const names = Object.keys(ReactAll).filter((key) => /^Ui[A-Z]/.test(key));
-  assert.equal(names.length, 70, `Expected 70 Ui* exports, got ${names.length}: ${names.join(", ")}`);
+  assert.equal(names.length, 100, `Expected 100 Ui* exports, got ${names.length}: ${names.join(", ")}`);
   assert.ok("UiDataTable" in ReactCore);
   assert.ok("UiDialog" in ReactCore);
   assert.ok("UiDrawer" in ReactCore);
@@ -177,7 +177,7 @@ test("React SSR renders admin controls with matching .ui-* CSS classes and ARIA 
           actions: h(ReactCore.UiButton, { variant: "primary" }, "开始接入"),
         }),
         h(ReactCore.UiSiteFooter, {
-          brand: "AI Design System",
+          brand: "OHLao Craft UI",
           description: "统一设计底座",
           columns: [
             {
@@ -401,6 +401,46 @@ test("React themeAttributes, AI className forwarding and layered CSS exports wor
   assert.match(v11Html, /class="ui-slash-menu"/);
   assert.match(v11Html, /class="ui-agent-plan"/);
   assert.match(v11Html, /class="ui-msg-feedback"/);
+
+  const b1Html = renderToStaticMarkup(
+    h(
+      ReactCore.UiTheme,
+      { skin: "workspace", design: "geist" },
+      h(
+        "div",
+        null,
+        h(ReactCore.UiTreeView, {
+          nodes: [{ id: "root", label: "工作区", children: [{ id: "sub", label: "子目录" }] }],
+        }),
+        h(ReactCore.UiKanbanBoard, {
+          columns: [{ id: "todo", title: "待处理", cards: [{ id: "c1", title: "构建包" }] }],
+        }),
+        h(ReactCore.UiModelSelector, {
+          models: [{ id: "gpt-4o", name: "GPT-4o", provider: "Gateway" }],
+        }),
+        h(ReactCore.UiSecretField, {
+          label: "API Key",
+          secret: "sk-demo-****-9f2a",
+        }),
+        h(ReactCore.UiUptimeCard, {
+          service: "Gateway Edge",
+          uptimePercent: "99.98",
+          slices: [{ date: "2026-12-03", status: "up" }],
+        }),
+        h(ReactAi.UiContextMeter, { used: 24000, limit: 128000 }),
+        h(ReactAi.UiAgentQueue, {
+          items: [{ id: "q1", agent: "Planner", task: "校验配置", status: "running" }],
+        }),
+      ),
+    ),
+  );
+  assert.match(b1Html, /class="ui-tree"/);
+  assert.match(b1Html, /class="ui-kanban"/);
+  assert.match(b1Html, /class="ui-model-selector"/);
+  assert.match(b1Html, /class="ui-secret-field"/);
+  assert.match(b1Html, /class="ui-uptime-card"/);
+  assert.match(b1Html, /class="ui-context-meter"/);
+  assert.match(b1Html, /class="ui-agent-queue"/);
 
   for (const [pkgFile, files] of [
     ["packages/styles/package.json", ["tokens.css", "layered.css"]],

@@ -85,7 +85,7 @@ export const definitions = {
       "base": {},
       "dark": {}
     },
-    "clinical": {
+    "workspace": {
       "base": {
         "canvas": "#f5f7fa",
         "surface": "#ffffff",
@@ -121,7 +121,7 @@ export const definitions = {
         "accent-soft": "#23345c"
       }
     },
-    "pearl": {
+    "warm": {
       "base": {
         "canvas": "#f5f3ed",
         "surface": "#fffefb",

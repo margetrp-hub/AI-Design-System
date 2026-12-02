@@ -1,7 +1,7 @@
 export const skins = [
   {id:'console',name:'中性控制台',english:'Quiet console',source:'Product workspace',description:'实体工作面，细边框，低噪声。把空间留给连续操作。',radius:'6 / 12',color:'#282828',tags:['运营管理','配置表单','密集列表']},
-  {id:'clinical',name:'医疗工作站',english:'Clinical clarity',source:'示例',description:'灰白与蓝色，稳定位序，异常可读。面向专注的工作现场。',radius:'6 / 10',color:'#2b5aed',tags:['任务队列','上下文详情','状态判断']},
-  {id:'pearl',name:'Pearl · 黑金',english:'Warm precision',source:'Account workspace',description:'温暖中性色，柔和层次，清楚的金额与信息节奏。',radius:'8 / 14',color:'#826023',tags:['账户用量','资源目录','用户工作台']}
+  {id:'workspace',name:'清爽工作站',english:'Workspace clarity',source:'Workspace',description:'灰白与蓝色，稳定位序，异常可读。面向专注的通用工作台。',radius:'6 / 10',color:'#2b5aed',tags:['任务队列','上下文详情','状态判断']},
+  {id:'warm',name:'温润工作台',english:'Warm precision',source:'Account workspace',description:'温暖中性色，柔和层次，清楚的金额与信息节奏。',radius:'8 / 14',color:'#826023',tags:['账户用量','资源目录','用户工作台']}
 ] as const
 export const categoryOptions = [{value:'system',label:'设计体系'},{value:'component',label:'基础组件'},{value:'pattern',label:'页面模式'},{value:'motion',label:'动效细节'},{value:'reference',label:'视觉参考'}]
 export const stateOptions = [{value:'inbox',label:'待提炼'},{value:'distilled',label:'已提炼'},{value:'archived',label:'暂存历史'}]

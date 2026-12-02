@@ -252,6 +252,156 @@ export const usage = Object.fromEntries(
       "表格多选后的批量动作浮栏，支持选中计数、自定义操作与清空选择",
       "bulk batch selection action 批量 多选 操作栏",
     ],
+    [
+      "UiTreeView",
+      "可搜索展开的层级目录树，支持节点选中与徽标数量展示",
+      "tree view hierarchy folder node 树 目录 节点",
+    ],
+    [
+      "UiKanbanBoard",
+      "支持拖拽与状态列切换的多列看板视图",
+      "kanban board column drag card 看板 卡片 列",
+    ],
+    [
+      "UiScheduleTimeline",
+      "横向泳道排班与资源调度时间轴",
+      "schedule timeline lane gantt 排程 时间轴 泳道",
+    ],
+    [
+      "UiDiffViewer",
+      "文本、配置或代码行级前后对比视图",
+      "diff viewer compare patch 对比 差异",
+    ],
+    [
+      "UiStepper",
+      "多步骤状态流向条与可切换向导指示器",
+      "stepper wizard steps progress 步骤 条 向导",
+    ],
+    [
+      "UiAvatarStack",
+      "协作成员叠加头像组与溢出计数徽章",
+      "avatar stack members group 头像 叠放 成员",
+    ],
+    [
+      "UiToolbar",
+      "编辑器与工作台分组动作工具栏，支持粘滞吸顶",
+      "toolbar actions sticky bar 工具栏 操作栏",
+    ],
+    [
+      "UiSplitInspector",
+      "主从工作台详情检视面板，支持关闭与底部动作槽位",
+      "inspector split panel detail 详情 检视 侧栏",
+    ],
+    [
+      "UiCalendarMonth",
+      "通用月历网格与日期状态标记点选择视图",
+      "calendar month grid date 日历 月视图 排期",
+    ],
+    [
+      "UiPropertySheet",
+      "右侧属性检视网格，支持分组键、数值等宽与提示说明",
+      "property sheet inspector kv 属性 面板",
+    ],
+    [
+      "UiSectionNav",
+      "设置中心与长文档页内锚点章节目录导航",
+      "section nav anchor outline 目录 章节 锚点",
+    ],
+    [
+      "UiWorkspaceTabs",
+      "多标签页工作区切换栏，支持图标、修改圆点与关闭按钮",
+      "workspace tabs closeable dirty 标签页 工作区",
+    ],
+    [
+      "UiModelSelector",
+      "支持供应商分组、能力标签与搜索的模型选择器",
+      "model selector maas llm provider 模型 选择",
+    ],
+    [
+      "UiPricingMatrix",
+      "多模型输入/输出/缓存单价与倍率对比矩阵",
+      "pricing matrix rate multiplier 价格 矩阵 倍率",
+    ],
+    [
+      "UiSecretField",
+      "API Key 与凭据掩码字段，支持明暗切换、复制、轮换与吊销",
+      "secret api key token mask rotate 密钥 凭据",
+    ],
+    [
+      "UiEndpointCard",
+      "上游服务端点卡，展示健康状态、延迟、地区与探测动作",
+      "endpoint upstream gateway url 端点 网关 延迟",
+    ],
+    [
+      "UiRoutingRuleCard",
+      "加权、故障转移、低延迟与低成本网关路由规则卡",
+      "routing rule failover weighted 路由 策略 权重",
+    ],
+    [
+      "UiQuotaGauge",
+      "按已用/上限比例自动着色预警的资源配额仪表条",
+      "quota gauge limit usage 配额 仪表 上限",
+    ],
+    [
+      "UiRateLimitBadge",
+      "RPM/TPM/RPD/并发限流实时剩余水位胶囊",
+      "rate limit rpm tpm throttle 限流 并发",
+    ],
+    [
+      "UiTokenBreakdown",
+      "输入、输出与缓存命中 Token 构成比例分布条",
+      "token breakdown prompt completion cache 分解 统计",
+    ],
+    [
+      "UiWebhookLogRow",
+      "Webhook 投递记录行，支持状态码着色、载荷展开与重放",
+      "webhook log payload replay 回调 日志 重放",
+    ],
+    [
+      "UiProxyNodeCard",
+      "中继代理节点卡，展示协议、出口 IP、握手延迟与探测",
+      "proxy node relay exit latency 代理 节点 探测",
+    ],
+    [
+      "UiProviderBadge",
+      "供应商渠道身份徽标，附带地区与健康状态",
+      "provider badge channel vendor 供应商 渠道",
+    ],
+    [
+      "UiCurlPreview",
+      "多语言 SDK 与 cURL 调用代码片段标签切换复制器",
+      "curl sdk code preview snippet 示例 复制",
+    ],
+    [
+      "UiUptimeCard",
+      "服务可用性历史切片柱状图，点击切片查看异常明细",
+      "uptime status sla slices 可用性 状态 切片",
+    ],
+    [
+      "UiStatusIsland",
+      "悬浮胶囊式异步任务动态状态岛，支持展开详情与动作",
+      "status island floating pill task 状态岛 悬浮",
+    ],
+    [
+      "UiContextMeter",
+      "多段色块上下文窗口 Token 占用计量条",
+      "context window meter tokens 上下文 窗口 计量",
+    ],
+    [
+      "UiAgentQueue",
+      "多 Agent 并发任务队列，区分执行/审批/异常状态",
+      "agent queue multi concurrent 队列 任务 并发",
+    ],
+    [
+      "UiAgentHandoffCard",
+      "Agent 间任务转交与上下文摘要审计卡片",
+      "agent handoff transfer context 转交 交接",
+    ],
+    [
+      "UiPromptCompare",
+      "A/B 多版本提示词与模型输出对比采纳器",
+      "prompt compare ab variant diff 提示词 对比",
+    ],
   ].map(([name, purpose, keywords]) => [
     name,
     { purpose, keywords: keywords.split(" ") },

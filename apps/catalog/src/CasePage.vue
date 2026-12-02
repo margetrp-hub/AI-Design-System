@@ -6,7 +6,7 @@ import "./fonts.css";
 const requested = new URLSearchParams(location.search).get("case");
 const selected = designCases.find((item) => item.id === requested);
 if (selected) {
-  document.title = selected.name + " · AI Design System";
+  document.title = selected.name + " · OHLao Craft UI";
 }
 </script>
 <template>

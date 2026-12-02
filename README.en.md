@@ -1,6 +1,6 @@
-# AI Design System
+# OHLao Craft UI
 
-A personal design workshop made reusable: Vue and React components, complete visual languages, layout patterns, motion, and a portable design skill for AI agents.
+A reusable component and design workshop for Vue and React (`@ai-design-system/*`), complete visual languages, layout patterns, motion, and a portable design skill for AI agents.
 
 [Live demo](https://margetrp-hub.github.io/AI-Design-System/) · [中文](README.md) · [Skill](skills/ai-design-system/SKILL.md) · [API registry](registry/manifest.json)
 

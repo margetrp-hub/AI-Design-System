@@ -313,12 +313,12 @@ const vueCount = manifest.items.filter(
           ]"
         />
         <UiSiteFooter
-          brand="AI Design System"
+          brand="OHLao Craft UI"
           description="跨 Vue 与 React 的受控语义组件与视觉语言底座。"
           :columns="footerVariant === 'minimal' ? [] : footerColumns"
           :legal="footerLegal"
-          copyright="© 2026 AI Design System · MIT"
-          :wordmark="footerVariant === 'wordmark' ? 'AI DESIGN' : undefined"
+          copyright="© 2026 OHLao Craft UI · MIT"
+          :wordmark="footerVariant === 'wordmark' ? 'OHLAO CRAFT UI' : undefined"
           :variant="footerVariant"
         />
       </div>

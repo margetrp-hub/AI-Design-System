@@ -97,7 +97,7 @@ onMounted(load);
           "
           :color="field ? '#ffffff' : '#579eff'"
           :progress="progress"
-        /><strong v-if="layout === 'split'">AI Design System / VUE</strong
+        /><strong v-if="layout === 'split'">OHLao Craft UI / VUE</strong
         ><UiAuthCharacters
           v-if="layout === 'split'"
           :mode="focus ? 'typing' : 'idle'"

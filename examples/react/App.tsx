@@ -147,7 +147,7 @@ export default function App() {
             />
             {layout === "split" && (
               <>
-                <strong>AI Design System / REACT</strong>
+                <strong>OHLao Craft UI / REACT</strong>
                 <UiAuthCharacters mode={focus ? "typing" : "idle"} />
                 <h2 className="integration-visual-title">
                   同一个视觉资产，

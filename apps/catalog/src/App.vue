@@ -230,9 +230,9 @@ watch(view, () => {
     >
     <aside class="studio-sidebar">
       <a class="studio-brand" href="#" @click.prevent="view = 'overview'"
-        ><span class="brand-mark">ai</span
+        ><span class="brand-mark">oc</span
         ><span
-          ><strong>AI Design System</strong
+          ><strong>OHLao Craft UI</strong
           ><small>YOUR DESIGN WORKSHOP</small></span
         ></a
       >
@@ -269,7 +269,7 @@ watch(view, () => {
       <header class="studio-topbar">
         <UiBreadcrumbs
           :items="[
-            { label: 'AI Design System' },
+            { label: 'OHLao Craft UI' },
             { label: currentGroup.label },
           ]"
         />
@@ -291,7 +291,7 @@ watch(view, () => {
         <div v-if="view !== 'cases'" class="page-heading">
           <div>
             <span class="eyebrow"
-              >AI DESIGN SYSTEM / {{ view.toUpperCase() }}</span
+              >OHLAO CRAFT UI / {{ view.toUpperCase() }}</span
             >
             <h1>{{ currentGroup.title }}</h1>
             <p>{{ currentGroup.description }}</p>
@@ -489,7 +489,7 @@ watch(view, () => {
           >
         </div>
         <footer class="studio-footer">
-          <span>AI Design System / BUILT TO BE USED</span
+          <span>OHLao Craft UI / BUILT TO BE USED</span
           ><span>一套代码，多种表达。</span>
         </footer>
       </main>

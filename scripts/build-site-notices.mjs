@@ -19,8 +19,8 @@ const links = fonts.map((name) => {
 });
 writeFileSync(path.join(destination, "index.html"), `<!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
-<title>AI Design System — licenses</title><body>
-<h1>AI Design System licenses</h1>
+<title>OHLao Craft UI — licenses</title><body>
+<h1>OHLao Craft UI licenses</h1>
 <p><a href="../">Return to the workshop</a></p>
 <ul><li><a href="MIT.txt">Original code — MIT</a></li>
 <li><a href="third-party.txt">Magic UI adaptation notice</a></li>${links.join("\n")}</ul>

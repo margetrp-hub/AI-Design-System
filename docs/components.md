@@ -1,4 +1,4 @@
-# AI Design System 组件接口 · 1.1
+# OHLao Craft UI 组件接口 · 1.2
 
 Vue 入口 `@ai-design-system/ui`（支持 `/core`、`/ai`、`/effects`、`/studio` 子路径），React 入口 `@ai-design-system/react`（支持 `/core`、`/ai`、`/effects` 子路径），共用 `@ai-design-system/styles` 的分层样式（`core.css / languages.css / 6 套主力单语言 languages/<name>.css / effects.css / ai.css / studio.css` 或全量 `style.css`）。当前 **87 个 Vue、70 个 React 生产组件（共 157 导出）**；API 表和可操作示例见[在线工坊](https://margetrp-hub.github.io/AI-Design-System/)。源码维护在 `packages/ui/src/<domain>/` 与 `packages/react/src/`，16 个完整案例页面归属工坊 `apps/catalog/src/cases/`。`v1.1.0` 新增双端 **4 大进阶 Agent 组件**（`UiCodeBlock`、`UiSlashCommandMenu`、`UiAgentPlanBar`、`UiMessageFeedback`）、**3 大业务提效神器**（`UiChartCard`、`UiKeyValueEditor`、`UiBulkActionBar`）、`UiEmptyState` 5 态几何线性插画、Tokens `getChartPalette()` 以及 React **6 大高频核心原语零新增依赖齐平**（`UiAccordion`、`UiBreadcrumbs`、`UiCommand`、`UiTagsInput`、`UiFilePicker`、`UiAsyncState`），其余 Vue 专有布局与空间组件仍以 `registry/manifest.json` 为准。
 
@@ -151,7 +151,7 @@ conversation 的默认桌面高度为680px，可在布局元素覆盖 `--ui-layo
 
 ### 主题组合
 
-结构：console / clinical / pearl。配色：default / cobalt / iris / dream-pink / powder-blue / yellow-violet / jade / black-gold / neutral-black。配色覆盖颜色，结构保留圆角、间距、字号、阴影。三套结构与八套指定配色不是 24 套不同设计系统。
+结构：console / workspace / warm。配色：default / cobalt / iris / dream-pink / powder-blue / yellow-violet / jade / black-gold / neutral-black。配色覆盖颜色，结构保留圆角、间距、字号、阴影。三套结构与八套指定配色不是 24 套不同设计系统。
 
 `mode: light / dark`；`density: comfortable / compact`；`scale: 1..1.2`。CSS 使用 `--ui-*`，允许在主题作用域覆写。浮层由 provider 继承参数；自定义 CSS 变量覆盖还需同步到 portal 或使用正式 token。
 

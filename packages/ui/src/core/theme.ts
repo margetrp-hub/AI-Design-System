@@ -1,5 +1,5 @@
 import { inject, type ComputedRef, type InjectionKey } from "vue";
-export type Skin = "console" | "clinical" | "pearl";
+export type Skin = "console" | "workspace" | "warm";
 export type Mode = "light" | "dark";
 export type Density = "comfortable" | "compact";
 export type { Palette } from "@ai-design-system/tokens";

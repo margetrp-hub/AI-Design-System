@@ -1,16 +1,16 @@
 ---
 name: ai-design-system
-description: Build and refine interfaces using AI Design System components, visual languages, page layouts and motion. Use for reusable UI implementation, styling, component absorption, or AI and streaming interface design in Vue or React.
+description: Build and refine interfaces using OHLao Craft UI (@ai-design-system/*) components, visual languages, page layouts and motion. Use for reusable UI implementation, styling, component absorption, or AI and streaming interface design in Vue or React.
 license: MIT
 ---
 
-# AI Design System
+# OHLao Craft UI
 
 Turn a design direction into working, reusable UI. Use the user's references and product context; a calm workspace and an expressive landing page are both valid. Preserve approved choices instead of restarting discovery.
 
 ## Find the real implementation
 
-Locate the AI-Design-System checkout in the current workspace or a path supplied by the user. An installed skill does not imply the component packages are installed. If the checkout is absent, inspect installed package declarations and the consuming project's design owner; state what cannot be queried. Never invent component APIs.
+Locate the OHLao Craft UI (AI-Design-System) checkout in the current workspace or a path supplied by the user. An installed skill does not imply the component packages are installed. If the checkout is absent, inspect installed package declarations and the consuming project's design owner; state what cannot be queried. Never invent component APIs.
 
 From the checkout:
 

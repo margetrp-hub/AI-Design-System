@@ -70,6 +70,49 @@ export { default as UiLayout } from "./layout/UiLayout.vue";
 export { default as UiResizable } from "./layout/UiResizable.vue";
 export { default as UiViewportFrame } from "./layout/UiViewportFrame.vue";
 
+export { default as UiTreeView } from "./workbench/UiTreeView.vue";
+export type { TreeNode } from "./workbench/UiTreeView.vue";
+export { default as UiKanbanBoard } from "./workbench/UiKanbanBoard.vue";
+export type { KanbanCard, KanbanColumn } from "./workbench/UiKanbanBoard.vue";
+export { default as UiScheduleTimeline } from "./workbench/UiScheduleTimeline.vue";
+export type { ScheduleLane, ScheduleEvent } from "./workbench/UiScheduleTimeline.vue";
+export { default as UiDiffViewer } from "./workbench/UiDiffViewer.vue";
+export { default as UiStepper } from "./workbench/UiStepper.vue";
+export type { StepperItem } from "./workbench/UiStepper.vue";
+export { default as UiAvatarStack } from "./workbench/UiAvatarStack.vue";
+export type { AvatarStackItem } from "./workbench/UiAvatarStack.vue";
+export { default as UiToolbar } from "./workbench/UiToolbar.vue";
+export { default as UiSplitInspector } from "./workbench/UiSplitInspector.vue";
+export { default as UiCalendarMonth } from "./workbench/UiCalendarMonth.vue";
+export type { CalendarDayMark } from "./workbench/UiCalendarMonth.vue";
+export { default as UiPropertySheet } from "./workbench/UiPropertySheet.vue";
+export type { PropertyField } from "./workbench/UiPropertySheet.vue";
+export { default as UiSectionNav } from "./workbench/UiSectionNav.vue";
+export type { SectionNavItem } from "./workbench/UiSectionNav.vue";
+export { default as UiWorkspaceTabs } from "./workbench/UiWorkspaceTabs.vue";
+export type { WorkspaceTabItem } from "./workbench/UiWorkspaceTabs.vue";
+
+export { default as UiModelSelector } from "./maas/UiModelSelector.vue";
+export type { ModelOption } from "./maas/UiModelSelector.vue";
+export { default as UiPricingMatrix } from "./maas/UiPricingMatrix.vue";
+export type { PricingRow } from "./maas/UiPricingMatrix.vue";
+export { default as UiSecretField } from "./maas/UiSecretField.vue";
+export { default as UiEndpointCard } from "./maas/UiEndpointCard.vue";
+export { default as UiRoutingRuleCard } from "./maas/UiRoutingRuleCard.vue";
+export type { RoutingTarget } from "./maas/UiRoutingRuleCard.vue";
+export { default as UiQuotaGauge } from "./maas/UiQuotaGauge.vue";
+export { default as UiRateLimitBadge } from "./maas/UiRateLimitBadge.vue";
+export { default as UiTokenBreakdown } from "./maas/UiTokenBreakdown.vue";
+export { default as UiWebhookLogRow } from "./maas/UiWebhookLogRow.vue";
+export { default as UiProxyNodeCard } from "./maas/UiProxyNodeCard.vue";
+export { default as UiProviderBadge } from "./maas/UiProviderBadge.vue";
+export { default as UiCurlPreview } from "./maas/UiCurlPreview.vue";
+export type { CodeSnippetTab } from "./maas/UiCurlPreview.vue";
+
+export { default as UiUptimeCard } from "./ops/UiUptimeCard.vue";
+export type { UptimeSlice } from "./ops/UiUptimeCard.vue";
+export { default as UiStatusIsland } from "./ops/UiStatusIsland.vue";
+
 export {
   compositionChoices,
   coreDesignIds,

@@ -15,6 +15,13 @@ export type { SlashCommandItem } from "./ai/UiSlashCommandMenu.vue";
 export { default as UiAgentPlanBar } from "./ai/UiAgentPlanBar.vue";
 export type { AgentPlanStep } from "./ai/UiAgentPlanBar.vue";
 export { default as UiMessageFeedback } from "./ai/UiMessageFeedback.vue";
+export { default as UiContextMeter } from "./ai/UiContextMeter.vue";
+export type { ContextSegment } from "./ai/UiContextMeter.vue";
+export { default as UiAgentQueue } from "./ai/UiAgentQueue.vue";
+export type { AgentQueueItem } from "./ai/UiAgentQueue.vue";
+export { default as UiAgentHandoffCard } from "./ai/UiAgentHandoffCard.vue";
+export { default as UiPromptCompare } from "./ai/UiPromptCompare.vue";
+export type { PromptCompareVariant } from "./ai/UiPromptCompare.vue";
 export type {
   TaskLogEntry,
   TaskStatus,

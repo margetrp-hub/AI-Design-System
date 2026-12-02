@@ -1,8 +1,8 @@
-# AI Design System
+# OHLao Craft UI
 
 **把好的设计做成资产，让人和 AI 都能直接使用。**
 
-一个持续生长的个人设计工坊：可安装的 Vue / React 组件、完整视觉语言、页面骨架、动效与 AI 设计技能。自由搭配外观，也保留每种设计自己的性格。
+一个持续生长的个人设计工坊：可安装的 Vue / React 组件（`@ai-design-system/*`）、完整视觉语言、页面骨架、动效与 AI 设计技能。自由搭配外观，也保留每种设计自己的性格。
 
 [在线体验](https://margetrp-hub.github.io/AI-Design-System/) · [English](README.en.md) · [设计 Skill](skills/ai-design-system/SKILL.md) · [接入指南](docs/integration.md) · [设计契约](DESIGN.md)
 

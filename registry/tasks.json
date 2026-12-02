@@ -159,6 +159,34 @@
       "components": ["UiChartCard", "UiStatCard", "UiFilterBar", "UiKeyValueEditor", "UiBulkActionBar", "UiEmptyState"],
       "example": "apps/catalog/src/examples/OverviewExamples.vue",
       "note": "Data charts (with tokens.getChartPalette), KPI cards, env/header key-value editor, and multi-select bulk action bars."
+    },
+    {
+      "id": "workbench-navigation",
+      "frameworks": ["vue", "react"],
+      "components": ["UiTreeView", "UiKanbanBoard", "UiScheduleTimeline", "UiDiffViewer", "UiStepper", "UiAvatarStack", "UiToolbar", "UiSplitInspector", "UiCalendarMonth", "UiPropertySheet", "UiSectionNav", "UiWorkspaceTabs"],
+      "example": "packages/ui/src/workbench/UiTreeView.vue",
+      "note": "Full workspace suite: trees, kanban boards, schedule timelines, diff viewers, steppers, toolbars, property inspectors and tabbed workspaces."
+    },
+    {
+      "id": "maas-gateway-console",
+      "frameworks": ["vue", "react"],
+      "components": ["UiModelSelector", "UiPricingMatrix", "UiSecretField", "UiEndpointCard", "UiRoutingRuleCard", "UiQuotaGauge", "UiRateLimitBadge", "UiTokenBreakdown", "UiWebhookLogRow", "UiProxyNodeCard", "UiProviderBadge", "UiCurlPreview"],
+      "example": "packages/ui/src/maas/UiModelSelector.vue",
+      "note": "MaaS & API gateway management: model catalogs, pricing matrices, secret fields, endpoint routing, rate limiters, proxy nodes and cURL previews."
+    },
+    {
+      "id": "multi-agent-orchestration",
+      "frameworks": ["vue", "react"],
+      "components": ["UiContextMeter", "UiAgentQueue", "UiAgentHandoffCard", "UiPromptCompare"],
+      "example": "packages/ui/src/ai/UiAgentQueue.vue",
+      "note": "Multi-agent execution queues, context window segment meters, handoff cards and side-by-side prompt comparison."
+    },
+    {
+      "id": "ops-runtime-status",
+      "frameworks": ["vue", "react"],
+      "components": ["UiUptimeCard", "UiStatusIsland"],
+      "example": "packages/ui/src/ops/UiUptimeCard.vue",
+      "note": "Service uptime slices and floating expandable status island."
     }
   ]
 }

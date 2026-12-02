@@ -1,10 +1,10 @@
-# AI Design System · 设计契约
+# OHLao Craft UI · 设计契约
 
-版本：1.1.0，2026-12-02。设计值以 [tokens.json](packages/tokens/tokens.json) 为唯一事实源；组件接口以 [components.md](docs/components.md) 与 [registry/manifest.json](registry/manifest.json) 为准。支持自由组合的完整视觉语言，颜色变化或几个圆角参数不等于新风格。核心样式通过 `packages/styles/src/` 模块构建为 `core / languages / languages/<tier1>.css / effects / ai / studio`，字体包由宿主按需单独安装，16 个完整案例归属工坊演示。实际支持平台及验证见 [verification.md](docs/verification.md)。
+版本：1.2.0，2026-12-03。设计值以 [tokens.json](packages/tokens/tokens.json) 为唯一事实源；组件接口以 [components.md](docs/components.md) 与 [registry/manifest.json](registry/manifest.json) 为准。支持自由组合的完整视觉语言，颜色变化或几个圆角参数不等于新风格。核心样式通过 `packages/styles/src/` 模块构建为 `core / languages / languages/<tier1>.css / effects / ai / studio`，字体包由宿主按需单独安装，16 个完整案例归属工坊演示。实际支持平台及验证见 [verification.md](docs/verification.md)。
 
 ## 完整视觉语言与独立搭配
 
-视觉语言按钮选择协调的构图处理、材质、层级、字体与反馈默认值，保留当前配色、明暗、字号和密度。整套方案还带推荐页面骨架；用户可随后独立更换任一维度。console/clinical/pearl 只是历史项目外观种子，已从界面删除选择入口，兼容API仍保留。
+视觉语言按钮选择协调的构图处理、材质、层级、字体与反馈默认值，保留当前配色、明暗、字号和密度。整套方案还带推荐页面骨架；用户可随后独立更换任一维度。`console` / `workspace` / `warm` 为底层结构外观种子，推荐始终使用 6 套核心主力视觉语言。
 
 | 语言 | 结构、组件与文字 | 适用场景 / 吸收依据 |
 | --- | --- | --- |

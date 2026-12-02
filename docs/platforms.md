@@ -28,7 +28,7 @@ Vue 项目参考 shadcn-vue/Reka；React 项目参考 shadcn/ui。共享同一�
 
 ```js
 import { getNativeTokens } from '@ai-design-system/tokens'
-const t = getNativeTokens({skin:'clinical',mode:'dark',scale:1.1,reducedMotion:true})
+const t = getNativeTokens({skin:'workspace',mode:'dark',scale:1.1,reducedMotion:true})
 // 交给真实的 View / Text / Pressable；保留系统字体放大。
 const panel = {backgroundColor:t.colors.surface,borderRadius:t.radii.panel,padding:t.sizes.inset}
 ```

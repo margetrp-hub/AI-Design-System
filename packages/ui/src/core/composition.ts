@@ -399,7 +399,7 @@ export const designRecipes: ReadonlyArray<DesignRecipe> = [
   },
 ];
 const options: Record<string, readonly string[]> = {
-  skin: ["console", "clinical", "pearl"],
+  skin: ["console", "workspace", "warm"],
   palette: [
     "default",
     "cobalt",

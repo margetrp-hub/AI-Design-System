@@ -168,7 +168,7 @@ test("mobile navigation dismisses and reaches the real React installation guide"
     .click();
   await expect(page.getByRole("dialog")).toHaveCount(0);
   await page
-    .getByRole("button", { name: "React 70 个组件", exact: true })
+    .getByRole("button", { name: "React 100 个组件", exact: true })
     .click();
   await expect(page.locator(".install-command")).toContainText(
     `ai-design-system-react-${reactPackage.version}.tgz`,

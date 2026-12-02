@@ -29,11 +29,11 @@ test('category text and progress retain contrast in every theme without changing
   }
 })
 test('native mapping stays numeric, touch sized, scales type without shrinking layout and reduces motion',()=>{
-  const base=getNativeTokens({skin:'clinical',mode:'dark',density:'compact'})
-  const scaled=getNativeTokens({skin:'clinical',mode:'dark',density:'compact',scale:1.2,reducedMotion:true})
+  const base=getNativeTokens({skin:'workspace',mode:'dark',density:'compact'})
+  const scaled=getNativeTokens({skin:'workspace',mode:'dark',density:'compact',scale:1.2,reducedMotion:true})
   assert.equal(base.sizes.controlMinHeight,44);assert.equal(base.typography.body,15);assert.equal(scaled.typography.body,18)
   assert.deepEqual(base.sizes,scaled.sizes);assert.deepEqual(scaled.motionMs,{fast:0,normal:0,enter:0})
-  assert.equal(scaled.colors.accent,resolveTokens({skin:'clinical',mode:'dark'}).accent)
+  assert.equal(scaled.colors.accent,resolveTokens({skin:'workspace',mode:'dark'}).accent)
   assert.equal('shadow' in scaled,false);assert.throws(()=>resolveTokens({skin:'unknown'}))
 })
 
