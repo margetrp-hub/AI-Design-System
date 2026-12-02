@@ -316,9 +316,11 @@ export function UiScheduleTimeline({
   function barStyle(ev: ScheduleEvent): CSSProperties {
     const s = Math.max(startHour, Math.min(endHour, ev.startHour));
     const e = Math.max(s + 0.5, Math.min(endHour, ev.endHour));
+    const left = Math.min(96, ((s - startHour) / span) * 100);
+    const width = Math.min(100 - left, Math.max(4, ((e - s) / span) * 100));
     return {
-      left: `${((s - startHour) / span) * 100}%`,
-      width: `${Math.max(4, ((e - s) / span) * 100)}%`,
+      left: `${left}%`,
+      width: `${width}%`,
     };
   }
 

@@ -17,7 +17,7 @@ npm run ui -- prompt --framework vue UiTaskLog --raw
 
 退出码 0 为成功，2 为参数错误，3 为无实现/无匹配，4 为缺少索引或源码指纹过期。stale 时运行 `npm run build:registry` 再查询。`find` 按空格分词做 AND 匹配，中文用单个关键词更方便；可配合 `--layer` 过滤核心控件与扩展特效。
 
-Vue 的 `UiAiComposer` 用 `v-model`，React 用 `value/onValueChange`；React `UiTaskLog` 根据 `onCancel` 是否存在显示取消操作。`1.1.0` 版本中，React 已累计导出 **70 个组件**、Vue 导出 **87 个组件**（合计 **157**），双端齐平提供完整 **9 组件 Agent UI 套件**（`UiAgentShell` / `UiAgentPlanBar` / `UiChatMessage` / `UiThinkingBlock` / `UiCodeBlock` / `UiSlashCommandMenu` / `UiMessageFeedback` / `UiApprovalCard` / `UiCitationList`），并与 Vue 核心交互原语（含 `UiCommand` / `UiAccordion` / `UiBreadcrumbs` / `UiTagsInput` / `UiFilePicker` / `UiAsyncState` 等）全面齐平且零新增第三方运行时依赖；React 仍不含 `UiLayout`、液态 SVG 折射运行时和栖间空间组件，查询结果以 `registry/manifest.json` 与 `npm run ui -- show` 为准。
+Vue 的 `UiAiComposer` 用 `v-model`，React 用 `value/onValueChange`；React `UiTaskLog` 根据 `onCancel` 是否存在显示取消操作。当前 `1.5.1` 版本中，React 已累计导出 **190 个组件**、Vue 导出 **207 个组件**（合计 **397**），双端全面覆盖 **10 大通用产品域**（工作台/看板/排期、MaaS/网关、Multi-Agent/编排/多模态、数据平台遥测、RBAC/2FA 安全治理、财务对账、监控产线、媒体收件箱、高级输入滑条与骨架官网）及内置双向滚动条优化；React 仍不含 `UiLayout`、液态 SVG 折射运行时和栖间空间组件，查询结果以 `registry/manifest.json` 与 `npm run ui -- show` 为准。
 
 examples/vue 和 examples/react 从包导入，无源码 alias。npm run check:packages 将 tgz 安装到独立消费环境，逐文件检查，再构建示例。
 

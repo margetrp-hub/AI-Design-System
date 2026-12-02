@@ -16,7 +16,7 @@ async function copySettings() {try {await navigator.clipboard.writeText(JSON.str
 </script>
 <template>
   <div class="pattern-wrap">
-    <div class="pattern-topline"><span class="pattern-wordmark"><span class="pattern-symbol">同</span> 设计工作室</span><UiBadge>布局示例 · 合成记录</UiBadge></div>
+    <div class="pattern-topline"><span class="pattern-wordmark"><span class="pattern-symbol">同</span> OHLao Craft UI</span><UiBadge>布局示例 · 合成记录</UiBadge></div>
     <template v-if="kind==='list'">
       <div class="pattern-heading"><div><span class="eyebrow">WORKSPACE / ASSETS</span><h3>资产整理</h3><p>清楚的状态，连续的操作面。</p></div><span class="pattern-counter">03 <small>条示例</small></span></div>
       <div class="pattern-filter"><UiInput v-model="query" label="搜索资产" placeholder="名称或分类"/><span class="muted small">筛选后查看详情，保留当前条件</span></div>

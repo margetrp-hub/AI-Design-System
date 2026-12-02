@@ -24,28 +24,76 @@
   }
 }
 
-.ui-theme .ui-scroll-x,
-.ui-theme .ui-scroll-y,
-.ui-theme .ui-scroll-both,
-.ui-theme .ui-table-wrap,
-.ui-theme .ui-kanban,
-.ui-theme .ui-timeline,
-.ui-theme .ui-pricing-matrix,
-.ui-theme .ui-perm-matrix,
-.ui-theme .ui-lineage-path,
-.ui-theme .ui-code-body,
-.ui-theme .ui-curl-pre,
-.ui-theme .ui-webhook-payload,
-.ui-theme .ui-log-stream,
-.ui-theme .ui-workspace-tabs {
+:where(.ui-theme, html.ui-theme body),
+:where(.ui-theme) :where(
+  .ui-scroll-x,
+  .ui-scroll-y,
+  .ui-scroll-both,
+  .ui-table-scroll,
+  .ui-dialog,
+  .ui-tabs-list,
+  .ui-menu,
+  .ui-popover,
+  .ui-command-list,
+  .ui-split-panel,
+  .ui-viewport-stage,
+  .ui-layout-content,
+  .ui-layout-nav,
+  .ui-kanban,
+  .ui-timeline-grid,
+  .ui-diff-pane,
+  .ui-pricing-matrix,
+  .ui-perm-matrix,
+  .ui-lineage-path,
+  .ui-code-block-pre,
+  .ui-curl-pre,
+  .ui-webhook-payload,
+  .ui-log-stream,
+  .ui-workspace-tabs,
+  .ui-agent-sidebar,
+  .ui-agent-inspector,
+  .ui-agent-stream,
+  .ui-slash-menu,
+  .ui-task-viewport,
+  .ui-feature-compare
+) {
   scrollbar-width: thin;
   scrollbar-color: var(--ui-scrollbar-thumb) var(--ui-scrollbar-track);
+}
+
+:where(.ui-theme) :where(
+  .ui-scroll-x,
+  .ui-scroll-y,
+  .ui-scroll-both,
+  .ui-table-scroll,
+  .ui-dialog,
+  .ui-menu,
+  .ui-popover,
+  .ui-command-list,
+  .ui-split-panel,
+  .ui-viewport-stage,
+  .ui-kanban,
+  .ui-timeline-grid,
+  .ui-diff-pane,
+  .ui-pricing-matrix,
+  .ui-perm-matrix,
+  .ui-lineage-path,
+  .ui-code-block-pre,
+  .ui-curl-pre,
+  .ui-webhook-payload,
+  .ui-log-stream,
+  .ui-workspace-tabs,
+  .ui-agent-sidebar,
+  .ui-agent-inspector,
+  .ui-agent-stream,
+  .ui-slash-menu,
+  .ui-task-viewport,
+  .ui-feature-compare
+) {
   overscroll-behavior: contain;
 }
 
-.ui-theme .ui-scroll-y,
-.ui-theme .ui-scroll-both,
-.ui-theme .ui-log-stream {
+:where(.ui-theme) :where(.ui-scroll-y, .ui-scroll-both, .ui-log-stream) {
   scrollbar-gutter: stable;
 }
 
@@ -155,94 +203,61 @@
 
 /* Legacy fallback for WebKit/Blink engines without standard scrollbar-color */
 @supports not (scrollbar-color: auto) {
-  .ui-theme .ui-scroll-x,
-  .ui-theme .ui-scroll-y,
-  .ui-theme .ui-scroll-both,
-  .ui-theme .ui-table-wrap,
-  .ui-theme .ui-kanban,
-  .ui-theme .ui-timeline,
-  .ui-theme .ui-pricing-matrix,
-  .ui-theme .ui-perm-matrix,
-  .ui-theme .ui-lineage-path,
-  .ui-theme .ui-code-body,
-  .ui-theme .ui-curl-pre,
-  .ui-theme .ui-webhook-payload,
-  .ui-theme .ui-log-stream,
-  .ui-theme .ui-workspace-tabs {
+  :where(.ui-theme, html.ui-theme body),
+  :where(.ui-theme) :where(
+    .ui-scroll-x,
+    .ui-scroll-y,
+    .ui-scroll-both,
+    .ui-table-scroll,
+    .ui-dialog,
+    .ui-tabs-list,
+    .ui-menu,
+    .ui-popover,
+    .ui-command-list,
+    .ui-split-panel,
+    .ui-viewport-stage,
+    .ui-layout-content,
+    .ui-layout-nav,
+    .ui-kanban,
+    .ui-timeline-grid,
+    .ui-diff-pane,
+    .ui-pricing-matrix,
+    .ui-perm-matrix,
+    .ui-lineage-path,
+    .ui-code-block-pre,
+    .ui-curl-pre,
+    .ui-webhook-payload,
+    .ui-log-stream,
+    .ui-workspace-tabs,
+    .ui-agent-sidebar,
+    .ui-agent-inspector,
+    .ui-agent-stream,
+    .ui-slash-menu,
+    .ui-task-viewport,
+    .ui-feature-compare
+  ) {
     scrollbar-width: auto;
   }
 
-  .ui-theme .ui-scroll-x::-webkit-scrollbar,
-  .ui-theme .ui-scroll-y::-webkit-scrollbar,
-  .ui-theme .ui-scroll-both::-webkit-scrollbar,
-  .ui-theme .ui-table-wrap::-webkit-scrollbar,
-  .ui-theme .ui-kanban::-webkit-scrollbar,
-  .ui-theme .ui-timeline::-webkit-scrollbar,
-  .ui-theme .ui-pricing-matrix::-webkit-scrollbar,
-  .ui-theme .ui-perm-matrix::-webkit-scrollbar,
-  .ui-theme .ui-lineage-path::-webkit-scrollbar,
-  .ui-theme .ui-code-body::-webkit-scrollbar,
-  .ui-theme .ui-curl-pre::-webkit-scrollbar,
-  .ui-theme .ui-webhook-payload::-webkit-scrollbar,
-  .ui-theme .ui-log-stream::-webkit-scrollbar,
-  .ui-theme .ui-workspace-tabs::-webkit-scrollbar {
+  :where(.ui-theme) ::-webkit-scrollbar {
     width: 8px;
     height: 8px;
   }
 
-  .ui-theme .ui-scroll-x::-webkit-scrollbar-thumb,
-  .ui-theme .ui-scroll-y::-webkit-scrollbar-thumb,
-  .ui-theme .ui-scroll-both::-webkit-scrollbar-thumb,
-  .ui-theme .ui-table-wrap::-webkit-scrollbar-thumb,
-  .ui-theme .ui-kanban::-webkit-scrollbar-thumb,
-  .ui-theme .ui-timeline::-webkit-scrollbar-thumb,
-  .ui-theme .ui-pricing-matrix::-webkit-scrollbar-thumb,
-  .ui-theme .ui-perm-matrix::-webkit-scrollbar-thumb,
-  .ui-theme .ui-lineage-path::-webkit-scrollbar-thumb,
-  .ui-theme .ui-code-body::-webkit-scrollbar-thumb,
-  .ui-theme .ui-curl-pre::-webkit-scrollbar-thumb,
-  .ui-theme .ui-webhook-payload::-webkit-scrollbar-thumb,
-  .ui-theme .ui-log-stream::-webkit-scrollbar-thumb,
-  .ui-theme .ui-workspace-tabs::-webkit-scrollbar-thumb {
+  :where(.ui-theme) ::-webkit-scrollbar-thumb {
     background: var(--ui-scrollbar-thumb);
     border-radius: 999px;
   }
 
-  .ui-theme .ui-scroll-x::-webkit-scrollbar-thumb:hover,
-  .ui-theme .ui-scroll-y::-webkit-scrollbar-thumb:hover,
-  .ui-theme .ui-scroll-both::-webkit-scrollbar-thumb:hover,
-  .ui-theme .ui-table-wrap::-webkit-scrollbar-thumb:hover,
-  .ui-theme .ui-kanban::-webkit-scrollbar-thumb:hover,
-  .ui-theme .ui-timeline::-webkit-scrollbar-thumb:hover,
-  .ui-theme .ui-pricing-matrix::-webkit-scrollbar-thumb:hover,
-  .ui-theme .ui-perm-matrix::-webkit-scrollbar-thumb:hover,
-  .ui-theme .ui-lineage-path::-webkit-scrollbar-thumb:hover,
-  .ui-theme .ui-code-body::-webkit-scrollbar-thumb:hover,
-  .ui-theme .ui-curl-pre::-webkit-scrollbar-thumb:hover,
-  .ui-theme .ui-webhook-payload::-webkit-scrollbar-thumb:hover,
-  .ui-theme .ui-log-stream::-webkit-scrollbar-thumb:hover,
-  .ui-theme .ui-workspace-tabs::-webkit-scrollbar-thumb:hover {
+  :where(.ui-theme) ::-webkit-scrollbar-thumb:hover {
     background: var(--ui-scrollbar-thumb-hover);
   }
 
-  .ui-theme .ui-scroll-x::-webkit-scrollbar-track,
-  .ui-theme .ui-scroll-y::-webkit-scrollbar-track,
-  .ui-theme .ui-scroll-both::-webkit-scrollbar-track,
-  .ui-theme .ui-table-wrap::-webkit-scrollbar-track,
-  .ui-theme .ui-kanban::-webkit-scrollbar-track,
-  .ui-theme .ui-timeline::-webkit-scrollbar-track,
-  .ui-theme .ui-pricing-matrix::-webkit-scrollbar-track,
-  .ui-theme .ui-perm-matrix::-webkit-scrollbar-track,
-  .ui-theme .ui-lineage-path::-webkit-scrollbar-track,
-  .ui-theme .ui-code-body::-webkit-scrollbar-track,
-  .ui-theme .ui-curl-pre::-webkit-scrollbar-track,
-  .ui-theme .ui-webhook-payload::-webkit-scrollbar-track,
-  .ui-theme .ui-log-stream::-webkit-scrollbar-track,
-  .ui-theme .ui-workspace-tabs::-webkit-scrollbar-track {
+  :where(.ui-theme) ::-webkit-scrollbar-track {
     background: var(--ui-scrollbar-track);
   }
 
-  .ui-theme ::-webkit-scrollbar-corner {
+  :where(.ui-theme) ::-webkit-scrollbar-corner {
     background: transparent;
   }
 }

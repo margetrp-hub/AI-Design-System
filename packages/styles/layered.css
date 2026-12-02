@@ -2,3 +2,16 @@
 @import "@ai-design-system/tokens/tokens.css" layer(base);
 @import "./core.css" layer(components);
 @import "./languages.css" layer(components);
+
+/* @property at-rules must remain unlayered top-level per CSS Cascade Layers spec */
+@property --ui-fade-start {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --ui-fade-end {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}

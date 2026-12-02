@@ -1,5 +1,9 @@
 # Verification
 
+## Release · 1.5.1 · 2026-12-03
+
+Deep audit & hardening patch fixing 8 subtle defects: expanded `packages/styles/src/scrollbars.css` with `:where()` selectors to cover all real scrollable containers (`.ui-table-scroll`, `.ui-timeline-grid`, `.ui-code-block-pre`, `.ui-dialog`, `.ui-tabs-list`, `.ui-menu`, `.ui-popover`, `.ui-command-list`, `.ui-split-panel`, `.ui-viewport-stage`, `.ui-agent-*`, `.ui-task-viewport`, `.ui-diff-pane`, `.ui-kanban`), moved `@property --ui-fade-start` / `--ui-fade-end` outside CSS cascade layers in `packages/styles/layered.css` for Tailwind CSS v4 builds, added `.ui-select` and `.ui-tree-search` styling, moved `UiNotificationCenter` grid layout out of `.ui-scroll-y` pseudo-element track flow, fixed `UiShareInvitePanel` `defaultRole` sync, fixed `UiScheduleTimeline` right-edge width overflow, added `useId()` unique field IDs in `UiPropertySheet`, and added full `role="radio"` / arrow-key / `Escape` keyboard support across `UiRatingInput`, `UiLightboxModal`, `UiMobileSheet`, and `UiShortcutHelpDialog`.
+
 ## Release · 1.2.0 – 1.5.0 · 2026-12-03
 
 Renamed the design system to **OHLao Craft UI** (while keeping `@ai-design-system/*` package scopes), purged all legacy project skin aliases and vertical-industry labels (`console` | `workspace` | `warm` generic skins only), added global bidirectional scrollbar polish (`packages/styles/src/scrollbars.css`), and expanded cross-framework parity across 4 batched releases (`v1.2.0` -> `v1.3.0` -> `v1.4.0` -> `v1.5.0`) by **+120 dual-framework components (+240 exports)** covering Workbench, MaaS Gateway, Multi-Agent/Orchestration/Multimodal, Universal Data Platform Telemetry, RBAC/2FA Governance, Billing & Reconciliation, Ops Pipelines & Monitoring, Media & Inbox, Advanced Inputs & Range Sliders, and App Shell/Marketing Fallbacks. Totals: **207 Vue + 190 React = 397** production exports.

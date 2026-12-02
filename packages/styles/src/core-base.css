@@ -123,7 +123,8 @@
   font-size: 0.92em;
   font-weight: 500;
 }
-.ui-input {
+.ui-input,
+.ui-select {
   min-height: var(--ui-control);
   width: 100%;
   min-width: 0;
@@ -134,10 +135,15 @@
   background: var(--ui-surface);
   line-height: 1.4;
 }
+select.ui-select {
+  width: auto;
+  min-width: 110px;
+}
 .ui-input::placeholder {
   color: var(--ui-muted);
 }
-.ui-input[aria-invalid="true"] {
+.ui-input[aria-invalid="true"],
+.ui-select[aria-invalid="true"] {
   border-color: var(--ui-danger);
 }
 .ui-field small {
@@ -499,7 +505,8 @@
   resize: vertical;
   min-height: 90px;
 }
-.ui-input:disabled {
+.ui-input:disabled,
+.ui-select:disabled {
   opacity: 0.55;
   cursor: not-allowed;
 }
@@ -1615,6 +1622,7 @@
 @media (forced-colors: active) {
   .ui-button,
   .ui-input,
+  .ui-select,
   .ui-badge,
   .ui-panel,
   .ui-switch-track {

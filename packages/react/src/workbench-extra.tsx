@@ -1,5 +1,5 @@
 "use client";
-import { useMemo, useState, type ReactNode } from "react";
+import { useId, useMemo, useState, type ReactNode } from "react";
 import { classes, UiButton } from "./primitives.js";
 
 export interface UiToolbarProps {
@@ -217,6 +217,7 @@ export function UiPropertySheet({
   onChangeField,
   className,
 }: UiPropertySheetProps) {
+  const uid = useId();
   return (
     <section className={classes("ui-property-sheet", className)} aria-label={label || title}>
       {title ? (
@@ -227,12 +228,12 @@ export function UiPropertySheet({
       <div>
         {fields.map((field) => (
           <div key={field.key} className="ui-property-row">
-            <label htmlFor={`prop-${field.key}`} style={{ color: "var(--ui-muted)" }}>
+            <label htmlFor={`${uid}-${field.key}`} style={{ color: "var(--ui-muted)" }}>
               {field.label}
             </label>
             {field.type === "select" && field.options?.length ? (
               <select
-                id={`prop-${field.key}`}
+                id={`${uid}-${field.key}`}
                 className="ui-select"
                 value={field.value}
                 disabled={field.readonly}
@@ -246,7 +247,7 @@ export function UiPropertySheet({
               </select>
             ) : (
               <input
-                id={`prop-${field.key}`}
+                id={`${uid}-${field.key}`}
                 type={field.type === "number" ? "number" : "text"}
                 className="ui-input"
                 value={field.value}

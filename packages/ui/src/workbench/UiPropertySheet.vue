@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { useId } from "vue";
+
 export interface PropertyField {
   key: string;
   label: string;
@@ -21,6 +23,7 @@ const props = withDefaults(
 );
 
 const emit = defineEmits<{ changeField: [payload: { key: string; value: string }] }>();
+const uid = useId();
 </script>
 
 <template>
@@ -30,10 +33,10 @@ const emit = defineEmits<{ changeField: [payload: { key: string; value: string }
     </header>
     <div>
       <div v-for="field in props.fields" :key="field.key" class="ui-property-row">
-        <label :for="`prop-${field.key}`" style="color: var(--ui-muted)">{{ field.label }}</label>
+        <label :for="`${uid}-${field.key}`" style="color: var(--ui-muted)">{{ field.label }}</label>
         <select
           v-if="field.type === 'select' && field.options?.length"
-          :id="`prop-${field.key}`"
+          :id="`${uid}-${field.key}`"
           class="ui-select"
           :value="field.value"
           :disabled="field.readonly"
@@ -45,7 +48,7 @@ const emit = defineEmits<{ changeField: [payload: { key: string; value: string }
         </select>
         <input
           v-else
-          :id="`prop-${field.key}`"
+          :id="`${uid}-${field.key}`"
           :type="field.type === 'number' ? 'number' : 'text'"
           class="ui-input"
           :value="field.value"

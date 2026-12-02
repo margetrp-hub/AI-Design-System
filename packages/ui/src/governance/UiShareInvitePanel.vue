@@ -1,9 +1,9 @@
 <script setup lang="ts">
-import { ref } from "vue";
+import { ref, watch } from "vue";
 import UiButton from "../primitives/UiButton.vue";
 import UiCopyButton from "../primitives/UiCopyButton.vue";
 
-withDefaults(
+const props = withDefaults(
   defineProps<{
     title?: string;
     inviteLink?: string;
@@ -19,7 +19,14 @@ withDefaults(
 
 const emit = defineEmits<{ invite: [email: string, role: string] }>();
 const email = ref("");
-const role = ref("member");
+const role = ref(props.defaultRole);
+
+watch(
+  () => props.defaultRole,
+  (val) => {
+    role.value = val;
+  },
+);
 
 function submit() {
   const clean = email.value.trim();

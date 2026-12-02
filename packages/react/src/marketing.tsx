@@ -1,5 +1,5 @@
 "use client";
-import { useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { classes, UiButton } from "./primitives.js";
 
 export interface UiTestimonialCardProps {
@@ -183,6 +183,15 @@ export function UiShortcutHelpDialog({
   bindings,
   className,
 }: UiShortcutHelpDialogProps) {
+  useEffect(() => {
+    if (!open || typeof window === "undefined") return;
+    const onKeydown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onOpenChange?.(false);
+    };
+    window.addEventListener("keydown", onKeydown);
+    return () => window.removeEventListener("keydown", onKeydown);
+  }, [open, onOpenChange]);
+
   if (!open) return null;
   return (
     <section

@@ -1,5 +1,5 @@
 "use client";
-import { useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { classes, UiButton } from "./primitives.js";
 
 export interface UiPageHeaderProps {
@@ -111,6 +111,15 @@ export function UiMobileSheet({
   children,
   className,
 }: UiMobileSheetProps) {
+  useEffect(() => {
+    if (!open || typeof window === "undefined") return;
+    const onKeydown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onOpenChange?.(false);
+    };
+    window.addEventListener("keydown", onKeydown);
+    return () => window.removeEventListener("keydown", onKeydown);
+  }, [open, onOpenChange]);
+
   if (!open) return null;
   return (
     <aside
@@ -163,23 +172,25 @@ export function UiNotificationCenter({
           全部已读
         </UiButton>
       </header>
-      <div className="ui-scroll-y" style={{ maxHeight: 240, display: "grid", gap: 6 }}>
-        {items.map((item) => (
-          <button
-            key={item.id}
-            type="button"
-            className="ui-inbox-row"
-            data-unread={item.unread ? "true" : "false"}
-            style={{ width: "100%", textAlign: "left", cursor: "pointer" }}
-            onClick={() => onSelect?.(item.id)}
-          >
-            <div>
-              <strong style={{ fontSize: "var(--ui-font-caption)" }}>{item.title}</strong>
-              <div style={{ fontSize: 12, color: "var(--ui-muted)" }}>{item.body}</div>
-            </div>
-            <small style={{ color: "var(--ui-muted)" }}>{item.time}</small>
-          </button>
-        ))}
+      <div className="ui-scroll-y" style={{ maxHeight: 240 }}>
+        <div style={{ display: "grid", gap: 6 }}>
+          {items.map((item) => (
+            <button
+              key={item.id}
+              type="button"
+              className="ui-inbox-row"
+              data-unread={item.unread ? "true" : "false"}
+              style={{ width: "100%", textAlign: "left", cursor: "pointer" }}
+              onClick={() => onSelect?.(item.id)}
+            >
+              <div>
+                <strong style={{ fontSize: "var(--ui-font-caption)" }}>{item.title}</strong>
+                <div style={{ fontSize: 12, color: "var(--ui-muted)" }}>{item.body}</div>
+              </div>
+              <small style={{ color: "var(--ui-muted)" }}>{item.time}</small>
+            </button>
+          ))}
+        </div>
       </div>
     </section>
   );

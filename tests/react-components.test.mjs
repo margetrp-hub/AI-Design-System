@@ -521,6 +521,31 @@ test("React themeAttributes, AI className forwarding and layered CSS exports wor
   assert.match(b4Html, /class="ui-tool-schema"/);
   assert.match(b4Html, /class="ui-voice-wave"/);
 
+  const auditHtml = renderToStaticMarkup(
+    h(
+      ReactCore.UiTheme,
+      { skin: "console", design: "base" },
+      h(
+        "div",
+        null,
+        h(ReactCore.UiRatingInput, { defaultValue: 3 }),
+        h(ReactCore.UiPropertySheet, {
+          fields: [{ key: "mode", label: "模式", value: "auto", type: "select", options: [{ value: "auto", label: "自动" }] }],
+        }),
+        h(ReactCore.UiScheduleTimeline, {
+          startHour: 8,
+          endHour: 20,
+          lanes: [{ id: "l1", label: "通道1" }],
+          items: [{ id: "e1", laneId: "l1", title: "末班", startHour: 19.9, endHour: 20 }],
+        }),
+      ),
+    ),
+  );
+  assert.match(auditHtml, /role="radio"/);
+  assert.doesNotMatch(auditHtml, /id="prop-mode"/);
+  assert.match(auditHtml, /class="ui-select"/);
+  assert.match(auditHtml, /left:\s*96%;\s*width:\s*4%/);
+
   for (const [pkgFile, files] of [
     ["packages/styles/package.json", ["tokens.css", "layered.css"]],
     ["packages/ui/package.json", ["tokens.css", "layered.css"]],

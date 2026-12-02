@@ -23,8 +23,9 @@ export function UiRatingInput({
   const current = value !== undefined ? value : internal;
 
   const choose = (val: number) => {
-    if (value === undefined) setInternal(val);
-    onValueChange?.(val);
+    const next = Math.min(max, Math.max(1, val));
+    if (value === undefined) setInternal(next);
+    onValueChange?.(next);
   };
 
   return (
@@ -39,11 +40,21 @@ export function UiRatingInput({
           <button
             key={starVal}
             type="button"
+            role="radio"
             className="ui-rating-star"
             data-active={starVal <= current ? "true" : "false"}
             aria-checked={current === starVal}
             aria-label={`${starVal} 星`}
             onClick={() => choose(starVal)}
+            onKeyDown={(e) => {
+              if (e.key === "ArrowRight" || e.key === "ArrowUp") {
+                e.preventDefault();
+                choose((current || 1) + 1);
+              } else if (e.key === "ArrowLeft" || e.key === "ArrowDown") {
+                e.preventDefault();
+                choose((current || 1) - 1);
+              }
+            }}
           >
             ★
           </button>

@@ -1,5 +1,5 @@
 "use client";
-import { useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { classes, UiButton } from "./primitives.js";
 
 export interface MediaGalleryItem {
@@ -136,6 +136,15 @@ export function UiLightboxModal({
   children,
   className,
 }: UiLightboxModalProps) {
+  useEffect(() => {
+    if (!open || typeof window === "undefined") return;
+    const onKeydown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onOpenChange?.(false);
+    };
+    window.addEventListener("keydown", onKeydown);
+    return () => window.removeEventListener("keydown", onKeydown);
+  }, [open, onOpenChange]);
+
   if (!open) return null;
   return (
     <div
@@ -143,6 +152,9 @@ export function UiLightboxModal({
       role="dialog"
       aria-modal="true"
       aria-label={title}
+      onClick={(e) => {
+        if (e.target === e.currentTarget) onOpenChange?.(false);
+      }}
     >
       <article className="ui-lightbox-card">
         <header className="ui-endpoint-head">

@@ -1,4 +1,4 @@
-# OHLao Craft UI 组件接口 · 1.5
+# OHLao Craft UI 组件接口 · 1.5.1
 
 Vue 入口 `@ai-design-system/ui`（支持 `/core`、`/ai`、`/effects`、`/studio` 子路径），React 入口 `@ai-design-system/react`（支持 `/core`、`/ai`、`/effects` 子路径），共用 `@ai-design-system/styles` 的分层样式（`core.css / languages.css / 6 套主力单语言 languages/<name>.css / effects.css / ai.css / studio.css` 或全量 `style.css`）。当前 **207 个 Vue、190 个 React 生产组件（共 397 导出）**；API 表和可操作示例见[在线工坊](https://margetrp-hub.github.io/AI-Design-System/)。源码维护在 `packages/ui/src/<domain>/` 与 `packages/react/src/`，16 个完整案例页面归属工坊 `apps/catalog/src/cases/`。`v1.2.0`–`v1.5.0` 连续补充 **120 套纯通用双端组件（+240 导出）**，覆盖工作台、MaaS/网关、Multi-Agent/编排评测、数据平台、权限治理、财务对账、监控产线、媒体收件箱、高级输入滑条与骨架官网，并内置 `scrollbars.css` 上下左右精细滚动条优化（`scrollbar-width: thin`、`prefers-contrast: more`、WebKit `::-webkit-scrollbar-corner` 透明及 `.ui-scroll-x` / `.ui-scroll-y` / `.ui-scroll-both`）。
 

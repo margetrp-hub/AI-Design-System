@@ -45,8 +45,8 @@ const ticks = computed(() => {
 function barStyle(event: ScheduleEvent) {
   const s = Math.max(props.startHour, Math.min(props.endHour, event.startHour));
   const e = Math.max(s + 0.5, Math.min(props.endHour, event.endHour));
-  const left = ((s - props.startHour) / span.value) * 100;
-  const width = Math.max(4, ((e - s) / span.value) * 100);
+  const left = Math.min(96, ((s - props.startHour) / span.value) * 100);
+  const width = Math.min(100 - left, Math.max(4, ((e - s) / span.value) * 100));
   return { left: `${left}%`, width: `${width}%` };
 }
 </script>

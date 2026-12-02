@@ -7,6 +7,9 @@
   border-radius: var(--ui-panel-radius);
   background: var(--ui-surface);
 }
+.ui-tree-search {
+  margin-bottom: 4px;
+}
 .ui-tree-list {
   list-style: none;
   margin: 0;
@@ -69,6 +72,7 @@
   grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
   gap: var(--ui-space-3);
   align-items: start;
+  overflow-x: auto;
 }
 .ui-kanban-col {
   display: grid;
