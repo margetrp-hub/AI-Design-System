@@ -3614,3 +3614,410 @@
   font-size: 12px;
   color: var(--ui-muted);
 }
+
+/* Batch 2 · Domain 05 (12 Universal Data Platform & Telemetry Screen Components) */
+.ui-entity-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: var(--ui-inset);
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-panel-radius);
+  background: var(--ui-surface);
+}
+.ui-entity-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  font-size: var(--ui-font-caption);
+  color: var(--ui-muted);
+}
+
+.ui-telemetry-tile {
+  display: grid;
+  gap: 6px;
+  padding: 12px 14px;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-panel-radius);
+  background: var(--ui-surface);
+}
+.ui-telemetry-tile[data-severity="warning"] {
+  border-color: var(--ui-warning);
+}
+.ui-telemetry-tile[data-severity="critical"] {
+  border-color: var(--ui-danger);
+}
+.ui-telemetry-val {
+  font-family: var(--ui-font-mono);
+  font-size: 1.45rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.ui-checklist-card {
+  display: grid;
+  gap: 10px;
+  padding: var(--ui-inset);
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-panel-radius);
+  background: var(--ui-surface);
+}
+.ui-checklist-items {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+.ui-checklist-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 8px;
+  border-radius: var(--ui-radius);
+  background: var(--ui-soft);
+}
+.ui-checklist-item label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.ui-rule-alert {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 10px 14px;
+  border: 1px solid var(--ui-border);
+  border-left: 4px solid var(--ui-info);
+  border-radius: var(--ui-radius);
+  background: var(--ui-info-soft);
+}
+.ui-rule-alert[data-severity="warning"] {
+  border-left-color: var(--ui-warning);
+  background: var(--ui-warning-soft);
+}
+.ui-rule-alert[data-severity="critical"] {
+  border-left-color: var(--ui-danger);
+  background: var(--ui-danger-soft);
+}
+
+.ui-lineage-path {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 10px 12px;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-panel-radius);
+  background: var(--ui-surface);
+  overflow-x: auto;
+}
+.ui-lineage-node {
+  display: inline-grid;
+  gap: 2px;
+  padding: 6px 10px;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-radius);
+  background: var(--ui-canvas);
+  cursor: pointer;
+  text-align: left;
+  color: var(--ui-text);
+}
+.ui-lineage-node[aria-current="true"] {
+  border-color: var(--ui-accent);
+  background: var(--ui-accent-soft);
+}
+.ui-lineage-arrow {
+  color: var(--ui-muted);
+  font-size: 12px;
+}
+
+.ui-schema-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 8px 12px;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-radius);
+  background: var(--ui-surface);
+}
+.ui-schema-name {
+  font-family: var(--ui-font-mono);
+  font-weight: 600;
+}
+
+.ui-resource-slot {
+  display: grid;
+  gap: 4px;
+  padding: 10px 12px;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-radius);
+  background: var(--ui-surface);
+}
+.ui-resource-slot[data-state="allocated"] {
+  border-color: var(--ui-accent);
+  background: var(--ui-accent-soft);
+}
+.ui-resource-slot[data-state="maintenance"] {
+  border-color: var(--ui-warning);
+  background: var(--ui-warning-soft);
+}
+
+.ui-screen-kpi {
+  display: grid;
+  gap: 6px;
+  padding: var(--ui-inset);
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-panel-radius);
+  background: var(--ui-raised);
+}
+.ui-screen-kpi-num {
+  font-family: var(--ui-font-mono);
+  font-size: 2rem;
+  font-weight: 800;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.ui-screen-ticker {
+  display: grid;
+  gap: 8px;
+  padding: var(--ui-inset);
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-panel-radius);
+  background: var(--ui-surface);
+}
+.ui-screen-ticker-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+.ui-screen-ticker-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 6px 10px;
+  border-radius: var(--ui-radius);
+  background: var(--ui-soft);
+  font-size: var(--ui-font-caption);
+}
+
+.ui-edge-device {
+  display: grid;
+  gap: 8px;
+  padding: var(--ui-inset);
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-panel-radius);
+  background: var(--ui-surface);
+}
+
+.ui-audit-stamp {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 12px;
+  border: 1px dashed var(--ui-border);
+  border-radius: var(--ui-radius);
+  background: var(--ui-soft);
+  font-size: var(--ui-font-caption);
+}
+
+.ui-milestone-track {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+.ui-milestone-item {
+  display: grid;
+  gap: 3px;
+  padding-left: 14px;
+  border-left: 2px solid var(--ui-border);
+}
+.ui-milestone-item[data-status="done"] {
+  border-left-color: var(--ui-success);
+}
+.ui-milestone-item[data-status="active"] {
+  border-left-color: var(--ui-accent);
+}
+
+/* Batch 2 · Domain 07 (12 Access Governance, Multi-Tenant & Security Components) */
+.ui-perm-matrix {
+  display: grid;
+  gap: 10px;
+  padding: var(--ui-inset);
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-panel-radius);
+  background: var(--ui-surface);
+  overflow-x: auto;
+}
+.ui-perm-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--ui-font-caption);
+}
+.ui-perm-table th,
+.ui-perm-table td {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--ui-border);
+  text-align: center;
+}
+.ui-perm-table th:first-child,
+.ui-perm-table td:first-child {
+  text-align: left;
+}
+
+.ui-account-menu {
+  display: grid;
+  gap: 8px;
+  padding: 12px;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-panel-radius);
+  background: var(--ui-raised);
+  min-width: 240px;
+}
+
+.ui-tenant-switcher {
+  display: grid;
+  gap: 6px;
+  padding: 10px;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-panel-radius);
+  background: var(--ui-surface);
+}
+.ui-tenant-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid transparent;
+  border-radius: var(--ui-radius);
+  background: transparent;
+  color: var(--ui-text);
+  cursor: pointer;
+  text-align: left;
+}
+.ui-tenant-btn[aria-current="true"] {
+  border-color: var(--ui-accent);
+  background: var(--ui-accent-soft);
+}
+
+.ui-session-row,
+.ui-access-policy,
+.ui-member-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-radius);
+  background: var(--ui-surface);
+}
+
+.ui-share-invite {
+  display: grid;
+  gap: 10px;
+  padding: var(--ui-inset);
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-panel-radius);
+  background: var(--ui-surface);
+}
+
+.ui-role-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 9px;
+  border: 1px solid var(--ui-border);
+  border-radius: 999px;
+  background: var(--ui-soft);
+  font-size: 12px;
+  font-weight: 600;
+}
+.ui-role-badge[data-tier="owner"] {
+  border-color: var(--ui-accent);
+  background: var(--ui-accent-soft);
+  color: var(--ui-accent);
+}
+.ui-role-badge[data-tier="admin"] {
+  border-color: var(--ui-info);
+  background: var(--ui-info-soft);
+  color: var(--ui-info);
+}
+
+.ui-audit-diff {
+  display: grid;
+  gap: 6px;
+  padding: 10px 12px;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-radius);
+  background: var(--ui-surface);
+}
+.ui-audit-values {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 8px;
+  font-family: var(--ui-font-mono);
+  font-size: 12px;
+}
+
+.ui-danger-zone {
+  display: grid;
+  gap: 10px;
+  padding: var(--ui-inset);
+  border: 1px solid var(--ui-danger);
+  border-radius: var(--ui-panel-radius);
+  background: color-mix(in srgb, var(--ui-danger-soft) 35%, var(--ui-surface));
+}
+
+.ui-two-factor {
+  display: grid;
+  gap: 10px;
+  padding: var(--ui-inset);
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-panel-radius);
+  background: var(--ui-surface);
+}
+.ui-recovery-codes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+  gap: 6px;
+  font-family: var(--ui-font-mono);
+  font-size: 12px;
+}
+.ui-recovery-codes > code {
+  padding: 4px 8px;
+  border-radius: var(--ui-radius);
+  background: var(--ui-soft);
+  text-align: center;
+}
+
+.ui-consent-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 12px 16px;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-panel-radius);
+  background: var(--ui-raised);
+  box-shadow: var(--ui-overlay-shadow);
+}

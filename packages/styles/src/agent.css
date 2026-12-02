@@ -834,6 +834,64 @@ a.ui-citation-link:hover {
   background: color-mix(in srgb, var(--ui-accent-soft) 35%, var(--ui-surface));
 }
 
+/* Batch 2 · Domain 04 AI Orchestration, Eval & Memory (6) */
+.ui-var-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 8px;
+  border: 1px solid var(--ui-accent);
+  border-radius: var(--ui-radius);
+  background: var(--ui-accent-soft);
+  font-family: var(--ui-font-mono);
+  font-size: 12px;
+}
+
+.ui-prompt-versions {
+  display: grid;
+  gap: 6px;
+  padding: 10px;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-panel-radius);
+  background: var(--ui-surface);
+}
+.ui-prompt-version-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  border: 1px solid transparent;
+  border-radius: var(--ui-radius);
+  background: var(--ui-soft);
+  cursor: pointer;
+}
+.ui-prompt-version-row[aria-current="true"] {
+  border-color: var(--ui-accent);
+  background: var(--ui-accent-soft);
+}
+
+.ui-eval-card,
+.ui-memory-card,
+.ui-workflow-node,
+.ui-knowledge-chunk {
+  display: grid;
+  gap: 8px;
+  padding: 12px;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-panel-radius);
+  background: var(--ui-surface);
+}
+.ui-workflow-node[data-status="running"] {
+  border-color: var(--ui-info);
+}
+.ui-workflow-node[data-status="error"] {
+  border-color: var(--ui-danger);
+}
+.ui-workflow-node[data-status="done"] {
+  border-color: var(--ui-success);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .ui-chat-thinking-dots i,
   .ui-chat-cursor {

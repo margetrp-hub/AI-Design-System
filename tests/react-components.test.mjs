@@ -14,9 +14,9 @@ import * as ReactCore from "../packages/react/dist/core.js";
 import * as ReactAi from "../packages/react/dist/ai-entry.js";
 import * as ReactEffects from "../packages/react/dist/effects-entry.js";
 
-test("React subpath exports expose all 100 components without overlap errors", () => {
+test("React subpath exports expose all 130 components without overlap errors", () => {
   const names = Object.keys(ReactAll).filter((key) => /^Ui[A-Z]/.test(key));
-  assert.equal(names.length, 100, `Expected 100 Ui* exports, got ${names.length}: ${names.join(", ")}`);
+  assert.equal(names.length, 130, `Expected 130 Ui* exports, got ${names.length}: ${names.join(", ")}`);
   assert.ok("UiDataTable" in ReactCore);
   assert.ok("UiDialog" in ReactCore);
   assert.ok("UiDrawer" in ReactCore);
@@ -441,6 +441,32 @@ test("React themeAttributes, AI className forwarding and layered CSS exports wor
   assert.match(b1Html, /class="ui-uptime-card"/);
   assert.match(b1Html, /class="ui-context-meter"/);
   assert.match(b1Html, /class="ui-agent-queue"/);
+
+  const b2Html = renderToStaticMarkup(
+    h(
+      ReactCore.UiTheme,
+      { skin: "workspace", design: "carbon" },
+      h(
+        "div",
+        null,
+        h(ReactCore.UiEntityBanner, { title: "数据节点 Cluster-A", status: "运行中", tone: "success" }),
+        h(ReactCore.UiTelemetryTile, { label: "吞吐速率", value: "1,420", unit: "req/s" }),
+        h(ReactCore.UiPermissionMatrix, {
+          roles: ["Admin", "Viewer"],
+          rows: [{ resource: "models", label: "模型管理", permissions: { Admin: true, Viewer: false } }],
+        }),
+        h(ReactCore.UiTwoFactorSetup, { setupKey: "DEMO-2FA-SETUP-KEY", recoveryCodes: ["1111-2222"] }),
+        h(ReactAi.UiEvalScoreCard, { suiteName: "回归评测集", score: 94, passedCount: 47, totalCount: 50 }),
+        h(ReactAi.UiWorkflowNodeCard, { id: "n1", title: "意图路由", nodeType: "Router", status: "done" }),
+      ),
+    ),
+  );
+  assert.match(b2Html, /class="ui-entity-banner"/);
+  assert.match(b2Html, /class="ui-telemetry-tile"/);
+  assert.match(b2Html, /class="ui-perm-matrix"/);
+  assert.match(b2Html, /class="ui-two-factor"/);
+  assert.match(b2Html, /class="ui-eval-card"/);
+  assert.match(b2Html, /class="ui-workflow-node"/);
 
   for (const [pkgFile, files] of [
     ["packages/styles/package.json", ["tokens.css", "layered.css"]],

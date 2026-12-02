@@ -48,6 +48,22 @@ export {
   type UiPromptCompareProps,
 } from "./ai/multi-agent.js";
 
+export {
+  UiVariableChip,
+  UiPromptVersionList,
+  UiEvalScoreCard,
+  UiMemoryItemCard,
+  UiWorkflowNodeCard,
+  UiKnowledgeChunkCard,
+  type UiVariableChipProps,
+  type PromptVersionEntry,
+  type UiPromptVersionListProps,
+  type UiEvalScoreCardProps,
+  type UiMemoryItemCardProps,
+  type UiWorkflowNodeCardProps,
+  type UiKnowledgeChunkCardProps,
+} from "./ai/orchestration.js";
+
 export type {
   TaskLogEntry,
   TaskStatus,

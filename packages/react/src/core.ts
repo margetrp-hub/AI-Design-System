@@ -232,3 +232,71 @@ export {
   type UiUptimeCardProps,
   type UiStatusIslandProps,
 } from "./ops.js";
+
+export {
+  UiEntityBanner,
+  UiTelemetryTile,
+  UiChecklistCard,
+  UiRuleAlertBanner,
+  UiDataLineagePath,
+  UiSchemaFieldRow,
+  type EntityFact,
+  type UiEntityBannerProps,
+  type UiTelemetryTileProps,
+  type ChecklistEntry,
+  type UiChecklistCardProps,
+  type UiRuleAlertBannerProps,
+  type LineageNode,
+  type UiDataLineagePathProps,
+  type UiSchemaFieldRowProps,
+} from "./platform.js";
+
+export {
+  UiResourceSlotTile,
+  UiScreenKpiHero,
+  UiScreenTickerList,
+  UiEdgeDeviceCard,
+  UiAuditStamp,
+  UiMilestoneTrack,
+  type UiResourceSlotTileProps,
+  type UiScreenKpiHeroProps,
+  type TickerItem,
+  type UiScreenTickerListProps,
+  type UiEdgeDeviceCardProps,
+  type UiAuditStampProps,
+  type MilestoneNode,
+  type UiMilestoneTrackProps,
+} from "./platform-screen.js";
+
+export {
+  UiPermissionMatrix,
+  UiAccountMenu,
+  UiTenantSwitcher,
+  UiSessionDeviceRow,
+  UiShareInvitePanel,
+  UiRoleBadge,
+  type PermissionResourceRow,
+  type UiPermissionMatrixProps,
+  type AccountAction,
+  type UiAccountMenuProps,
+  type TenantOption,
+  type UiTenantSwitcherProps,
+  type UiSessionDeviceRowProps,
+  type UiShareInvitePanelProps,
+  type UiRoleBadgeProps,
+} from "./governance.js";
+
+export {
+  UiAuditDiffRow,
+  UiDangerZoneCard,
+  UiTwoFactorSetup,
+  UiAccessPolicyRow,
+  UiMemberListRow,
+  UiConsentBanner,
+  type UiAuditDiffRowProps,
+  type UiDangerZoneCardProps,
+  type UiTwoFactorSetupProps,
+  type UiAccessPolicyRowProps,
+  type UiMemberListRowProps,
+  type UiConsentBannerProps,
+} from "./governance-security.js";

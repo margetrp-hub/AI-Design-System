@@ -402,6 +402,156 @@ export const usage = Object.fromEntries(
       "A/B 多版本提示词与模型输出对比采纳器",
       "prompt compare ab variant diff 提示词 对比",
     ],
+    [
+      "UiEntityBanner",
+      "通用平台实体摘要横幅，呈现编号、状态与核心事实属性",
+      "entity banner summary metadata 实体 横幅 摘要",
+    ],
+    [
+      "UiTelemetryTile",
+      "实时遥测与指标告警瓦片，支持正常/预警/越限分级描边",
+      "telemetry tile sensor metric 遥测 指标 告警",
+    ],
+    [
+      "UiChecklistCard",
+      "通用巡检核对清单卡片，统计完成进度与必检标记",
+      "checklist verify audit items 清单 核对 巡检",
+    ],
+    [
+      "UiRuleAlertBanner",
+      "规则引擎触发告警横幅，附带信息/警告/严重分级与确认动作",
+      "rule alert banner severity ack 规则 告警 通知",
+    ],
+    [
+      "UiDataLineagePath",
+      "数据表、ETL 作业与下游视图的可交互血缘路径条",
+      "data lineage pipeline graph 血缘 链路 路径",
+    ],
+    [
+      "UiSchemaFieldRow",
+      "数据表或接口字段 Schema 定义行，标注主键与可空属性",
+      "schema field column type pk 字段 结构 类型",
+    ],
+    [
+      "UiResourceSlotTile",
+      "通用资源槽位与配额占用状态块，区分空闲/占用/维护",
+      "resource slot allocation schedule 资源 槽位 占用",
+    ],
+    [
+      "UiScreenKpiHero",
+      "大屏与高对比监控专用的巨幅数字 KPI 主指标卡",
+      "screen kpi hero dashboard 大屏 数字 指标",
+    ],
+    [
+      "UiScreenTickerList",
+      "大屏与值守台实时事件播报动态列表",
+      "screen ticker feed stream 大屏 播报 实时",
+    ],
+    [
+      "UiEdgeDeviceCard",
+      "边缘网关与终端设备在线状态、固件及最近心跳卡片",
+      "edge device hardware heartbeat 边缘 设备 心跳",
+    ],
+    [
+      "UiAuditStamp",
+      "操作留痕电子签章行，展示操作者、动作、时间与摘要指纹",
+      "audit stamp signature digest 留痕 签章 指纹",
+    ],
+    [
+      "UiMilestoneTrack",
+      "交付与迭代里程碑进度时间线列表",
+      "milestone timeline roadmap phase 里程碑 时间线",
+    ],
+    [
+      "UiPermissionMatrix",
+      "角色与资源域对应权限二维勾选矩阵表",
+      "permission matrix rbac acl 权限 矩阵 角色",
+    ],
+    [
+      "UiAccountMenu",
+      "当前账号资料摘要、常用菜单动作与退出入口面板",
+      "account menu user profile signout 账号 菜单",
+    ],
+    [
+      "UiTenantSwitcher",
+      "多租户工作区快捷切换列表，展示版本套餐与成员规模",
+      "tenant workspace switcher org 租户 切换 工作区",
+    ],
+    [
+      "UiSessionDeviceRow",
+      "已登录终端会话与 IP 记录行，支持非当前会话强制下线",
+      "session device security revoke 会话 设备 安全",
+    ],
+    [
+      "UiShareInvitePanel",
+      "团队成员邮箱邀请与公开协作链接复制面板",
+      "share invite team collaborator 邀请 分享 成员",
+    ],
+    [
+      "UiRoleBadge",
+      "按 owner/admin/member/guest 层级着色的身份角色徽标",
+      "role badge rbac tier 角色 徽标 身份",
+    ],
+    [
+      "UiAuditDiffRow",
+      "安全审计日志前后配置值变更对比行",
+      "audit diff change before after 审计 变更 对比",
+    ],
+    [
+      "UiDangerZoneCard",
+      "删除、重置或迁移等高危动作安全确认区，支持口令校验",
+      "danger zone confirm destructive 高危 警戒 确认",
+    ],
+    [
+      "UiTwoFactorSetup",
+      "双因素认证 (2FA) 密钥展示、动态验证码验证与备用恢复码",
+      "two factor 2fa mfa totp 双因素 安全 恢复码",
+    ],
+    [
+      "UiAccessPolicyRow",
+      "IP 白名单、范围授权或拒绝访问规则开关行",
+      "access policy acl allow deny 访问 策略 白名单",
+    ],
+    [
+      "UiMemberListRow",
+      "成员权限管理列表行，支持状态标记、调整角色与移除",
+      "member list row team role 成员 列表 角色",
+    ],
+    [
+      "UiConsentBanner",
+      "隐私授权、采集告知与偏好确认底部通知条",
+      "consent banner privacy compliance 隐私 合规 同意",
+    ],
+    [
+      "UiVariableChip",
+      "提示词模板可插入占位变量芯片，标示必填与示例值",
+      "variable template chip prompt 变量 模板 提示词",
+    ],
+    [
+      "UiPromptVersionList",
+      "提示词模板历史修订版本选择与线上发布标记列表",
+      "prompt version history publish 版本 提示词 发布",
+    ],
+    [
+      "UiEvalScoreCard",
+      "AI 评测集得分、通过率进度条与环比变化卡片",
+      "eval score benchmark test 评测 分数 通过率",
+    ],
+    [
+      "UiMemoryItemCard",
+      "Agent 长期记忆条目卡片，展示分类置信度与置顶/遗忘操作",
+      "memory item agent context recall 记忆 条目 置信度",
+    ],
+    [
+      "UiWorkflowNodeCard",
+      "AI 编排有向图步骤节点状态与耗时卡片",
+      "workflow node dag orchestration 编排 节点 工作流",
+    ],
+    [
+      "UiKnowledgeChunkCard",
+      "RAG 知识库检索切片原文与向量相似度卡片",
+      "knowledge chunk rag vector similarity 知识 切片 检索",
+    ],
   ].map(([name, purpose, keywords]) => [
     name,
     { purpose, keywords: keywords.split(" ") },

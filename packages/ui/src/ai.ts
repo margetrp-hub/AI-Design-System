@@ -22,6 +22,13 @@ export type { AgentQueueItem } from "./ai/UiAgentQueue.vue";
 export { default as UiAgentHandoffCard } from "./ai/UiAgentHandoffCard.vue";
 export { default as UiPromptCompare } from "./ai/UiPromptCompare.vue";
 export type { PromptCompareVariant } from "./ai/UiPromptCompare.vue";
+export { default as UiVariableChip } from "./ai/UiVariableChip.vue";
+export { default as UiPromptVersionList } from "./ai/UiPromptVersionList.vue";
+export type { PromptVersionEntry } from "./ai/UiPromptVersionList.vue";
+export { default as UiEvalScoreCard } from "./ai/UiEvalScoreCard.vue";
+export { default as UiMemoryItemCard } from "./ai/UiMemoryItemCard.vue";
+export { default as UiWorkflowNodeCard } from "./ai/UiWorkflowNodeCard.vue";
+export { default as UiKnowledgeChunkCard } from "./ai/UiKnowledgeChunkCard.vue";
 export type {
   TaskLogEntry,
   TaskStatus,

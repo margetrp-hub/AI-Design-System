@@ -1,0 +1,167 @@
+/* Batch 2 · Domain 07 (12 Access Governance, Multi-Tenant & Security Components) */
+.ui-perm-matrix {
+  display: grid;
+  gap: 10px;
+  padding: var(--ui-inset);
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-panel-radius);
+  background: var(--ui-surface);
+  overflow-x: auto;
+}
+.ui-perm-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--ui-font-caption);
+}
+.ui-perm-table th,
+.ui-perm-table td {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--ui-border);
+  text-align: center;
+}
+.ui-perm-table th:first-child,
+.ui-perm-table td:first-child {
+  text-align: left;
+}
+
+.ui-account-menu {
+  display: grid;
+  gap: 8px;
+  padding: 12px;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-panel-radius);
+  background: var(--ui-raised);
+  min-width: 240px;
+}
+
+.ui-tenant-switcher {
+  display: grid;
+  gap: 6px;
+  padding: 10px;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-panel-radius);
+  background: var(--ui-surface);
+}
+.ui-tenant-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid transparent;
+  border-radius: var(--ui-radius);
+  background: transparent;
+  color: var(--ui-text);
+  cursor: pointer;
+  text-align: left;
+}
+.ui-tenant-btn[aria-current="true"] {
+  border-color: var(--ui-accent);
+  background: var(--ui-accent-soft);
+}
+
+.ui-session-row,
+.ui-access-policy,
+.ui-member-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-radius);
+  background: var(--ui-surface);
+}
+
+.ui-share-invite {
+  display: grid;
+  gap: 10px;
+  padding: var(--ui-inset);
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-panel-radius);
+  background: var(--ui-surface);
+}
+
+.ui-role-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 9px;
+  border: 1px solid var(--ui-border);
+  border-radius: 999px;
+  background: var(--ui-soft);
+  font-size: 12px;
+  font-weight: 600;
+}
+.ui-role-badge[data-tier="owner"] {
+  border-color: var(--ui-accent);
+  background: var(--ui-accent-soft);
+  color: var(--ui-accent);
+}
+.ui-role-badge[data-tier="admin"] {
+  border-color: var(--ui-info);
+  background: var(--ui-info-soft);
+  color: var(--ui-info);
+}
+
+.ui-audit-diff {
+  display: grid;
+  gap: 6px;
+  padding: 10px 12px;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-radius);
+  background: var(--ui-surface);
+}
+.ui-audit-values {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 8px;
+  font-family: var(--ui-font-mono);
+  font-size: 12px;
+}
+
+.ui-danger-zone {
+  display: grid;
+  gap: 10px;
+  padding: var(--ui-inset);
+  border: 1px solid var(--ui-danger);
+  border-radius: var(--ui-panel-radius);
+  background: color-mix(in srgb, var(--ui-danger-soft) 35%, var(--ui-surface));
+}
+
+.ui-two-factor {
+  display: grid;
+  gap: 10px;
+  padding: var(--ui-inset);
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-panel-radius);
+  background: var(--ui-surface);
+}
+.ui-recovery-codes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+  gap: 6px;
+  font-family: var(--ui-font-mono);
+  font-size: 12px;
+}
+.ui-recovery-codes > code {
+  padding: 4px 8px;
+  border-radius: var(--ui-radius);
+  background: var(--ui-soft);
+  text-align: center;
+}
+
+.ui-consent-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 12px 16px;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-panel-radius);
+  background: var(--ui-raised);
+  box-shadow: var(--ui-overlay-shadow);
+}

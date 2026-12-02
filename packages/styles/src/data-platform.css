@@ -1,0 +1,238 @@
+/* Batch 2 · Domain 05 (12 Universal Data Platform & Telemetry Screen Components) */
+.ui-entity-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: var(--ui-inset);
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-panel-radius);
+  background: var(--ui-surface);
+}
+.ui-entity-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  font-size: var(--ui-font-caption);
+  color: var(--ui-muted);
+}
+
+.ui-telemetry-tile {
+  display: grid;
+  gap: 6px;
+  padding: 12px 14px;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-panel-radius);
+  background: var(--ui-surface);
+}
+.ui-telemetry-tile[data-severity="warning"] {
+  border-color: var(--ui-warning);
+}
+.ui-telemetry-tile[data-severity="critical"] {
+  border-color: var(--ui-danger);
+}
+.ui-telemetry-val {
+  font-family: var(--ui-font-mono);
+  font-size: 1.45rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.ui-checklist-card {
+  display: grid;
+  gap: 10px;
+  padding: var(--ui-inset);
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-panel-radius);
+  background: var(--ui-surface);
+}
+.ui-checklist-items {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+.ui-checklist-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 8px;
+  border-radius: var(--ui-radius);
+  background: var(--ui-soft);
+}
+.ui-checklist-item label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.ui-rule-alert {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 10px 14px;
+  border: 1px solid var(--ui-border);
+  border-left: 4px solid var(--ui-info);
+  border-radius: var(--ui-radius);
+  background: var(--ui-info-soft);
+}
+.ui-rule-alert[data-severity="warning"] {
+  border-left-color: var(--ui-warning);
+  background: var(--ui-warning-soft);
+}
+.ui-rule-alert[data-severity="critical"] {
+  border-left-color: var(--ui-danger);
+  background: var(--ui-danger-soft);
+}
+
+.ui-lineage-path {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 10px 12px;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-panel-radius);
+  background: var(--ui-surface);
+  overflow-x: auto;
+}
+.ui-lineage-node {
+  display: inline-grid;
+  gap: 2px;
+  padding: 6px 10px;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-radius);
+  background: var(--ui-canvas);
+  cursor: pointer;
+  text-align: left;
+  color: var(--ui-text);
+}
+.ui-lineage-node[aria-current="true"] {
+  border-color: var(--ui-accent);
+  background: var(--ui-accent-soft);
+}
+.ui-lineage-arrow {
+  color: var(--ui-muted);
+  font-size: 12px;
+}
+
+.ui-schema-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 8px 12px;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-radius);
+  background: var(--ui-surface);
+}
+.ui-schema-name {
+  font-family: var(--ui-font-mono);
+  font-weight: 600;
+}
+
+.ui-resource-slot {
+  display: grid;
+  gap: 4px;
+  padding: 10px 12px;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-radius);
+  background: var(--ui-surface);
+}
+.ui-resource-slot[data-state="allocated"] {
+  border-color: var(--ui-accent);
+  background: var(--ui-accent-soft);
+}
+.ui-resource-slot[data-state="maintenance"] {
+  border-color: var(--ui-warning);
+  background: var(--ui-warning-soft);
+}
+
+.ui-screen-kpi {
+  display: grid;
+  gap: 6px;
+  padding: var(--ui-inset);
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-panel-radius);
+  background: var(--ui-raised);
+}
+.ui-screen-kpi-num {
+  font-family: var(--ui-font-mono);
+  font-size: 2rem;
+  font-weight: 800;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.ui-screen-ticker {
+  display: grid;
+  gap: 8px;
+  padding: var(--ui-inset);
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-panel-radius);
+  background: var(--ui-surface);
+}
+.ui-screen-ticker-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+.ui-screen-ticker-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 6px 10px;
+  border-radius: var(--ui-radius);
+  background: var(--ui-soft);
+  font-size: var(--ui-font-caption);
+}
+
+.ui-edge-device {
+  display: grid;
+  gap: 8px;
+  padding: var(--ui-inset);
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-panel-radius);
+  background: var(--ui-surface);
+}
+
+.ui-audit-stamp {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 12px;
+  border: 1px dashed var(--ui-border);
+  border-radius: var(--ui-radius);
+  background: var(--ui-soft);
+  font-size: var(--ui-font-caption);
+}
+
+.ui-milestone-track {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+.ui-milestone-item {
+  display: grid;
+  gap: 3px;
+  padding-left: 14px;
+  border-left: 2px solid var(--ui-border);
+}
+.ui-milestone-item[data-status="done"] {
+  border-left-color: var(--ui-success);
+}
+.ui-milestone-item[data-status="active"] {
+  border-left-color: var(--ui-accent);
+}

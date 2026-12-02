@@ -187,6 +187,27 @@
       "components": ["UiUptimeCard", "UiStatusIsland"],
       "example": "packages/ui/src/ops/UiUptimeCard.vue",
       "note": "Service uptime slices and floating expandable status island."
+    },
+    {
+      "id": "data-platform-telemetry",
+      "frameworks": ["vue", "react"],
+      "components": ["UiEntityBanner", "UiTelemetryTile", "UiChecklistCard", "UiRuleAlertBanner", "UiDataLineagePath", "UiSchemaFieldRow", "UiResourceSlotTile", "UiScreenKpiHero", "UiScreenTickerList", "UiEdgeDeviceCard", "UiAuditStamp", "UiMilestoneTrack"],
+      "example": "packages/ui/src/platform/UiEntityBanner.vue",
+      "note": "Universal data platform, telemetry tiles, data lineage, schema fields and high-contrast screen heroes."
+    },
+    {
+      "id": "rbac-tenant-governance",
+      "frameworks": ["vue", "react"],
+      "components": ["UiPermissionMatrix", "UiAccountMenu", "UiTenantSwitcher", "UiSessionDeviceRow", "UiShareInvitePanel", "UiRoleBadge", "UiAuditDiffRow", "UiDangerZoneCard", "UiTwoFactorSetup", "UiAccessPolicyRow", "UiMemberListRow", "UiConsentBanner"],
+      "example": "packages/ui/src/governance/UiPermissionMatrix.vue",
+      "note": "Role-based permissions, workspace switchers, active sessions, 2FA setup, audit diffs and compliance banners."
+    },
+    {
+      "id": "ai-orchestration-evals",
+      "frameworks": ["vue", "react"],
+      "components": ["UiVariableChip", "UiPromptVersionList", "UiEvalScoreCard", "UiMemoryItemCard", "UiWorkflowNodeCard", "UiKnowledgeChunkCard"],
+      "example": "packages/ui/src/ai/UiEvalScoreCard.vue",
+      "note": "Prompt variables, version lists, benchmark eval scorecards, memory items, workflow DAG nodes and RAG chunks."
     }
   ]
 }

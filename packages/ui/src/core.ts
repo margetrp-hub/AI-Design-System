@@ -113,6 +113,40 @@ export { default as UiUptimeCard } from "./ops/UiUptimeCard.vue";
 export type { UptimeSlice } from "./ops/UiUptimeCard.vue";
 export { default as UiStatusIsland } from "./ops/UiStatusIsland.vue";
 
+export { default as UiEntityBanner } from "./platform/UiEntityBanner.vue";
+export type { EntityFact } from "./platform/UiEntityBanner.vue";
+export { default as UiTelemetryTile } from "./platform/UiTelemetryTile.vue";
+export { default as UiChecklistCard } from "./platform/UiChecklistCard.vue";
+export type { ChecklistEntry } from "./platform/UiChecklistCard.vue";
+export { default as UiRuleAlertBanner } from "./platform/UiRuleAlertBanner.vue";
+export { default as UiDataLineagePath } from "./platform/UiDataLineagePath.vue";
+export type { LineageNode } from "./platform/UiDataLineagePath.vue";
+export { default as UiSchemaFieldRow } from "./platform/UiSchemaFieldRow.vue";
+export { default as UiResourceSlotTile } from "./platform/UiResourceSlotTile.vue";
+export { default as UiScreenKpiHero } from "./platform/UiScreenKpiHero.vue";
+export { default as UiScreenTickerList } from "./platform/UiScreenTickerList.vue";
+export type { TickerItem } from "./platform/UiScreenTickerList.vue";
+export { default as UiEdgeDeviceCard } from "./platform/UiEdgeDeviceCard.vue";
+export { default as UiAuditStamp } from "./platform/UiAuditStamp.vue";
+export { default as UiMilestoneTrack } from "./platform/UiMilestoneTrack.vue";
+export type { MilestoneNode } from "./platform/UiMilestoneTrack.vue";
+
+export { default as UiPermissionMatrix } from "./governance/UiPermissionMatrix.vue";
+export type { PermissionResourceRow } from "./governance/UiPermissionMatrix.vue";
+export { default as UiAccountMenu } from "./governance/UiAccountMenu.vue";
+export type { AccountAction } from "./governance/UiAccountMenu.vue";
+export { default as UiTenantSwitcher } from "./governance/UiTenantSwitcher.vue";
+export type { TenantOption } from "./governance/UiTenantSwitcher.vue";
+export { default as UiSessionDeviceRow } from "./governance/UiSessionDeviceRow.vue";
+export { default as UiShareInvitePanel } from "./governance/UiShareInvitePanel.vue";
+export { default as UiRoleBadge } from "./governance/UiRoleBadge.vue";
+export { default as UiAuditDiffRow } from "./governance/UiAuditDiffRow.vue";
+export { default as UiDangerZoneCard } from "./governance/UiDangerZoneCard.vue";
+export { default as UiTwoFactorSetup } from "./governance/UiTwoFactorSetup.vue";
+export { default as UiAccessPolicyRow } from "./governance/UiAccessPolicyRow.vue";
+export { default as UiMemberListRow } from "./governance/UiMemberListRow.vue";
+export { default as UiConsentBanner } from "./governance/UiConsentBanner.vue";
+
 export {
   compositionChoices,
   coreDesignIds,
