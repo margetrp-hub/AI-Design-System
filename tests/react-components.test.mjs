@@ -14,9 +14,9 @@ import * as ReactCore from "../packages/react/dist/core.js";
 import * as ReactAi from "../packages/react/dist/ai-entry.js";
 import * as ReactEffects from "../packages/react/dist/effects-entry.js";
 
-test("React subpath exports expose all 40 components without overlap errors", () => {
+test("React subpath exports expose all 57 components without overlap errors", () => {
   const names = Object.keys(ReactAll).filter((key) => /^Ui[A-Z]/.test(key));
-  assert.equal(names.length, 40, `Expected 40 Ui* exports, got ${names.length}: ${names.join(", ")}`);
+  assert.equal(names.length, 57, `Expected 57 Ui* exports, got ${names.length}: ${names.join(", ")}`);
   assert.ok("UiDataTable" in ReactCore);
   assert.ok("UiDialog" in ReactCore);
   assert.ok("UiDrawer" in ReactCore);
@@ -33,7 +33,25 @@ test("React subpath exports expose all 40 components without overlap errors", ()
   assert.ok("UiPopconfirm" in ReactCore);
   assert.ok("UiCtaBand" in ReactCore);
   assert.ok("UiSiteFooter" in ReactCore);
+  assert.ok("UiToastProvider" in ReactCore);
+  assert.ok("useToast" in ReactCore);
+  assert.ok("UiAvatar" in ReactCore);
+  assert.ok("UiSeparator" in ReactCore);
+  assert.ok("UiCopyButton" in ReactCore);
+  assert.ok("UiSkeleton" in ReactCore);
+  assert.ok("UiProgress" in ReactCore);
+  assert.ok("UiDropdownMenu" in ReactCore);
+  assert.ok("UiCombobox" in ReactCore);
+  assert.ok("UiStatCard" in ReactCore);
+  assert.ok("UiFilterBar" in ReactCore);
+  assert.ok("UiDateRangePicker" in ReactCore);
+  assert.ok("UiBottomNav" in ReactCore);
   assert.ok("UiTaskLog" in ReactAi);
+  assert.ok("UiAgentShell" in ReactAi);
+  assert.ok("UiChatMessage" in ReactAi);
+  assert.ok("UiThinkingBlock" in ReactAi);
+  assert.ok("UiApprovalCard" in ReactAi);
+  assert.ok("UiCitationList" in ReactAi);
   assert.ok("UiBackdrop" in ReactEffects);
 });
 
@@ -237,6 +255,71 @@ test("React themeAttributes, AI className forwarding and layered CSS exports wor
   assert.match(aiHtml, /class="ui-ai-composer host-composer"/);
   assert.match(aiHtml, /class="ui-ai-suggestion host-suggestion"/);
   assert.match(aiHtml, /class="ui-tool-activity host-activity"/);
+
+  const v1Html = renderToStaticMarkup(
+    h(
+      ReactCore.UiToastProvider,
+      null,
+      h(
+        ReactCore.UiSurface,
+        { material: "glass", decoration: "gradient", glassVariant: "clear" },
+        h(ReactCore.UiAvatar, { name: "王二", size: "md" }),
+        h(ReactCore.UiSeparator),
+        h(ReactCore.UiCopyButton, { text: "v1.0.0" }),
+        h(ReactCore.UiSkeleton, { lines: 2 }),
+        h(ReactCore.UiProgress, { value: 64, label: "同步进度" }),
+        h(ReactCore.UiStatCard, { label: "工作区", value: "12", delta: "+2", deltaTone: "success" }),
+        h(ReactCore.UiFilterBar, { search: "ops" }),
+        h(ReactCore.UiDateRangePicker, { label: "日期范围", start: "2026-12-01", end: "2026-12-02" }),
+        h(ReactCore.UiBottomNav, {
+          variant: "indicator",
+          items: [
+            { id: "home", label: "首页" },
+            { id: "agent", label: "助手", badge: "2" },
+          ],
+        }),
+        h(
+          ReactAi.UiAgentShell,
+          { mode: "embedded", title: "二呆助手", status: "thinking" },
+          h(
+            ReactAi.UiChatMessage,
+            {
+              role: "assistant",
+              author: "二呆",
+              thinking: h(ReactAi.UiThinkingBlock, {
+                title: "检索文档",
+                durationLabel: "0.8s",
+                steps: ["读取配置"],
+                defaultOpen: true,
+              }),
+              citations: h(ReactAi.UiCitationList, {
+                items: [{ id: "1", title: "AGENTS.md", source: "本地规则" }],
+              }),
+            },
+            "已完成分析",
+          ),
+          h(ReactAi.UiApprovalCard, {
+            title: "同步供应商包",
+            risk: "medium",
+            status: "pending",
+            details: [{ label: "目标", value: "vendor/" }],
+          }),
+        ),
+      ),
+    ),
+  );
+  assert.match(v1Html, /data-material="glass"/);
+  assert.match(v1Html, /data-decoration="gradient"/);
+  assert.match(v1Html, /data-ui-glass="clear"/);
+  assert.match(v1Html, /class="ui-stat-card"/);
+  assert.match(v1Html, /class="ui-filter-bar"/);
+  assert.match(v1Html, /class="ui-date-range"/);
+  assert.match(v1Html, /class="ui-bottom-nav"/);
+  assert.match(v1Html, /class="ui-agent-shell"/);
+  assert.match(v1Html, /class="ui-chat-message"/);
+  assert.match(v1Html, /class="ui-thinking-block"/);
+  assert.match(v1Html, /class="ui-approval-card"/);
+  assert.match(v1Html, /class="ui-citation-list"/);
 
   for (const [pkgFile, files] of [
     ["packages/styles/package.json", ["tokens.css", "layered.css"]],

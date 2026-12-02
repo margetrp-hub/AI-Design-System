@@ -4,12 +4,18 @@ import {
   UiAiComposer,
   UiAiSuggestion,
   UiToolActivity,
+  UiAgentShell,
+  UiChatMessage,
+  UiThinkingBlock,
+  UiApprovalCard,
+  UiCitationList,
   UiButton,
   UiTextarea,
   UiSwitch,
   UiBadge,
   UiCopyButton,
   UiTransition,
+  UiTabs,
 } from "@ai-design-system/ui";
 import { openSse } from "@ai-design-system/stream";
 import { createDemoTransport } from "../../../examples/shared/demo-stream";
@@ -114,6 +120,13 @@ function apply() {
   suggestion.value = false;
   applied.value = true;
 }
+const agentMode = ref<"standalone" | "embedded" | "qa">("standalone");
+const approvalStatus = ref<"pending" | "approved" | "rejected">("pending");
+const agentPrompt = ref("梳理上周部署回滚原因并给出修复步骤");
+const agentCitations = [
+  { id: "c1", title: "deploy-2026-11.log", source: "日志归档", excerpt: "端口健康检查在 1200ms 超时后触发回滚" },
+  { id: "c2", title: "release-playbook.md", source: "运维手册", excerpt: "灰度窗口需开启双副本探针" },
+];
 onBeforeUnmount(() => { stop(); demo.destroy(); });
 </script>
 <template>
@@ -234,6 +247,87 @@ onBeforeUnmount(() => { stop(); demo.destroy(); });
         </div>
       </aside>
     </div>
+    <div class="ai-demo-heading" style="margin-top: 28px">
+      <div>
+        <span class="asset-kicker">AGENT UI SUITE</span>
+        <h2>独立、内嵌与问答三态 Agent 外壳</h2>
+        <p>覆盖二呆智能体（standalone）、后台侧栏伴随（embedded）与轻量悬浮问答（qa）的完整原语组合。</p>
+      </div>
+      <UiTabs
+        v-model="agentMode"
+        label="Agent 外壳模式"
+        variant="segment"
+        :items="[
+          { value: 'standalone', label: '独立工作台' },
+          { value: 'embedded', label: '内嵌侧栏' },
+          { value: 'qa', label: '轻量问答' },
+        ]"
+      />
+    </div>
+    <UiAgentShell
+      :mode="agentMode"
+      title="二呆助手 · 发布与运维审阅"
+      subtitle="只读预检完成，高危动作均经人机审批卡授权"
+      :status="approvalStatus === 'pending' ? 'thinking' : 'idle'"
+    >
+      <template #sidebar>
+        <p class="ui-muted-label">最近会话</p>
+        <div class="ui-stack-sm">
+          <UiBadge tone="info">上线前风险复核</UiBadge>
+          <UiBadge>CSS 分层按需迁移</UiBadge>
+        </div>
+      </template>
+      <template #inspector>
+        <p class="ui-muted-label">运行上下文</p>
+        <p style="font-size: 12px; color: var(--ui-muted)">模式：{{ agentMode }}</p>
+        <p style="font-size: 12px; color: var(--ui-muted)">审批状态：{{ approvalStatus }}</p>
+      </template>
+      <template #header>
+        <UiButton size="sm" variant="secondary" @click="approvalStatus = 'pending'">
+          重置审批演示
+        </UiButton>
+      </template>
+      <UiChatMessage role="user" author="研发工程师" timestamp="10:12">
+        帮我核对这次发布为何被健康检查拦截，并准备重新上线清单。
+      </UiChatMessage>
+      <UiChatMessage role="assistant" author="二呆" timestamp="10:12">
+        <template #thinking>
+          <UiThinkingBlock
+            title="已检索 2 份归档日志与运维手册"
+            duration-label="1.4s"
+            status="done"
+            :steps="['读取 deploy-2026-11.log 失败退出码', '比对 release-playbook 探针阈值']"
+            :default-open="true"
+          />
+        </template>
+        失败源于健康检查端口就绪窗口（1200ms）小于容器冷启动耗时。建议先将就绪延迟提高到 3000ms，再执行只读预检。
+        <template #citations>
+          <UiCitationList :items="agentCitations" variant="cards" />
+        </template>
+      </UiChatMessage>
+      <UiApprovalCard
+        title="更新生产探针超时参数（仅预演演示）"
+        description="将 readiness timeout 从 1200ms 调整为 3000ms，等待人工确认后交由部署服务执行。"
+        risk="high"
+        :status="approvalStatus"
+        :details="[
+          { label: '目标配置', value: 'helm/values-prod.yaml' },
+          { label: '变更字段', value: 'readinessProbe.timeoutSeconds: 3' },
+        ]"
+        @approve="approvalStatus = 'approved'"
+        @reject="approvalStatus = 'rejected'"
+      />
+      <template #composer>
+        <UiAiComposer
+          v-model="agentPrompt"
+          label="向二呆 Agent 提问"
+          context="Agent 外壳演示"
+          :suggestions="['补充回滚预案', '导出审批记录']"
+          @submit="() => {}"
+          @stop="() => {}"
+        />
+      </template>
+    </UiAgentShell>
   </div>
 </template>
 <style scoped>

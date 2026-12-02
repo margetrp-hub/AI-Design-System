@@ -172,6 +172,51 @@ export const usage = Object.fromEntries(
       "macOS和Windows终端任务日志，筛选、跟随和恢复操作",
       "sse SSE terminal mac windows 终端 任务 日志 续接 流式",
     ],
+    [
+      "UiAgentShell",
+      "独立全屏、内嵌伴随与轻量问答三态 Agent 容器",
+      "agent shell ai 助手 二呆 内嵌 问答 standalone embedded qa",
+    ],
+    [
+      "UiChatMessage",
+      "Agent 对话消息气泡与流式光标、引用及重试动作",
+      "agent chat message 对话 消息 问答 流式",
+    ],
+    [
+      "UiThinkingBlock",
+      "可折叠的 Agent 推理过程、耗时与工具阶段追踪",
+      "agent thinking reasoning 推理 思考 过程",
+    ],
+    [
+      "UiApprovalCard",
+      "高危动作人机审批卡片，支持参数摘要与确认/拒绝",
+      "agent approval card 审批 授权 确认 高危",
+    ],
+    [
+      "UiCitationList",
+      "问答式与 RAG 检索来源引用列表，支持展开/收起",
+      "agent citation source rag 引用 来源 问答",
+    ],
+    [
+      "UiStatCard",
+      "业务核心 KPI 指标卡，主数值等宽对齐、同比环比与骨架加载",
+      "stat kpi metric 指标 统计 卡片",
+    ],
+    [
+      "UiFilterBar",
+      "列表搜索、筛选条件组、可折叠更多条件与已选标签条",
+      "filter search bar 筛选 搜索 条件 工具栏",
+    ],
+    [
+      "UiDateRangePicker",
+      "原生日历起止日期区间选择，支持快捷预设与范围校验",
+      "date range picker 日期 区间 时间筛选",
+    ],
+    [
+      "UiBottomNav",
+      "五种移动端与小程序底部导航（minimal/floating/grouped/indicator/expandable）",
+      "bottom nav mobile tabbar 底部导航 小程序 悬浮 指示线",
+    ],
   ].map(([name, purpose, keywords]) => [
     name,
     { purpose, keywords: keywords.split(" ") },
@@ -208,6 +253,15 @@ export const limits = {
     UiBackdrop: ["WebGL失败保留CSS背景；通过组件暴露的retry重建。"],
     UiCtaBand: ["仅负责高转化信息层级与动作编排；文案、计费与订阅状态由宿主服务拥有。"],
     UiSiteFooter: ["多栏导航与版权区响应式折行；外部链接自动附加 noopener noreferrer。"],
+    UiAgentShell: ["只提供 standalone/embedded/qa 容器布局与停靠逻辑；Agent 会话状态、流式收发由宿主拥有。"],
+    UiChatMessage: ["纯受控消息视图，流式光标仅随 streaming 布尔开关显示，不自行缓冲或请求模型。"],
+    UiThinkingBlock: ["受控展示推理步骤与耗时，运行中自动展开、结束后由用户折叠或宿主控制 open。"],
+    UiApprovalCard: ["高危动作确认卡只展示宿主传入的参数摘要与 pending 状态，实际授权校验在后端执行。"],
+    UiCitationList: ["默认收敛为紧凑药丸列表并可展开详情；外部引用链接附加 noopener noreferrer。"],
+    UiStatCard: ["支持 tabular-nums 等宽主数值与 loading 骨架屏，不做趋势预测计算。"],
+    UiFilterBar: ["搜索防抖与筛选请求由宿主控制，支持受控筛选标签移除与清空。"],
+    UiDateRangePicker: ["依赖原生 date input 与宿主预设区间，自动校验 start <= end。"],
+    UiBottomNav: ["5 种布局通过 data-variant 切换；遵循安全区底距与至少 44px 触控热区，secondary 菜单点击外部关闭。"],
   },
   react: {
     UiTheme: [
@@ -236,7 +290,7 @@ export const limits = {
     UiDataTable: [
       "支持客户端筛选/排序/分页/跨页选中；manual模式由宿主请求和维护服务端结果。",
     ],
-    UiSurface: ["仅div表面；无Vue material/decoration属性和折射运行时。"],
+    UiSurface: ["支持 entity/frosted/liquid material、glassVariant 与 decoration 样式令牌；复杂 SVG 折射滤镜仍为 Vue 专属实验运行时。"],
     UiTable: ["支持可选caption滚动容器或原生table语义。"],
     UiTaskLog: [
       "受控日志视图；以onCancel/onResume/onPause/onRetry是否提供决定动作可见，不使用Vue canCancel属性。",
@@ -246,6 +300,18 @@ export const limits = {
     UiBackdrop: ["retryKey变化重建；不是Vue expose retry方法。"],
     UiCtaBand: ["通过 actions/meta/media props 传入 ReactNode；严禁仅将装饰性背景当作业务成功回执。"],
     UiSiteFooter: ["通过 brandSlot/subscribe/bottom props 传入插槽内容；外部链接自动附加 noopener noreferrer。"],
+    UiToastProvider: ["零新增第三方运行时依赖的 Context/Portal 通知队列，通过 useToast() 调用 notify/dismiss。"],
+    UiDropdownMenu: ["复用内部浮层定位与 Escape/外部点击回收焦点逻辑，zero external menu dependency。"],
+    UiCombobox: ["支持客户端关键字筛选、loading 与 error 状态；远程搜索请求由宿主通过 onQueryChange 或 options 维护。"],
+    UiAgentShell: ["使用 mode/open/onOpenChange，独立工作台、右侧内嵌与轻量问答三态一致。"],
+    UiChatMessage: ["受控展示角色、时间、streaming 状态与引用/重生成动作。"],
+    UiThinkingBlock: ["受控/非受控展开推理摘要与步骤耗时，由宿主决定 status。"],
+    UiApprovalCard: ["以 status='pending'|'approved'|'rejected' 受控展示，通过 onApprove/onReject 回传宿主服务。"],
+    UiCitationList: ["支持 maxVisible 折叠和外部来源安全链接打开。"],
+    UiStatCard: ["主数值 tabular-nums 对齐并支持 loading 骨架占位。"],
+    UiFilterBar: ["支持受控与非受控 search、可折叠更多条件及筛选芯片清理回调。"],
+    UiDateRangePicker: ["自动校验 start <= end，支持快捷日期预设一键回填。"],
+    UiBottomNav: ["5 种变体（minimal/floating/grouped/indicator/expandable）对齐小程序与移动端底部安全区。"],
   },
 };
 
@@ -264,6 +330,15 @@ export const nativeElements = {
   UiCommandDock: "nav",
   UiTerminal: "section",
   UiTimeline: "ol",
+  UiAgentShell: "section",
+  UiChatMessage: "article",
+  UiThinkingBlock: "section",
+  UiApprovalCard: "section",
+  UiCitationList: "section",
+  UiStatCard: "article",
+  UiFilterBar: "section",
+  UiDateRangePicker: "fieldset",
+  UiBottomNav: "nav",
 };
 export const platforms = {
   vue: {

@@ -159,7 +159,8 @@ export function buildManifest() {
                   sourceFile.includes("/src/motion/")
                 ? "effects"
                 : "core"
-          : sourceFile.endsWith("/ai.tsx") ||
+          : sourceFile.includes("/src/ai/") ||
+              sourceFile.endsWith("/ai.tsx") ||
               sourceFile.endsWith("/task-log.tsx")
             ? "ai"
             : sourceFile.endsWith("/effects.tsx") ||

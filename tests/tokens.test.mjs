@@ -68,8 +68,9 @@ test('html.ui-theme preserves root rem while applying body and scoped font-size'
   assert.match(css,/\.ui-theme:not\(:root\),\s*:where\(:root\.ui-theme\) body\s*\{\s*font-size:calc\(var\(--ui-font-base\)\*var\(--ui-font-scale\)\);\s*\}/)
 })
 
-test('v0.9.0 craft utilities, CTA/Footer styles and fluid/fluted-glass shaders exist', async () => {
+test('v1.0.0 style modularity, Tier-1 per-language stylesheets, business/Agent/bottom-nav styles and shaders exist', async () => {
   const coreCss = readFileSync(new URL('../packages/styles/core.css', import.meta.url), 'utf8')
+  const aiCss = readFileSync(new URL('../packages/styles/ai.css', import.meta.url), 'utf8')
   const effectsCss = readFileSync(new URL('../packages/styles/effects.css', import.meta.url), 'utf8')
   const shaders = await import('../packages/effects/shaders.js')
   assert.match(coreCss, /text-wrap:\s*balance;/)
@@ -77,6 +78,19 @@ test('v0.9.0 craft utilities, CTA/Footer styles and fluid/fluted-glass shaders e
   assert.match(coreCss, /\.ui-media-slot\s*\{/)
   assert.match(coreCss, /\.ui-cta-band\s*\{/)
   assert.match(coreCss, /\.ui-site-footer\s*\{/)
+  assert.match(coreCss, /\.ui-stat-card\s*\{/)
+  assert.match(coreCss, /\.ui-filter-bar\s*\{/)
+  assert.match(coreCss, /\.ui-date-range\s*\{/)
+  assert.match(coreCss, /\.ui-bottom-nav\s*\{/)
+  assert.match(aiCss, /\.ui-agent-shell\s*\{/)
+  assert.match(aiCss, /\.ui-chat-message\s*\{/)
+  assert.match(aiCss, /\.ui-thinking-block\s*\{/)
+  assert.match(aiCss, /\.ui-approval-card\s*\{/)
+  assert.match(aiCss, /\.ui-citation-list\s*\{/)
+  for (const lang of ['base', 'geist', 'astryx', 'carbon', 'atelier', 'glass']) {
+    const langCss = readFileSync(new URL(`../packages/styles/languages/${lang}.css`, import.meta.url), 'utf8')
+    assert.ok(langCss.length > 100, `Expected non-empty languages/${lang}.css`)
+  }
   assert.match(effectsCss, /\.ui-backdrop\[data-kind="fluid"\]/)
   assert.match(effectsCss, /\.ui-backdrop\[data-kind="fluted-glass"\]/)
   assert.equal(typeof shaders.fluid, 'string')

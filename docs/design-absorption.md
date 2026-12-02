@@ -98,6 +98,14 @@ UiWordSwitch 和 UiFoldedNote 分别吸收文字切换、纸张折角与渐进�
 | [CTA Gallery](https://cta.gallery/) | 注册按钮、购买定价页、订阅横幅等高转化 CTA 专项案例库；弥补管理端参考之外的营销行动收口编排空白 | 免费公开灵感目录；复用本库 `UiButton` / `UiCard` / 表单控件独立实现，计费与订阅状态以真实后端回执为准 |
 | [Footer Design](https://footer.design/) | 多栏站点地图、超大品牌字标、订阅收口等高质量网页页脚灵感库；用于规范官网底部信息密度与移动端折叠层级 | 免费公开灵感目录；独立编写响应式布局与语义化 `<footer>` 导航，不搬运原站品牌图形 |
 
+## 2026-12-02（v1.0.0）双端 Agent UI 套件、高频原语齐平与新核验技巧吸收
+
+| 来源 | 核验要点与本轮代码落位 | 使用边界 |
+| --- | --- | --- |
+| [西瓜同学 Ep.24：5 种 App 和小程序底部导航](https://v.douyin.com/FzTv2ce1BT8/) | 核对视频抽样展示的极简深色、悬浮胶囊+中间主动作加号、分组式胶囊、极简滑动指示线与渐变展开次级菜单 5 种形态，结合原生 `env(safe-area-inset-bottom)` 与 44px 最小触控热区要求，在 Vue 与 React 双端新增 `UiBottomNav`（`minimal` / `floating` / `grouped` / `indicator` / `expandable`） | 仅负责底部导航空壳与交互反馈，不携带页面路由表与未读统计后端逻辑 |
+| [王二讲Agent Ep.30：`GoogleChrome/modern-web-guidance`](https://v.douyin.com/9NhLkoonpAE/) | 核验 Chrome 官方 Apache-2.0 `modern-web-guidance`（覆盖 277 项特性与 209 种场景的 Baseline 兼容性指引），核实本机已全局安装；将其滚动穿透防护 `overscroll-behavior: contain`、原生 `<dialog>`/详情折叠 `<details>` 与现代 Baseline 边界补充至 `skills/ai-design-system/` 与 `agent.css` | 作为独立平台指南技能协同调用，不在库运行时注入浏览器垫片 |
+| 自有产品落地需求（二呆智能体 / 内嵌式 AI / 问答式 AI + 后台刚需） | 新增双端 5 大 **Agent UI 套件**（`UiAgentShell` `standalone/embedded/qa`、`UiChatMessage`、`UiThinkingBlock`、`UiApprovalCard`、`UiCitationList`）、React 8 大核心原语零新增第三方依赖齐平（`UiToastProvider` + `useToast`、`UiAvatar`、`UiSeparator`、`UiCopyButton`、`UiSkeleton`、`UiProgress`、`UiDropdownMenu`、`UiCombobox`）、双端 `UiStatCard` / `UiFilterBar` / `UiDateRangePicker`，以及 `packages/styles/src/` 模块化拆分 + Tier-1 主力 6 套单语言 CSS 与 `ui sync` CLI | Agent 状态与审批授权回执均由宿主服务持有，组件不发起模型请求或执行高危动作 |
+
 ## 完整页面案例
 
 完整案例是另一类资产：`UiDesignCase` 根据 awesome-design-md 固定修订中 Apple、Vercel、IBM、Stripe、Spotify、Notion、Linear、Figma、Airbnb、Shopify、Claude、Supabase、NVIDIA、Nike、Miro、Slack 的分析，独立实现产品画廊、部署、资源表、商业叙事、媒体、文档、看板、画布等16个页面。营销关系被转译到对应任务，不宣称还原品牌真实产品；Notion等文档场景尤其是本库的任务化演绎。每项保留参考链接与接入代码。

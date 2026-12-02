@@ -21,16 +21,17 @@ npm run ui -- list --framework react --layer core
 npm run ui -- find --framework vue 日志
 npm run ui -- show --framework react UiDataTable
 npm run ui -- prompt --framework react UiDataTable --raw
+npm run ui -- sync --framework react --mode tgz --target ../my-app/vendor --dry-run
 ```
 
-`registry/manifest.json` is generated from source and declarations with `layer` (`core` / `ai` / `effects` / `studio`) and recommended `importPath`; `registry/tasks.json` maps common tasks to existing components. Use the actual framework and prefer layered imports (`@ai-design-system/ui/core`, `@ai-design-system/react/core` with `core.css` + `languages.css`). Exit 3 means no implementation, not permission to assume the other framework's API. Exit 4 means stale/missing metadata: run `npm run build:registry`, review, then query again.
+`registry/manifest.json` is generated from source and declarations with `layer` (`core` / `ai` / `effects` / `studio`) and recommended `importPath`; `registry/tasks.json` maps common tasks to existing components. Use the actual framework and prefer layered imports (`@ai-design-system/ui/core`, `@ai-design-system/react/core` with `core.css` + Tier-1 single-language `@ai-design-system/styles/languages/<name>.css` or bundled `languages.css`). Use `ui sync` to update consumer `vendor/` `.tgz` tarballs or standalone static CSS directories. Exit 3 means no implementation, not permission to assume the other framework's API. Exit 4 means stale/missing metadata: run `npm run build:registry`, review, then query again.
 
 ## Choose the design, then implement
 
 1. Identify the main action, audience, page type and framework from the conversation and existing code. Ask only for a choice that materially changes the result and cannot be inferred.
 2. Run `npm run ui -- brief --framework <vue|react> --page <landing|admin|settings|ai|auth> --raw` (or write a reference lock + decision ledger) before writing UI code: lock one dominant visual direction, record token role boundaries (`CTA` accent stays on actions; syntax colors stay in code; left stripes only show real status), and reject averaging conflicting styles into a muddy middle.
 3. Select a page skeleton and complete visual language. Choose palette, typography, material, density and motion independently afterwards. Use [visual-language.md](references/visual-language.md) for this step.
-4. Query components and compose them through the consumer's existing entry points (prefer `UiCtaBand` for conversion blocks and `UiSiteFooter` for structured footers rather than wrapping non-interactive sections in redundant bordered cards). Use [integration.md](references/integration.md) for package and framework boundaries.
+4. Query components and compose them through the consumer's existing entry points (prefer `UiCtaBand` / `UiSiteFooter` for landing framing, `UiAgentShell` / `UiChatMessage` / `UiThinkingBlock` / `UiApprovalCard` / `UiCitationList` for Agent UIs, `UiStatCard` / `UiFilterBar` / `UiDateRangePicker` for admin lists, and `UiBottomNav` for 5-variant mobile/miniprogram navigation). Use [integration.md](references/integration.md) for package and framework boundaries.
 5. Make the actual interaction work, including the relevant empty, pending, error and recovery states. Use [interaction.md](references/interaction.md) for motion, focus, AI, streaming and detailed craft.
 6. Inspect the rendered page against the reference lock with realistic content, narrow widths, keyboard `:focus-visible` and reduced motion. Test the changed flow and its reversal/failure. Record what was verified and what remains platform-specific.
 

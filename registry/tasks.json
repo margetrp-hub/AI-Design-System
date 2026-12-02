@@ -126,6 +126,28 @@
       ],
       "example": "apps/catalog/src/examples/OverviewExamples.vue",
       "note": "Four-layer landing workflow: locked visual direction, fluid/fluted-glass backdrop, conversion CTA band, and structured site footer."
+    },
+    {
+      "id": "agent-workspace",
+      "frameworks": ["vue", "react"],
+      "components": [
+        "UiAgentShell",
+        "UiChatMessage",
+        "UiThinkingBlock",
+        "UiApprovalCard",
+        "UiCitationList",
+        "UiAiComposer",
+        "UiToolActivity"
+      ],
+      "example": "apps/catalog/src/AiExamples.vue",
+      "note": "Standalone workbench, embedded right-rail assistant, and lightweight QA shell using @ai-design-system/styles/ai.css."
+    },
+    {
+      "id": "mobile-bottom-nav",
+      "frameworks": ["vue", "react"],
+      "components": ["UiBottomNav"],
+      "example": "apps/catalog/src/examples/OverviewExamples.vue",
+      "note": "Five mobile bottom navigation variants (minimal, floating, grouped, indicator, expandable) with safe-area padding."
     }
   ]
 }

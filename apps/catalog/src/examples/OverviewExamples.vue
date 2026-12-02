@@ -15,6 +15,10 @@ import {
   UiTabs,
   UiCtaBand,
   UiSiteFooter,
+  UiStatCard,
+  UiFilterBar,
+  UiDateRangePicker,
+  UiBottomNav,
   useToast,
 } from "@ai-design-system/ui";
 import { ArrowRight, ArrowUpRight, MoreHorizontal } from "@lucide/vue";
@@ -61,6 +65,33 @@ const footerLegal = [
   { label: "MIT 许可", href: "#install" },
   { label: "隐私说明", href: "#install" },
 ];
+const filterSearch = ref("");
+const activeFilters = ref([
+  { id: "env", label: "环境", value: "预发" },
+  { id: "lang", label: "语言", value: "astryx" },
+]);
+const rangeStart = ref("2026-11-25");
+const rangeEnd = ref("2026-12-02");
+const rangePresets = [
+  { id: "7d", label: "近 7 天", start: "2026-11-25", end: "2026-12-02" },
+  { id: "30d", label: "近 30 天", start: "2026-11-02", end: "2026-12-02" },
+];
+const navVariant = ref<"minimal" | "floating" | "grouped" | "indicator" | "expandable">("indicator");
+const navCurrent = ref("home");
+const navItems = [
+  { id: "home", label: "首页" },
+  { id: "discover", label: "发现", badge: true },
+  { id: "agent", label: "助手", badge: "3" },
+  { id: "mine", label: "我的" },
+];
+const navSecondary = [
+  { id: "sync", label: "同步仓库资产" },
+  { id: "prefs", label: "工作区偏好" },
+  { id: "reset", label: "重置本地缓存", danger: true },
+];
+function removeDemoFilter(id: string) {
+  activeFilters.value = activeFilters.value.filter((f) => f.id !== id);
+}
 const vueCount = manifest.items.filter(
   (item) => item.framework === "vue" && item.kind === "component",
 ).length;
@@ -280,6 +311,71 @@ const vueCount = manifest.items.filter(
           copyright="© 2026 AI Design System · MIT"
           :wordmark="footerVariant === 'wordmark' ? 'AI DESIGN' : undefined"
           :variant="footerVariant"
+        />
+      </div>
+    </UiPanel>
+    <UiPanel
+      style="grid-column: 1 / -1"
+      title="业务数据与移动端五态底部导航"
+      description="UiStatCard、UiFilterBar、UiDateRangePicker 与西瓜同学五种形态 UiBottomNav（安全区与 44px 触控）"
+    >
+      <div class="form-stack">
+        <div class="two-fields">
+          <UiStatCard
+            label="周活跃工作区"
+            value="1,284"
+            unit="个"
+            period="近 7 天"
+            delta="+18.4%"
+            delta-tone="success"
+            emphasis="primary"
+            hint="已包含 Vue 与 React 同步接入站点"
+          />
+          <UiStatCard
+            label="平均构建拦截耗时"
+            value="3.2"
+            unit="秒"
+            period="v1.0.0"
+            delta="-14%"
+            delta-tone="success"
+            hint="开启 Tier-1 单语言按需 CSS 后继续降低"
+          />
+        </div>
+        <UiFilterBar
+          v-model:search="filterSearch"
+          :active-filters="activeFilters"
+          @remove-filter="removeDemoFilter"
+          @clear-filters="activeFilters = []"
+        >
+          <template #more>
+            <UiDateRangePicker
+              v-model:start="rangeStart"
+              v-model:end="rangeEnd"
+              label="统计日期范围"
+              :presets="rangePresets"
+            />
+          </template>
+        </UiFilterBar>
+        <UiTabs
+          v-model="navVariant"
+          label="底部导航形态"
+          variant="segment"
+          :items="[
+            { value: 'minimal', label: '极简' },
+            { value: 'floating', label: '悬浮加号' },
+            { value: 'grouped', label: '分组胶囊' },
+            { value: 'indicator', label: '滑动指示线' },
+            { value: 'expandable', label: '展开次级' },
+          ]"
+        />
+        <UiBottomNav
+          v-model="navCurrent"
+          :items="navItems"
+          :variant="navVariant"
+          primary-action-label="+"
+          :secondary-items="navSecondary"
+          @primary-action="toast.notify({ title: '触发悬浮主动作', tone: 'info' })"
+          @select-secondary="(id) => toast.notify({ title: `已选择次级菜单：${id}`, tone: 'neutral' })"
         />
       </div>
     </UiPanel>

@@ -256,14 +256,29 @@ export const UiButton = forwardRef<HTMLButtonElement, UiButtonProps>(
   },
 );
 
-export const UiSurface = forwardRef<
-  HTMLDivElement,
-  ComponentPropsWithoutRef<"div">
->(function UiSurface({ className, ...props }, ref) {
-  return (
-    <div {...props} ref={ref} className={classes("ui-surface", className)} />
-  );
-});
+export interface UiSurfaceProps extends ComponentPropsWithoutRef<"div"> {
+  material?: Material;
+  decoration?: Decoration;
+  glassVariant?: "clear" | "regular";
+}
+
+export const UiSurface = forwardRef<HTMLDivElement, UiSurfaceProps>(
+  function UiSurface(
+    { material, decoration, glassVariant, className, ...props },
+    ref,
+  ) {
+    return (
+      <div
+        {...props}
+        ref={ref}
+        className={classes("ui-surface", className)}
+        data-material={material}
+        data-decoration={decoration}
+        data-ui-glass={glassVariant}
+      />
+    );
+  },
+);
 
 export interface UiBadgeProps extends ComponentPropsWithoutRef<"span"> {
   tone?: "neutral" | "accent" | "info" | "success" | "warning" | "danger";

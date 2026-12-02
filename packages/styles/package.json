@@ -1,6 +1,6 @@
 {
   "name": "@ai-design-system/styles",
-  "version": "0.9.0",
+  "version": "1.0.0",
   "private": true,
   "type": "module",
   "description": "Shared web component CSS for the owned Vue and React adapters",
@@ -10,6 +10,7 @@
     "./layered.css": "./layered.css",
     "./core.css": "./core.css",
     "./languages.css": "./languages.css",
+    "./languages/*.css": "./languages/*.css",
     "./effects.css": "./effects.css",
     "./ai.css": "./ai.css",
     "./studio.css": "./studio.css",
@@ -17,12 +18,13 @@
   },
   "files": [
     "*.css",
+    "languages",
     "README.md",
     "THIRD_PARTY_NOTICES.md",
     "LICENSE"
   ],
   "dependencies": {
-    "@ai-design-system/tokens": "0.9.0"
+    "@ai-design-system/tokens": "1.0.0"
   },
   "sideEffects": [
     "*.css"

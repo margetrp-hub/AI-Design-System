@@ -14,6 +14,7 @@ const props = withDefaults(
     speed?: number;
     color?: string;
     progress?: number;
+    retryKey?: number;
   }>(),
   { kind: "rays", paused: false, intensity: 1, speed: 1, color: "#579eff" },
 );
@@ -22,13 +23,31 @@ const host = ref<HTMLElement>();
 let effect: EffectHandle | undefined;
 onMounted(() => {
   effect = mountBackdrop(host.value!, {
-    ...props,
+    kind: props.kind,
+    paused: props.paused,
+    intensity: props.intensity,
+    speed: props.speed,
+    color: props.color,
+    progress: props.progress,
     onState: (value) => emit("state", value),
   });
 });
 watch(
-  () => ({ ...props }),
+  () => ({
+    kind: props.kind,
+    paused: props.paused,
+    intensity: props.intensity,
+    speed: props.speed,
+    color: props.color,
+    progress: props.progress,
+  }),
   (value) => effect?.update(value),
+);
+watch(
+  () => props.retryKey,
+  (next, prev) => {
+    if (next !== undefined && next !== prev) effect?.retry();
+  },
 );
 onBeforeUnmount(() => effect?.destroy());
 defineExpose({ retry: () => effect?.retry() });

@@ -1,5 +1,17 @@
 # Verification
 
+## Release · 1.0.0 · 2026-12-02
+
+Converged architecture and cross-framework parity for `v1.0.0` (`@ai-design-system/{tokens,styles,effects,stream,ui,react}`, **80 Vue + 57 React = 137** exports): modular style sources (`packages/styles/src/*` -> `core.css`, `ai.css`, and Tier-1 per-language `languages/*.css`), dual-framework 5-component Agent UI suite (`UiAgentShell`, `UiChatMessage`, `UiThinkingBlock`, `UiApprovalCard`, `UiCitationList`), React parity for 8 core primitives with zero new third-party runtime dependencies, business/mobile components (`UiStatCard`, `UiFilterBar`, `UiDateRangePicker`, 5-variant `UiBottomNav`), `UiSurface`/`UiBackdrop` contract parity, and `npm run ui -- sync`.
+
+| Area | Change & Result |
+| --- | --- |
+| Style modularity & contracts | Split `packages/styles/src/{core-base,ai-base,business,agent}.css` built via `scripts/build-styles.mjs` into `core.css`, `ai.css`, and 6 Tier-1 `languages/*.css` (`base`, `geist`, `astryx`, `carbon`, `atelier`, `glass`); added `material`/`decoration`/`glassVariant` to React `UiSurface`, `retryKey` to Vue `UiBackdrop`, and `/src/ai/` scanning to `scripts/build-registry.mjs`. |
+| Vue & React components (**137** exports) | Unified all 6 packages at `1.0.0`; Vue **71 -> 80** (`UiAgentShell`, `UiChatMessage`, `UiThinkingBlock`, `UiApprovalCard`, `UiCitationList`, `UiStatCard`, `UiFilterBar`, `UiDateRangePicker`, `UiBottomNav`) and React **40 -> 57** (8 zero-dep core primitives `UiToastProvider`/`useToast`/`UiAvatar`/`UiSeparator`/`UiCopyButton`/`UiSkeleton`/`UiProgress`/`UiDropdownMenu`/`UiCombobox`, 5 Agent UI components, and 4 business/mobile components). |
+| CLI `ui sync`, workshop & portable Skill | Added `npm run ui -- sync --target <dir> [--mode tgz|css] [--framework <vue|react>] [--dry-run]`, updated `ui brief` (`ai` & `admin`), `registry/{usage.mjs,tasks.json}`, workshop demos (`AiExamples.vue`, `OverviewExamples.vue`), and `skills/ai-design-system/`. |
+| Source & Node checks | `npm run build:styles` (8 CSS outputs), `npm run build:registry` (137 components), `npm run check` (`build:tokens`, `build:styles`, `typecheck`, **27 / 27** Node unit tests, catalog Vite build + 8 font OFL notices, `build:react`, `build:examples`, `build-styles --check`, `build-registry --check`), and `npm run ui -- doctor` (`state: "ready"`, `components: 137`) all passed. |
+| Independent package & browser checks | `npm run pack:all` & `npm run check:packages` packed all 6 `1.0.0` tarballs to `dist/packs/` (`"state": "verified"`, isolated Vue/React consumer builds); `npx playwright test` passed **43 / 43** (`3.5m`, Chromium / Edge) including Agent shell mode switching and approval flow. |
+
 ## Release · 0.9.0 · 2026-12-02 (pushed to origin/main)
 
 Integrated `refero-design` design-craft governance (reference lock, decision ledger, token role discipline, anti-AI-slop gates, balanced display typography, honest media slot placeholders) and structural learnings from Refero Styles, Scrolltide, Scroll Shaders, CTA Gallery, and Footer Design across `@ai-design-system/{tokens,styles,effects,stream,ui,react}`, CLI, workshop, and portable skill.

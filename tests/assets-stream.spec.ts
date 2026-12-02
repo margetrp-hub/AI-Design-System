@@ -84,28 +84,29 @@ test("in-page AI streams simulated events, retains draft and recovers interrupte
   page,
 }) => {
   await page.goto("/#ai");
-  const input = page.getByLabel("向助手提问", { exact: true });
+  const assistant = page.getByRole("complementary", { name: "页面助手" });
+  const input = assistant.getByLabel("向助手提问", { exact: true });
   await input.fill("保留我的输入");
-  await page.getByRole("button", { name: "发送消息", exact: true }).click();
-  await expect(page.getByText("已完成", { exact: true })).toBeVisible();
+  await assistant.getByRole("button", { name: "发送消息", exact: true }).click();
+  await expect(assistant.getByText("已完成", { exact: true })).toBeVisible();
   const complete = await page.locator(".ai-stream-message>p").textContent();
   await expect(input).toHaveValue("保留我的输入");
-  await page.getByRole("switch", { name: "演示中途断流" }).click();
-  await page.getByRole("button", { name: "发送消息", exact: true }).click();
-  await expect(page.getByText("结果待核对", { exact: true })).toBeVisible();
+  await assistant.getByRole("switch", { name: "演示中途断流" }).click();
+  await assistant.getByRole("button", { name: "发送消息", exact: true }).click();
+  await expect(assistant.getByText("结果待核对", { exact: true })).toBeVisible();
   const partial = await page.locator(".ai-stream-message>p").textContent();
   expect(complete!.startsWith(partial!)).toBe(true);
-  await page.getByRole("button", { name: "核对并继续", exact: true }).click();
-  await expect(page.getByText("已完成", { exact: true })).toBeVisible();
+  await assistant.getByRole("button", { name: "核对并继续", exact: true }).click();
+  await expect(assistant.getByText("已完成", { exact: true })).toBeVisible();
   await expect(page.locator(".ai-stream-message>p")).toHaveText(complete!);
-  await page.getByRole("switch", { name: "演示中途断流" }).click();
-  await page.getByRole("button", { name: "发送消息", exact: true }).click();
+  await assistant.getByRole("switch", { name: "演示中途断流" }).click();
+  await assistant.getByRole("button", { name: "发送消息", exact: true }).click();
   await expect(page.locator(".ai-stream-message>p")).not.toBeEmpty();
-  await page.getByRole("button", { name: "停止生成", exact: true }).click();
-  await expect(page.getByText("已停止", { exact: true })).toBeVisible();
+  await assistant.getByRole("button", { name: "停止生成", exact: true }).click();
+  await expect(assistant.getByText("已停止", { exact: true })).toBeVisible();
   await expect(input).toHaveValue("保留我的输入");
-  await page.getByRole("button", { name: "继续", exact: true }).click();
-  await expect(page.getByText("已完成", { exact: true })).toBeVisible();
+  await assistant.getByRole("button", { name: "继续", exact: true }).click();
+  await expect(assistant.getByText("已完成", { exact: true })).toBeVisible();
   const original = await page
     .getByLabel("页面介绍", { exact: true })
     .inputValue();
@@ -118,6 +119,15 @@ test("in-page AI streams simulated events, retains draft and recovers interrupte
   await expect(page.getByLabel("页面介绍", { exact: true })).toHaveValue(
     original,
   );
+
+  const shell = page.getByRole("region", { name: "Agent 工作区" });
+  await expect(shell).toHaveAttribute("data-mode", "standalone");
+  await page.getByRole("tab", { name: "内嵌侧栏" }).click();
+  await expect(shell).toHaveAttribute("data-mode", "embedded");
+  await shell.getByRole("button", { name: "确认执行" }).click();
+  await expect(shell.getByText("已确认并交由服务执行")).toBeVisible();
+  await shell.getByRole("button", { name: "重置审批演示" }).click();
+  await expect(shell.getByRole("button", { name: "暂不执行" })).toBeVisible();
 });
 
 for (const framework of ["vue", "react"])

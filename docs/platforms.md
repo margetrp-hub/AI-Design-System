@@ -5,9 +5,9 @@
 | 层级 | 唯一维护位置 | 当前状态 |
 | --- | --- | --- |
 | 设计值 | `packages/tokens/tokens.json` | 十三种视觉语言、八套指定配色及默认配色、字体栈/动效、深浅色和密度；CSS / JS 自动生成 |
-| Web 基础控件 | `packages/ui` | `0.9.0`：Vue / 原生控件 / Reka，71 个生产组件（不含工坊案例），按 `core / ai / effects / studio` 分层导出 |
-| Web 共用 CSS | `packages/styles` | `0.9.0`：Vue/React 共用，收敛为 `core / languages / effects / ai / studio` 五层；保留 `components.css` 兼容别名，提供同心圆角、固定图标容器档位、语义运动曲线、排版平衡与 CTA/页脚样式 |
-| React 控件 | `packages/react` | `0.9.0`：40 个组件，覆盖管理端表单/数值/设置分组/摘要/选择/页签/Tooltip·Popover·Popconfirm·弹窗抽屉/数据表、CTA 与页脚（`UiCtaBand` / `UiSiteFooter`）、背景（含流体/棱纹玻璃）、角色、AI 与任务日志；Next.js SSR 尚未运行 |
+| Web 基础控件 | `packages/ui` | `1.0.0`：Vue / 原生控件 / Reka，80 个生产组件（不含工坊案例），按 `core / ai / effects / studio` 分层导出 |
+| Web 共用 CSS | `packages/styles` | `1.0.0`：Vue/React 共用，模块化源文件 `src/` 构建生成 `core / languages / languages/<tier1>.css / effects / ai / studio`；提供同心圆角、固定图标容器档位、语义运动曲线、排版平衡、业务/底部导航与 Agent 套件样式 |
+| React 控件 | `packages/react` | `1.0.0`：57 个组件（仅保留 `@radix-ui/react-slot` 单一外部运行时依赖），覆盖 8 大核心原语齐平、管理端表单/数值/设置分组/摘要/选择/页签/弹层/数据表、业务筛选与 5 态底部导航、5 大 Agent UI 套件、CTA/页脚与视觉特效；Next.js SSR 尚未运行 |
 | 共享传输与动效 | packages/stream、packages/effects | SSE framing / 可选任务客户端、Web动效生命周期；不等于原生组件 |
 | Uni-app / RN 控件 | 各端真实组件适配 | 可读 token 值，原生 UI 尚未验证 |
 | 页面与领域 | 各项目 owner | 不共享后端、权限、导航与业务状态机 |

@@ -1,4 +1,5 @@
-import { readFileSync, existsSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { execFileSync } from "node:child_process";
 import path from "node:path";
 import { root, manifestPath, inputHashes } from "./build-registry.mjs";
 const args = process.argv.slice(2),
@@ -8,11 +9,11 @@ function fail(state, message, detail, code = 2) {
   output({ state, message, ...detail });
   process.exit(code);
 }
-const allowed = ["find", "show", "list", "prompt", "install", "brief", "doctor"];
+const allowed = ["find", "show", "list", "prompt", "install", "brief", "sync", "doctor"];
 if (!allowed.includes(command))
   fail(
     "invalid",
-    "Usage: npm run ui -- <find|show|list|prompt|install|brief> --framework <vue|react> [--layer <core|ai|effects|studio>] [--dir vendor] [--page <landing|admin|settings|ai|auth>] [--design <name>] [--raw] [query]; npm run ui -- doctor",
+    "Usage: npm run ui -- <find|show|list|prompt|install|brief> --framework <vue|react> [--layer <core|ai|effects|studio>] [--dir vendor] [--page <landing|admin|settings|ai|auth>] [--design <name>] [--raw] [query]; npm run ui -- sync --target <dir> [--mode <tgz|css>] [--framework <vue|react>] [--dry-run]; npm run ui -- doctor",
   );
 if (!existsSync(manifestPath))
   fail("stale", "Missing registry. Run npm run build:registry.", undefined, 4);
@@ -47,6 +48,148 @@ const layerAt = args.indexOf("--layer"),
 if (layerAt >= 0) args.splice(layerAt, 2);
 if (layer && !["core", "ai", "effects", "studio"].includes(layer))
   fail("invalid", "Layer must be one of: core, ai, effects, studio.");
+const targetAt = args.indexOf("--target"),
+  targetArg = targetAt < 0 ? undefined : args[targetAt + 1];
+if (targetAt >= 0) args.splice(targetAt, 2);
+if (targetAt >= 0 && command !== "sync")
+  fail("invalid", "--target is only supported with sync");
+const modeAt = args.indexOf("--mode"),
+  modeArg = modeAt < 0 ? "tgz" : args[modeAt + 1];
+if (modeAt >= 0) args.splice(modeAt, 2);
+if (modeAt >= 0 && command !== "sync")
+  fail("invalid", "--mode is only supported with sync");
+if (!["tgz", "css"].includes(modeArg))
+  fail("invalid", "Sync --mode must be tgz or css.");
+const dryRunAt = args.indexOf("--dry-run"),
+  dryRun = dryRunAt >= 0;
+if (dryRunAt >= 0) args.splice(dryRunAt, 1);
+if (dryRun && command !== "sync")
+  fail("invalid", "--dry-run is only supported with sync");
+if (command === "sync") {
+  if (!targetArg || targetArg.startsWith("--"))
+    fail("invalid", "sync requires --target <dir>");
+  if (args.some((x) => x.startsWith("--"))) fail("invalid", "Unknown argument");
+  if (args.length) fail("invalid", "sync takes no positional query");
+  const resolvedTarget = path.resolve(root, targetArg);
+  if (modeArg === "css") {
+    const tokensVersion = JSON.parse(
+      readFileSync(path.join(root, "packages", "tokens", "package.json"), "utf8"),
+    ).version;
+    const stylesVersion = JSON.parse(
+      readFileSync(path.join(root, "packages", "styles", "package.json"), "utf8"),
+    ).version;
+    const copies = [
+      {
+        from: path.join(root, "packages", "tokens", "tokens.css"),
+        to: path.join(resolvedTarget, "tokens.css"),
+        name: "tokens.css",
+      },
+      ...["core.css", "languages.css", "effects.css", "ai.css"].map((name) => ({
+        from: path.join(root, "packages", "styles", name),
+        to: path.join(resolvedTarget, name),
+        name,
+      })),
+    ];
+    const langDir = path.join(root, "packages", "styles", "languages");
+    const langFiles = existsSync(langDir)
+      ? readdirSync(langDir)
+          .filter((f) => f.endsWith(".css"))
+          .sort()
+      : [];
+    for (const file of langFiles) {
+      copies.push({
+        from: path.join(langDir, file),
+        to: path.join(resolvedTarget, "languages", file),
+        name: `languages/${file}`,
+      });
+    }
+    const missing = copies.filter((c) => !existsSync(c.from)).map((c) => c.name);
+    if (missing.length) {
+      fail("stale", "Missing built style assets. Run npm run build:styles first.", { missing }, 4);
+    }
+    let commitShort = "local";
+    try {
+      commitShort = execFileSync("git", ["rev-parse", "--short", "HEAD"], {
+        cwd: root,
+        encoding: "utf8",
+      }).trim();
+    } catch {
+      commitShort = "local";
+    }
+    const versionText = [
+      `@ai-design-system/tokens ${tokensVersion}`,
+      `@ai-design-system/styles ${stylesVersion}`,
+      "License: MIT",
+      `Source: https://github.com/margetrp-hub/AI-Design-System (${commitShort})`,
+      `Files: tokens.css, core.css, languages.css, effects.css, ai.css`,
+      "",
+    ].join("\n");
+    if (!dryRun) {
+      mkdirSync(path.join(resolvedTarget, "languages"), { recursive: true });
+      for (const item of copies) cpSync(item.from, item.to);
+      writeFileSync(path.join(resolvedTarget, "VERSION.txt"), versionText, "utf8");
+    }
+    output({
+      state: dryRun ? "dry-run" : "synced",
+      mode: "css",
+      version: stylesVersion,
+      target: resolvedTarget,
+      files: copies.map((c) => c.name),
+      versionFile: "VERSION.txt",
+    });
+    process.exit(0);
+  }
+  if (!framework)
+    fail("invalid", "sync --mode tgz requires --framework vue or --framework react");
+  if (!["vue", "react"].includes(framework))
+    fail(
+      "unavailable",
+      `No direct ${framework} adapter.`,
+      { platform: manifest.platforms[framework] ?? null },
+      3,
+    );
+  const pkgMeta = manifest.packages[framework];
+  const version = pkgMeta.version;
+  const names = ["tokens", "styles", "effects", "stream", framework === "vue" ? "ui" : "react"];
+  const tarballs = names.map((name) => `ai-design-system-${name}-${version}.tgz`);
+  const packsDir = path.join(root, "dist", "packs");
+  const missing = tarballs.filter((file) => !existsSync(path.join(packsDir, file)));
+  if (!dryRun && missing.length) {
+    fail(
+      "stale",
+      `Missing packed tarballs in dist/packs. Run npm run pack:${framework === "vue" ? "ui" : "react"} (or pack:all) first.`,
+      { missing },
+      4,
+    );
+  }
+  const existing = existsSync(resolvedTarget)
+    ? readdirSync(resolvedTarget).filter((file) => /^ai-design-system-.*\.tgz$/.test(file))
+    : [];
+  const prefix = `./${path.relative(path.dirname(resolvedTarget), resolvedTarget).replaceAll("\\", "/") || "vendor"}/`;
+  const pnpmOverrides = Object.fromEntries(
+    names.map((name, idx) => [`@ai-design-system/${name}`, `file:${prefix}${tarballs[idx]}`]),
+  );
+  if (!dryRun) {
+    mkdirSync(resolvedTarget, { recursive: true });
+    for (const staleFile of existing) {
+      rmSync(path.join(resolvedTarget, staleFile), { force: true });
+    }
+    for (const file of tarballs) {
+      cpSync(path.join(packsDir, file), path.join(resolvedTarget, file));
+    }
+  }
+  output({
+    state: dryRun ? "dry-run" : "synced",
+    mode: "tgz",
+    framework,
+    version,
+    target: resolvedTarget,
+    removed: existing,
+    copied: tarballs,
+    pnpmOverrides,
+  });
+  process.exit(0);
+}
 if (!framework)
   fail("invalid", "Specify --framework vue or --framework react; APIs differ.");
 if (!["vue", "react"].includes(framework))
@@ -183,9 +326,9 @@ if (command === "brief") {
   const design = designArg ?? defaultDesignByPage[page];
   const recommendedByPage = {
     landing: ["UiTheme", "UiBackdrop", "UiCtaBand", "UiSiteFooter", "UiButton", "UiBadge", "UiMotionSurface"],
-    admin: ["UiTheme", "UiDataTable", "UiPagination", "UiTabs", "UiDialog", "UiDrawer", "UiPopconfirm", "UiAlert", "UiBadge", "UiMetadataList"],
+    admin: ["UiTheme", "UiStatCard", "UiFilterBar", "UiDateRangePicker", "UiDataTable", "UiPagination", "UiTabs", "UiDialog", "UiDrawer", "UiPopconfirm", "UiAlert", "UiBadge", "UiMetadataList"],
     settings: ["UiTheme", "UiSettingsSection", "UiInput", "UiSelect", "UiSwitch", "UiRadioGroup", "UiNumberInput", "UiButton", "UiAlert"],
-    ai: ["UiTheme", "UiAiComposer", "UiAiSuggestion", "UiToolActivity", "UiTaskLog", "UiBadge", "UiAlert", "UiButton"],
+    ai: ["UiTheme", "UiAgentShell", "UiChatMessage", "UiThinkingBlock", "UiApprovalCard", "UiCitationList", "UiAiComposer", "UiAiSuggestion", "UiToolActivity", "UiTaskLog"],
     auth: ["UiTheme", "UiAuthLayout", "UiBackdrop", "UiAuthCharacters", "UiGlowBorder", "UiInput", "UiButton", "UiAlert"],
   };
   const components = recommendedByPage[page]
@@ -249,7 +392,7 @@ if (command === "brief") {
     ...components.map((c) => `- \`${c.name}\` (\`${c.importPath}\`, layer: \`${c.layer}\`) — ${c.purpose}`),
     ``,
     `## 3. 样式接入层`,
-    `- 推荐样式层：${[...styleLayers].map((l) => `\`@ai-design-system/styles/${l}.css\``).join(" → ")}（Tailwind v4 宿主使用 \`${pkgMeta.layeredStyles}\`）`,
+    `- 推荐样式层：${[...styleLayers].map((l) => `\`@ai-design-system/styles/${l}.css\``).join(" → ")}（Tailwind v4 宿主使用 \`${pkgMeta.layeredStyles}\`）；Tier-1 主力 6 套语言（\`base\` / \`geist\` / \`astryx\` / \`carbon\` / \`atelier\` / \`glass\`）支持单语言按需引入 \`@ai-design-system/styles/languages/<name>.css\`，\`skins\` 为兼容别名层。`,
     ``,
     `## 4. Decision Ledger（设计决策台账模板）`,
     `| ${decisionLedgerColumns.join(" | ")} |`,

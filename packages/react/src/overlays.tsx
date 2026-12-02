@@ -254,7 +254,7 @@ export function UiDrawer({ side = "right", ...props }: UiDrawerProps) {
 export type FloatingSide = "top" | "right" | "bottom" | "left";
 export type FloatingAlign = "start" | "center" | "end";
 
-function computeFloatingStyle(
+export function computeFloatingStyle(
   anchor: HTMLElement | null,
   side: FloatingSide,
   align: FloatingAlign,
@@ -312,7 +312,7 @@ function computeFloatingStyle(
   };
 }
 
-function focusTriggerTarget(anchor: HTMLElement | null) {
+export function focusTriggerTarget(anchor: HTMLElement | null) {
   const target = anchor?.querySelector<HTMLElement>(
     'button:not([disabled]), [href], input:not([disabled]), [tabindex]:not([tabindex="-1"])',
   ) ?? anchor;

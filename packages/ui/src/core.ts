@@ -27,6 +27,10 @@ export { default as UiTagsInput } from "./forms/UiTagsInput.vue";
 export { default as UiCombobox } from "./forms/UiCombobox.vue";
 export { default as UiFilePicker } from "./forms/UiFilePicker.vue";
 export { default as UiSettingsSection } from "./forms/UiSettingsSection.vue";
+export { default as UiFilterBar } from "./forms/UiFilterBar.vue";
+export type { ActiveFilterChip } from "./forms/UiFilterBar.vue";
+export { default as UiDateRangePicker } from "./forms/UiDateRangePicker.vue";
+export type { DateRangePreset } from "./forms/UiDateRangePicker.vue";
 
 export { default as UiTabs } from "./navigation/UiTabs.vue";
 export { default as UiAccordion } from "./navigation/UiAccordion.vue";
@@ -34,6 +38,11 @@ export { default as UiBreadcrumbs } from "./navigation/UiBreadcrumbs.vue";
 export { default as UiDropdownMenu } from "./navigation/UiDropdownMenu.vue";
 export { default as UiCommand } from "./navigation/UiCommand.vue";
 export { default as UiPagination } from "./navigation/UiPagination.vue";
+export { default as UiBottomNav } from "./navigation/UiBottomNav.vue";
+export type {
+  BottomNavItem,
+  BottomNavSecondaryItem,
+} from "./navigation/UiBottomNav.vue";
 
 export { default as UiDialog } from "./overlay/UiDialog.vue";
 export { default as UiDrawer } from "./overlay/UiDrawer.vue";
@@ -49,6 +58,7 @@ export { default as UiSkeleton } from "./data/UiSkeleton.vue";
 export { default as UiProgress } from "./data/UiProgress.vue";
 export { default as UiAlert } from "./data/UiAlert.vue";
 export { default as UiAsyncState } from "./data/UiAsyncState.vue";
+export { default as UiStatCard } from "./data/UiStatCard.vue";
 
 export { default as UiLayout } from "./layout/UiLayout.vue";
 export { default as UiResizable } from "./layout/UiResizable.vue";

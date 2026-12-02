@@ -1,0 +1,350 @@
+"use client";
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type ComponentPropsWithoutRef,
+  type ReactNode,
+} from "react";
+import { createPortal } from "react-dom";
+import type { CategoryColor } from "@ai-design-system/tokens";
+import { classes, UiButton, useUiPortalThemeProps } from "./primitives.js";
+
+export interface ToastOptions {
+  title: string;
+  description?: string;
+  tone?: "neutral" | "info" | "success" | "warning" | "danger";
+  duration?: number;
+}
+
+export interface ToastApi {
+  notify: (options: ToastOptions) => string;
+  dismiss: (id: string) => void;
+  clear: () => void;
+}
+
+const ToastContext = createContext<ToastApi | null>(null);
+
+export function useToast(): ToastApi {
+  const api = useContext(ToastContext);
+  if (!api) throw new Error("useToast must be used inside UiToastProvider");
+  return api;
+}
+
+export interface UiToastProviderProps {
+  duration?: number;
+  label?: string;
+  children?: ReactNode | ((api: ToastApi) => ReactNode);
+}
+
+interface ToastEntry extends ToastOptions {
+  id: string;
+}
+
+export function UiToastProvider({
+  duration = 5000,
+  label = "通知",
+  children,
+}: UiToastProviderProps) {
+  const [items, setItems] = useState<ToastEntry[]>([]);
+  const seqRef = useRef(0);
+  const timersRef = useRef<Map<string, ReturnType<typeof setTimeout>>>(new Map());
+  const portalProps = useUiPortalThemeProps();
+
+  const clearTimer = useCallback((id: string) => {
+    const timer = timersRef.current.get(id);
+    if (timer !== undefined) {
+      clearTimeout(timer);
+      timersRef.current.delete(id);
+    }
+  }, []);
+
+  const dismiss = useCallback(
+    (id: string) => {
+      clearTimer(id);
+      setItems((prev) => prev.filter((item) => item.id !== id));
+    },
+    [clearTimer],
+  );
+
+  const clear = useCallback(() => {
+    for (const timer of timersRef.current.values()) clearTimeout(timer);
+    timersRef.current.clear();
+    setItems([]);
+  }, []);
+
+  const notify = useCallback(
+    (options: ToastOptions) => {
+      const id = `toast-${++seqRef.current}`;
+      setItems((prev) => [...prev, { ...options, id }]);
+      const ttl = options.duration ?? duration;
+      if (ttl > 0 && Number.isFinite(ttl)) {
+        timersRef.current.set(
+          id,
+          setTimeout(() => dismiss(id), ttl),
+        );
+      }
+      return id;
+    },
+    [duration, dismiss],
+  );
+
+  useEffect(() => clear, [clear]);
+
+  const api = useMemo<ToastApi>(
+    () => ({ notify, dismiss, clear }),
+    [notify, dismiss, clear],
+  );
+
+  return (
+    <ToastContext.Provider value={api}>
+      {typeof children === "function" ? children(api) : children}
+      {typeof document !== "undefined" &&
+        createPortal(
+          <div {...portalProps} className={classes("ui-portal", portalProps.className)}>
+            <ol className="ui-toast-viewport" aria-label={label} role="region">
+              {items.map((item) => (
+                <li
+                  key={item.id}
+                  className="ui-toast"
+                  data-tone={item.tone || "neutral"}
+                  data-state="open"
+                  role={item.tone === "danger" ? "alert" : "status"}
+                >
+                  <div>
+                    <div className="ui-toast-title">{item.title}</div>
+                    {item.description ? (
+                      <div className="ui-toast-description">{item.description}</div>
+                    ) : null}
+                  </div>
+                  <button
+                    type="button"
+                    className="ui-toast-close"
+                    aria-label="关闭通知"
+                    onClick={() => dismiss(item.id)}
+                  >
+                    ×
+                  </button>
+                </li>
+              ))}
+            </ol>
+          </div>,
+          document.body,
+        )}
+    </ToastContext.Provider>
+  );
+}
+
+export interface UiAvatarProps extends ComponentPropsWithoutRef<"span"> {
+  name: string;
+  src?: string;
+  size?: "sm" | "md" | "lg";
+  color?: CategoryColor;
+}
+
+export function UiAvatar({
+  name,
+  src,
+  size = "md",
+  color,
+  className,
+  ...props
+}: UiAvatarProps) {
+  const [failedSrc, setFailedSrc] = useState<string | undefined>(undefined);
+  const showImage = Boolean(src) && failedSrc !== src;
+  const initials = Array.from(name.trim()).slice(0, 2).join("") || "?";
+
+  return (
+    <span
+      {...props}
+      className={classes("ui-avatar", className)}
+      data-size={size}
+      data-ui-color={color}
+      role={showImage ? undefined : "img"}
+      aria-label={showImage ? undefined : name}
+    >
+      {showImage ? (
+        <img
+          src={src}
+          alt={name}
+          className="ui-avatar-image"
+          onError={() => setFailedSrc(src)}
+        />
+      ) : (
+        initials
+      )}
+    </span>
+  );
+}
+
+export interface UiSeparatorProps extends ComponentPropsWithoutRef<"div"> {
+  label?: string;
+}
+
+export function UiSeparator({ label, className, ...props }: UiSeparatorProps) {
+  return (
+    <div
+      {...props}
+      className={classes("ui-divider", className)}
+      role={label ? undefined : "separator"}
+    >
+      {label ? <span>{label}</span> : null}
+    </div>
+  );
+}
+
+export interface UiCopyButtonProps {
+  text: string;
+  label?: string;
+  onCopied?: () => void;
+  onError?: (error: unknown) => void;
+  className?: string;
+}
+
+export function UiCopyButton({
+  text,
+  label = "复制",
+  onCopied,
+  onError,
+  className,
+}: UiCopyButtonProps) {
+  const [state, setState] = useState<"idle" | "copying" | "copied" | "error">("idle");
+  const timerRef = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const revRef = useRef(0);
+  const mountedRef = useRef(true);
+
+  useEffect(() => {
+    revRef.current += 1;
+    clearTimeout(timerRef.current);
+    setState("idle");
+  }, [text]);
+
+  useEffect(() => {
+    mountedRef.current = true;
+    return () => {
+      mountedRef.current = false;
+      clearTimeout(timerRef.current);
+    };
+  }, []);
+
+  async function copy() {
+    if (state === "copying") return;
+    const rev = ++revRef.current;
+    clearTimeout(timerRef.current);
+    setState("copying");
+    try {
+      await navigator.clipboard.writeText(text);
+      if (!mountedRef.current || rev !== revRef.current) return;
+      setState("copied");
+      onCopied?.();
+      timerRef.current = setTimeout(() => {
+        if (mountedRef.current && rev === revRef.current) setState("idle");
+      }, 2000);
+    } catch (error) {
+      if (mountedRef.current && rev === revRef.current) {
+        setState("error");
+        onError?.(error);
+      }
+    }
+  }
+
+  return (
+    <span className={classes("ui-copy", className)}>
+      <UiButton loading={state === "copying"} onClick={copy}>
+        {state === "copied" ? "已复制" : state === "error" ? "重试复制" : label}
+      </UiButton>
+      <span className="ui-sr-only" role="status">
+        {state === "copied"
+          ? "复制成功"
+          : state === "error"
+            ? "复制失败，请重试或手动复制"
+            : ""}
+      </span>
+    </span>
+  );
+}
+
+export interface UiSkeletonProps extends ComponentPropsWithoutRef<"div"> {
+  lines?: number;
+  avatar?: boolean;
+}
+
+export function UiSkeleton({
+  lines = 3,
+  avatar = false,
+  className,
+  ...props
+}: UiSkeletonProps) {
+  const count = Math.max(0, Math.floor(lines));
+  return (
+    <div
+      {...props}
+      className={classes("ui-skeleton-group", className)}
+      aria-hidden="true"
+    >
+      {avatar ? <span className="ui-skeleton ui-skeleton-avatar" /> : null}
+      <div className="ui-skeleton-lines">
+        {Array.from({ length: count }, (_, idx) => (
+          <span key={idx} className="ui-skeleton" />
+        ))}
+      </div>
+    </div>
+  );
+}
+
+export interface UiProgressProps extends ComponentPropsWithoutRef<"div"> {
+  label: string;
+  value?: number | null;
+  max?: number;
+  color?: CategoryColor;
+}
+
+export function UiProgress({
+  label,
+  value = null,
+  max = 100,
+  color,
+  className,
+  ...props
+}: UiProgressProps) {
+  const limit = Number.isFinite(max) && max > 0 ? max : undefined;
+  const current =
+    limit !== undefined && typeof value === "number" && Number.isFinite(value)
+      ? Math.min(limit, Math.max(0, value))
+      : undefined;
+  const percent =
+    current === undefined || limit === undefined
+      ? undefined
+      : (current / limit) * 100;
+
+  return (
+    <div
+      {...props}
+      className={classes("ui-progress", className)}
+      data-ui-color={color}
+    >
+      <div className="ui-progress-label">
+        <span>{label}</span>
+        <span>{percent === undefined ? "处理中" : `${Math.round(percent)}%`}</span>
+      </div>
+      <div
+        className="ui-progress-track"
+        role="progressbar"
+        aria-label={label}
+        aria-valuenow={current}
+        aria-valuemin={0}
+        aria-valuemax={limit}
+        data-indeterminate={current === undefined || undefined}
+      >
+        <div
+          className="ui-progress-fill"
+          style={percent === undefined ? undefined : { width: `${percent}%` }}
+        />
+      </div>
+    </div>
+  );
+}

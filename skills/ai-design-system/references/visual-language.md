@@ -41,4 +41,6 @@ Tables compare records on a continuous surface; unequal importance does not need
 
 Available type choices include system, Geist, Noto Sans/Serif SC, IBM Plex Mono, Manrope, Space Grotesk, Fraunces and LXGW WenKai. Confirm the actual font is loaded, preserve CJK fallback, use tabular numbers for changing counts, and distinguish text scaling from density. Production imports only chosen families/weights and retains font licenses.
 
+For CSS size control and Baseline 2026 hygiene: Tier-1 flagship languages (`base`, `geist`, `astryx`, `carbon`, `atelier`, `glass`) ship standalone `@ai-design-system/styles/languages/<name>.css` stylesheets; `skins` remain compatibility aliases only. Pair interactive surfaces with native `<dialog>`/Popover where applicable, `overscroll-behavior: contain` on scrollable rails/feeds, and `prefers-reduced-motion` fallbacks.
+
 Glass must reveal an actual backdrop. Test transparent center, edge highlights and readable text at different transparency settings; a white card with blur is not clear glass. Keep long reading surfaces sufficiently stable. CSS/SVG refraction is a browser-dependent approximation, not native Apple optics. Verify fallback and reduced transparency rather than claiming universal support.

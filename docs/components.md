@@ -1,6 +1,6 @@
-# AI Design System 组件接口 · 0.9
+# AI Design System 组件接口 · 1.0
 
-Vue 入口 `@ai-design-system/ui`（支持 `/core`、`/ai`、`/effects`、`/studio` 子路径），React 入口 `@ai-design-system/react`（支持 `/core`、`/ai`、`/effects` 子路径），共用 `@ai-design-system/styles` 的五层样式（`core.css / languages.css / effects.css / ai.css / studio.css` 或全量 `style.css`）。当前 71 个 Vue、40 个 React 生产组件导出；API 表和可操作示例见[在线工坊](https://margetrp-hub.github.io/AI-Design-System/)。源码维护在 `packages/ui/src/<domain>/` 与 `packages/react/src/`，16 个完整案例页面归属工坊 `apps/catalog/src/cases/`。React 已补齐基础表单/数值步进/设置分组/摘要/选择/页签/Tooltip·Popover·Popconfirm/弹窗抽屉/数据表格/转化 CTA 与站点页脚，其余 Vue 专有布局与空间组件仍以 `registry/manifest.json` 为准。
+Vue 入口 `@ai-design-system/ui`（支持 `/core`、`/ai`、`/effects`、`/studio` 子路径），React 入口 `@ai-design-system/react`（支持 `/core`、`/ai`、`/effects` 子路径），共用 `@ai-design-system/styles` 的分层样式（`core.css / languages.css / Tier-1 单语言 languages/<name>.css / effects.css / ai.css / studio.css` 或全量 `style.css`）。当前 **80 个 Vue、57 个 React 生产组件（共 137 导出）**；API 表和可操作示例见[在线工坊](https://margetrp-hub.github.io/AI-Design-System/)。源码维护在 `packages/ui/src/<domain>/` 与 `packages/react/src/`，16 个完整案例页面归属工坊 `apps/catalog/src/cases/`。`v1.0.0` 新增双端 **5 大 Agent UI 套件**（`UiAgentShell` / `UiChatMessage` / `UiThinkingBlock` / `UiApprovalCard` / `UiCitationList`）、React 8 大核心原语零新增第三方依赖齐平、以及双端业务与移动端组件（`UiStatCard` / `UiFilterBar` / `UiDateRangePicker` / `UiBottomNav` 5 态），其余 Vue 专有布局与空间组件仍以 `registry/manifest.json` 为准。
 
 ## 0.6 数值、选择与摘要
 
