@@ -3,6 +3,8 @@ export const usage = Object.fromEntries(
   [
     ["UiNumberInput", "带步进、上下限和本地化格式的数值输入", "number stepper 数值 数量 席位 额度 小数 Astryx 素构"],
     ["UiMetadataList", "资源、订单或 AI 结果的语义信息摘要", "metadata 摘要 信息 键值 属性 Astryx 素构"],
+    ["UiCtaBand", "高转化行动号召与订阅收口区块，支持分栏、居中与横幅", "cta conversion banner subscribe pricing 转化 行动号召 订阅 官网 横幅"],
+    ["UiSiteFooter", "多栏站点地图、极简底栏与超大品牌字标页脚", "footer sitemap wordmark legal copyright 页脚 底部 导航 官网 版权"],
     [
       "UiViewportFrame",
       "按真实 CSS 视口尺寸预览页面，保留内部状态",
@@ -128,8 +130,8 @@ export const usage = Object.fromEntries(
     ],
     [
       "UiBackdrop",
-      "光束、四面扫描隧道、星尘、五形态粒子场和星雾，支持暂停与重载",
-      "backdrop 动态 背景 光束 粒子 首页 OHLAOO 登录 隧道 rays grid particles particle-field nebula",
+      "光束、四面扫描隧道、星尘、五形态粒子场、流体、棱纹玻璃和星雾，支持暂停与重载",
+      "backdrop 动态 背景 光束 粒子 流体 棱纹玻璃 着色器 首页 OHLAOO 登录 隧道 rays grid particles particle-field nebula fluid fluted-glass shader scroll",
     ],
     [
       "UiAuthCharacters",
@@ -204,6 +206,8 @@ export const limits = {
       "贴近触发点的轻量操作二次确认；复杂编辑或不可逆多步确认改用 UiDialog。",
     ],
     UiBackdrop: ["WebGL失败保留CSS背景；通过组件暴露的retry重建。"],
+    UiCtaBand: ["仅负责高转化信息层级与动作编排；文案、计费与订阅状态由宿主服务拥有。"],
+    UiSiteFooter: ["多栏导航与版权区响应式折行；外部链接自动附加 noopener noreferrer。"],
   },
   react: {
     UiTheme: [
@@ -240,6 +244,8 @@ export const limits = {
     ],
     UiAiComposer: ["使用value/onValueChange；不连接模型、不自动清空草稿。"],
     UiBackdrop: ["retryKey变化重建；不是Vue expose retry方法。"],
+    UiCtaBand: ["通过 actions/meta/media props 传入 ReactNode；严禁仅将装饰性背景当作业务成功回执。"],
+    UiSiteFooter: ["通过 brandSlot/subscribe/bottom props 传入插槽内容；外部链接自动附加 noopener noreferrer。"],
   },
 };
 

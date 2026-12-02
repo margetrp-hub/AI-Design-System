@@ -1,5 +1,11 @@
 export type BackdropKind =
-  "rays" | "grid" | "particles" | "particle-field" | "nebula";
+  | "rays"
+  | "grid"
+  | "particles"
+  | "particle-field"
+  | "nebula"
+  | "fluid"
+  | "fluted-glass";
 export type EffectState = "running" | "paused" | "fallback" | "disposed";
 export interface EffectOptions {
   kind?: BackdropKind;

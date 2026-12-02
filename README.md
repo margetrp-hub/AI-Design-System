@@ -12,12 +12,12 @@
 
 | 资产 | 内容 |
 | --- | --- |
-| 基础组件 | 69 个 Vue、38 个 React 生产组件；表单、导航、弹层（含 `UiPopconfirm` 气泡确认）、数据表、反馈、AI 与终端日志（支持 `core / ai / effects / studio` 分层按需导入） |
+| 基础组件 | 71 个 Vue、40 个 React 生产组件；表单、导航、弹层（含 `UiPopconfirm` 气泡确认）、转化区块 `UiCtaBand`、结构页脚 `UiSiteFooter`、数据表、反馈、AI 与终端日志（支持 `core / ai / effects / studio` 分层按需导入） |
 | 完整视觉语言 | 静序、硬线、工造、流璃、书页、云塑、光域、墨界、格构、声场、织光、彩阶、素构 |
 | 自由组合 | 配色、字体、布局、材质、透明度、字号、密度、装饰与动效分别可选；导出组合 JSON |
 | 页面骨架 | 14 种 Vue 布局：后台、主从、工作台、阅读、分屏、设置、会话、看板、创作空间等 |
 | 完整案例 | 16 个工坊独立演示页面（已从核心消费包解耦至 `apps/catalog`）；真实视口预览、宽度滑杆、旋转与辅助网格 |
-| 交互资产 | 光束、星尘、角色、轨道、流光边框、文字与数字动效、折页札记、原创栖间场景 |
+| 交互资产 | 光束、星尘、流体（`fluid`）、棱纹玻璃（`fluted-glass`）、角色、轨道、流光边框、文字与数字动效、折页札记、原创栖间场景 |
 | 页面内 AI | 输入上下文、建议应用/撤销、工具状态、流式内容、Mac / Windows 任务日志 |
 | AI 使用入口 | 源码生成的接口清单、按框架与 `--layer` 筛选 CLI、任务组合、可移植 Skill |
 
@@ -58,7 +58,7 @@ npm run dev
 
 ## 在自己的项目中使用
 
-运行 `npm run pack:ui`、`npm run pack:react` 或 `npm run pack:all`（产物统一输出至 `dist/packs/`），在消费方一次安装生成的 tokens、styles、effects、stream 和框架包五个 `0.8.0` tgz。推荐按分层导入组件与 CSS（`core` / `ai` / `effects` / `studio`），字体包按需由消费方自行安装。详见 [接入指南](docs/integration.md)。
+运行 `npm run pack:ui`、`npm run pack:react` 或 `npm run pack:all`（产物统一输出至 `dist/packs/`），在消费方一次安装生成的 tokens、styles、effects、stream 和框架包五个 `0.9.0` tgz。推荐按分层导入组件与 CSS（`core` / `ai` / `effects` / `studio`），字体包按需由消费方自行安装。详见 [接入指南](docs/integration.md)。
 
 ```vue
 <script setup lang="ts">
@@ -81,6 +81,7 @@ React 使用 `@ai-design-system/react/core`（已覆盖表单、数值步进、�
 
 ```sh
 npm run ui -- doctor
+npm run ui -- brief --framework react --page landing --raw
 npm run ui -- list --framework react --layer core
 npm run ui -- find --framework vue 角色
 npm run ui -- show --framework react UiDataTable

@@ -8,6 +8,9 @@ export { default as UiAvatar } from "./primitives/UiAvatar.vue";
 export { default as UiCopyButton } from "./primitives/UiCopyButton.vue";
 export { default as UiMetadataList } from "./primitives/UiMetadataList.vue";
 export type { MetadataItem } from "./primitives/UiMetadataList.vue";
+export { default as UiCtaBand } from "./primitives/UiCtaBand.vue";
+export { default as UiSiteFooter } from "./primitives/UiSiteFooter.vue";
+export type { FooterLink, FooterColumn } from "./primitives/UiSiteFooter.vue";
 export { default as UiFoldedNote } from "./primitives/UiFoldedNote.vue";
 
 export { default as UiField } from "./forms/UiField.vue";

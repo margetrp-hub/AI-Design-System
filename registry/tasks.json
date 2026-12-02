@@ -112,6 +112,20 @@
       ],
       "example": "examples/react/App.tsx",
       "note": "Admin list, tabs, drawer/dialog details and inline recovery in both Vue and React."
+    },
+    {
+      "id": "landing-conversion-footer",
+      "frameworks": ["vue", "react"],
+      "components": [
+        "UiTheme",
+        "UiBackdrop",
+        "UiCtaBand",
+        "UiSiteFooter",
+        "UiButton",
+        "UiBadge"
+      ],
+      "example": "apps/catalog/src/examples/OverviewExamples.vue",
+      "note": "Four-layer landing workflow: locked visual direction, fluid/fluted-glass backdrop, conversion CTA band, and structured site footer."
     }
   ]
 }

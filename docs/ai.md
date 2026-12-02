@@ -4,6 +4,7 @@
 
 ```sh
 npm run ui -- doctor
+npm run ui -- brief --framework react --page landing --raw
 npm run ui -- list --framework react --layer core
 npm run ui -- find --framework vue 日志
 npm run ui -- show --framework react UiDataTable
@@ -16,7 +17,7 @@ npm run ui -- prompt --framework vue UiTaskLog --raw
 
 退出码 0 为成功，2 为参数错误，3 为无实现/无匹配，4 为缺少索引或源码指纹过期。stale 时运行 `npm run build:registry` 再查询。`find` 按空格分词做 AND 匹配，中文用单个关键词更方便；可配合 `--layer` 过滤核心控件与扩展特效。
 
-Vue 的 `UiAiComposer` 用 `v-model`，React 用 `value/onValueChange`；React `UiTaskLog` 根据 `onCancel` 是否存在显示取消操作。React `0.8.0` 已累计导出 38 个组件（在 `0.7.0` 32 个组件基础上补齐 `UiNumberInput`、`UiMetadataList`、`UiSettingsSection`、`UiTooltip`、`UiPopover` 与 `UiPopconfirm`，并增强 `UiButton` `loading` / `block` / `holdDuration`），仍不含 `UiLayout`、液态折射运行时和栖间空间组件，不能从 Vue 同名推断支持。
+Vue 的 `UiAiComposer` 用 `v-model`，React 用 `value/onValueChange`；React `UiTaskLog` 根据 `onCancel` 是否存在显示取消操作。React `0.9.0` 已累计导出 40 个组件（在 `0.8.0` 38 个组件基础上新增双端齐平的 `UiCtaBand` 与 `UiSiteFooter`，并扩充 `UiBackdrop` 的 `fluid` / `fluted-glass` 着色器），仍不含 `UiLayout`、液态折射运行时和栖间空间组件，不能从 Vue 同名推断支持。
 
 examples/vue 和 examples/react 从包导入，无源码 alias。npm run check:packages 将 tgz 安装到独立消费环境，逐文件检查，再构建示例。
 

@@ -10,6 +10,8 @@ export {
   UiAlert,
   UiEmptyState,
   UiMetadataList,
+  UiCtaBand,
+  UiSiteFooter,
   type UiThemeOptions,
   type UiButtonProps,
   type UiBadgeProps,
@@ -18,6 +20,10 @@ export {
   type UiEmptyStateProps,
   type MetadataItem,
   type UiMetadataListProps,
+  type UiCtaBandProps,
+  type FooterLink,
+  type FooterColumn,
+  type UiSiteFooterProps,
 } from "./primitives.js";
 
 export {

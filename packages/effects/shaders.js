@@ -72,3 +72,48 @@ void main(){
  if(radius>1.) discard;
  gl_FragColor=vec4(tint,(1.-smoothstep(.45,1.,radius))*.84*intensity);
 }`;
+
+// Original domain-warped fluid and cylindrical fluted-glass fragment shaders.
+export const fluid = `precision highp float;
+uniform float time;uniform vec2 resolution;uniform vec2 pointer;uniform vec3 tint;uniform float intensity;uniform float progress;
+float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+void main(){
+ vec2 uv=gl_FragCoord.xy/max(resolution,vec2(1.));
+ vec2 p=(uv-.5)*vec2(resolution.x/max(resolution.y,1.),1.);
+ vec2 focus=(pointer-.5)*vec2(.48,-.38);
+ float flow=time*.32+progress*2.2;
+ vec2 q=p-focus;
+ for(int i=0;i<3;i++){
+  float fi=float(i)+1.;
+  q+=vec2(sin(q.y*2.4*fi+flow+fi*.9),cos(q.x*2.1*fi-flow*.85))*.28/fi;
+ }
+ float wave=.5+.5*sin(length(q)*3.6-flow*1.3+q.x*1.8);
+ float ridge=smoothstep(.12,.92,wave);
+ float glow=exp(-length(p-focus)*1.45)*.38;
+ vec3 deep=mix(vec3(.04,.06,.11),tint*.24,.55);
+ vec3 crest=mix(tint,vec3(.92,.96,1.),.28);
+ float grain=(hash(gl_FragCoord.xy*.25+time*.1)-.5)*.024;
+ vec3 color=mix(deep,crest,clamp(ridge*.72+glow,0.,1.))+grain;
+ gl_FragColor=vec4(max(color,vec3(0.))*intensity,clamp(.58+ridge*.34,0.,.92)*intensity);
+}`;
+
+export const flutedGlass = `precision highp float;
+uniform float time;uniform vec2 resolution;uniform vec2 pointer;uniform vec3 tint;uniform float intensity;uniform float progress;
+void main(){
+ vec2 uv=gl_FragCoord.xy/max(resolution,vec2(1.));
+ float aspect=resolution.x/max(resolution.y,1.);
+ float flutes=max(16.,floor(resolution.x/42.));
+ float slot=uv.x*flutes;
+ float fluteU=fract(slot)*2.-1.;
+ float edge=pow(abs(fluteU),3.2);
+ vec2 refracted=vec2(uv.x+fluteU*.024+(pointer.x-.5)*.04,uv.y+fluteU*fluteU*.018+(pointer.y-.5)*.03);
+ float phase=time*.42+progress*2.6;
+ float band1=smoothstep(-.65,.85,sin(refracted.x*5.2+refracted.y*2.4+phase));
+ float band2=smoothstep(-.55,.9,cos(refracted.y*4.1-refracted.x*2.8-phase*.75));
+ vec3 base=mix(vec3(.05,.08,.14),tint*.45,.42);
+ vec3 lit=mix(tint,vec3(.95,.97,1.),.32);
+ vec3 color=mix(base,lit,clamp(band1*.56+band2*.34,0.,1.));
+ color+=mix(tint,vec3(1.),.65)*edge*(.22+.14*band1);
+ color*=1.-smoothstep(.75,1.,abs(fluteU))*.22;
+ gl_FragColor=vec4(max(color,vec3(0.))*intensity,clamp(.64+.26*(band1+edge*.4),0.,.94)*intensity);
+}`;

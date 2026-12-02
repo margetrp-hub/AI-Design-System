@@ -98,7 +98,7 @@ const code = computed(() =>
     ? `<UiAuthLayout pattern="centered" class="ui-auth-console" label="管理员登录">\n  <template #visual>\n    <UiBackdrop kind="grid" color="#3a82ff" :paused="paused" />\n  </template>\n  <UiGlowBorder class="ui-auth-console-card" color="#60a5fa" :paused="paused">\n    <!-- Form recipe: docs/integration.md -->\n  </UiGlowBorder>\n</UiAuthLayout>\n\n// ui-auth-console-* styles ship in both framework style.css imports.`
     : scene.value === "field"
       ? `<section style="position: relative; isolation: isolate; min-height: 680px">\n  <UiBackdrop kind="particle-field" color="#ffffff"\n    :progress="progress" :paused="paused" />\n  <!-- Foreground content: position: relative -->\n</section>\n\n// progress: 0 = 流带, .25 = 球体, .5 = 螺旋, .75 = 环阵, 1 = 星系\n// Bind progress to your page/scroll state; intermediate values morph continuously.`
-      : `<UiAuthLayout>\n  <template #visual>\n    <UiBackdrop kind="rays" :paused="paused" />\n    <UiAuthCharacters :mode="focusMode" :paused="paused" />\n  </template>\n  <!-- Your labelled form -->\n</UiAuthLayout>`,
+      : `<UiAuthLayout>\n  <template #visual>\n    <UiBackdrop kind="${backdrop.value}" :paused="paused" />\n    <UiAuthCharacters :mode="focusMode" :paused="paused" />\n  </template>\n  <!-- Your labelled form -->\n</UiAuthLayout>`,
 );
 const dockCode = '<UiCommandDock v-model="view" :items="items" />';
 </script>
@@ -132,6 +132,8 @@ const dockCode = '<UiCommandDock v-model="view" :items="items" />';
         :options="[
           { value: 'rays', label: '穿云 · 光束' },
           { value: 'particles', label: '星尘 · 发光粒子' },
+          { value: 'fluid', label: '流光 · 流体着色器' },
+          { value: 'fluted-glass', label: '棱纹 · 光学玻璃折射' },
           { value: 'nebula', label: '星雾 · 旧登录光晕' },
         ]"
       /><UiSwitch v-model="paused" label="暂停环境动态" /><UiButton

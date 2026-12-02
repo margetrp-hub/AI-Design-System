@@ -14,9 +14,9 @@ import * as ReactCore from "../packages/react/dist/core.js";
 import * as ReactAi from "../packages/react/dist/ai-entry.js";
 import * as ReactEffects from "../packages/react/dist/effects-entry.js";
 
-test("React subpath exports expose all 38 components without overlap errors", () => {
+test("React subpath exports expose all 40 components without overlap errors", () => {
   const names = Object.keys(ReactAll).filter((key) => /^Ui[A-Z]/.test(key));
-  assert.equal(names.length, 38, `Expected 38 Ui* exports, got ${names.length}: ${names.join(", ")}`);
+  assert.equal(names.length, 40, `Expected 40 Ui* exports, got ${names.length}: ${names.join(", ")}`);
   assert.ok("UiDataTable" in ReactCore);
   assert.ok("UiDialog" in ReactCore);
   assert.ok("UiDrawer" in ReactCore);
@@ -31,6 +31,8 @@ test("React subpath exports expose all 38 components without overlap errors", ()
   assert.ok("UiTooltip" in ReactCore);
   assert.ok("UiPopover" in ReactCore);
   assert.ok("UiPopconfirm" in ReactCore);
+  assert.ok("UiCtaBand" in ReactCore);
+  assert.ok("UiSiteFooter" in ReactCore);
   assert.ok("UiTaskLog" in ReactAi);
   assert.ok("UiBackdrop" in ReactEffects);
 });
@@ -135,6 +137,28 @@ test("React SSR renders admin controls with matching .ui-* CSS classes and ARIA 
             { key: "count", label: "数量", numeric: true, sortable: true },
           ],
         }),
+        h(ReactCore.UiCtaBand, {
+          eyebrow: "WORKFLOW",
+          title: "立即启用规范驱动",
+          description: "锁定角色色阶后构建。",
+          layout: "split",
+          surface: "contrast",
+          actions: h(ReactCore.UiButton, { variant: "primary" }, "开始接入"),
+        }),
+        h(ReactCore.UiSiteFooter, {
+          brand: "AI Design System",
+          description: "统一设计底座",
+          columns: [
+            {
+              title: "文档",
+              links: [{ label: "接入指南", href: "#install" }],
+            },
+          ],
+          legal: [{ label: "MIT", href: "#license" }],
+          copyright: "© 2026",
+          wordmark: "DESIGN",
+          variant: "wordmark",
+        }),
       ),
     ),
   );
@@ -162,6 +186,11 @@ test("React SSR renders admin controls with matching .ui-* CSS classes and ARIA 
   assert.match(html, /class="ui-button-hold-bar"/);
   assert.match(html, /data-block="true"/);
   assert.match(html, /<button[^>]*type="button"[^>]*class="ui-button"[^>]*>[\s\S]*?执行同步<\/button>/);
+  assert.match(html, /class="ui-cta-band"/);
+  assert.match(html, /data-surface="contrast"/);
+  assert.match(html, /class="ui-site-footer"/);
+  assert.match(html, /class="ui-site-footer-wordmark"/);
+  assert.match(html, /aria-label="文档"/);
 });
 
 test("React themeAttributes, AI className forwarding and layered CSS exports work cleanly", () => {

@@ -8,11 +8,11 @@ function fail(state, message, detail, code = 2) {
   output({ state, message, ...detail });
   process.exit(code);
 }
-const allowed = ["find", "show", "list", "prompt", "install", "doctor"];
+const allowed = ["find", "show", "list", "prompt", "install", "brief", "doctor"];
 if (!allowed.includes(command))
   fail(
     "invalid",
-    "Usage: npm run ui -- <find|show|list|prompt|install> --framework <vue|react> [--layer <core|ai|effects|studio>] [--dir vendor] [--raw] [query]; npm run ui -- doctor",
+    "Usage: npm run ui -- <find|show|list|prompt|install|brief> --framework <vue|react> [--layer <core|ai|effects|studio>] [--dir vendor] [--page <landing|admin|settings|ai|auth>] [--design <name>] [--raw] [query]; npm run ui -- doctor",
   );
 if (!existsSync(manifestPath))
   fail("stale", "Missing registry. Run npm run build:registry.", undefined, 4);
@@ -59,8 +59,8 @@ if (!["vue", "react"].includes(framework))
 const rawAt = args.indexOf("--raw"),
   raw = rawAt >= 0;
 if (rawAt >= 0) args.splice(rawAt, 1);
-if (raw && !["prompt", "install"].includes(command))
-  fail("invalid", "--raw is only supported with prompt or install");
+if (raw && !["prompt", "install", "brief"].includes(command))
+  fail("invalid", "--raw is only supported with prompt, install, or brief");
 const dirAt = args.indexOf("--dir"),
   dirArg = dirAt < 0 ? "vendor" : args[dirAt + 1];
 if (dirAt >= 0) args.splice(dirAt, 2);
@@ -68,6 +68,36 @@ if (dirAt >= 0 && command !== "install")
   fail("invalid", "--dir is only supported with install");
 if (!dirArg || dirArg.startsWith("--"))
   fail("invalid", "--dir requires a directory path");
+const pageAt = args.indexOf("--page"),
+  pageArg = pageAt < 0 ? undefined : args[pageAt + 1];
+if (pageAt >= 0) args.splice(pageAt, 2);
+if (pageAt >= 0 && command !== "brief")
+  fail("invalid", "--page is only supported with brief");
+const validPages = ["landing", "admin", "settings", "ai", "auth"];
+if (pageArg !== undefined && !validPages.includes(pageArg))
+  fail("invalid", `Page must be one of: ${validPages.join(", ")}.`);
+const designAt = args.indexOf("--design"),
+  designArg = designAt < 0 ? undefined : args[designAt + 1];
+if (designAt >= 0) args.splice(designAt, 2);
+if (designAt >= 0 && command !== "brief")
+  fail("invalid", "--design is only supported with brief");
+const validDesigns = [
+  "base",
+  "brutalist",
+  "industrial",
+  "glass",
+  "editorial",
+  "soft",
+  "kinetic",
+  "geist",
+  "carbon",
+  "spectrum",
+  "atelier",
+  "material",
+  "astryx",
+];
+if (designArg !== undefined && !validDesigns.includes(designArg))
+  fail("invalid", `Design must be one of: ${validDesigns.join(", ")}.`);
 if (args.some((x) => x.startsWith("--"))) fail("invalid", "Unknown argument");
 const query = args.join(" ").trim(),
   items = manifest.items.filter(
@@ -138,6 +168,113 @@ if (command === "list") {
         purpose,
       })),
   });
+  process.exit(0);
+}
+if (command === "brief") {
+  if (query) fail("invalid", "brief takes no positional query; use --page and --design");
+  const page = pageArg ?? "landing";
+  const defaultDesignByPage = {
+    landing: "atelier",
+    admin: "base",
+    settings: "astryx",
+    ai: "kinetic",
+    auth: "geist",
+  };
+  const design = designArg ?? defaultDesignByPage[page];
+  const recommendedByPage = {
+    landing: ["UiTheme", "UiBackdrop", "UiCtaBand", "UiSiteFooter", "UiButton", "UiBadge", "UiMotionSurface"],
+    admin: ["UiTheme", "UiDataTable", "UiPagination", "UiTabs", "UiDialog", "UiDrawer", "UiPopconfirm", "UiAlert", "UiBadge", "UiMetadataList"],
+    settings: ["UiTheme", "UiSettingsSection", "UiInput", "UiSelect", "UiSwitch", "UiRadioGroup", "UiNumberInput", "UiButton", "UiAlert"],
+    ai: ["UiTheme", "UiAiComposer", "UiAiSuggestion", "UiToolActivity", "UiTaskLog", "UiBadge", "UiAlert", "UiButton"],
+    auth: ["UiTheme", "UiAuthLayout", "UiBackdrop", "UiAuthCharacters", "UiGlowBorder", "UiInput", "UiButton", "UiAlert"],
+  };
+  const components = recommendedByPage[page]
+    .map((name) => items.find((x) => x.kind === "component" && x.name === name))
+    .filter(Boolean)
+    .map(({ id, name, layer: itemLayer, importPath, purpose }) => ({
+      id,
+      name,
+      layer: itemLayer,
+      importPath,
+      purpose,
+    }));
+  const pkgMeta = manifest.packages[framework];
+  const styleLayers = new Set(["core", "languages"]);
+  for (const c of components) {
+    if (c.layer && ["effects", "ai", "studio"].includes(c.layer)) styleLayers.add(c.layer);
+  }
+  const referenceLock = {
+    primaryDirection: `${design} visual language (${page} skeleton)`,
+    preserve: [
+      "60-80% neutral surfaces / 10-20% text hierarchy / 5-10% purposeful accent",
+      "Fixed icon steps (16/24/32/40px), 4/8px spacing grid, concentric inner radius (--ui-inner-radius)",
+      "Typography balance on display headings (.ui-text-balance) and 65ch readable prose (.ui-text-pretty)",
+    ],
+    borrowOnly: page === "landing"
+      ? ["CTA conversion framing (CTA Gallery) and structured multi-column footer (Footer Design)"]
+      : ["Focused reference traits without averaging conflicting directions"],
+    roleRules: [
+      "CTA accent stays on primary actions and focus indicators — never flood large card/section backgrounds with CTA accent",
+      "Left accent stripes only encode explicit status, priority, or active selection — never decorative",
+      "Maximum 2 colors per component; preserve semantic success/warning/danger pairings",
+    ],
+    reject: [
+      "Default indigo/violet (#6366f1/#8b5cf6) unless brand-required",
+      "Wrapping non-interactive text blocks in redundant bordered cards",
+      "Unjustified dark-mode or warm-ivory calm-editorial serif autopilot",
+      "Emoji as UI icons (use Lucide or clean vector primitives)",
+      "Averaging conflicting references into a safe muddy middle or faking photos with CSS blobs",
+    ],
+  };
+  const antiAiSlopChecklist = [
+    "已禁用无品牌依据的默认紫蓝渐变（#6366f1/#8b5cf6）与暗黑/奶油衬线套壳",
+    "已清理纯装饰性冗余卡片边框，非交互内容改用分栏、分隔线与留白",
+    "已守住 Token 角色边界（CTA 强调色仅用于主动作，左侧彩条仅表达真实状态）",
+    "所有图标使用 Lucide/矢量图标并遵循 16/24/32/40px 容器档位，禁止用 emoji 代替图标",
+    "标题应用 text-wrap: balance，正文限宽 65ch，所有交互焦点保留 :focus-visible",
+    "空/加载/错误/恢复与 prefers-reduced-motion 均按真实服务状态实现",
+  ];
+  const decisionLedgerColumns = ["Decision", "Source", "Source rule / role", "Why"];
+  const briefLines = [
+    `# DESIGN.md · ${page.toUpperCase()} 设计简报（${framework} · ${design} · v${pkgMeta.version}）`,
+    ``,
+    `## 1. Reference Lock（参考锁定）`,
+    `- **Primary Direction**：\`${referenceLock.primaryDirection}\``,
+    `- **Preserve**：${referenceLock.preserve.join("；")}`,
+    `- **Borrow Only**：${referenceLock.borrowOnly.join("；")}`,
+    `- **Token Role Rules**：${referenceLock.roleRules.join("；")}`,
+    `- **Reject（反均值化与反 AI 味）**：${referenceLock.reject.join("；")}`,
+    ``,
+    `## 2. 推荐复用组件（${framework} 真实导出 · 共 ${components.length} 项）`,
+    ...components.map((c) => `- \`${c.name}\` (\`${c.importPath}\`, layer: \`${c.layer}\`) — ${c.purpose}`),
+    ``,
+    `## 3. 样式接入层`,
+    `- 推荐样式层：${[...styleLayers].map((l) => `\`@ai-design-system/styles/${l}.css\``).join(" → ")}（Tailwind v4 宿主使用 \`${pkgMeta.layeredStyles}\`）`,
+    ``,
+    `## 4. Decision Ledger（设计决策台账模板）`,
+    `| ${decisionLedgerColumns.join(" | ")} |`,
+    `| --- | --- | --- | --- |`,
+    `| 色彩与表面角色 | ${design} tokens | 60/30/10 中性/层级/强调分离 | 保持信息主次与明暗对比度 >= 4.5:1 |`,
+    ``,
+    `## 5. Anti-AI-Slop 交付门禁`,
+    ...antiAiSlopChecklist.map((item) => `- [ ] ${item}`),
+  ];
+  const prompt = briefLines.join("\n");
+  if (raw) console.log(prompt);
+  else
+    output({
+      state: "matched",
+      framework,
+      package: pkgMeta,
+      page,
+      design,
+      referenceLock,
+      antiAiSlopChecklist,
+      decisionLedgerColumns,
+      styleLayers: [...styleLayers],
+      components,
+      prompt,
+    });
   process.exit(0);
 }
 if (!query) fail("invalid", `${command} needs a query`);
@@ -215,6 +352,7 @@ if (command === "show" || command === "prompt") {
     `  1. 先探测宿主现有框架、样式入口与 UiTheme 配置，复用宿主已选 visual language 与语义 CSS tokens，按前景/背景及状态角色检查对比度，禁止硬编码颜色、圆角或覆盖基础字号；若宿主使用 Tailwind CSS v4，可直接导入 \`${pkgPrefix}/layered.css\` 保留 utilities 优先级，挂在 \`html.ui-theme\` 时不会篡改 \`1rem\`。`,
     `  2. 遵循固定图标容器档位（16/24/32/40px）、4/8px 间距网格、同心圆角（max(0px, outerRadius - padding)）与行内图标对齐首行文字中心。`,
     `  3. 多语言长译文采用按钮自适应增宽、操作栏折行或 block 按钮增高，禁止缩小字号硬塞；完整接入 empty / pending / error / recovery 状态机并保持键盘导航与 prefers-reduced-motion 可用。`,
+    `  4. 遵守 Token 角色保护与反 AI 味检查：60/30/10 分布、单组件至多 2 色、CTA 强调色禁铺大背景、左侧彩条仅表达真实状态，标题保持 text-wrap: balance 与 :focus-visible。`,
   );
   const prompt = lines.join("\n");
   if (raw) console.log(prompt);

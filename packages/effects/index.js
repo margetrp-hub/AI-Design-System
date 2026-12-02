@@ -4,6 +4,8 @@ import {
   grid,
   particleVertex,
   particleFragment,
+  fluid,
+  flutedGlass,
 } from "./shaders.js";
 import { createParticleShapes } from "./particle-shapes.js";
 const clamp = (v, a, b, fallback) =>
@@ -217,12 +219,18 @@ export function mountBackdrop(host, initial = {}) {
           program,
           compile(gl.VERTEX_SHADER, field ? particleVertex : vertex),
         );
+        const fragmentShader = field
+          ? particleFragment
+          : options.kind === "grid"
+            ? grid
+            : options.kind === "fluid"
+              ? fluid
+              : options.kind === "fluted-glass"
+                ? flutedGlass
+                : rays;
         gl.attachShader(
           program,
-          compile(
-            gl.FRAGMENT_SHADER,
-            field ? particleFragment : options.kind === "grid" ? grid : rays,
-          ),
+          compile(gl.FRAGMENT_SHADER, fragmentShader),
         );
         gl.linkProgram(program);
         if (!gl.getProgramParameter(program, gl.LINK_STATUS))
@@ -292,11 +300,11 @@ export function mountBackdrop(host, initial = {}) {
             ...[1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255),
           );
           gl.uniform1f(uniforms.intensity, clamp(options.intensity, 0, 2, 1));
+          if (!active || options.paused || options.speed === 0)
+            morphFrom = morphTo;
+          const progress = progressAt(t);
+          if (uniforms.progress) gl.uniform1f(uniforms.progress, progress);
           if (field) {
-            if (!active || options.paused || options.speed === 0)
-              morphFrom = morphTo;
-            const progress = progressAt(t);
-            gl.uniform1f(uniforms.progress, progress);
             host.dataset.progress = progress.toFixed(3);
             gl.clear(gl.COLOR_BUFFER_BIT);
             gl.drawArrays(gl.POINTS, 0, count);

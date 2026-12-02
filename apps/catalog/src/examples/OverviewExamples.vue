@@ -13,6 +13,8 @@ import {
   UiBadge,
   UiProgress,
   UiTabs,
+  UiCtaBand,
+  UiSiteFooter,
   useToast,
 } from "@ai-design-system/ui";
 import { ArrowRight, ArrowUpRight, MoreHorizontal } from "@lucide/vue";
@@ -35,6 +37,30 @@ const selection = ref("team");
 const segment = ref("month");
 const holdResult = ref("");
 const deLang = ref(false);
+const ctaLayout = ref<"split" | "centered" | "banner">("split");
+const ctaSurface = ref<"plain" | "tinted" | "contrast">("tinted");
+const footerVariant = ref<"columns" | "minimal" | "wordmark">("columns");
+const footerColumns = [
+  {
+    title: "组件与资产",
+    links: [
+      { label: "核心控件", href: "#overview" },
+      { label: "视觉与特效", href: "#assets" },
+      { label: "AI 交互流", href: "#ai" },
+    ],
+  },
+  {
+    title: "设计与工程",
+    links: [
+      { label: "参考锁定（DESIGN.md）", href: "#install" },
+      { label: "安全与合规", href: "#install" },
+    ],
+  },
+];
+const footerLegal = [
+  { label: "MIT 许可", href: "#install" },
+  { label: "隐私说明", href: "#install" },
+];
 const vueCount = manifest.items.filter(
   (item) => item.framework === "vue" && item.kind === "component",
 ).length;
@@ -187,6 +213,74 @@ const vueCount = manifest.items.filter(
         <p v-if="holdResult" class="demo-result" role="status">
           {{ holdResult }}
         </p>
+      </div>
+    </UiPanel>
+    <UiPanel
+      style="grid-column: 1 / -1"
+      title="官网全链路：高转化 CTA 与站点页脚"
+      description="遵循 60/30/10 配色角色、text-wrap: balance 排版平衡与语义化多栏响应式页脚"
+    >
+      <div class="form-stack">
+        <div class="two-fields">
+          <UiSelect
+            v-model="ctaLayout"
+            label="CTA 布局"
+            :options="[
+              { value: 'split', label: '左右分栏 (split)' },
+              { value: 'centered', label: '居中聚焦 (centered)' },
+              { value: 'banner', label: '紧凑横幅 (banner)' },
+            ]"
+          />
+          <UiSelect
+            v-model="ctaSurface"
+            label="CTA 表面对比"
+            :options="[
+              { value: 'tinted', label: '柔和底色 (tinted)' },
+              { value: 'plain', label: '纯净白底 (plain)' },
+              { value: 'contrast', label: '高对比强调 (contrast)' },
+            ]"
+          />
+        </div>
+        <UiCtaBand
+          eyebrow="DESIGN-FIRST WORKFLOW"
+          title="先锁定真实产品规范，再交付一致组件"
+          description="通过 ui brief 生成参考锁定与决策台账，直接映射当前主题色阶与语义组件。"
+          note="支持桌面与窄屏自动堆叠，主次按钮不截断"
+          :layout="ctaLayout"
+          :surface="ctaSurface"
+        >
+          <template #meta>
+            <UiBadge tone="info">60/30/10 角色分离</UiBadge>
+            <UiBadge tone="success">双端 API 对齐</UiBadge>
+          </template>
+          <template #actions>
+            <UiButton variant="primary" @click="emit('navigate', 'install')">
+              获取接入配方 <ArrowRight />
+            </UiButton>
+            <UiButton variant="secondary" @click="emit('navigate', 'assets')">
+              浏览动态背景
+            </UiButton>
+          </template>
+        </UiCtaBand>
+        <UiTabs
+          v-model="footerVariant"
+          label="页脚变体"
+          variant="segment"
+          :items="[
+            { value: 'columns', label: '多栏导航' },
+            { value: 'minimal', label: '极简底栏' },
+            { value: 'wordmark', label: '超大品牌字标' },
+          ]"
+        />
+        <UiSiteFooter
+          brand="AI Design System"
+          description="跨 Vue 与 React 的受控语义组件与视觉语言底座。"
+          :columns="footerVariant === 'minimal' ? [] : footerColumns"
+          :legal="footerLegal"
+          copyright="© 2026 AI Design System · MIT"
+          :wordmark="footerVariant === 'wordmark' ? 'AI DESIGN' : undefined"
+          :variant="footerVariant"
+        />
       </div>
     </UiPanel>
   </div>

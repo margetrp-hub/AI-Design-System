@@ -1,6 +1,6 @@
 # 设计吸收与来源
 
-本库将机制和经验变成自己的可复用实现。最近核对日期为2026-11-17，品牌启发不代表品牌授权或官方合作。
+本库将机制和经验变成自己的可复用实现。最近核对日期为2026-12-02，品牌启发不代表品牌授权或官方合作。
 
 ## 自有实现
 
@@ -79,6 +79,24 @@ UiWordSwitch 和 UiFoldedNote 分别吸收文字切换、纸张折角与渐进�
 | [西瓜同学：第13集 高级审美 Dashboard](https://v.douyin.com/GnJ3E91_z5U/) | 拆解“弥散铺底 + 半透明/实体面板 + 1px 描边”三层分离与“UI 设计 Skill + 术语 Skill”双驱动；收敛入 `skills/ai-design-system/references/visual-language.md` 与 `scripts/ui.mjs` 的宿主自适应提示 | 非对称/大留白看板按信息优先级分配网格，不把装饰性大圆角强加于高密度数据表格 |
 | [IV先生：480 网页控件（lucian-uxui-prompt）](https://v.douyin.com/PxG7KycTo9U/) | 提取“按分类选控件 → 检查宿主框架/样式/主题 → 继承宿主语义色与文案落位”三步迁移工作流，强化 `scripts/ui.mjs prompt` 输出约束 | 管理后台继续优先使用本库自有 Vue/React 组件，不并存两套设计系统 |
 | 历史 18 条复核闭环（小刷AI全栈、设计师PPM、SpicyTater、林逸AIGC 等） | 新增跨框架 `UiPopconfirm`（补齐 `Tooltip → Toast → Alert → Popconfirm → Dialog/Drawer` 五级反馈阶梯）；在 `tokens` 与 `core.css` 落地 5 类语义运动曲线（`--ui-ease-in` / `-out` / `-in-out` / `-spring`）；双端 `UiButton` 新增 `block` 多语言自适应增高与 `holdDuration` 可取消长按确认；React 包补齐 `UiNumberInput`、`UiMetadataList`、`UiSettingsSection`、`UiTooltip`、`UiPopover`、`UiPopconfirm`（导出由 32 升至 38 个，Vue 升至 69 个） | 装饰性长按/弹簧反馈不替代后端真实确认与状态回执；Next.js/RN 仍待各自宿主实际验证 |
+
+## 2026-12-02（v0.9.0）`refero-design` 工艺规范与 5 项设计参考工程化落地
+
+- **`@ai-design-system/effects` 新增原创着色器**：在 `packages/effects/shaders.js` 与 `packages/effects/index.js` 新增原创 GLSL 片段着色器 `fluid`（域扭曲多层正弦波流体）与 `flutedGlass`（竖向柱面棱纹玻璃折射），均支持 `progress` 平滑过渡、`pointer` 焦点偏移、`prefers-reduced-motion` 自动暂停及 `packages/styles/effects.css` CSS 静态降级；未复制 Scroll Shaders 或 Scrolltide 的任何源码或商业模板。
+- **双端对齐新增 `UiCtaBand` 与 `UiSiteFooter`**：依据 CTA Gallery 与 Footer Design 提炼的高转化信息层级与响应式结构，分别在 Vue（`@ai-design-system/ui/core`，增至 71 导出）与 React（`@ai-design-system/react/core`，增至 40 导出）新增 `UiCtaBand`（`split / centered / banner` × `plain / tinted / contrast`，高对比横幅自动反转按钮色阶）与 `UiSiteFooter`（`columns / minimal / wordmark`，外链自动附带 `noopener noreferrer`），全数使用自有语义 Token 实现。
+- **`refero-design` 工艺底座与 `ui brief`**：在 `packages/styles/core.css` 落地 `text-wrap: balance`、正文 `65ch` `text-wrap: pretty`、`.ui-overline`、`.ui-tabular-nums` 及诚实媒体占位 `.ui-media-slot`；在 `scripts/ui.mjs` 新增 `npm run ui -- brief --framework <vue|react> --page <landing|admin|settings|ai|auth> [--design <name>] [--raw]` 生成 `DESIGN.md` 简报（含 Reference Lock、Decision Ledger、Token Role 规则与 Anti-AI-Slop 门禁）并强化 `prompt` 输出；同步更新工坊演示与便携技能 `skills/ai-design-system/`。
+
+## 2026-12-02 网页风格规范、动态着色器与转化区块参考索引
+
+以下 5 个外部参考站作为独立官网、落地页与新项目启动时的「前置审美与结构锚点」收录，与本库自有语义 Token 及组件分工配合，不将第三方付费模板或受限资产打入 `@ai-design-system/*` 公开包：
+
+| 来源 | 定位与搭配方式 | 许可与工程边界 |
+| --- | --- | --- |
+| [Refero Styles](https://styles.refero.design/)（含 [`referodesign/refero_skill`](https://github.com/referodesign/refero_skill)） | 2000+ 套真实产品风格与机器可读 `DESIGN.md` 规范库；新开独立站点时可先提取目标风格的色彩角色、字阶与间距关系，再映射到本库语义 Token | 已全局安装 `refero-design`（commit `89174b8`，`~/.agents/skills/refero-design` 等多端共享）；仅吸收客观排版比例与色彩角色关系，具体组件实现与业务规范继续以本库及项目既定 owner 为准；不复制第三方商标、品牌插画或私有字体，不强制挂载远程 OAuth MCP |
+| [Scrolltide](https://scrolltide.co/) | 电影级滚动叙事（Scrollytelling）、3D 场景与 AI 设计提示词库；用于高表现力品牌发布页的镜头节奏与滚动分镜参考 | 主力内容为商业订阅/买断许可（允许客户项目落地，禁止将原模板或提示词再分发为组件库）；管理端与高频工作台不引入滚动劫持 |
+| [Scroll Shaders](https://scrollshaders.com/) | 11 种风格、117 款 WebGL / WebGPU 动态着色器背景（流体、渐变、粒子等）；为首屏背景材质与参数控制提供对照 | 商业订阅/买断资产严禁拷入本开源仓库再分发；本库自有背景继续使用原创 `UiBackdrop`，业务站按需接入时须支持 `prefers-reduced-motion` 与后台暂停渲染 |
+| [CTA Gallery](https://cta.gallery/) | 注册按钮、购买定价页、订阅横幅等高转化 CTA 专项案例库；弥补管理端参考之外的营销行动收口编排空白 | 免费公开灵感目录；复用本库 `UiButton` / `UiCard` / 表单控件独立实现，计费与订阅状态以真实后端回执为准 |
+| [Footer Design](https://footer.design/) | 多栏站点地图、超大品牌字标、订阅收口等高质量网页页脚灵感库；用于规范官网底部信息密度与移动端折叠层级 | 免费公开灵感目录；独立编写响应式布局与语义化 `<footer>` 导航，不搬运原站品牌图形 |
 
 ## 完整页面案例
 

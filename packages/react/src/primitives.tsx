@@ -430,3 +430,169 @@ export function UiMetadataList({
     </dl>
   );
 }
+
+export interface UiCtaBandProps extends ComponentPropsWithoutRef<"section"> {
+  eyebrow?: string;
+  title: string;
+  description?: string;
+  note?: string;
+  layout?: "split" | "centered" | "banner";
+  surface?: "plain" | "tinted" | "contrast";
+  label?: string;
+  actions?: ReactNode;
+  meta?: ReactNode;
+  media?: ReactNode;
+}
+
+export function UiCtaBand({
+  eyebrow,
+  title,
+  description,
+  note,
+  layout = "split",
+  surface = "tinted",
+  label,
+  actions,
+  meta,
+  media,
+  className,
+  children,
+  ...props
+}: UiCtaBandProps) {
+  return (
+    <section
+      {...props}
+      className={classes("ui-cta-band", className)}
+      data-layout={layout}
+      data-surface={surface}
+      aria-label={label || title}
+    >
+      <div className="ui-cta-copy">
+        {eyebrow ? <span className="ui-overline">{eyebrow}</span> : null}
+        <h2 className="ui-cta-title">{title}</h2>
+        {description ? <p className="ui-cta-description">{description}</p> : null}
+        {meta ? <div className="ui-cta-meta">{meta}</div> : null}
+        {children}
+      </div>
+      {actions || note ? (
+        <div className="ui-cta-side">
+          {actions ? <div className="ui-cta-actions">{actions}</div> : null}
+          {note ? <p className="ui-cta-note">{note}</p> : null}
+        </div>
+      ) : null}
+      {media ? <div className="ui-cta-media">{media}</div> : null}
+    </section>
+  );
+}
+
+export interface FooterLink {
+  label: string;
+  href: string;
+  external?: boolean;
+}
+
+export interface FooterColumn {
+  title: string;
+  links: FooterLink[];
+}
+
+export interface UiSiteFooterProps extends ComponentPropsWithoutRef<"footer"> {
+  brand: string;
+  description?: string;
+  columns?: ReadonlyArray<FooterColumn>;
+  legal?: ReadonlyArray<FooterLink>;
+  copyright?: string;
+  wordmark?: string;
+  variant?: "columns" | "minimal" | "wordmark";
+  label?: string;
+  brandSlot?: ReactNode;
+  subscribe?: ReactNode;
+  bottom?: ReactNode;
+}
+
+export function UiSiteFooter({
+  brand,
+  description,
+  columns = [],
+  legal = [],
+  copyright,
+  wordmark,
+  variant = "columns",
+  label = "站点页脚",
+  brandSlot,
+  subscribe,
+  bottom,
+  className,
+  ...props
+}: UiSiteFooterProps) {
+  return (
+    <footer
+      {...props}
+      className={classes("ui-site-footer", className)}
+      data-variant={variant}
+      aria-label={label}
+    >
+      <div className="ui-site-footer-main">
+        <div className="ui-site-footer-brand">
+          {brandSlot ?? <strong className="ui-site-footer-name">{brand}</strong>}
+          {description ? <p className="ui-site-footer-desc">{description}</p> : null}
+          {subscribe ? <div className="ui-site-footer-subscribe">{subscribe}</div> : null}
+        </div>
+        {columns.length ? (
+          <div className="ui-site-footer-columns">
+            {columns.map((col) => (
+              <nav
+                key={col.title}
+                className="ui-site-footer-col"
+                aria-label={col.title}
+              >
+                <h3 className="ui-site-footer-col-title">{col.title}</h3>
+                <ul>
+                  {col.links.map((link) => (
+                    <li key={link.href + link.label}>
+                      <a
+                        href={link.href}
+                        target={link.external ? "_blank" : undefined}
+                        rel={link.external ? "noopener noreferrer" : undefined}
+                      >
+                        {link.label}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+            ))}
+          </div>
+        ) : null}
+      </div>
+      {copyright || legal.length || bottom ? (
+        <div className="ui-site-footer-bottom">
+          <div className="ui-site-footer-legal">
+            {copyright ? <p className="ui-site-footer-copy">{copyright}</p> : null}
+            {legal.length ? (
+              <ul className="ui-site-footer-legal-links">
+                {legal.map((item) => (
+                  <li key={item.href + item.label}>
+                    <a
+                      href={item.href}
+                      target={item.external ? "_blank" : undefined}
+                      rel={item.external ? "noopener noreferrer" : undefined}
+                    >
+                      {item.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            ) : null}
+          </div>
+          {bottom ? <div className="ui-site-footer-bottom-slot">{bottom}</div> : null}
+        </div>
+      ) : null}
+      {wordmark ? (
+        <div className="ui-site-footer-wordmark" aria-hidden="true">
+          {wordmark}
+        </div>
+      ) : null}
+    </footer>
+  );
+}

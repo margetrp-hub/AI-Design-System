@@ -1,5 +1,17 @@
 # Verification
 
+## Release · 0.9.0 · 2026-12-02 (pushed to origin/main)
+
+Integrated `refero-design` design-craft governance (reference lock, decision ledger, token role discipline, anti-AI-slop gates, balanced display typography, honest media slot placeholders) and structural learnings from Refero Styles, Scrolltide, Scroll Shaders, CTA Gallery, and Footer Design across `@ai-design-system/{tokens,styles,effects,stream,ui,react}`, CLI, workshop, and portable skill.
+
+| Area | Change & Result |
+| --- | --- |
+| Original WebGL shaders (`@ai-design-system/effects`) | Added original `fluid` and `flutedGlass` (`fluted-glass`) GLSL fragment shaders with `progress` uniform transition, pointer focus, `prefers-reduced-motion` pause, and CSS static fallbacks in `packages/styles/effects.css`. |
+| Vue & React components (**111** exports) | Unified all 6 packages at `0.9.0`; expanded Vue exports from 69 to **71** and React exports from 38 to **40** by adding cross-framework `UiCtaBand` (`split/centered/banner` × `plain/tinted/contrast`) and `UiSiteFooter` (`columns/minimal/wordmark` with safe external links), plus `text-wrap: balance`, `65ch` `.ui-text-pretty`, `.ui-overline`, `.ui-tabular-nums`, and `.ui-media-slot` in `packages/styles/core.css`. |
+| CLI, registry & portable Skill | Added `npm run ui -- brief --framework <vue|react> --page <landing|admin|settings|ai|auth> [--design <name>] [--raw]` to output reference locks, component lists, decision ledgers, and anti-AI-slop checklists; reinforced `ui prompt` with 60/30/10 & token-role checks; updated `registry/usage.mjs`, `registry/tasks.json`, `AssetExamples.vue`, `OverviewExamples.vue`, and `skills/ai-design-system/`. |
+| Source & Node checks | `npm run build:registry`, `npm run check` (`build:tokens`, `typecheck`, **27 / 27** Node unit tests, catalog Vite build + 8 font OFL notices, `build:react`, `build:examples`, `build-registry --check`), and `npm run ui -- doctor` (`state: "ready"`, `components: 111`) / `ui brief` passed. |
+| Independent package & browser checks | `npm run pack:all` & `npm run check:packages` packed all 6 `0.9.0` tarballs to `dist/packs/` (`"state": "verified"`, clean isolated Vue/React consumer builds); `npx playwright test` passed **43 / 43** (Chromium / Edge) covering `React 40 个组件`, responsive layouts, reduced motion, and workshop interactions. |
+
 ## Release · 0.8.0 · 2026-12-01
 
 Absorbed and code-converged all 23 user-shared Douyin UI/UX & AI-design references (22 unique entries + 1 duplicate short link `hv67X-x3hv8`), closing structural geometry, motion easing, cross-framework feedback parity, and host-adaptation rules across tokens, styles, Vue/React packages, registry, CLI, and docs.

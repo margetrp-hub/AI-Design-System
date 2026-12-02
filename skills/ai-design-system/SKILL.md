@@ -16,6 +16,7 @@ From the checkout:
 
 ```sh
 npm run ui -- doctor
+npm run ui -- brief --framework react --page landing --raw
 npm run ui -- list --framework react --layer core
 npm run ui -- find --framework vue 日志
 npm run ui -- show --framework react UiDataTable
@@ -27,10 +28,11 @@ npm run ui -- prompt --framework react UiDataTable --raw
 ## Choose the design, then implement
 
 1. Identify the main action, audience, page type and framework from the conversation and existing code. Ask only for a choice that materially changes the result and cannot be inferred.
-2. Select a page skeleton and complete visual language. Choose palette, typography, material, density and motion independently afterwards. Use [visual-language.md](references/visual-language.md) for this step.
-3. Query components and compose them through the consumer's existing entry points. Use [integration.md](references/integration.md) for package and framework boundaries.
-4. Make the actual interaction work, including the relevant empty, pending, error and recovery states. Use [interaction.md](references/interaction.md) for motion, focus, AI, streaming and detailed craft.
-5. Inspect the runnable page with realistic content, narrow widths, keyboard and reduced motion. Test the changed flow and its reversal/failure. Record what was verified and what remains platform-specific.
+2. Run `npm run ui -- brief --framework <vue|react> --page <landing|admin|settings|ai|auth> --raw` (or write a reference lock + decision ledger) before writing UI code: lock one dominant visual direction, record token role boundaries (`CTA` accent stays on actions; syntax colors stay in code; left stripes only show real status), and reject averaging conflicting styles into a muddy middle.
+3. Select a page skeleton and complete visual language. Choose palette, typography, material, density and motion independently afterwards. Use [visual-language.md](references/visual-language.md) for this step.
+4. Query components and compose them through the consumer's existing entry points (prefer `UiCtaBand` for conversion blocks and `UiSiteFooter` for structured footers rather than wrapping non-interactive sections in redundant bordered cards). Use [integration.md](references/integration.md) for package and framework boundaries.
+5. Make the actual interaction work, including the relevant empty, pending, error and recovery states. Use [interaction.md](references/interaction.md) for motion, focus, AI, streaming and detailed craft.
+6. Inspect the rendered page against the reference lock with realistic content, narrow widths, keyboard `:focus-visible` and reduced motion. Test the changed flow and its reversal/failure. Record what was verified and what remains platform-specific.
 
 ## Absorb, do not trace
 
