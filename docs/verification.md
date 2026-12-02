@@ -1,6 +1,18 @@
 # Verification
 
-## Release · 1.0.0 · 2026-12-02
+## Release · 1.1.0 · 2026-12-02
+
+Converged visual-language presentation (**6 core production + 7 archived compatible**), completed the Agent UI suite (`UiCodeBlock`, `UiSlashCommandMenu`, `UiAgentPlanBar`, `UiMessageFeedback`), added `tokens.getChartPalette()`, business productivity tools (`UiChartCard`, `UiKeyValueEditor`, `UiBulkActionBar`), 5-variant SVG illustrations on `UiEmptyState`, 6 more zero-dependency React core primitives (`UiAccordion`, `UiBreadcrumbs`, `UiCommand`, `UiTagsInput`, `UiFilePicker`, `UiAsyncState`), and automated tag release workflow (`.github/workflows/release.yml`). Totals: **87 Vue + 70 React = 157** production exports.
+
+| Area | Change & Result |
+| --- | --- |
+| Token & Language convergence | Added `getChartPalette(options)` to `@ai-design-system/tokens` (tested across light/dark modes); split `compositionChoices.design` into `coreDesignChoices` (6) & `extendedDesignChoices` (7) with collapsible picker in `LanguagePicker.vue` and `geist` default for `ui brief --page ai`. |
+| Vue & React components (**157** exports) | Unified all 6 packages at `1.1.0`; Vue **80 -> 87** & React **57 -> 70** (while keeping `@radix-ui/react-slot` as `@ai-design-system/react`'s sole external runtime dependency). |
+| GitHub Release & Workshop | Added `.github/workflows/release.yml` for tag-triggered `check` -> `pack:all` -> `check:packages` -> skill ZIP + GitHub Release attachments; updated `AiExamples.vue`, `OverviewExamples.vue`, `registry/{usage.mjs,tasks.json}`, and `skills/ai-design-system/`. |
+| Source & Node checks | `npm run build:styles` (8 outputs), `npm run build:registry` (157 components), `npm run check` (`build:tokens`, `build:styles`, `typecheck`, **27 / 27** Node unit tests, catalog Vite build + 8 font OFL notices, `build:react`, `build:examples`, `build-styles --check`, `build-registry --check`), and `npm run ui -- doctor` (`state: "ready"`, `components: 157`) passed. |
+| Independent package & browser checks | `npm run pack:all` & `npm run check:packages` packed all 6 `1.1.0` tarballs (`"state": "verified"`, clean isolated Vue/React consumer builds); `npx playwright test` **43 / 43** passed (Chromium / Edge) including expanded archived language switching, reload persistence, and Agent plan/code/slash/feedback interactions. |
+
+## Release · 1.0.0 · 2026-12-02 (pushed to origin/main)
 
 Converged architecture and cross-framework parity for `v1.0.0` (`@ai-design-system/{tokens,styles,effects,stream,ui,react}`, **80 Vue + 57 React = 137** exports): modular style sources (`packages/styles/src/*` -> `core.css`, `ai.css`, and Tier-1 per-language `languages/*.css`), dual-framework 5-component Agent UI suite (`UiAgentShell`, `UiChatMessage`, `UiThinkingBlock`, `UiApprovalCard`, `UiCitationList`), React parity for 8 core primitives with zero new third-party runtime dependencies, business/mobile components (`UiStatCard`, `UiFilterBar`, `UiDateRangePicker`, 5-variant `UiBottomNav`), `UiSurface`/`UiBackdrop` contract parity, and `npm run ui -- sync`.
 

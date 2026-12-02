@@ -67,3 +67,16 @@ export function getNativeTokens(
   sizes: { controlMinHeight: number; rowMinHeight: number; inset: number };
   motionMs: { fast: number; normal: number; enter: number };
 };
+export interface ChartPalette {
+  series: [string, string, string, string, string, string];
+  grid: string;
+  axis: string;
+  tooltipBg: string;
+  tooltipText: string;
+  tooltipBorder: string;
+  accent: string;
+  positive: string;
+  warning: string;
+  negative: string;
+}
+export function getChartPalette(options?: TokenOptions): ChartPalette;

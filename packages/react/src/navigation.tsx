@@ -12,7 +12,7 @@ import {
 } from "react";
 import { createPortal } from "react-dom";
 import { classes, useUiPortalThemeProps } from "./primitives.js";
-import { computeFloatingStyle, focusTriggerTarget } from "./overlays.js";
+import { computeFloatingStyle, focusTriggerTarget, UiDialog } from "./overlays.js";
 import type { UiOption } from "./forms.js";
 
 export interface UiMenuItem {
@@ -608,5 +608,228 @@ export function UiBottomNav({
         </div>
       ) : null}
     </nav>
+  );
+}
+
+export interface UiAccordionItem {
+  value: string;
+  title: string;
+  description?: string;
+  content?: ReactNode;
+  disabled?: boolean;
+}
+
+export interface UiAccordionProps {
+  items: ReadonlyArray<UiAccordionItem>;
+  value?: ReadonlyArray<string>;
+  defaultValue?: ReadonlyArray<string>;
+  onValueChange?: (value: string[]) => void;
+  className?: string;
+}
+
+export function UiAccordion({
+  items,
+  value,
+  defaultValue = [],
+  onValueChange,
+  className,
+}: UiAccordionProps) {
+  const baseId = useId();
+  const [internalValue, setInternalValue] = useState<string[]>([...defaultValue]);
+  const openSet = useMemo(
+    () => new Set(value !== undefined ? value : internalValue),
+    [value, internalValue],
+  );
+
+  function toggle(itemValue: string) {
+    const next = new Set(openSet);
+    if (next.has(itemValue)) next.delete(itemValue);
+    else next.add(itemValue);
+    const arr = Array.from(next);
+    if (value === undefined) setInternalValue(arr);
+    onValueChange?.(arr);
+  }
+
+  return (
+    <div className={classes("ui-accordion", className)}>
+      {items.map((item) => {
+        const isOpen = openSet.has(item.value);
+        const panelId = `${baseId}-${item.value}`;
+        return (
+          <div key={item.value} className="ui-accordion-item" data-state={isOpen ? "open" : "closed"}>
+            <div className="ui-accordion-header">
+              <button
+                type="button"
+                className="ui-accordion-trigger"
+                aria-expanded={isOpen}
+                aria-controls={panelId}
+                disabled={item.disabled}
+                onClick={() => toggle(item.value)}
+              >
+                <span>{item.title}</span>
+                <span aria-hidden="true" className="ui-chevron">⌄</span>
+              </button>
+            </div>
+            {isOpen ? (
+              <div id={panelId} className="ui-accordion-content">
+                <div>{item.content ?? item.description}</div>
+              </div>
+            ) : null}
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
+export interface BreadcrumbItem {
+  label: string;
+  href?: string;
+}
+
+export interface UiBreadcrumbsProps {
+  items: ReadonlyArray<BreadcrumbItem>;
+  label?: string;
+  className?: string;
+}
+
+export function UiBreadcrumbs({
+  items,
+  label = "当前位置",
+  className,
+}: UiBreadcrumbsProps) {
+  return (
+    <nav aria-label={label} className={classes("ui-breadcrumbs", className)}>
+      <ol>
+        {items.map((item, index) => (
+          <li key={`${item.label}-${index}`}>
+            {index > 0 ? (
+              <span aria-hidden="true" className="ui-breadcrumb-separator">
+                /
+              </span>
+            ) : null}
+            {item.href && index < items.length - 1 ? (
+              <a href={item.href}>{item.label}</a>
+            ) : (
+              <span aria-current={index === items.length - 1 ? "page" : undefined}>
+                {item.label}
+              </span>
+            )}
+          </li>
+        ))}
+      </ol>
+    </nav>
+  );
+}
+
+export interface UiCommandProps {
+  open?: boolean;
+  defaultOpen?: boolean;
+  onOpenChange?: (open: boolean) => void;
+  items: ReadonlyArray<UiMenuItem>;
+  title?: string;
+  description?: string;
+  onSelect?: (id: string) => void;
+  trigger?: ReactNode;
+}
+
+export function UiCommand({
+  open,
+  defaultOpen = false,
+  onOpenChange,
+  items,
+  title = "快捷命令",
+  description = "搜索并执行一个操作，使用方向键与 Enter 选择。",
+  onSelect,
+  trigger,
+}: UiCommandProps) {
+  const [internalOpen, setInternalOpen] = useState(defaultOpen);
+  const [query, setQuery] = useState("");
+  const [highlighted, setHighlighted] = useState(0);
+  const resolvedOpen = open !== undefined ? open : internalOpen;
+
+  function setOpen(next: boolean) {
+    if (open === undefined) setInternalOpen(next);
+    if (next) setQuery("");
+    onOpenChange?.(next);
+  }
+
+  const results = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    return items.filter(
+      (item) => !item.separator && item.label.toLowerCase().includes(q),
+    );
+  }, [items, query]);
+
+  useEffect(() => {
+    setHighlighted(0);
+  }, [query, resolvedOpen]);
+
+  function commit(item: UiMenuItem | undefined) {
+    if (!item || item.disabled) return;
+    setOpen(false);
+    onSelect?.(item.id);
+  }
+
+  return (
+    <>
+      {trigger ? (
+        <span onClick={() => setOpen(true)} style={{ display: "inline-flex" }}>
+          {trigger}
+        </span>
+      ) : null}
+      <UiDialog
+        open={resolvedOpen}
+        onOpenChange={setOpen}
+        title={title}
+        description={description}
+      >
+        <input
+          type="search"
+          className="ui-input"
+          aria-label="搜索命令"
+          placeholder="搜索命令…"
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+          onKeyDown={(e) => {
+            if (!results.length) return;
+            if (e.key === "ArrowDown") {
+              e.preventDefault();
+              setHighlighted((prev) => (prev + 1) % results.length);
+            } else if (e.key === "ArrowUp") {
+              e.preventDefault();
+              setHighlighted((prev) => (prev - 1 + results.length) % results.length);
+            } else if (e.key === "Enter") {
+              e.preventDefault();
+              commit(results[highlighted]);
+            }
+          }}
+        />
+        <div className="ui-command-list" role="listbox" aria-label="命令结果">
+          {results.map((item, idx) => (
+            <button
+              key={item.id}
+              type="button"
+              role="option"
+              aria-selected={highlighted === idx}
+              data-highlighted={highlighted === idx || undefined}
+              disabled={item.disabled}
+              className="ui-menu-item"
+              data-danger={item.danger || undefined}
+              onMouseEnter={() => setHighlighted(idx)}
+              onClick={() => commit(item)}
+            >
+              <span>{item.label}</span>
+              {item.shortcut ? <kbd>{item.shortcut}</kbd> : null}
+            </button>
+          ))}
+        </div>
+        {!results.length ? (
+          <p className="ui-menu-message" role="status">
+            没有匹配的命令
+          </p>
+        ) : null}
+      </UiDialog>
+    </>
   );
 }

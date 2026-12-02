@@ -217,6 +217,41 @@ export const usage = Object.fromEntries(
       "五种移动端与小程序底部导航（minimal/floating/grouped/indicator/expandable）",
       "bottom nav mobile tabbar 底部导航 小程序 悬浮 指示线",
     ],
+    [
+      "UiCodeBlock",
+      "代码与产物展示卡，支持语言标牌、行号、复制与长代码折叠",
+      "agent code block artifact 代码 片段 复制 折叠",
+    ],
+    [
+      "UiSlashCommandMenu",
+      "斜杠指令与 @ 上下文提及浮层菜单，支持分组筛选与键盘选择",
+      "agent slash command mention 斜杠 指令 提及 上下文",
+    ],
+    [
+      "UiAgentPlanBar",
+      "常驻多步任务执行计划进度条，统计已完成步骤并支持折叠",
+      "agent plan steps 计划 步骤 进度 多步",
+    ],
+    [
+      "UiMessageFeedback",
+      "问答式 AI 回答评价、差评原因标签、重新生成与推荐追问芯片",
+      "agent feedback thumbs up down 点赞 点踩 追问 重新生成",
+    ],
+    [
+      "UiChartCard",
+      "图表业务外壳（标题、周期控制、骨架/空态/错态、图例与 tokens.getChartPalette 联动）",
+      "chart card analytics 图表 外壳 色板 统计",
+    ],
+    [
+      "UiKeyValueEditor",
+      "运行时环境变量/Header 键值对编辑列表，支持脱敏掩码与重复键检测",
+      "key value env header config 键值对 配置 环境变量",
+    ],
+    [
+      "UiBulkActionBar",
+      "表格多选后的批量动作浮栏，支持选中计数、自定义操作与清空选择",
+      "bulk batch selection action 批量 多选 操作栏",
+    ],
   ].map(([name, purpose, keywords]) => [
     name,
     { purpose, keywords: keywords.split(" ") },
@@ -262,6 +297,13 @@ export const limits = {
     UiFilterBar: ["搜索防抖与筛选请求由宿主控制，支持受控筛选标签移除与清空。"],
     UiDateRangePicker: ["依赖原生 date input 与宿主预设区间，自动校验 start <= end。"],
     UiBottomNav: ["5 种布局通过 data-variant 切换；遵循安全区底距与至少 44px 触控热区，secondary 菜单点击外部关闭。"],
+    UiCodeBlock: ["纯文本高亮与行数截断由本地计算，不执行任何代码；语法树高亮如需要可由宿主按需接入。"],
+    UiSlashCommandMenu: ["由宿主拥有输入框光标位置和触发匹配逻辑（/ 或 @），菜单负责筛选与快捷键选择。"],
+    UiAgentPlanBar: ["受控展示多步任务状态机，组件不会推进步骤或定时变更状态。"],
+    UiMessageFeedback: ["仅回传用户投票、原因与追问选择，提交持久化归宿主反馈服务。"],
+    UiChartCard: ["只负责图表外框与异步/空/错误态，具体坐标轴曲线交由宿主 Chart 库绘制（可搭配 getChartPalette）。"],
+    UiKeyValueEditor: ["提供前端重名提示与掩码切换，不做真实加密存储。"],
+    UiBulkActionBar: ["仅当 selectedCount > 0 时渲染，实际批量变更请求与失败回滚归宿主。"],
   },
   react: {
     UiTheme: [
@@ -312,6 +354,19 @@ export const limits = {
     UiFilterBar: ["支持受控与非受控 search、可折叠更多条件及筛选芯片清理回调。"],
     UiDateRangePicker: ["自动校验 start <= end，支持快捷日期预设一键回填。"],
     UiBottomNav: ["5 种变体（minimal/floating/grouped/indicator/expandable）对齐小程序与移动端底部安全区。"],
+    UiCodeBlock: ["内置 UiCopyButton 复制代码与行号展示，超过 maxLines 自动收起。"],
+    UiSlashCommandMenu: ["受控列表选择，支持分组显示、关键字过滤及上下键/Enter/Escape 交互。"],
+    UiAgentPlanBar: ["受控展示 steps 执行进度与 detail 摘要，支持折叠。"],
+    UiMessageFeedback: ["支持受控/非受控投票、差评原因芯片、重新生成与追问建议回传。"],
+    UiChartCard: ["外框承载任意 React 图表组件（如 Recharts），配合 @ai-design-system/tokens 的 getChartPalette() 自动适配主题。"],
+    UiKeyValueEditor: ["受控/非受控键值对列表编辑，自动检查重复键名。"],
+    UiBulkActionBar: ["仅在 selectedCount > 0 时显示，支持粘性吸附底部安全区。"],
+    UiAccordion: ["零新增第三方依赖的可访问多项折叠手风琴（aria-expanded + aria-controls）。"],
+    UiBreadcrumbs: ["语义化面包屑，自动将末项设为 aria-current='page'。"],
+    UiCommand: ["基于内部 UiDialog 包装的命令搜索浮层，zero external cmdk dependency。"],
+    UiTagsInput: ["原生键盘 Enter/逗号/粘贴录入与 Backspace 退格删除，带去重与 max 上限检查。"],
+    UiFilePicker: ["浏览器本地 File 批检验（类型/体积/数量），失败批次保留先前选择且不自动上传。"],
+    UiAsyncState: ["受控展示 idle/pending/refreshing/success/error/cancelled，异步取消与重试完全归宿主。"],
   },
 };
 
@@ -339,6 +394,13 @@ export const nativeElements = {
   UiFilterBar: "section",
   UiDateRangePicker: "fieldset",
   UiBottomNav: "nav",
+  UiCodeBlock: "section",
+  UiSlashCommandMenu: "div",
+  UiAgentPlanBar: "section",
+  UiMessageFeedback: "div",
+  UiChartCard: "section",
+  UiKeyValueEditor: "section",
+  UiBulkActionBar: "aside",
 };
 export const platforms = {
   vue: {

@@ -25,3 +25,25 @@ export function getNativeTokens(options={}) {
     motionMs:{fast:options.reducedMotion?0:parseFloat(t.fast),normal:options.reducedMotion?0:parseFloat(t.normal),enter:options.reducedMotion?0:parseFloat(t.enter)}
   }
 }
+export function getChartPalette(options={}) {
+  const t=resolveTokens(options)
+  return {
+    series:[
+      t['category-blue-solid'],
+      t['category-teal-solid'],
+      t['category-violet-solid'],
+      t['category-amber-solid'],
+      t['category-rose-solid'],
+      t['category-lime-solid'],
+    ],
+    grid:t.border,
+    axis:t.muted,
+    tooltipBg:t.raised,
+    tooltipText:t.text,
+    tooltipBorder:t.border,
+    accent:t.accent,
+    positive:t.success,
+    warning:t.warning,
+    negative:t.danger,
+  }
+}

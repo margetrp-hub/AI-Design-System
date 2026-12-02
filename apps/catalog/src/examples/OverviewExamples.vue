@@ -19,6 +19,10 @@ import {
   UiFilterBar,
   UiDateRangePicker,
   UiBottomNav,
+  UiChartCard,
+  UiKeyValueEditor,
+  UiBulkActionBar,
+  UiEmptyState,
   useToast,
 } from "@ai-design-system/ui";
 import { ArrowRight, ArrowUpRight, MoreHorizontal } from "@lucide/vue";
@@ -92,6 +96,11 @@ const navSecondary = [
 function removeDemoFilter(id: string) {
   activeFilters.value = activeFilters.value.filter((f) => f.id !== id);
 }
+const kvEntries = ref([
+  { id: "k1", key: "UPSTREAM_TIMEOUT", value: "3000ms" },
+  { id: "k2", key: "API_TOKEN", value: "demo-secret", masked: true },
+]);
+const bulkSelected = ref(3);
 const vueCount = manifest.items.filter(
   (item) => item.framework === "vue" && item.kind === "component",
 ).length;
@@ -377,6 +386,45 @@ const vueCount = manifest.items.filter(
           @primary-action="toast.notify({ title: '触发悬浮主动作', tone: 'info' })"
           @select-secondary="(id) => toast.notify({ title: `已选择次级菜单：${id}`, tone: 'neutral' })"
         />
+        <div class="two-fields">
+          <UiChartCard
+            title="主题自适配图表外壳"
+            subtitle="配套 tokens.getChartPalette() 自动适配明暗模式"
+            :legend="[
+              { label: '成功请求', color: 'var(--ui-category-blue-solid)' },
+              { label: '缓存命中', color: 'var(--ui-category-teal-solid)' },
+            ]"
+          >
+            <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; align-items: end; height: 110px; padding-top: 8px">
+              <div style="height: 55%; background: var(--ui-category-blue-solid); border-radius: 6px" />
+              <div style="height: 82%; background: var(--ui-category-blue-solid); border-radius: 6px" />
+              <div style="height: 68%; background: var(--ui-category-teal-solid); border-radius: 6px" />
+              <div style="height: 92%; background: var(--ui-category-teal-solid); border-radius: 6px" />
+            </div>
+          </UiChartCard>
+          <UiEmptyState
+            illustration="agent"
+            title="尚未选择知识库上下文"
+            description="支持 empty / search / offline / locked / agent 五套随主题变色的几何线性插画。"
+          >
+            <UiButton size="sm" variant="secondary" @click="bulkSelected = 3">
+              恢复批量勾选演示
+            </UiButton>
+          </UiEmptyState>
+        </div>
+        <UiKeyValueEditor v-model="kvEntries" label="运行时环境变量配置" />
+        <UiBulkActionBar
+          :selected-count="bulkSelected"
+          @clear="bulkSelected = 0"
+        >
+          <UiButton
+            size="sm"
+            variant="primary"
+            @click="toast.notify({ title: `已对 ${bulkSelected} 项执行批量校验`, tone: 'success' })"
+          >
+            批量测活
+          </UiButton>
+        </UiBulkActionBar>
       </div>
     </UiPanel>
   </div>

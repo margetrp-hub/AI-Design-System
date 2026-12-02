@@ -1,6 +1,6 @@
 # AI Design System · 设计契约
 
-版本：0.8.0，2026-12-01。设计值以 [tokens.json](packages/tokens/tokens.json) 为唯一事实源；组件接口以 [components.md](docs/components.md) 与 [registry/manifest.json](registry/manifest.json) 为准。支持自由组合的完整视觉语言，颜色变化或几个圆角参数不等于新风格。核心样式拆分为 `core / languages / effects / ai / studio` 五层，字体包由宿主按需单独安装，16 个完整案例归属工坊演示。实际支持平台及验证见 [verification.md](docs/verification.md)。
+版本：1.1.0，2026-12-02。设计值以 [tokens.json](packages/tokens/tokens.json) 为唯一事实源；组件接口以 [components.md](docs/components.md) 与 [registry/manifest.json](registry/manifest.json) 为准。支持自由组合的完整视觉语言，颜色变化或几个圆角参数不等于新风格。核心样式通过 `packages/styles/src/` 模块构建为 `core / languages / languages/<tier1>.css / effects / ai / studio`，字体包由宿主按需单独安装，16 个完整案例归属工坊演示。实际支持平台及验证见 [verification.md](docs/verification.md)。
 
 ## 完整视觉语言与独立搭配
 
@@ -16,7 +16,7 @@
 | 柔塑拟物 | 软圆角、凸起表面、内陷输入、柔和外影、立体按压、几何人文字体 | 个人工具与轻创作；LeiBox tactile-push-button 的按压层次，独立组合实现 |
 | 数字光场 | 点阵工作底、精密薄框、边缘光晕、紧凑几何标题、清楚的操作轴线 | AI/开发工具与功能展示；Aceternity Card Spotlight、Magic UI 展示手法，独立组合实现 |
 
-以上七种基础方向加上墨界、格构、声场、织光、彩阶和素构，共十三种语言，必须在相同内容、相同配色下仍能区分。颜色、材质、装饰与语言分别有接口；渐变封面是一种装饰，不单独算视觉语言。上述组合是自有实现，不声称各参考站点官方提供这些整套主题。
+以上七种基础方向加上墨界、格构、声场、织光、彩阶和素构，共十三种语言（**v1.1.0 收敛分层：工坊默认展示 `base` / `geist` / `astryx` / `carbon` / `atelier` / `glass` 6 套核心主力生产语言并配单语言按需 CSS，其余 7 套收拢在「更多归档风格」兼容保留**），必须在相同内容、相同配色下仍能区分。颜色、材质、装饰与语言分别有接口；渐变封面是一种装饰，不单独算视觉语言。上述组合是自有实现，不声称各参考站点官方提供这些整套主题。
 
 ### 素构 · Astryx 启发
 

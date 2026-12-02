@@ -136,6 +136,10 @@
         "UiThinkingBlock",
         "UiApprovalCard",
         "UiCitationList",
+        "UiCodeBlock",
+        "UiSlashCommandMenu",
+        "UiAgentPlanBar",
+        "UiMessageFeedback",
         "UiAiComposer",
         "UiToolActivity"
       ],
@@ -148,6 +152,13 @@
       "components": ["UiBottomNav"],
       "example": "apps/catalog/src/examples/OverviewExamples.vue",
       "note": "Five mobile bottom navigation variants (minimal, floating, grouped, indicator, expandable) with safe-area padding."
+    },
+    {
+      "id": "analytics-and-bulk-ops",
+      "frameworks": ["vue", "react"],
+      "components": ["UiChartCard", "UiStatCard", "UiFilterBar", "UiKeyValueEditor", "UiBulkActionBar", "UiEmptyState"],
+      "example": "apps/catalog/src/examples/OverviewExamples.vue",
+      "note": "Data charts (with tokens.getChartPalette), KPI cards, env/header key-value editor, and multi-select bulk action bars."
     }
   ]
 }

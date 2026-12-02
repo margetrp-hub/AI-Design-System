@@ -4,12 +4,12 @@
   "packages": {
     "vue": {
       "name": "@ai-design-system/ui",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "dependencies": {
-        "@ai-design-system/effects": "1.0.0",
-        "@ai-design-system/tokens": "1.0.0",
-        "@ai-design-system/styles": "1.0.0",
-        "@ai-design-system/stream": "1.0.0"
+        "@ai-design-system/effects": "1.1.0",
+        "@ai-design-system/tokens": "1.1.0",
+        "@ai-design-system/styles": "1.1.0",
+        "@ai-design-system/stream": "1.1.0"
       },
       "peerDependencies": {
         "reka-ui": "^2.11.0",
@@ -27,13 +27,13 @@
     },
     "react": {
       "name": "@ai-design-system/react",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "dependencies": {
-        "@ai-design-system/tokens": "1.0.0",
-        "@ai-design-system/styles": "1.0.0",
-        "@ai-design-system/effects": "1.0.0",
+        "@ai-design-system/tokens": "1.1.0",
+        "@ai-design-system/styles": "1.1.0",
+        "@ai-design-system/effects": "1.1.0",
         "@radix-ui/react-slot": "1.2.4",
-        "@ai-design-system/stream": "1.0.0"
+        "@ai-design-system/stream": "1.1.0"
       },
       "peerDependencies": {
         "react": "^18.3.0 || ^19.0.0"
@@ -96,7 +96,7 @@
   "usageGuide": "docs/ai.md",
   "inputs": {
     "apps/catalog/src/AdditionalExamples.vue": "8b8cbfd47d0ff03532df5dca794112f22e792666930c2a1116dc5d70866f26f7",
-    "apps/catalog/src/AiExamples.vue": "a39945a0b7fc8f992c8dc8d2db89a065cf8dd6e892bddade2d3717a64d71f551",
+    "apps/catalog/src/AiExamples.vue": "5c43d5ab68682dc99d0acd0d8d64a98ea7fc931849c9f6c16134c8df6d0b4bb6",
     "apps/catalog/src/App.vue": "a16be6d5f68122256c899154150605a854aa52918fcdb06edc419e10b27be423",
     "apps/catalog/src/AssetExamples.vue": "f958f7ea024e2599b2daf08e60cefc8a4897a349ec812b3526c15ec9af5c3d23",
     "apps/catalog/src/CaseExamples.vue": "2cc6222a05fbb17d71c01aa601810a75754ea773e35936acfcbe06304a23f2c9",
@@ -109,7 +109,7 @@
     "apps/catalog/src/DesignComposer.vue": "0276cc1e5303db6ae17d901760923bd3d14df14f4080d88ca67cedf2d2f5382f",
     "apps/catalog/src/GlassExamples.vue": "aa67a86974b7bbc6d3a96b178d124a7f061f546acd2b3334805e93809d3ef8d8",
     "apps/catalog/src/InstallGuide.vue": "122cefa120a2936cb73d3e88999355297524bb68e49aabfdc7ec2b3bd9034f53",
-    "apps/catalog/src/LanguagePicker.vue": "14beab49ba368d6f301efd096dbd30f7ae3bda87df1bcc75521cc105b9906630",
+    "apps/catalog/src/LanguagePicker.vue": "e61d1767ca4b5bb33fe3baac4c8c11127797c6dae7a249b00f0f9bb7fafe0461",
     "apps/catalog/src/MotionExamples.vue": "be35487e7c303120299ceca6b093f1b667f0ac16230e40cf7204d9177e317b8a",
     "apps/catalog/src/PatternPreview.vue": "f97f14ee36cfb4020c6ba42024b0fdc9bf4e9c6aa9305476fbd17a4d72af1263",
     "apps/catalog/src/SettingsExamples.vue": "55e26b2171980684c2c0b0d87bb2cd1be1ba26edf831d6659341ad5e16fb1c36",
@@ -127,7 +127,7 @@
     "apps/catalog/src/examples/FormsExamples.vue": "26c4a6a5868e6799fdade38870f09ff8aeb93a1b619cbcdd1a2ce40847c9d06a",
     "apps/catalog/src/examples/NavigationExamples.vue": "65a3982bd1c1221b2e4acfe7a7ba156615db8300425a1f8519d2ed265ce91144",
     "apps/catalog/src/examples/OverlaysExamples.vue": "e5556303aea1b1e77140a3f895d0a31012c1e705fdcbf5248558269e0e1e6765",
-    "apps/catalog/src/examples/OverviewExamples.vue": "80aefb4f7e82b587a16dd7971fb3d2697ac3359df8c9200fea5e2e7c23dbd3cf",
+    "apps/catalog/src/examples/OverviewExamples.vue": "cb97585ca4f65778e2ff9a87099c005c9a3b142f992ccb8780ee15000eb28fcf",
     "apps/catalog/src/examples/demo-state.ts": "225f227c89aafb67d3729ea28452bd5f697510719af219e27c02ef5bfe6d0fc3",
     "apps/catalog/src/fonts.css": "0dd1e41656a735a58f5e21d8af0b77109a08e899834e823465cb447b5c4d59e0",
     "apps/catalog/src/library.css": "66b8459222d16dd5174fe90f0a9d8b97d27b00183efeb7e4cf41f5a528bb6ca2",
@@ -152,7 +152,7 @@
     "packages/effects/README.md": "be8ecc93b538a9af421ca3bbcb49ff64c7a09dfd1b7051e3c24d6a5c25c6e2f3",
     "packages/effects/index.d.ts": "4f2b83a09b6af60b4eafc01977a727e9bdc79ed6261749a6cc521d4fca1bfc41",
     "packages/effects/index.js": "3fb3f7b8dab54ae8dafe1ae5d1259accf4d10143819ced2ee9c435da1bca1387",
-    "packages/effects/package.json": "6ee1504f406f48350c387bfd70a6da0b80cebf4c9c20f0d5e1138d566ee17106",
+    "packages/effects/package.json": "9579ec97d91f3d6cb3f034635eb5bdba69dde070d64646e39564f48d433e068d",
     "packages/effects/particle-shapes.js": "349d26541b2dbd0c6aa37581b556f6a3f5c5fc6a58fe158e4af994a8c6f8e3ae",
     "packages/effects/shaders.js": "dea7e15751886c2cc14399d6816b9f748035e4cb7cd404ed748fac66ac5e8a66",
     "packages/react/README.md": "75c6eb50c657cb861edbcd9f0cb0477a48a28fedf7c15fc4e352e951a7e3de25",
@@ -161,21 +161,22 @@
     "packages/react/effects.css": "7eafc94f9498dde2df056e712275240a7098f4e67c9b113bc209d4c5e70704a9",
     "packages/react/languages.css": "564943107cbf9d98ff0e9d70ce0c3195753c1e1210249b5dc9a4a87c5cb02a18",
     "packages/react/layered.css": "e268dbf1521730094eebf99c2c93c80199687ffb8dd5cad782ef3e1edf63cdc3",
-    "packages/react/package.json": "f9f1556ccfbbc60de91e8830da4e6fbb5ccee8f53f25cc8b339497ac20be3517",
-    "packages/react/src/ai-entry.ts": "1b1ce08222f4a4da0f0b927f44322e01e593fcd4db534c1395f895c4f99e8c9c",
+    "packages/react/package.json": "4b6a8fe084aa61381bb2e9b6d9e182350a573c8244e9585e934b909470efe948",
+    "packages/react/src/ai-entry.ts": "f1d09f3533be741b8641d90af7e8cae20b1e3bbb1f7541791dcedd900b256264",
     "packages/react/src/ai.tsx": "42c39c0fbe37e29ffe57c20739f55ef49981fc49223fc2f8c9a552cb13a68166",
-    "packages/react/src/ai/agent.tsx": "959ff8d2f72be5f38017b9788dc17821444eb9b916bb9b0746385dc474fc3446",
-    "packages/react/src/business.tsx": "1070cfb9d634da3c9fda3d855205421a3ec1c38c7963284f8227cb5183fdf543",
-    "packages/react/src/core.ts": "2d80b157781340b5b116eb9ca720e5b3777c54a7d66d21fcf7d7a66892214e44",
+    "packages/react/src/ai/agent.tsx": "c66f419a6120280dff49f845ad60f23931d51e17fdfa3da97112b596974c8c3b",
+    "packages/react/src/business.tsx": "0742797d3de7dd1e6bf7eab88f5caa3d413ddd0a412847527e18b03babaa97d3",
+    "packages/react/src/core.ts": "44ca5937998584839fb9f2d1b8545cf2752c530150ba25fffcc496b79e2d952f",
     "packages/react/src/data.tsx": "16e5449328205aafc39cbda461d983bc22bd3659f9c5a8369f3fca1201699b2a",
     "packages/react/src/effects-entry.ts": "3d1ab78509bdd5ee8af2cfc5d46ad7a9497a5dee275c5756074c1893c4348b6e",
     "packages/react/src/effects.tsx": "bc2dc97966982fa7b18167385a381a88f464c0ac3284f7c9adfc1af16a6cc36a",
-    "packages/react/src/feedback.tsx": "0b830e8666f33706d6fb6af3ebbddad97fa178dc142a6a1137f120918886de62",
+    "packages/react/src/feedback.tsx": "bb1478fef5195a2d8036d1ba25e4c5e190feee967678b3e26990596045cbb496",
     "packages/react/src/forms.tsx": "5436bb157d74fdbcdf7836cd20e4ad7d8829d0379e581ced05a3f3726c65728d",
     "packages/react/src/index.tsx": "0637a9c22a737ef60e7c017f12681cf01ff53a9a1f390bb698c830d655b7edd9",
-    "packages/react/src/navigation.tsx": "f58b75e8ab5351a6a34693c2c83d59ea7389a570896b048b79bdee6aa30182b6",
+    "packages/react/src/inputs-extra.tsx": "649e66a05573f50aa60b9c217d1d961a9b8a3c726491edc10ca061be02b97e5a",
+    "packages/react/src/navigation.tsx": "edd7797cabef2be0cc461892a70f40e90f4e26499f444c78882c8170447ab4a9",
     "packages/react/src/overlays.tsx": "a44d1ca9de211c803a778156d802f62de0e9aae051016248b9a2276b1013830a",
-    "packages/react/src/primitives.tsx": "ad4fa222130e99addf2d0ebad3379a5da285a2206a44e8171fbe06dfb026a28f",
+    "packages/react/src/primitives.tsx": "b5b5bbe23af97bdf7f9efd4cc817e0766f8b9db093448fdf29c3f0aca7c47026",
     "packages/react/src/showcase.tsx": "918e2872e9378f182ab2136bde6deb6d04f5e8d75dd1c320f2494be9b68b6d19",
     "packages/react/src/table-model.ts": "7279f834b7fbcf5318f3476329d41ac4454e2151064ce1bae8385727eed8ba22",
     "packages/react/src/task-log.tsx": "2c0f68713f123df0ed7e2f809f2127f7e807611e22a67e56cfb2e8c654872a96",
@@ -186,13 +187,13 @@
     "packages/stream/ag-ui.js": "22dd2402ff059e7e7939bb75de2d684077a83edcfaa2e73f7c4a66a1e31169d3",
     "packages/stream/index.d.ts": "0628a438d11a2a2868d731283327d78551b7a94979ac5984b58a19dd9a6a044a",
     "packages/stream/index.js": "10d1542df858f64c874792f90811c6203ad268af37348ddbf5b1eac4e4a929dd",
-    "packages/stream/package.json": "580421114a6646a6121bc1b5071a4249241a9702cb1d9482f93d26a6bf61f02b",
+    "packages/stream/package.json": "eabb304f0b26a03d6a71dc89a014169ba2080069f8a668a338383873feb8a380",
     "packages/stream/task.js": "f175d0d9702527d2148fa743cee126487d50241bcf8146ca5cd89e3440eb6439",
     "packages/styles/README.md": "889245fd8a9ca85f3548602e8354886f3284e13d7787bb997863cebfa959bd03",
     "packages/styles/THIRD_PARTY_NOTICES.md": "bc080ca893235a93880b98d8b927431b307bc927ae0eeaaf9b1a7a77187439c0",
-    "packages/styles/ai.css": "8ae78a6360b1bb46bf5bf18ca9b1d84ca7cd14dcf41978b965a6b222e5fa818f",
+    "packages/styles/ai.css": "18faaf6072d0295e63ff29a7626d50ca681030348ac507e2ecfaf411c1d270f4",
     "packages/styles/components.css": "a9229c0f138535580a449060f03ede451684ca972342d5f867e5fbedec3d19a9",
-    "packages/styles/core.css": "36ceadcbef1af3fcd3a18ee7e5b153eb5522fef78d96b2e7369a82d3602784d7",
+    "packages/styles/core.css": "2b0f14f3806a1ba67b9647f8c042d84848620ae3f65746cdc24eb21f58458af6",
     "packages/styles/effects.css": "7a78b706ab073364ac99ad89c39144d35312999a92877c2d32aaf7aa544b7ecd",
     "packages/styles/languages.css": "f4c0001d2fec137333d4fd30744ff88efaea9143c07452421a39d7d18e0b4e33",
     "packages/styles/languages/astryx.css": "8a6b838215094e9ab9b03762c85912b56d582d27078680732f4d4b26bc818919",
@@ -202,38 +203,42 @@
     "packages/styles/languages/geist.css": "61745c5631947b8333d406791d292bceb7f9a5419f891a5a905f5a1cdecc82f0",
     "packages/styles/languages/glass.css": "9e3fb745f4ee60805ddb77556cfcccbe98bf32a5e35b255b4e744fb5c643974b",
     "packages/styles/layered.css": "292c3e7b4e882d445f4ddfac035c01fc649db8483a32a276a460063ad5f3dd70",
-    "packages/styles/package.json": "2950da0f56b172e4d2cb7e052e152d1e6137ea545b02d89a6145318bb72dd718",
-    "packages/styles/src/agent.css": "522aa1feea393f67408abfbc9fea4ab7d4d169c5e40c03068ddac0221261c564",
+    "packages/styles/package.json": "4668334f6502b8d79dc5b17d19b31c62bd6ca4a47483204f6015d49d49de8250",
+    "packages/styles/src/agent.css": "b1427b89c88a0f5cb749e98085a84f481c908b9c0939628c95664ea5de4a993c",
     "packages/styles/src/ai-base.css": "be861aecc781a677026945fecff9ab3fff34151f06a1623911f06c56533fd0e4",
-    "packages/styles/src/business.css": "b434e780137c00dc995576c4110b36ba23c13ce4eb5bcc9d1133db7600f88ffc",
+    "packages/styles/src/business.css": "89074fafd6ea8711ec1260625428ba055a82cde06a62ff44d538ff3f494c962e",
     "packages/styles/src/core-base.css": "5140a92f07d8f77c1284494be200e1b873eda50458a093c047945dcc0881c7f5",
     "packages/styles/studio.css": "a66265503a75d9c52e11581e9c5d9a389e260d396a0fef43d6eab68d9ce1a664",
     "packages/styles/style.css": "e24798ae3c4b61fe827bf1de1c999834c57b24c4b62e17560435ed14f22689df",
     "packages/styles/tokens.css": "8815bb6f9705bd4260194951c6d7a5a6df47e3c2220a092ec89a8d5a02abd4fb",
     "packages/tokens/README.md": "234d7c0aec550478ee3b9e2dce16718ac43dbadaad72b349cf3561f5362c5d24",
     "packages/tokens/definitions.js": "d2e47e70a1ab4c17ea32abf717cca2d65787ccbb34eb03f7d6b6b168158e4cc2",
-    "packages/tokens/index.d.ts": "b51f1188f2eb201516be740f4e1f059e32c3253b540f9207040ac0c2f876c968",
-    "packages/tokens/package.json": "bc131df1c18da6b0882d134ab116634430eccf02728b00ad7535411d0fdcd4e9",
-    "packages/tokens/runtime.js": "10af11d7a967467c6eec521bd60cad2998e5173190a72fe626882ffc9c28994f",
+    "packages/tokens/index.d.ts": "99ca41d28d81259447c3daa9c3f34e91d40ddb09777bfde2f9712f60d26e70f1",
+    "packages/tokens/package.json": "d1f78a827c9466e6220475f3b5c57ad1e61d0a8d62e204e54837ee18822ebd29",
+    "packages/tokens/runtime.js": "dfba22224b67a2b5111040bb9e518b1968ea2e59e27663ed77f2f4b83f28cb42",
     "packages/tokens/tokens.css": "2792039405e4096e5326970f52d86d8de288664cd8b8785a9ecae05849b28c3c",
     "packages/tokens/tokens.json": "bbe910996bd936d805c113b6e3aecd65ec182d83a31eb54624c9004c81799472",
     "packages/ui/THIRD_PARTY_NOTICES.md": "f90a28fca32295fd73921ff1fb62c92a0d778f2b5111b070b985bccae4c8cc14",
-    "packages/ui/package.json": "a8b2d19d020708f1e254184e8372cf6b0750e633ea11304092fd7dd6a4d61a85",
+    "packages/ui/package.json": "27c51ba65560b33fc3e32df001fbab83acd2824badc66853d914e2be1183daa8",
     "packages/ui/src/ai.css": "f21046b34fa6ef6e16909661a47e8927f9dd4fa1865052d59444436a696ac90c",
-    "packages/ui/src/ai.ts": "a566f6020c0718fc033967ee1292d9f8edb15f360ab3aab1854f10939ed3abd6",
+    "packages/ui/src/ai.ts": "f70b86641ce3ec917108cac6265dc0961426edd9a40ce62f6ac01b376d817ef5",
+    "packages/ui/src/ai/UiAgentPlanBar.vue": "d2d1666691583191682a4ae596d610596037b0118bfafb83f3dcba7831a6db32",
     "packages/ui/src/ai/UiAgentShell.vue": "0557184f8231b75408d3f9f2f3ce7df2d989583ef90606eaa59a4b3cbcb6d384",
     "packages/ui/src/ai/UiAiComposer.vue": "e4a78c56ba911857873bd1844898a12a7b68b3dd24e6f188b56cfa8e5b89a365",
     "packages/ui/src/ai/UiAiSuggestion.vue": "364ee0ab2c317754c696ca474ed9c1aa8b822e3032a63ed97be9eb1920b4f976",
     "packages/ui/src/ai/UiApprovalCard.vue": "80692ed810591adde3aa7d11f6bd3736e55b130b43ea8deddbf48f8b285de2e8",
     "packages/ui/src/ai/UiChatMessage.vue": "b48b510e3ec560ad9610069f3b22fa38b93e16bfde2fa6232e4c2b3ee18be6c8",
     "packages/ui/src/ai/UiCitationList.vue": "c3a4926e301ea2edab77b10b62cd7d40f910e1677b59506a80733f9daceceef2",
+    "packages/ui/src/ai/UiCodeBlock.vue": "8382f5661d24a52b965ace0f6e9472b7ffd8fbb2845521bc4a49707863002127",
+    "packages/ui/src/ai/UiMessageFeedback.vue": "d11bbb095f76374e5c254d7526e0db1c38830154de8635cb121702c9f6dae31e",
+    "packages/ui/src/ai/UiSlashCommandMenu.vue": "f3118ed3d8c78392108b6d4484b09a84228a5e43c71669e4c99e07ca759f2ffa",
     "packages/ui/src/ai/UiTaskLog.vue": "ba1a75cad80eb022c0584c0fe0732b15bcdca253c5bb0c021b79c81f76308915",
     "packages/ui/src/ai/UiThinkingBlock.vue": "3101f6f2177ae148dd959cce7439902c1b77ce3f65db73af1c210fa641c4e738",
     "packages/ui/src/ai/UiToolActivity.vue": "77de952217ad57803e2412baf348289a58bd14f8386b77de7c94919f5660f9fa",
     "packages/ui/src/components.css": "0fb0749f9bf2d274d1791b14946b82598f48f9e668f9aad2212c0ed3c266f7c7",
     "packages/ui/src/core.css": "68eb74bf2b81d986736e797e49fa714b9a8d0cb019d0dbc5c0e0f20666f5b869",
-    "packages/ui/src/core.ts": "db701ba8d1129c482dc72ed86a1ddc34c10c606dec6bcfa21cb43dc8e53daa15",
-    "packages/ui/src/core/composition.ts": "81e70b2b32c468f66db1cdf9d0ac9491a36496d2f38a85dac2534f354adf8801",
+    "packages/ui/src/core.ts": "62ba32c24bc74bcf7f5438465d46fc9792919280c4f02eae994c77b49fa1238d",
+    "packages/ui/src/core/composition.ts": "976ed277dd2454656ceaf3f01c4126a0c9a673e19c2c570565933a039d19e743",
     "packages/ui/src/core/files.ts": "8ef21052178cfe2145f889d5b19dd6f47e120162d88b7c87f33629d41ff8dd2e",
     "packages/ui/src/core/motion-preference.ts": "c5869b247b4088838c640685bd855c93def75bf8b87e9d98b62c001fc8a5a6a4",
     "packages/ui/src/core/table-model.ts": "3622cf535cf8f0abb1ea4b2d683aeafdc491314cb19e224aaf22ffcfc9af6558",
@@ -242,8 +247,10 @@
     "packages/ui/src/core/types.ts": "0298d0fbb5215a017f896707241b778c7e3ea8220f09a309e6a30aa9fce10709",
     "packages/ui/src/data/UiAlert.vue": "829d93a8e3a684bcc0d895ae76ccdfaad958c926ffcb017a6c0fdd0d3c6c0fac",
     "packages/ui/src/data/UiAsyncState.vue": "401334996957186d09fc8b5703a26d3f3eb0b687bff46aa14d391eff9347c33a",
+    "packages/ui/src/data/UiBulkActionBar.vue": "586ad95b8c0289c10238c46785d0e02e850087607a6d7f6cd88e4d39970ffd90",
+    "packages/ui/src/data/UiChartCard.vue": "9a31b5c1125a72aa79db204b5cdc7bbbd72f993f4b4d5aa4f4389f8395dfb28c",
     "packages/ui/src/data/UiDataTable.vue": "88f438fa034bc51a75108736ee3964ad3b5d9421cb7b16d94d6f7f8661fd0bff",
-    "packages/ui/src/data/UiEmptyState.vue": "64ecb59971a922e81ab939a0b01d7f8c3aae9bf8efb5fd7556702f49a6bd62f3",
+    "packages/ui/src/data/UiEmptyState.vue": "3db276c1ceadb354b2af5197e20986cd8497ad13941a2f17ee81518bfedeb544",
     "packages/ui/src/data/UiProgress.vue": "2f1cd010f20f4f4d6eefed594544c7836eafd2b2f2ffa46b5754c87200493c22",
     "packages/ui/src/data/UiSkeleton.vue": "d0f89e61fb9075f5c9a40188d5c3aee9d64f06afac71b862bc3c62883d64b886",
     "packages/ui/src/data/UiStatCard.vue": "1916e74b39a8caeebb955ed7f8ae6ce1ee2dadde4344291ed28d20fb57ff1a4c",
@@ -265,6 +272,7 @@
     "packages/ui/src/forms/UiFilePicker.vue": "6de3414089b404822894bf4a54c7be227de31a9c404b8811b503e709d3c0f9c0",
     "packages/ui/src/forms/UiFilterBar.vue": "72e4b047ac35331d777c68f3d3acb51ea18dd5fbed0222ef721b0415718a93d3",
     "packages/ui/src/forms/UiInput.vue": "47ee147daa1df5f76b8344734adbac2f692f67b2498eb0ea5ffb8bae72c35631",
+    "packages/ui/src/forms/UiKeyValueEditor.vue": "57db0822162331c4091db99c2a009d9014fbee79db5b13b5e4f233c3849a8b0b",
     "packages/ui/src/forms/UiNumberInput.vue": "31e3eb49200d682b73f5b3088204d4c2946d957c9a0d999a807ad4f158e3132f",
     "packages/ui/src/forms/UiPinInput.vue": "96580f06bd151ec7825967e511ac69b94a98a90bddb1e910548815e99c8e5d79",
     "packages/ui/src/forms/UiRadioGroup.vue": "3c8eaf95333ddaeff57ae47399eb862ca0977b16a5dd4499e6d34597733f7808",
@@ -323,8 +331,8 @@
     "packages/ui/src/tokens.css": "8664383453d407939a7bd44b436d3b0c905e8ff930dd3c64482497cf4c054bc1",
     "packages/ui/tsconfig.json": "0cc7086fe78ec8400d1d373da7470fa39ff7a6ef245127718a9c9861a8b507c5",
     "packages/ui/vite.config.ts": "2b5bec2b29996268038a2b2ddcab11150d1564b6aab909c3d238f89b4ee0c8af",
-    "registry/tasks.json": "a7904bb1a7545f831221a828212c7f09938e002a187a602a1119768fc85019d7",
-    "registry/usage.mjs": "33a12eed272b4eb4f72f1903e74daa1a639e343cb25d4759b290e4ef77eeac9a",
+    "registry/tasks.json": "7cd6a2a88f3c956695679fc424dec53a951714bcd66573972f84e2fb4656c4f3",
+    "registry/usage.mjs": "72a1f55ec1f96155d757eb8bcdae72dcf10f501d52b8d892248b2544cae8a43a",
     "scripts/build-registry.mjs": "11c4640f94bc8cd0b455a5bf287c2eafbd5a5f920161ed43173b0be3eb50f147"
   },
   "items": [
@@ -334,11 +342,23 @@
       "name": "ActiveFilterChip",
       "kind": "type",
       "package": "@ai-design-system/ui",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/ui/src/index.ts",
       "declaration": "packages/ui/dist/forms/UiFilterBar.vue.d.ts",
       "signatures": [],
       "purpose": "ActiveFilterChip"
+    },
+    {
+      "id": "vue:AgentPlanStep",
+      "framework": "vue",
+      "name": "AgentPlanStep",
+      "kind": "type",
+      "package": "@ai-design-system/ui",
+      "version": "1.1.0",
+      "source": "packages/ui/src/index.ts",
+      "declaration": "packages/ui/dist/ai/UiAgentPlanBar.vue.d.ts",
+      "signatures": [],
+      "purpose": "AgentPlanStep"
     },
     {
       "id": "vue:ApprovalDetail",
@@ -346,7 +366,7 @@
       "name": "ApprovalDetail",
       "kind": "type",
       "package": "@ai-design-system/ui",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/ui/src/index.ts",
       "declaration": "packages/ui/dist/ai/UiApprovalCard.vue.d.ts",
       "signatures": [],
@@ -358,7 +378,7 @@
       "name": "BackdropKind",
       "kind": "type",
       "package": "@ai-design-system/ui",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/ui/src/index.ts",
       "declaration": "packages/effects/index.d.ts",
       "signatures": [],
@@ -370,7 +390,7 @@
       "name": "BottomNavItem",
       "kind": "type",
       "package": "@ai-design-system/ui",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/ui/src/index.ts",
       "declaration": "packages/ui/dist/navigation/UiBottomNav.vue.d.ts",
       "signatures": [],
@@ -382,7 +402,7 @@
       "name": "BottomNavSecondaryItem",
       "kind": "type",
       "package": "@ai-design-system/ui",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/ui/src/index.ts",
       "declaration": "packages/ui/dist/navigation/UiBottomNav.vue.d.ts",
       "signatures": [],
@@ -394,7 +414,7 @@
       "name": "ButtonFeel",
       "kind": "type",
       "package": "@ai-design-system/ui",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/ui/src/index.ts",
       "declaration": "packages/tokens/index.d.ts",
       "signatures": [],
@@ -406,7 +426,7 @@
       "name": "CategoryColor",
       "kind": "type",
       "package": "@ai-design-system/ui",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/ui/src/index.ts",
       "declaration": "packages/tokens/index.d.ts",
       "signatures": [],
@@ -418,11 +438,23 @@
       "name": "CharacterMode",
       "kind": "type",
       "package": "@ai-design-system/ui",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/ui/src/index.ts",
       "declaration": "packages/effects/index.d.ts",
       "signatures": [],
       "purpose": "CharacterMode"
+    },
+    {
+      "id": "vue:ChartLegendItem",
+      "framework": "vue",
+      "name": "ChartLegendItem",
+      "kind": "type",
+      "package": "@ai-design-system/ui",
+      "version": "1.1.0",
+      "source": "packages/ui/src/index.ts",
+      "declaration": "packages/ui/dist/data/UiChartCard.vue.d.ts",
+      "signatures": [],
+      "purpose": "ChartLegendItem"
     },
     {
       "id": "vue:CitationItem",
@@ -430,7 +462,7 @@
       "name": "CitationItem",
       "kind": "type",
       "package": "@ai-design-system/ui",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/ui/src/index.ts",
       "declaration": "packages/ui/dist/ai/UiCitationList.vue.d.ts",
       "signatures": [],
@@ -442,11 +474,35 @@
       "name": "compositionChoices",
       "kind": "utility",
       "package": "@ai-design-system/ui",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/ui/src/index.ts",
       "declaration": "packages/ui/dist/core/composition.d.ts",
       "signatures": [],
       "purpose": "compositionChoices"
+    },
+    {
+      "id": "vue:coreDesignChoices",
+      "framework": "vue",
+      "name": "coreDesignChoices",
+      "kind": "utility",
+      "package": "@ai-design-system/ui",
+      "version": "1.1.0",
+      "source": "packages/ui/src/index.ts",
+      "declaration": "packages/ui/dist/core/composition.d.ts",
+      "signatures": [],
+      "purpose": "coreDesignChoices"
+    },
+    {
+      "id": "vue:coreDesignIds",
+      "framework": "vue",
+      "name": "coreDesignIds",
+      "kind": "utility",
+      "package": "@ai-design-system/ui",
+      "version": "1.1.0",
+      "source": "packages/ui/src/index.ts",
+      "declaration": "packages/ui/dist/core/composition.d.ts",
+      "signatures": [],
+      "purpose": "coreDesignIds"
     },
     {
       "id": "vue:DataColumn",
@@ -454,7 +510,7 @@
       "name": "DataColumn",
       "kind": "type",
       "package": "@ai-design-system/ui",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/ui/src/index.ts",
       "declaration": "packages/ui/dist/core/types.d.ts",
       "signatures": [],
@@ -466,7 +522,7 @@
       "name": "DateRangePreset",
       "kind": "type",
       "package": "@ai-design-system/ui",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/ui/src/index.ts",
       "declaration": "packages/ui/dist/forms/UiDateRangePicker.vue.d.ts",
       "signatures": [],
@@ -478,7 +534,7 @@
       "name": "Decoration",
       "kind": "type",
       "package": "@ai-design-system/ui",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/ui/src/index.ts",
       "declaration": "packages/tokens/index.d.ts",
       "signatures": [],
@@ -490,7 +546,7 @@
       "name": "Density",
       "kind": "type",
       "package": "@ai-design-system/ui",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/ui/src/index.ts",
       "declaration": "packages/ui/dist/core/theme.d.ts",
       "signatures": [],
@@ -502,7 +558,7 @@
       "name": "DesignRecipe",
       "kind": "type",
       "package": "@ai-design-system/ui",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/ui/src/index.ts",
       "declaration": "packages/ui/dist/core/composition.d.ts",
       "signatures": [],
@@ -514,7 +570,7 @@
       "name": "designRecipes",
       "kind": "utility",
       "package": "@ai-design-system/ui",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/ui/src/index.ts",
       "declaration": "packages/ui/dist/core/composition.d.ts",
       "signatures": [],
@@ -526,7 +582,7 @@
       "name": "DesignStyle",
       "kind": "type",
       "package": "@ai-design-system/ui",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/ui/src/index.ts",
       "declaration": "packages/tokens/index.d.ts",
       "signatures": [],
@@ -538,7 +594,7 @@
       "name": "DockItem",
       "kind": "type",
       "package": "@ai-design-system/ui",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/ui/src/index.ts",
       "declaration": "packages/effects/index.d.ts",
       "signatures": [],
@@ -550,11 +606,47 @@
       "name": "EffectState",
       "kind": "type",
       "package": "@ai-design-system/ui",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/ui/src/index.ts",
       "declaration": "packages/effects/index.d.ts",
       "signatures": [],
       "purpose": "EffectState"
+    },
+    {
+      "id": "vue:EmptyIllustration",
+      "framework": "vue",
+      "name": "EmptyIllustration",
+      "kind": "type",
+      "package": "@ai-design-system/ui",
+      "version": "1.1.0",
+      "source": "packages/ui/src/index.ts",
+      "declaration": "packages/ui/dist/data/UiEmptyState.vue.d.ts",
+      "signatures": [],
+      "purpose": "EmptyIllustration"
+    },
+    {
+      "id": "vue:extendedDesignChoices",
+      "framework": "vue",
+      "name": "extendedDesignChoices",
+      "kind": "utility",
+      "package": "@ai-design-system/ui",
+      "version": "1.1.0",
+      "source": "packages/ui/src/index.ts",
+      "declaration": "packages/ui/dist/core/composition.d.ts",
+      "signatures": [],
+      "purpose": "extendedDesignChoices"
+    },
+    {
+      "id": "vue:extendedDesignIds",
+      "framework": "vue",
+      "name": "extendedDesignIds",
+      "kind": "utility",
+      "package": "@ai-design-system/ui",
+      "version": "1.1.0",
+      "source": "packages/ui/src/index.ts",
+      "declaration": "packages/ui/dist/core/composition.d.ts",
+      "signatures": [],
+      "purpose": "extendedDesignIds"
     },
     {
       "id": "vue:FontFamily",
@@ -562,7 +654,7 @@
       "name": "FontFamily",
       "kind": "type",
       "package": "@ai-design-system/ui",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/ui/src/index.ts",
       "declaration": "packages/tokens/index.d.ts",
       "signatures": [],
@@ -574,7 +666,7 @@
       "name": "FooterColumn",
       "kind": "type",
       "package": "@ai-design-system/ui",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/ui/src/index.ts",
       "declaration": "packages/ui/dist/primitives/UiSiteFooter.vue.d.ts",
       "signatures": [],
@@ -586,11 +678,23 @@
       "name": "FooterLink",
       "kind": "type",
       "package": "@ai-design-system/ui",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/ui/src/index.ts",
       "declaration": "packages/ui/dist/primitives/UiSiteFooter.vue.d.ts",
       "signatures": [],
       "purpose": "FooterLink"
+    },
+    {
+      "id": "vue:KeyValueEntry",
+      "framework": "vue",
+      "name": "KeyValueEntry",
+      "kind": "type",
+      "package": "@ai-design-system/ui",
+      "version": "1.1.0",
+      "source": "packages/ui/src/index.ts",
+      "declaration": "packages/ui/dist/forms/UiKeyValueEditor.vue.d.ts",
+      "signatures": [],
+      "purpose": "KeyValueEntry"
     },
     {
       "id": "vue:layoutGuides",
@@ -598,7 +702,7 @@
       "name": "layoutGuides",
       "kind": "utility",
       "package": "@ai-design-system/ui",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/ui/src/index.ts",
       "declaration": "packages/ui/dist/core/composition.d.ts",
       "signatures": [],
@@ -610,7 +714,7 @@
       "name": "LayoutPattern",
       "kind": "type",
       "package": "@ai-design-system/ui",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/ui/src/index.ts",
       "declaration": "packages/ui/dist/core/composition.d.ts",
       "signatures": [],
@@ -622,7 +726,7 @@
       "name": "Material",
       "kind": "type",
       "package": "@ai-design-system/ui",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/ui/src/index.ts",
       "declaration": "packages/tokens/index.d.ts",
       "signatures": [],
@@ -634,7 +738,7 @@
       "name": "MetadataItem",
       "kind": "type",
       "package": "@ai-design-system/ui",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/ui/src/index.ts",
       "declaration": "packages/ui/dist/primitives/UiMetadataList.vue.d.ts",
       "signatures": [],
@@ -646,7 +750,7 @@
       "name": "Mode",
       "kind": "type",
       "package": "@ai-design-system/ui",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/ui/src/index.ts",
       "declaration": "packages/ui/dist/core/theme.d.ts",
       "signatures": [],
@@ -658,7 +762,7 @@
       "name": "MotionPreset",
       "kind": "type",
       "package": "@ai-design-system/ui",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/ui/src/index.ts",
       "declaration": "packages/tokens/index.d.ts",
       "signatures": [],
@@ -670,7 +774,7 @@
       "name": "OrbitNode",
       "kind": "type",
       "package": "@ai-design-system/ui",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/ui/src/index.ts",
       "declaration": "packages/effects/index.d.ts",
       "signatures": [],
@@ -682,7 +786,7 @@
       "name": "Palette",
       "kind": "type",
       "package": "@ai-design-system/ui",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/ui/src/index.ts",
       "declaration": "packages/tokens/index.d.ts",
       "signatures": [],
@@ -694,7 +798,7 @@
       "name": "parseDesignRecipe",
       "kind": "utility",
       "package": "@ai-design-system/ui",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/ui/src/index.ts",
       "declaration": "packages/ui/dist/core/composition.d.ts",
       "signatures": [
@@ -708,7 +812,7 @@
       "name": "RowId",
       "kind": "type",
       "package": "@ai-design-system/ui",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/ui/src/index.ts",
       "declaration": "packages/ui/dist/core/types.d.ts",
       "signatures": [],
@@ -720,11 +824,23 @@
       "name": "Skin",
       "kind": "type",
       "package": "@ai-design-system/ui",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/ui/src/index.ts",
       "declaration": "packages/ui/dist/core/theme.d.ts",
       "signatures": [],
       "purpose": "Skin"
+    },
+    {
+      "id": "vue:SlashCommandItem",
+      "framework": "vue",
+      "name": "SlashCommandItem",
+      "kind": "type",
+      "package": "@ai-design-system/ui",
+      "version": "1.1.0",
+      "source": "packages/ui/src/index.ts",
+      "declaration": "packages/ui/dist/ai/UiSlashCommandMenu.vue.d.ts",
+      "signatures": [],
+      "purpose": "SlashCommandItem"
     },
     {
       "id": "vue:SortState",
@@ -732,7 +848,7 @@
       "name": "SortState",
       "kind": "type",
       "package": "@ai-design-system/ui",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/ui/src/index.ts",
       "declaration": "packages/ui/dist/core/types.d.ts",
       "signatures": [],
@@ -744,7 +860,7 @@
       "name": "StudioMember",
       "kind": "type",
       "package": "@ai-design-system/ui",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/ui/src/index.ts",
       "declaration": "packages/ui/dist/studio/UiStudioScene.vue.d.ts",
       "signatures": [],
@@ -756,7 +872,7 @@
       "name": "TaskConnection",
       "kind": "type",
       "package": "@ai-design-system/ui",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/ui/src/index.ts",
       "declaration": "packages/stream/index.d.ts",
       "signatures": [],
@@ -768,7 +884,7 @@
       "name": "TaskLogEntry",
       "kind": "type",
       "package": "@ai-design-system/ui",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/ui/src/index.ts",
       "declaration": "packages/stream/index.d.ts",
       "signatures": [],
@@ -780,7 +896,7 @@
       "name": "TaskLogSnapshot",
       "kind": "type",
       "package": "@ai-design-system/ui",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/ui/src/index.ts",
       "declaration": "packages/stream/index.d.ts",
       "signatures": [],
@@ -792,7 +908,7 @@
       "name": "TaskStatus",
       "kind": "type",
       "package": "@ai-design-system/ui",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/ui/src/index.ts",
       "declaration": "packages/stream/index.d.ts",
       "signatures": [],
@@ -804,7 +920,7 @@
       "name": "TerminalLine",
       "kind": "type",
       "package": "@ai-design-system/ui",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/ui/src/index.ts",
       "declaration": "packages/effects/index.d.ts",
       "signatures": [],
@@ -816,7 +932,7 @@
       "name": "Theme",
       "kind": "type",
       "package": "@ai-design-system/ui",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/ui/src/index.ts",
       "declaration": "packages/ui/dist/core/theme.d.ts",
       "signatures": [],
@@ -828,7 +944,7 @@
       "name": "TimelineStep",
       "kind": "type",
       "package": "@ai-design-system/ui",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/ui/src/index.ts",
       "declaration": "packages/effects/index.d.ts",
       "signatures": [],
@@ -840,7 +956,7 @@
       "name": "ToastApi",
       "kind": "type",
       "package": "@ai-design-system/ui",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/ui/src/index.ts",
       "declaration": "packages/ui/dist/core/toast.d.ts",
       "signatures": [],
@@ -852,7 +968,7 @@
       "name": "ToastOptions",
       "kind": "type",
       "package": "@ai-design-system/ui",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/ui/src/index.ts",
       "declaration": "packages/ui/dist/core/toast.d.ts",
       "signatures": [],
@@ -864,7 +980,7 @@
       "name": "UiAccordion",
       "kind": "component",
       "package": "@ai-design-system/ui",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/ui/src/navigation/UiAccordion.vue",
       "declaration": "packages/ui/dist/navigation/UiAccordion.vue.d.ts",
       "layer": "core",
@@ -921,11 +1037,69 @@
       "name": "UiAccordionItem",
       "kind": "type",
       "package": "@ai-design-system/ui",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/ui/src/index.ts",
       "declaration": "packages/ui/dist/core/types.d.ts",
       "signatures": [],
       "purpose": "UiAccordionItem"
+    },
+    {
+      "id": "vue:UiAgentPlanBar",
+      "framework": "vue",
+      "name": "UiAgentPlanBar",
+      "kind": "component",
+      "package": "@ai-design-system/ui",
+      "version": "1.1.0",
+      "source": "packages/ui/src/ai/UiAgentPlanBar.vue",
+      "declaration": "packages/ui/dist/ai/UiAgentPlanBar.vue.d.ts",
+      "layer": "ai",
+      "importPath": "@ai-design-system/ui/ai",
+      "purpose": "常驻多步任务执行计划进度条，统计已完成步骤并支持折叠",
+      "keywords": [
+        "agent",
+        "plan",
+        "steps",
+        "计划",
+        "步骤",
+        "进度",
+        "多步"
+      ],
+      "props": [
+        {
+          "name": "collapsible",
+          "required": false,
+          "type": "boolean | undefined"
+        },
+        {
+          "name": "defaultExpanded",
+          "required": false,
+          "type": "boolean | undefined"
+        },
+        {
+          "name": "steps",
+          "required": true,
+          "type": "readonly AgentPlanStep[]"
+        },
+        {
+          "name": "title",
+          "required": false,
+          "type": "string | undefined"
+        }
+      ],
+      "events": [],
+      "slots": [],
+      "defaults": {
+        "title": "\"执行计划\"",
+        "collapsible": "true",
+        "defaultExpanded": "true"
+      },
+      "models": [],
+      "limits": [
+        "受控展示多步任务状态机，组件不会推进步骤或定时变更状态。"
+      ],
+      "examples": [
+        "apps/catalog/src/AiExamples.vue"
+      ]
     },
     {
       "id": "vue:UiAgentShell",
@@ -933,7 +1107,7 @@
       "name": "UiAgentShell",
       "kind": "component",
       "package": "@ai-design-system/ui",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/ui/src/ai/UiAgentShell.vue",
       "declaration": "packages/ui/dist/ai/UiAgentShell.vue.d.ts",
       "layer": "ai",
@@ -1037,7 +1211,7 @@
       "name": "UiAiComposer",
       "kind": "component",
       "package": "@ai-design-system/ui",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/ui/src/ai/UiAiComposer.vue",
       "declaration": "packages/ui/dist/ai/UiAiComposer.vue.d.ts",
       "layer": "ai",
@@ -1147,7 +1321,7 @@
       "name": "UiAiSuggestion",
       "kind": "component",
       "package": "@ai-design-system/ui",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/ui/src/ai/UiAiSuggestion.vue",
       "declaration": "packages/ui/dist/ai/UiAiSuggestion.vue.d.ts",
       "layer": "ai",
@@ -1226,7 +1400,7 @@
       "name": "UiAlert",
       "kind": "component",
       "package": "@ai-design-system/ui",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/ui/src/data/UiAlert.vue",
       "declaration": "packages/ui/dist/data/UiAlert.vue.d.ts",
       "layer": "core",
@@ -1292,7 +1466,7 @@
       "name": "UiApprovalCard",
       "kind": "component",
       "package": "@ai-design-system/ui",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/ui/src/ai/UiApprovalCard.vue",
       "declaration": "packages/ui/dist/ai/UiApprovalCard.vue.d.ts",
       "layer": "ai",
@@ -1387,7 +1561,7 @@
       "name": "UiAsyncState",
       "kind": "component",
       "package": "@ai-design-system/ui",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/ui/src/data/UiAsyncState.vue",
       "declaration": "packages/ui/dist/data/UiAsyncState.vue.d.ts",
       "layer": "core",
@@ -1478,7 +1652,7 @@
       "name": "UiAuthCharacters",
       "kind": "component",
       "package": "@ai-design-system/ui",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/ui/src/effects/UiAuthCharacters.vue",
       "declaration": "packages/ui/dist/effects/UiAuthCharacters.vue.d.ts",
       "layer": "effects",
@@ -1522,7 +1696,7 @@
       "name": "UiAuthLayout",
       "kind": "component",
       "package": "@ai-design-system/ui",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/ui/src/effects/UiAuthLayout.vue",
       "declaration": "packages/ui/dist/effects/UiAuthLayout.vue.d.ts",
       "layer": "effects",
@@ -1593,7 +1767,7 @@
       "name": "UiAvatar",
       "kind": "component",
       "package": "@ai-design-system/ui",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/ui/src/primitives/UiAvatar.vue",
       "declaration": "packages/ui/dist/primitives/UiAvatar.vue.d.ts",
       "layer": "core",
@@ -1645,7 +1819,7 @@
       "name": "UiBackdrop",
       "kind": "component",
       "package": "@ai-design-system/ui",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/ui/src/effects/UiBackdrop.vue",
       "declaration": "packages/ui/dist/effects/UiBackdrop.vue.d.ts",
       "layer": "effects",
@@ -1740,7 +1914,7 @@
       "name": "UiBadge",
       "kind": "component",
       "package": "@ai-design-system/ui",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/ui/src/primitives/UiBadge.vue",
       "declaration": "packages/ui/dist/primitives/UiBadge.vue.d.ts",
       "layer": "core",
@@ -1795,7 +1969,7 @@
       "name": "UiBottomNav",
       "kind": "component",
       "package": "@ai-design-system/ui",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/ui/src/navigation/UiBottomNav.vue",
       "declaration": "packages/ui/dist/navigation/UiBottomNav.vue.d.ts",
       "layer": "core",
@@ -1883,7 +2057,7 @@
       "name": "UiBreadcrumbs",
       "kind": "component",
       "package": "@ai-design-system/ui",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/ui/src/navigation/UiBreadcrumbs.vue",
       "declaration": "packages/ui/dist/navigation/UiBreadcrumbs.vue.d.ts",
       "layer": "core",
@@ -1916,12 +2090,92 @@
       ]
     },
     {
+      "id": "vue:UiBulkActionBar",
+      "framework": "vue",
+      "name": "UiBulkActionBar",
+      "kind": "component",
+      "package": "@ai-design-system/ui",
+      "version": "1.1.0",
+      "source": "packages/ui/src/data/UiBulkActionBar.vue",
+      "declaration": "packages/ui/dist/data/UiBulkActionBar.vue.d.ts",
+      "layer": "core",
+      "importPath": "@ai-design-system/ui/core",
+      "purpose": "表格多选后的批量动作浮栏，支持选中计数、自定义操作与清空选择",
+      "keywords": [
+        "bulk",
+        "batch",
+        "selection",
+        "action",
+        "批量",
+        "多选",
+        "操作栏"
+      ],
+      "props": [
+        {
+          "name": "clearLabel",
+          "required": false,
+          "type": "string | undefined"
+        },
+        {
+          "name": "label",
+          "required": false,
+          "type": "string | undefined"
+        },
+        {
+          "name": "selectedCount",
+          "required": true,
+          "type": "number"
+        },
+        {
+          "name": "sticky",
+          "required": false,
+          "type": "boolean | undefined"
+        },
+        {
+          "name": "unitLabel",
+          "required": false,
+          "type": "string | undefined"
+        }
+      ],
+      "events": [
+        {
+          "name": "clear",
+          "type": "(() => any) | undefined"
+        }
+      ],
+      "slots": [
+        {
+          "name": "actions",
+          "required": false,
+          "type": "((props: {}) => any) | undefined"
+        },
+        {
+          "name": "default",
+          "required": false,
+          "type": "((props: {}) => any) | undefined"
+        }
+      ],
+      "defaults": {
+        "unitLabel": "\"项\"",
+        "sticky": "false",
+        "clearLabel": "\"取消全选\"",
+        "label": "\"批量操作栏\""
+      },
+      "models": [],
+      "limits": [
+        "仅当 selectedCount > 0 时渲染，实际批量变更请求与失败回滚归宿主。"
+      ],
+      "examples": [
+        "apps/catalog/src/examples/OverviewExamples.vue"
+      ]
+    },
+    {
       "id": "vue:UiButton",
       "framework": "vue",
       "name": "UiButton",
       "kind": "component",
       "package": "@ai-design-system/ui",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/ui/src/primitives/UiButton.vue",
       "declaration": "packages/ui/dist/primitives/UiButton.vue.d.ts",
       "layer": "core",
@@ -2018,12 +2272,118 @@
       ]
     },
     {
+      "id": "vue:UiChartCard",
+      "framework": "vue",
+      "name": "UiChartCard",
+      "kind": "component",
+      "package": "@ai-design-system/ui",
+      "version": "1.1.0",
+      "source": "packages/ui/src/data/UiChartCard.vue",
+      "declaration": "packages/ui/dist/data/UiChartCard.vue.d.ts",
+      "layer": "core",
+      "importPath": "@ai-design-system/ui/core",
+      "purpose": "图表业务外壳（标题、周期控制、骨架/空态/错态、图例与 tokens.getChartPalette 联动）",
+      "keywords": [
+        "chart",
+        "card",
+        "analytics",
+        "图表",
+        "外壳",
+        "色板",
+        "统计"
+      ],
+      "props": [
+        {
+          "name": "empty",
+          "required": false,
+          "type": "boolean | undefined"
+        },
+        {
+          "name": "emptyDescription",
+          "required": false,
+          "type": "string | undefined"
+        },
+        {
+          "name": "emptyTitle",
+          "required": false,
+          "type": "string | undefined"
+        },
+        {
+          "name": "error",
+          "required": false,
+          "type": "string | undefined"
+        },
+        {
+          "name": "legend",
+          "required": false,
+          "type": "readonly ChartLegendItem[] | undefined"
+        },
+        {
+          "name": "loading",
+          "required": false,
+          "type": "boolean | undefined"
+        },
+        {
+          "name": "subtitle",
+          "required": false,
+          "type": "string | undefined"
+        },
+        {
+          "name": "title",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "events": [
+        {
+          "name": "retry",
+          "type": "(() => any) | undefined"
+        }
+      ],
+      "slots": [
+        {
+          "name": "actions",
+          "required": false,
+          "type": "((props: {}) => any) | undefined"
+        },
+        {
+          "name": "controls",
+          "required": false,
+          "type": "((props: {}) => any) | undefined"
+        },
+        {
+          "name": "default",
+          "required": false,
+          "type": "((props: {}) => any) | undefined"
+        },
+        {
+          "name": "footer",
+          "required": false,
+          "type": "((props: {}) => any) | undefined"
+        }
+      ],
+      "defaults": {
+        "loading": "false",
+        "empty": "false",
+        "emptyTitle": "\"暂无图表数据\"",
+        "emptyDescription": "\"调整时间范围或筛选条件后重试。\"",
+        "legend": "() => []"
+      },
+      "models": [],
+      "limits": [
+        "只负责图表外框与异步/空/错误态，具体坐标轴曲线交由宿主 Chart 库绘制（可搭配 getChartPalette）。"
+      ],
+      "examples": [
+        "apps/catalog/src/examples/OverviewExamples.vue"
+      ]
+    },
+    {
       "id": "vue:UiChatMessage",
       "framework": "vue",
       "name": "UiChatMessage",
       "kind": "component",
       "package": "@ai-design-system/ui",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/ui/src/ai/UiChatMessage.vue",
       "declaration": "packages/ui/dist/ai/UiChatMessage.vue.d.ts",
       "layer": "ai",
@@ -2116,7 +2476,7 @@
       "name": "UiCheckbox",
       "kind": "component",
       "package": "@ai-design-system/ui",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/ui/src/forms/UiCheckbox.vue",
       "declaration": "packages/ui/dist/forms/UiCheckbox.vue.d.ts",
       "layer": "core",
@@ -2191,7 +2551,7 @@
       "name": "UiCitationList",
       "kind": "component",
       "package": "@ai-design-system/ui",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/ui/src/ai/UiCitationList.vue",
       "declaration": "packages/ui/dist/ai/UiCitationList.vue.d.ts",
       "layer": "ai",
@@ -2238,12 +2598,94 @@
       ]
     },
     {
+      "id": "vue:UiCodeBlock",
+      "framework": "vue",
+      "name": "UiCodeBlock",
+      "kind": "component",
+      "package": "@ai-design-system/ui",
+      "version": "1.1.0",
+      "source": "packages/ui/src/ai/UiCodeBlock.vue",
+      "declaration": "packages/ui/dist/ai/UiCodeBlock.vue.d.ts",
+      "layer": "ai",
+      "importPath": "@ai-design-system/ui/ai",
+      "purpose": "代码与产物展示卡，支持语言标牌、行号、复制与长代码折叠",
+      "keywords": [
+        "agent",
+        "code",
+        "block",
+        "artifact",
+        "代码",
+        "片段",
+        "复制",
+        "折叠"
+      ],
+      "props": [
+        {
+          "name": "code",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "collapsible",
+          "required": false,
+          "type": "boolean | undefined"
+        },
+        {
+          "name": "copyLabel",
+          "required": false,
+          "type": "string | undefined"
+        },
+        {
+          "name": "language",
+          "required": false,
+          "type": "string | undefined"
+        },
+        {
+          "name": "maxLines",
+          "required": false,
+          "type": "number | undefined"
+        },
+        {
+          "name": "showLineNumbers",
+          "required": false,
+          "type": "boolean | undefined"
+        },
+        {
+          "name": "title",
+          "required": false,
+          "type": "string | undefined"
+        }
+      ],
+      "events": [],
+      "slots": [
+        {
+          "name": "actions",
+          "required": false,
+          "type": "((props: {}) => any) | undefined"
+        }
+      ],
+      "defaults": {
+        "language": "\"text\"",
+        "collapsible": "true",
+        "maxLines": "14",
+        "showLineNumbers": "true",
+        "copyLabel": "\"复制代码\""
+      },
+      "models": [],
+      "limits": [
+        "纯文本高亮与行数截断由本地计算，不执行任何代码；语法树高亮如需要可由宿主按需接入。"
+      ],
+      "examples": [
+        "apps/catalog/src/AiExamples.vue"
+      ]
+    },
+    {
       "id": "vue:UiCombobox",
       "framework": "vue",
       "name": "UiCombobox",
       "kind": "component",
       "package": "@ai-design-system/ui",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/ui/src/forms/UiCombobox.vue",
       "declaration": "packages/ui/dist/forms/UiCombobox.vue.d.ts",
       "layer": "core",
@@ -2340,7 +2782,7 @@
       "name": "UiCommand",
       "kind": "component",
       "package": "@ai-design-system/ui",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/ui/src/navigation/UiCommand.vue",
       "declaration": "packages/ui/dist/navigation/UiCommand.vue.d.ts",
       "layer": "core",
@@ -2412,7 +2854,7 @@
       "name": "UiCommandDock",
       "kind": "component",
       "package": "@ai-design-system/ui",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/ui/src/effects/UiCommandDock.vue",
       "declaration": "packages/ui/dist/effects/UiCommandDock.vue.d.ts",
       "layer": "effects",
@@ -2473,7 +2915,7 @@
       "name": "UiCopyButton",
       "kind": "component",
       "package": "@ai-design-system/ui",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/ui/src/primitives/UiCopyButton.vue",
       "declaration": "packages/ui/dist/primitives/UiCopyButton.vue.d.ts",
       "layer": "core",
@@ -2528,7 +2970,7 @@
       "name": "UiCtaBand",
       "kind": "component",
       "package": "@ai-design-system/ui",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/ui/src/primitives/UiCtaBand.vue",
       "declaration": "packages/ui/dist/primitives/UiCtaBand.vue.d.ts",
       "layer": "core",
@@ -2619,7 +3061,7 @@
       "name": "UiDataTable",
       "kind": "component",
       "package": "@ai-design-system/ui",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/ui/src/data/UiDataTable.vue",
       "declaration": "packages/ui/dist/data/UiDataTable.vue.d.ts",
       "layer": "core",
@@ -2804,7 +3246,7 @@
       "name": "UiDateRangePicker",
       "kind": "component",
       "package": "@ai-design-system/ui",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/ui/src/forms/UiDateRangePicker.vue",
       "declaration": "packages/ui/dist/forms/UiDateRangePicker.vue.d.ts",
       "layer": "core",
@@ -2900,7 +3342,7 @@
       "name": "UiDialog",
       "kind": "component",
       "package": "@ai-design-system/ui",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/ui/src/overlay/UiDialog.vue",
       "declaration": "packages/ui/dist/overlay/UiDialog.vue.d.ts",
       "layer": "core",
@@ -2999,7 +3441,7 @@
       "name": "UiDrawer",
       "kind": "component",
       "package": "@ai-design-system/ui",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/ui/src/overlay/UiDrawer.vue",
       "declaration": "packages/ui/dist/overlay/UiDrawer.vue.d.ts",
       "layer": "core",
@@ -3090,7 +3532,7 @@
       "name": "UiDropdownMenu",
       "kind": "component",
       "package": "@ai-design-system/ui",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/ui/src/navigation/UiDropdownMenu.vue",
       "declaration": "packages/ui/dist/navigation/UiDropdownMenu.vue.d.ts",
       "layer": "core",
@@ -3140,7 +3582,7 @@
       "name": "UiEmptyState",
       "kind": "component",
       "package": "@ai-design-system/ui",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/ui/src/data/UiEmptyState.vue",
       "declaration": "packages/ui/dist/data/UiEmptyState.vue.d.ts",
       "layer": "core",
@@ -3158,6 +3600,11 @@
           "type": "string"
         },
         {
+          "name": "illustration",
+          "required": false,
+          "type": "EmptyIllustration | undefined"
+        },
+        {
           "name": "title",
           "required": true,
           "type": "string"
@@ -3171,10 +3618,13 @@
           "type": "((props: {}) => any) | undefined"
         }
       ],
-      "defaults": {},
+      "defaults": {
+        "illustration": "\"none\""
+      },
       "models": [],
       "limits": [],
       "examples": [
+        "apps/catalog/src/examples/OverviewExamples.vue",
         "apps/catalog/src/examples/FeedbackExamples.vue"
       ]
     },
@@ -3184,7 +3634,7 @@
       "name": "UiField",
       "kind": "component",
       "package": "@ai-design-system/ui",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/ui/src/forms/UiField.vue",
       "declaration": "packages/ui/dist/forms/UiField.vue.d.ts",
       "layer": "core",
@@ -3239,7 +3689,7 @@
       "name": "UiFilePicker",
       "kind": "component",
       "package": "@ai-design-system/ui",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/ui/src/forms/UiFilePicker.vue",
       "declaration": "packages/ui/dist/forms/UiFilePicker.vue.d.ts",
       "layer": "core",
@@ -3325,7 +3775,7 @@
       "name": "UiFilterBar",
       "kind": "component",
       "package": "@ai-design-system/ui",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/ui/src/forms/UiFilterBar.vue",
       "declaration": "packages/ui/dist/forms/UiFilterBar.vue.d.ts",
       "layer": "core",
@@ -3436,7 +3886,7 @@
       "name": "UiFoldedNote",
       "kind": "component",
       "package": "@ai-design-system/ui",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/ui/src/primitives/UiFoldedNote.vue",
       "declaration": "packages/ui/dist/primitives/UiFoldedNote.vue.d.ts",
       "layer": "core",
@@ -3505,7 +3955,7 @@
       "name": "UiGlowBorder",
       "kind": "component",
       "package": "@ai-design-system/ui",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/ui/src/effects/UiGlowBorder.vue",
       "declaration": "packages/ui/dist/effects/UiGlowBorder.vue.d.ts",
       "layer": "effects",
@@ -3560,7 +4010,7 @@
       "name": "UiInput",
       "kind": "component",
       "package": "@ai-design-system/ui",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/ui/src/forms/UiInput.vue",
       "declaration": "packages/ui/dist/forms/UiInput.vue.d.ts",
       "layer": "core",
@@ -3635,12 +4085,100 @@
       ]
     },
     {
+      "id": "vue:UiKeyValueEditor",
+      "framework": "vue",
+      "name": "UiKeyValueEditor",
+      "kind": "component",
+      "package": "@ai-design-system/ui",
+      "version": "1.1.0",
+      "source": "packages/ui/src/forms/UiKeyValueEditor.vue",
+      "declaration": "packages/ui/dist/forms/UiKeyValueEditor.vue.d.ts",
+      "layer": "core",
+      "importPath": "@ai-design-system/ui/core",
+      "purpose": "运行时环境变量/Header 键值对编辑列表，支持脱敏掩码与重复键检测",
+      "keywords": [
+        "key",
+        "value",
+        "env",
+        "header",
+        "config",
+        "键值对",
+        "配置",
+        "环境变量"
+      ],
+      "props": [
+        {
+          "name": "addLabel",
+          "required": false,
+          "type": "string | undefined"
+        },
+        {
+          "name": "keyPlaceholder",
+          "required": false,
+          "type": "string | undefined"
+        },
+        {
+          "name": "label",
+          "required": false,
+          "type": "string | undefined"
+        },
+        {
+          "name": "maxItems",
+          "required": false,
+          "type": "number | undefined"
+        },
+        {
+          "name": "modelValue",
+          "required": false,
+          "type": "KeyValueEntry[] | undefined"
+        },
+        {
+          "name": "readonly",
+          "required": false,
+          "type": "boolean | undefined"
+        },
+        {
+          "name": "valuePlaceholder",
+          "required": false,
+          "type": "string | undefined"
+        }
+      ],
+      "events": [
+        {
+          "name": "update:modelValue",
+          "type": "((value: KeyValueEntry[]) => any) | undefined"
+        }
+      ],
+      "slots": [],
+      "defaults": {
+        "modelValue": "() => []",
+        "label": "\"键值对配置\"",
+        "keyPlaceholder": "\"键名 (如 API_ENDPOINT)\"",
+        "valuePlaceholder": "\"值\"",
+        "addLabel": "\"新增一行\"",
+        "readonly": "false",
+        "maxItems": "50"
+      },
+      "models": [
+        {
+          "prop": "modelValue",
+          "event": "update:modelValue"
+        }
+      ],
+      "limits": [
+        "提供前端重名提示与掩码切换，不做真实加密存储。"
+      ],
+      "examples": [
+        "apps/catalog/src/examples/OverviewExamples.vue"
+      ]
+    },
+    {
       "id": "vue:UiLayout",
       "framework": "vue",
       "name": "UiLayout",
       "kind": "component",
       "package": "@ai-design-system/ui",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/ui/src/layout/UiLayout.vue",
       "declaration": "packages/ui/dist/layout/UiLayout.vue.d.ts",
       "layer": "core",
@@ -3719,7 +4257,7 @@
       "name": "UiMarquee",
       "kind": "component",
       "package": "@ai-design-system/ui",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/ui/src/motion/UiMarquee.vue",
       "declaration": "packages/ui/dist/motion/UiMarquee.vue.d.ts",
       "layer": "effects",
@@ -3787,11 +4325,100 @@
       "name": "UiMenuItem",
       "kind": "type",
       "package": "@ai-design-system/ui",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/ui/src/index.ts",
       "declaration": "packages/ui/dist/core/types.d.ts",
       "signatures": [],
       "purpose": "UiMenuItem"
+    },
+    {
+      "id": "vue:UiMessageFeedback",
+      "framework": "vue",
+      "name": "UiMessageFeedback",
+      "kind": "component",
+      "package": "@ai-design-system/ui",
+      "version": "1.1.0",
+      "source": "packages/ui/src/ai/UiMessageFeedback.vue",
+      "declaration": "packages/ui/dist/ai/UiMessageFeedback.vue.d.ts",
+      "layer": "ai",
+      "importPath": "@ai-design-system/ui/ai",
+      "purpose": "问答式 AI 回答评价、差评原因标签、重新生成与推荐追问芯片",
+      "keywords": [
+        "agent",
+        "feedback",
+        "thumbs",
+        "up",
+        "down",
+        "点赞",
+        "点踩",
+        "追问",
+        "重新生成"
+      ],
+      "props": [
+        {
+          "name": "followUps",
+          "required": false,
+          "type": "readonly string[] | undefined"
+        },
+        {
+          "name": "label",
+          "required": false,
+          "type": "string | undefined"
+        },
+        {
+          "name": "modelValue",
+          "required": false,
+          "type": "\"up\" | \"down\" | null | undefined"
+        },
+        {
+          "name": "reasons",
+          "required": false,
+          "type": "readonly string[] | undefined"
+        },
+        {
+          "name": "showRegenerate",
+          "required": false,
+          "type": "boolean | undefined"
+        }
+      ],
+      "events": [
+        {
+          "name": "followUp",
+          "type": "((text: string) => any) | undefined"
+        },
+        {
+          "name": "reason",
+          "type": "((value: string) => any) | undefined"
+        },
+        {
+          "name": "regenerate",
+          "type": "(() => any) | undefined"
+        },
+        {
+          "name": "update:modelValue",
+          "type": "((value: \"up\" | \"down\" | null) => any) | undefined"
+        }
+      ],
+      "slots": [],
+      "defaults": {
+        "modelValue": "null",
+        "reasons": "() => [\"内容不准确\", \"未命中上下文\", \"步骤不够清晰\"]",
+        "followUps": "() => []",
+        "showRegenerate": "true",
+        "label": "\"回答反馈与追问\""
+      },
+      "models": [
+        {
+          "prop": "modelValue",
+          "event": "update:modelValue"
+        }
+      ],
+      "limits": [
+        "仅回传用户投票、原因与追问选择，提交持久化归宿主反馈服务。"
+      ],
+      "examples": [
+        "apps/catalog/src/AiExamples.vue"
+      ]
     },
     {
       "id": "vue:UiMetadataList",
@@ -3799,7 +4426,7 @@
       "name": "UiMetadataList",
       "kind": "component",
       "package": "@ai-design-system/ui",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/ui/src/primitives/UiMetadataList.vue",
       "declaration": "packages/ui/dist/primitives/UiMetadataList.vue.d.ts",
       "layer": "core",
@@ -3857,7 +4484,7 @@
       "name": "UiMotionSurface",
       "kind": "component",
       "package": "@ai-design-system/ui",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/ui/src/motion/UiMotionSurface.vue",
       "declaration": "packages/ui/dist/motion/UiMotionSurface.vue.d.ts",
       "layer": "effects",
@@ -3912,7 +4539,7 @@
       "name": "UiNumberInput",
       "kind": "component",
       "package": "@ai-design-system/ui",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/ui/src/forms/UiNumberInput.vue",
       "declaration": "packages/ui/dist/forms/UiNumberInput.vue.d.ts",
       "layer": "core",
@@ -4031,7 +4658,7 @@
       "name": "UiNumberTicker",
       "kind": "component",
       "package": "@ai-design-system/ui",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/ui/src/motion/UiNumberTicker.vue",
       "declaration": "packages/ui/dist/motion/UiNumberTicker.vue.d.ts",
       "layer": "effects",
@@ -4090,7 +4717,7 @@
       "name": "UiOption",
       "kind": "type",
       "package": "@ai-design-system/ui",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/ui/src/index.ts",
       "declaration": "packages/ui/dist/core/types.d.ts",
       "signatures": [],
@@ -4102,7 +4729,7 @@
       "name": "UiPagination",
       "kind": "component",
       "package": "@ai-design-system/ui",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/ui/src/navigation/UiPagination.vue",
       "declaration": "packages/ui/dist/navigation/UiPagination.vue.d.ts",
       "layer": "core",
@@ -4176,7 +4803,7 @@
       "name": "UiPanel",
       "kind": "component",
       "package": "@ai-design-system/ui",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/ui/src/primitives/UiPanel.vue",
       "declaration": "packages/ui/dist/primitives/UiPanel.vue.d.ts",
       "layer": "core",
@@ -4234,7 +4861,7 @@
       "name": "UiPinInput",
       "kind": "component",
       "package": "@ai-design-system/ui",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/ui/src/forms/UiPinInput.vue",
       "declaration": "packages/ui/dist/forms/UiPinInput.vue.d.ts",
       "layer": "core",
@@ -4314,7 +4941,7 @@
       "name": "UiPopconfirm",
       "kind": "component",
       "package": "@ai-design-system/ui",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/ui/src/overlay/UiPopconfirm.vue",
       "declaration": "packages/ui/dist/overlay/UiPopconfirm.vue.d.ts",
       "layer": "core",
@@ -4441,7 +5068,7 @@
       "name": "UiPopover",
       "kind": "component",
       "package": "@ai-design-system/ui",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/ui/src/overlay/UiPopover.vue",
       "declaration": "packages/ui/dist/overlay/UiPopover.vue.d.ts",
       "layer": "core",
@@ -4523,7 +5150,7 @@
       "name": "UiProgress",
       "kind": "component",
       "package": "@ai-design-system/ui",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/ui/src/data/UiProgress.vue",
       "declaration": "packages/ui/dist/data/UiProgress.vue.d.ts",
       "layer": "core",
@@ -4580,7 +5207,7 @@
       "name": "UiRadioGroup",
       "kind": "component",
       "package": "@ai-design-system/ui",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/ui/src/forms/UiRadioGroup.vue",
       "declaration": "packages/ui/dist/forms/UiRadioGroup.vue.d.ts",
       "layer": "core",
@@ -4665,7 +5292,7 @@
       "name": "UiResizable",
       "kind": "component",
       "package": "@ai-design-system/ui",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/ui/src/layout/UiResizable.vue",
       "declaration": "packages/ui/dist/layout/UiResizable.vue.d.ts",
       "layer": "core",
@@ -4733,7 +5360,7 @@
       "name": "UiSelect",
       "kind": "component",
       "package": "@ai-design-system/ui",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/ui/src/forms/UiSelect.vue",
       "declaration": "packages/ui/dist/forms/UiSelect.vue.d.ts",
       "layer": "core",
@@ -4798,7 +5425,7 @@
       "name": "UiSeparator",
       "kind": "component",
       "package": "@ai-design-system/ui",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/ui/src/primitives/UiSeparator.vue",
       "declaration": "packages/ui/dist/primitives/UiSeparator.vue.d.ts",
       "layer": "core",
@@ -4834,7 +5461,7 @@
       "name": "UiSettingsSection",
       "kind": "component",
       "package": "@ai-design-system/ui",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/ui/src/forms/UiSettingsSection.vue",
       "declaration": "packages/ui/dist/forms/UiSettingsSection.vue.d.ts",
       "layer": "core",
@@ -4883,7 +5510,7 @@
       "name": "UiSignalOrbit",
       "kind": "component",
       "package": "@ai-design-system/ui",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/ui/src/effects/UiSignalOrbit.vue",
       "declaration": "packages/ui/dist/effects/UiSignalOrbit.vue.d.ts",
       "layer": "effects",
@@ -4953,7 +5580,7 @@
       "name": "UiSiteFooter",
       "kind": "component",
       "package": "@ai-design-system/ui",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/ui/src/primitives/UiSiteFooter.vue",
       "declaration": "packages/ui/dist/primitives/UiSiteFooter.vue.d.ts",
       "layer": "core",
@@ -5051,7 +5678,7 @@
       "name": "UiSkeleton",
       "kind": "component",
       "package": "@ai-design-system/ui",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/ui/src/data/UiSkeleton.vue",
       "declaration": "packages/ui/dist/data/UiSkeleton.vue.d.ts",
       "layer": "core",
@@ -5089,12 +5716,80 @@
       ]
     },
     {
+      "id": "vue:UiSlashCommandMenu",
+      "framework": "vue",
+      "name": "UiSlashCommandMenu",
+      "kind": "component",
+      "package": "@ai-design-system/ui",
+      "version": "1.1.0",
+      "source": "packages/ui/src/ai/UiSlashCommandMenu.vue",
+      "declaration": "packages/ui/dist/ai/UiSlashCommandMenu.vue.d.ts",
+      "layer": "ai",
+      "importPath": "@ai-design-system/ui/ai",
+      "purpose": "斜杠指令与 @ 上下文提及浮层菜单，支持分组筛选与键盘选择",
+      "keywords": [
+        "agent",
+        "slash",
+        "command",
+        "mention",
+        "斜杠",
+        "指令",
+        "提及",
+        "上下文"
+      ],
+      "props": [
+        {
+          "name": "items",
+          "required": true,
+          "type": "readonly SlashCommandItem[]"
+        },
+        {
+          "name": "label",
+          "required": false,
+          "type": "string | undefined"
+        },
+        {
+          "name": "open",
+          "required": false,
+          "type": "boolean | undefined"
+        },
+        {
+          "name": "query",
+          "required": false,
+          "type": "string | undefined"
+        }
+      ],
+      "events": [
+        {
+          "name": "close",
+          "type": "(() => any) | undefined"
+        },
+        {
+          "name": "select",
+          "type": "((id: string) => any) | undefined"
+        }
+      ],
+      "slots": [],
+      "defaults": {
+        "open": "false",
+        "query": "\"\"",
+        "label": "\"斜杠指令与上下文菜单\""
+      },
+      "models": [],
+      "limits": [
+        "由宿主拥有输入框光标位置和触发匹配逻辑（/ 或 @），菜单负责筛选与快捷键选择。"
+      ],
+      "examples": [
+        "apps/catalog/src/AiExamples.vue"
+      ]
+    },
+    {
       "id": "vue:UiSlider",
       "framework": "vue",
       "name": "UiSlider",
       "kind": "component",
       "package": "@ai-design-system/ui",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/ui/src/forms/UiSlider.vue",
       "declaration": "packages/ui/dist/forms/UiSlider.vue.d.ts",
       "layer": "core",
@@ -5184,7 +5879,7 @@
       "name": "UiSpotlight",
       "kind": "component",
       "package": "@ai-design-system/ui",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/ui/src/motion/UiSpotlight.vue",
       "declaration": "packages/ui/dist/motion/UiSpotlight.vue.d.ts",
       "layer": "effects",
@@ -5231,7 +5926,7 @@
       "name": "UiStatCard",
       "kind": "component",
       "package": "@ai-design-system/ui",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/ui/src/data/UiStatCard.vue",
       "declaration": "packages/ui/dist/data/UiStatCard.vue.d.ts",
       "layer": "core",
@@ -5324,7 +6019,7 @@
       "name": "UiStudioAvatar",
       "kind": "component",
       "package": "@ai-design-system/ui",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/ui/src/studio/UiStudioAvatar.vue",
       "declaration": "packages/ui/dist/studio/UiStudioAvatar.vue.d.ts",
       "layer": "studio",
@@ -5378,7 +6073,7 @@
       "name": "UiStudioScene",
       "kind": "component",
       "package": "@ai-design-system/ui",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/ui/src/studio/UiStudioScene.vue",
       "declaration": "packages/ui/dist/studio/UiStudioScene.vue.d.ts",
       "layer": "studio",
@@ -5431,7 +6126,7 @@
       "name": "UiStudioWorkbench",
       "kind": "component",
       "package": "@ai-design-system/ui",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/ui/src/studio/UiStudioWorkbench.vue",
       "declaration": "packages/ui/dist/studio/UiStudioWorkbench.vue.d.ts",
       "layer": "studio",
@@ -5488,7 +6183,7 @@
       "name": "UiSurface",
       "kind": "component",
       "package": "@ai-design-system/ui",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/ui/src/primitives/UiSurface.vue",
       "declaration": "packages/ui/dist/primitives/UiSurface.vue.d.ts",
       "layer": "core",
@@ -5542,7 +6237,7 @@
       "name": "UiSwitch",
       "kind": "component",
       "package": "@ai-design-system/ui",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/ui/src/forms/UiSwitch.vue",
       "declaration": "packages/ui/dist/forms/UiSwitch.vue.d.ts",
       "layer": "core",
@@ -5605,7 +6300,7 @@
       "name": "UiTab",
       "kind": "type",
       "package": "@ai-design-system/ui",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/ui/src/index.ts",
       "declaration": "packages/ui/dist/core/types.d.ts",
       "signatures": [],
@@ -5617,7 +6312,7 @@
       "name": "UiTable",
       "kind": "component",
       "package": "@ai-design-system/ui",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/ui/src/data/UiTable.vue",
       "declaration": "packages/ui/dist/data/UiTable.vue.d.ts",
       "layer": "core",
@@ -5661,7 +6356,7 @@
       "name": "UiTabs",
       "kind": "component",
       "package": "@ai-design-system/ui",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/ui/src/navigation/UiTabs.vue",
       "declaration": "packages/ui/dist/navigation/UiTabs.vue.d.ts",
       "layer": "core",
@@ -5740,7 +6435,7 @@
       "name": "UiTagsInput",
       "kind": "component",
       "package": "@ai-design-system/ui",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/ui/src/forms/UiTagsInput.vue",
       "declaration": "packages/ui/dist/forms/UiTagsInput.vue.d.ts",
       "layer": "core",
@@ -5812,7 +6507,7 @@
       "name": "UiTaskLog",
       "kind": "component",
       "package": "@ai-design-system/ui",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/ui/src/ai/UiTaskLog.vue",
       "declaration": "packages/ui/dist/ai/UiTaskLog.vue.d.ts",
       "layer": "ai",
@@ -5944,7 +6639,7 @@
       "name": "UiTerminal",
       "kind": "component",
       "package": "@ai-design-system/ui",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/ui/src/effects/UiTerminal.vue",
       "declaration": "packages/ui/dist/effects/UiTerminal.vue.d.ts",
       "layer": "effects",
@@ -5997,7 +6692,7 @@
       "name": "UiTextarea",
       "kind": "component",
       "package": "@ai-design-system/ui",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/ui/src/forms/UiTextarea.vue",
       "declaration": "packages/ui/dist/forms/UiTextarea.vue.d.ts",
       "layer": "core",
@@ -6072,7 +6767,7 @@
       "name": "UiTextReveal",
       "kind": "component",
       "package": "@ai-design-system/ui",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/ui/src/motion/UiTextReveal.vue",
       "declaration": "packages/ui/dist/motion/UiTextReveal.vue.d.ts",
       "layer": "effects",
@@ -6134,7 +6829,7 @@
       "name": "UiTextScramble",
       "kind": "component",
       "package": "@ai-design-system/ui",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/ui/src/motion/UiTextScramble.vue",
       "declaration": "packages/ui/dist/motion/UiTextScramble.vue.d.ts",
       "layer": "effects",
@@ -6184,7 +6879,7 @@
       "name": "UiTheme",
       "kind": "component",
       "package": "@ai-design-system/ui",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/ui/src/primitives/UiTheme.vue",
       "declaration": "packages/ui/dist/primitives/UiTheme.vue.d.ts",
       "layer": "core",
@@ -6302,7 +6997,7 @@
       "name": "UiThinkingBlock",
       "kind": "component",
       "package": "@ai-design-system/ui",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/ui/src/ai/UiThinkingBlock.vue",
       "declaration": "packages/ui/dist/ai/UiThinkingBlock.vue.d.ts",
       "layer": "ai",
@@ -6371,7 +7066,7 @@
       "name": "UiTimeline",
       "kind": "component",
       "package": "@ai-design-system/ui",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/ui/src/effects/UiTimeline.vue",
       "declaration": "packages/ui/dist/effects/UiTimeline.vue.d.ts",
       "layer": "effects",
@@ -6417,7 +7112,7 @@
       "name": "UiToastProvider",
       "kind": "component",
       "package": "@ai-design-system/ui",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/ui/src/overlay/UiToastProvider.vue",
       "declaration": "packages/ui/dist/overlay/UiToastProvider.vue.d.ts",
       "layer": "core",
@@ -6466,7 +7161,7 @@
       "name": "UiToolActivity",
       "kind": "component",
       "package": "@ai-design-system/ui",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/ui/src/ai/UiToolActivity.vue",
       "declaration": "packages/ui/dist/ai/UiToolActivity.vue.d.ts",
       "layer": "ai",
@@ -6549,7 +7244,7 @@
       "name": "UiTooltip",
       "kind": "component",
       "package": "@ai-design-system/ui",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/ui/src/overlay/UiTooltip.vue",
       "declaration": "packages/ui/dist/overlay/UiTooltip.vue.d.ts",
       "layer": "core",
@@ -6600,7 +7295,7 @@
       "name": "UiTransition",
       "kind": "component",
       "package": "@ai-design-system/ui",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/ui/src/motion/UiTransition.vue",
       "declaration": "packages/ui/dist/motion/UiTransition.vue.d.ts",
       "layer": "effects",
@@ -6669,7 +7364,7 @@
       "name": "UiViewportFrame",
       "kind": "component",
       "package": "@ai-design-system/ui",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/ui/src/layout/UiViewportFrame.vue",
       "declaration": "packages/ui/dist/layout/UiViewportFrame.vue.d.ts",
       "layer": "core",
@@ -6712,7 +7407,7 @@
       "name": "UiWordSwitch",
       "kind": "component",
       "package": "@ai-design-system/ui",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/ui/src/motion/UiWordSwitch.vue",
       "declaration": "packages/ui/dist/motion/UiWordSwitch.vue.d.ts",
       "layer": "effects",
@@ -6765,7 +7460,7 @@
       "name": "useToast",
       "kind": "utility",
       "package": "@ai-design-system/ui",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/ui/src/index.ts",
       "declaration": "packages/ui/dist/core/toast.d.ts",
       "signatures": [
@@ -6779,11 +7474,23 @@
       "name": "ActiveFilterChip",
       "kind": "type",
       "package": "@ai-design-system/react",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/react/src/index.tsx",
       "declaration": "packages/react/dist/business.d.ts",
       "signatures": [],
       "purpose": "ActiveFilterChip"
+    },
+    {
+      "id": "react:AgentPlanStep",
+      "framework": "react",
+      "name": "AgentPlanStep",
+      "kind": "type",
+      "package": "@ai-design-system/react",
+      "version": "1.1.0",
+      "source": "packages/react/src/index.tsx",
+      "declaration": "packages/react/dist/ai/agent.d.ts",
+      "signatures": [],
+      "purpose": "AgentPlanStep"
     },
     {
       "id": "react:ApprovalDetail",
@@ -6791,11 +7498,23 @@
       "name": "ApprovalDetail",
       "kind": "type",
       "package": "@ai-design-system/react",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/react/src/index.tsx",
       "declaration": "packages/react/dist/ai/agent.d.ts",
       "signatures": [],
       "purpose": "ApprovalDetail"
+    },
+    {
+      "id": "react:AsyncStateStatus",
+      "framework": "react",
+      "name": "AsyncStateStatus",
+      "kind": "type",
+      "package": "@ai-design-system/react",
+      "version": "1.1.0",
+      "source": "packages/react/src/index.tsx",
+      "declaration": "packages/react/dist/feedback.d.ts",
+      "signatures": [],
+      "purpose": "AsyncStateStatus"
     },
     {
       "id": "react:BackdropKind",
@@ -6803,7 +7522,7 @@
       "name": "BackdropKind",
       "kind": "type",
       "package": "@ai-design-system/react",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/react/src/index.tsx",
       "declaration": "packages/effects/index.d.ts",
       "signatures": [],
@@ -6815,7 +7534,7 @@
       "name": "BottomNavItem",
       "kind": "type",
       "package": "@ai-design-system/react",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/react/src/index.tsx",
       "declaration": "packages/react/dist/navigation.d.ts",
       "signatures": [],
@@ -6827,11 +7546,23 @@
       "name": "BottomNavSecondaryItem",
       "kind": "type",
       "package": "@ai-design-system/react",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/react/src/index.tsx",
       "declaration": "packages/react/dist/navigation.d.ts",
       "signatures": [],
       "purpose": "BottomNavSecondaryItem"
+    },
+    {
+      "id": "react:BreadcrumbItem",
+      "framework": "react",
+      "name": "BreadcrumbItem",
+      "kind": "type",
+      "package": "@ai-design-system/react",
+      "version": "1.1.0",
+      "source": "packages/react/src/index.tsx",
+      "declaration": "packages/react/dist/navigation.d.ts",
+      "signatures": [],
+      "purpose": "BreadcrumbItem"
     },
     {
       "id": "react:CharacterMode",
@@ -6839,11 +7570,23 @@
       "name": "CharacterMode",
       "kind": "type",
       "package": "@ai-design-system/react",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/react/src/index.tsx",
       "declaration": "packages/effects/index.d.ts",
       "signatures": [],
       "purpose": "CharacterMode"
+    },
+    {
+      "id": "react:ChartLegendItem",
+      "framework": "react",
+      "name": "ChartLegendItem",
+      "kind": "type",
+      "package": "@ai-design-system/react",
+      "version": "1.1.0",
+      "source": "packages/react/src/index.tsx",
+      "declaration": "packages/react/dist/business.d.ts",
+      "signatures": [],
+      "purpose": "ChartLegendItem"
     },
     {
       "id": "react:CheckedState",
@@ -6851,7 +7594,7 @@
       "name": "CheckedState",
       "kind": "type",
       "package": "@ai-design-system/react",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/react/src/index.tsx",
       "declaration": "packages/react/dist/forms.d.ts",
       "signatures": [],
@@ -6863,7 +7606,7 @@
       "name": "CitationItem",
       "kind": "type",
       "package": "@ai-design-system/react",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/react/src/index.tsx",
       "declaration": "packages/react/dist/ai/agent.d.ts",
       "signatures": [],
@@ -6875,7 +7618,7 @@
       "name": "DateRangePreset",
       "kind": "type",
       "package": "@ai-design-system/react",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/react/src/index.tsx",
       "declaration": "packages/react/dist/business.d.ts",
       "signatures": [],
@@ -6887,7 +7630,7 @@
       "name": "DockItem",
       "kind": "type",
       "package": "@ai-design-system/react",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/react/src/index.tsx",
       "declaration": "packages/effects/index.d.ts",
       "signatures": [],
@@ -6899,11 +7642,23 @@
       "name": "EffectState",
       "kind": "type",
       "package": "@ai-design-system/react",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/react/src/index.tsx",
       "declaration": "packages/effects/index.d.ts",
       "signatures": [],
       "purpose": "EffectState"
+    },
+    {
+      "id": "react:EmptyIllustration",
+      "framework": "react",
+      "name": "EmptyIllustration",
+      "kind": "type",
+      "package": "@ai-design-system/react",
+      "version": "1.1.0",
+      "source": "packages/react/src/index.tsx",
+      "declaration": "packages/react/dist/primitives.d.ts",
+      "signatures": [],
+      "purpose": "EmptyIllustration"
     },
     {
       "id": "react:FooterColumn",
@@ -6911,7 +7666,7 @@
       "name": "FooterColumn",
       "kind": "type",
       "package": "@ai-design-system/react",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/react/src/index.tsx",
       "declaration": "packages/react/dist/primitives.d.ts",
       "signatures": [],
@@ -6923,11 +7678,23 @@
       "name": "FooterLink",
       "kind": "type",
       "package": "@ai-design-system/react",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/react/src/index.tsx",
       "declaration": "packages/react/dist/primitives.d.ts",
       "signatures": [],
       "purpose": "FooterLink"
+    },
+    {
+      "id": "react:KeyValueEntry",
+      "framework": "react",
+      "name": "KeyValueEntry",
+      "kind": "type",
+      "package": "@ai-design-system/react",
+      "version": "1.1.0",
+      "source": "packages/react/src/index.tsx",
+      "declaration": "packages/react/dist/business.d.ts",
+      "signatures": [],
+      "purpose": "KeyValueEntry"
     },
     {
       "id": "react:MetadataItem",
@@ -6935,7 +7702,7 @@
       "name": "MetadataItem",
       "kind": "type",
       "package": "@ai-design-system/react",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/react/src/index.tsx",
       "declaration": "packages/react/dist/primitives.d.ts",
       "signatures": [],
@@ -6947,7 +7714,7 @@
       "name": "OrbitNode",
       "kind": "type",
       "package": "@ai-design-system/react",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/react/src/index.tsx",
       "declaration": "packages/effects/index.d.ts",
       "signatures": [],
@@ -6959,7 +7726,7 @@
       "name": "ReactDataColumn",
       "kind": "type",
       "package": "@ai-design-system/react",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/react/src/index.tsx",
       "declaration": "packages/react/dist/table-model.d.ts",
       "signatures": [],
@@ -6971,7 +7738,7 @@
       "name": "ReactRowId",
       "kind": "type",
       "package": "@ai-design-system/react",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/react/src/index.tsx",
       "declaration": "packages/react/dist/table-model.d.ts",
       "signatures": [],
@@ -6983,11 +7750,23 @@
       "name": "ReactSortState",
       "kind": "type",
       "package": "@ai-design-system/react",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/react/src/index.tsx",
       "declaration": "packages/react/dist/table-model.d.ts",
       "signatures": [],
       "purpose": "ReactSortState"
+    },
+    {
+      "id": "react:SlashCommandItem",
+      "framework": "react",
+      "name": "SlashCommandItem",
+      "kind": "type",
+      "package": "@ai-design-system/react",
+      "version": "1.1.0",
+      "source": "packages/react/src/index.tsx",
+      "declaration": "packages/react/dist/ai/agent.d.ts",
+      "signatures": [],
+      "purpose": "SlashCommandItem"
     },
     {
       "id": "react:TaskConnection",
@@ -6995,7 +7774,7 @@
       "name": "TaskConnection",
       "kind": "type",
       "package": "@ai-design-system/react",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/react/src/index.tsx",
       "declaration": "packages/stream/index.d.ts",
       "signatures": [],
@@ -7007,7 +7786,7 @@
       "name": "TaskLogEntry",
       "kind": "type",
       "package": "@ai-design-system/react",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/react/src/index.tsx",
       "declaration": "packages/stream/index.d.ts",
       "signatures": [],
@@ -7019,7 +7798,7 @@
       "name": "TaskLogSnapshot",
       "kind": "type",
       "package": "@ai-design-system/react",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/react/src/index.tsx",
       "declaration": "packages/stream/index.d.ts",
       "signatures": [],
@@ -7031,7 +7810,7 @@
       "name": "TaskStatus",
       "kind": "type",
       "package": "@ai-design-system/react",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/react/src/index.tsx",
       "declaration": "packages/stream/index.d.ts",
       "signatures": [],
@@ -7043,7 +7822,7 @@
       "name": "TerminalLine",
       "kind": "type",
       "package": "@ai-design-system/react",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/react/src/index.tsx",
       "declaration": "packages/effects/index.d.ts",
       "signatures": [],
@@ -7055,7 +7834,7 @@
       "name": "themeAttributes",
       "kind": "utility",
       "package": "@ai-design-system/react",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/react/src/index.tsx",
       "declaration": "packages/react/dist/primitives.d.ts",
       "signatures": [
@@ -7069,7 +7848,7 @@
       "name": "TimelineStep",
       "kind": "type",
       "package": "@ai-design-system/react",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/react/src/index.tsx",
       "declaration": "packages/effects/index.d.ts",
       "signatures": [],
@@ -7081,7 +7860,7 @@
       "name": "ToastApi",
       "kind": "type",
       "package": "@ai-design-system/react",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/react/src/index.tsx",
       "declaration": "packages/react/dist/feedback.d.ts",
       "signatures": [],
@@ -7093,11 +7872,153 @@
       "name": "ToastOptions",
       "kind": "type",
       "package": "@ai-design-system/react",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/react/src/index.tsx",
       "declaration": "packages/react/dist/feedback.d.ts",
       "signatures": [],
       "purpose": "ToastOptions"
+    },
+    {
+      "id": "react:UiAccordion",
+      "framework": "react",
+      "name": "UiAccordion",
+      "kind": "component",
+      "package": "@ai-design-system/react",
+      "version": "1.1.0",
+      "source": "packages/react/src/navigation.tsx",
+      "declaration": "packages/react/dist/navigation.d.ts",
+      "layer": "core",
+      "importPath": "@ai-design-system/react/core",
+      "purpose": "按需展开分组内容",
+      "keywords": [
+        "accordion",
+        "折叠",
+        "展开"
+      ],
+      "props": [
+        {
+          "name": "className",
+          "required": false,
+          "type": "string | undefined"
+        },
+        {
+          "name": "defaultValue",
+          "required": false,
+          "type": "readonly string[] | undefined"
+        },
+        {
+          "name": "items",
+          "required": true,
+          "type": "readonly UiAccordionItem[]"
+        },
+        {
+          "name": "onValueChange",
+          "required": false,
+          "type": "((value: string[]) => void) | undefined"
+        },
+        {
+          "name": "value",
+          "required": false,
+          "type": "readonly string[] | undefined"
+        }
+      ],
+      "events": [],
+      "slots": [],
+      "defaults": {},
+      "models": [],
+      "limits": [
+        "零新增第三方依赖的可访问多项折叠手风琴（aria-expanded + aria-controls）。"
+      ],
+      "examples": []
+    },
+    {
+      "id": "react:UiAccordionItem",
+      "framework": "react",
+      "name": "UiAccordionItem",
+      "kind": "type",
+      "package": "@ai-design-system/react",
+      "version": "1.1.0",
+      "source": "packages/react/src/index.tsx",
+      "declaration": "packages/react/dist/navigation.d.ts",
+      "signatures": [],
+      "purpose": "UiAccordionItem"
+    },
+    {
+      "id": "react:UiAccordionProps",
+      "framework": "react",
+      "name": "UiAccordionProps",
+      "kind": "type",
+      "package": "@ai-design-system/react",
+      "version": "1.1.0",
+      "source": "packages/react/src/index.tsx",
+      "declaration": "packages/react/dist/navigation.d.ts",
+      "signatures": [],
+      "purpose": "UiAccordionProps"
+    },
+    {
+      "id": "react:UiAgentPlanBar",
+      "framework": "react",
+      "name": "UiAgentPlanBar",
+      "kind": "component",
+      "package": "@ai-design-system/react",
+      "version": "1.1.0",
+      "source": "packages/react/src/ai/agent.tsx",
+      "declaration": "packages/react/dist/ai/agent.d.ts",
+      "layer": "ai",
+      "importPath": "@ai-design-system/react/ai",
+      "purpose": "常驻多步任务执行计划进度条，统计已完成步骤并支持折叠",
+      "keywords": [
+        "agent",
+        "plan",
+        "steps",
+        "计划",
+        "步骤",
+        "进度",
+        "多步"
+      ],
+      "props": [
+        {
+          "name": "collapsible",
+          "required": false,
+          "type": "boolean | undefined"
+        },
+        {
+          "name": "defaultExpanded",
+          "required": false,
+          "type": "boolean | undefined"
+        },
+        {
+          "name": "steps",
+          "required": true,
+          "type": "readonly AgentPlanStep[]"
+        },
+        {
+          "name": "title",
+          "required": false,
+          "type": "string | undefined"
+        }
+      ],
+      "events": [],
+      "slots": [],
+      "defaults": {},
+      "models": [],
+      "nativeProps": "React.ComponentPropsWithoutRef<'section'>; native attributes are accepted; see source for owned style/keyboard behavior. Ref forwarding only on UiButton, UiInput, UiTextarea, UiSurface and UiTable.",
+      "limits": [
+        "受控展示 steps 执行进度与 detail 摘要，支持折叠。"
+      ],
+      "examples": []
+    },
+    {
+      "id": "react:UiAgentPlanBarProps",
+      "framework": "react",
+      "name": "UiAgentPlanBarProps",
+      "kind": "type",
+      "package": "@ai-design-system/react",
+      "version": "1.1.0",
+      "source": "packages/react/src/index.tsx",
+      "declaration": "packages/react/dist/ai/agent.d.ts",
+      "signatures": [],
+      "purpose": "UiAgentPlanBarProps"
     },
     {
       "id": "react:UiAgentShell",
@@ -7105,7 +8026,7 @@
       "name": "UiAgentShell",
       "kind": "component",
       "package": "@ai-design-system/react",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/react/src/ai/agent.tsx",
       "declaration": "packages/react/dist/ai/agent.d.ts",
       "layer": "ai",
@@ -7196,7 +8117,7 @@
       "name": "UiAgentShellProps",
       "kind": "type",
       "package": "@ai-design-system/react",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/react/src/index.tsx",
       "declaration": "packages/react/dist/ai/agent.d.ts",
       "signatures": [],
@@ -7208,7 +8129,7 @@
       "name": "UiAiComposer",
       "kind": "component",
       "package": "@ai-design-system/react",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/react/src/ai.tsx",
       "declaration": "packages/react/dist/ai.d.ts",
       "layer": "ai",
@@ -7307,7 +8228,7 @@
       "name": "UiAiComposerProps",
       "kind": "type",
       "package": "@ai-design-system/react",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/react/src/index.tsx",
       "declaration": "packages/react/dist/ai.d.ts",
       "signatures": [],
@@ -7319,7 +8240,7 @@
       "name": "UiAiSuggestion",
       "kind": "component",
       "package": "@ai-design-system/react",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/react/src/ai.tsx",
       "declaration": "packages/react/dist/ai.d.ts",
       "layer": "ai",
@@ -7401,7 +8322,7 @@
       "name": "UiAiSuggestionProps",
       "kind": "type",
       "package": "@ai-design-system/react",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/react/src/index.tsx",
       "declaration": "packages/react/dist/ai.d.ts",
       "signatures": [],
@@ -7413,7 +8334,7 @@
       "name": "UiAlert",
       "kind": "component",
       "package": "@ai-design-system/react",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/react/src/primitives.tsx",
       "declaration": "packages/react/dist/primitives.d.ts",
       "layer": "core",
@@ -7467,7 +8388,7 @@
       "name": "UiAlertProps",
       "kind": "type",
       "package": "@ai-design-system/react",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/react/src/index.tsx",
       "declaration": "packages/react/dist/primitives.d.ts",
       "signatures": [],
@@ -7479,7 +8400,7 @@
       "name": "UiApprovalCard",
       "kind": "component",
       "package": "@ai-design-system/react",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/react/src/ai/agent.tsx",
       "declaration": "packages/react/dist/ai/agent.d.ts",
       "layer": "ai",
@@ -7567,11 +8488,104 @@
       "name": "UiApprovalCardProps",
       "kind": "type",
       "package": "@ai-design-system/react",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/react/src/index.tsx",
       "declaration": "packages/react/dist/ai/agent.d.ts",
       "signatures": [],
       "purpose": "UiApprovalCardProps"
+    },
+    {
+      "id": "react:UiAsyncState",
+      "framework": "react",
+      "name": "UiAsyncState",
+      "kind": "component",
+      "package": "@ai-design-system/react",
+      "version": "1.1.0",
+      "source": "packages/react/src/feedback.tsx",
+      "declaration": "packages/react/dist/feedback.d.ts",
+      "layer": "core",
+      "importPath": "@ai-design-system/react/core",
+      "purpose": "加载、刷新保留、失败、取消和重试的表达",
+      "keywords": [
+        "async",
+        "等待",
+        "加载",
+        "失败",
+        "取消",
+        "重试"
+      ],
+      "props": [
+        {
+          "name": "cancellable",
+          "required": false,
+          "type": "boolean | undefined"
+        },
+        {
+          "name": "error",
+          "required": false,
+          "type": "ReactNode"
+        },
+        {
+          "name": "label",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "loading",
+          "required": false,
+          "type": "ReactNode"
+        },
+        {
+          "name": "message",
+          "required": false,
+          "type": "string | undefined"
+        },
+        {
+          "name": "onCancel",
+          "required": false,
+          "type": "(() => void) | undefined"
+        },
+        {
+          "name": "onRetry",
+          "required": false,
+          "type": "(() => void) | undefined"
+        },
+        {
+          "name": "progress",
+          "required": false,
+          "type": "number | undefined"
+        },
+        {
+          "name": "retainContent",
+          "required": false,
+          "type": "boolean | undefined"
+        },
+        {
+          "name": "status",
+          "required": true,
+          "type": "AsyncStateStatus"
+        }
+      ],
+      "events": [],
+      "slots": [],
+      "defaults": {},
+      "models": [],
+      "limits": [
+        "受控展示 idle/pending/refreshing/success/error/cancelled，异步取消与重试完全归宿主。"
+      ],
+      "examples": []
+    },
+    {
+      "id": "react:UiAsyncStateProps",
+      "framework": "react",
+      "name": "UiAsyncStateProps",
+      "kind": "type",
+      "package": "@ai-design-system/react",
+      "version": "1.1.0",
+      "source": "packages/react/src/index.tsx",
+      "declaration": "packages/react/dist/feedback.d.ts",
+      "signatures": [],
+      "purpose": "UiAsyncStateProps"
     },
     {
       "id": "react:UiAuthCharacters",
@@ -7579,7 +8593,7 @@
       "name": "UiAuthCharacters",
       "kind": "component",
       "package": "@ai-design-system/react",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/react/src/effects.tsx",
       "declaration": "packages/react/dist/effects.d.ts",
       "layer": "effects",
@@ -7620,7 +8634,7 @@
       "name": "UiAuthCharactersProps",
       "kind": "type",
       "package": "@ai-design-system/react",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/react/src/index.tsx",
       "declaration": "packages/react/dist/effects.d.ts",
       "signatures": [],
@@ -7632,7 +8646,7 @@
       "name": "UiAuthLayout",
       "kind": "component",
       "package": "@ai-design-system/react",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/react/src/effects.tsx",
       "declaration": "packages/react/dist/effects.d.ts",
       "layer": "effects",
@@ -7693,7 +8707,7 @@
       "name": "UiAuthLayoutProps",
       "kind": "type",
       "package": "@ai-design-system/react",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/react/src/index.tsx",
       "declaration": "packages/react/dist/effects.d.ts",
       "signatures": [],
@@ -7705,7 +8719,7 @@
       "name": "UiAvatar",
       "kind": "component",
       "package": "@ai-design-system/react",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/react/src/feedback.tsx",
       "declaration": "packages/react/dist/feedback.d.ts",
       "layer": "core",
@@ -7750,7 +8764,7 @@
       "name": "UiAvatarProps",
       "kind": "type",
       "package": "@ai-design-system/react",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/react/src/index.tsx",
       "declaration": "packages/react/dist/feedback.d.ts",
       "signatures": [],
@@ -7762,7 +8776,7 @@
       "name": "UiBackdrop",
       "kind": "component",
       "package": "@ai-design-system/react",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/react/src/effects.tsx",
       "declaration": "packages/react/dist/effects.d.ts",
       "layer": "effects",
@@ -7851,7 +8865,7 @@
       "name": "UiBackdropProps",
       "kind": "type",
       "package": "@ai-design-system/react",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/react/src/index.tsx",
       "declaration": "packages/react/dist/effects.d.ts",
       "signatures": [],
@@ -7863,7 +8877,7 @@
       "name": "UiBadge",
       "kind": "component",
       "package": "@ai-design-system/react",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/react/src/primitives.tsx",
       "declaration": "packages/react/dist/primitives.d.ts",
       "layer": "core",
@@ -7902,7 +8916,7 @@
       "name": "UiBadgeProps",
       "kind": "type",
       "package": "@ai-design-system/react",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/react/src/index.tsx",
       "declaration": "packages/react/dist/primitives.d.ts",
       "signatures": [],
@@ -7914,7 +8928,7 @@
       "name": "UiBottomNav",
       "kind": "component",
       "package": "@ai-design-system/react",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/react/src/navigation.tsx",
       "declaration": "packages/react/dist/navigation.d.ts",
       "layer": "core",
@@ -8003,11 +9017,156 @@
       "name": "UiBottomNavProps",
       "kind": "type",
       "package": "@ai-design-system/react",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/react/src/index.tsx",
       "declaration": "packages/react/dist/navigation.d.ts",
       "signatures": [],
       "purpose": "UiBottomNavProps"
+    },
+    {
+      "id": "react:UiBreadcrumbs",
+      "framework": "react",
+      "name": "UiBreadcrumbs",
+      "kind": "component",
+      "package": "@ai-design-system/react",
+      "version": "1.1.0",
+      "source": "packages/react/src/navigation.tsx",
+      "declaration": "packages/react/dist/navigation.d.ts",
+      "layer": "core",
+      "importPath": "@ai-design-system/react/core",
+      "purpose": "层级路径导航",
+      "keywords": [
+        "breadcrumbs",
+        "面包屑",
+        "导航"
+      ],
+      "props": [
+        {
+          "name": "className",
+          "required": false,
+          "type": "string | undefined"
+        },
+        {
+          "name": "items",
+          "required": true,
+          "type": "readonly BreadcrumbItem[]"
+        },
+        {
+          "name": "label",
+          "required": false,
+          "type": "string | undefined"
+        }
+      ],
+      "events": [],
+      "slots": [],
+      "defaults": {},
+      "models": [],
+      "limits": [
+        "语义化面包屑，自动将末项设为 aria-current='page'。"
+      ],
+      "examples": []
+    },
+    {
+      "id": "react:UiBreadcrumbsProps",
+      "framework": "react",
+      "name": "UiBreadcrumbsProps",
+      "kind": "type",
+      "package": "@ai-design-system/react",
+      "version": "1.1.0",
+      "source": "packages/react/src/index.tsx",
+      "declaration": "packages/react/dist/navigation.d.ts",
+      "signatures": [],
+      "purpose": "UiBreadcrumbsProps"
+    },
+    {
+      "id": "react:UiBulkActionBar",
+      "framework": "react",
+      "name": "UiBulkActionBar",
+      "kind": "component",
+      "package": "@ai-design-system/react",
+      "version": "1.1.0",
+      "source": "packages/react/src/business.tsx",
+      "declaration": "packages/react/dist/business.d.ts",
+      "layer": "core",
+      "importPath": "@ai-design-system/react/core",
+      "purpose": "表格多选后的批量动作浮栏，支持选中计数、自定义操作与清空选择",
+      "keywords": [
+        "bulk",
+        "batch",
+        "selection",
+        "action",
+        "批量",
+        "多选",
+        "操作栏"
+      ],
+      "props": [
+        {
+          "name": "actions",
+          "required": false,
+          "type": "ReactNode"
+        },
+        {
+          "name": "children",
+          "required": false,
+          "type": "ReactNode"
+        },
+        {
+          "name": "className",
+          "required": false,
+          "type": "string | undefined"
+        },
+        {
+          "name": "clearLabel",
+          "required": false,
+          "type": "string | undefined"
+        },
+        {
+          "name": "label",
+          "required": false,
+          "type": "string | undefined"
+        },
+        {
+          "name": "onClear",
+          "required": false,
+          "type": "(() => void) | undefined"
+        },
+        {
+          "name": "selectedCount",
+          "required": true,
+          "type": "number"
+        },
+        {
+          "name": "sticky",
+          "required": false,
+          "type": "boolean | undefined"
+        },
+        {
+          "name": "unitLabel",
+          "required": false,
+          "type": "string | undefined"
+        }
+      ],
+      "events": [],
+      "slots": [],
+      "defaults": {},
+      "models": [],
+      "nativeProps": "React.ComponentPropsWithoutRef<'aside'>; native attributes are accepted; see source for owned style/keyboard behavior. Ref forwarding only on UiButton, UiInput, UiTextarea, UiSurface and UiTable.",
+      "limits": [
+        "仅在 selectedCount > 0 时显示，支持粘性吸附底部安全区。"
+      ],
+      "examples": []
+    },
+    {
+      "id": "react:UiBulkActionBarProps",
+      "framework": "react",
+      "name": "UiBulkActionBarProps",
+      "kind": "type",
+      "package": "@ai-design-system/react",
+      "version": "1.1.0",
+      "source": "packages/react/src/index.tsx",
+      "declaration": "packages/react/dist/business.d.ts",
+      "signatures": [],
+      "purpose": "UiBulkActionBarProps"
     },
     {
       "id": "react:UiButton",
@@ -8015,7 +9174,7 @@
       "name": "UiButton",
       "kind": "component",
       "package": "@ai-design-system/react",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/react/src/primitives.tsx",
       "declaration": "packages/react/dist/primitives.d.ts",
       "layer": "core",
@@ -8088,11 +9247,126 @@
       "name": "UiButtonProps",
       "kind": "type",
       "package": "@ai-design-system/react",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/react/src/index.tsx",
       "declaration": "packages/react/dist/primitives.d.ts",
       "signatures": [],
       "purpose": "UiButtonProps"
+    },
+    {
+      "id": "react:UiChartCard",
+      "framework": "react",
+      "name": "UiChartCard",
+      "kind": "component",
+      "package": "@ai-design-system/react",
+      "version": "1.1.0",
+      "source": "packages/react/src/business.tsx",
+      "declaration": "packages/react/dist/business.d.ts",
+      "layer": "core",
+      "importPath": "@ai-design-system/react/core",
+      "purpose": "图表业务外壳（标题、周期控制、骨架/空态/错态、图例与 tokens.getChartPalette 联动）",
+      "keywords": [
+        "chart",
+        "card",
+        "analytics",
+        "图表",
+        "外壳",
+        "色板",
+        "统计"
+      ],
+      "props": [
+        {
+          "name": "actions",
+          "required": false,
+          "type": "ReactNode"
+        },
+        {
+          "name": "children",
+          "required": false,
+          "type": "ReactNode"
+        },
+        {
+          "name": "className",
+          "required": false,
+          "type": "string | undefined"
+        },
+        {
+          "name": "controls",
+          "required": false,
+          "type": "ReactNode"
+        },
+        {
+          "name": "empty",
+          "required": false,
+          "type": "boolean | undefined"
+        },
+        {
+          "name": "emptyDescription",
+          "required": false,
+          "type": "string | undefined"
+        },
+        {
+          "name": "emptyTitle",
+          "required": false,
+          "type": "string | undefined"
+        },
+        {
+          "name": "error",
+          "required": false,
+          "type": "string | undefined"
+        },
+        {
+          "name": "footer",
+          "required": false,
+          "type": "ReactNode"
+        },
+        {
+          "name": "legend",
+          "required": false,
+          "type": "readonly ChartLegendItem[] | undefined"
+        },
+        {
+          "name": "loading",
+          "required": false,
+          "type": "boolean | undefined"
+        },
+        {
+          "name": "onRetry",
+          "required": false,
+          "type": "(() => void) | undefined"
+        },
+        {
+          "name": "subtitle",
+          "required": false,
+          "type": "string | undefined"
+        },
+        {
+          "name": "title",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "events": [],
+      "slots": [],
+      "defaults": {},
+      "models": [],
+      "nativeProps": "React.ComponentPropsWithoutRef<'section'>; native attributes are accepted; see source for owned style/keyboard behavior. Ref forwarding only on UiButton, UiInput, UiTextarea, UiSurface and UiTable.",
+      "limits": [
+        "外框承载任意 React 图表组件（如 Recharts），配合 @ai-design-system/tokens 的 getChartPalette() 自动适配主题。"
+      ],
+      "examples": []
+    },
+    {
+      "id": "react:UiChartCardProps",
+      "framework": "react",
+      "name": "UiChartCardProps",
+      "kind": "type",
+      "package": "@ai-design-system/react",
+      "version": "1.1.0",
+      "source": "packages/react/src/index.tsx",
+      "declaration": "packages/react/dist/business.d.ts",
+      "signatures": [],
+      "purpose": "UiChartCardProps"
     },
     {
       "id": "react:UiChatMessage",
@@ -8100,7 +9374,7 @@
       "name": "UiChatMessage",
       "kind": "component",
       "package": "@ai-design-system/react",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/react/src/ai/agent.tsx",
       "declaration": "packages/react/dist/ai/agent.d.ts",
       "layer": "ai",
@@ -8183,7 +9457,7 @@
       "name": "UiChatMessageProps",
       "kind": "type",
       "package": "@ai-design-system/react",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/react/src/index.tsx",
       "declaration": "packages/react/dist/ai/agent.d.ts",
       "signatures": [],
@@ -8195,7 +9469,7 @@
       "name": "UiCheckbox",
       "kind": "component",
       "package": "@ai-design-system/react",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/react/src/forms.tsx",
       "declaration": "packages/react/dist/forms.d.ts",
       "layer": "core",
@@ -8273,7 +9547,7 @@
       "name": "UiCheckboxProps",
       "kind": "type",
       "package": "@ai-design-system/react",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/react/src/index.tsx",
       "declaration": "packages/react/dist/forms.d.ts",
       "signatures": [],
@@ -8285,7 +9559,7 @@
       "name": "UiCitationList",
       "kind": "component",
       "package": "@ai-design-system/react",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/react/src/ai/agent.tsx",
       "declaration": "packages/react/dist/ai/agent.d.ts",
       "layer": "ai",
@@ -8333,11 +9607,97 @@
       "name": "UiCitationListProps",
       "kind": "type",
       "package": "@ai-design-system/react",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/react/src/index.tsx",
       "declaration": "packages/react/dist/ai/agent.d.ts",
       "signatures": [],
       "purpose": "UiCitationListProps"
+    },
+    {
+      "id": "react:UiCodeBlock",
+      "framework": "react",
+      "name": "UiCodeBlock",
+      "kind": "component",
+      "package": "@ai-design-system/react",
+      "version": "1.1.0",
+      "source": "packages/react/src/ai/agent.tsx",
+      "declaration": "packages/react/dist/ai/agent.d.ts",
+      "layer": "ai",
+      "importPath": "@ai-design-system/react/ai",
+      "purpose": "代码与产物展示卡，支持语言标牌、行号、复制与长代码折叠",
+      "keywords": [
+        "agent",
+        "code",
+        "block",
+        "artifact",
+        "代码",
+        "片段",
+        "复制",
+        "折叠"
+      ],
+      "props": [
+        {
+          "name": "actions",
+          "required": false,
+          "type": "ReactNode"
+        },
+        {
+          "name": "code",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "collapsible",
+          "required": false,
+          "type": "boolean | undefined"
+        },
+        {
+          "name": "copyLabel",
+          "required": false,
+          "type": "string | undefined"
+        },
+        {
+          "name": "language",
+          "required": false,
+          "type": "string | undefined"
+        },
+        {
+          "name": "maxLines",
+          "required": false,
+          "type": "number | undefined"
+        },
+        {
+          "name": "showLineNumbers",
+          "required": false,
+          "type": "boolean | undefined"
+        },
+        {
+          "name": "title",
+          "required": false,
+          "type": "string | undefined"
+        }
+      ],
+      "events": [],
+      "slots": [],
+      "defaults": {},
+      "models": [],
+      "nativeProps": "React.ComponentPropsWithoutRef<'section'>; native attributes are accepted; see source for owned style/keyboard behavior. Ref forwarding only on UiButton, UiInput, UiTextarea, UiSurface and UiTable.",
+      "limits": [
+        "内置 UiCopyButton 复制代码与行号展示，超过 maxLines 自动收起。"
+      ],
+      "examples": []
+    },
+    {
+      "id": "react:UiCodeBlockProps",
+      "framework": "react",
+      "name": "UiCodeBlockProps",
+      "kind": "type",
+      "package": "@ai-design-system/react",
+      "version": "1.1.0",
+      "source": "packages/react/src/index.tsx",
+      "declaration": "packages/react/dist/ai/agent.d.ts",
+      "signatures": [],
+      "purpose": "UiCodeBlockProps"
     },
     {
       "id": "react:UiCombobox",
@@ -8345,7 +9705,7 @@
       "name": "UiCombobox",
       "kind": "component",
       "package": "@ai-design-system/react",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/react/src/navigation.tsx",
       "declaration": "packages/react/dist/navigation.d.ts",
       "layer": "core",
@@ -8445,11 +9805,79 @@
       "name": "UiComboboxProps",
       "kind": "type",
       "package": "@ai-design-system/react",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/react/src/index.tsx",
       "declaration": "packages/react/dist/navigation.d.ts",
       "signatures": [],
       "purpose": "UiComboboxProps"
+    },
+    {
+      "id": "react:UiCommand",
+      "framework": "react",
+      "name": "UiCommand",
+      "kind": "component",
+      "package": "@ai-design-system/react",
+      "version": "1.1.0",
+      "source": "packages/react/src/navigation.tsx",
+      "declaration": "packages/react/dist/navigation.d.ts",
+      "layer": "core",
+      "importPath": "@ai-design-system/react/core",
+      "purpose": "可搜索的命令列表",
+      "keywords": [
+        "command",
+        "命令",
+        "搜索"
+      ],
+      "props": [
+        {
+          "name": "defaultOpen",
+          "required": false,
+          "type": "boolean | undefined"
+        },
+        {
+          "name": "description",
+          "required": false,
+          "type": "string | undefined"
+        },
+        {
+          "name": "items",
+          "required": true,
+          "type": "readonly UiMenuItem[]"
+        },
+        {
+          "name": "onOpenChange",
+          "required": false,
+          "type": "((open: boolean) => void) | undefined"
+        },
+        {
+          "name": "onSelect",
+          "required": false,
+          "type": "((id: string) => void) | undefined"
+        },
+        {
+          "name": "open",
+          "required": false,
+          "type": "boolean | undefined"
+        },
+        {
+          "name": "title",
+          "required": false,
+          "type": "string | undefined"
+        },
+        {
+          "name": "trigger",
+          "required": false,
+          "type": "ReactNode"
+        }
+      ],
+      "events": [],
+      "slots": [],
+      "defaults": {},
+      "models": [],
+      "limits": [
+        "基于内部 UiDialog 包装的命令搜索浮层，zero external cmdk dependency。"
+      ],
+      "examples": []
     },
     {
       "id": "react:UiCommandDock",
@@ -8457,7 +9885,7 @@
       "name": "UiCommandDock",
       "kind": "component",
       "package": "@ai-design-system/react",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/react/src/showcase.tsx",
       "declaration": "packages/react/dist/showcase.d.ts",
       "layer": "effects",
@@ -8509,11 +9937,23 @@
       "name": "UiCommandDockProps",
       "kind": "type",
       "package": "@ai-design-system/react",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/react/src/index.tsx",
       "declaration": "packages/react/dist/showcase.d.ts",
       "signatures": [],
       "purpose": "UiCommandDockProps"
+    },
+    {
+      "id": "react:UiCommandProps",
+      "framework": "react",
+      "name": "UiCommandProps",
+      "kind": "type",
+      "package": "@ai-design-system/react",
+      "version": "1.1.0",
+      "source": "packages/react/src/index.tsx",
+      "declaration": "packages/react/dist/navigation.d.ts",
+      "signatures": [],
+      "purpose": "UiCommandProps"
     },
     {
       "id": "react:UiCopyButton",
@@ -8521,7 +9961,7 @@
       "name": "UiCopyButton",
       "kind": "component",
       "package": "@ai-design-system/react",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/react/src/feedback.tsx",
       "declaration": "packages/react/dist/feedback.d.ts",
       "layer": "core",
@@ -8573,7 +10013,7 @@
       "name": "UiCopyButtonProps",
       "kind": "type",
       "package": "@ai-design-system/react",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/react/src/index.tsx",
       "declaration": "packages/react/dist/feedback.d.ts",
       "signatures": [],
@@ -8585,7 +10025,7 @@
       "name": "UiCtaBand",
       "kind": "component",
       "package": "@ai-design-system/react",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/react/src/primitives.tsx",
       "declaration": "packages/react/dist/primitives.d.ts",
       "layer": "core",
@@ -8670,7 +10110,7 @@
       "name": "UiCtaBandProps",
       "kind": "type",
       "package": "@ai-design-system/react",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/react/src/index.tsx",
       "declaration": "packages/react/dist/primitives.d.ts",
       "signatures": [],
@@ -8682,7 +10122,7 @@
       "name": "UiDataTable",
       "kind": "component",
       "package": "@ai-design-system/react",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/react/src/data.tsx",
       "declaration": "packages/react/dist/data.d.ts",
       "layer": "core",
@@ -8842,7 +10282,7 @@
       "name": "UiDataTableProps",
       "kind": "type",
       "package": "@ai-design-system/react",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/react/src/index.tsx",
       "declaration": "packages/react/dist/data.d.ts",
       "signatures": [],
@@ -8854,7 +10294,7 @@
       "name": "UiDateRangePicker",
       "kind": "component",
       "package": "@ai-design-system/react",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/react/src/business.tsx",
       "declaration": "packages/react/dist/business.d.ts",
       "layer": "core",
@@ -8951,7 +10391,7 @@
       "name": "UiDateRangePickerProps",
       "kind": "type",
       "package": "@ai-design-system/react",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/react/src/index.tsx",
       "declaration": "packages/react/dist/business.d.ts",
       "signatures": [],
@@ -8963,7 +10403,7 @@
       "name": "UiDialog",
       "kind": "component",
       "package": "@ai-design-system/react",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/react/src/overlays.tsx",
       "declaration": "packages/react/dist/overlays.d.ts",
       "layer": "core",
@@ -9050,7 +10490,7 @@
       "name": "UiDialogProps",
       "kind": "type",
       "package": "@ai-design-system/react",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/react/src/index.tsx",
       "declaration": "packages/react/dist/overlays.d.ts",
       "signatures": [],
@@ -9062,7 +10502,7 @@
       "name": "UiDrawer",
       "kind": "component",
       "package": "@ai-design-system/react",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/react/src/overlays.tsx",
       "declaration": "packages/react/dist/overlays.d.ts",
       "layer": "core",
@@ -9147,7 +10587,7 @@
       "name": "UiDrawerProps",
       "kind": "type",
       "package": "@ai-design-system/react",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/react/src/index.tsx",
       "declaration": "packages/react/dist/overlays.d.ts",
       "signatures": [],
@@ -9159,7 +10599,7 @@
       "name": "UiDropdownMenu",
       "kind": "component",
       "package": "@ai-design-system/react",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/react/src/navigation.tsx",
       "declaration": "packages/react/dist/navigation.d.ts",
       "layer": "core",
@@ -9217,7 +10657,7 @@
       "name": "UiDropdownMenuProps",
       "kind": "type",
       "package": "@ai-design-system/react",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/react/src/index.tsx",
       "declaration": "packages/react/dist/navigation.d.ts",
       "signatures": [],
@@ -9229,7 +10669,7 @@
       "name": "UiEmptyState",
       "kind": "component",
       "package": "@ai-design-system/react",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/react/src/primitives.tsx",
       "declaration": "packages/react/dist/primitives.d.ts",
       "layer": "core",
@@ -9245,6 +10685,11 @@
           "name": "description",
           "required": true,
           "type": "string"
+        },
+        {
+          "name": "illustration",
+          "required": false,
+          "type": "EmptyIllustration | undefined"
         },
         {
           "name": "title",
@@ -9265,7 +10710,7 @@
       "name": "UiEmptyStateProps",
       "kind": "type",
       "package": "@ai-design-system/react",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/react/src/index.tsx",
       "declaration": "packages/react/dist/primitives.d.ts",
       "signatures": [],
@@ -9277,7 +10722,7 @@
       "name": "UiField",
       "kind": "component",
       "package": "@ai-design-system/react",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/react/src/forms.tsx",
       "declaration": "packages/react/dist/forms.d.ts",
       "layer": "core",
@@ -9339,7 +10784,7 @@
       "name": "UiFieldContext",
       "kind": "type",
       "package": "@ai-design-system/react",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/react/src/index.tsx",
       "declaration": "packages/react/dist/forms.d.ts",
       "signatures": [],
@@ -9351,11 +10796,107 @@
       "name": "UiFieldProps",
       "kind": "type",
       "package": "@ai-design-system/react",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/react/src/index.tsx",
       "declaration": "packages/react/dist/forms.d.ts",
       "signatures": [],
       "purpose": "UiFieldProps"
+    },
+    {
+      "id": "react:UiFilePicker",
+      "framework": "react",
+      "name": "UiFilePicker",
+      "kind": "component",
+      "package": "@ai-design-system/react",
+      "version": "1.1.0",
+      "source": "packages/react/src/inputs-extra.tsx",
+      "declaration": "packages/react/dist/inputs-extra.d.ts",
+      "layer": "core",
+      "importPath": "@ai-design-system/react/core",
+      "purpose": "选择、拖入和校验本地文件",
+      "keywords": [
+        "file",
+        "文件",
+        "上传",
+        "选择"
+      ],
+      "props": [
+        {
+          "name": "accept",
+          "required": false,
+          "type": "string | undefined"
+        },
+        {
+          "name": "className",
+          "required": false,
+          "type": "string | undefined"
+        },
+        {
+          "name": "defaultValue",
+          "required": false,
+          "type": "readonly File[] | undefined"
+        },
+        {
+          "name": "disabled",
+          "required": false,
+          "type": "boolean | undefined"
+        },
+        {
+          "name": "label",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "maxBytes",
+          "required": false,
+          "type": "number | undefined"
+        },
+        {
+          "name": "maxFiles",
+          "required": false,
+          "type": "number | undefined"
+        },
+        {
+          "name": "multiple",
+          "required": false,
+          "type": "boolean | undefined"
+        },
+        {
+          "name": "onReject",
+          "required": false,
+          "type": "((errors: string[]) => void) | undefined"
+        },
+        {
+          "name": "onValueChange",
+          "required": false,
+          "type": "((files: File[]) => void) | undefined"
+        },
+        {
+          "name": "value",
+          "required": false,
+          "type": "readonly File[] | undefined"
+        }
+      ],
+      "events": [],
+      "slots": [],
+      "defaults": {},
+      "models": [],
+      "limits": [
+        "浏览器本地 File 批检验（类型/体积/数量），失败批次保留先前选择且不自动上传。"
+      ],
+      "examples": []
+    },
+    {
+      "id": "react:UiFilePickerProps",
+      "framework": "react",
+      "name": "UiFilePickerProps",
+      "kind": "type",
+      "package": "@ai-design-system/react",
+      "version": "1.1.0",
+      "source": "packages/react/src/index.tsx",
+      "declaration": "packages/react/dist/inputs-extra.d.ts",
+      "signatures": [],
+      "purpose": "UiFilePickerProps"
     },
     {
       "id": "react:UiFilterBar",
@@ -9363,7 +10904,7 @@
       "name": "UiFilterBar",
       "kind": "component",
       "package": "@ai-design-system/react",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/react/src/business.tsx",
       "declaration": "packages/react/dist/business.d.ts",
       "layer": "core",
@@ -9471,7 +11012,7 @@
       "name": "UiFilterBarProps",
       "kind": "type",
       "package": "@ai-design-system/react",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/react/src/index.tsx",
       "declaration": "packages/react/dist/business.d.ts",
       "signatures": [],
@@ -9483,7 +11024,7 @@
       "name": "UiGlowBorder",
       "kind": "component",
       "package": "@ai-design-system/react",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/react/src/effects.tsx",
       "declaration": "packages/react/dist/effects.d.ts",
       "layer": "effects",
@@ -9528,7 +11069,7 @@
       "name": "UiGlowBorderProps",
       "kind": "type",
       "package": "@ai-design-system/react",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/react/src/index.tsx",
       "declaration": "packages/react/dist/effects.d.ts",
       "signatures": [],
@@ -9540,7 +11081,7 @@
       "name": "UiInput",
       "kind": "component",
       "package": "@ai-design-system/react",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/react/src/forms.tsx",
       "declaration": "packages/react/dist/forms.d.ts",
       "layer": "core",
@@ -9592,11 +11133,107 @@
       "name": "UiInputProps",
       "kind": "type",
       "package": "@ai-design-system/react",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/react/src/index.tsx",
       "declaration": "packages/react/dist/forms.d.ts",
       "signatures": [],
       "purpose": "UiInputProps"
+    },
+    {
+      "id": "react:UiKeyValueEditor",
+      "framework": "react",
+      "name": "UiKeyValueEditor",
+      "kind": "component",
+      "package": "@ai-design-system/react",
+      "version": "1.1.0",
+      "source": "packages/react/src/business.tsx",
+      "declaration": "packages/react/dist/business.d.ts",
+      "layer": "core",
+      "importPath": "@ai-design-system/react/core",
+      "purpose": "运行时环境变量/Header 键值对编辑列表，支持脱敏掩码与重复键检测",
+      "keywords": [
+        "key",
+        "value",
+        "env",
+        "header",
+        "config",
+        "键值对",
+        "配置",
+        "环境变量"
+      ],
+      "props": [
+        {
+          "name": "addLabel",
+          "required": false,
+          "type": "string | undefined"
+        },
+        {
+          "name": "className",
+          "required": false,
+          "type": "string | undefined"
+        },
+        {
+          "name": "defaultValue",
+          "required": false,
+          "type": "readonly KeyValueEntry[] | undefined"
+        },
+        {
+          "name": "keyPlaceholder",
+          "required": false,
+          "type": "string | undefined"
+        },
+        {
+          "name": "label",
+          "required": false,
+          "type": "string | undefined"
+        },
+        {
+          "name": "maxItems",
+          "required": false,
+          "type": "number | undefined"
+        },
+        {
+          "name": "onValueChange",
+          "required": false,
+          "type": "((entries: KeyValueEntry[]) => void) | undefined"
+        },
+        {
+          "name": "readonly",
+          "required": false,
+          "type": "boolean | undefined"
+        },
+        {
+          "name": "value",
+          "required": false,
+          "type": "readonly KeyValueEntry[] | undefined"
+        },
+        {
+          "name": "valuePlaceholder",
+          "required": false,
+          "type": "string | undefined"
+        }
+      ],
+      "events": [],
+      "slots": [],
+      "defaults": {},
+      "models": [],
+      "nativeProps": "React.ComponentPropsWithoutRef<'section'>; native attributes are accepted; see source for owned style/keyboard behavior. Ref forwarding only on UiButton, UiInput, UiTextarea, UiSurface and UiTable.",
+      "limits": [
+        "受控/非受控键值对列表编辑，自动检查重复键名。"
+      ],
+      "examples": []
+    },
+    {
+      "id": "react:UiKeyValueEditorProps",
+      "framework": "react",
+      "name": "UiKeyValueEditorProps",
+      "kind": "type",
+      "package": "@ai-design-system/react",
+      "version": "1.1.0",
+      "source": "packages/react/src/index.tsx",
+      "declaration": "packages/react/dist/business.d.ts",
+      "signatures": [],
+      "purpose": "UiKeyValueEditorProps"
     },
     {
       "id": "react:UiMenuItem",
@@ -9604,11 +11241,108 @@
       "name": "UiMenuItem",
       "kind": "type",
       "package": "@ai-design-system/react",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/react/src/index.tsx",
       "declaration": "packages/react/dist/navigation.d.ts",
       "signatures": [],
       "purpose": "UiMenuItem"
+    },
+    {
+      "id": "react:UiMessageFeedback",
+      "framework": "react",
+      "name": "UiMessageFeedback",
+      "kind": "component",
+      "package": "@ai-design-system/react",
+      "version": "1.1.0",
+      "source": "packages/react/src/ai/agent.tsx",
+      "declaration": "packages/react/dist/ai/agent.d.ts",
+      "layer": "ai",
+      "importPath": "@ai-design-system/react/ai",
+      "purpose": "问答式 AI 回答评价、差评原因标签、重新生成与推荐追问芯片",
+      "keywords": [
+        "agent",
+        "feedback",
+        "thumbs",
+        "up",
+        "down",
+        "点赞",
+        "点踩",
+        "追问",
+        "重新生成"
+      ],
+      "props": [
+        {
+          "name": "defaultValue",
+          "required": false,
+          "type": "\"up\" | \"down\" | null | undefined"
+        },
+        {
+          "name": "followUps",
+          "required": false,
+          "type": "readonly string[] | undefined"
+        },
+        {
+          "name": "label",
+          "required": false,
+          "type": "string | undefined"
+        },
+        {
+          "name": "onFollowUp",
+          "required": false,
+          "type": "((text: string) => void) | undefined"
+        },
+        {
+          "name": "onReason",
+          "required": false,
+          "type": "((value: string) => void) | undefined"
+        },
+        {
+          "name": "onRegenerate",
+          "required": false,
+          "type": "(() => void) | undefined"
+        },
+        {
+          "name": "onValueChange",
+          "required": false,
+          "type": "((value: \"up\" | \"down\" | null) => void) | undefined"
+        },
+        {
+          "name": "reasons",
+          "required": false,
+          "type": "readonly string[] | undefined"
+        },
+        {
+          "name": "showRegenerate",
+          "required": false,
+          "type": "boolean | undefined"
+        },
+        {
+          "name": "value",
+          "required": false,
+          "type": "\"up\" | \"down\" | null | undefined"
+        }
+      ],
+      "events": [],
+      "slots": [],
+      "defaults": {},
+      "models": [],
+      "nativeProps": "React.ComponentPropsWithoutRef<'div'>; native attributes are accepted; see source for owned style/keyboard behavior. Ref forwarding only on UiButton, UiInput, UiTextarea, UiSurface and UiTable.",
+      "limits": [
+        "支持受控/非受控投票、差评原因芯片、重新生成与追问建议回传。"
+      ],
+      "examples": []
+    },
+    {
+      "id": "react:UiMessageFeedbackProps",
+      "framework": "react",
+      "name": "UiMessageFeedbackProps",
+      "kind": "type",
+      "package": "@ai-design-system/react",
+      "version": "1.1.0",
+      "source": "packages/react/src/index.tsx",
+      "declaration": "packages/react/dist/ai/agent.d.ts",
+      "signatures": [],
+      "purpose": "UiMessageFeedbackProps"
     },
     {
       "id": "react:UiMetadataList",
@@ -9616,7 +11350,7 @@
       "name": "UiMetadataList",
       "kind": "component",
       "package": "@ai-design-system/react",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/react/src/primitives.tsx",
       "declaration": "packages/react/dist/primitives.d.ts",
       "layer": "core",
@@ -9668,7 +11402,7 @@
       "name": "UiMetadataListProps",
       "kind": "type",
       "package": "@ai-design-system/react",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/react/src/index.tsx",
       "declaration": "packages/react/dist/primitives.d.ts",
       "signatures": [],
@@ -9680,7 +11414,7 @@
       "name": "UiNumberInput",
       "kind": "component",
       "package": "@ai-design-system/react",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/react/src/forms.tsx",
       "declaration": "packages/react/dist/forms.d.ts",
       "layer": "core",
@@ -9799,7 +11533,7 @@
       "name": "UiNumberInputProps",
       "kind": "type",
       "package": "@ai-design-system/react",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/react/src/index.tsx",
       "declaration": "packages/react/dist/forms.d.ts",
       "signatures": [],
@@ -9811,7 +11545,7 @@
       "name": "UiOption",
       "kind": "type",
       "package": "@ai-design-system/react",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/react/src/index.tsx",
       "declaration": "packages/react/dist/forms.d.ts",
       "signatures": [],
@@ -9823,7 +11557,7 @@
       "name": "UiPagination",
       "kind": "component",
       "package": "@ai-design-system/react",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/react/src/data.tsx",
       "declaration": "packages/react/dist/data.d.ts",
       "layer": "core",
@@ -9898,7 +11632,7 @@
       "name": "UiPaginationProps",
       "kind": "type",
       "package": "@ai-design-system/react",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/react/src/index.tsx",
       "declaration": "packages/react/dist/data.d.ts",
       "signatures": [],
@@ -9910,7 +11644,7 @@
       "name": "UiPanel",
       "kind": "component",
       "package": "@ai-design-system/react",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/react/src/primitives.tsx",
       "declaration": "packages/react/dist/primitives.d.ts",
       "layer": "core",
@@ -9958,7 +11692,7 @@
       "name": "UiPanelProps",
       "kind": "type",
       "package": "@ai-design-system/react",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/react/src/index.tsx",
       "declaration": "packages/react/dist/primitives.d.ts",
       "signatures": [],
@@ -9970,7 +11704,7 @@
       "name": "UiPopconfirm",
       "kind": "component",
       "package": "@ai-design-system/react",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/react/src/overlays.tsx",
       "declaration": "packages/react/dist/overlays.d.ts",
       "layer": "core",
@@ -10093,7 +11827,7 @@
       "name": "UiPopconfirmProps",
       "kind": "type",
       "package": "@ai-design-system/react",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/react/src/index.tsx",
       "declaration": "packages/react/dist/overlays.d.ts",
       "signatures": [],
@@ -10105,7 +11839,7 @@
       "name": "UiPopover",
       "kind": "component",
       "package": "@ai-design-system/react",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/react/src/overlays.tsx",
       "declaration": "packages/react/dist/overlays.d.ts",
       "layer": "core",
@@ -10176,7 +11910,7 @@
       "name": "UiPopoverProps",
       "kind": "type",
       "package": "@ai-design-system/react",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/react/src/index.tsx",
       "declaration": "packages/react/dist/overlays.d.ts",
       "signatures": [],
@@ -10188,7 +11922,7 @@
       "name": "UiProgress",
       "kind": "component",
       "package": "@ai-design-system/react",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/react/src/feedback.tsx",
       "declaration": "packages/react/dist/feedback.d.ts",
       "layer": "core",
@@ -10235,7 +11969,7 @@
       "name": "UiProgressProps",
       "kind": "type",
       "package": "@ai-design-system/react",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/react/src/index.tsx",
       "declaration": "packages/react/dist/feedback.d.ts",
       "signatures": [],
@@ -10247,7 +11981,7 @@
       "name": "UiRadioGroup",
       "kind": "component",
       "package": "@ai-design-system/react",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/react/src/forms.tsx",
       "declaration": "packages/react/dist/forms.d.ts",
       "layer": "core",
@@ -10332,7 +12066,7 @@
       "name": "UiRadioGroupProps",
       "kind": "type",
       "package": "@ai-design-system/react",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/react/src/index.tsx",
       "declaration": "packages/react/dist/forms.d.ts",
       "signatures": [],
@@ -10344,7 +12078,7 @@
       "name": "UiSelect",
       "kind": "component",
       "package": "@ai-design-system/react",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/react/src/forms.tsx",
       "declaration": "packages/react/dist/forms.d.ts",
       "layer": "core",
@@ -10408,7 +12142,7 @@
       "name": "UiSelectProps",
       "kind": "type",
       "package": "@ai-design-system/react",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/react/src/index.tsx",
       "declaration": "packages/react/dist/forms.d.ts",
       "signatures": [],
@@ -10420,7 +12154,7 @@
       "name": "UiSeparator",
       "kind": "component",
       "package": "@ai-design-system/react",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/react/src/feedback.tsx",
       "declaration": "packages/react/dist/feedback.d.ts",
       "layer": "core",
@@ -10450,7 +12184,7 @@
       "name": "UiSeparatorProps",
       "kind": "type",
       "package": "@ai-design-system/react",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/react/src/index.tsx",
       "declaration": "packages/react/dist/feedback.d.ts",
       "signatures": [],
@@ -10462,7 +12196,7 @@
       "name": "UiSettingsSection",
       "kind": "component",
       "package": "@ai-design-system/react",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/react/src/forms.tsx",
       "declaration": "packages/react/dist/forms.d.ts",
       "layer": "core",
@@ -10513,7 +12247,7 @@
       "name": "UiSettingsSectionProps",
       "kind": "type",
       "package": "@ai-design-system/react",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/react/src/index.tsx",
       "declaration": "packages/react/dist/forms.d.ts",
       "signatures": [],
@@ -10525,7 +12259,7 @@
       "name": "UiSignalOrbit",
       "kind": "component",
       "package": "@ai-design-system/react",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/react/src/showcase.tsx",
       "declaration": "packages/react/dist/showcase.d.ts",
       "layer": "effects",
@@ -10589,7 +12323,7 @@
       "name": "UiSignalOrbitProps",
       "kind": "type",
       "package": "@ai-design-system/react",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/react/src/index.tsx",
       "declaration": "packages/react/dist/showcase.d.ts",
       "signatures": [],
@@ -10601,7 +12335,7 @@
       "name": "UiSiteFooter",
       "kind": "component",
       "package": "@ai-design-system/react",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/react/src/primitives.tsx",
       "declaration": "packages/react/dist/primitives.d.ts",
       "layer": "core",
@@ -10691,7 +12425,7 @@
       "name": "UiSiteFooterProps",
       "kind": "type",
       "package": "@ai-design-system/react",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/react/src/index.tsx",
       "declaration": "packages/react/dist/primitives.d.ts",
       "signatures": [],
@@ -10703,7 +12437,7 @@
       "name": "UiSkeleton",
       "kind": "component",
       "package": "@ai-design-system/react",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/react/src/feedback.tsx",
       "declaration": "packages/react/dist/feedback.d.ts",
       "layer": "core",
@@ -10742,11 +12476,87 @@
       "name": "UiSkeletonProps",
       "kind": "type",
       "package": "@ai-design-system/react",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/react/src/index.tsx",
       "declaration": "packages/react/dist/feedback.d.ts",
       "signatures": [],
       "purpose": "UiSkeletonProps"
+    },
+    {
+      "id": "react:UiSlashCommandMenu",
+      "framework": "react",
+      "name": "UiSlashCommandMenu",
+      "kind": "component",
+      "package": "@ai-design-system/react",
+      "version": "1.1.0",
+      "source": "packages/react/src/ai/agent.tsx",
+      "declaration": "packages/react/dist/ai/agent.d.ts",
+      "layer": "ai",
+      "importPath": "@ai-design-system/react/ai",
+      "purpose": "斜杠指令与 @ 上下文提及浮层菜单，支持分组筛选与键盘选择",
+      "keywords": [
+        "agent",
+        "slash",
+        "command",
+        "mention",
+        "斜杠",
+        "指令",
+        "提及",
+        "上下文"
+      ],
+      "props": [
+        {
+          "name": "items",
+          "required": true,
+          "type": "readonly SlashCommandItem[]"
+        },
+        {
+          "name": "label",
+          "required": false,
+          "type": "string | undefined"
+        },
+        {
+          "name": "onClose",
+          "required": false,
+          "type": "(() => void) | undefined"
+        },
+        {
+          "name": "onSelect",
+          "required": false,
+          "type": "((id: string) => void) | undefined"
+        },
+        {
+          "name": "open",
+          "required": false,
+          "type": "boolean | undefined"
+        },
+        {
+          "name": "query",
+          "required": false,
+          "type": "string | undefined"
+        }
+      ],
+      "events": [],
+      "slots": [],
+      "defaults": {},
+      "models": [],
+      "nativeProps": "React.ComponentPropsWithoutRef<'div'>; native attributes are accepted; see source for owned style/keyboard behavior. Ref forwarding only on UiButton, UiInput, UiTextarea, UiSurface and UiTable.",
+      "limits": [
+        "受控列表选择，支持分组显示、关键字过滤及上下键/Enter/Escape 交互。"
+      ],
+      "examples": []
+    },
+    {
+      "id": "react:UiSlashCommandMenuProps",
+      "framework": "react",
+      "name": "UiSlashCommandMenuProps",
+      "kind": "type",
+      "package": "@ai-design-system/react",
+      "version": "1.1.0",
+      "source": "packages/react/src/index.tsx",
+      "declaration": "packages/react/dist/ai/agent.d.ts",
+      "signatures": [],
+      "purpose": "UiSlashCommandMenuProps"
     },
     {
       "id": "react:UiStatCard",
@@ -10754,7 +12564,7 @@
       "name": "UiStatCard",
       "kind": "component",
       "package": "@ai-design-system/react",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/react/src/business.tsx",
       "declaration": "packages/react/dist/business.d.ts",
       "layer": "core",
@@ -10846,7 +12656,7 @@
       "name": "UiStatCardProps",
       "kind": "type",
       "package": "@ai-design-system/react",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/react/src/index.tsx",
       "declaration": "packages/react/dist/business.d.ts",
       "signatures": [],
@@ -10858,7 +12668,7 @@
       "name": "UiSurface",
       "kind": "component",
       "package": "@ai-design-system/react",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/react/src/primitives.tsx",
       "declaration": "packages/react/dist/primitives.d.ts",
       "layer": "core",
@@ -10905,7 +12715,7 @@
       "name": "UiSurfaceProps",
       "kind": "type",
       "package": "@ai-design-system/react",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/react/src/index.tsx",
       "declaration": "packages/react/dist/primitives.d.ts",
       "signatures": [],
@@ -10917,7 +12727,7 @@
       "name": "UiSwitch",
       "kind": "component",
       "package": "@ai-design-system/react",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/react/src/forms.tsx",
       "declaration": "packages/react/dist/forms.d.ts",
       "layer": "core",
@@ -10980,7 +12790,7 @@
       "name": "UiSwitchProps",
       "kind": "type",
       "package": "@ai-design-system/react",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/react/src/index.tsx",
       "declaration": "packages/react/dist/forms.d.ts",
       "signatures": [],
@@ -10992,7 +12802,7 @@
       "name": "UiTabItem",
       "kind": "type",
       "package": "@ai-design-system/react",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/react/src/index.tsx",
       "declaration": "packages/react/dist/overlays.d.ts",
       "signatures": [],
@@ -11004,7 +12814,7 @@
       "name": "UiTable",
       "kind": "component",
       "package": "@ai-design-system/react",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/react/src/data.tsx",
       "declaration": "packages/react/dist/data.d.ts",
       "layer": "core",
@@ -11038,7 +12848,7 @@
       "name": "UiTableProps",
       "kind": "type",
       "package": "@ai-design-system/react",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/react/src/index.tsx",
       "declaration": "packages/react/dist/data.d.ts",
       "signatures": [],
@@ -11050,7 +12860,7 @@
       "name": "UiTabs",
       "kind": "component",
       "package": "@ai-design-system/react",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/react/src/overlays.tsx",
       "declaration": "packages/react/dist/overlays.d.ts",
       "layer": "core",
@@ -11128,11 +12938,96 @@
       "name": "UiTabsProps",
       "kind": "type",
       "package": "@ai-design-system/react",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/react/src/index.tsx",
       "declaration": "packages/react/dist/overlays.d.ts",
       "signatures": [],
       "purpose": "UiTabsProps"
+    },
+    {
+      "id": "react:UiTagsInput",
+      "framework": "react",
+      "name": "UiTagsInput",
+      "kind": "component",
+      "package": "@ai-design-system/react",
+      "version": "1.1.0",
+      "source": "packages/react/src/inputs-extra.tsx",
+      "declaration": "packages/react/dist/inputs-extra.d.ts",
+      "layer": "core",
+      "importPath": "@ai-design-system/react/core",
+      "purpose": "可添加、去重和删除的标签输入",
+      "keywords": [
+        "tags",
+        "标签",
+        "输入"
+      ],
+      "props": [
+        {
+          "name": "className",
+          "required": false,
+          "type": "string | undefined"
+        },
+        {
+          "name": "defaultValue",
+          "required": false,
+          "type": "readonly string[] | undefined"
+        },
+        {
+          "name": "disabled",
+          "required": false,
+          "type": "boolean | undefined"
+        },
+        {
+          "name": "label",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "max",
+          "required": false,
+          "type": "number | undefined"
+        },
+        {
+          "name": "name",
+          "required": false,
+          "type": "string | undefined"
+        },
+        {
+          "name": "onValueChange",
+          "required": false,
+          "type": "((tags: string[]) => void) | undefined"
+        },
+        {
+          "name": "placeholder",
+          "required": false,
+          "type": "string | undefined"
+        },
+        {
+          "name": "value",
+          "required": false,
+          "type": "readonly string[] | undefined"
+        }
+      ],
+      "events": [],
+      "slots": [],
+      "defaults": {},
+      "models": [],
+      "limits": [
+        "原生键盘 Enter/逗号/粘贴录入与 Backspace 退格删除，带去重与 max 上限检查。"
+      ],
+      "examples": []
+    },
+    {
+      "id": "react:UiTagsInputProps",
+      "framework": "react",
+      "name": "UiTagsInputProps",
+      "kind": "type",
+      "package": "@ai-design-system/react",
+      "version": "1.1.0",
+      "source": "packages/react/src/index.tsx",
+      "declaration": "packages/react/dist/inputs-extra.d.ts",
+      "signatures": [],
+      "purpose": "UiTagsInputProps"
     },
     {
       "id": "react:UiTaskLog",
@@ -11140,7 +13035,7 @@
       "name": "UiTaskLog",
       "kind": "component",
       "package": "@ai-design-system/react",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/react/src/task-log.tsx",
       "declaration": "packages/react/dist/task-log.d.ts",
       "layer": "ai",
@@ -11248,7 +13143,7 @@
       "name": "UiTaskLogProps",
       "kind": "type",
       "package": "@ai-design-system/react",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/react/src/index.tsx",
       "declaration": "packages/react/dist/task-log.d.ts",
       "signatures": [],
@@ -11260,7 +13155,7 @@
       "name": "UiTerminal",
       "kind": "component",
       "package": "@ai-design-system/react",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/react/src/showcase.tsx",
       "declaration": "packages/react/dist/showcase.d.ts",
       "layer": "effects",
@@ -11303,7 +13198,7 @@
       "name": "UiTerminalProps",
       "kind": "type",
       "package": "@ai-design-system/react",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/react/src/index.tsx",
       "declaration": "packages/react/dist/showcase.d.ts",
       "signatures": [],
@@ -11315,7 +13210,7 @@
       "name": "UiTextarea",
       "kind": "component",
       "package": "@ai-design-system/react",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/react/src/forms.tsx",
       "declaration": "packages/react/dist/forms.d.ts",
       "layer": "core",
@@ -11367,7 +13262,7 @@
       "name": "UiTextareaProps",
       "kind": "type",
       "package": "@ai-design-system/react",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/react/src/index.tsx",
       "declaration": "packages/react/dist/forms.d.ts",
       "signatures": [],
@@ -11379,7 +13274,7 @@
       "name": "UiTheme",
       "kind": "component",
       "package": "@ai-design-system/react",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/react/src/primitives.tsx",
       "declaration": "packages/react/dist/primitives.d.ts",
       "layer": "core",
@@ -11424,7 +13319,7 @@
       "name": "UiThemeOptions",
       "kind": "type",
       "package": "@ai-design-system/react",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/react/src/index.tsx",
       "declaration": "packages/react/dist/primitives.d.ts",
       "signatures": [],
@@ -11436,7 +13331,7 @@
       "name": "UiThinkingBlock",
       "kind": "component",
       "package": "@ai-design-system/react",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/react/src/ai/agent.tsx",
       "declaration": "packages/react/dist/ai/agent.d.ts",
       "layer": "ai",
@@ -11493,7 +13388,7 @@
       "name": "UiThinkingBlockProps",
       "kind": "type",
       "package": "@ai-design-system/react",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/react/src/index.tsx",
       "declaration": "packages/react/dist/ai/agent.d.ts",
       "signatures": [],
@@ -11505,7 +13400,7 @@
       "name": "UiTimeline",
       "kind": "component",
       "package": "@ai-design-system/react",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/react/src/showcase.tsx",
       "declaration": "packages/react/dist/showcase.d.ts",
       "layer": "effects",
@@ -11548,7 +13443,7 @@
       "name": "UiTimelineProps",
       "kind": "type",
       "package": "@ai-design-system/react",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/react/src/index.tsx",
       "declaration": "packages/react/dist/showcase.d.ts",
       "signatures": [],
@@ -11560,7 +13455,7 @@
       "name": "UiToastProvider",
       "kind": "component",
       "package": "@ai-design-system/react",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/react/src/feedback.tsx",
       "declaration": "packages/react/dist/feedback.d.ts",
       "layer": "core",
@@ -11604,7 +13499,7 @@
       "name": "UiToastProviderProps",
       "kind": "type",
       "package": "@ai-design-system/react",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/react/src/index.tsx",
       "declaration": "packages/react/dist/feedback.d.ts",
       "signatures": [],
@@ -11616,7 +13511,7 @@
       "name": "UiToolActivity",
       "kind": "component",
       "package": "@ai-design-system/react",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/react/src/ai.tsx",
       "declaration": "packages/react/dist/ai.d.ts",
       "layer": "ai",
@@ -11681,7 +13576,7 @@
         {
           "name": "status",
           "required": true,
-          "type": "\"error\" | \"success\" | \"running\" | \"paused\" | \"unknown\" | \"cancelled\" | \"approval\""
+          "type": "\"error\" | \"success\" | \"cancelled\" | \"running\" | \"paused\" | \"unknown\" | \"approval\""
         },
         {
           "name": "title",
@@ -11704,7 +13599,7 @@
       "name": "UiToolActivityProps",
       "kind": "type",
       "package": "@ai-design-system/react",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/react/src/index.tsx",
       "declaration": "packages/react/dist/ai.d.ts",
       "signatures": [],
@@ -11716,7 +13611,7 @@
       "name": "UiTooltip",
       "kind": "component",
       "package": "@ai-design-system/react",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/react/src/overlays.tsx",
       "declaration": "packages/react/dist/overlays.d.ts",
       "layer": "core",
@@ -11761,7 +13656,7 @@
       "name": "UiTooltipProps",
       "kind": "type",
       "package": "@ai-design-system/react",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/react/src/index.tsx",
       "declaration": "packages/react/dist/overlays.d.ts",
       "signatures": [],
@@ -11773,7 +13668,7 @@
       "name": "useToast",
       "kind": "utility",
       "package": "@ai-design-system/react",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/react/src/index.tsx",
       "declaration": "packages/react/dist/feedback.d.ts",
       "signatures": [
@@ -11787,7 +13682,7 @@
       "name": "useUiPortalThemeProps",
       "kind": "utility",
       "package": "@ai-design-system/react",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/react/src/index.tsx",
       "declaration": "packages/react/dist/primitives.d.ts",
       "signatures": [
@@ -11801,7 +13696,7 @@
       "name": "useUiThemeAttributes",
       "kind": "utility",
       "package": "@ai-design-system/react",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "packages/react/src/index.tsx",
       "declaration": "packages/react/dist/primitives.d.ts",
       "signatures": [

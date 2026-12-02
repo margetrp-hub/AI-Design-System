@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
-import { resolveTokens, getNativeTokens } from '../packages/tokens/runtime.js'
+import { resolveTokens, getNativeTokens, getChartPalette } from '../packages/tokens/runtime.js'
 import { definitions } from '../packages/tokens/definitions.js'
 function luminance(hex) {const c=hex.slice(1).match(/../g).map(v=>parseInt(v,16)/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4);return c[0]*.2126+c[1]*.7152+c[2]*.0722}
 function contrast(a,b) {const [light,dark]=[luminance(a),luminance(b)].sort((a,b)=>b-a);return (light+.05)/(dark+.05)}
@@ -68,7 +68,7 @@ test('html.ui-theme preserves root rem while applying body and scoped font-size'
   assert.match(css,/\.ui-theme:not\(:root\),\s*:where\(:root\.ui-theme\) body\s*\{\s*font-size:calc\(var\(--ui-font-base\)\*var\(--ui-font-scale\)\);\s*\}/)
 })
 
-test('v1.0.0 style modularity, Tier-1 per-language stylesheets, business/Agent/bottom-nav styles and shaders exist', async () => {
+test('v1.1.0 style modularity, Tier-1 per-language stylesheets, chart palette, v1.1 Agent/business/empty styles exist', async () => {
   const coreCss = readFileSync(new URL('../packages/styles/core.css', import.meta.url), 'utf8')
   const aiCss = readFileSync(new URL('../packages/styles/ai.css', import.meta.url), 'utf8')
   const effectsCss = readFileSync(new URL('../packages/styles/effects.css', import.meta.url), 'utf8')
@@ -82,15 +82,28 @@ test('v1.0.0 style modularity, Tier-1 per-language stylesheets, business/Agent/b
   assert.match(coreCss, /\.ui-filter-bar\s*\{/)
   assert.match(coreCss, /\.ui-date-range\s*\{/)
   assert.match(coreCss, /\.ui-bottom-nav\s*\{/)
+  assert.match(coreCss, /\.ui-chart-card\s*\{/)
+  assert.match(coreCss, /\.ui-kv-editor\s*\{/)
+  assert.match(coreCss, /\.ui-bulk-bar\s*\{/)
+  assert.match(coreCss, /\.ui-empty-illustration\s*\{/)
   assert.match(aiCss, /\.ui-agent-shell\s*\{/)
   assert.match(aiCss, /\.ui-chat-message\s*\{/)
   assert.match(aiCss, /\.ui-thinking-block\s*\{/)
   assert.match(aiCss, /\.ui-approval-card\s*\{/)
   assert.match(aiCss, /\.ui-citation-list\s*\{/)
+  assert.match(aiCss, /\.ui-code-block\s*\{/)
+  assert.match(aiCss, /\.ui-slash-menu\s*\{/)
+  assert.match(aiCss, /\.ui-agent-plan\s*\{/)
+  assert.match(aiCss, /\.ui-msg-feedback\s*\{/)
   for (const lang of ['base', 'geist', 'astryx', 'carbon', 'atelier', 'glass']) {
     const langCss = readFileSync(new URL(`../packages/styles/languages/${lang}.css`, import.meta.url), 'utf8')
     assert.ok(langCss.length > 100, `Expected non-empty languages/${lang}.css`)
   }
+  const lightChart = getChartPalette({ design: 'geist', mode: 'light' })
+  const darkChart = getChartPalette({ design: 'geist', mode: 'dark' })
+  assert.equal(lightChart.series.length, 6)
+  assert.equal(darkChart.series.length, 6)
+  assert.notEqual(lightChart.tooltipBg, darkChart.tooltipBg)
   assert.match(effectsCss, /\.ui-backdrop\[data-kind="fluid"\]/)
   assert.match(effectsCss, /\.ui-backdrop\[data-kind="fluted-glass"\]/)
   assert.equal(typeof shaders.fluid, 'string')

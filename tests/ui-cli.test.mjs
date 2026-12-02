@@ -47,14 +47,14 @@ test("ui prompt exits with code 3 when component is unavailable for target frame
   assert.ok(data.related.includes("vue:UiLayout"));
 });
 
-test("ui doctor reports 137 components and v1.0.0 keywords cover Agent UI, bottom-nav, business controls and sync", () => {
+test("ui doctor reports 157 components and v1.1.0 keywords cover advanced Agent UI, business tools, parity and sync", () => {
   const doc = runUi(["doctor"]);
   assert.equal(doc.status, 0, doc.stderr);
   const doctorData = JSON.parse(doc.stdout);
   assert.equal(doctorData.state, "ready");
-  assert.equal(doctorData.components, 137);
-  assert.equal(doctorData.packages.vue.version, "1.0.0");
-  assert.equal(doctorData.packages.react.version, "1.0.0");
+  assert.equal(doctorData.components, 157);
+  assert.equal(doctorData.packages.vue.version, "1.1.0");
+  assert.equal(doctorData.packages.react.version, "1.1.0");
 
   const pop = runUi(["find", "--framework", "react", "popconfirm"]);
   assert.equal(pop.status, 0, pop.stderr);
@@ -75,6 +75,18 @@ test("ui doctor reports 137 components and v1.0.0 keywords cover Agent UI, botto
   const nav = runUi(["find", "--framework", "vue", "bottom"]);
   assert.equal(nav.status, 0, nav.stderr);
   assert.ok(JSON.parse(nav.stdout).items.some((i) => i.id === "vue:UiBottomNav"));
+
+  const code = runUi(["find", "--framework", "react", "code"]);
+  assert.equal(code.status, 0, code.stderr);
+  assert.ok(JSON.parse(code.stdout).items.some((i) => i.id === "react:UiCodeBlock"));
+
+  const chart = runUi(["find", "--framework", "vue", "chart"]);
+  assert.equal(chart.status, 0, chart.stderr);
+  assert.ok(JSON.parse(chart.stdout).items.some((i) => i.id === "vue:UiChartCard"));
+
+  const cmd = runUi(["find", "--framework", "react", "command"]);
+  assert.equal(cmd.status, 0, cmd.stderr);
+  assert.ok(JSON.parse(cmd.stdout).items.some((i) => i.id === "react:UiCommand"));
 
   const shader = runUi(["find", "--framework", "react", "fluted-glass"]);
   assert.equal(shader.status, 0, shader.stderr);
@@ -104,13 +116,16 @@ test("ui doctor reports 137 components and v1.0.0 keywords cover Agent UI, botto
   const briefAi = runUi(["brief", "--framework", "react", "--page", "ai"]);
   assert.equal(briefAi.status, 0, briefAi.stderr);
   const briefAiData = JSON.parse(briefAi.stdout);
+  assert.equal(briefAiData.design, "geist");
   assert.ok(briefAiData.components.some((c) => c.name === "UiAgentShell"));
+  assert.ok(briefAiData.components.some((c) => c.name === "UiAgentPlanBar"));
+  assert.ok(briefAiData.components.some((c) => c.name === "UiCodeBlock"));
   assert.ok(briefAiData.components.some((c) => c.name === "UiApprovalCard"));
   assert.ok(briefAiData.components.some((c) => c.name === "UiCitationList"));
 
   const briefRaw = runUi(["brief", "--framework", "vue", "--page", "admin", "--design", "geist", "--raw"]);
   assert.equal(briefRaw.status, 0, briefRaw.stderr);
-  assert.match(briefRaw.stdout, /# DESIGN\.md · ADMIN 设计简报（vue · geist · v1\.0\.0）/);
+  assert.match(briefRaw.stdout, /# DESIGN\.md · ADMIN 设计简报（vue · geist · v1\.1\.0）/);
   assert.match(briefRaw.stdout, /Reference Lock/);
   assert.match(briefRaw.stdout, /Decision Ledger/);
 
@@ -118,11 +133,11 @@ test("ui doctor reports 137 components and v1.0.0 keywords cover Agent UI, botto
   assert.equal(installReact.status, 0, installReact.stderr);
   const reactInstallData = JSON.parse(installReact.stdout);
   assert.equal(reactInstallData.state, "matched");
-  assert.equal(reactInstallData.pnpmOverrides["@ai-design-system/react"], "file:vendor/ai-design-system-react-1.0.0.tgz");
-  assert.equal(reactInstallData.pnpmOverrides["@ai-design-system/tokens"], "file:vendor/ai-design-system-tokens-1.0.0.tgz");
-  assert.equal(reactInstallData.pnpmOverrides["@ai-design-system/styles"], "file:vendor/ai-design-system-styles-1.0.0.tgz");
-  assert.equal(reactInstallData.pnpmOverrides["@ai-design-system/effects"], "file:vendor/ai-design-system-effects-1.0.0.tgz");
-  assert.equal(reactInstallData.pnpmOverrides["@ai-design-system/stream"], "file:vendor/ai-design-system-stream-1.0.0.tgz");
+  assert.equal(reactInstallData.pnpmOverrides["@ai-design-system/react"], "file:vendor/ai-design-system-react-1.1.0.tgz");
+  assert.equal(reactInstallData.pnpmOverrides["@ai-design-system/tokens"], "file:vendor/ai-design-system-tokens-1.1.0.tgz");
+  assert.equal(reactInstallData.pnpmOverrides["@ai-design-system/styles"], "file:vendor/ai-design-system-styles-1.1.0.tgz");
+  assert.equal(reactInstallData.pnpmOverrides["@ai-design-system/effects"], "file:vendor/ai-design-system-effects-1.1.0.tgz");
+  assert.equal(reactInstallData.pnpmOverrides["@ai-design-system/stream"], "file:vendor/ai-design-system-stream-1.1.0.tgz");
   assert.equal(reactInstallData.styleImports.layered, "@ai-design-system/react/layered.css");
 
   const installVue = runUi(["install", "--framework", "vue", "--dir", "vendor", "--raw"]);
@@ -135,7 +150,7 @@ test("ui doctor reports 137 components and v1.0.0 keywords cover Agent UI, botto
   const syncTgzData = JSON.parse(syncTgz.stdout);
   assert.equal(syncTgzData.state, "dry-run");
   assert.equal(syncTgzData.mode, "tgz");
-  assert.equal(syncTgzData.version, "1.0.0");
+  assert.equal(syncTgzData.version, "1.1.0");
   assert.equal(syncTgzData.copied.length, 5);
 
   const syncCss = runUi(["sync", "--mode", "css", "--target", "./tmp-sync-css", "--dry-run"]);
@@ -143,7 +158,7 @@ test("ui doctor reports 137 components and v1.0.0 keywords cover Agent UI, botto
   const syncCssData = JSON.parse(syncCss.stdout);
   assert.equal(syncCssData.state, "dry-run");
   assert.equal(syncCssData.mode, "css");
-  assert.equal(syncCssData.version, "1.0.0");
+  assert.equal(syncCssData.version, "1.1.0");
   assert.ok(syncCssData.files.includes("ai.css"));
   assert.ok(syncCssData.files.includes("languages/astryx.css"));
 });

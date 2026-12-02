@@ -122,6 +122,12 @@ test("in-page AI streams simulated events, retains draft and recovers interrupte
 
   const shell = page.getByRole("region", { name: "Agent 工作区" });
   await expect(shell).toHaveAttribute("data-mode", "standalone");
+  await expect(shell.locator(".ui-agent-plan")).toBeVisible();
+  await expect(shell.locator(".ui-code-block")).toBeVisible();
+  await expect(shell.locator(".ui-msg-feedback")).toBeVisible();
+  await shell.getByRole("button", { name: "查看 / 指令" }).click();
+  await expect(shell.locator(".ui-slash-menu")).toBeVisible();
+  await shell.locator(".ui-slash-menu-item").first().click();
   await page.getByRole("tab", { name: "内嵌侧栏" }).click();
   await expect(shell).toHaveAttribute("data-mode", "embedded");
   await shell.getByRole("button", { name: "确认执行" }).click();

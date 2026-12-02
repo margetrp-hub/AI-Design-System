@@ -15,6 +15,10 @@ export {
   UiThinkingBlock,
   UiApprovalCard,
   UiCitationList,
+  UiCodeBlock,
+  UiSlashCommandMenu,
+  UiAgentPlanBar,
+  UiMessageFeedback,
   type UiAgentShellProps,
   type UiChatMessageProps,
   type UiThinkingBlockProps,
@@ -22,6 +26,12 @@ export {
   type UiApprovalCardProps,
   type CitationItem,
   type UiCitationListProps,
+  type UiCodeBlockProps,
+  type SlashCommandItem,
+  type UiSlashCommandMenuProps,
+  type AgentPlanStep,
+  type UiAgentPlanBarProps,
+  type UiMessageFeedbackProps,
 } from "./ai/agent.js";
 
 export type {

@@ -21,6 +21,23 @@ export type DesignRecipe = {
   theme: Theme;
   override: Partial<Theme>;
 };
+export const coreDesignIds = [
+  "base",
+  "geist",
+  "astryx",
+  "carbon",
+  "atelier",
+  "glass",
+] as const;
+export const extendedDesignIds = [
+  "brutalist",
+  "industrial",
+  "editorial",
+  "soft",
+  "kinetic",
+  "spectrum",
+  "material",
+] as const;
 export const compositionChoices = {
   design: [
     ["base", "静序 · 清晰工作台"],
@@ -92,6 +109,12 @@ export const compositionChoices = {
     ["studio", "画布 + 底部时间线"],
   ],
 } as const;
+export const coreDesignChoices = compositionChoices.design.filter(([id]) =>
+  (coreDesignIds as readonly string[]).includes(id),
+);
+export const extendedDesignChoices = compositionChoices.design.filter(([id]) =>
+  (extendedDesignIds as readonly string[]).includes(id),
+);
 export const layoutGuides: Record<
   LayoutPattern,
   { use: string; source: string; url: string }

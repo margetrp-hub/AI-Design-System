@@ -1,7 +1,7 @@
 "use client";
 import { useId, useState, type ReactNode } from "react";
 import type { CategoryColor } from "@ai-design-system/tokens";
-import { classes, UiButton } from "./primitives.js";
+import { classes, UiButton, UiEmptyState } from "./primitives.js";
 import { UiSkeleton } from "./feedback.js";
 
 export interface UiStatCardProps {
@@ -309,5 +309,284 @@ export function UiDateRangePicker({
         </p>
       ) : null}
     </fieldset>
+  );
+}
+
+export interface ChartLegendItem {
+  label: string;
+  color: string;
+}
+
+export interface UiChartCardProps {
+  title: string;
+  subtitle?: string;
+  loading?: boolean;
+  empty?: boolean;
+  emptyTitle?: string;
+  emptyDescription?: string;
+  error?: string;
+  legend?: ReadonlyArray<ChartLegendItem>;
+  controls?: ReactNode;
+  actions?: ReactNode;
+  footer?: ReactNode;
+  onRetry?: () => void;
+  children?: ReactNode;
+  className?: string;
+}
+
+export function UiChartCard({
+  title,
+  subtitle,
+  loading = false,
+  empty = false,
+  emptyTitle = "暂无图表数据",
+  emptyDescription = "调整时间范围或筛选条件后重试。",
+  error,
+  legend = [],
+  controls,
+  actions,
+  footer,
+  onRetry,
+  children,
+  className,
+}: UiChartCardProps) {
+  return (
+    <section
+      className={classes("ui-chart-card", className)}
+      aria-label={title}
+      aria-busy={loading || undefined}
+    >
+      <header className="ui-chart-card-head">
+        <div>
+          <h3 className="ui-chart-card-title">{title}</h3>
+          {subtitle ? <p className="ui-chart-card-sub">{subtitle}</p> : null}
+        </div>
+        {controls || actions ? (
+          <div className="ui-chart-card-controls">
+            {controls}
+            {actions}
+          </div>
+        ) : null}
+      </header>
+      <div className="ui-chart-card-body">
+        {error ? (
+          <div className="ui-chart-card-error" role="alert">
+            <span>{error}</span>
+            <UiButton size="sm" variant="secondary" onClick={() => onRetry?.()}>
+              重试
+            </UiButton>
+          </div>
+        ) : loading ? (
+          <UiSkeleton lines={4} />
+        ) : empty ? (
+          <UiEmptyState
+            illustration="empty"
+            title={emptyTitle}
+            description={emptyDescription}
+          />
+        ) : (
+          children
+        )}
+      </div>
+      {legend.length || footer ? (
+        <footer className="ui-chart-card-legend">
+          {legend.map((item) => (
+            <span
+              key={item.label}
+              style={{ display: "inline-flex", alignItems: "center", gap: 6 }}
+            >
+              <i
+                aria-hidden="true"
+                style={{
+                  width: 10,
+                  height: 10,
+                  borderRadius: 999,
+                  display: "inline-block",
+                  background: item.color,
+                }}
+              />
+              <span>{item.label}</span>
+            </span>
+          ))}
+          {footer}
+        </footer>
+      ) : null}
+    </section>
+  );
+}
+
+export interface KeyValueEntry {
+  id?: string;
+  key: string;
+  value: string;
+  masked?: boolean;
+  disabled?: boolean;
+}
+
+export interface UiKeyValueEditorProps {
+  value?: ReadonlyArray<KeyValueEntry>;
+  defaultValue?: ReadonlyArray<KeyValueEntry>;
+  onValueChange?: (entries: KeyValueEntry[]) => void;
+  label?: string;
+  keyPlaceholder?: string;
+  valuePlaceholder?: string;
+  addLabel?: string;
+  readonly?: boolean;
+  maxItems?: number;
+  className?: string;
+}
+
+export function UiKeyValueEditor({
+  value,
+  defaultValue = [],
+  onValueChange,
+  label = "键值对配置",
+  keyPlaceholder = "键名 (如 API_ENDPOINT)",
+  valuePlaceholder = "值",
+  addLabel = "新增一行",
+  readonly = false,
+  maxItems = 50,
+  className,
+}: UiKeyValueEditorProps) {
+  const [internal, setInternal] = useState<KeyValueEntry[]>(() => [...defaultValue]);
+  const entries = value !== undefined ? value : internal;
+
+  function commit(next: KeyValueEntry[]) {
+    if (value === undefined) setInternal(next);
+    onValueChange?.(next);
+  }
+
+  let duplicateKey = "";
+  const seen = new Set<string>();
+  for (const item of entries) {
+    const k = item.key.trim();
+    if (!k) continue;
+    if (seen.has(k)) {
+      duplicateKey = k;
+      break;
+    }
+    seen.add(k);
+  }
+
+  return (
+    <section className={classes("ui-kv-editor", className)} aria-label={label}>
+      <header className="ui-kv-head">
+        <span className="ui-kv-label">{label}</span>
+        {!readonly ? (
+          <UiButton
+            size="sm"
+            variant="secondary"
+            disabled={entries.length >= maxItems}
+            onClick={() =>
+              commit([
+                ...entries,
+                { id: `kv-${Date.now()}-${entries.length}`, key: "", value: "" },
+              ])
+            }
+          >
+            {addLabel}
+          </UiButton>
+        ) : null}
+      </header>
+      <div className="ui-kv-list">
+        {entries.map((item, idx) => (
+          <div key={item.id || idx} className="ui-kv-row">
+            <input
+              type="text"
+              className="ui-input"
+              value={item.key}
+              placeholder={keyPlaceholder}
+              aria-label={`${label} 第 ${idx + 1} 行键名`}
+              readOnly={readonly || item.disabled}
+              onChange={(e) =>
+                commit(
+                  entries.map((row, rIdx) =>
+                    rIdx === idx ? { ...row, key: e.target.value } : row,
+                  ),
+                )
+              }
+            />
+            <input
+              type={item.masked ? "password" : "text"}
+              className="ui-input"
+              value={item.value}
+              placeholder={valuePlaceholder}
+              aria-label={`${label} 第 ${idx + 1} 行值`}
+              readOnly={readonly || item.disabled}
+              onChange={(e) =>
+                commit(
+                  entries.map((row, rIdx) =>
+                    rIdx === idx ? { ...row, value: e.target.value } : row,
+                  ),
+                )
+              }
+            />
+            {!readonly ? (
+              <UiButton
+                size="sm"
+                variant="ghost"
+                aria-label={`删除第 ${idx + 1} 行`}
+                disabled={item.disabled}
+                onClick={() =>
+                  commit(entries.filter((_, rIdx) => rIdx !== idx))
+                }
+              >
+                移除
+              </UiButton>
+            ) : null}
+          </div>
+        ))}
+      </div>
+      {duplicateKey ? (
+        <p className="ui-kv-error" role="alert">
+          检测到重复键名：{duplicateKey}
+        </p>
+      ) : null}
+    </section>
+  );
+}
+
+export interface UiBulkActionBarProps {
+  selectedCount: number;
+  unitLabel?: string;
+  sticky?: boolean;
+  clearLabel?: string;
+  label?: string;
+  actions?: ReactNode;
+  children?: ReactNode;
+  onClear?: () => void;
+  className?: string;
+}
+
+export function UiBulkActionBar({
+  selectedCount,
+  unitLabel = "项",
+  sticky = false,
+  clearLabel = "取消全选",
+  label = "批量操作栏",
+  actions,
+  children,
+  onClear,
+  className,
+}: UiBulkActionBarProps) {
+  if (selectedCount <= 0) return null;
+
+  return (
+    <aside
+      className={classes("ui-bulk-bar", className)}
+      data-sticky={sticky ? "true" : undefined}
+      aria-label={label}
+    >
+      <span className="ui-bulk-bar-count">
+        已选择 {selectedCount} {unitLabel}
+      </span>
+      <div className="ui-bulk-bar-actions">
+        {actions}
+        {children}
+        <UiButton size="sm" variant="ghost" onClick={() => onClear?.()}>
+          {clearLabel}
+        </UiButton>
+      </div>
+    </aside>
   );
 }

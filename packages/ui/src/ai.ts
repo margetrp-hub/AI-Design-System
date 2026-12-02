@@ -9,6 +9,12 @@ export { default as UiApprovalCard } from "./ai/UiApprovalCard.vue";
 export type { ApprovalDetail } from "./ai/UiApprovalCard.vue";
 export { default as UiCitationList } from "./ai/UiCitationList.vue";
 export type { CitationItem } from "./ai/UiCitationList.vue";
+export { default as UiCodeBlock } from "./ai/UiCodeBlock.vue";
+export { default as UiSlashCommandMenu } from "./ai/UiSlashCommandMenu.vue";
+export type { SlashCommandItem } from "./ai/UiSlashCommandMenu.vue";
+export { default as UiAgentPlanBar } from "./ai/UiAgentPlanBar.vue";
+export type { AgentPlanStep } from "./ai/UiAgentPlanBar.vue";
+export { default as UiMessageFeedback } from "./ai/UiMessageFeedback.vue";
 export type {
   TaskLogEntry,
   TaskStatus,

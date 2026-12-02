@@ -9,6 +9,10 @@ import {
   UiThinkingBlock,
   UiApprovalCard,
   UiCitationList,
+  UiCodeBlock,
+  UiSlashCommandMenu,
+  UiAgentPlanBar,
+  UiMessageFeedback,
   UiButton,
   UiTextarea,
   UiSwitch,
@@ -127,6 +131,25 @@ const agentCitations = [
   { id: "c1", title: "deploy-2026-11.log", source: "日志归档", excerpt: "端口健康检查在 1200ms 超时后触发回滚" },
   { id: "c2", title: "release-playbook.md", source: "运维手册", excerpt: "灰度窗口需开启双副本探针" },
 ];
+const agentPlanSteps = [
+  { id: "s1", label: "读取归档部署日志与退出码", status: "done" as const, detail: "命中端口就绪窗口 1200ms" },
+  { id: "s2", label: "核对 Helm readiness 探针参数", status: "running" as const, detail: "等待人工审批确认" },
+  { id: "s3", label: "生成回滚验证清单", status: "pending" as const },
+];
+const agentPatchSnippet = `readinessProbe:
+  httpGet:
+    path: /healthz
+    port: 8080
+  initialDelaySeconds: 10
+  timeoutSeconds: 3`;
+const slashOpen = ref(false);
+const slashItems = [
+  { id: "audit", trigger: "/audit", label: "只读预检日志", group: "运维指令", shortcut: "↵", description: "扫描最近 24 小时探针异常" },
+  { id: "diff", trigger: "/diff", label: "查看 Helm 配置差异", group: "运维指令", description: "比对当前分支与生产清单" },
+  { id: "ctx-log", trigger: "@deploy-log", label: "deploy-2026-11.log", group: "上下文附件", description: "挂载日志归档" },
+];
+const feedbackVote = ref<"up" | "down" | null>(null);
+const feedbackTip = ref("");
 onBeforeUnmount(() => { stop(); demo.destroy(); });
 </script>
 <template>
@@ -283,10 +306,14 @@ onBeforeUnmount(() => { stop(); demo.destroy(); });
         <p style="font-size: 12px; color: var(--ui-muted)">审批状态：{{ approvalStatus }}</p>
       </template>
       <template #header>
+        <UiButton size="sm" variant="ghost" @click="slashOpen = !slashOpen">
+          {{ slashOpen ? "收起 / 指令" : "查看 / 指令" }}
+        </UiButton>
         <UiButton size="sm" variant="secondary" @click="approvalStatus = 'pending'">
           重置审批演示
         </UiButton>
       </template>
+      <UiAgentPlanBar title="上线排查计划" :steps="agentPlanSteps" />
       <UiChatMessage role="user" author="研发工程师" timestamp="10:12">
         帮我核对这次发布为何被健康检查拦截，并准备重新上线清单。
       </UiChatMessage>
@@ -301,10 +328,26 @@ onBeforeUnmount(() => { stop(); demo.destroy(); });
           />
         </template>
         失败源于健康检查端口就绪窗口（1200ms）小于容器冷启动耗时。建议先将就绪延迟提高到 3000ms，再执行只读预检。
+        <UiCodeBlock
+          style="margin-top: 10px"
+          language="yaml"
+          title="建议探针配置片段"
+          :code="agentPatchSnippet"
+        />
         <template #citations>
           <UiCitationList :items="agentCitations" variant="cards" />
         </template>
       </UiChatMessage>
+      <UiMessageFeedback
+        v-model="feedbackVote"
+        :follow-ups="['导出回滚演练清单', '查看历史同类故障']"
+        @reason="(r) => (feedbackTip = `已记录反馈原因：${r}`)"
+        @follow-up="(q) => (agentPrompt = q)"
+        @regenerate="feedbackTip = '已请求服务端重新生成回答'"
+      />
+      <p v-if="feedbackTip" style="font-size: 12px; color: var(--ui-muted); margin: 0">
+        {{ feedbackTip }}
+      </p>
       <UiApprovalCard
         title="更新生产探针超时参数（仅预演演示）"
         description="将 readiness timeout 从 1200ms 调整为 3000ms，等待人工确认后交由部署服务执行。"
@@ -318,6 +361,13 @@ onBeforeUnmount(() => { stop(); demo.destroy(); });
         @reject="approvalStatus = 'rejected'"
       />
       <template #composer>
+        <UiSlashCommandMenu
+          :open="slashOpen"
+          :items="slashItems"
+          style="margin-bottom: 8px"
+          @select="(id) => { agentPrompt = `执行 ${id}`; slashOpen = false; }"
+          @close="slashOpen = false"
+        />
         <UiAiComposer
           v-model="agentPrompt"
           label="向二呆 Agent 提问"

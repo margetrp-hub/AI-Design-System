@@ -348,3 +348,81 @@ export function UiProgress({
     </div>
   );
 }
+
+export type AsyncStateStatus =
+  | "idle"
+  | "pending"
+  | "refreshing"
+  | "success"
+  | "error"
+  | "cancelled";
+
+export interface UiAsyncStateProps extends ComponentPropsWithoutRef<"section"> {
+  status: AsyncStateStatus;
+  label: string;
+  message?: string;
+  progress?: number;
+  retainContent?: boolean;
+  cancellable?: boolean;
+  onRetry?: () => void;
+  onCancel?: () => void;
+  loading?: ReactNode;
+  error?: ReactNode;
+}
+
+export function UiAsyncState({
+  status,
+  label,
+  message,
+  progress,
+  retainContent = false,
+  cancellable = false,
+  onRetry,
+  onCancel,
+  loading,
+  error,
+  children,
+  className,
+  ...props
+}: UiAsyncStateProps) {
+  const defaultMsg =
+    status === "pending"
+      ? "正在加载…"
+      : status === "refreshing"
+        ? "正在更新，保留已有内容…"
+        : status === "error"
+          ? "加载未完成，可重试。"
+          : status === "cancelled"
+            ? "已取消，可重新开始。"
+            : "内容已更新。";
+
+  return (
+    <section
+      {...props}
+      className={classes("ui-async-state", className)}
+      aria-label={label}
+      aria-busy={status === "pending" || status === "refreshing"}
+    >
+      {status !== "idle" ? (
+        <div className="ui-async-status">
+          <p role="status">{message || defaultMsg}</p>
+          {(status === "pending" || status === "refreshing") && cancellable ? (
+            <UiButton onClick={() => onCancel?.()}>取消等待</UiButton>
+          ) : null}
+          {status === "error" || status === "cancelled" ? (
+            <UiButton onClick={() => onRetry?.()}>重试加载</UiButton>
+          ) : null}
+        </div>
+      ) : null}
+      {status === "pending" || status === "refreshing" ? (
+        <UiProgress label={`${label}进度`} value={progress} />
+      ) : null}
+      {retainContent || status === "success" || status === "idle" ? (
+        children
+      ) : status === "pending" ? (
+        loading ?? <UiSkeleton lines={3} />
+      ) : null}
+      {status === "error" ? error : null}
+    </section>
+  );
+}

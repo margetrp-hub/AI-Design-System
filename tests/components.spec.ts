@@ -293,6 +293,7 @@ test("palette reaches portals and persists independently of shape and density", 
   page,
 }) => {
   await nav(page, "浮层与面板");
+  await page.getByRole('group',{name:'视觉语言'}).getByRole('button',{name:'更多归档风格 (7)',exact:true}).click();
   await page.getByRole('group',{name:'视觉语言'}).getByRole('button',{name:'工造 · 工业仪器',exact:true}).click();
   await page
     .getByRole("combobox", { name: "配色", exact: true })

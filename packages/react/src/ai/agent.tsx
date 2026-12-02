@@ -1,6 +1,14 @@
 "use client";
-import { type ComponentPropsWithoutRef, type ReactNode } from "react";
+import {
+  useEffect,
+  useMemo,
+  useState,
+  type ComponentPropsWithoutRef,
+  type KeyboardEvent as ReactKeyboardEvent,
+  type ReactNode,
+} from "react";
 import { classes, UiButton } from "../primitives.js";
+import { UiCopyButton } from "../feedback.js";
 
 export interface UiAgentShellProps extends ComponentPropsWithoutRef<"section"> {
   mode?: "standalone" | "embedded" | "qa";
@@ -361,5 +369,413 @@ export function UiCitationList({
         </li>
       ))}
     </ol>
+  );
+}
+
+export interface UiCodeBlockProps extends ComponentPropsWithoutRef<"section"> {
+  code: string;
+  language?: string;
+  title?: string;
+  collapsible?: boolean;
+  maxLines?: number;
+  showLineNumbers?: boolean;
+  copyLabel?: string;
+  actions?: ReactNode;
+}
+
+export function UiCodeBlock({
+  code,
+  language = "text",
+  title,
+  collapsible = true,
+  maxLines = 14,
+  showLineNumbers = true,
+  copyLabel = "复制代码",
+  actions,
+  className,
+  ...props
+}: UiCodeBlockProps) {
+  const [expanded, setExpanded] = useState(false);
+  const lines = useMemo(() => code.split(/\r?\n/), [code]);
+  const isLong = collapsible && lines.length > maxLines;
+  const visibleLines = isLong && !expanded ? lines.slice(0, maxLines) : lines;
+
+  return (
+    <section
+      {...props}
+      className={classes("ui-code-block", className)}
+      aria-label={title || `${language} 代码块`}
+    >
+      <header className="ui-code-block-head">
+        <div className="ui-code-block-meta">
+          <span className="ui-code-block-lang">{language}</span>
+          {title ? <span className="ui-code-block-title">{title}</span> : null}
+        </div>
+        <div className="ui-actions">
+          {actions}
+          <UiCopyButton text={code} label={copyLabel} />
+        </div>
+      </header>
+      <pre
+        className="ui-code-block-pre"
+        data-collapsed={isLong && !expanded ? "true" : undefined}
+      >
+        <code>
+          <span className="ui-code-block-lines">
+            {visibleLines.map((line, idx) => (
+              <span key={idx} className="ui-code-block-line">
+                {showLineNumbers ? (
+                  <span className="ui-code-block-num" aria-hidden="true">
+                    {idx + 1}
+                  </span>
+                ) : null}
+                <span>{line || " "}</span>
+              </span>
+            ))}
+          </span>
+        </code>
+      </pre>
+      {isLong ? (
+        <button
+          type="button"
+          className="ui-code-block-toggle"
+          aria-expanded={expanded}
+          onClick={() => setExpanded((prev) => !prev)}
+        >
+          {expanded ? "收起代码" : `展开全部 (${lines.length} 行)`}
+        </button>
+      ) : null}
+    </section>
+  );
+}
+
+export interface SlashCommandItem {
+  id: string;
+  trigger?: string;
+  label: string;
+  description?: string;
+  group?: string;
+  shortcut?: string;
+  disabled?: boolean;
+}
+
+export interface UiSlashCommandMenuProps
+  extends Omit<ComponentPropsWithoutRef<"div">, "onSelect"> {
+  open?: boolean;
+  items: ReadonlyArray<SlashCommandItem>;
+  query?: string;
+  label?: string;
+  onSelect?: (id: string) => void;
+  onClose?: () => void;
+}
+
+export function UiSlashCommandMenu({
+  open = false,
+  items,
+  query = "",
+  label = "斜杠指令与上下文菜单",
+  onSelect,
+  onClose,
+  className,
+  onKeyDown,
+  ...props
+}: UiSlashCommandMenuProps) {
+  const [highlighted, setHighlighted] = useState(0);
+
+  const filtered = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    if (!q) return items;
+    return items.filter((item) =>
+      [item.trigger ?? "", item.label, item.description ?? "", item.group ?? ""]
+        .join(" ")
+        .toLowerCase()
+        .includes(q),
+    );
+  }, [items, query]);
+
+  const grouped = useMemo(() => {
+    const map = new Map<string, Array<SlashCommandItem & { _index: number }>>();
+    filtered.forEach((item, index) => {
+      const g = item.group || "快捷指令";
+      const list = map.get(g) ?? [];
+      list.push({ ...item, _index: index });
+      map.set(g, list);
+    });
+    return Array.from(map.entries());
+  }, [filtered]);
+
+  useEffect(() => {
+    setHighlighted(0);
+  }, [filtered.length, query]);
+
+  if (!open) return null;
+
+  function handleKeyDown(event: ReactKeyboardEvent<HTMLDivElement>) {
+    onKeyDown?.(event);
+    if (event.key === "Escape") {
+      event.preventDefault();
+      onClose?.();
+      return;
+    }
+    if (!filtered.length) return;
+    if (event.key === "ArrowDown") {
+      event.preventDefault();
+      setHighlighted((prev) => (prev + 1) % filtered.length);
+    } else if (event.key === "ArrowUp") {
+      event.preventDefault();
+      setHighlighted((prev) => (prev - 1 + filtered.length) % filtered.length);
+    } else if (event.key === "Enter") {
+      const active = filtered[highlighted];
+      if (active && !active.disabled) {
+        event.preventDefault();
+        onSelect?.(active.id);
+      }
+    }
+  }
+
+  return (
+    <div
+      {...props}
+      className={classes("ui-slash-menu", className)}
+      role="listbox"
+      aria-label={label}
+      tabIndex={-1}
+      onKeyDown={handleKeyDown}
+    >
+      {!filtered.length ? (
+        <p className="ui-slash-menu-empty" role="status">
+          没有匹配的指令或上下文
+        </p>
+      ) : null}
+      {grouped.map(([groupName, groupItems]) => (
+        <div key={groupName}>
+          <div className="ui-slash-menu-group">{groupName}</div>
+          {groupItems.map((item) => (
+            <button
+              key={item.id}
+              type="button"
+              role="option"
+              className="ui-slash-menu-item"
+              aria-selected={highlighted === item._index}
+              data-highlighted={highlighted === item._index || undefined}
+              disabled={item.disabled}
+              onMouseEnter={() => setHighlighted(item._index)}
+              onClick={() => onSelect?.(item.id)}
+            >
+              <span className="ui-slash-menu-main">
+                <span>
+                  {item.trigger ? (
+                    <span className="ui-slash-menu-trigger">{item.trigger}</span>
+                  ) : null}
+                  <strong>{item.label}</strong>
+                </span>
+                {item.description ? (
+                  <span className="ui-slash-menu-desc">{item.description}</span>
+                ) : null}
+              </span>
+              {item.shortcut ? <kbd>{item.shortcut}</kbd> : null}
+            </button>
+          ))}
+        </div>
+      ))}
+    </div>
+  );
+}
+
+export interface AgentPlanStep {
+  id: string;
+  label: string;
+  status: "pending" | "running" | "done" | "error" | "skipped";
+  detail?: string;
+}
+
+export interface UiAgentPlanBarProps extends ComponentPropsWithoutRef<"section"> {
+  title?: string;
+  steps: ReadonlyArray<AgentPlanStep>;
+  collapsible?: boolean;
+  defaultExpanded?: boolean;
+}
+
+const PLAN_STATUS_MARKS: Record<AgentPlanStep["status"], string> = {
+  pending: "○",
+  running: "●",
+  done: "✓",
+  error: "!",
+  skipped: "–",
+};
+
+export function UiAgentPlanBar({
+  title = "执行计划",
+  steps,
+  collapsible = true,
+  defaultExpanded = true,
+  className,
+  ...props
+}: UiAgentPlanBarProps) {
+  const [expanded, setExpanded] = useState(defaultExpanded);
+  const doneCount = useMemo(
+    () => steps.filter((s) => s.status === "done").length,
+    [steps],
+  );
+
+  return (
+    <section
+      {...props}
+      className={classes("ui-agent-plan", className)}
+      aria-label={title}
+    >
+      <header className="ui-agent-plan-head">
+        <div>
+          <h3 className="ui-agent-plan-title">{title}</h3>
+        </div>
+        <div className="ui-actions">
+          <span className="ui-agent-plan-progress">
+            已完成 {doneCount} / {steps.length}
+          </span>
+          {collapsible ? (
+            <UiButton
+              variant="ghost"
+              size="sm"
+              aria-expanded={expanded}
+              onClick={() => setExpanded((prev) => !prev)}
+            >
+              {expanded ? "收起" : "展开"}
+            </UiButton>
+          ) : null}
+        </div>
+      </header>
+      {!collapsible || expanded ? (
+        <ol className="ui-agent-plan-list">
+          {steps.map((step) => (
+            <li
+              key={step.id}
+              className="ui-agent-plan-step"
+              data-status={step.status}
+            >
+              <span aria-hidden="true">{PLAN_STATUS_MARKS[step.status]}</span>
+              <div>
+                <span>{step.label}</span>
+                {step.detail ? (
+                  <span className="ui-agent-plan-detail">{step.detail}</span>
+                ) : null}
+              </div>
+            </li>
+          ))}
+        </ol>
+      ) : null}
+    </section>
+  );
+}
+
+const DEFAULT_REASONS = ["内容不准确", "未命中上下文", "步骤不够清晰"] as const;
+
+export interface UiMessageFeedbackProps
+  extends Omit<ComponentPropsWithoutRef<"div">, "defaultValue"> {
+  value?: "up" | "down" | null;
+  defaultValue?: "up" | "down" | null;
+  onValueChange?: (value: "up" | "down" | null) => void;
+  reasons?: ReadonlyArray<string>;
+  followUps?: ReadonlyArray<string>;
+  showRegenerate?: boolean;
+  label?: string;
+  onReason?: (value: string) => void;
+  onFollowUp?: (text: string) => void;
+  onRegenerate?: () => void;
+}
+
+export function UiMessageFeedback({
+  value,
+  defaultValue = null,
+  onValueChange,
+  reasons = DEFAULT_REASONS,
+  followUps = [],
+  showRegenerate = true,
+  label = "回答反馈与追问",
+  onReason,
+  onFollowUp,
+  onRegenerate,
+  className,
+  ...props
+}: UiMessageFeedbackProps) {
+  const [internalValue, setInternalValue] = useState<"up" | "down" | null>(
+    defaultValue,
+  );
+  const [selectedReason, setSelectedReason] = useState("");
+  const resolvedValue = value !== undefined ? value : internalValue;
+
+  function toggleVote(next: "up" | "down") {
+    const updated = resolvedValue === next ? null : next;
+    if (value === undefined) setInternalValue(updated);
+    if (updated !== "down") setSelectedReason("");
+    onValueChange?.(updated);
+  }
+
+  return (
+    <div
+      {...props}
+      className={classes("ui-msg-feedback", className)}
+      role="group"
+      aria-label={label}
+    >
+      <div className="ui-msg-feedback-actions">
+        <button
+          type="button"
+          className="ui-msg-feedback-chip"
+          aria-pressed={resolvedValue === "up"}
+          onClick={() => toggleVote("up")}
+        >
+          有帮助
+        </button>
+        <button
+          type="button"
+          className="ui-msg-feedback-chip"
+          aria-pressed={resolvedValue === "down"}
+          onClick={() => toggleVote("down")}
+        >
+          待改进
+        </button>
+        {showRegenerate ? (
+          <UiButton
+            variant="ghost"
+            size="sm"
+            onClick={() => onRegenerate?.()}
+          >
+            重新生成
+          </UiButton>
+        ) : null}
+      </div>
+      {resolvedValue === "down" && reasons.length ? (
+        <div className="ui-msg-feedback-reasons" aria-label="反馈原因">
+          {reasons.map((item) => (
+            <button
+              key={item}
+              type="button"
+              className="ui-msg-feedback-chip"
+              aria-pressed={selectedReason === item}
+              onClick={() => {
+                setSelectedReason(item);
+                onReason?.(item);
+              }}
+            >
+              {item}
+            </button>
+          ))}
+        </div>
+      ) : null}
+      {followUps.length ? (
+        <div className="ui-msg-feedback-followups" aria-label="建议继续追问">
+          {followUps.map((q) => (
+            <button
+              key={q}
+              type="button"
+              className="ui-msg-feedback-chip"
+              onClick={() => onFollowUp?.(q)}
+            >
+              {q}
+            </button>
+          ))}
+        </div>
+      ) : null}
+    </div>
   );
 }

@@ -14,9 +14,9 @@ import * as ReactCore from "../packages/react/dist/core.js";
 import * as ReactAi from "../packages/react/dist/ai-entry.js";
 import * as ReactEffects from "../packages/react/dist/effects-entry.js";
 
-test("React subpath exports expose all 57 components without overlap errors", () => {
+test("React subpath exports expose all 70 components without overlap errors", () => {
   const names = Object.keys(ReactAll).filter((key) => /^Ui[A-Z]/.test(key));
-  assert.equal(names.length, 57, `Expected 57 Ui* exports, got ${names.length}: ${names.join(", ")}`);
+  assert.equal(names.length, 70, `Expected 70 Ui* exports, got ${names.length}: ${names.join(", ")}`);
   assert.ok("UiDataTable" in ReactCore);
   assert.ok("UiDialog" in ReactCore);
   assert.ok("UiDrawer" in ReactCore);
@@ -46,12 +46,25 @@ test("React subpath exports expose all 57 components without overlap errors", ()
   assert.ok("UiFilterBar" in ReactCore);
   assert.ok("UiDateRangePicker" in ReactCore);
   assert.ok("UiBottomNav" in ReactCore);
+  assert.ok("UiChartCard" in ReactCore);
+  assert.ok("UiKeyValueEditor" in ReactCore);
+  assert.ok("UiBulkActionBar" in ReactCore);
+  assert.ok("UiAccordion" in ReactCore);
+  assert.ok("UiBreadcrumbs" in ReactCore);
+  assert.ok("UiCommand" in ReactCore);
+  assert.ok("UiTagsInput" in ReactCore);
+  assert.ok("UiFilePicker" in ReactCore);
+  assert.ok("UiAsyncState" in ReactCore);
   assert.ok("UiTaskLog" in ReactAi);
   assert.ok("UiAgentShell" in ReactAi);
   assert.ok("UiChatMessage" in ReactAi);
   assert.ok("UiThinkingBlock" in ReactAi);
   assert.ok("UiApprovalCard" in ReactAi);
   assert.ok("UiCitationList" in ReactAi);
+  assert.ok("UiCodeBlock" in ReactAi);
+  assert.ok("UiSlashCommandMenu" in ReactAi);
+  assert.ok("UiAgentPlanBar" in ReactAi);
+  assert.ok("UiMessageFeedback" in ReactAi);
   assert.ok("UiBackdrop" in ReactEffects);
 });
 
@@ -320,6 +333,74 @@ test("React themeAttributes, AI className forwarding and layered CSS exports wor
   assert.match(v1Html, /class="ui-thinking-block"/);
   assert.match(v1Html, /class="ui-approval-card"/);
   assert.match(v1Html, /class="ui-citation-list"/);
+
+  const v11Html = renderToStaticMarkup(
+    h(
+      "div",
+      null,
+      h(ReactCore.UiEmptyState, {
+        title: "无数据",
+        description: "提示",
+        illustration: "agent",
+      }),
+      h(ReactCore.UiChartCard, {
+        title: "请求趋势",
+        legend: [{ label: "总计", color: "#2563eb" }],
+      }),
+      h(ReactCore.UiKeyValueEditor, {
+        defaultValue: [{ key: "ENV", value: "prod" }],
+      }),
+      h(ReactCore.UiBulkActionBar, { selectedCount: 2 }),
+      h(ReactCore.UiAccordion, {
+        items: [{ value: "a", title: "条目", description: "描述" }],
+        defaultValue: ["a"],
+      }),
+      h(ReactCore.UiBreadcrumbs, {
+        items: [{ label: "首页", href: "#" }, { label: "当前" }],
+      }),
+      h(ReactCore.UiCommand, {
+        open: false,
+        items: [{ id: "go", label: "前往" }],
+      }),
+      h(ReactCore.UiTagsInput, {
+        label: "标签",
+        defaultValue: ["react"],
+      }),
+      h(ReactCore.UiFilePicker, { label: "附件" }),
+      h(ReactCore.UiAsyncState, {
+        status: "refreshing",
+        label: "加载状态",
+        retainContent: true,
+      }, h("span", null, "旧数据")),
+      h(ReactAi.UiCodeBlock, {
+        language: "ts",
+        code: "const ok = true;",
+      }),
+      h(ReactAi.UiSlashCommandMenu, {
+        open: true,
+        items: [{ id: "audit", trigger: "/audit", label: "审计" }],
+      }),
+      h(ReactAi.UiAgentPlanBar, {
+        steps: [{ id: "1", label: "扫描", status: "done" }],
+      }),
+      h(ReactAi.UiMessageFeedback, {
+        followUps: ["继续检查"],
+      }),
+    ),
+  );
+  assert.match(v11Html, /class="ui-empty-illustration"/);
+  assert.match(v11Html, /class="ui-chart-card"/);
+  assert.match(v11Html, /class="ui-kv-editor"/);
+  assert.match(v11Html, /class="ui-bulk-bar"/);
+  assert.match(v11Html, /class="ui-accordion"/);
+  assert.match(v11Html, /class="ui-breadcrumbs"/);
+  assert.match(v11Html, /class="ui-tags"/);
+  assert.match(v11Html, /class="ui-file-drop"/);
+  assert.match(v11Html, /class="ui-async-state"/);
+  assert.match(v11Html, /class="ui-code-block"/);
+  assert.match(v11Html, /class="ui-slash-menu"/);
+  assert.match(v11Html, /class="ui-agent-plan"/);
+  assert.match(v11Html, /class="ui-msg-feedback"/);
 
   for (const [pkgFile, files] of [
     ["packages/styles/package.json", ["tokens.css", "layered.css"]],

@@ -31,6 +31,8 @@ export { default as UiFilterBar } from "./forms/UiFilterBar.vue";
 export type { ActiveFilterChip } from "./forms/UiFilterBar.vue";
 export { default as UiDateRangePicker } from "./forms/UiDateRangePicker.vue";
 export type { DateRangePreset } from "./forms/UiDateRangePicker.vue";
+export { default as UiKeyValueEditor } from "./forms/UiKeyValueEditor.vue";
+export type { KeyValueEntry } from "./forms/UiKeyValueEditor.vue";
 
 export { default as UiTabs } from "./navigation/UiTabs.vue";
 export { default as UiAccordion } from "./navigation/UiAccordion.vue";
@@ -59,6 +61,10 @@ export { default as UiProgress } from "./data/UiProgress.vue";
 export { default as UiAlert } from "./data/UiAlert.vue";
 export { default as UiAsyncState } from "./data/UiAsyncState.vue";
 export { default as UiStatCard } from "./data/UiStatCard.vue";
+export { default as UiChartCard } from "./data/UiChartCard.vue";
+export type { ChartLegendItem } from "./data/UiChartCard.vue";
+export { default as UiBulkActionBar } from "./data/UiBulkActionBar.vue";
+export type { EmptyIllustration } from "./data/UiEmptyState.vue";
 
 export { default as UiLayout } from "./layout/UiLayout.vue";
 export { default as UiResizable } from "./layout/UiResizable.vue";
@@ -66,6 +72,10 @@ export { default as UiViewportFrame } from "./layout/UiViewportFrame.vue";
 
 export {
   compositionChoices,
+  coreDesignIds,
+  extendedDesignIds,
+  coreDesignChoices,
+  extendedDesignChoices,
   designRecipes,
   layoutGuides,
   parseDesignRecipe,

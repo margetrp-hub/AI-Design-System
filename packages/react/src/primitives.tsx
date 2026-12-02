@@ -382,20 +382,83 @@ export function UiAlert({
   );
 }
 
+export type EmptyIllustration =
+  | "none"
+  | "empty"
+  | "search"
+  | "offline"
+  | "locked"
+  | "agent";
+
 export interface UiEmptyStateProps extends ComponentPropsWithoutRef<"div"> {
   title: string;
   description: string;
+  illustration?: EmptyIllustration;
+}
+
+function renderEmptyIllustration(kind: EmptyIllustration) {
+  if (kind === "none") return null;
+  return (
+    <svg
+      className="ui-empty-illustration"
+      viewBox="0 0 72 56"
+      fill="none"
+      aria-hidden="true"
+    >
+      {kind === "empty" ? (
+        <>
+          <rect x="12" y="14" width="48" height="32" rx="6" stroke="var(--ui-border)" strokeWidth="1.5" />
+          <path d="M12 24h16l4 5h8l4-5h16" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
+          <circle cx="36" cy="37" r="2" fill="currentColor" />
+        </>
+      ) : null}
+      {kind === "search" ? (
+        <>
+          <circle cx="32" cy="25" r="13" stroke="currentColor" strokeWidth="1.5" />
+          <path d="M41.5 34.5L53 46" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" />
+          <path d="M26 25h12" stroke="var(--ui-border)" strokeWidth="1.5" strokeLinecap="round" />
+        </>
+      ) : null}
+      {kind === "offline" ? (
+        <>
+          <circle cx="19" cy="28" r="6" stroke="var(--ui-border)" strokeWidth="1.5" />
+          <circle cx="53" cy="28" r="6" stroke="currentColor" strokeWidth="1.5" />
+          <path d="M25 28h7m8 0h7" stroke="var(--ui-border)" strokeWidth="1.5" strokeLinecap="round" strokeDasharray="3 3" />
+          <path d="M33 21l6 14" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+        </>
+      ) : null}
+      {kind === "locked" ? (
+        <>
+          <rect x="18" y="24" width="36" height="24" rx="6" stroke="var(--ui-border)" strokeWidth="1.5" />
+          <path d="M26 24v-5a10 10 0 0 1 20 0v5" stroke="currentColor" strokeWidth="1.5" />
+          <circle cx="36" cy="36" r="2.5" fill="currentColor" />
+        </>
+      ) : null}
+      {kind === "agent" ? (
+        <>
+          <rect x="14" y="12" width="44" height="32" rx="8" stroke="var(--ui-border)" strokeWidth="1.5" />
+          <path d="M36 20l2.2 5.8L44 28l-5.8 2.2L36 36l-2.2-5.8L28 28l5.8-2.2L36 20z" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
+        </>
+      ) : null}
+    </svg>
+  );
 }
 
 export function UiEmptyState({
   title,
   description,
+  illustration = "none",
   className,
   children,
   ...props
 }: UiEmptyStateProps) {
   return (
-    <div {...props} className={classes("ui-empty", className)}>
+    <div
+      {...props}
+      className={classes("ui-empty", className)}
+      data-illustration={illustration !== "none" ? illustration : undefined}
+    >
+      {renderEmptyIllustration(illustration)}
       <strong>{title}</strong>
       <p>{description}</p>
       {children}

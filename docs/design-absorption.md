@@ -106,6 +106,12 @@ UiWordSwitch 和 UiFoldedNote 分别吸收文字切换、纸张折角与渐进�
 | [王二讲Agent Ep.30：`GoogleChrome/modern-web-guidance`](https://v.douyin.com/9NhLkoonpAE/) | 核验 Chrome 官方 Apache-2.0 `modern-web-guidance`（覆盖 277 项特性与 209 种场景的 Baseline 兼容性指引），核实本机已全局安装；将其滚动穿透防护 `overscroll-behavior: contain`、原生 `<dialog>`/详情折叠 `<details>` 与现代 Baseline 边界补充至 `skills/ai-design-system/` 与 `agent.css` | 作为独立平台指南技能协同调用，不在库运行时注入浏览器垫片 |
 | 自有产品落地需求（二呆智能体 / 内嵌式 AI / 问答式 AI + 后台刚需） | 新增双端 5 大 **Agent UI 套件**（`UiAgentShell` `standalone/embedded/qa`、`UiChatMessage`、`UiThinkingBlock`、`UiApprovalCard`、`UiCitationList`）、React 8 大核心原语零新增第三方依赖齐平（`UiToastProvider` + `useToast`、`UiAvatar`、`UiSeparator`、`UiCopyButton`、`UiSkeleton`、`UiProgress`、`UiDropdownMenu`、`UiCombobox`）、双端 `UiStatCard` / `UiFilterBar` / `UiDateRangePicker`，以及 `packages/styles/src/` 模块化拆分 + Tier-1 主力 6 套单语言 CSS 与 `ui sync` CLI | Agent 状态与审批授权回执均由宿主服务持有，组件不发起模型请求或执行高危动作 |
 
+## 2026-12-02（v1.1.0）视觉语言 6 核心收敛、Agent 完整体、React 齐平 70 导出与自动发布
+
+- **13 套视觉语言清晰收敛（6 核心主力 + 7 归档兼容）**：在 `composition.ts` 导出 `coreDesignIds/Choices`（`base` / `geist` / `astryx` / `carbon` / `atelier` / `glass`）与 `extendedDesignIds/Choices`（其余 7 套），工坊 `LanguagePicker.vue` 默认折叠归档 7 套并支持选中归档风格时自动展开持久化；`ui brief` 的 `ai` 页默认视觉方向切至 `geist`。
+- **Agent UI 完整体 4 进阶组件与业务/React 齐平**：双端新增 `UiCodeBlock`、`UiSlashCommandMenu`、`UiAgentPlanBar`、`UiMessageFeedback`、`UiChartCard`、`UiKeyValueEditor`、`UiBulkActionBar`，双端 `UiEmptyState` 新增 5 种随主题变色的几何线性 SVG `illustration`；`tokens` 新增 `getChartPalette()` 自动适配明暗模式图表配色；`@ai-design-system/react` 再补齐 `UiAccordion`、`UiBreadcrumbs`、`UiCommand`、`UiTagsInput`、`UiFilePicker`、`UiAsyncState`（达到 **70 导出**，保持零新第三方运行时依赖）。
+- **GitHub Releases 自动分发**：新增 [`.github/workflows/release.yml`](../.github/workflows/release.yml)，在推送 `v*` Tag 时自动执行 `check`、`pack:all`、`check:packages`、打包便携 Skill ZIP 并附带 6 个 `.tgz` 自动发布 Release。
+
 ## 完整页面案例
 
 完整案例是另一类资产：`UiDesignCase` 根据 awesome-design-md 固定修订中 Apple、Vercel、IBM、Stripe、Spotify、Notion、Linear、Figma、Airbnb、Shopify、Claude、Supabase、NVIDIA、Nike、Miro、Slack 的分析，独立实现产品画廊、部署、资源表、商业叙事、媒体、文档、看板、画布等16个页面。营销关系被转译到对应任务，不宣称还原品牌真实产品；Notion等文档场景尤其是本库的任务化演绎。每项保留参考链接与接入代码。
