@@ -1,0 +1,111 @@
+/* Batch 3 · Domain 06 (10 Monitoring, Pipeline & Health Components) */
+.ui-log-stream {
+  display: grid;
+  gap: 4px;
+  max-height: 260px;
+  overflow: auto;
+  padding: 10px 12px;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-panel-radius);
+  background: var(--ui-canvas);
+  font-family: var(--ui-font-mono);
+  font-size: 12px;
+}
+.ui-log-line {
+  display: flex;
+  gap: 8px;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.ui-log-line[data-level="warn"] {
+  color: var(--ui-warning);
+}
+.ui-log-line[data-level="error"] {
+  color: var(--ui-danger);
+}
+
+.ui-spark-card,
+.ui-pipeline-bar,
+.ui-batch-card,
+.ui-diag-buckets,
+.ui-health-list {
+  display: grid;
+  gap: 8px;
+  padding: var(--ui-inset);
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-panel-radius);
+  background: var(--ui-surface);
+}
+
+.ui-pipeline-stages {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.ui-pipeline-stage {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-radius);
+  background: var(--ui-soft);
+  font-size: var(--ui-font-caption);
+}
+.ui-pipeline-stage[data-status="running"] {
+  border-color: var(--ui-info);
+  background: var(--ui-info-soft);
+}
+.ui-pipeline-stage[data-status="failed"] {
+  border-color: var(--ui-danger);
+  background: var(--ui-danger-soft);
+}
+
+.ui-heartbeat-dot {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--ui-font-caption);
+}
+.ui-heartbeat-dot::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--ui-muted);
+}
+.ui-heartbeat-dot[data-status="alive"]::before {
+  background: var(--ui-success);
+}
+.ui-heartbeat-dot[data-status="degraded"]::before {
+  background: var(--ui-warning);
+}
+.ui-heartbeat-dot[data-status="dead"]::before {
+  background: var(--ui-danger);
+}
+
+.ui-incident-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 12px 14px;
+  border: 1px solid var(--ui-danger);
+  border-radius: var(--ui-panel-radius);
+  background: var(--ui-danger-soft);
+}
+
+.ui-cron-preview,
+.ui-quota-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-radius);
+  background: var(--ui-soft);
+  font-size: var(--ui-font-caption);
+}

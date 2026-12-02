@@ -552,6 +552,156 @@ export const usage = Object.fromEntries(
       "RAG 知识库检索切片原文与向量相似度卡片",
       "knowledge chunk rag vector similarity 知识 切片 检索",
     ],
+    [
+      "UiReconcileDiff",
+      "系统账面与对账单金额核对差额警示卡片",
+      "reconcile diff billing ledger statement 对账 差额 账单",
+    ],
+    [
+      "UiInvoiceSummary",
+      "账单周期明细项、结清状态及导出动作卡片",
+      "invoice billing summary payment 账单 发票 结算",
+    ],
+    [
+      "UiBalanceCard",
+      "可用余额、冻结金额展示与一键充值卡片",
+      "balance wallet credits topup 余额 钱包 充值",
+    ],
+    [
+      "UiLedgerRow",
+      "资金收支流水行，展示方向着色与变动后结余",
+      "ledger transaction entry amount 流水 账本 收支",
+    ],
+    [
+      "UiCouponBatchCard",
+      "优惠券批次核销进度条与发码导出管理卡",
+      "coupon promo voucher redeem 优惠券 核销 批次",
+    ],
+    [
+      "UiPricingTierCard",
+      "SaaS 套餐等级价格、权益列表与推荐突出卡",
+      "pricing tier plan subscription 套餐 价格 订阅",
+    ],
+    [
+      "UiPaymentMethodTile",
+      "支付方式选卡按钮，展示卡号尾号与有效期",
+      "payment method card tile 支付 方式 卡",
+    ],
+    [
+      "UiCurrencyInput",
+      "带币种前缀与等宽数字的金额输入控件",
+      "currency input money amount 金额 币种 输入",
+    ],
+    [
+      "UiCostAttributionBar",
+      "多部门或业务维度的成本归因占比堆叠条",
+      "cost attribution breakdown finance 成本 归因 占比",
+    ],
+    [
+      "UiOrderStatusTrack",
+      "订单或流程阶段单行追踪胶囊条",
+      "order status track timeline 订单 追踪 状态",
+    ],
+    [
+      "UiReceiptCard",
+      "已核验电子交易凭据与导出回执卡片",
+      "receipt invoice proof download 回执 凭证 收据",
+    ],
+    [
+      "UiThresholdRuleRow",
+      "费用或用量阈值预警通知渠道配置开关行",
+      "threshold budget rule alert 阈值 预算 告警",
+    ],
+    [
+      "UiLogStreamPanel",
+      "分级着色、可双向平滑滚动的实时日志流面板",
+      "log stream console monitor scroll 日志 流 监控",
+    ],
+    [
+      "UiMetricSparkCard",
+      "内置轻量 SVG 趋势折线与变化徽标的指标卡",
+      "metric sparkline chart card 折线 趋势 指标",
+    ],
+    [
+      "UiPipelineStageBar",
+      "流水线各构建/部署阶段状态与耗时横条",
+      "pipeline stage ci cd build 流水线 阶段 部署",
+    ],
+    [
+      "UiBatchProgressCard",
+      "批量异步任务完成度、失败统计与中止控制卡",
+      "batch job progress cancel 批量 任务 进度",
+    ],
+    [
+      "UiDiagnosticBuckets",
+      "错误或状态诊断分布分桶徽标汇总卡",
+      "diagnostic buckets error summary 诊断 分桶 统计",
+    ],
+    [
+      "UiHeartbeatDot",
+      "实时服务心跳脉冲状态圆点徽标",
+      "heartbeat status dot live 心跳 在线 状态点",
+    ],
+    [
+      "UiIncidentBanner",
+      "线上事故影响范围与开始时间警戒通告栏",
+      "incident banner outage alert 事故 故障 通告",
+    ],
+    [
+      "UiCronPreview",
+      "Cron 表达式语义化解释与下次触发时间预览",
+      "cron schedule preview expression 定时 表达式 计划",
+    ],
+    [
+      "UiQuotaAlertStrip",
+      "资源配额使用率接近上限时的提示条与扩容入口",
+      "quota alert strip limit upgrade 配额 告警 扩容",
+    ],
+    [
+      "UiHealthCheckList",
+      "各依赖子系统探活延迟与健康状态清单",
+      "health check probe dependency 健康 检查 探活",
+    ],
+    [
+      "UiStackedTags",
+      "自动折叠超出数量、支持点击展开的紧凑标签组",
+      "stacked tags overflow expand 标签 折叠 徽标",
+    ],
+    [
+      "UiViewSwitcher",
+      "列表/看板/图表等多视图一键切换器",
+      "view switcher toggle layout 视图 切换",
+    ],
+    [
+      "UiSearchCommandBar",
+      "带快捷键提示徽标的紧凑命令检索输入栏",
+      "search command bar shortcut 搜索 命令 快捷键",
+    ],
+    [
+      "UiMultiSelect",
+      "多选条件芯片切换分组面板",
+      "multi select filter chips 多选 标签",
+    ],
+    [
+      "UiRangeSlider",
+      "可键盘微调的双端区间滑条与等宽范围读数",
+      "range slider dual input track 滑条 区间 滑块",
+    ],
+    [
+      "UiTimePicker",
+      "集成常用预设时间的原生时刻选择输入卡",
+      "time picker schedule preset 时间 选择 时刻",
+    ],
+    [
+      "UiJsonEditorField",
+      "带即时语法校验与一键美化的等宽 JSON 编辑框",
+      "json editor validate format 编辑 配置 校验",
+    ],
+    [
+      "UiSegmentedControl",
+      "统一视觉质感的高对比分段选择器",
+      "segmented control switch tabs 分段 选择",
+    ],
   ].map(([name, purpose, keywords]) => [
     name,
     { purpose, keywords: keywords.split(" ") },

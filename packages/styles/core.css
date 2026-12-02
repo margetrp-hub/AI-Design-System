@@ -2262,6 +2262,255 @@
   }
 }
 
+/* Cross-browser bidirectional scrollbar polish & scroll affordance hints */
+@property --ui-fade-start {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --ui-fade-end {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+.ui-theme {
+  --ui-scrollbar-thumb: color-mix(in srgb, var(--ui-muted) 72%, var(--ui-text));
+  --ui-scrollbar-thumb-hover: var(--ui-text);
+  --ui-scrollbar-track: transparent;
+}
+
+@media (prefers-contrast: more) {
+  .ui-theme {
+    --ui-scrollbar-thumb: var(--ui-text);
+    --ui-scrollbar-track: var(--ui-soft);
+  }
+}
+
+.ui-theme .ui-scroll-x,
+.ui-theme .ui-scroll-y,
+.ui-theme .ui-scroll-both,
+.ui-theme .ui-table-wrap,
+.ui-theme .ui-kanban,
+.ui-theme .ui-timeline,
+.ui-theme .ui-pricing-matrix,
+.ui-theme .ui-perm-matrix,
+.ui-theme .ui-lineage-path,
+.ui-theme .ui-code-body,
+.ui-theme .ui-curl-pre,
+.ui-theme .ui-webhook-payload,
+.ui-theme .ui-log-stream,
+.ui-theme .ui-workspace-tabs {
+  scrollbar-width: thin;
+  scrollbar-color: var(--ui-scrollbar-thumb) var(--ui-scrollbar-track);
+  overscroll-behavior: contain;
+}
+
+.ui-theme .ui-scroll-y,
+.ui-theme .ui-scroll-both,
+.ui-theme .ui-log-stream {
+  scrollbar-gutter: stable;
+}
+
+.ui-scroll-x {
+  overflow-x: auto;
+  overflow-y: hidden;
+  --ui-fade-size: 2rem;
+  --ui-fade-dir: right;
+  --ui-fade-start-pos: 0;
+  --ui-fade-end-pos: 100%;
+  scroll-padding-inline: var(--ui-fade-size);
+  mask:
+    linear-gradient(black, black) no-clip subtract,
+    linear-gradient(to var(--ui-fade-dir), black, transparent) var(--ui-fade-start-pos) 0 / var(--ui-fade-start) 100% no-repeat no-clip,
+    linear-gradient(to var(--ui-fade-dir), transparent, black) var(--ui-fade-end-pos) 0 / var(--ui-fade-end) 100% no-repeat no-clip;
+  animation: ui-reveal-fade-start linear both, ui-hide-fade-end linear both;
+  animation-timeline: scroll(self inline);
+  animation-range: 0 var(--ui-fade-size), calc(100% - var(--ui-fade-size)) 100%;
+}
+
+.ui-scroll-x:dir(rtl) {
+  --ui-fade-dir: left;
+  --ui-fade-start-pos: 100%;
+  --ui-fade-end-pos: 0;
+}
+
+@keyframes ui-reveal-fade-start {
+  to {
+    --ui-fade-start: var(--ui-fade-size);
+  }
+}
+
+@keyframes ui-hide-fade-end {
+  from {
+    --ui-fade-end: var(--ui-fade-size);
+  }
+}
+
+.ui-scroll-y {
+  overflow-y: auto;
+  overflow-x: hidden;
+  container-type: scroll-state;
+}
+
+.ui-scroll-y::before,
+.ui-scroll-y::after {
+  content: "";
+  display: block;
+  position: sticky;
+  block-size: 0.75rem;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.ui-scroll-y::before {
+  inset-block-start: 0;
+  margin-block-end: -0.75rem;
+  background: radial-gradient(farthest-side at 50% 0, rgb(0 0 0 / 0.16), transparent);
+}
+
+.ui-scroll-y::after {
+  inset-block-end: 0;
+  margin-block-start: -0.75rem;
+  background: radial-gradient(farthest-side at 50% 100%, rgb(0 0 0 / 0.16), transparent);
+}
+
+@container scroll-state(scrollable: block-start) {
+  .ui-scroll-y::before {
+    opacity: 1;
+  }
+}
+
+@container scroll-state(scrollable: block-end) {
+  .ui-scroll-y::after {
+    opacity: 1;
+  }
+}
+
+@supports not (container-type: scroll-state) {
+  .ui-scroll-y::before,
+  .ui-scroll-y::after {
+    animation: ui-show-scroll-shadow linear both;
+    animation-timeline: scroll();
+  }
+
+  .ui-scroll-y::before {
+    animation-range: 0 2rem;
+  }
+
+  .ui-scroll-y::after {
+    animation-direction: reverse;
+    animation-range: calc(100% - 2rem) 100%;
+  }
+}
+
+@keyframes ui-show-scroll-shadow {
+  to {
+    opacity: 1;
+  }
+}
+
+.ui-scroll-both {
+  overflow: auto;
+}
+
+/* Legacy fallback for WebKit/Blink engines without standard scrollbar-color */
+@supports not (scrollbar-color: auto) {
+  .ui-theme .ui-scroll-x,
+  .ui-theme .ui-scroll-y,
+  .ui-theme .ui-scroll-both,
+  .ui-theme .ui-table-wrap,
+  .ui-theme .ui-kanban,
+  .ui-theme .ui-timeline,
+  .ui-theme .ui-pricing-matrix,
+  .ui-theme .ui-perm-matrix,
+  .ui-theme .ui-lineage-path,
+  .ui-theme .ui-code-body,
+  .ui-theme .ui-curl-pre,
+  .ui-theme .ui-webhook-payload,
+  .ui-theme .ui-log-stream,
+  .ui-theme .ui-workspace-tabs {
+    scrollbar-width: auto;
+  }
+
+  .ui-theme .ui-scroll-x::-webkit-scrollbar,
+  .ui-theme .ui-scroll-y::-webkit-scrollbar,
+  .ui-theme .ui-scroll-both::-webkit-scrollbar,
+  .ui-theme .ui-table-wrap::-webkit-scrollbar,
+  .ui-theme .ui-kanban::-webkit-scrollbar,
+  .ui-theme .ui-timeline::-webkit-scrollbar,
+  .ui-theme .ui-pricing-matrix::-webkit-scrollbar,
+  .ui-theme .ui-perm-matrix::-webkit-scrollbar,
+  .ui-theme .ui-lineage-path::-webkit-scrollbar,
+  .ui-theme .ui-code-body::-webkit-scrollbar,
+  .ui-theme .ui-curl-pre::-webkit-scrollbar,
+  .ui-theme .ui-webhook-payload::-webkit-scrollbar,
+  .ui-theme .ui-log-stream::-webkit-scrollbar,
+  .ui-theme .ui-workspace-tabs::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  .ui-theme .ui-scroll-x::-webkit-scrollbar-thumb,
+  .ui-theme .ui-scroll-y::-webkit-scrollbar-thumb,
+  .ui-theme .ui-scroll-both::-webkit-scrollbar-thumb,
+  .ui-theme .ui-table-wrap::-webkit-scrollbar-thumb,
+  .ui-theme .ui-kanban::-webkit-scrollbar-thumb,
+  .ui-theme .ui-timeline::-webkit-scrollbar-thumb,
+  .ui-theme .ui-pricing-matrix::-webkit-scrollbar-thumb,
+  .ui-theme .ui-perm-matrix::-webkit-scrollbar-thumb,
+  .ui-theme .ui-lineage-path::-webkit-scrollbar-thumb,
+  .ui-theme .ui-code-body::-webkit-scrollbar-thumb,
+  .ui-theme .ui-curl-pre::-webkit-scrollbar-thumb,
+  .ui-theme .ui-webhook-payload::-webkit-scrollbar-thumb,
+  .ui-theme .ui-log-stream::-webkit-scrollbar-thumb,
+  .ui-theme .ui-workspace-tabs::-webkit-scrollbar-thumb {
+    background: var(--ui-scrollbar-thumb);
+    border-radius: 999px;
+  }
+
+  .ui-theme .ui-scroll-x::-webkit-scrollbar-thumb:hover,
+  .ui-theme .ui-scroll-y::-webkit-scrollbar-thumb:hover,
+  .ui-theme .ui-scroll-both::-webkit-scrollbar-thumb:hover,
+  .ui-theme .ui-table-wrap::-webkit-scrollbar-thumb:hover,
+  .ui-theme .ui-kanban::-webkit-scrollbar-thumb:hover,
+  .ui-theme .ui-timeline::-webkit-scrollbar-thumb:hover,
+  .ui-theme .ui-pricing-matrix::-webkit-scrollbar-thumb:hover,
+  .ui-theme .ui-perm-matrix::-webkit-scrollbar-thumb:hover,
+  .ui-theme .ui-lineage-path::-webkit-scrollbar-thumb:hover,
+  .ui-theme .ui-code-body::-webkit-scrollbar-thumb:hover,
+  .ui-theme .ui-curl-pre::-webkit-scrollbar-thumb:hover,
+  .ui-theme .ui-webhook-payload::-webkit-scrollbar-thumb:hover,
+  .ui-theme .ui-log-stream::-webkit-scrollbar-thumb:hover,
+  .ui-theme .ui-workspace-tabs::-webkit-scrollbar-thumb:hover {
+    background: var(--ui-scrollbar-thumb-hover);
+  }
+
+  .ui-theme .ui-scroll-x::-webkit-scrollbar-track,
+  .ui-theme .ui-scroll-y::-webkit-scrollbar-track,
+  .ui-theme .ui-scroll-both::-webkit-scrollbar-track,
+  .ui-theme .ui-table-wrap::-webkit-scrollbar-track,
+  .ui-theme .ui-kanban::-webkit-scrollbar-track,
+  .ui-theme .ui-timeline::-webkit-scrollbar-track,
+  .ui-theme .ui-pricing-matrix::-webkit-scrollbar-track,
+  .ui-theme .ui-perm-matrix::-webkit-scrollbar-track,
+  .ui-theme .ui-lineage-path::-webkit-scrollbar-track,
+  .ui-theme .ui-code-body::-webkit-scrollbar-track,
+  .ui-theme .ui-curl-pre::-webkit-scrollbar-track,
+  .ui-theme .ui-webhook-payload::-webkit-scrollbar-track,
+  .ui-theme .ui-log-stream::-webkit-scrollbar-track,
+  .ui-theme .ui-workspace-tabs::-webkit-scrollbar-track {
+    background: var(--ui-scrollbar-track);
+  }
+
+  .ui-theme ::-webkit-scrollbar-corner {
+    background: transparent;
+  }
+}
+
 /* === Business Stat Card, Filter Bar, Date Range Picker & Bottom Nav === */
 
 .ui-stat-card {
@@ -4020,4 +4269,355 @@
   border-radius: var(--ui-panel-radius);
   background: var(--ui-raised);
   box-shadow: var(--ui-overlay-shadow);
+}
+
+/* Batch 3 · Domain 03 (12 Billing, Reconciliation & Finance Components) */
+.ui-reconcile-diff,
+.ui-invoice-summary,
+.ui-balance-card,
+.ui-coupon-card,
+.ui-pricing-tier,
+.ui-cost-bar,
+.ui-receipt-card {
+  display: grid;
+  gap: 8px;
+  padding: var(--ui-inset);
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-panel-radius);
+  background: var(--ui-surface);
+}
+.ui-reconcile-diff[data-matched="false"] {
+  border-color: var(--ui-warning);
+}
+.ui-balance-amount {
+  font-family: var(--ui-font-mono);
+  font-size: 1.75rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.ui-ledger-row,
+.ui-payment-tile,
+.ui-threshold-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-radius);
+  background: var(--ui-surface);
+}
+.ui-payment-tile[aria-pressed="true"] {
+  border-color: var(--ui-accent);
+  background: var(--ui-accent-soft);
+}
+
+.ui-currency-input {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 10px;
+  min-height: var(--ui-control);
+  border: 1px solid var(--ui-input-border);
+  border-radius: var(--ui-radius);
+  background: var(--ui-canvas);
+}
+.ui-currency-input > input {
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--ui-text);
+  font-family: var(--ui-font-mono);
+  font-variant-numeric: tabular-nums;
+  width: 100%;
+}
+
+.ui-order-track {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 10px 12px;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-panel-radius);
+  background: var(--ui-surface);
+}
+
+/* Batch 3 · Domain 06 (10 Monitoring, Pipeline & Health Components) */
+.ui-log-stream {
+  display: grid;
+  gap: 4px;
+  max-height: 260px;
+  overflow: auto;
+  padding: 10px 12px;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-panel-radius);
+  background: var(--ui-canvas);
+  font-family: var(--ui-font-mono);
+  font-size: 12px;
+}
+.ui-log-line {
+  display: flex;
+  gap: 8px;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.ui-log-line[data-level="warn"] {
+  color: var(--ui-warning);
+}
+.ui-log-line[data-level="error"] {
+  color: var(--ui-danger);
+}
+
+.ui-spark-card,
+.ui-pipeline-bar,
+.ui-batch-card,
+.ui-diag-buckets,
+.ui-health-list {
+  display: grid;
+  gap: 8px;
+  padding: var(--ui-inset);
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-panel-radius);
+  background: var(--ui-surface);
+}
+
+.ui-pipeline-stages {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.ui-pipeline-stage {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-radius);
+  background: var(--ui-soft);
+  font-size: var(--ui-font-caption);
+}
+.ui-pipeline-stage[data-status="running"] {
+  border-color: var(--ui-info);
+  background: var(--ui-info-soft);
+}
+.ui-pipeline-stage[data-status="failed"] {
+  border-color: var(--ui-danger);
+  background: var(--ui-danger-soft);
+}
+
+.ui-heartbeat-dot {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--ui-font-caption);
+}
+.ui-heartbeat-dot::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--ui-muted);
+}
+.ui-heartbeat-dot[data-status="alive"]::before {
+  background: var(--ui-success);
+}
+.ui-heartbeat-dot[data-status="degraded"]::before {
+  background: var(--ui-warning);
+}
+.ui-heartbeat-dot[data-status="dead"]::before {
+  background: var(--ui-danger);
+}
+
+.ui-incident-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 12px 14px;
+  border: 1px solid var(--ui-danger);
+  border-radius: var(--ui-panel-radius);
+  background: var(--ui-danger-soft);
+}
+
+.ui-cron-preview,
+.ui-quota-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-radius);
+  background: var(--ui-soft);
+  font-size: var(--ui-font-caption);
+}
+
+/* Batch 3 & 4 · Domain 09 (Advanced Inputs, Range Slider & Interaction Controls) */
+.ui-stacked-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+
+.ui-view-switcher,
+.ui-segmented-ctrl {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-radius);
+  background: var(--ui-soft);
+}
+.ui-seg-btn {
+  border: 0;
+  padding: 5px 10px;
+  border-radius: calc(var(--ui-radius) - 2px);
+  background: transparent;
+  color: var(--ui-muted);
+  cursor: pointer;
+  font-size: var(--ui-font-caption);
+}
+.ui-seg-btn[aria-pressed="true"] {
+  background: var(--ui-surface);
+  color: var(--ui-text);
+  font-weight: 600;
+  box-shadow: var(--ui-shadow);
+}
+
+.ui-search-cmdbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border: 1px solid var(--ui-input-border);
+  border-radius: var(--ui-radius);
+  background: var(--ui-canvas);
+}
+.ui-search-cmdbar > input {
+  flex: 1;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--ui-text);
+}
+
+.ui-multi-select {
+  display: grid;
+  gap: 8px;
+  padding: 10px 12px;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-panel-radius);
+  background: var(--ui-surface);
+}
+.ui-multi-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+/* Range Slider with accessible 44px touch area, visible track and crisp thumb */
+.ui-range-slider {
+  display: grid;
+  gap: 6px;
+  padding: 8px 12px;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-panel-radius);
+  background: var(--ui-surface);
+}
+.ui-range-inputs {
+  display: grid;
+  gap: 6px;
+}
+.ui-range-inputs input[type="range"] {
+  width: 100%;
+  min-height: 36px;
+  accent-color: var(--ui-accent);
+  cursor: pointer;
+}
+.ui-range-inputs input[type="range"]:focus-visible {
+  outline: 2px solid var(--ui-accent);
+  outline-offset: 2px;
+}
+
+.ui-time-picker,
+.ui-json-editor {
+  display: grid;
+  gap: 6px;
+  padding: 10px 12px;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-panel-radius);
+  background: var(--ui-surface);
+}
+.ui-json-editor textarea {
+  width: 100%;
+  min-height: 110px;
+  font-family: var(--ui-font-mono);
+  font-size: 12px;
+  padding: 8px;
+  border: 1px solid var(--ui-input-border);
+  border-radius: var(--ui-radius);
+  background: var(--ui-canvas);
+  color: var(--ui-text);
+  resize: vertical;
+}
+
+.ui-rating-input {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.ui-rating-star {
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-radius);
+  background: var(--ui-soft);
+  color: var(--ui-muted);
+  min-width: 32px;
+  min-height: 32px;
+  cursor: pointer;
+}
+.ui-rating-star[data-active="true"] {
+  border-color: var(--ui-warning);
+  background: var(--ui-warning-soft);
+  color: var(--ui-warning);
+}
+
+.ui-inline-edit {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ui-kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px 6px;
+  border: 1px solid var(--ui-border);
+  border-bottom-width: 2px;
+  border-radius: 5px;
+  background: var(--ui-soft);
+  font-family: var(--ui-font-mono);
+  font-size: 11.5px;
+  line-height: 1.2;
+}
+
+.ui-hover-card-wrap {
+  position: relative;
+  display: inline-block;
+}
+.ui-hover-card-pop {
+  margin-top: 6px;
+  padding: 10px 12px;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-panel-radius);
+  background: var(--ui-raised);
+  box-shadow: var(--ui-overlay-shadow);
+  min-width: 220px;
 }

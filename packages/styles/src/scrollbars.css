@@ -1,0 +1,248 @@
+/* Cross-browser bidirectional scrollbar polish & scroll affordance hints */
+@property --ui-fade-start {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --ui-fade-end {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+.ui-theme {
+  --ui-scrollbar-thumb: color-mix(in srgb, var(--ui-muted) 72%, var(--ui-text));
+  --ui-scrollbar-thumb-hover: var(--ui-text);
+  --ui-scrollbar-track: transparent;
+}
+
+@media (prefers-contrast: more) {
+  .ui-theme {
+    --ui-scrollbar-thumb: var(--ui-text);
+    --ui-scrollbar-track: var(--ui-soft);
+  }
+}
+
+.ui-theme .ui-scroll-x,
+.ui-theme .ui-scroll-y,
+.ui-theme .ui-scroll-both,
+.ui-theme .ui-table-wrap,
+.ui-theme .ui-kanban,
+.ui-theme .ui-timeline,
+.ui-theme .ui-pricing-matrix,
+.ui-theme .ui-perm-matrix,
+.ui-theme .ui-lineage-path,
+.ui-theme .ui-code-body,
+.ui-theme .ui-curl-pre,
+.ui-theme .ui-webhook-payload,
+.ui-theme .ui-log-stream,
+.ui-theme .ui-workspace-tabs {
+  scrollbar-width: thin;
+  scrollbar-color: var(--ui-scrollbar-thumb) var(--ui-scrollbar-track);
+  overscroll-behavior: contain;
+}
+
+.ui-theme .ui-scroll-y,
+.ui-theme .ui-scroll-both,
+.ui-theme .ui-log-stream {
+  scrollbar-gutter: stable;
+}
+
+.ui-scroll-x {
+  overflow-x: auto;
+  overflow-y: hidden;
+  --ui-fade-size: 2rem;
+  --ui-fade-dir: right;
+  --ui-fade-start-pos: 0;
+  --ui-fade-end-pos: 100%;
+  scroll-padding-inline: var(--ui-fade-size);
+  mask:
+    linear-gradient(black, black) no-clip subtract,
+    linear-gradient(to var(--ui-fade-dir), black, transparent) var(--ui-fade-start-pos) 0 / var(--ui-fade-start) 100% no-repeat no-clip,
+    linear-gradient(to var(--ui-fade-dir), transparent, black) var(--ui-fade-end-pos) 0 / var(--ui-fade-end) 100% no-repeat no-clip;
+  animation: ui-reveal-fade-start linear both, ui-hide-fade-end linear both;
+  animation-timeline: scroll(self inline);
+  animation-range: 0 var(--ui-fade-size), calc(100% - var(--ui-fade-size)) 100%;
+}
+
+.ui-scroll-x:dir(rtl) {
+  --ui-fade-dir: left;
+  --ui-fade-start-pos: 100%;
+  --ui-fade-end-pos: 0;
+}
+
+@keyframes ui-reveal-fade-start {
+  to {
+    --ui-fade-start: var(--ui-fade-size);
+  }
+}
+
+@keyframes ui-hide-fade-end {
+  from {
+    --ui-fade-end: var(--ui-fade-size);
+  }
+}
+
+.ui-scroll-y {
+  overflow-y: auto;
+  overflow-x: hidden;
+  container-type: scroll-state;
+}
+
+.ui-scroll-y::before,
+.ui-scroll-y::after {
+  content: "";
+  display: block;
+  position: sticky;
+  block-size: 0.75rem;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.ui-scroll-y::before {
+  inset-block-start: 0;
+  margin-block-end: -0.75rem;
+  background: radial-gradient(farthest-side at 50% 0, rgb(0 0 0 / 0.16), transparent);
+}
+
+.ui-scroll-y::after {
+  inset-block-end: 0;
+  margin-block-start: -0.75rem;
+  background: radial-gradient(farthest-side at 50% 100%, rgb(0 0 0 / 0.16), transparent);
+}
+
+@container scroll-state(scrollable: block-start) {
+  .ui-scroll-y::before {
+    opacity: 1;
+  }
+}
+
+@container scroll-state(scrollable: block-end) {
+  .ui-scroll-y::after {
+    opacity: 1;
+  }
+}
+
+@supports not (container-type: scroll-state) {
+  .ui-scroll-y::before,
+  .ui-scroll-y::after {
+    animation: ui-show-scroll-shadow linear both;
+    animation-timeline: scroll();
+  }
+
+  .ui-scroll-y::before {
+    animation-range: 0 2rem;
+  }
+
+  .ui-scroll-y::after {
+    animation-direction: reverse;
+    animation-range: calc(100% - 2rem) 100%;
+  }
+}
+
+@keyframes ui-show-scroll-shadow {
+  to {
+    opacity: 1;
+  }
+}
+
+.ui-scroll-both {
+  overflow: auto;
+}
+
+/* Legacy fallback for WebKit/Blink engines without standard scrollbar-color */
+@supports not (scrollbar-color: auto) {
+  .ui-theme .ui-scroll-x,
+  .ui-theme .ui-scroll-y,
+  .ui-theme .ui-scroll-both,
+  .ui-theme .ui-table-wrap,
+  .ui-theme .ui-kanban,
+  .ui-theme .ui-timeline,
+  .ui-theme .ui-pricing-matrix,
+  .ui-theme .ui-perm-matrix,
+  .ui-theme .ui-lineage-path,
+  .ui-theme .ui-code-body,
+  .ui-theme .ui-curl-pre,
+  .ui-theme .ui-webhook-payload,
+  .ui-theme .ui-log-stream,
+  .ui-theme .ui-workspace-tabs {
+    scrollbar-width: auto;
+  }
+
+  .ui-theme .ui-scroll-x::-webkit-scrollbar,
+  .ui-theme .ui-scroll-y::-webkit-scrollbar,
+  .ui-theme .ui-scroll-both::-webkit-scrollbar,
+  .ui-theme .ui-table-wrap::-webkit-scrollbar,
+  .ui-theme .ui-kanban::-webkit-scrollbar,
+  .ui-theme .ui-timeline::-webkit-scrollbar,
+  .ui-theme .ui-pricing-matrix::-webkit-scrollbar,
+  .ui-theme .ui-perm-matrix::-webkit-scrollbar,
+  .ui-theme .ui-lineage-path::-webkit-scrollbar,
+  .ui-theme .ui-code-body::-webkit-scrollbar,
+  .ui-theme .ui-curl-pre::-webkit-scrollbar,
+  .ui-theme .ui-webhook-payload::-webkit-scrollbar,
+  .ui-theme .ui-log-stream::-webkit-scrollbar,
+  .ui-theme .ui-workspace-tabs::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  .ui-theme .ui-scroll-x::-webkit-scrollbar-thumb,
+  .ui-theme .ui-scroll-y::-webkit-scrollbar-thumb,
+  .ui-theme .ui-scroll-both::-webkit-scrollbar-thumb,
+  .ui-theme .ui-table-wrap::-webkit-scrollbar-thumb,
+  .ui-theme .ui-kanban::-webkit-scrollbar-thumb,
+  .ui-theme .ui-timeline::-webkit-scrollbar-thumb,
+  .ui-theme .ui-pricing-matrix::-webkit-scrollbar-thumb,
+  .ui-theme .ui-perm-matrix::-webkit-scrollbar-thumb,
+  .ui-theme .ui-lineage-path::-webkit-scrollbar-thumb,
+  .ui-theme .ui-code-body::-webkit-scrollbar-thumb,
+  .ui-theme .ui-curl-pre::-webkit-scrollbar-thumb,
+  .ui-theme .ui-webhook-payload::-webkit-scrollbar-thumb,
+  .ui-theme .ui-log-stream::-webkit-scrollbar-thumb,
+  .ui-theme .ui-workspace-tabs::-webkit-scrollbar-thumb {
+    background: var(--ui-scrollbar-thumb);
+    border-radius: 999px;
+  }
+
+  .ui-theme .ui-scroll-x::-webkit-scrollbar-thumb:hover,
+  .ui-theme .ui-scroll-y::-webkit-scrollbar-thumb:hover,
+  .ui-theme .ui-scroll-both::-webkit-scrollbar-thumb:hover,
+  .ui-theme .ui-table-wrap::-webkit-scrollbar-thumb:hover,
+  .ui-theme .ui-kanban::-webkit-scrollbar-thumb:hover,
+  .ui-theme .ui-timeline::-webkit-scrollbar-thumb:hover,
+  .ui-theme .ui-pricing-matrix::-webkit-scrollbar-thumb:hover,
+  .ui-theme .ui-perm-matrix::-webkit-scrollbar-thumb:hover,
+  .ui-theme .ui-lineage-path::-webkit-scrollbar-thumb:hover,
+  .ui-theme .ui-code-body::-webkit-scrollbar-thumb:hover,
+  .ui-theme .ui-curl-pre::-webkit-scrollbar-thumb:hover,
+  .ui-theme .ui-webhook-payload::-webkit-scrollbar-thumb:hover,
+  .ui-theme .ui-log-stream::-webkit-scrollbar-thumb:hover,
+  .ui-theme .ui-workspace-tabs::-webkit-scrollbar-thumb:hover {
+    background: var(--ui-scrollbar-thumb-hover);
+  }
+
+  .ui-theme .ui-scroll-x::-webkit-scrollbar-track,
+  .ui-theme .ui-scroll-y::-webkit-scrollbar-track,
+  .ui-theme .ui-scroll-both::-webkit-scrollbar-track,
+  .ui-theme .ui-table-wrap::-webkit-scrollbar-track,
+  .ui-theme .ui-kanban::-webkit-scrollbar-track,
+  .ui-theme .ui-timeline::-webkit-scrollbar-track,
+  .ui-theme .ui-pricing-matrix::-webkit-scrollbar-track,
+  .ui-theme .ui-perm-matrix::-webkit-scrollbar-track,
+  .ui-theme .ui-lineage-path::-webkit-scrollbar-track,
+  .ui-theme .ui-code-body::-webkit-scrollbar-track,
+  .ui-theme .ui-curl-pre::-webkit-scrollbar-track,
+  .ui-theme .ui-webhook-payload::-webkit-scrollbar-track,
+  .ui-theme .ui-log-stream::-webkit-scrollbar-track,
+  .ui-theme .ui-workspace-tabs::-webkit-scrollbar-track {
+    background: var(--ui-scrollbar-track);
+  }
+
+  .ui-theme ::-webkit-scrollbar-corner {
+    background: transparent;
+  }
+}

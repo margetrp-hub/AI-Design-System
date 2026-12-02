@@ -208,6 +208,27 @@
       "components": ["UiVariableChip", "UiPromptVersionList", "UiEvalScoreCard", "UiMemoryItemCard", "UiWorkflowNodeCard", "UiKnowledgeChunkCard"],
       "example": "packages/ui/src/ai/UiEvalScoreCard.vue",
       "note": "Prompt variables, version lists, benchmark eval scorecards, memory items, workflow DAG nodes and RAG chunks."
+    },
+    {
+      "id": "billing-reconciliation",
+      "frameworks": ["vue", "react"],
+      "components": ["UiReconcileDiff", "UiInvoiceSummary", "UiBalanceCard", "UiLedgerRow", "UiCouponBatchCard", "UiPricingTierCard", "UiPaymentMethodTile", "UiCurrencyInput", "UiCostAttributionBar", "UiOrderStatusTrack", "UiReceiptCard", "UiThresholdRuleRow"],
+      "example": "packages/ui/src/billing/UiInvoiceSummary.vue",
+      "note": "Billing summaries, account reconciliation diffs, cost attribution bars, balances and pricing tier cards."
+    },
+    {
+      "id": "ops-pipelines-monitoring",
+      "frameworks": ["vue", "react"],
+      "components": ["UiLogStreamPanel", "UiMetricSparkCard", "UiPipelineStageBar", "UiBatchProgressCard", "UiDiagnosticBuckets", "UiHeartbeatDot", "UiIncidentBanner", "UiCronPreview", "UiQuotaAlertStrip", "UiHealthCheckList"],
+      "example": "packages/ui/src/ops/UiLogStreamPanel.vue",
+      "note": "Bidirectional scrollable log streams, sparkline metrics, pipeline stages, batch progress and health probes."
+    },
+    {
+      "id": "advanced-inputs-sliders",
+      "frameworks": ["vue", "react"],
+      "components": ["UiStackedTags", "UiViewSwitcher", "UiSearchCommandBar", "UiMultiSelect", "UiRangeSlider", "UiTimePicker", "UiJsonEditorField", "UiSegmentedControl"],
+      "example": "packages/ui/src/advanced/UiRangeSlider.vue",
+      "note": "Range sliders, JSON editors, time pickers, multi-selects, segmented controls and stacked tags."
     }
   ]
 }

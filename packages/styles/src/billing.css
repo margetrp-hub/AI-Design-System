@@ -1,0 +1,73 @@
+/* Batch 3 · Domain 03 (12 Billing, Reconciliation & Finance Components) */
+.ui-reconcile-diff,
+.ui-invoice-summary,
+.ui-balance-card,
+.ui-coupon-card,
+.ui-pricing-tier,
+.ui-cost-bar,
+.ui-receipt-card {
+  display: grid;
+  gap: 8px;
+  padding: var(--ui-inset);
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-panel-radius);
+  background: var(--ui-surface);
+}
+.ui-reconcile-diff[data-matched="false"] {
+  border-color: var(--ui-warning);
+}
+.ui-balance-amount {
+  font-family: var(--ui-font-mono);
+  font-size: 1.75rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.ui-ledger-row,
+.ui-payment-tile,
+.ui-threshold-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-radius);
+  background: var(--ui-surface);
+}
+.ui-payment-tile[aria-pressed="true"] {
+  border-color: var(--ui-accent);
+  background: var(--ui-accent-soft);
+}
+
+.ui-currency-input {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 10px;
+  min-height: var(--ui-control);
+  border: 1px solid var(--ui-input-border);
+  border-radius: var(--ui-radius);
+  background: var(--ui-canvas);
+}
+.ui-currency-input > input {
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--ui-text);
+  font-family: var(--ui-font-mono);
+  font-variant-numeric: tabular-nums;
+  width: 100%;
+}
+
+.ui-order-track {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 10px 12px;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-panel-radius);
+  background: var(--ui-surface);
+}

@@ -147,6 +147,47 @@ export { default as UiAccessPolicyRow } from "./governance/UiAccessPolicyRow.vue
 export { default as UiMemberListRow } from "./governance/UiMemberListRow.vue";
 export { default as UiConsentBanner } from "./governance/UiConsentBanner.vue";
 
+export { default as UiReconcileDiff } from "./billing/UiReconcileDiff.vue";
+export { default as UiInvoiceSummary } from "./billing/UiInvoiceSummary.vue";
+export type { InvoiceLine } from "./billing/UiInvoiceSummary.vue";
+export { default as UiBalanceCard } from "./billing/UiBalanceCard.vue";
+export { default as UiLedgerRow } from "./billing/UiLedgerRow.vue";
+export { default as UiCouponBatchCard } from "./billing/UiCouponBatchCard.vue";
+export { default as UiPricingTierCard } from "./billing/UiPricingTierCard.vue";
+export { default as UiPaymentMethodTile } from "./billing/UiPaymentMethodTile.vue";
+export { default as UiCurrencyInput } from "./billing/UiCurrencyInput.vue";
+export { default as UiCostAttributionBar } from "./billing/UiCostAttributionBar.vue";
+export type { CostSlice } from "./billing/UiCostAttributionBar.vue";
+export { default as UiOrderStatusTrack } from "./billing/UiOrderStatusTrack.vue";
+export type { OrderStage } from "./billing/UiOrderStatusTrack.vue";
+export { default as UiReceiptCard } from "./billing/UiReceiptCard.vue";
+export { default as UiThresholdRuleRow } from "./billing/UiThresholdRuleRow.vue";
+
+export { default as UiLogStreamPanel } from "./ops/UiLogStreamPanel.vue";
+export type { LogStreamLine } from "./ops/UiLogStreamPanel.vue";
+export { default as UiMetricSparkCard } from "./ops/UiMetricSparkCard.vue";
+export { default as UiPipelineStageBar } from "./ops/UiPipelineStageBar.vue";
+export type { PipelineStage } from "./ops/UiPipelineStageBar.vue";
+export { default as UiBatchProgressCard } from "./ops/UiBatchProgressCard.vue";
+export { default as UiDiagnosticBuckets } from "./ops/UiDiagnosticBuckets.vue";
+export type { DiagnosticBucket } from "./ops/UiDiagnosticBuckets.vue";
+export { default as UiHeartbeatDot } from "./ops/UiHeartbeatDot.vue";
+export { default as UiIncidentBanner } from "./ops/UiIncidentBanner.vue";
+export { default as UiCronPreview } from "./ops/UiCronPreview.vue";
+export { default as UiQuotaAlertStrip } from "./ops/UiQuotaAlertStrip.vue";
+export { default as UiHealthCheckList } from "./ops/UiHealthCheckList.vue";
+export type { HealthCheckItem } from "./ops/UiHealthCheckList.vue";
+
+export { default as UiStackedTags } from "./advanced/UiStackedTags.vue";
+export { default as UiViewSwitcher } from "./advanced/UiViewSwitcher.vue";
+export type { ViewOption } from "./advanced/UiViewSwitcher.vue";
+export { default as UiSearchCommandBar } from "./advanced/UiSearchCommandBar.vue";
+export { default as UiMultiSelect } from "./advanced/UiMultiSelect.vue";
+export { default as UiRangeSlider } from "./advanced/UiRangeSlider.vue";
+export { default as UiTimePicker } from "./advanced/UiTimePicker.vue";
+export { default as UiJsonEditorField } from "./advanced/UiJsonEditorField.vue";
+export { default as UiSegmentedControl } from "./advanced/UiSegmentedControl.vue";
+
 export {
   compositionChoices,
   coreDesignIds,

@@ -14,9 +14,9 @@ import * as ReactCore from "../packages/react/dist/core.js";
 import * as ReactAi from "../packages/react/dist/ai-entry.js";
 import * as ReactEffects from "../packages/react/dist/effects-entry.js";
 
-test("React subpath exports expose all 130 components without overlap errors", () => {
+test("React subpath exports expose all 160 components without overlap errors", () => {
   const names = Object.keys(ReactAll).filter((key) => /^Ui[A-Z]/.test(key));
-  assert.equal(names.length, 130, `Expected 130 Ui* exports, got ${names.length}: ${names.join(", ")}`);
+  assert.equal(names.length, 160, `Expected 160 Ui* exports, got ${names.length}: ${names.join(", ")}`);
   assert.ok("UiDataTable" in ReactCore);
   assert.ok("UiDialog" in ReactCore);
   assert.ok("UiDrawer" in ReactCore);
@@ -467,6 +467,29 @@ test("React themeAttributes, AI className forwarding and layered CSS exports wor
   assert.match(b2Html, /class="ui-two-factor"/);
   assert.match(b2Html, /class="ui-eval-card"/);
   assert.match(b2Html, /class="ui-workflow-node"/);
+
+  const b3Html = renderToStaticMarkup(
+    h(
+      ReactCore.UiTheme,
+      { skin: "console", design: "astryx" },
+      h(
+        "div",
+        null,
+        h(ReactCore.UiReconcileDiff, { title: "月度结算", ledgerTotal: 1000, statementTotal: 1000 }),
+        h(ReactCore.UiInvoiceSummary, { invoiceNo: "INV-2026-01", period: "2026-12", total: "¥ 240.00" }),
+        h(ReactCore.UiLogStreamPanel, { lines: [{ id: "1", time: "04:15", level: "info", message: "Stream ready" }] }),
+        h(ReactCore.UiMetricSparkCard, { label: "QPS", value: 420, points: [380, 410, 420] }),
+        h(ReactCore.UiRangeSlider, { label: "并发限制", min: 0, max: 100, defaultStart: 10, defaultEnd: 80 }),
+        h(ReactCore.UiJsonEditorField, { defaultValue: '{"ok":true}' }),
+      ),
+    ),
+  );
+  assert.match(b3Html, /class="ui-reconcile-diff"/);
+  assert.match(b3Html, /class="ui-invoice-summary"/);
+  assert.match(b3Html, /class="ui-log-stream"/);
+  assert.match(b3Html, /class="ui-spark-card"/);
+  assert.match(b3Html, /class="ui-range-slider"/);
+  assert.match(b3Html, /class="ui-json-editor"/);
 
   for (const [pkgFile, files] of [
     ["packages/styles/package.json", ["tokens.css", "layered.css"]],
