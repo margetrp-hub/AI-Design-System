@@ -187,6 +187,48 @@ export { default as UiRangeSlider } from "./advanced/UiRangeSlider.vue";
 export { default as UiTimePicker } from "./advanced/UiTimePicker.vue";
 export { default as UiJsonEditorField } from "./advanced/UiJsonEditorField.vue";
 export { default as UiSegmentedControl } from "./advanced/UiSegmentedControl.vue";
+export { default as UiRatingInput } from "./advanced/UiRatingInput.vue";
+export { default as UiInlineEditableText } from "./advanced/UiInlineEditableText.vue";
+export { default as UiShortcutKey } from "./advanced/UiShortcutKey.vue";
+export { default as UiHoverDetailCard } from "./advanced/UiHoverDetailCard.vue";
+
+export { default as UiMediaGalleryGrid } from "./media/UiMediaGalleryGrid.vue";
+export type { MediaGalleryItem } from "./media/UiMediaGalleryGrid.vue";
+export { default as UiImageCompareSlider } from "./media/UiImageCompareSlider.vue";
+export { default as UiLightboxModal } from "./media/UiLightboxModal.vue";
+export { default as UiVideoMarkerBar } from "./media/UiVideoMarkerBar.vue";
+export type { VideoMarker } from "./media/UiVideoMarkerBar.vue";
+export { default as UiAspectRatioPicker } from "./media/UiAspectRatioPicker.vue";
+export { default as UiColorSwatchPicker } from "./media/UiColorSwatchPicker.vue";
+export type { SwatchOption } from "./media/UiColorSwatchPicker.vue";
+export { default as UiInboxMessageRow } from "./media/UiInboxMessageRow.vue";
+export { default as UiVerificationCodeCard } from "./media/UiVerificationCodeCard.vue";
+export { default as UiAttachmentChip } from "./media/UiAttachmentChip.vue";
+export { default as UiAssetMetaDrawer } from "./media/UiAssetMetaDrawer.vue";
+export type { AssetMetaItem } from "./media/UiAssetMetaDrawer.vue";
+export { default as UiRichCardPreview } from "./media/UiRichCardPreview.vue";
+export { default as UiFormatConverterBar } from "./media/UiFormatConverterBar.vue";
+
+export { default as UiPageHeader } from "./shell/UiPageHeader.vue";
+export { default as UiSidebarNav } from "./shell/UiSidebarNav.vue";
+export type { SidebarNavItem } from "./shell/UiSidebarNav.vue";
+export { default as UiMobileSheet } from "./shell/UiMobileSheet.vue";
+export { default as UiNotificationCenter } from "./shell/UiNotificationCenter.vue";
+export type { NotificationEntry } from "./shell/UiNotificationCenter.vue";
+export { default as UiBentoGrid } from "./shell/UiBentoGrid.vue";
+export type { BentoTile } from "./shell/UiBentoGrid.vue";
+export { default as UiFeatureCompareTable } from "./shell/UiFeatureCompareTable.vue";
+export type { FeatureCompareRow } from "./shell/UiFeatureCompareTable.vue";
+export { default as UiTestimonialCard } from "./shell/UiTestimonialCard.vue";
+export { default as UiFaqAccordion } from "./shell/UiFaqAccordion.vue";
+export type { FaqItem } from "./shell/UiFaqAccordion.vue";
+export { default as UiChangelogList } from "./shell/UiChangelogList.vue";
+export type { ChangelogEntry } from "./shell/UiChangelogList.vue";
+export { default as UiErrorPage } from "./shell/UiErrorPage.vue";
+export { default as UiShortcutHelpDialog } from "./shell/UiShortcutHelpDialog.vue";
+export type { ShortcutBinding } from "./shell/UiShortcutHelpDialog.vue";
+export { default as UiWizardShell } from "./shell/UiWizardShell.vue";
+export type { WizardStep } from "./shell/UiWizardShell.vue";
 
 export {
   compositionChoices,

@@ -1,5 +1,16 @@
 # Verification
 
+## Release · 1.2.0 – 1.5.0 · 2026-12-03
+
+Renamed the design system to **OHLao Craft UI** (while keeping `@ai-design-system/*` package scopes), purged all legacy project skin aliases and vertical-industry labels (`console` | `workspace` | `warm` generic skins only), added global bidirectional scrollbar polish (`packages/styles/src/scrollbars.css`), and expanded cross-framework parity across 4 batched releases (`v1.2.0` -> `v1.3.0` -> `v1.4.0` -> `v1.5.0`) by **+120 dual-framework components (+240 exports)** covering Workbench, MaaS Gateway, Multi-Agent/Orchestration/Multimodal, Universal Data Platform Telemetry, RBAC/2FA Governance, Billing & Reconciliation, Ops Pipelines & Monitoring, Media & Inbox, Advanced Inputs & Range Sliders, and App Shell/Marketing Fallbacks. Totals: **207 Vue + 190 React = 397** production exports.
+
+| Area | Change & Result |
+| --- | --- |
+| Brand & Legacy Purge (`v1.2.0`) | Renamed UI, catalog titles, CLI recipe banners, and docs to **OHLao Craft UI**; replaced legacy project skin enums with generic `workspace`/`warm` (React default fallback updated to `console`), verified 0 legacy/industry matches across the entire repo. |
+| Scrollbar & Slider Polish (`v1.4.0`) | Added `packages/styles/src/scrollbars.css` with high-contrast `--ui-scrollbar-thumb`, `scrollbar-width: thin`, `@media (prefers-contrast: more)`, `@supports not (scrollbar-color: auto)` WebKit fallbacks + transparent `::-webkit-scrollbar-corner`, zero-JS `.ui-scroll-x` fade masks (`@property` + `scroll(self inline)` + RTL), `.ui-scroll-y` scroll-state sticky shadows, and `.ui-scroll-both` containers + dual-handle `UiRangeSlider`. |
+| Vue & React Expansion (**397** exports) | Unified all 6 packages at `1.5.0`; Vue **87 -> 207** & React **70 -> 190** across 10 modular CSS domains while keeping `@radix-ui/react-slot` as `@ai-design-system/react`'s sole external runtime dependency. |
+| Source, Pack & Browser Gates (`v1.5.0`) | `npm run build:styles` (8 CSS outputs), `npm run build:registry` (397 components), `npm run check` (`build:tokens`, `build:styles`, `typecheck`, **27 / 27** Node unit tests, catalog Vite build, `build:react`, `build:examples`, `build-styles --check`, `build-registry --check`), `npm run pack:all`, `npm run check:packages` (`verified`), and `npx playwright test` (**43 / 43**) all passed. |
+
 ## Release · 1.1.0 · 2026-12-02
 
 Converged visual-language presentation (**6 core production + 7 archived compatible**), completed the Agent UI suite (`UiCodeBlock`, `UiSlashCommandMenu`, `UiAgentPlanBar`, `UiMessageFeedback`), added `tokens.getChartPalette()`, business productivity tools (`UiChartCard`, `UiKeyValueEditor`, `UiBulkActionBar`), 5-variant SVG illustrations on `UiEmptyState`, 6 more zero-dependency React core primitives (`UiAccordion`, `UiBreadcrumbs`, `UiCommand`, `UiTagsInput`, `UiFilePicker`, `UiAsyncState`), and automated tag release workflow (`.github/workflows/release.yml`). Totals: **87 Vue + 70 React = 157** production exports.

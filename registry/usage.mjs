@@ -702,6 +702,156 @@ export const usage = Object.fromEntries(
       "统一视觉质感的高对比分段选择器",
       "segmented control switch tabs 分段 选择",
     ],
+    [
+      "UiMediaGalleryGrid",
+      "响应式媒体素材网格选择面板，支持图片/视频/音频/文档",
+      "media gallery grid image video 媒体 画廊 素材",
+    ],
+    [
+      "UiImageCompareSlider",
+      "前后视觉或生成效果滑动对比遮罩滑块",
+      "image compare slider before after 对比 滑块",
+    ],
+    [
+      "UiLightboxModal",
+      "支持高清图像或预览内容的遮罩灯箱弹窗",
+      "lightbox modal preview zoom 灯箱 预览 弹窗",
+    ],
+    [
+      "UiVideoMarkerBar",
+      "音视频片段打点标记与快捷跳转时间条",
+      "video marker timeline jump 视频 打点 标记",
+    ],
+    [
+      "UiAspectRatioPicker",
+      "1:1/4:3/16:9/9:16/21:9 画面画幅比例选择器",
+      "aspect ratio picker crop generate 比例 画幅",
+    ],
+    [
+      "UiColorSwatchPicker",
+      "可视化圆形色板拾色按钮组",
+      "color swatch picker palette 拾色 色板 颜色",
+    ],
+    [
+      "UiInboxMessageRow",
+      "收件箱与通知消息摘要行，突出未读标识与阅读入口",
+      "inbox message mail row unread 收件箱 邮件 消息",
+    ],
+    [
+      "UiVerificationCodeCard",
+      "一次性验证码大号等宽高亮展示与一键复制卡",
+      "verification code otp copy 验证码 一次性",
+    ],
+    [
+      "UiAttachmentChip",
+      "带文件大小、下载与移除动作的紧凑附件胶囊",
+      "attachment chip file download 附件 文件 胶囊",
+    ],
+    [
+      "UiAssetMetaDrawer",
+      "多媒体素材格式、尺寸、文件大小与属性详情面板",
+      "asset meta drawer info properties 素材 元信息 属性",
+    ],
+    [
+      "UiRichCardPreview",
+      "链接与外部资源的富文本卡片预览摘要",
+      "rich link preview card og 富文本 链接 预览",
+    ],
+    [
+      "UiFormatConverterBar",
+      "文件或媒体目标格式下拉转换与导出动作条",
+      "format converter export webp mp4 格式 转换 导出",
+    ],
+    [
+      "UiRatingInput",
+      "键盘无障碍星级评分输入控件",
+      "rating stars score review 评分 星级 打分",
+    ],
+    [
+      "UiInlineEditableText",
+      "点击即改的行内文本编辑与保存/取消控件",
+      "inline editable text rename 行内 编辑 重命名",
+    ],
+    [
+      "UiShortcutKey",
+      "标准实体按键帽样式快捷键组合渲染器",
+      "shortcut keycap kbd 快捷键 按键",
+    ],
+    [
+      "UiHoverDetailCard",
+      "悬停或点击触发的轻量化明细浮层卡",
+      "hover detail card popover 悬停 详情 浮层",
+    ],
+    [
+      "UiToolSchemaPreview",
+      "AI Function Calling 工具入参定义与必填约束预览卡",
+      "tool schema function calling params 工具 参数 预览",
+    ],
+    [
+      "UiVoiceWaveBar",
+      "语音输入与音频合成实时电平波形条状态卡",
+      "voice wave audio bar level 语音 波形 音频",
+    ],
+    [
+      "UiPageHeader",
+      "标准化页面眉标、大标题、副说明与右侧动作区页头",
+      "page header title actions breadcrumb 页头 标题",
+    ],
+    [
+      "UiSidebarNav",
+      "后台左侧模块化分组垂直导航与徽标计数列表",
+      "sidebar navigation menu links 侧栏 导航",
+    ],
+    [
+      "UiMobileSheet",
+      "贴合底部安全区与纵向滚动的移动端抽屉面板",
+      "mobile sheet bottom drawer 抽屉 移动端",
+    ],
+    [
+      "UiNotificationCenter",
+      "纵向滚动、带未读态与一键全部已读的消息中心",
+      "notification center inbox feed 通知 中心 消息",
+    ],
+    [
+      "UiBentoGrid",
+      "自适应多列产品特性 Bento 网格容器",
+      "bento grid showcase features 网格 特性 展示",
+    ],
+    [
+      "UiFeatureCompareTable",
+      "带横向渐隐滑条的套餐或版本能力对比表",
+      "feature compare table plans 对比 方案 表",
+    ],
+    [
+      "UiTestimonialCard",
+      "客户引用证言与身份背书展示卡",
+      "testimonial quote review card 证言 引用 评价",
+    ],
+    [
+      "UiFaqAccordion",
+      "原生语义可展开折叠的常见问题解答列表",
+      "faq accordion questions answers 问答 折叠",
+    ],
+    [
+      "UiChangelogList",
+      "版本发布日期、标签与变更摘要时间线",
+      "changelog release notes timeline 更新日志 版本",
+    ],
+    [
+      "UiErrorPage",
+      "404/500/无权限通用异常兜底状态页与重试入口",
+      "error page 404 500 fallback 错误页 兜底",
+    ],
+    [
+      "UiShortcutHelpDialog",
+      "快捷键分类对照帮助弹层面板",
+      "shortcut help dialog keymap 快捷键 帮助",
+    ],
+    [
+      "UiWizardShell",
+      "带步骤徽标与上下步控制的多步配置向导容器",
+      "wizard shell multi step form 向导 多步",
+    ],
   ].map(([name, purpose, keywords]) => [
     name,
     { purpose, keywords: keywords.split(" ") },

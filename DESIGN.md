@@ -1,6 +1,6 @@
 # OHLao Craft UI · 设计契约
 
-版本：1.2.0，2026-12-03。设计值以 [tokens.json](packages/tokens/tokens.json) 为唯一事实源；组件接口以 [components.md](docs/components.md) 与 [registry/manifest.json](registry/manifest.json) 为准。支持自由组合的完整视觉语言，颜色变化或几个圆角参数不等于新风格。核心样式通过 `packages/styles/src/` 模块构建为 `core / languages / languages/<tier1>.css / effects / ai / studio`，字体包由宿主按需单独安装，16 个完整案例归属工坊演示。实际支持平台及验证见 [verification.md](docs/verification.md)。
+版本：1.5.0，2026-12-03。设计值以 [tokens.json](packages/tokens/tokens.json) 为唯一事实源；组件接口以 [components.md](docs/components.md) 与 [registry/manifest.json](registry/manifest.json) 为准。支持自由组合的完整视觉语言，颜色变化或几个圆角参数不等于新风格。核心样式通过 `packages/styles/src/` 模块构建为 `core / languages / languages/<tier1>.css / effects / ai / studio`，内置 `scrollbars.css` 上下左右滑动条优化；字体包由宿主按需单独安装，16 个完整案例归属工坊演示。实际支持平台及验证见 [verification.md](docs/verification.md)。
 
 ## 完整视觉语言与独立搭配
 

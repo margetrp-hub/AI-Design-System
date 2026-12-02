@@ -14,9 +14,9 @@ import * as ReactCore from "../packages/react/dist/core.js";
 import * as ReactAi from "../packages/react/dist/ai-entry.js";
 import * as ReactEffects from "../packages/react/dist/effects-entry.js";
 
-test("React subpath exports expose all 160 components without overlap errors", () => {
+test("React subpath exports expose all 190 components without overlap errors", () => {
   const names = Object.keys(ReactAll).filter((key) => /^Ui[A-Z]/.test(key));
-  assert.equal(names.length, 160, `Expected 160 Ui* exports, got ${names.length}: ${names.join(", ")}`);
+  assert.equal(names.length, 190, `Expected 190 Ui* exports, got ${names.length}: ${names.join(", ")}`);
   assert.ok("UiDataTable" in ReactCore);
   assert.ok("UiDialog" in ReactCore);
   assert.ok("UiDrawer" in ReactCore);
@@ -490,6 +490,36 @@ test("React themeAttributes, AI className forwarding and layered CSS exports wor
   assert.match(b3Html, /class="ui-spark-card"/);
   assert.match(b3Html, /class="ui-range-slider"/);
   assert.match(b3Html, /class="ui-json-editor"/);
+
+  const b4Html = renderToStaticMarkup(
+    h(
+      ReactCore.UiTheme,
+      { skin: "warm", design: "atelier" },
+      h(
+        "div",
+        null,
+        h(ReactCore.UiMediaGalleryGrid, {
+          items: [{ id: "m1", title: "Banner", kind: "image" }],
+        }),
+        h(ReactCore.UiVerificationCodeCard, { service: "Auth", code: "482910" }),
+        h(ReactCore.UiBentoGrid, {
+          tiles: [{ id: "t1", title: "Grid", summary: "Responsive bento grid" }],
+        }),
+        h(ReactCore.UiErrorPage, { code: 404, title: "未找到", description: "返回首页" }),
+        h(ReactAi.UiToolSchemaPreview, {
+          toolName: "run_query",
+          parameters: [{ name: "sql", type: "string", required: true }],
+        }),
+        h(ReactAi.UiVoiceWaveBar, { active: true }),
+      ),
+    ),
+  );
+  assert.match(b4Html, /class="ui-media-gallery"/);
+  assert.match(b4Html, /class="ui-verify-code-card"/);
+  assert.match(b4Html, /class="ui-bento-grid"/);
+  assert.match(b4Html, /class="ui-error-page"/);
+  assert.match(b4Html, /class="ui-tool-schema"/);
+  assert.match(b4Html, /class="ui-voice-wave"/);
 
   for (const [pkgFile, files] of [
     ["packages/styles/package.json", ["tokens.css", "layered.css"]],

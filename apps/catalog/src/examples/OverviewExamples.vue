@@ -23,6 +23,10 @@ import {
   UiKeyValueEditor,
   UiBulkActionBar,
   UiEmptyState,
+  UiModelSelector,
+  UiRateLimitBadge,
+  UiRangeSlider,
+  UiBentoGrid,
   useToast,
 } from "@ai-design-system/ui";
 import { ArrowRight, ArrowUpRight, MoreHorizontal } from "@lucide/vue";
@@ -48,6 +52,9 @@ const deLang = ref(false);
 const ctaLayout = ref<"split" | "centered" | "banner">("split");
 const ctaSurface = ref<"plain" | "tinted" | "contrast">("tinted");
 const footerVariant = ref<"columns" | "minimal" | "wordmark">("columns");
+const demoModel = ref("gpt-4o");
+const demoRateMin = ref(20);
+const demoRateMax = ref(80);
 const footerColumns = [
   {
     title: "组件与资产",
@@ -425,6 +432,63 @@ const vueCount = manifest.items.filter(
             批量测活
           </UiButton>
         </UiBulkActionBar>
+      </div>
+    </UiPanel>
+    <UiPanel
+      style="grid-column: 1 / -1; min-width: 0; max-width: 100%"
+      title="v1.5.0 通用工作套件与上下左右滑动条优化"
+      description="展示 MaaS 模型网关、区间滑条，以及基于 Modern Web Guidance 打造的渐隐/高对比自适应双向滚动条"
+    >
+      <div class="form-stack" style="min-width: 0">
+        <div class="ui-actions">
+          <UiRateLimitBadge metric="RPM" :remaining="180" :limit="200" :reset-seconds="18" />
+          <UiRateLimitBadge metric="TPM" :remaining="12000" :limit="100000" :reset-seconds="42" />
+        </div>
+        <div class="two-fields" style="min-width: 0">
+          <UiModelSelector
+            v-model="demoModel"
+            :searchable="false"
+            :models="[
+              { id: 'gpt-4o', name: '通用推理主力模型', provider: 'Gateway Core', contextWindow: '128K', pricingLabel: '¥0.015 / 1K', capabilities: ['JSON', 'Tools'] },
+              { id: 'embed-v3', name: '高精度向量模型', provider: 'Gateway Core', contextWindow: '8K', capabilities: ['Embedding'] },
+            ]"
+          />
+          <UiRangeSlider
+            v-model:start="demoRateMin"
+            v-model:end="demoRateMax"
+            label="并发配额安全阈值"
+            unit="%"
+          />
+        </div>
+        <div class="ui-scroll-x" style="max-width: 100%; min-width: 0; padding: 8px 0">
+          <div style="display: inline-flex; gap: 8px; white-space: nowrap">
+            <UiBadge tone="info">横向渐隐滑条 · RTL 自适应</UiBadge>
+            <UiBadge>scrollbar-width: thin</UiBadge>
+            <UiBadge>prefers-contrast: more</UiBadge>
+            <UiBadge>WebKit corner 透明</UiBadge>
+            <UiBadge>overscroll-behavior: contain</UiBadge>
+            <UiBadge>397 双端导出齐平</UiBadge>
+          </div>
+        </div>
+        <div
+          class="ui-scroll-both"
+          tabindex="0"
+          aria-label="上下左右双向滚动示例容器"
+          style="max-width: 100%; min-width: 0; max-height: 110px; border: 1px solid var(--ui-border); border-radius: var(--ui-radius); padding: 10px"
+        >
+          <div style="min-width: 720px; display: grid; gap: 6px; font-size: 12px; color: var(--ui-muted)">
+            <strong>双向精细滚动区（.ui-scroll-both · 上下左右均可独立滑动且锁定滑槽宽度）</strong>
+            <span>Row 01 · OHLao Craft UI v1.5.0 — Gateway / Workbench / Governance / Billing / Media / Shell 通用组件套件已就绪。</span>
+            <span>Row 02 · 自动适配深浅色模式与系统高对比度，防止页面整体横向溢出，保持 320px 移动端视口稳态。</span>
+            <span>Row 03 · Scrollbar corner transparent fallback & scroll-gutter: stable.</span>
+          </div>
+        </div>
+        <UiBentoGrid
+          :tiles="[
+            { id: 't1', title: '207 Vue 组件', summary: '覆盖核心工作台、MaaS 网关、数据平台与多模态收件箱', tag: 'CORE/AI' },
+            { id: 't2', title: '190 React 组件', summary: '零新增三方运行时依赖，全量 Typed Props 与 SSR 齐平', tag: 'PARITY' },
+          ]"
+        />
       </div>
     </UiPanel>
   </div>

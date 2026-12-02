@@ -64,6 +64,14 @@ export {
   type UiKnowledgeChunkCardProps,
 } from "./ai/orchestration.js";
 
+export {
+  UiToolSchemaPreview,
+  UiVoiceWaveBar,
+  type ToolParam,
+  type UiToolSchemaPreviewProps,
+  type UiVoiceWaveBarProps,
+} from "./ai/multimodal.js";
+
 export type {
   TaskLogEntry,
   TaskStatus,

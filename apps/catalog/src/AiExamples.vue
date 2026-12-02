@@ -20,6 +20,11 @@ import {
   UiCopyButton,
   UiTransition,
   UiTabs,
+  UiContextMeter,
+  UiAgentQueue,
+  UiEvalScoreCard,
+  UiToolSchemaPreview,
+  UiVoiceWaveBar,
 } from "@ai-design-system/ui";
 import { openSse } from "@ai-design-system/stream";
 import { createDemoTransport } from "../../../examples/shared/demo-stream";
@@ -378,6 +383,36 @@ onBeforeUnmount(() => { stop(); demo.destroy(); });
         />
       </template>
     </UiAgentShell>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin-top: 20px">
+      <UiContextMeter
+        :used="42000"
+        :limit="128000"
+        :segments="[
+          { label: '系统提示', tokens: 6000, tone: 'neutral' },
+          { label: '知识切片', tokens: 24000, tone: 'info' },
+          { label: '当前对话', tokens: 12000, tone: 'accent' },
+        ]"
+      />
+      <UiEvalScoreCard suite-name="回归评测基线" :score="96" :passed-count="48" :total-count="50" delta="+2.4%" />
+      <UiVoiceWaveBar :active="true" duration-label="00:14" />
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; margin-top: 14px">
+      <UiAgentQueue
+        :items="[
+          { id: 'q1', agent: 'Planner', task: '生成变更清单', status: 'done', elapsed: '1.2s' },
+          { id: 'q2', agent: 'Reviewer', task: '核对安全策略', status: 'running', elapsed: '0.8s' },
+          { id: 'q3', agent: 'Deployer', task: '等待上线授权', status: 'approval' },
+        ]"
+      />
+      <UiToolSchemaPreview
+        tool-name="query_telemetry"
+        description="按时间区间与节点分组检索遥测切片"
+        :parameters="[
+          { name: 'cluster', type: 'string', required: true, description: '目标集群标识' },
+          { name: 'limit', type: 'number', description: '最大返回条数' },
+        ]"
+      />
+    </div>
   </div>
 </template>
 <style scoped>

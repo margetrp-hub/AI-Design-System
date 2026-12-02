@@ -1,0 +1,101 @@
+/* Batch 4 · Domain 10 (12 App Shell, Marketing & Fallback Components) */
+.ui-page-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--ui-border);
+}
+
+.ui-sidebar-nav {
+  display: grid;
+  gap: 4px;
+  padding: 8px;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-panel-radius);
+  background: var(--ui-surface);
+}
+.ui-sidebar-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: var(--ui-radius);
+  background: transparent;
+  color: var(--ui-text);
+  cursor: pointer;
+  text-align: left;
+}
+.ui-sidebar-link[aria-current="page"] {
+  background: var(--ui-accent-soft);
+  color: var(--ui-accent);
+  font-weight: 600;
+}
+
+.ui-mobile-sheet {
+  position: fixed;
+  inset-inline: 0;
+  inset-block-end: 0;
+  z-index: 55;
+  display: grid;
+  gap: 10px;
+  padding: 16px 16px max(16px, env(safe-area-inset-bottom));
+  border-top: 1px solid var(--ui-border);
+  border-radius: var(--ui-panel-radius) var(--ui-panel-radius) 0 0;
+  background: var(--ui-raised);
+  box-shadow: var(--ui-overlay-shadow);
+}
+
+.ui-notif-center,
+.ui-feature-compare,
+.ui-testimonial-card,
+.ui-faq-accordion,
+.ui-changelog-list,
+.ui-error-page,
+.ui-shortcut-dialog,
+.ui-wizard-shell {
+  display: grid;
+  gap: 10px;
+  padding: var(--ui-inset);
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-panel-radius);
+  background: var(--ui-surface);
+}
+
+.ui-bento-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+}
+.ui-bento-tile {
+  display: grid;
+  gap: 6px;
+  padding: var(--ui-inset);
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-panel-radius);
+  background: var(--ui-surface);
+}
+
+.ui-feature-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--ui-font-caption);
+}
+.ui-feature-table th,
+.ui-feature-table td {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--ui-border);
+  text-align: left;
+}
+
+.ui-error-code {
+  font-family: var(--ui-font-mono);
+  font-size: 2.25rem;
+  font-weight: 800;
+  line-height: 1;
+}

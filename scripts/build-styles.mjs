@@ -144,6 +144,8 @@ const coreLayers = [
   "billing.css",
   "ops.css",
   "advanced-inputs.css",
+  "media.css",
+  "shell-marketing.css",
 ]
   .map((file) => read(path.join(srcDir, file)).trimEnd());
 

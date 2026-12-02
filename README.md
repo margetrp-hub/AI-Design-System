@@ -12,7 +12,7 @@
 
 | 资产 | 内容 |
 | --- | --- |
-| 基础组件 | **87 个 Vue、70 个 React 生产组件（共 157 导出）**；表单（筛选条 `UiFilterBar`、日期区间 `UiDateRangePicker`、键值对 `UiKeyValueEditor`、标签 `UiTagsInput`、文件 `UiFilePicker`）、导航（5 态 `UiBottomNav`、`UiCommand`、`UiAccordion`、`UiBreadcrumbs`）、弹层、业务与图表（`UiStatCard`、`UiChartCard` + `getChartPalette()`、`UiBulkActionBar`、5 态几何空态 `UiEmptyState`）、完整 **9 组件 Agent UI 套件**（`UiAgentShell` / `UiAgentPlanBar` / `UiChatMessage` / `UiThinkingBlock` / `UiCodeBlock` / `UiSlashCommandMenu` / `UiMessageFeedback` / `UiApprovalCard` / `UiCitationList`）与终端日志 |
+| 基础组件 | **207 个 Vue、190 个 React 生产组件（共 397 导出）**；除表单/导航/弹层/图表外，全面覆盖 **10 大通用业务域**：工作台/日程/看板、MaaS/网关路由、Multi-Agent/评测记忆/多模态、数据平台与大屏指标、RBAC 权限与 2FA 安全、财务对账与计费、监控/流水线/探活、媒体画廊与收件箱、高级交互输入、应用骨架与官网兜底；并内置全站**上下左右双向精细滚动条**（渐隐边缘/高对比/WebKit corner 透明适配） |
 | 完整视觉语言 | **6 套核心主力推荐**（静序 `base`、墨界 `geist`、素构 `astryx`、格构 `carbon`、织光 `atelier`、流璃 `glass`，均配单语言按需 CSS）+ **7 套归档实验风格**（默认折叠兼容保留） |
 | 自由组合 | 配色、字体、布局、材质、透明度、字号、密度、装饰与动效分别可选；导出组合 JSON |
 | 页面骨架 | 14 种 Vue 布局：后台、主从、工作台、阅读、分屏、设置、会话、看板、创作空间等 |

@@ -892,6 +892,28 @@ a.ui-citation-link:hover {
   border-color: var(--ui-success);
 }
 
+/* Batch 4 · Domain 04 Multimodal AI Schema & Voice Wave (2) */
+.ui-tool-schema,
+.ui-voice-wave {
+  display: grid;
+  gap: 8px;
+  padding: 12px;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-panel-radius);
+  background: var(--ui-surface);
+}
+.ui-voice-bars {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 28px;
+}
+.ui-voice-bars > span {
+  width: 4px;
+  border-radius: 999px;
+  background: var(--ui-accent);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .ui-chat-thinking-dots i,
   .ui-chat-cursor {

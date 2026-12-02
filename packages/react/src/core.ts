@@ -380,3 +380,86 @@ export {
   type UiJsonEditorFieldProps,
   type UiSegmentedControlProps,
 } from "./advanced-inputs.js";
+
+export {
+  UiRatingInput,
+  UiInlineEditableText,
+  UiShortcutKey,
+  UiHoverDetailCard,
+  type UiRatingInputProps,
+  type UiInlineEditableTextProps,
+  type UiShortcutKeyProps,
+  type UiHoverDetailCardProps,
+} from "./advanced-extra.js";
+
+export {
+  UiMediaGalleryGrid,
+  UiImageCompareSlider,
+  UiLightboxModal,
+  UiVideoMarkerBar,
+  UiAspectRatioPicker,
+  UiColorSwatchPicker,
+  type MediaGalleryItem,
+  type UiMediaGalleryGridProps,
+  type UiImageCompareSliderProps,
+  type UiLightboxModalProps,
+  type VideoMarker,
+  type UiVideoMarkerBarProps,
+  type UiAspectRatioPickerProps,
+  type SwatchOption,
+  type UiColorSwatchPickerProps,
+} from "./media.js";
+
+export {
+  UiInboxMessageRow,
+  UiVerificationCodeCard,
+  UiAttachmentChip,
+  UiAssetMetaDrawer,
+  UiRichCardPreview,
+  UiFormatConverterBar,
+  type UiInboxMessageRowProps,
+  type UiVerificationCodeCardProps,
+  type UiAttachmentChipProps,
+  type AssetMetaItem,
+  type UiAssetMetaDrawerProps,
+  type UiRichCardPreviewProps,
+  type UiFormatConverterBarProps,
+} from "./media-inbox.js";
+
+export {
+  UiPageHeader,
+  UiSidebarNav,
+  UiMobileSheet,
+  UiNotificationCenter,
+  UiBentoGrid,
+  UiFeatureCompareTable,
+  type UiPageHeaderProps,
+  type SidebarNavItem,
+  type UiSidebarNavProps,
+  type UiMobileSheetProps,
+  type NotificationEntry,
+  type UiNotificationCenterProps,
+  type BentoTile,
+  type UiBentoGridProps,
+  type FeatureCompareRow,
+  type UiFeatureCompareTableProps,
+} from "./shell.js";
+
+export {
+  UiTestimonialCard,
+  UiFaqAccordion,
+  UiChangelogList,
+  UiErrorPage,
+  UiShortcutHelpDialog,
+  UiWizardShell,
+  type UiTestimonialCardProps,
+  type FaqItem,
+  type UiFaqAccordionProps,
+  type ChangelogEntry,
+  type UiChangelogListProps,
+  type UiErrorPageProps,
+  type ShortcutBinding,
+  type UiShortcutHelpDialogProps,
+  type WizardStep,
+  type UiWizardShellProps,
+} from "./marketing.js";

@@ -4621,3 +4621,250 @@
   box-shadow: var(--ui-overlay-shadow);
   min-width: 220px;
 }
+
+/* Batch 4 · Domain 08 (12 Multimodal, Assets & Inbox Components) */
+.ui-media-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 10px;
+}
+.ui-media-tile {
+  display: grid;
+  gap: 6px;
+  padding: 8px;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-radius);
+  background: var(--ui-surface);
+  cursor: pointer;
+  text-align: left;
+  color: var(--ui-text);
+}
+.ui-media-tile[aria-pressed="true"] {
+  border-color: var(--ui-accent);
+  background: var(--ui-accent-soft);
+}
+.ui-media-thumb {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border-radius: calc(var(--ui-radius) - 2px);
+  background: var(--ui-soft);
+  object-fit: cover;
+  display: grid;
+  place-items: center;
+  color: var(--ui-muted);
+  font-size: 12px;
+}
+
+.ui-image-compare,
+.ui-video-markers,
+.ui-asset-drawer,
+.ui-rich-preview {
+  display: grid;
+  gap: 8px;
+  padding: var(--ui-inset);
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-panel-radius);
+  background: var(--ui-surface);
+}
+.ui-compare-stage {
+  position: relative;
+  min-height: 120px;
+  border-radius: var(--ui-radius);
+  overflow: hidden;
+  border: 1px solid var(--ui-border);
+  background: var(--ui-canvas);
+}
+.ui-compare-before {
+  position: absolute;
+  inset: 0;
+  padding: 12px;
+  background: var(--ui-soft);
+}
+.ui-compare-after {
+  position: relative;
+  padding: 12px;
+  background: var(--ui-accent-soft);
+}
+
+.ui-lightbox-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: var(--ui-backdrop);
+}
+.ui-lightbox-card {
+  width: min(640px, 100%);
+  display: grid;
+  gap: 12px;
+  padding: var(--ui-inset);
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-panel-radius);
+  background: var(--ui-raised);
+  box-shadow: var(--ui-overlay-shadow);
+}
+
+.ui-ratio-picker,
+.ui-swatch-picker,
+.ui-format-converter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.ui-swatch-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  border: 2px solid var(--ui-border);
+  cursor: pointer;
+}
+.ui-swatch-btn[aria-pressed="true"] {
+  outline: 2px solid var(--ui-accent);
+  outline-offset: 2px;
+}
+
+.ui-inbox-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-radius);
+  background: var(--ui-surface);
+}
+.ui-inbox-row[data-unread="true"] {
+  border-left: 3px solid var(--ui-accent);
+}
+
+.ui-verify-code-card {
+  display: grid;
+  gap: 8px;
+  padding: var(--ui-inset);
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-panel-radius);
+  background: var(--ui-surface);
+}
+.ui-verify-code {
+  font-family: var(--ui-font-mono);
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+}
+
+.ui-attachment-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border: 1px solid var(--ui-border);
+  border-radius: 999px;
+  background: var(--ui-soft);
+  font-size: 12px;
+}
+
+/* Batch 4 · Domain 10 (12 App Shell, Marketing & Fallback Components) */
+.ui-page-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--ui-border);
+}
+
+.ui-sidebar-nav {
+  display: grid;
+  gap: 4px;
+  padding: 8px;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-panel-radius);
+  background: var(--ui-surface);
+}
+.ui-sidebar-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: var(--ui-radius);
+  background: transparent;
+  color: var(--ui-text);
+  cursor: pointer;
+  text-align: left;
+}
+.ui-sidebar-link[aria-current="page"] {
+  background: var(--ui-accent-soft);
+  color: var(--ui-accent);
+  font-weight: 600;
+}
+
+.ui-mobile-sheet {
+  position: fixed;
+  inset-inline: 0;
+  inset-block-end: 0;
+  z-index: 55;
+  display: grid;
+  gap: 10px;
+  padding: 16px 16px max(16px, env(safe-area-inset-bottom));
+  border-top: 1px solid var(--ui-border);
+  border-radius: var(--ui-panel-radius) var(--ui-panel-radius) 0 0;
+  background: var(--ui-raised);
+  box-shadow: var(--ui-overlay-shadow);
+}
+
+.ui-notif-center,
+.ui-feature-compare,
+.ui-testimonial-card,
+.ui-faq-accordion,
+.ui-changelog-list,
+.ui-error-page,
+.ui-shortcut-dialog,
+.ui-wizard-shell {
+  display: grid;
+  gap: 10px;
+  padding: var(--ui-inset);
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-panel-radius);
+  background: var(--ui-surface);
+}
+
+.ui-bento-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+}
+.ui-bento-tile {
+  display: grid;
+  gap: 6px;
+  padding: var(--ui-inset);
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-panel-radius);
+  background: var(--ui-surface);
+}
+
+.ui-feature-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--ui-font-caption);
+}
+.ui-feature-table th,
+.ui-feature-table td {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--ui-border);
+  text-align: left;
+}
+
+.ui-error-code {
+  font-family: var(--ui-font-mono);
+  font-size: 2.25rem;
+  font-weight: 800;
+  line-height: 1;
+}

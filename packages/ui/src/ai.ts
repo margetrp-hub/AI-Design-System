@@ -29,6 +29,9 @@ export { default as UiEvalScoreCard } from "./ai/UiEvalScoreCard.vue";
 export { default as UiMemoryItemCard } from "./ai/UiMemoryItemCard.vue";
 export { default as UiWorkflowNodeCard } from "./ai/UiWorkflowNodeCard.vue";
 export { default as UiKnowledgeChunkCard } from "./ai/UiKnowledgeChunkCard.vue";
+export { default as UiToolSchemaPreview } from "./ai/UiToolSchemaPreview.vue";
+export type { ToolParam } from "./ai/UiToolSchemaPreview.vue";
+export { default as UiVoiceWaveBar } from "./ai/UiVoiceWaveBar.vue";
 export type {
   TaskLogEntry,
   TaskStatus,

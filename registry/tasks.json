@@ -226,9 +226,23 @@
     {
       "id": "advanced-inputs-sliders",
       "frameworks": ["vue", "react"],
-      "components": ["UiStackedTags", "UiViewSwitcher", "UiSearchCommandBar", "UiMultiSelect", "UiRangeSlider", "UiTimePicker", "UiJsonEditorField", "UiSegmentedControl"],
+      "components": ["UiStackedTags", "UiViewSwitcher", "UiSearchCommandBar", "UiMultiSelect", "UiRangeSlider", "UiTimePicker", "UiJsonEditorField", "UiSegmentedControl", "UiRatingInput", "UiInlineEditableText", "UiShortcutKey", "UiHoverDetailCard"],
       "example": "packages/ui/src/advanced/UiRangeSlider.vue",
-      "note": "Range sliders, JSON editors, time pickers, multi-selects, segmented controls and stacked tags."
+      "note": "Range sliders, JSON editors, time pickers, ratings, inline edit, shortcut keys and segmented controls."
+    },
+    {
+      "id": "media-assets-inbox",
+      "frameworks": ["vue", "react"],
+      "components": ["UiMediaGalleryGrid", "UiImageCompareSlider", "UiLightboxModal", "UiVideoMarkerBar", "UiAspectRatioPicker", "UiColorSwatchPicker", "UiInboxMessageRow", "UiVerificationCodeCard", "UiAttachmentChip", "UiAssetMetaDrawer", "UiRichCardPreview", "UiFormatConverterBar", "UiToolSchemaPreview", "UiVoiceWaveBar"],
+      "example": "packages/ui/src/media/UiMediaGalleryGrid.vue",
+      "note": "Multimodal media gallery, visual diff sliders, video markers, verification codes, inbox rows, AI tool schemas and voice waveforms."
+    },
+    {
+      "id": "app-shell-and-marketing",
+      "frameworks": ["vue", "react"],
+      "components": ["UiPageHeader", "UiSidebarNav", "UiMobileSheet", "UiNotificationCenter", "UiBentoGrid", "UiFeatureCompareTable", "UiTestimonialCard", "UiFaqAccordion", "UiChangelogList", "UiErrorPage", "UiShortcutHelpDialog", "UiWizardShell"],
+      "example": "packages/ui/src/shell/UiBentoGrid.vue",
+      "note": "App headers, sidebar navs, bento grids, feature comparison tables, changelogs, error fallbacks and wizards."
     }
   ]
 }

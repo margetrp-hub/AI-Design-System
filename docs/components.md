@@ -1,6 +1,6 @@
-# OHLao Craft UI 组件接口 · 1.2
+# OHLao Craft UI 组件接口 · 1.5
 
-Vue 入口 `@ai-design-system/ui`（支持 `/core`、`/ai`、`/effects`、`/studio` 子路径），React 入口 `@ai-design-system/react`（支持 `/core`、`/ai`、`/effects` 子路径），共用 `@ai-design-system/styles` 的分层样式（`core.css / languages.css / 6 套主力单语言 languages/<name>.css / effects.css / ai.css / studio.css` 或全量 `style.css`）。当前 **87 个 Vue、70 个 React 生产组件（共 157 导出）**；API 表和可操作示例见[在线工坊](https://margetrp-hub.github.io/AI-Design-System/)。源码维护在 `packages/ui/src/<domain>/` 与 `packages/react/src/`，16 个完整案例页面归属工坊 `apps/catalog/src/cases/`。`v1.1.0` 新增双端 **4 大进阶 Agent 组件**（`UiCodeBlock`、`UiSlashCommandMenu`、`UiAgentPlanBar`、`UiMessageFeedback`）、**3 大业务提效神器**（`UiChartCard`、`UiKeyValueEditor`、`UiBulkActionBar`）、`UiEmptyState` 5 态几何线性插画、Tokens `getChartPalette()` 以及 React **6 大高频核心原语零新增依赖齐平**（`UiAccordion`、`UiBreadcrumbs`、`UiCommand`、`UiTagsInput`、`UiFilePicker`、`UiAsyncState`），其余 Vue 专有布局与空间组件仍以 `registry/manifest.json` 为准。
+Vue 入口 `@ai-design-system/ui`（支持 `/core`、`/ai`、`/effects`、`/studio` 子路径），React 入口 `@ai-design-system/react`（支持 `/core`、`/ai`、`/effects` 子路径），共用 `@ai-design-system/styles` 的分层样式（`core.css / languages.css / 6 套主力单语言 languages/<name>.css / effects.css / ai.css / studio.css` 或全量 `style.css`）。当前 **207 个 Vue、190 个 React 生产组件（共 397 导出）**；API 表和可操作示例见[在线工坊](https://margetrp-hub.github.io/AI-Design-System/)。源码维护在 `packages/ui/src/<domain>/` 与 `packages/react/src/`，16 个完整案例页面归属工坊 `apps/catalog/src/cases/`。`v1.2.0`–`v1.5.0` 连续补充 **120 套纯通用双端组件（+240 导出）**，覆盖工作台、MaaS/网关、Multi-Agent/编排评测、数据平台、权限治理、财务对账、监控产线、媒体收件箱、高级输入滑条与骨架官网，并内置 `scrollbars.css` 上下左右精细滚动条优化（`scrollbar-width: thin`、`prefers-contrast: more`、WebKit `::-webkit-scrollbar-corner` 透明及 `.ui-scroll-x` / `.ui-scroll-y` / `.ui-scroll-both`）。
 
 ## 0.6 数值、选择与摘要
 
