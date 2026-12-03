@@ -39,6 +39,58 @@ export function observeActivity(
   callback: (active: boolean) => void,
 ): () => void;
 export function trackIndicator(host: HTMLElement): () => void;
+export interface DualSpringIndicatorOptions {
+  selector?: string;
+  leadingStiffness?: number;
+  leadingDamping?: number;
+  trailingStiffness?: number;
+  trailingDamping?: number;
+}
+export function trackDualSpringIndicator(
+  host: HTMLElement,
+  options?: DualSpringIndicatorOptions,
+): () => void;
+export interface HeaderContrastResult {
+  luminance: number;
+  tone: "dark" | "light";
+  foreground: string;
+  muted: string;
+  border: string;
+}
+export function parseColorLuminance(color: string): number | null;
+export function resolveHeaderContrast(
+  color: string,
+  threshold?: number,
+): HeaderContrastResult | null;
+export function sampleElementTint(
+  source: HTMLElement | HTMLImageElement | HTMLCanvasElement | null | undefined,
+): string | null;
+export interface ScrollCollapseOptions {
+  scrollContainer?: HTMLElement | Window | null;
+  threshold?: number;
+  onProgress?: (progress: number, collapsed: boolean) => void;
+}
+export function observeScrollCollapse(
+  target: HTMLElement,
+  options?: ScrollCollapseOptions,
+): () => void;
+export interface AutoHideScrollbarsOptions {
+  root?: HTMLElement;
+  idleMs?: number;
+}
+export function enableAutoHideScrollbars(
+  options?: AutoHideScrollbarsOptions,
+): () => void;
+export function withThemeTransition(applyTheme: () => void): void;
+export interface SmartHeaderOptions {
+  scrollContainer?: HTMLElement | Window | null;
+  delta?: number;
+  topOffset?: number;
+}
+export function observeSmartHeader(
+  target: HTMLElement,
+  options?: SmartHeaderOptions,
+): () => void;
 export interface OrbitNode {
   id: string;
   label: string;

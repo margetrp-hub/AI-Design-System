@@ -210,6 +210,9 @@ export { default as UiRichCardPreview } from "./media/UiRichCardPreview.vue";
 export { default as UiFormatConverterBar } from "./media/UiFormatConverterBar.vue";
 
 export { default as UiPageHeader } from "./shell/UiPageHeader.vue";
+export { default as UiExpandableSearch } from "./shell/UiExpandableSearch.vue";
+export { default as UiFocusCards } from "./shell/UiFocusCards.vue";
+export type { FocusCardItem } from "./shell/UiFocusCards.vue";
 export { default as UiSidebarNav } from "./shell/UiSidebarNav.vue";
 export type { SidebarNavItem } from "./shell/UiSidebarNav.vue";
 export { default as UiMobileSheet } from "./shell/UiMobileSheet.vue";

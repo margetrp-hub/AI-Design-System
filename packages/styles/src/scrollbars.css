@@ -258,3 +258,47 @@
 .ui-scroll-both {
   overflow: auto;
 }
+
+/* Optional idle auto-hide mode activated by enableAutoHideScrollbars() */
+:where(.ui-theme[data-ui-scrollbar-autohide="true"])::-webkit-scrollbar-thumb,
+:where(.ui-theme[data-ui-scrollbar-autohide="true"]) *::-webkit-scrollbar-thumb {
+  background: transparent;
+}
+
+:where(.ui-theme[data-ui-scrollbar-autohide="true"][data-ui-scrolling="true"])::-webkit-scrollbar-thumb,
+:where(.ui-theme[data-ui-scrollbar-autohide="true"]) [data-ui-scrolling="true"]::-webkit-scrollbar-thumb {
+  background: var(--ui-scrollbar-thumb);
+  background-clip: padding-box;
+}
+
+:where(.ui-theme[data-ui-scrollbar-autohide="true"])::-webkit-scrollbar-thumb:hover,
+:where(.ui-theme[data-ui-scrollbar-autohide="true"]) *::-webkit-scrollbar-thumb:hover {
+  background: var(--ui-scrollbar-thumb-hover);
+  background-clip: padding-box;
+}
+
+:where(.ui-theme[data-ui-scrollbar-autohide="true"])::-webkit-scrollbar-thumb:active,
+:where(.ui-theme[data-ui-scrollbar-autohide="true"]) *::-webkit-scrollbar-thumb:active {
+  background: var(--ui-scrollbar-thumb-active);
+  background-clip: padding-box;
+}
+
+@supports (-moz-appearance: none) {
+  :where(.ui-theme[data-ui-scrollbar-autohide="true"]),
+  :where(.ui-theme[data-ui-scrollbar-autohide="true"]) * {
+    scrollbar-color: transparent transparent;
+  }
+
+  :where(.ui-theme[data-ui-scrollbar-autohide="true"][data-ui-scrolling="true"]),
+  :where(.ui-theme[data-ui-scrollbar-autohide="true"]) [data-ui-scrolling="true"] {
+    scrollbar-color: var(--ui-scrollbar-thumb) var(--ui-scrollbar-track);
+  }
+}
+
+@media (prefers-contrast: more) {
+  :where(.ui-theme[data-ui-scrollbar-autohide="true"])::-webkit-scrollbar-thumb,
+  :where(.ui-theme[data-ui-scrollbar-autohide="true"]) *::-webkit-scrollbar-thumb {
+    background: var(--ui-scrollbar-thumb);
+    background-clip: padding-box;
+  }
+}

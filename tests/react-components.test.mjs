@@ -13,10 +13,13 @@ import * as ReactAll from "../packages/react/dist/index.js";
 import * as ReactCore from "../packages/react/dist/core.js";
 import * as ReactAi from "../packages/react/dist/ai-entry.js";
 import * as ReactEffects from "../packages/react/dist/effects-entry.js";
+import * as Effects from "../packages/effects/index.js";
 
-test("React subpath exports expose all 190 components without overlap errors", () => {
+test("React subpath exports expose all 192 components without overlap errors", () => {
   const names = Object.keys(ReactAll).filter((key) => /^Ui[A-Z]/.test(key));
-  assert.equal(names.length, 190, `Expected 190 Ui* exports, got ${names.length}: ${names.join(", ")}`);
+  assert.equal(names.length, 192, `Expected 192 Ui* exports, got ${names.length}: ${names.join(", ")}`);
+  assert.ok("UiExpandableSearch" in ReactCore);
+  assert.ok("UiFocusCards" in ReactCore);
   assert.ok("UiDataTable" in ReactCore);
   assert.ok("UiDialog" in ReactCore);
   assert.ok("UiDrawer" in ReactCore);
@@ -545,6 +548,70 @@ test("React themeAttributes, AI className forwarding and layered CSS exports wor
   assert.doesNotMatch(auditHtml, /id="prop-mode"/);
   assert.match(auditHtml, /class="ui-select"/);
   assert.match(auditHtml, /left:\s*96%;\s*width:\s*4%/);
+
+  const navbarHtml = renderToStaticMarkup(
+    h(
+      ReactCore.UiTheme,
+      { skin: "console", design: "geist" },
+      h(
+        "div",
+        null,
+        h(ReactCore.UiPageHeader, {
+          title: "控制台概览",
+          eyebrow: "CONSOLE",
+          description: "全局节点与实时配额状态",
+          sticky: true,
+          frosted: true,
+          collapsible: true,
+          collapseProgress: 1,
+          windowDrag: true,
+          tintColor: "#175969",
+          actions: h(ReactCore.UiExpandableSearch, { defaultOpen: true, defaultValue: "sub2api" }),
+        }),
+        h(ReactCore.UiPageHeader, {
+          title: "浅色取色",
+          tintColor: "#eef4fb",
+        }),
+        h(ReactCore.UiTabs, {
+          label: "导航",
+          items: [
+            { value: "a", label: "总览" },
+            { value: "b", label: "明细" },
+          ],
+        }),
+        h(ReactCore.UiFocusCards, {
+          items: [
+            { id: "c1", title: "主卡", summary: "重点入口" },
+            { id: "c2", title: "次卡 A", summary: "辅助" },
+            { id: "c3", title: "次卡 B", summary: "辅助" },
+          ],
+        }),
+      ),
+    ),
+  );
+  assert.match(navbarHtml, /data-sticky="true"/);
+  assert.match(navbarHtml, /data-frosted="true"/);
+  assert.match(navbarHtml, /data-collapsed="true"/);
+  assert.match(navbarHtml, /data-contrast="dark"/);
+  assert.match(navbarHtml, /data-contrast="light"/);
+  assert.match(navbarHtml, /ui-window-drag/);
+  assert.match(navbarHtml, /class="ui-expandable-search"/);
+  assert.match(navbarHtml, /class="ui-tabs-list ui-scroll-x"/);
+  assert.match(navbarHtml, /class="ui-tabs-indicator"/);
+  assert.match(navbarHtml, /class="ui-focus-cards"/);
+  assert.match(navbarHtml, /data-primary="true"/);
+
+  assert.equal(typeof Effects.trackDualSpringIndicator, "function");
+  assert.equal(typeof Effects.observeScrollCollapse, "function");
+  assert.equal(typeof Effects.observeSmartHeader, "function");
+  assert.equal(typeof Effects.enableAutoHideScrollbars, "function");
+  assert.equal(typeof Effects.withThemeTransition, "function");
+  const darkTint = Effects.resolveHeaderContrast("#175969");
+  assert.equal(darkTint?.tone, "dark");
+  assert.equal(darkTint?.foreground, "#ffffff");
+  const lightTint = Effects.resolveHeaderContrast("#eef4fb");
+  assert.equal(lightTint?.tone, "light");
+  assert.equal(lightTint?.foreground, "#0f172a");
 
   for (const [pkgFile, files] of [
     ["packages/styles/package.json", ["tokens.css", "layered.css"]],

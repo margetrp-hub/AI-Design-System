@@ -428,12 +428,17 @@ export {
 
 export {
   UiPageHeader,
+  UiExpandableSearch,
+  UiFocusCards,
   UiSidebarNav,
   UiMobileSheet,
   UiNotificationCenter,
   UiBentoGrid,
   UiFeatureCompareTable,
   type UiPageHeaderProps,
+  type UiExpandableSearchProps,
+  type FocusCardItem,
+  type UiFocusCardsProps,
   type SidebarNavItem,
   type UiSidebarNavProps,
   type UiMobileSheetProps,

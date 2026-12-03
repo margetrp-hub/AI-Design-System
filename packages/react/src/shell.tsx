@@ -1,5 +1,19 @@
 "use client";
-import { useEffect, useState, type ReactNode } from "react";
+import {
+  useEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+  type FocusEvent,
+  type FormEvent,
+  type KeyboardEvent as ReactKeyboardEvent,
+  type ReactNode,
+} from "react";
+import {
+  observeScrollCollapse,
+  observeSmartHeader,
+  resolveHeaderContrast,
+} from "@ai-design-system/effects";
 import { classes, UiButton } from "./primitives.js";
 
 export interface UiPageHeaderProps {
@@ -7,6 +21,15 @@ export interface UiPageHeaderProps {
   eyebrow?: string;
   description?: string;
   actions?: ReactNode;
+  sticky?: boolean;
+  frosted?: boolean;
+  collapsible?: boolean;
+  autoHide?: boolean;
+  windowDrag?: boolean;
+  collapseThreshold?: number;
+  collapseProgress?: number;
+  tintColor?: string;
+  contrastThreshold?: number;
   className?: string;
 }
 
@@ -15,28 +38,68 @@ export function UiPageHeader({
   eyebrow,
   description,
   actions,
+  sticky = false,
+  frosted = false,
+  collapsible = false,
+  autoHide = false,
+  windowDrag = false,
+  collapseThreshold = 96,
+  collapseProgress,
+  tintColor,
+  contrastThreshold = 0.35,
   className,
 }: UiPageHeaderProps) {
+  const headerRef = useRef<HTMLElement | null>(null);
+  const contrast = tintColor ? resolveHeaderContrast(tintColor, contrastThreshold) : null;
+  const clampedProgress =
+    collapseProgress !== undefined && Number.isFinite(collapseProgress)
+      ? Math.min(1, Math.max(0, collapseProgress))
+      : undefined;
+
+  useEffect(() => {
+    if (!collapsible || clampedProgress !== undefined || !headerRef.current) return;
+    return observeScrollCollapse(headerRef.current, { threshold: collapseThreshold });
+  }, [collapsible, collapseThreshold, clampedProgress]);
+
+  useEffect(() => {
+    if (!autoHide || !headerRef.current) return;
+    return observeSmartHeader(headerRef.current);
+  }, [autoHide]);
+
+  const headerStyle: Record<string, string> = {};
+  if (tintColor && contrast) {
+    headerStyle["--ui-header-tint"] = tintColor;
+    headerStyle["--ui-header-fg"] = contrast.foreground;
+    headerStyle["--ui-header-muted"] = contrast.muted;
+    headerStyle["--ui-header-border"] = contrast.border;
+  }
+  if (clampedProgress !== undefined) {
+    headerStyle["--ui-header-progress"] = clampedProgress.toFixed(3);
+  }
+
   return (
-    <header className={classes("ui-page-header", className)}>
-      <div style={{ display: "grid", gap: 4 }}>
-        {eyebrow ? (
-          <small
-            style={{
-              textTransform: "uppercase",
-              letterSpacing: "0.06em",
-              color: "var(--ui-muted)",
-            }}
-          >
-            {eyebrow}
-          </small>
-        ) : null}
-        <h2 style={{ margin: 0 }}>{title}</h2>
-        {description ? (
-          <p style={{ margin: 0, fontSize: "var(--ui-font-caption)", color: "var(--ui-muted)" }}>
-            {description}
-          </p>
-        ) : null}
+    <header
+      ref={headerRef}
+      className={classes("ui-page-header", windowDrag && "ui-window-drag", className)}
+      data-sticky={sticky || autoHide ? "true" : undefined}
+      data-frosted={frosted ? "true" : undefined}
+      data-collapsible={collapsible ? "true" : undefined}
+      data-window-drag={windowDrag ? "true" : undefined}
+      data-collapsed={
+        clampedProgress !== undefined
+          ? clampedProgress >= 0.85
+            ? "true"
+            : "false"
+          : undefined
+      }
+      data-tinted={tintColor && contrast ? "true" : undefined}
+      data-contrast={contrast?.tone}
+      style={Object.keys(headerStyle).length ? (headerStyle as CSSProperties) : undefined}
+    >
+      <div className="ui-page-header-meta">
+        {eyebrow ? <small className="ui-page-header-eyebrow">{eyebrow}</small> : null}
+        <h2 className="ui-page-header-title">{title}</h2>
+        {description ? <p className="ui-page-header-desc">{description}</p> : null}
       </div>
       {actions ? <div className="ui-actions">{actions}</div> : null}
     </header>
@@ -285,6 +348,225 @@ export function UiFeatureCompareTable({
           ))}
         </tbody>
       </table>
+    </section>
+  );
+}
+
+export interface UiExpandableSearchProps {
+  value?: string;
+  defaultValue?: string;
+  onValueChange?: (value: string) => void;
+  open?: boolean;
+  defaultOpen?: boolean;
+  onOpenChange?: (open: boolean) => void;
+  onSubmit?: (value: string) => void;
+  placeholder?: string;
+  label?: string;
+  expandedWidth?: string;
+  clearable?: boolean;
+  collapseOnBlur?: boolean;
+  className?: string;
+}
+
+export function UiExpandableSearch({
+  value,
+  defaultValue = "",
+  onValueChange,
+  open,
+  defaultOpen = false,
+  onOpenChange,
+  onSubmit,
+  placeholder = "搜索...",
+  label = "展开搜索",
+  expandedWidth,
+  clearable = true,
+  collapseOnBlur = true,
+  className,
+}: UiExpandableSearchProps) {
+  const [internalValue, setInternalValue] = useState(defaultValue);
+  const [internalOpen, setInternalOpen] = useState(Boolean(defaultOpen));
+  const triggerRef = useRef<HTMLButtonElement | null>(null);
+  const inputRef = useRef<HTMLInputElement | null>(null);
+
+  const currentValue = value !== undefined ? value : internalValue;
+  const isOpen = open !== undefined ? open : internalOpen;
+
+  const setOpenState = (next: boolean) => {
+    if (open === undefined) setInternalOpen(next);
+    onOpenChange?.(next);
+  };
+
+  const setTextValue = (next: string) => {
+    if (value === undefined) setInternalValue(next);
+    onValueChange?.(next);
+  };
+
+  useEffect(() => {
+    if (isOpen) {
+      inputRef.current?.focus();
+    }
+  }, [isOpen]);
+
+  const handleTrigger = () => {
+    if (!isOpen) {
+      setOpenState(true);
+      return;
+    }
+    if (currentValue.trim()) {
+      onSubmit?.(currentValue);
+      return;
+    }
+    setOpenState(false);
+  };
+
+  const handleKeyDown = (event: ReactKeyboardEvent<HTMLInputElement>) => {
+    if (event.key === "Escape") {
+      event.preventDefault();
+      setOpenState(false);
+      triggerRef.current?.focus();
+    }
+  };
+
+  const handleBlur = (event: FocusEvent<HTMLFormElement>) => {
+    if (!collapseOnBlur || !isOpen || currentValue.trim()) return;
+    const nextTarget = event.relatedTarget as Node | null;
+    if (!nextTarget || !event.currentTarget.contains(nextTarget)) {
+      setOpenState(false);
+    }
+  };
+
+  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    onSubmit?.(currentValue);
+  };
+
+  return (
+    <form
+      className={classes("ui-expandable-search", className)}
+      data-open={isOpen ? "true" : "false"}
+      style={
+        expandedWidth
+          ? ({ "--ui-search-expanded-width": expandedWidth } as CSSProperties)
+          : undefined
+      }
+      onSubmit={handleSubmit}
+      onBlur={handleBlur}
+    >
+      <button
+        ref={triggerRef}
+        type="button"
+        className="ui-expandable-search-trigger"
+        aria-label={label}
+        aria-expanded={isOpen}
+        onClick={handleTrigger}
+      >
+        <svg
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          aria-hidden="true"
+        >
+          <circle cx="11" cy="11" r="8" />
+          <path d="m21 21-4.3-4.3" />
+        </svg>
+      </button>
+      <input
+        ref={inputRef}
+        type="search"
+        className="ui-expandable-search-input"
+        value={currentValue}
+        placeholder={placeholder}
+        aria-label={placeholder}
+        tabIndex={isOpen ? 0 : -1}
+        onChange={(event) => setTextValue(event.target.value)}
+        onKeyDown={handleKeyDown}
+      />
+      {clearable && isOpen && currentValue ? (
+        <button
+          type="button"
+          className="ui-expandable-search-clear"
+          aria-label="清空搜索"
+          onClick={() => {
+            setTextValue("");
+            inputRef.current?.focus();
+          }}
+        >
+          ×
+        </button>
+      ) : null}
+    </form>
+  );
+}
+
+export interface FocusCardItem {
+  id: string;
+  title: string;
+  summary: string;
+  eyebrow?: string;
+  actionLabel?: string;
+  primary?: boolean;
+}
+
+export interface UiFocusCardsProps {
+  items: ReadonlyArray<FocusCardItem>;
+  onSelect?: (id: string) => void;
+  label?: string;
+  className?: string;
+}
+
+export function UiFocusCards({
+  items,
+  onSelect,
+  label = "焦点推荐卡片",
+  className,
+}: UiFocusCardsProps) {
+  const hasExplicitPrimary = items.some((item) => item.primary);
+  return (
+    <section className={classes("ui-focus-cards", className)} aria-label={label}>
+      {items.map((item, index) => {
+        const primary = Boolean(item.primary || (!hasExplicitPrimary && index === 0));
+        return (
+          <button
+            key={item.id}
+            type="button"
+            className="ui-focus-card"
+            data-primary={primary ? "true" : undefined}
+            onClick={() => onSelect?.(item.id)}
+          >
+            <div style={{ display: "grid", gap: 6 }}>
+              {item.eyebrow ? (
+                <small
+                  style={{
+                    textTransform: "uppercase",
+                    letterSpacing: "0.06em",
+                    color: "var(--ui-muted)",
+                  }}
+                >
+                  {item.eyebrow}
+                </small>
+              ) : null}
+              <h3 className="ui-focus-card-title">{item.title}</h3>
+              <p className="ui-focus-card-summary">{item.summary}</p>
+            </div>
+            {item.actionLabel ? (
+              <span
+                style={{
+                  fontSize: "var(--ui-font-caption)",
+                  color: "var(--ui-accent)",
+                  fontWeight: 600,
+                }}
+              >
+                {item.actionLabel} →
+              </span>
+            ) : null}
+          </button>
+        );
+      })}
     </section>
   );
 }

@@ -12,7 +12,7 @@
 
 | 资产 | 内容 |
 | --- | --- |
-| 基础组件 | **207 个 Vue、190 个 React 生产组件（共 397 导出）**；除表单/导航/弹层/图表外，全面覆盖 **10 大通用业务域**：工作台/日程/看板、MaaS/网关路由、Multi-Agent/评测记忆/多模态、数据平台与大屏指标、RBAC 权限与 2FA 安全、财务对账与计费、监控/流水线/探活、媒体画廊与收件箱、高级交互输入、应用骨架与官网兜底；并内置全站**上下左右双向精细滚动条**（渐隐边缘/高对比/WebKit corner 透明适配） |
+| 基础组件 | **209 个 Vue、192 个 React 生产组件（共 401 导出）**；除表单/导航/弹层/图表外，全面覆盖 **10 大通用业务域**与全套顶栏微交互（`UiTabs` 双弹簧弹性下划线与边缘渐隐、`UiPageHeader` 吸顶/毛玻璃/滚动收缩/智能显隐/取色反色、`UiExpandableSearch` 展开搜索、`UiFocusCards` 主次聚焦虚化卡片）；并内置全站**WebKit/Firefox 双向精细滚动条**、静止自动隐藏与桌面/移动端跨端原语 |
 | 完整视觉语言 | **6 套核心主力推荐**（静序 `base`、墨界 `geist`、素构 `astryx`、格构 `carbon`、织光 `atelier`、流璃 `glass`，均配单语言按需 CSS）+ **7 套归档实验风格**（默认折叠兼容保留） |
 | 自由组合 | 配色、字体、布局、材质、透明度、字号、密度、装饰与动效分别可选；导出组合 JSON |
 | 页面骨架 | 14 种 Vue 布局：后台、主从、工作台、阅读、分屏、设置、会话、看板、创作空间等 |
@@ -58,7 +58,7 @@ npm run dev
 
 ## 在自己的项目中使用
 
-运行 `npm run pack:ui`、`npm run pack:react` 或 `npm run pack:all`（产物统一输出至 `dist/packs/`；打 `v*` Tag 时由 GitHub Actions [release.yml](.github/workflows/release.yml) 自动校验打包发布），在消费方可通过 `npm run ui -- sync --target <dir> [--mode tgz|css] [--framework <vue|react>]` 一键同步生成的 tokens、styles、effects、stream 和框架包五个 `1.1.0` tgz（或纯静态 CSS）。推荐按分层导入组件与 CSS（`core` / `ai` / `effects` / `studio` 及 `languages/<name>.css` 单语言按需样式），图表可配合 `@ai-design-system/tokens` 的 `getChartPalette()` 自动适配明暗模式，字体包按需由消费方自行安装。详见 [接入指南](docs/integration.md)。
+运行 `npm run pack:ui`、`npm run pack:react` 或 `npm run pack:all`（产物统一输出至 `dist/packs/`；打 `v*` Tag 时由 GitHub Actions [release.yml](.github/workflows/release.yml) 自动校验打包发布），在消费方可通过 `npm run ui -- sync --target <dir> [--mode tgz|css] [--framework <vue|react>]` 一键同步生成的 tokens、styles、effects、stream 和框架包五个 `1.6.0` tgz（或纯静态 CSS）。推荐按分层导入组件与 CSS（`core` / `ai` / `effects` / `studio` 及 `languages/<name>.css` 单语言按需样式），图表可配合 `@ai-design-system/tokens` 的 `getChartPalette()` 自动适配明暗模式，字体包按需由消费方自行安装。详见 [接入指南](docs/integration.md)。
 
 ```vue
 <script setup lang="ts">
@@ -73,7 +73,7 @@ import '@ai-design-system/ui/languages.css'
 </template>
 ```
 
-React 使用 `@ai-design-system/react/core`、`@ai-design-system/react/ai` 与 `@ai-design-system/react/effects`（`v1.1.0` 已导出 **70 个生产组件**，在保持仅 `@radix-ui/react-slot` 单一外部运行时依赖前提下，与 Vue 核心原语、9 组件 Agent UI 套件、图表/KV/批量操作栏与 5 态移动端底部导航全面齐平）。包可自行构建或从 [Releases](https://github.com/margetrp-hub/AI-Design-System/releases) 下载；目前未发布到 npm registry。类型和 API 以 [组件清单](registry/manifest.json) 为准，同名 Vue / React 组件仅保留各自必要框架差异。
+React 使用 `@ai-design-system/react/core`、`@ai-design-system/react/ai` 与 `@ai-design-system/react/effects`（`v1.6.0` 已导出 **192 个生产组件**，在保持仅 `@radix-ui/react-slot` 单一外部运行时依赖前提下，与 Vue 核心原语、Agent UI 套件、10 大通用业务域、顶栏微交互与桌面/移动端跨端能力全面齐平）。包可自行构建或从 [Releases](https://github.com/margetrp-hub/AI-Design-System/releases) 下载；目前未发布到 npm registry。类型和 API 以 [组件清单](registry/manifest.json) 为准，同名 Vue / React 组件仅保留各自必要框架差异。
 
 ## 让 AI 直接使用
 
@@ -87,7 +87,7 @@ npm run ui -- find --framework vue 角色
 npm run ui -- show --framework react UiDataTable
 ```
 
-> 用 AI Design System 做一个工业仪器感的任务页。保留钴蓝配色，使用侧导航和 Mac 风格日志；明确加载、失败和重试状态。
+> 用 OHLao Craft UI 做一个工业仪器感的任务页。保留钴蓝配色，使用侧导航和 Mac 风格日志；明确加载、失败和重试状态。
 
 Skill 将视觉语言、配色、字体和页面骨架分别选择，并使用真实组件接口。[AI 接入](docs/ai.md) · [任务组合](registry/tasks.json) · [规划与吸收方式](docs/architecture.md)
 
@@ -97,7 +97,7 @@ Skill 将视觉语言、配色、字体和页面骨架分别选择，并使用�
 
 ## 支持与维护
 
-Vue 和 React 有构建、包安装与浏览器验收。Next.js / Electron 需在消费项目验证；Uni-app 和 React Native 目前仅提供 token 映射，不提供原生组件。[平台边界](docs/platforms.md)
+Vue 和 React 有桌面 Web、无边框桌面端（WebView2 / Electron）与移动端 H5 的构建、包安装与浏览器验收。Next.js SSR 需在消费项目验证；Uni-app 和 React Native 目前提供 token 映射，不提供原生组件。[平台边界](docs/platforms.md)
 
 ```sh
 npm run check

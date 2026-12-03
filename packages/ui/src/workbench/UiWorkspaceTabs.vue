@@ -12,15 +12,21 @@ withDefaults(
   defineProps<{
     tabs: ReadonlyArray<WorkspaceTabItem>;
     label?: string;
+    edgeFade?: boolean;
   }>(),
-  { label: "工作区多文档标签栏" },
+  { label: "工作区多文档标签栏", edgeFade: true },
 );
 
 const emit = defineEmits<{ close: [id: string]; add: [] }>();
 </script>
 
 <template>
-  <div class="ui-workspace-tabs" role="tablist" :aria-label="label">
+  <div
+    :class="['ui-workspace-tabs', edgeFade && 'ui-scroll-x']"
+    :data-edge-fade="edgeFade ? 'true' : undefined"
+    role="tablist"
+    :aria-label="label"
+  >
     <div
       v-for="tab in tabs"
       :key="tab.id"

@@ -338,6 +338,7 @@ export interface UiWorkspaceTabsProps {
   onClose?: (id: string) => void;
   onAdd?: () => void;
   label?: string;
+  edgeFade?: boolean;
   className?: string;
 }
 
@@ -349,13 +350,19 @@ export function UiWorkspaceTabs({
   onClose,
   onAdd,
   label = "工作区多文档标签栏",
+  edgeFade = true,
   className,
 }: UiWorkspaceTabsProps) {
   const [internal, setInternal] = useState(defaultActiveId || tabs[0]?.id || "");
   const current = activeId !== undefined ? activeId : internal;
 
   return (
-    <div className={classes("ui-workspace-tabs", className)} role="tablist" aria-label={label}>
+    <div
+      className={classes("ui-workspace-tabs", edgeFade && "ui-scroll-x", className)}
+      data-edge-fade={edgeFade ? "true" : undefined}
+      role="tablist"
+      aria-label={label}
+    >
       {tabs.map((tab) => (
         <div
           key={tab.id}

@@ -473,3 +473,421 @@ export function trackIndicator(host) {
     mutation.disconnect();
   };
 }
+
+function springStep(pos, vel, target, stiffness, damping, dt) {
+  const acc = (target - pos) * stiffness - vel * damping;
+  const nextVel = vel + acc * dt;
+  return [pos + nextVel * dt, nextVel];
+}
+
+export function trackDualSpringIndicator(host, options = {}) {
+  if (!host || typeof window === "undefined") return () => {};
+  const {
+    selector = '[data-state="active"], [aria-selected="true"], [aria-current="page"]',
+    leadingStiffness = 420,
+    leadingDamping = 28,
+    trailingStiffness = 185,
+    trailingDamping = 22,
+  } = options;
+  const reduce = window.matchMedia?.("(prefers-reduced-motion: reduce)");
+  let left = 0;
+  let right = 0;
+  let vLeft = 0;
+  let vRight = 0;
+  let targetLeft = 0;
+  let targetRight = 0;
+  let initialized = false;
+  let movingRight = true;
+  let rafId = 0;
+  let lastStamp = 0;
+
+  const paint = (x, w, visible) => {
+    host.style.setProperty("--ui-tab-indicator-x", `${x.toFixed(2)}px`);
+    host.style.setProperty("--ui-tab-indicator-w", `${Math.max(0, w).toFixed(2)}px`);
+    host.style.setProperty("--ui-tab-indicator-opacity", visible ? "1" : "0");
+    if (visible) host.dataset.indicatorReady = "true";
+    else delete host.dataset.indicatorReady;
+  };
+
+  const snap = (l, r, visible = true) => {
+    cancelAnimationFrame(rafId);
+    rafId = 0;
+    lastStamp = 0;
+    left = targetLeft = l;
+    right = targetRight = r;
+    vLeft = 0;
+    vRight = 0;
+    paint(left, right - left, visible);
+  };
+
+  const tick = (stamp) => {
+    rafId = 0;
+    const rawDt = lastStamp ? (stamp - lastStamp) / 1000 : 1 / 60;
+    const dt = clamp(rawDt, 0.001, 0.032, 1 / 60);
+    lastStamp = stamp;
+    const substeps = dt > 0.016 ? 2 : 1;
+    const h = dt / substeps;
+    const kL = movingRight ? trailingStiffness : leadingStiffness;
+    const dL = movingRight ? trailingDamping : leadingDamping;
+    const kR = movingRight ? leadingStiffness : trailingStiffness;
+    const dR = movingRight ? leadingDamping : trailingDamping;
+    for (let i = 0; i < substeps; i++) {
+      [left, vLeft] = springStep(left, vLeft, targetLeft, kL, dL, h);
+      [right, vRight] = springStep(right, vRight, targetRight, kR, dR, h);
+    }
+    const settled =
+      Math.abs(left - targetLeft) < 0.25 &&
+      Math.abs(right - targetRight) < 0.25 &&
+      Math.abs(vLeft) < 0.5 &&
+      Math.abs(vRight) < 0.5;
+    if (settled) {
+      snap(targetLeft, targetRight, true);
+      return;
+    }
+    paint(Math.min(left, right), Math.abs(right - left), true);
+    rafId = requestAnimationFrame(tick);
+  };
+
+  const measure = () => {
+    const selected = host.querySelector(selector);
+    if (!selected) {
+      snap(0, 0, false);
+      return;
+    }
+    const rect = selected.getBoundingClientRect();
+    const box = host.getBoundingClientRect();
+    const nextLeft =
+      selected.offsetParent === host
+        ? selected.offsetLeft
+        : rect.left - box.left + host.scrollLeft;
+    const nextRight = nextLeft + rect.width;
+    if (rect.width <= 0) {
+      snap(nextLeft, nextRight, false);
+      return;
+    }
+    if (!initialized || reduce?.matches) {
+      initialized = true;
+      snap(nextLeft, nextRight, true);
+      return;
+    }
+    if (
+      Math.abs(nextLeft - targetLeft) < 0.2 &&
+      Math.abs(nextRight - targetRight) < 0.2
+    ) {
+      return;
+    }
+    movingRight = nextLeft + nextRight >= targetLeft + targetRight;
+    targetLeft = nextLeft;
+    targetRight = nextRight;
+    if (!rafId) {
+      lastStamp = 0;
+      rafId = requestAnimationFrame(tick);
+    }
+  };
+
+  const observeTargets = () => {
+    resize.disconnect();
+    resize.observe(host);
+    host.querySelectorAll('[role="tab"], button, a').forEach((el) =>
+      resize.observe(el),
+    );
+  };
+
+  const resize = new ResizeObserver(measure);
+  const mutation = new MutationObserver(() => {
+    observeTargets();
+    measure();
+  });
+  observeTargets();
+  mutation.observe(host, {
+    subtree: true,
+    attributes: true,
+    attributeFilter: ["data-state", "aria-selected", "aria-current"],
+    childList: true,
+  });
+  host.addEventListener("scroll", measure, { passive: true });
+  reduce?.addEventListener?.("change", measure);
+  measure();
+
+  return () => {
+    cancelAnimationFrame(rafId);
+    resize.disconnect();
+    mutation.disconnect();
+    host.removeEventListener("scroll", measure);
+    reduce?.removeEventListener?.("change", measure);
+    delete host.dataset.indicatorReady;
+  };
+}
+
+function parseRgbChannels(color) {
+  if (typeof color !== "string") return null;
+  const raw = color.trim();
+  if (!raw) return null;
+  if (raw.startsWith("#")) {
+    const hex = raw.slice(1);
+    if (hex.length === 3 || hex.length === 4) {
+      const r = parseInt(hex[0] + hex[0], 16);
+      const g = parseInt(hex[1] + hex[1], 16);
+      const b = parseInt(hex[2] + hex[2], 16);
+      const a = hex.length === 4 ? parseInt(hex[3] + hex[3], 16) / 255 : 1;
+      if ([r, g, b, a].some(Number.isNaN)) return null;
+      return [r, g, b, a];
+    }
+    if (hex.length === 6 || hex.length === 8) {
+      const r = parseInt(hex.slice(0, 2), 16);
+      const g = parseInt(hex.slice(2, 4), 16);
+      const b = parseInt(hex.slice(4, 6), 16);
+      const a = hex.length === 8 ? parseInt(hex.slice(6, 8), 16) / 255 : 1;
+      if ([r, g, b, a].some(Number.isNaN)) return null;
+      return [r, g, b, a];
+    }
+    return null;
+  }
+  const rgbMatch = raw.match(
+    /^rgba?\(\s*([\d.]+)\s*[,\s]\s*([\d.]+)\s*[,\s]\s*([\d.]+)(?:\s*[,/]\s*([\d.]+%?))?\s*\)$/i,
+  );
+  if (!rgbMatch) return null;
+  const r = Number(rgbMatch[1]);
+  const g = Number(rgbMatch[2]);
+  const b = Number(rgbMatch[3]);
+  let a = 1;
+  if (rgbMatch[4] !== undefined) {
+    a = rgbMatch[4].endsWith("%")
+      ? Number(rgbMatch[4].slice(0, -1)) / 100
+      : Number(rgbMatch[4]);
+  }
+  if (![r, g, b, a].every(Number.isFinite)) return null;
+  return [
+    clamp(r, 0, 255, 0),
+    clamp(g, 0, 255, 0),
+    clamp(b, 0, 255, 0),
+    clamp(a, 0, 1, 1),
+  ];
+}
+
+export function parseColorLuminance(color) {
+  const rgba = parseRgbChannels(color);
+  if (!rgba || rgba[3] <= 0.01) return null;
+  const linearize = (ch) => {
+    const c = ch / 255;
+    return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+  };
+  return (
+    0.2126 * linearize(rgba[0]) +
+    0.7152 * linearize(rgba[1]) +
+    0.0722 * linearize(rgba[2])
+  );
+}
+
+export function resolveHeaderContrast(color, threshold = 0.35) {
+  const luminance = parseColorLuminance(color);
+  if (luminance === null) return null;
+  const limit = clamp(threshold, 0, 1, 0.35);
+  if (luminance < limit) {
+    return {
+      luminance,
+      tone: "dark",
+      foreground: "#ffffff",
+      muted: "rgba(255, 255, 255, 0.78)",
+      border: "rgba(255, 255, 255, 0.18)",
+    };
+  }
+  return {
+    luminance,
+    tone: "light",
+    foreground: "#0f172a",
+    muted: "rgba(15, 23, 42, 0.68)",
+    border: "rgba(15, 23, 42, 0.12)",
+  };
+}
+
+export function sampleElementTint(source) {
+  if (!source || typeof document === "undefined") return null;
+  try {
+    const tag = source.tagName?.toUpperCase();
+    if (tag === "IMG" || tag === "CANVAS") {
+      if (tag === "IMG" && (!source.complete || source.naturalWidth === 0)) {
+        return null;
+      }
+      const probe = document.createElement("canvas");
+      probe.width = 16;
+      probe.height = 16;
+      const ctx = probe.getContext("2d", { willReadFrequently: true });
+      if (!ctx) return null;
+      ctx.drawImage(source, 0, 0, 16, 16);
+      const { data } = ctx.getImageData(0, 0, 16, 4);
+      let r = 0;
+      let g = 0;
+      let b = 0;
+      let count = 0;
+      for (let i = 0; i < data.length; i += 4) {
+        if (data[i + 3] < 24) continue;
+        r += data[i];
+        g += data[i + 1];
+        b += data[i + 2];
+        count++;
+      }
+      if (!count) return null;
+      const toHex = (v) =>
+        Math.round(v / count)
+          .toString(16)
+          .padStart(2, "0");
+      return `#${toHex(r)}${toHex(g)}${toHex(b)}`;
+    }
+    const attrTint =
+      source.dataset?.uiTint || source.getAttribute?.("data-ui-tint");
+    if (attrTint && parseColorLuminance(attrTint) !== null) return attrTint;
+    const bg = window.getComputedStyle?.(source)?.backgroundColor;
+    if (bg && parseColorLuminance(bg) !== null) return bg;
+    return null;
+  } catch {
+    return null;
+  }
+}
+
+export function observeScrollCollapse(target, options = {}) {
+  if (!target || typeof window === "undefined") return () => {};
+  const threshold =
+    Number.isFinite(options.threshold) && options.threshold > 0
+      ? options.threshold
+      : 96;
+  const scroller = options.scrollContainer ?? window;
+  const onProgress = options.onProgress;
+  let rafId = 0;
+
+  const update = () => {
+    rafId = 0;
+    const scrollTop =
+      scroller === window
+        ? window.scrollY || document.documentElement?.scrollTop || 0
+        : scroller.scrollTop || 0;
+    const progress = clamp(scrollTop / threshold, 0, 1, 0);
+    const collapsed = progress >= 0.85;
+    target.style.setProperty("--ui-header-progress", progress.toFixed(3));
+    target.dataset.collapsed = collapsed ? "true" : "false";
+    onProgress?.(progress, collapsed);
+  };
+
+  const schedule = () => {
+    if (!rafId) rafId = requestAnimationFrame(update);
+  };
+
+  scroller.addEventListener?.("scroll", schedule, { passive: true });
+  update();
+
+  return () => {
+    cancelAnimationFrame(rafId);
+    scroller.removeEventListener?.("scroll", schedule);
+  };
+}
+
+export function enableAutoHideScrollbars(options = {}) {
+  if (typeof window === "undefined" || typeof document === "undefined") {
+    return () => {};
+  }
+  const root = options.root ?? document.documentElement;
+  const idleMs =
+    Number.isFinite(options.idleMs) && options.idleMs > 0 ? options.idleMs : 850;
+  if (!root) return () => {};
+  root.dataset.uiScrollbarAutohide = "true";
+  const timers = new Map();
+
+  const onScroll = (event) => {
+    const target =
+      event.target === document || event.target === window
+        ? root
+        : event.target instanceof HTMLElement
+          ? event.target
+          : null;
+    if (!target) return;
+    target.dataset.uiScrolling = "true";
+    const prev = timers.get(target);
+    if (prev !== undefined) window.clearTimeout(prev);
+    const timer = window.setTimeout(() => {
+      delete target.dataset.uiScrolling;
+      timers.delete(target);
+    }, idleMs);
+    timers.set(target, timer);
+  };
+
+  window.addEventListener("scroll", onScroll, { capture: true, passive: true });
+  return () => {
+    window.removeEventListener("scroll", onScroll, { capture: true });
+    for (const [node, timer] of timers.entries()) {
+      window.clearTimeout(timer);
+      delete node.dataset.uiScrolling;
+    }
+    timers.clear();
+    delete root.dataset.uiScrollbarAutohide;
+  };
+}
+
+export function withThemeTransition(applyTheme) {
+  if (typeof applyTheme !== "function") return;
+  if (typeof document === "undefined") {
+    applyTheme();
+    return;
+  }
+  const root = document.documentElement;
+  const reduce = window.matchMedia?.("(prefers-reduced-motion: reduce)");
+  if (typeof document.startViewTransition === "function" && !reduce?.matches) {
+    document.startViewTransition(() => applyTheme());
+    return;
+  }
+  root.dataset.uiThemeSwitching = "true";
+  try {
+    applyTheme();
+    void root.offsetHeight;
+  } finally {
+    if (typeof requestAnimationFrame === "function") {
+      requestAnimationFrame(() => {
+        delete root.dataset.uiThemeSwitching;
+      });
+    } else {
+      delete root.dataset.uiThemeSwitching;
+    }
+  }
+}
+
+export function observeSmartHeader(target, options = {}) {
+  if (!target || typeof window === "undefined") return () => {};
+  const delta =
+    Number.isFinite(options.delta) && options.delta > 0 ? options.delta : 10;
+  const topOffset =
+    Number.isFinite(options.topOffset) && options.topOffset >= 0
+      ? options.topOffset
+      : 64;
+  const scroller = options.scrollContainer ?? window;
+  const readTop = () =>
+    scroller === window
+      ? window.scrollY || document.documentElement?.scrollTop || 0
+      : scroller.scrollTop || 0;
+  let lastY = readTop();
+  let rafId = 0;
+
+  const update = () => {
+    rafId = 0;
+    const y = readTop();
+    if (y <= topOffset) {
+      target.dataset.headerHidden = "false";
+      lastY = y;
+      return;
+    }
+    const diff = y - lastY;
+    if (Math.abs(diff) < delta) return;
+    target.dataset.headerHidden = diff > 0 ? "true" : "false";
+    lastY = y;
+  };
+
+  const schedule = () => {
+    if (!rafId) rafId = requestAnimationFrame(update);
+  };
+
+  target.dataset.headerHidden = "false";
+  scroller.addEventListener?.("scroll", schedule, { passive: true });
+  return () => {
+    cancelAnimationFrame(rafId);
+    scroller.removeEventListener?.("scroll", schedule);
+    delete target.dataset.headerHidden;
+  };
+}

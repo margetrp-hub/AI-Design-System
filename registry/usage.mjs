@@ -66,7 +66,7 @@ export const usage = Object.fromEntries(
       "combobox 搜索 选择 远程 重试",
     ],
     ["UiDropdownMenu", "上下文动作菜单", "menu 菜单 操作"],
-    ["UiTabs", "同页内容分组与键盘切换", "tabs 页签 导航"],
+    ["UiTabs", "同页内容分组、双弹簧弹性下划线与边缘渐隐切换", "tabs 页签 导航 elastic spring fade"],
     ["UiAccordion", "按需展开分组内容", "accordion 折叠 展开"],
     ["UiBreadcrumbs", "层级路径导航", "breadcrumbs 面包屑 导航"],
     ["UiSeparator", "内容分隔", "separator 分隔"],
@@ -794,8 +794,18 @@ export const usage = Object.fromEntries(
     ],
     [
       "UiPageHeader",
-      "标准化页面眉标、大标题、副说明与右侧动作区页头",
-      "page header title actions breadcrumb 页头 标题",
+      "标准化页面眉标、大标题、动作区页头，支持吸顶、24px 毛玻璃、滚动收缩与背景取色反色",
+      "page header title actions sticky frosted collapsible tint 页头 标题 吸顶 毛玻璃",
+    ],
+    [
+      "UiExpandableSearch",
+      "顶栏可展开搜索按钮，常态图标让位内容，点击 0.3s 展开输入框",
+      "expandable search navbar icon input 顶栏 搜索 展开",
+    ],
+    [
+      "UiFocusCards",
+      "桌面端一大两小非对称主次排版 + 聚焦虚化（移动端自动单列主卡置顶）",
+      "focus cards asymmetric hierarchy blur hover mobile 聚焦 虚化 卡片 主次",
     ],
     [
       "UiSidebarNav",
@@ -1021,9 +1031,17 @@ export const platforms = {
     requires: ["client/server boundary", "SSR/hydration verification"],
   },
   electron: {
-    implementation: null,
-    status: "host-dependent",
-    requires: ["choose Vue or React renderer", "verify window/IPC integration"],
+    implementation: "react / vue (WebView2 / Electron / Tauri)",
+    runtime: "Desktop WebView",
+    status: "implemented",
+    evidence: "ohlao-ops WebView2 frameless host + ui-window-drag + autohide scrollbars",
+    requires: ["window IPC / tray integration owned by host"],
+  },
+  "mobile-web": {
+    implementation: "react / vue",
+    runtime: "Mobile H5 / Responsive WebView",
+    status: "implemented",
+    evidence: "100dvh, safe-area utilities, 44px coarse pointer targets, UiMobileSheet & UiBottomNav",
   },
   "uni-app": {
     implementation: null,

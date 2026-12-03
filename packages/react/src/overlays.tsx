@@ -10,6 +10,7 @@ import {
   type ReactNode,
 } from "react";
 import { createPortal } from "react-dom";
+import { trackDualSpringIndicator } from "@ai-design-system/effects";
 import { classes, useUiPortalThemeProps, UiButton } from "./primitives.js";
 
 export interface UiTabItem {
@@ -27,6 +28,9 @@ export interface UiTabsProps {
   onValueChange?: (value: string) => void;
   variant?: "line" | "segment";
   activationMode?: "automatic" | "manual";
+  elastic?: boolean;
+  edgeFade?: boolean;
+  fadeSize?: string;
   renderPanel?: (value: string) => ReactNode;
   children?: ReactNode;
   className?: string;
@@ -40,6 +44,9 @@ export function UiTabs({
   onValueChange,
   variant = "line",
   activationMode = "automatic",
+  elastic = true,
+  edgeFade = true,
+  fadeSize,
   renderPanel,
   children,
   className,
@@ -49,6 +56,12 @@ export function UiTabs({
   const [internal, setInternal] = useState(initial);
   const current = value !== undefined ? value : internal;
   const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
+  const listRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    if (!elastic || variant !== "line" || !listRef.current) return;
+    return trackDualSpringIndicator(listRef.current);
+  }, [elastic, variant, items]);
 
   function selectTab(nextValue: string) {
     if (value === undefined) setInternal(nextValue);
@@ -76,7 +89,18 @@ export function UiTabs({
 
   return (
     <div className={classes("ui-tabs", className)} data-variant={variant}>
-      <div className="ui-tabs-list" role="tablist" aria-label={label}>
+      <div
+        ref={listRef}
+        className={classes("ui-tabs-list", edgeFade && "ui-scroll-x")}
+        data-edge-fade={edgeFade ? "true" : undefined}
+        style={
+          fadeSize
+            ? ({ "--ui-tabs-fade-size": fadeSize } as CSSProperties)
+            : undefined
+        }
+        role="tablist"
+        aria-label={label}
+      >
         {items.map((item, index) => {
           const active = current === item.value;
           return (
@@ -101,6 +125,9 @@ export function UiTabs({
             </button>
           );
         })}
+        {elastic && variant === "line" ? (
+          <span className="ui-tabs-indicator" aria-hidden="true" />
+        ) : null}
       </div>
       {items.map((item) => {
         const active = current === item.value;

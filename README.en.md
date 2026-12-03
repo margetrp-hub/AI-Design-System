@@ -6,7 +6,7 @@ A reusable component and design workshop for Vue and React (`@ai-design-system/*
 
 ![Original studio scene](docs/screenshots/studio.png)
 
-**207 Vue and 190 React production components (397 exports total)** share design tokens, modular CSS layers (`core / languages / effects / ai / studio`), bidirectional thin scrollbar polish (`scrollbars.css`), and visual effects, with subpath entries (`core`, `ai`, `effects`, `studio`) and on-demand fonts. Across 10 universal product domains—workbench/kanban/timeline, MaaS & API gateway controls, multi-agent & AI eval suites, universal data telemetry platforms, RBAC/2FA governance, billing & reconciliation, ops monitoring & pipelines, media/inbox workflows, advanced inputs & sliders, and app shells/marketing blocks—`@ai-design-system/react` maintains parity while keeping `@radix-ui/react-slot` as its sole external runtime dependency.
+**209 Vue and 192 React production components (401 exports total)** share design tokens, modular CSS layers (`core / languages / effects / ai / studio`), cross-platform bidirectional & auto-hide scrollbars (`scrollbars.css`), navbar micro-interactions (`trackDualSpringIndicator`, `UiPageHeader` sticky/frosted/collapsible/auto-hide/tinted, `UiExpandableSearch`, `UiFocusCards`), desktop frameless window drag regions, and mobile `100dvh`/safe-area/coarse-pointer touch ergonomics. `@ai-design-system/react` maintains parity while keeping `@radix-ui/react-slot` as its sole external runtime dependency.
 
 The Astryx-inspired direction adds flat inset surfaces, deliberate type and rounded actions. Original Vue controls include a localized number stepper, semantic metadata lists, and card/segmented variants of the existing radio group. [Try the controls](https://margetrp-hub.github.io/AI-Design-System/#forms). No Astryx code, branding or images are bundled; React shares the visual language and `UiRadioGroup` card/segment variants.
 
@@ -33,7 +33,7 @@ npm run dev
 
 Requires Node.js 22.12+. Visit `http://127.0.0.1:4318`. Built with Vite, TypeScript, Vue and scoped CSS. No Tailwind requirement. Vue uses Reka UI primitives; React has its own typed interfaces and shares the visual foundations.
 
-Build tarballs into `dist/packs/` with `npm run pack:ui`, `npm run pack:react`, or `npm run pack:all`. Install the generated tokens, styles, effects, stream and framework `0.8.0` tarballs together, and import only the subpath/CSS layers you need (fonts are installed separately by the host on demand). Packages are not yet on the npm registry. [Integration](docs/integration.md) · [Releases](https://github.com/margetrp-hub/AI-Design-System/releases).
+Build tarballs into `dist/packs/` with `npm run pack:ui`, `npm run pack:react`, or `npm run pack:all`. Install the generated tokens, styles, effects, stream and framework `1.6.0` tarballs together (or use `npm run ui -- sync`), and import only the subpath/CSS layers you need (fonts are installed separately by the host on demand). Packages are not yet on the npm registry. [Integration](docs/integration.md) · [Releases](https://github.com/margetrp-hub/AI-Design-System/releases).
 
 ![Visual language composer](docs/screenshots/composer.png)
 
@@ -50,6 +50,6 @@ npm run ui -- show --framework react UiDataTable
 
 All online AI and SSE interactions are labeled **browser simulations**. No model calls, task backend, shell commands or business data. The standalone stream package can connect to a real service in your application.
 
-Next.js and Electron require host testing. React Native and Uni-app currently receive token mappings only. [Platform boundaries](docs/platforms.md).
+Vue and React cover responsive desktop Web, frameless Desktop WebView shells (WebView2 / Electron), and mobile H5 (`100dvh`, safe-area, coarse touch targets). Next.js SSR requires host verification; React Native and Uni-app currently receive token mappings only. [Platform boundaries](docs/platforms.md).
 
 MIT for original code. Third-party notices remain applicable. Studio robots, furniture and scene geometry are original; no workstation-teacher drawings or code are distributed. Reference-inspired design languages are not affiliated with their reference brands. [Provenance](docs/design-absorption.md).

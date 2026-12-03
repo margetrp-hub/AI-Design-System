@@ -3,6 +3,7 @@ import {
   mkdirSync,
   readFileSync,
   realpathSync,
+  rmSync,
   writeFileSync,
 } from "node:fs";
 import { execFileSync } from "node:child_process";
@@ -15,6 +16,7 @@ import { fileURLToPath } from "node:url";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const packDir = path.join(root, "dist", "packs");
 const consumer = path.join(root, ".consumer-check");
+const keepConsumer = process.argv.includes("--keep");
 const npmCli = process.env.npm_execpath;
 if (!npmCli) throw Error("Run through npm run check:packages.");
 const packages = [
@@ -31,6 +33,7 @@ const npm = (args, cwd, capture = false) =>
     stdio: capture ? ["ignore", "pipe", "pipe"] : "inherit",
     encoding: "utf8",
   });
+rmSync(packDir, { recursive: true, force: true });
 mkdirSync(packDir, { recursive: true });
 const packed = JSON.parse(
   npm(
@@ -150,9 +153,12 @@ console.log(
     {
       state: "verified",
       packages: evidence,
-      preview: "npm run dev --prefix .consumer-check",
+      preview: keepConsumer ? "npm run dev --prefix .consumer-check" : undefined,
     },
     null,
     2,
   ),
 );
+if (!keepConsumer) {
+  rmSync(consumer, { recursive: true, force: true });
+}
