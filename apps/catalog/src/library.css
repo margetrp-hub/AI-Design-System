@@ -599,8 +599,6 @@
   overscroll-behavior: contain;
   padding-bottom: 12px;
   align-content: start;
-  scrollbar-width: thin;
-  scrollbar-color: var(--ui-border) transparent;
 }
 .catalog-navigation {
   display: flex;
