@@ -6,7 +6,7 @@ A reusable component and design workshop for Vue and React (`@ai-design-system/*
 
 ![Original studio scene](docs/screenshots/studio.png)
 
-**209 Vue and 192 React production components (401 exports total)** share design tokens, modular CSS layers (`core / languages / effects / ai / studio`), cross-platform bidirectional & auto-hide scrollbars (`scrollbars.css`), navbar micro-interactions (`trackDualSpringIndicator`, `UiPageHeader` sticky/frosted/collapsible/auto-hide/tinted, `UiExpandableSearch`, `UiFocusCards`), desktop frameless window drag regions, and mobile `100dvh`/safe-area/coarse-pointer touch ergonomics. `@ai-design-system/react` maintains parity while keeping `@radix-ui/react-slot` as its sole external runtime dependency.
+**210 Vue and 193 React production components (403 exports total)** share design tokens, modular CSS layers (`core / languages / effects / ai / studio`), visual theme & font-size slider picker (`UiAppearancePicker`), cross-platform bidirectional & auto-hide scrollbars (`scrollbars.css`), navbar micro-interactions (`trackDualSpringIndicator`, `UiPageHeader` sticky/frosted/collapsible/auto-hide/tinted, `UiExpandableSearch`, `UiFocusCards`), desktop frameless window drag regions, and mobile `100dvh`/safe-area/coarse-pointer touch ergonomics. `@ai-design-system/react` maintains parity while keeping `@radix-ui/react-slot` as its sole external runtime dependency.
 
 The Astryx-inspired direction adds flat inset surfaces, deliberate type and rounded actions. Original Vue controls include a localized number stepper, semantic metadata lists, and card/segmented variants of the existing radio group. [Try the controls](https://margetrp-hub.github.io/AI-Design-System/#forms). No Astryx code, branding or images are bundled; React shares the visual language and `UiRadioGroup` card/segment variants.
 
@@ -33,7 +33,7 @@ npm run dev
 
 Requires Node.js 22.12+. Visit `http://127.0.0.1:4318`. Built with Vite, TypeScript, Vue and scoped CSS. No Tailwind requirement. Vue uses Reka UI primitives; React has its own typed interfaces and shares the visual foundations.
 
-Build tarballs into `dist/packs/` with `npm run pack:ui`, `npm run pack:react`, or `npm run pack:all`. Install the generated tokens, styles, effects, stream and framework `1.6.0` tarballs together (or use `npm run ui -- sync`), and import only the subpath/CSS layers you need (fonts are installed separately by the host on demand). Packages are not yet on the npm registry. [Integration](docs/integration.md) · [Releases](https://github.com/margetrp-hub/AI-Design-System/releases).
+Build tarballs into `dist/packs/` with `npm run pack:ui`, `npm run pack:react`, or `npm run pack:all`. Install the generated tokens, styles, effects, stream and framework `1.6.1` tarballs together (or use `npm run ui -- sync`), and import only the subpath/CSS layers you need (fonts are installed separately by the host on demand). Packages are not yet on the npm registry. [Integration](docs/integration.md) · [Releases](https://github.com/margetrp-hub/AI-Design-System/releases).
 
 ![Visual language composer](docs/screenshots/composer.png)
 

@@ -15,9 +15,10 @@ import * as ReactAi from "../packages/react/dist/ai-entry.js";
 import * as ReactEffects from "../packages/react/dist/effects-entry.js";
 import * as Effects from "../packages/effects/index.js";
 
-test("React subpath exports expose all 192 components without overlap errors", () => {
+test("React subpath exports expose all 193 components without overlap errors", () => {
   const names = Object.keys(ReactAll).filter((key) => /^Ui[A-Z]/.test(key));
-  assert.equal(names.length, 192, `Expected 192 Ui* exports, got ${names.length}: ${names.join(", ")}`);
+  assert.equal(names.length, 193, `Expected 193 Ui* exports, got ${names.length}: ${names.join(", ")}`);
+  assert.ok("UiAppearancePicker" in ReactCore);
   assert.ok("UiExpandableSearch" in ReactCore);
   assert.ok("UiFocusCards" in ReactCore);
   assert.ok("UiDataTable" in ReactCore);
@@ -652,4 +653,31 @@ test("React table-model retains numeric sorting, filtering, selection and pagina
     count: 1,
     current: 1,
   });
+});
+
+test("React UiAppearancePicker SSR renders visual theme cards and font-size range slider", () => {
+  const html = renderToStaticMarkup(
+    h(ReactCore.UiAppearancePicker, {
+      inline: true,
+      mode: "dark",
+      design: "glass",
+      palette: "black-gold",
+      fontSize: 17,
+      bundles: [
+        {
+          id: "liquid-black-gold",
+          label: "黑金流光 · 液态玻璃",
+          design: "glass",
+          palette: "black-gold",
+          mode: "dark",
+          swatches: ["#0B0A08", "#E2BE68"],
+        },
+      ],
+    }),
+  );
+  assert.match(html, /data-slot="appearance-picker"/);
+  assert.match(html, /ui-ap-mini-win/);
+  assert.match(html, /黑金流光/);
+  assert.match(html, /type="range"/);
+  assert.match(html, /17px/);
 });

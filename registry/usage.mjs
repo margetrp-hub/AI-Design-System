@@ -51,6 +51,11 @@ export const usage = Object.fromEntries(
       "主题作用域：视觉语言、明暗、配色和字体",
       "theme 主题 风格 配色 字体 暗色",
     ],
+    [
+      "UiAppearancePicker",
+      "可视化主题外观卡片与字号左右滑动选择器（支持明暗、精选组合、配色色票、视觉语言微缩卡、密度与连续字号滑块）",
+      "appearance theme picker swatch card slider font-size 主题 外观 小卡片 色票 字号 滑块 滑动",
+    ],
     ["UiButton", "执行动作、提交、长按确认与多语言自适应", "button 按钮 保存 提交 loading hold-to-confirm 长按确认 i18n"],
     ["UiInput", "带标签的单行输入", "input 输入 表单 设置"],
     ["UiTextarea", "多行文本输入", "textarea 输入 长文本 描述"],

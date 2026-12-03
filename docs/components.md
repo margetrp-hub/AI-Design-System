@@ -1,6 +1,6 @@
-# OHLao Craft UI 组件接口 · 1.6.0
+# OHLao Craft UI 组件接口 · 1.6.1
 
-Vue 入口 `@ai-design-system/ui`（支持 `/core`、`/ai`、`/effects`、`/studio` 子路径），React 入口 `@ai-design-system/react`（支持 `/core`、`/ai`、`/effects` 子路径），共用 `@ai-design-system/styles` 的分层样式（`core.css / languages.css / 6 套主力单语言 languages/<name>.css / effects.css / ai.css / studio.css` 或全量 `style.css`）。当前 **209 个 Vue、192 个 React 生产组件（共 401 导出）**；API 表和可操作示例见[在线工坊](https://margetrp-hub.github.io/AI-Design-System/)。源码维护在 `packages/ui/src/<domain>/` 与 `packages/react/src/`，16 个完整案例页面归属工坊 `apps/catalog/src/cases/`。`v1.2.0`–`v1.6.0` 连续补充通用双端组件与顶栏微交互（双弹簧弹性下划线 `UiTabs`、边缘渐隐、吸顶/毛玻璃/智能收缩显隐/取色反色 `UiPageHeader`、`UiExpandableSearch` 展开搜索、`UiFocusCards` 聚焦虚化卡片），内置桌面端无边框窗口与移动端 `100dvh`/安全区/粗指针热区原语及双向静止自动隐藏滚动条（`scrollbars.css`）。
+Vue 入口 `@ai-design-system/ui`（支持 `/core`、`/ai`、`/effects`、`/studio` 子路径），React 入口 `@ai-design-system/react`（支持 `/core`、`/ai`、`/effects` 子路径），共用 `@ai-design-system/styles` 的分层样式（`core.css / languages.css / 6 套主力单语言 languages/<name>.css / effects.css / ai.css / studio.css` 或全量 `style.css`）。当前 **210 个 Vue、193 个 React 生产组件（共 403 导出）**；API 表和可操作示例见[在线工坊](https://margetrp-hub.github.io/AI-Design-System/)。源码维护在 `packages/ui/src/<domain>/` 与 `packages/react/src/`，16 个完整案例页面归属工坊 `apps/catalog/src/cases/`。`v1.2.0`–`v1.6.1` 连续补充通用双端组件与顶栏微交互（`UiAppearancePicker` 可视化主题小卡片与字号滑动选择器、双弹簧弹性下划线 `UiTabs`、边缘渐隐、吸顶/毛玻璃/智能收缩显隐/取色反色 `UiPageHeader`、`UiExpandableSearch` 展开搜索、`UiFocusCards` 聚焦虚化卡片），内置桌面端无边框窗口与移动端 `100dvh`/安全区/粗指针热区原语及双向静止自动隐藏滚动条（`scrollbars.css`）。
 
 ## 0.6 数值、选择与摘要
 

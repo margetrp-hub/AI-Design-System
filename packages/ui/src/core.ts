@@ -232,6 +232,17 @@ export { default as UiShortcutHelpDialog } from "./shell/UiShortcutHelpDialog.vu
 export type { ShortcutBinding } from "./shell/UiShortcutHelpDialog.vue";
 export { default as UiWizardShell } from "./shell/UiWizardShell.vue";
 export type { WizardStep } from "./shell/UiWizardShell.vue";
+export { default as UiAppearancePicker } from "./shell/UiAppearancePicker.vue";
+export type {
+  AppearanceTab,
+  AppearanceBundlePreview,
+  AppearanceBundleOption,
+  AppearanceDesignOption,
+  AppearancePaletteOption,
+  AppearanceFontOption,
+  AppearanceDensityOption,
+  AppearanceFontSizeStop,
+} from "./shell/UiAppearancePicker.vue";
 
 export {
   compositionChoices,

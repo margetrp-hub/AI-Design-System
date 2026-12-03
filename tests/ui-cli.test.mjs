@@ -47,14 +47,18 @@ test("ui prompt exits with code 3 when component is unavailable for target frame
   assert.ok(data.related.includes("vue:UiLayout"));
 });
 
-test("ui doctor reports 401 components and v1.6.0 keywords cover navbar, focus cards, expandable search, media, and sync", () => {
+test("ui doctor reports 403 components and v1.6.1 keywords cover appearance picker, navbar, focus cards, expandable search, media, and sync", () => {
   const doc = runUi(["doctor"]);
   assert.equal(doc.status, 0, doc.stderr);
   const doctorData = JSON.parse(doc.stdout);
   assert.equal(doctorData.state, "ready");
-  assert.equal(doctorData.components, 401);
-  assert.equal(doctorData.packages.vue.version, "1.6.0");
-  assert.equal(doctorData.packages.react.version, "1.6.0");
+  assert.equal(doctorData.components, 403);
+  assert.equal(doctorData.packages.vue.version, "1.6.1");
+  assert.equal(doctorData.packages.react.version, "1.6.1");
+
+  const appearance = runUi(["find", "--framework", "react", "appearance"]);
+  assert.equal(appearance.status, 0, appearance.stderr);
+  assert.ok(JSON.parse(appearance.stdout).items.some((i) => i.id === "react:UiAppearancePicker"));
 
   const expandable = runUi(["find", "--framework", "react", "expandable"]);
   assert.equal(expandable.status, 0, expandable.stderr);
@@ -129,7 +133,7 @@ test("ui doctor reports 401 components and v1.6.0 keywords cover navbar, focus c
 
   const briefRaw = runUi(["brief", "--framework", "vue", "--page", "admin", "--design", "geist", "--raw"]);
   assert.equal(briefRaw.status, 0, briefRaw.stderr);
-  assert.match(briefRaw.stdout, /# DESIGN\.md · ADMIN 设计简报（vue · geist · v1\.6\.0）/);
+  assert.match(briefRaw.stdout, /# DESIGN\.md · ADMIN 设计简报（vue · geist · v1\.6\.1）/);
   assert.match(briefRaw.stdout, /Reference Lock/);
   assert.match(briefRaw.stdout, /Decision Ledger/);
 
@@ -137,11 +141,11 @@ test("ui doctor reports 401 components and v1.6.0 keywords cover navbar, focus c
   assert.equal(installReact.status, 0, installReact.stderr);
   const reactInstallData = JSON.parse(installReact.stdout);
   assert.equal(reactInstallData.state, "matched");
-  assert.equal(reactInstallData.pnpmOverrides["@ai-design-system/react"], "file:vendor/ai-design-system-react-1.6.0.tgz");
-  assert.equal(reactInstallData.pnpmOverrides["@ai-design-system/tokens"], "file:vendor/ai-design-system-tokens-1.6.0.tgz");
-  assert.equal(reactInstallData.pnpmOverrides["@ai-design-system/styles"], "file:vendor/ai-design-system-styles-1.6.0.tgz");
-  assert.equal(reactInstallData.pnpmOverrides["@ai-design-system/effects"], "file:vendor/ai-design-system-effects-1.6.0.tgz");
-  assert.equal(reactInstallData.pnpmOverrides["@ai-design-system/stream"], "file:vendor/ai-design-system-stream-1.6.0.tgz");
+  assert.equal(reactInstallData.pnpmOverrides["@ai-design-system/react"], "file:vendor/ai-design-system-react-1.6.1.tgz");
+  assert.equal(reactInstallData.pnpmOverrides["@ai-design-system/tokens"], "file:vendor/ai-design-system-tokens-1.6.1.tgz");
+  assert.equal(reactInstallData.pnpmOverrides["@ai-design-system/styles"], "file:vendor/ai-design-system-styles-1.6.1.tgz");
+  assert.equal(reactInstallData.pnpmOverrides["@ai-design-system/effects"], "file:vendor/ai-design-system-effects-1.6.1.tgz");
+  assert.equal(reactInstallData.pnpmOverrides["@ai-design-system/stream"], "file:vendor/ai-design-system-stream-1.6.1.tgz");
   assert.equal(reactInstallData.styleImports.layered, "@ai-design-system/react/layered.css");
 
   const installVue = runUi(["install", "--framework", "vue", "--dir", "vendor", "--raw"]);
@@ -154,7 +158,7 @@ test("ui doctor reports 401 components and v1.6.0 keywords cover navbar, focus c
   const syncTgzData = JSON.parse(syncTgz.stdout);
   assert.equal(syncTgzData.state, "dry-run");
   assert.equal(syncTgzData.mode, "tgz");
-  assert.equal(syncTgzData.version, "1.6.0");
+  assert.equal(syncTgzData.version, "1.6.1");
   assert.equal(syncTgzData.copied.length, 5);
 
   const syncCss = runUi(["sync", "--mode", "css", "--target", "./tmp-sync-css", "--dry-run"]);
@@ -162,7 +166,7 @@ test("ui doctor reports 401 components and v1.6.0 keywords cover navbar, focus c
   const syncCssData = JSON.parse(syncCss.stdout);
   assert.equal(syncCssData.state, "dry-run");
   assert.equal(syncCssData.mode, "css");
-  assert.equal(syncCssData.version, "1.6.0");
+  assert.equal(syncCssData.version, "1.6.1");
   assert.ok(syncCssData.files.includes("ai.css"));
   assert.ok(syncCssData.files.includes("languages/astryx.css"));
 });

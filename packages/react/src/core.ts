@@ -468,3 +468,16 @@ export {
   type WizardStep,
   type UiWizardShellProps,
 } from "./marketing.js";
+
+export {
+  UiAppearancePicker,
+  type AppearanceTab,
+  type AppearanceBundlePreview,
+  type AppearanceBundleOption,
+  type AppearanceDesignOption,
+  type AppearancePaletteOption,
+  type AppearanceFontOption,
+  type AppearanceDensityOption,
+  type AppearanceFontSizeStop,
+  type UiAppearancePickerProps,
+} from "./appearance-picker.js";
