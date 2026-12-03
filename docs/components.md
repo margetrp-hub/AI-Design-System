@@ -53,7 +53,7 @@ conversation 的默认桌面高度为680px，可在布局元素覆盖 `--ui-layo
 | UiInput | v-model: string；label；hint；error；required | 原生 input 属性透传，关联标签与错误 |
 | UiTextarea | 同上；rows | 原生多行输入、保留调整高度能力 |
 | UiField | label；hint；error；required；slot {id, describedby, invalid} | 复用字段外壳，宿主将 slot 属性传入自定义控件 |
-| UiSelect | v-model: string；label；options: {value,label}[] | 原生 select；其他原生属性透传 |
+| UiSelect | v-model: string；label；options: {value,label,disabled?}[]；hint；error；placeholder；required | 原生 select；hint/error 走 -help 文本并挂 aria-describedby/aria-invalid；placeholder 为禁用空选项；其他原生属性透传 |
 | UiCheckbox | v-model: boolean / indeterminate；label；hideLabel；name；value；required；disabled | 半选、键盘、表单隐藏输入 |
 | UiRadioGroup | v-model: string；label；options: UiOption[]；name；required；disabled | 原生同组 radio，方向键、禁用跳过、表单提交 |
 | UiSwitch | v-model: boolean；label；disabled | 布尔选择；保存策略由宿主决定 |

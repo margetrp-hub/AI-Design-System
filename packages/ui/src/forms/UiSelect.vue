@@ -4,21 +4,43 @@ defineOptions({ inheritAttrs: false });
 const model = defineModel<string>({ default: "" });
 defineProps<{
   label: string;
-  options: ReadonlyArray<{ value: string; label: string }>;
+  options: ReadonlyArray<{ value: string; label: string; disabled?: boolean }>;
+  hint?: string;
+  error?: string;
+  placeholder?: string;
+  required?: boolean;
 }>();
 const id = useId();
 </script>
 <template>
   <div class="ui-field">
-    <label :for="id">{{ label }}</label
-    ><select v-bind="$attrs" class="ui-input" :id="id" v-model="model">
+    <label :for="id"
+      >{{ label }}<span v-if="required" aria-hidden="true"> *</span></label
+    ><select
+      v-bind="$attrs"
+      class="ui-input"
+      :id="id"
+      v-model="model"
+      :required="required"
+      :aria-invalid="!!error"
+      :aria-describedby="error || hint ? id + '-help' : undefined"
+    >
+      <option v-if="placeholder !== undefined" value="" disabled>
+        {{ placeholder }}
+      </option>
       <option
         v-for="option in options"
         :key="option.value"
         :value="option.value"
+        :disabled="option.disabled"
       >
         {{ option.label }}
       </option>
-    </select>
+    </select><small
+      v-if="error || hint"
+      :id="id + '-help'"
+      :class="{ 'ui-error': error }"
+      >{{ error || hint }}</small
+    >
   </div>
 </template>

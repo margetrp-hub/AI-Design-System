@@ -343,7 +343,7 @@
     "packages/ui/src/forms/UiNumberInput.vue": "31e3eb49200d682b73f5b3088204d4c2946d957c9a0d999a807ad4f158e3132f",
     "packages/ui/src/forms/UiPinInput.vue": "96580f06bd151ec7825967e511ac69b94a98a90bddb1e910548815e99c8e5d79",
     "packages/ui/src/forms/UiRadioGroup.vue": "3c8eaf95333ddaeff57ae47399eb862ca0977b16a5dd4499e6d34597733f7808",
-    "packages/ui/src/forms/UiSelect.vue": "4195a08e97e6af3ade52520f5ee36d32e132f15422853674f8c7591b9085932d",
+    "packages/ui/src/forms/UiSelect.vue": "454c403d8279bb76bbc6b33c8fa37dd307db902e8e97a03e15dcf03e8797bc08",
     "packages/ui/src/forms/UiSettingsSection.vue": "4a8f1dcd364154c2d8240c284ace2d119944bc38f816b15f88a175926d742018",
     "packages/ui/src/forms/UiSlider.vue": "13f716c0dc5bca702536b13eba92fc0b7123caae8f0ad782d01ba15178a4f839",
     "packages/ui/src/forms/UiSwitch.vue": "6c1646889e37df84542bee2b9ab27a61ee01186e42b4e5d64b22f28bb8b8349b",
@@ -11184,6 +11184,16 @@
       ],
       "props": [
         {
+          "name": "error",
+          "required": false,
+          "type": "string | undefined"
+        },
+        {
+          "name": "hint",
+          "required": false,
+          "type": "string | undefined"
+        },
+        {
           "name": "label",
           "required": true,
           "type": "string"
@@ -11196,7 +11206,17 @@
         {
           "name": "options",
           "required": true,
-          "type": "readonly { value: string; label: string; }[]"
+          "type": "readonly { value: string; label: string; disabled?: boolean | undefined; }[]"
+        },
+        {
+          "name": "placeholder",
+          "required": false,
+          "type": "string | undefined"
+        },
+        {
+          "name": "required",
+          "required": false,
+          "type": "boolean | undefined"
         }
       ],
       "events": [
