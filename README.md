@@ -73,7 +73,7 @@ import '@ai-design-system/ui/languages.css'
 </template>
 ```
 
-React 使用 `@ai-design-system/react/core`、`@ai-design-system/react/ai` 与 `@ai-design-system/react/effects`（`v1.1.0` 已导出 **70 个生产组件**，在保持仅 `@radix-ui/react-slot` 单一外部运行时依赖前提下，与 Vue 核心原语、9 组件 Agent UI 套件、图表/KV/批量操作栏与 5 态移动端底部导航全面齐平）。包可自行构建或从 [Releases](https://github.com/margetrp-hub/AI-Design-System/releases) 下载；目前未发布到 npm registry。类型和 API 以 [组件清单](registry/manifest.json) 为准，同名 Vue / React 组件仅保留各自必要框架差异。
+React 使用 `@ai-design-system/react/core`、`@ai-design-system/react/ai` 与 `@ai-design-system/react/effects`（`v1.5.1` 已导出 **190 个生产组件**，在保持仅 `@radix-ui/react-slot` 单一外部运行时依赖前提下，与 Vue 核心原语、9 组件 Agent UI 套件、图表/KV/批量操作栏与 5 态移动端底部导航全面齐平）。包可自行构建或从 [Releases](https://github.com/margetrp-hub/AI-Design-System/releases) 下载；目前未发布到 npm registry。类型和 API 以 [组件清单](registry/manifest.json) 为准，同名 Vue / React 组件仅保留各自必要框架差异。
 
 ## 让 AI 直接使用
 
@@ -87,7 +87,7 @@ npm run ui -- find --framework vue 角色
 npm run ui -- show --framework react UiDataTable
 ```
 
-> 用 AI Design System 做一个工业仪器感的任务页。保留钴蓝配色，使用侧导航和 Mac 风格日志；明确加载、失败和重试状态。
+> 用 OHLao Craft UI 做一个工业仪器感的任务页。保留钴蓝配色，使用侧导航和 Mac 风格日志；明确加载、失败和重试状态。
 
 Skill 将视觉语言、配色、字体和页面骨架分别选择，并使用真实组件接口。[AI 接入](docs/ai.md) · [任务组合](registry/tasks.json) · [规划与吸收方式](docs/architecture.md)
 
