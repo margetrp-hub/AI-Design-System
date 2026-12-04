@@ -80,8 +80,7 @@ const InstallGuide = defineAsyncComponent(() => import("./InstallGuide.vue"));
 const AppearanceExamples = defineAsyncComponent(
   () => import("./examples/AppearanceExamples.vue"),
 );
-import { skins } from "./data";
-import { components, palettes, groups } from "./library";
+import { components, palettes, groups, skins } from "./library";
 import release from "../../../package.json";
 import { catalogCounts } from "./catalog-meta";
 const vueCount = catalogCounts.vue;

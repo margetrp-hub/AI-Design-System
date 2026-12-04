@@ -1,6 +1,6 @@
 {
   "name": "@ai-design-system/tokens",
-  "version": "1.6.1",
+  "version": "1.7.0",
   "private": true,
   "type": "module",
   "description": "Framework-neutral design values, scoped web CSS and native token mapping",
@@ -10,10 +10,12 @@
       "import": "./runtime.js"
     },
     "./tokens.css": "./tokens.css",
-    "./tokens.json": "./tokens.json"
+    "./tokens.json": "./tokens.json",
+    "./dtcg.tokens.json": "./dtcg.tokens.json"
   },
   "files": [
     "tokens.json",
+    "dtcg.tokens.json",
     "tokens.css",
     "definitions.js",
     "runtime.js",

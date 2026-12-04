@@ -479,7 +479,7 @@ const totalCount = catalogCounts.total;
         >
           <div style="min-width: 720px; display: grid; gap: 6px; font-size: 12px; color: var(--ui-muted)">
             <strong>双向精细滚动区（.ui-scroll-both · 上下左右均可独立滑动且锁定滑槽宽度）</strong>
-            <span>Row 01 · OHLao Craft UI v1.6.1 — Gateway / Workbench / Governance / Billing / Media / Shell 通用组件套件已就绪。</span>
+            <span>Row 01 · OHLao Craft UI v1.7.0 — Gateway / Workbench / Governance / Billing / Media / Shell 通用组件套件已就绪。</span>
             <span>Row 02 · 自动适配深浅色模式与系统高对比度，防止页面整体横向溢出，保持 320px 移动端视口稳态。</span>
             <span>Row 03 · Scrollbar corner transparent fallback & scroll-gutter: stable.</span>
           </div>

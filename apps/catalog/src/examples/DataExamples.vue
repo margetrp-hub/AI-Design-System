@@ -186,7 +186,7 @@ const columns = [
             {
               id: 'cross-framework',
               eyebrow: 'PARITY',
-              title: 'Vue 216 + React 199 齐平',
+              title: 'Vue 222 + React 205 齐平',
               summary: '共享同一套 CSS 分层、WebGL2 光学渲染器与语义 Token。',
               actionLabel: '选择此卡片',
             },

@@ -1,3 +1,8 @@
+export const skins = [
+  { id: "console" },
+  { id: "workspace" },
+  { id: "warm" },
+] as const;
 export const palettes = [
   { value: "default", label: "默认配色" },
   { value: "cobalt", label: "钴蓝" },
@@ -25,9 +30,9 @@ export const groups = [
     label: "页面案例",
     title: "页面案例",
     description:
-      "完整页面、真实交互与多分辨率预览。吸收设计关系，用自己的内容与实现。",
-    short: "16 个独立页面与设计语言",
-    count: 16,
+      "8 套零重复旗舰母版、真实交互与多分辨率预览。吸收设计关系，用自己的内容与实现。",
+    short: "8 套零重复旗舰母版",
+    count: 8,
   },
   {
     id: "logs",
@@ -135,9 +140,9 @@ export const groups = [
     id: "motion",
     label: "动效与过渡",
     title: "动效与过渡",
-    description: "文字、数字、互动表面、页面切换、加载与重试，都可以直接操作。",
-    short: "文字、光斑、流动、切页与等待",
-    count: 8,
+    description: "文字揭示、滚轮跳字、精密旋钮、着色器抖动、渐进羽化、页面切换与异步重试，都可以直接操作。",
+    short: "着色器抖动、旋钮、滚轮跳字、逐词揭示与过渡",
+    count: 14,
   },
   {
     id: "install",
@@ -208,6 +213,42 @@ export const components = [
     group: "motion",
     api: "status / label / progress / retainContent / cancellable / retry / cancel",
     detail: "首次加载、刷新保留内容、取消、失败与重试；状态由宿主回执决定",
+  },
+  {
+    name: "UiDitherCanvas",
+    group: "motion",
+    api: "mode: bayer | halftone / color / intensity / paused / label",
+    detail: "WebGL2 有序抖动与半色调网点光场画布，无 WebGL2 自动降级 Canvas 2D",
+  },
+  {
+    name: "UiProgressiveBlur",
+    group: "motion",
+    api: "direction: top | bottom / blurPx / height / label / default slot",
+    detail: "多层指数阶梯渐进景深羽化遮罩，消除毛玻璃硬边并兼容减少透明回退",
+  },
+  {
+    name: "UiMorphPopover",
+    group: "motion",
+    api: "triggerLabel / v-model:open / label / default slot",
+    detail: "胶囊按钮平滑变形展开为同心圆角操作面板，支持 Escape 与焦点归还",
+  },
+  {
+    name: "UiSlotCounter",
+    group: "motion",
+    api: "value / decimals / prefix / suffix / label",
+    detail: "十进制独立垂直滚轮槽数字跳字器，屏幕阅读器仅暴露单一准确终值",
+  },
+  {
+    name: "UiRotaryDial",
+    group: "motion",
+    api: "v-model / min / max / step / unit / label / @change",
+    detail: "精密仪器光学阻尼旋钮，兼具指针旋转拖拽与键盘方向键 slider 语义",
+  },
+  {
+    name: "UiTaglineReveal",
+    group: "motion",
+    api: "text / maxWidth / progress",
+    detail: "中段大字逐词聚光揭示，支持滚动自动点亮或 0..1 受控进度",
   },
   {
     name: "UiLayout",

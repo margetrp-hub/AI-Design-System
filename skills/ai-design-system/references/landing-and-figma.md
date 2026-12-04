@@ -25,7 +25,7 @@ A landing page serves one intent: **one offer → one audience → one primary a
 ### Content & Anti-Slop Copy Gate
 - **Banned filler**: `revolutionize`, `supercharge`, `cutting edge`, `effortless`, `transform your workflow`, `take it to the next level`, `harness the power`, `world class`.
 - **Copy hygiene**: Sentence case for headings and buttons; avoid mid-sentence hyphens `-`; avoid suspiciously round placeholder metrics; apply `text-wrap: balance` on headings and `text-wrap: pretty` on body copy to prevent orphaned words.
-- **Mandatory Tagline Reveal Section**: Separate mid-page moment with at least two lines of benefit copy (`Heading 3`–`Heading 1`, `max-width: 680px`). Words start at `25%–35%` muted text opacity and activate word-by-word along the reading order using `IntersectionObserver` or `rAF`-throttled scroll progress (never unthrottled `scroll` listeners); `prefers-reduced-motion` renders full color immediately.
+- **Mandatory Tagline Reveal Section**: Separate mid-page moment with at least two lines of benefit copy (`Heading 3`–`Heading 1`, `max-width: 680px`), available directly via `UiTaglineReveal` (`@ai-design-system/ui/effects` & `@ai-design-system/react/effects`). Words start at `25%–35%` muted text opacity (`0.28` default) and activate word-by-word along the reading order using `IntersectionObserver` or `rAF`-throttled scroll progress (never unthrottled `scroll` listeners); `prefers-reduced-motion` renders full color immediately.
 
 ## 2. Disciplined Type, Spacing, Radius & Surface System
 
@@ -47,7 +47,7 @@ Define reusable semantic styles in kebab case (`heading-1`, `title-3`, `body-4`,
   - Keep card and button backgrounds flat unless an interactive hero showcase explicitly demands shader optics; gradient exceptions belong on Hero heading text (`#FFFFFF → #9B9B9B` dark, `#000000 → #666666` light), verified at ≥ `4.5:1` / `3:1` against the lightest stop.
   - Neutral dark canvas anchor steps: `#000000`, `#181818`, `#1F1F1F`, `#272727`, `#313131`, `#131209`.
 - **Icons & Motion**: Uniform stroke weight vector icons (Lucide / Phosphor / Solar / Iconamoon; never Material Icons/Symbols). Base motion curve `cubic-bezier(0.22, 1, 0.36, 1)` (`500ms` layout/position, `300ms` ≥ `200ms` color/opacity), animating only `transform` and `opacity`.
-- **Ship Checklist (390px Gate)**: Semantic landmarks (`<nav>`, `<main>`, `<section>`, `<article>`, `<aside>`), skip-to-content link, `:focus-visible` ring, skeleton loading states, inline errors (never `window.alert()`), legal links, favicon/meta/OG tags, and zero horizontal overflow at `390px`.
+- **Ship Checklist (390px & CLI Audit Gate)**: Run `npm run ui -- audit <path> --raw` (zero violations), semantic landmarks (`<nav>`, `<main>`, `<section>`, `<article>`, `<aside>`), skip-to-content link, `:focus-visible` ring, skeleton loading states, inline errors (never `window.alert()`), legal links, favicon/meta/OG tags, and zero horizontal overflow at `390px`.
 
 ## 3. Figma Variables & Component Library Workflow
 
@@ -63,4 +63,4 @@ When working in Figma via MCP (`figma-use` + `figma-generate-design` / `figma-ge
 
 ## Provenance & Credits
 
-Methodology, scale tables, Figma token architecture, and ship checklists in this reference synthesize patterns from [elayadesign/ai-design-skills](https://github.com/elayadesign/ai-design-skills) (`landing-page-design` & `figma-designer`, MIT License) and [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill) (MIT License), adapted to OHLao Craft UI's component and token boundary.
+Methodology, scale tables, Figma token architecture, shader/micro-interaction primitives (`UiDitherCanvas`, `UiProgressiveBlur`, `UiMorphPopover`, `UiSlotCounter`, `UiRotaryDial`, `UiTaglineReveal`), and CLI ship gates (`npm run ui -- audit`) in this reference synthesize patterns from [elayadesign/ai-design-skills](https://github.com/elayadesign/ai-design-skills) (`landing-page-design` & `figma-designer`, MIT License), [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill) (MIT License), [paper-design/shaders](https://github.com/paper-design/shaders) (MIT License), and [Nutlope/hallmark](https://github.com/Nutlope/hallmark) (MIT / Apache-2.0 boundaries), implemented independently within OHLao Craft UI's owned component and W3C DTCG token architecture without copying upstream source files.

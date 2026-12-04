@@ -1,8 +1,9 @@
 # @ai-design-system/tokens
 
-无 Vue、React 或浏览器依赖的基础包。唯一编辑源为 `tokens.json`；CSS 和 definitions.js 由 `npm run build:tokens` 生成。
+无 Vue、React 或浏览器依赖的基础包。唯一编辑源为 `tokens.json`；`tokens.css`、`definitions.js` 与符合 W3C DTCG 规范的 `dtcg.tokens.json` 均由 `npm run build:tokens` 自动同步生成。
 
 - Web：导入 `@ai-design-system/tokens/tokens.css`，在容器上使用 `class="ui-theme" data-ui-skin="console" data-ui-palette="iris" data-ui-mode="light"`。
+- W3C DTCG 工具链（Figma Variables / Tokens Studio / Style Dictionary v4）：导入 `@ai-design-system/tokens/dtcg.tokens.json`（标准 `$type` / `$value` 结构）。
 - 任意 JS：`resolveTokens({skin:'warm',palette:'jade',mode:'dark'})` 返回语义值。
 - 原生端：`getNativeTokens({skin:'workspace',palette:'cobalt',mode:'light',reducedMotion:true})` 返回颜色、数字尺寸（含固定图标容器档位 `iconSizes: 16/24/32/40`、同心圆角 `radii.inner`、`4/8px` 倍数 `spacing`）和时间。原生字号仍尊重系统字体放大；不要关闭 allowFontScaling。
 

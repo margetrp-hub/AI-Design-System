@@ -897,6 +897,36 @@ export const usage = Object.fromEntries(
       "预分配 Float32Array 零 GC 的 3D 陀螺光学谐振仪，三层轨道环、赤道刻度与 Z 轴景深彗尾光脉冲",
       "gyro resonator 3d orbit float32array zero-gc comet 陀螺 3D 谐振 彗尾",
     ],
+    [
+      "UiDitherCanvas",
+      "WebGL2 Bayer 4×4/8×8 有序抖动与半色调网点光影画布（无 WebGL2 自动降级 Canvas 2D）",
+      "dither canvas bayer halftone shader webgl2 抖动 半色调 网点 着色器",
+    ],
+    [
+      "UiProgressiveBlur",
+      "多层指数阶梯渐进景深羽化遮罩容器，消除毛玻璃一刀切硬边",
+      "progressive blur feather mask backdrop depth 渐进 模糊 羽化 景深",
+    ],
+    [
+      "UiMorphPopover",
+      "胶囊触发器平滑变形展开为同心圆角内嵌操作面板的弹出层",
+      "morph popover concentric spring capsule dialog 变形 弹出 同心圆角 浮层",
+    ],
+    [
+      "UiSlotCounter",
+      "十进制独立垂直滚轮槽数字跳字器，数位独立滚动与读屏单一准确终值",
+      "slot counter wheel odometer digits tabular 滚轮 跳字 数字 计数器",
+    ],
+    [
+      "UiRotaryDial",
+      "精密仪器光学阻尼旋钮，带发光刻度环、指针拖拽旋转与方向键 slider 语义",
+      "rotary dial knob gauge slider instrument 旋钮 刻度 阻尼 仪器",
+    ],
+    [
+      "UiTaglineReveal",
+      "中段大字逐词聚光揭示组件，随滚动或受控进度按阅读顺序点亮词元",
+      "tagline reveal spotlight word scroll balance 标语 逐词 聚光 揭示",
+    ],
   ].map(([name, purpose, keywords]) => [
     name,
     { purpose, keywords: keywords.split(" ") },
@@ -959,6 +989,12 @@ export const limits = {
     UiOrbitalMagnifier: ["静态底图单次上传，悬停离开后平滑复位 8 字利萨如巡航轨迹。"],
     UiLiquidMorphButton: ["三态演示按钮；真实部署/同步状态变更应由宿主接口回执驱动。"],
     UiGyroResonator: ["动画循环采用预分配 Float32Array 零 GC 更新，支持指针倾转视角与移出平滑复位。"],
+    UiDitherCanvas: ["支持 bayer/halftone 双模式与指针光场跟随；无 WebGL2 自动降级 Canvas 2D，离屏暂停并在卸载时销毁 GPU 资源。"],
+    UiProgressiveBlur: ["用多层递增 backdrop-filter 与线性 mask-image 实现渐进羽化；prefers-reduced-transparency 下自动回退实色渐隐。"],
+    UiMorphPopover: ["支持 v-model:open 受控与非受控变形展开；Escape 与外部点击收拢并将焦点归还触发胶囊按钮。"],
+    UiSlotCounter: ["内部十进制滚轮列标记 aria-hidden，屏幕阅读器仅读取单一格式化终值；prefers-reduced-motion 下直接切换。"],
+    UiRotaryDial: ["具备 role='slider' 与 aria-valuemin/max/now 完整语义，支持指针旋转拖拽与上下左右方向键步进。"],
+    UiTaglineReveal: ["未传受控 progress 时通过 IntersectionObserver 与 rAF 节流按阅读顺序点亮词元；prefers-reduced-motion 下直接全色呈现。"],
   },
   react: {
     UiTheme: [
@@ -1032,6 +1068,12 @@ export const limits = {
     UiOrbitalMagnifier: ["客户端单次上传底图并在 unmount 时完整销毁 WebGL 资源。"],
     UiLiquidMorphButton: ["受控 phase/progress 与非受控点击循环并用，服务端渲染仅输出语义 button 容器。"],
     UiGyroResonator: ["客户端采用预分配 Float32Array 零分配渲染，卸载自动清理监听与帧循环。"],
+    UiDitherCanvas: ["SSR 安全输出语义画布容器；客户端按需挂载 WebGL2 Bayer/Halftone 着色器或 Canvas 2D 回退。"],
+    UiProgressiveBlur: ["纯样式渐进多层 backdrop-filter 羽化遮罩容器，兼容 prefers-reduced-transparency 实色渐隐回退。"],
+    UiMorphPopover: ["支持 open/defaultOpen/onOpenChange，展开为同心圆角 role='dialog' 面板并在关闭时归还触发焦点。"],
+    UiSlotCounter: ["按数位拆分 0-9 垂直滚轮槽并保持 tabular-nums 等宽对齐，读屏仅暴露完整格式化数值。"],
+    UiRotaryDial: ["支持 value/defaultValue/onChange，兼具指针角度阻尼拖拽与方向键步进调节。"],
+    UiTaglineReveal: ["支持可选 0..1 progress 受控或客户端滚动自动逐词揭示，应用 text-wrap: balance。"],
   },
 };
 
@@ -1072,6 +1114,12 @@ export const nativeElements = {
   UiOrbitalMagnifier: "div",
   UiLiquidMorphButton: "div",
   UiGyroResonator: "div",
+  UiDitherCanvas: "div",
+  UiProgressiveBlur: "div",
+  UiMorphPopover: "div",
+  UiSlotCounter: "span",
+  UiRotaryDial: "div",
+  UiTaglineReveal: "p",
 };
 export const platforms = {
   vue: {

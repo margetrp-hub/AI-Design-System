@@ -1,5 +1,6 @@
-import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";
+import { gzipSync } from "node:zlib";
 import path from "node:path";
 import { root, manifestPath, inputHashes } from "./build-registry.mjs";
 const args = process.argv.slice(2),
@@ -9,12 +10,124 @@ function fail(state, message, detail, code = 2) {
   output({ state, message, ...detail });
   process.exit(code);
 }
-const allowed = ["find", "show", "list", "prompt", "install", "brief", "sync", "doctor"];
+const allowed = ["find", "show", "list", "prompt", "install", "brief", "sync", "doctor", "audit"];
 if (!allowed.includes(command))
   fail(
     "invalid",
-    "Usage: npm run ui -- <find|show|list|prompt|install|brief> --framework <vue|react> [--layer <core|ai|effects|studio>] [--dir vendor] [--page <landing|admin|settings|ai|auth>] [--design <name>] [--raw] [query]; npm run ui -- sync --target <dir> [--mode <tgz|css>] [--framework <vue|react>] [--dry-run]; npm run ui -- doctor",
+    "Usage: npm run ui -- <find|show|list|prompt|install|brief> --framework <vue|react> [--layer <core|ai|effects|studio>] [--dir vendor] [--page <landing|admin|settings|ai|auth>] [--design <name>] [--raw] [query]; npm run ui -- sync --target <dir> [--mode <tgz|css>] [--framework <vue|react>] [--dry-run]; npm run ui -- audit [targetPath] [--raw]; npm run ui -- doctor",
   );
+if (command === "audit") {
+  const auditRawAt = args.indexOf("--raw"),
+    auditRaw = auditRawAt >= 0;
+  if (auditRawAt >= 0) args.splice(auditRawAt, 1);
+  if (args.some((x) => x.startsWith("--"))) fail("invalid", "Unknown argument");
+  if (args.length > 1) fail("invalid", "audit accepts at most one target path");
+  const targetInput = args[0] ?? "apps/catalog/src/cases";
+  const resolvedTarget = path.resolve(root, targetInput);
+  if (!existsSync(resolvedTarget))
+    fail("invalid", `Audit target does not exist: ${targetInput}`);
+  const slashPath = (p) => p.replaceAll("\\", "/");
+  const formatFile = (absFile) => {
+    const rel = path.relative(root, absFile);
+    return rel && !rel.startsWith("..") && !path.isAbsolute(rel)
+      ? slashPath(rel)
+      : slashPath(absFile);
+  };
+  const files = [];
+  const walkAudit = (entryPath) => {
+    const st = statSync(entryPath);
+    if (st.isDirectory()) {
+      for (const d of readdirSync(entryPath, { withFileTypes: true })) {
+        if (["node_modules", "dist", ".git"].includes(d.name)) continue;
+        walkAudit(path.join(entryPath, d.name));
+      }
+    } else if (/\.(vue|tsx|ts|css)$/i.test(entryPath)) {
+      files.push(entryPath);
+    }
+  };
+  walkAudit(resolvedTarget);
+  files.sort((a, b) => formatFile(a).localeCompare(formatFile(b)));
+  const lineRules = [
+    {
+      rule: "hardcoded-indigo-violet",
+      regex: /#(?:6366f1|8b5cf6)\b/i,
+    },
+    {
+      rule: "banned-marketing-filler",
+      regex:
+        /\b(?:revolutionize|supercharge|world[\s-]class|effortless|cutting[\s-]edge|transform your workflow|take it to the next level|harness the power)\b/i,
+    },
+    {
+      rule: "black-font-weight",
+      regex: /font-weight\s*:\s*900\b|\bfont-black\b/,
+    },
+    {
+      rule: "raw-window-alert",
+      regex: /\bwindow\.alert\s*\(/,
+    },
+  ];
+  const issues = [];
+  for (const absFile of files) {
+    const content = readFileSync(absFile, "utf8");
+    const lines = content.split(/\r?\n/);
+    const fileLabel = formatFile(absFile);
+    lines.forEach((lineText, idx) => {
+      for (const { rule, regex } of lineRules) {
+        if (regex.test(lineText)) {
+          issues.push({
+            file: fileLabel,
+            line: idx + 1,
+            rule,
+            snippet: lineText.trim().slice(0, 140),
+          });
+        }
+      }
+    });
+    if (!/\brequestAnimationFrame\b/.test(content)) {
+      const scrollRegex = /addEventListener\s*\(\s*['"]scroll['"]/g;
+      let match;
+      while ((match = scrollRegex.exec(content)) !== null) {
+        const lineNum = content.slice(0, match.index).split(/\r?\n/).length;
+        issues.push({
+          file: fileLabel,
+          line: lineNum,
+          rule: "unthrottled-scroll-listener",
+          snippet: (lines[lineNum - 1] ?? match[0]).trim().slice(0, 140),
+        });
+      }
+    }
+  }
+  const state = issues.length ? "warn" : "clean";
+  const displayTarget = formatFile(resolvedTarget);
+  const report = {
+    state,
+    target: displayTarget,
+    scannedFiles: files.length,
+    issueCount: issues.length,
+    issues,
+  };
+  if (auditRaw) {
+    const mdLines = [
+      `# OHLao Craft UI 审美门禁报告（ui audit）`,
+      `- 状态：\`${state}\``,
+      `- 扫描目标：\`${displayTarget}\``,
+      `- 扫描文件数：${files.length}`,
+      `- 发现问题数：${issues.length}`,
+    ];
+    if (issues.length) {
+      mdLines.push("", "## 违规明细");
+      for (const issue of issues) {
+        mdLines.push(
+          `- **[${issue.rule}]** \`${issue.file}:${issue.line}\` — \`${issue.snippet}\``,
+        );
+      }
+    }
+    console.log(mdLines.join("\n"));
+  } else {
+    output(report);
+  }
+  process.exit(issues.length ? 1 : 0);
+}
 if (!existsSync(manifestPath))
   fail("stale", "Missing registry. Run npm run build:registry.", undefined, 4);
 const manifest = JSON.parse(readFileSync(manifestPath, "utf8"));
@@ -31,12 +144,75 @@ if (changed.length)
   );
 if (command === "doctor") {
   if (args.length) fail("invalid", "doctor takes no arguments");
+  const collectJsFiles = (dirPath) => {
+    if (!existsSync(dirPath)) return [];
+    const out = [];
+    const walk = (p) => {
+      for (const entry of readdirSync(p, { withFileTypes: true })) {
+        const full = path.join(p, entry.name);
+        if (entry.isDirectory()) walk(full);
+        else if (entry.name.endsWith(".js")) out.push(full);
+      }
+    };
+    walk(dirPath);
+    return out.sort();
+  };
+  const budgetSpecs = [
+    { id: "tokens/tokens.css", files: [path.join(root, "packages/tokens/tokens.css")], maxRawBytes: 36 * 1024, maxGzipBytes: 10 * 1024 },
+    { id: "styles/core.css", files: [path.join(root, "packages/styles/core.css")], maxRawBytes: 200 * 1024, maxGzipBytes: 36 * 1024 },
+    { id: "styles/languages.css", files: [path.join(root, "packages/styles/languages.css")], maxRawBytes: 64 * 1024, maxGzipBytes: 14 * 1024 },
+    { id: "styles/effects.css", files: [path.join(root, "packages/styles/effects.css")], maxRawBytes: 64 * 1024, maxGzipBytes: 14 * 1024 },
+    { id: "styles/ai.css", files: [path.join(root, "packages/styles/ai.css")], maxRawBytes: 56 * 1024, maxGzipBytes: 12 * 1024 },
+    { id: "effects/index.js", files: [path.join(root, "packages/effects/index.js")], maxRawBytes: 72 * 1024, maxGzipBytes: 20 * 1024 },
+    { id: "stream/index.js", files: [path.join(root, "packages/stream/index.js")], maxRawBytes: 16 * 1024, maxGzipBytes: 6 * 1024 },
+    { id: "ui/dist/*.js", files: collectJsFiles(path.join(root, "packages/ui/dist")), maxRawBytes: 512 * 1024, maxGzipBytes: 130 * 1024 },
+    { id: "react/dist/**/*.js", files: collectJsFiles(path.join(root, "packages/react/dist")), maxRawBytes: 480 * 1024, maxGzipBytes: 120 * 1024 },
+  ];
+  const missingArtifacts = budgetSpecs
+    .filter((spec) => spec.files.length === 0 || spec.files.some((f) => !existsSync(f)))
+    .map((spec) => spec.id);
+  if (missingArtifacts.length) {
+    fail(
+      "stale",
+      "Missing built package artifacts for bundle budget check. Run npm run build:registry first.",
+      { missingArtifacts },
+      4,
+    );
+  }
+  const budgetItems = budgetSpecs.map((spec) => {
+    const buffers = spec.files.map((f) => readFileSync(f));
+    const combined = Buffer.concat(buffers);
+    const rawBytes = combined.byteLength;
+    const gzipBytes = gzipSync(combined).byteLength;
+    const withinBudget = rawBytes <= spec.maxRawBytes && gzipBytes <= spec.maxGzipBytes;
+    return {
+      id: spec.id,
+      rawBytes,
+      maxRawBytes: spec.maxRawBytes,
+      gzipBytes,
+      maxGzipBytes: spec.maxGzipBytes,
+      withinBudget,
+    };
+  });
+  const violations = budgetItems.filter((item) => !item.withinBudget);
+  if (violations.length) {
+    fail(
+      "budget-exceeded",
+      "Core bundle size budget exceeded.",
+      { violations, items: budgetItems },
+      1,
+    );
+  }
   output({
     state: "ready",
     components: manifest.items.filter((x) => x.kind === "component").length,
     packages: manifest.packages,
     platforms: manifest.platforms,
     optionalPacks: manifest.optionalPacks,
+    bundleBudgets: {
+      status: "ok",
+      items: budgetItems,
+    },
   });
   process.exit(0);
 }

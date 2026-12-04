@@ -237,3 +237,88 @@ export function mountGyroResonator(
   host: HTMLElement,
   options?: GyroResonatorOptions,
 ): OpticalSimpleHandle;
+
+export type DitherMode = "bayer" | "halftone";
+
+export interface DitherCanvasOptions {
+  mode?: DitherMode;
+  color?: string;
+  intensity?: number;
+  paused?: boolean;
+  pointerTarget?: HTMLElement | null;
+}
+
+export interface DitherCanvasHandle {
+  update(options: Partial<DitherCanvasOptions>): void;
+  destroy(): void;
+}
+
+export type ProgressiveBlurDirection = "top" | "bottom";
+
+export interface ProgressiveBlurLayer {
+  index: number;
+  blurPx: number;
+  maskImage: string;
+}
+
+export interface SlotCharacterToken {
+  key: string;
+  kind: "prefix" | "sign" | "digit" | "sep" | "suffix";
+  char: string;
+  digit: number | null;
+}
+
+export interface SlotCounterSplitResult {
+  formatted: string;
+  tokens: SlotCharacterToken[];
+}
+
+export interface TaglineWordToken {
+  text: string;
+  spaceAfter: boolean;
+}
+
+export function bayerThreshold4x4(x: number, y: number): number;
+export function bayerThreshold8x8(x: number, y: number): number;
+export function mountDitherCanvas(
+  host: HTMLElement,
+  options?: DitherCanvasOptions,
+): DitherCanvasHandle;
+export function computeProgressiveBlurLayers(
+  blurPx?: number,
+  steps?: number,
+  direction?: ProgressiveBlurDirection,
+): ProgressiveBlurLayer[];
+export function splitSlotCharacters(
+  value: number,
+  decimals?: number,
+  prefix?: string,
+  suffix?: string,
+): SlotCounterSplitResult;
+export function clampDialValue(
+  value: number,
+  min?: number,
+  max?: number,
+  step?: number,
+): number;
+export function valueToDialAngle(
+  value: number,
+  min?: number,
+  max?: number,
+): number;
+export function dialAngleToValue(
+  angleDeg: number,
+  min?: number,
+  max?: number,
+  step?: number,
+): number;
+export function tokenizeTagline(text: string): TaglineWordToken[];
+export function computeWordRevealOpacities(
+  wordCount: number,
+  progress: number,
+  reducedMotion?: boolean,
+): number[];
+export function observeTaglineProgress(
+  host: HTMLElement,
+  onProgress: (progress: number) => void,
+): () => void;

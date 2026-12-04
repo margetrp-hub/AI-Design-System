@@ -112,9 +112,17 @@ UiWordSwitch 和 UiFoldedNote 分别吸收文字切换、纸张折角与渐进�
 - **Agent UI 完整体 4 进阶组件与业务/React 齐平**：双端新增 `UiCodeBlock`、`UiSlashCommandMenu`、`UiAgentPlanBar`、`UiMessageFeedback`、`UiChartCard`、`UiKeyValueEditor`、`UiBulkActionBar`，双端 `UiEmptyState` 新增 5 种随主题变色的几何线性 SVG `illustration`；`tokens` 新增 `getChartPalette()` 自动适配明暗模式图表配色；`@ai-design-system/react` 再补齐 `UiAccordion`、`UiBreadcrumbs`、`UiCommand`、`UiTagsInput`、`UiFilePicker`、`UiAsyncState`（达到 **70 导出**，保持零新第三方运行时依赖）。
 - **GitHub Releases 自动分发**：新增 [`.github/workflows/release.yml`](../.github/workflows/release.yml)，在推送 `v*` Tag 时自动执行 `check`、`pack:all`、`check:packages`、打包便携 Skill ZIP 并附带 6 个 `.tgz` 自动发布 Release。
 
-## 完整页面案例
+## 2026-12-05（v1.7.0 增补）审美门禁 CLI、着色器与精工微交互原语、8 套零重复旗舰母版及现代工程规范
 
-完整案例是另一类资产：`UiDesignCase` 根据 awesome-design-md 固定修订中 Apple、Vercel、IBM、Stripe、Spotify、Notion、Linear、Figma、Airbnb、Shopify、Claude、Supabase、NVIDIA、Nike、Miro、Slack 的分析，独立实现产品画廊、部署、资源表、商业叙事、媒体、文档、看板、画布等16个页面。营销关系被转译到对应任务，不宣称还原品牌真实产品；Notion等文档场景尤其是本库的任务化演绎。每项保留参考链接与接入代码。
+| 来源 | 核验要点与本轮代码落位 | 使用边界 |
+| --- | --- | --- |
+| [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill)，MIT | 吸收其 `gate.mjs` 确定性审美门禁思路，在 `scripts/ui.mjs` 实现 `npm run ui -- audit [targetPath] [--raw]`（拦截默认蓝紫硬编码 `#6366f1`/`#8b5cf6`、8 组空洞营销填充词、`font-weight: 900`/`font-black`、裸 `window.alert(` 与无 `requestAnimationFrame` 节流的 `scroll` 监听），并在 `doctor` 集成核心 CSS/JS 包体积预算门禁 | 自有正则与 AST 无关轻量扫描器实现，不打包外部规则引擎 |
+| [paper-design/shaders](https://github.com/paper-design/shaders)，MIT | 吸收有序抖动与印刷网点着色器光场表达机制，在 `@ai-design-system/effects`、Vue 与 React 双端自研 `UiDitherCanvas`（WebGL2 Bayer 4×4/8×8 与半色调网点 + 无 WebGL2 自动降级 Canvas 2D）及 `UiProgressiveBlur`（多层指数阶梯渐进景深羽化遮罩） | 纯自有 GLSL 与 Canvas 2D 代码编写，不引入 `@paper-design/shaders` 运行时依赖或拷贝其 shader 源文件 |
+| [Nutlope/hallmark](https://github.com/Nutlope/hallmark) & [elayadesign/ai-design-skills](https://github.com/elayadesign/ai-design-skills)，MIT / Apache-2.0 | 吸收高转化母版精炼结构、同心圆角变形浮层、滚轮数字跳字、阻尼旋钮与中段逐词聚光揭示机制，双端新增 `UiMorphPopover`、`UiSlotCounter`、`UiRotaryDial`、`UiTaglineReveal`（总导出达 **427 = 222 Vue + 205 React**），并输出 W3C DTCG 标准 `packages/tokens/dtcg.tokens.json` | 仅提取交互与排版机制，全部组件与样式在自有架构内独立实现，不复制原仓库页面源码或品牌素材 |
+
+## 完整页面案例（8 套零重复旗舰母版）
+
+完整案例是独立于核心消费包的工坊展示资产：`UiDesignCase` 根据 awesome-design-md 固定修订中的品牌设计关系分析，将早期的 16 个演示页面去重提纯压缩为 **8 套零重复旗舰母版**（`apple` 流璃光学画廊、`stripe` 织光商业转化、`vercel` 墨界部署与网关中枢、`linear` 静序敏捷协作工作台、`astryx` 素构精密光学选配台、`kinetic` 光域着色器先锋画报、`claude` 纸语 Agent 思考伙伴、`ibm` 格构算力与数据总控——4 大分类每类精确 2 套，覆盖 8 种不重复视觉语言）。营销与产品关系被转译到对应任务，不宣称还原品牌真实产品，每项均保留参考链接、视口仿真与接入代码。
 
 ## 分发边界
 

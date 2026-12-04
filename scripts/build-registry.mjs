@@ -67,7 +67,59 @@ const flags =
   ts.TypeFormatFlags.NoTruncation |
   ts.TypeFormatFlags.UseAliasDefinedOutsideCurrentScope;
 
-export function buildManifest() {
+export function syncCatalogArtifacts(items) {
+  const components = items.filter((item) => item.kind === "component");
+  const vueComponents = components
+    .filter((item) => item.framework === "vue")
+    .sort((a, b) => a.name.localeCompare(b.name));
+  const reactComponents = components.filter((item) => item.framework === "react");
+
+  const metaContent = [
+    "// Lightweight metadata for apps/catalog (avoids bundling 535KB registry/manifest.json)",
+    "export const catalogCounts = {",
+    `  vue: ${vueComponents.length},`,
+    `  react: ${reactComponents.length},`,
+    `  total: ${components.length},`,
+    "} as const;",
+    "",
+  ].join("\n");
+  writeFileSync(path.join(root, "apps/catalog/src/catalog-meta.ts"), metaContent, "utf8");
+
+  const sourcesLines = [
+    "// Vue component source path map for CaseExamples",
+    "export const vueSourceMap: Record<string, string> = {",
+    ...vueComponents.map((item) => `  ${JSON.stringify(item.name)}: ${JSON.stringify(item.source)},`),
+    "};",
+    "",
+  ];
+  writeFileSync(path.join(root, "apps/catalog/src/catalog-sources.ts"), sourcesLines.join("\n"), "utf8");
+
+  const indexEntries = [...components]
+    .sort((a, b) => a.id.localeCompare(b.id))
+    .map((item) => ({
+      id: item.id,
+      name: item.name,
+      framework: item.framework,
+      layer: item.layer,
+      domain:
+        item.framework === "vue"
+          ? path.posix.basename(path.posix.dirname(item.source))
+          : path.posix.basename(item.source, ".tsx"),
+      importPath: item.importPath,
+      source: item.source,
+      purpose: item.purpose,
+      keywords: item.keywords ?? [],
+      props: (item.props ?? []).map((p) => p.name),
+      events: (item.events ?? []).map((e) => e.name),
+    }));
+  writeFileSync(
+    path.join(root, "apps/catalog/src/catalog-index.json"),
+    JSON.stringify(indexEntries),
+    "utf8",
+  );
+}
+
+export function buildManifest({ syncCatalog = false } = {}) {
   const items = [],
     packages = {};
   for (const [framework, [dir, entry]] of Object.entries(frameworkDefs)) {
@@ -165,7 +217,8 @@ export function buildManifest() {
             ? "ai"
             : sourceFile.endsWith("/effects.tsx") ||
                 sourceFile.endsWith("/showcase.tsx") ||
-                sourceFile.endsWith("/optical.tsx")
+                sourceFile.endsWith("/optical.tsx") ||
+                sourceFile.endsWith("/craft.tsx")
               ? "effects"
               : "core"
         : undefined;
@@ -344,10 +397,15 @@ export function buildManifest() {
     "apps/catalog/src/ColorExamples.vue",
     "apps/catalog/src/AssetExamples.vue",
     "apps/catalog/src/examples/OpticalExamples.vue",
+    "apps/catalog/src/examples/CraftPrimitivesExamples.vue",
     "apps/catalog/src/AiExamples.vue",
     "apps/catalog/src/TaskLogExamples.vue",
     "apps/catalog/src/StudioExamples.vue",
     "apps/catalog/src/CaseExamples.vue",
+    "apps/catalog/src/cases/templates/ProductCases.vue",
+    "apps/catalog/src/cases/templates/WorkspaceCases.vue",
+    "apps/catalog/src/cases/templates/ConsumerCases.vue",
+    "apps/catalog/src/cases/templates/AiDataCases.vue",
   ];
   for (const file of exampleFiles)
     if (existsSync(path.join(root, file))) {
@@ -370,6 +428,7 @@ export function buildManifest() {
       }
     }
   }
+  if (syncCatalog) syncCatalogArtifacts(items);
   return {
     schemaVersion: 1,
     generatedBy: "npm run build:registry",
@@ -387,8 +446,9 @@ if (
   path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)
 ) {
   try {
-    const generated = JSON.stringify(buildManifest(), null, 2) + "\n";
-    if (process.argv.includes("--check")) {
+    const isCheck = process.argv.includes("--check");
+    const generated = JSON.stringify(buildManifest({ syncCatalog: !isCheck }), null, 2) + "\n";
+    if (isCheck) {
       if (
         !existsSync(manifestPath) ||
         readFileSync(manifestPath, "utf8") !== generated

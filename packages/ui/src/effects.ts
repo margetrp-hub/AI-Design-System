@@ -21,6 +21,12 @@ export { default as UiMagneticVernier } from "./effects/UiMagneticVernier.vue";
 export { default as UiOrbitalMagnifier } from "./effects/UiOrbitalMagnifier.vue";
 export { default as UiLiquidMorphButton } from "./effects/UiLiquidMorphButton.vue";
 export { default as UiGyroResonator } from "./effects/UiGyroResonator.vue";
+export { default as UiDitherCanvas } from "./effects/UiDitherCanvas.vue";
+export { default as UiProgressiveBlur } from "./effects/UiProgressiveBlur.vue";
+export { default as UiMorphPopover } from "./effects/UiMorphPopover.vue";
+export { default as UiSlotCounter } from "./effects/UiSlotCounter.vue";
+export { default as UiRotaryDial } from "./effects/UiRotaryDial.vue";
+export { default as UiTaglineReveal } from "./effects/UiTaglineReveal.vue";
 export type {
   OrbitNode,
   DockItem,
@@ -32,4 +38,6 @@ export type {
   OpticalDockItem,
   OpticalCommandItem,
   MorphButtonPhase,
+  DitherMode,
+  ProgressiveBlurDirection,
 } from "@ai-design-system/effects";

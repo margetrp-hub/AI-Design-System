@@ -1,6 +1,19 @@
-# OHLao Craft UI 组件接口 · 1.6.1
+# OHLao Craft UI 组件接口 · 1.7.0
 
-Vue 入口 `@ai-design-system/ui`（支持 `/core`、`/ai`、`/effects`、`/studio` 子路径），React 入口 `@ai-design-system/react`（支持 `/core`、`/ai`、`/effects` 子路径），共用 `@ai-design-system/styles` 的分层样式（`core.css / languages.css / 6 套主力单语言 languages/<name>.css / effects.css / ai.css / studio.css` 或全量 `style.css`）。当前 **216 个 Vue、199 个 React 生产组件（共 415 导出）**；API 表和可操作示例见[在线工坊](https://margetrp-hub.github.io/AI-Design-System/)。源码维护在 `packages/ui/src/<domain>/` 与 `packages/react/src/`，16 个完整案例页面归属工坊 `apps/catalog/src/cases/`。`v1.2.0`–`v1.6.1` 连续补充通用双端组件、顶栏微交互与 WebGL2/零 GC 光学玻璃特效组件（`UiLiquidGlassDock`、`UiOpticalCommandBar`、`UiMagneticVernier`、`UiOrbitalMagnifier`、`UiLiquidMorphButton`、`UiGyroResonator`、`UiAppearancePicker`、双弹簧弹性下划线 `UiTabs`、边缘渐隐、吸顶/毛玻璃/智能收缩显隐/取色反色 `UiPageHeader`、`UiExpandableSearch`、`UiFocusCards`），内置桌面端无边框窗口与移动端 `100dvh`/安全区/粗指针热区原语及双向静止自动隐藏滚动条（`scrollbars.css`）。
+Vue 入口 `@ai-design-system/ui`（支持 `/core`、`/ai`、`/effects`、`/studio` 子路径），React 入口 `@ai-design-system/react`（支持 `/core`、`/ai`、`/effects` 子路径），共用 `@ai-design-system/tokens`（含 W3C DTCG 标准 `dtcg.tokens.json`）与 `@ai-design-system/styles` 的分层样式（`core.css / languages.css / 6 套主力单语言 languages/<name>.css / effects.css / ai.css / studio.css` 或全量 `style.css`）。当前 **222 个 Vue、205 个 React 生产组件（共 427 导出）**；API 表和可操作示例见[在线工坊](https://margetrp-hub.github.io/AI-Design-System/)。源码维护在 `packages/ui/src/<domain>/` 与 `packages/react/src/`，8 套零重复旗舰母版页面归属工坊 `apps/catalog/src/cases/`。`v1.2.0`–`v1.7.0` 连续补充通用双端组件、顶栏微交互与 12 个 WebGL2 光学玻璃、着色器抖动及精工微交互原语（`UiLiquidGlassDock`、`UiOpticalCommandBar`、`UiMagneticVernier`、`UiOrbitalMagnifier`、`UiLiquidMorphButton`、`UiGyroResonator`、`UiDitherCanvas`、`UiProgressiveBlur`、`UiMorphPopover`、`UiSlotCounter`、`UiRotaryDial`、`UiTaglineReveal`、`UiAppearancePicker`、双弹簧弹性下划线 `UiTabs`、边缘渐隐、吸顶/毛玻璃/智能收缩显隐/取色反色 `UiPageHeader`、`UiExpandableSearch`、`UiFocusCards`），内置桌面端无边框窗口与移动端 `100dvh`/安全区/粗指针热区原语及双向静止自动隐藏滚动条（`scrollbars.css`）。
+
+## 1.7.0 着色器抖动与精工微交互原语（Batch 2）
+
+| 导出 | 接口与边界 |
+| --- | --- |
+| UiDitherCanvas | `mode('bayer' \| 'halftone') / color / intensity / paused / label`；WebGL2 Bayer 4×4/8×8 有序抖动与半色调网点光场画布，支持指针跟随光影、无 WebGL2 自动降级 Canvas 2D、离屏暂停与 `prefers-reduced-motion` 静态渲染 |
+| UiProgressiveBlur | `direction('top' \| 'bottom') / blurPx(18) / height(72) / label`、默认 slot / `children`；4–6 层递增 `backdrop-filter` 配合线性 `mask-image` 渐进景深羽化遮罩，消除毛玻璃一刀切硬边，兼容减少透明实色渐隐回退 |
+| UiMorphPopover | `triggerLabel / label`、Vue `v-model:open` / React `open / defaultOpen / onOpenChange`、默认 slot / `children`；胶囊触发按钮以 `cubic-bezier(0.22, 1, 0.36, 1)` 展开为同心圆角内嵌操作面板，支持 `Escape` 与外部点击收拢并归还焦点 |
+| UiSlotCounter | `value / decimals(0) / prefix / suffix / label`；数值拆分为十进制独立垂直滚轮列（`0–9` 滑动 + `tabular-nums` 等宽对齐），内部滚轮列 `aria-hidden="true"`，屏幕阅读器仅读取单一格式化终值 |
+| UiRotaryDial | Vue `v-model / @change`、React `value / defaultValue / onChange`、`min(0) / max(100) / step(1) / unit / label`；精密刻度环与发光弧阻尼旋钮，支持指针拖拽旋转与上下左右方向键步进，具备完整 `role="slider"` 无障碍语义 |
+| UiTaglineReveal | `text / maxWidth('680px') / progress(0..1)`；中段大字逐词聚光揭示组件（`text-wrap: balance`），未传 `progress` 时随滚动通过 `IntersectionObserver` + `rAF` 节流将词元从 `0.28` 平滑点亮至 `1.0` 实色，`prefers-reduced-motion` 下直接全色呈现 |
+
+组合示例：[CraftPrimitivesExamples.vue](../apps/catalog/src/examples/CraftPrimitivesExamples.vue)（挂于 `#motion`）。
 
 ## 1.6.1 WebGL2 光学玻璃与零 GC 画布特效
 
@@ -43,7 +56,7 @@ Vue 入口 `@ai-design-system/ui`（支持 `/core`、`/ai`、`/effects`、`/stud
 
 | 导出 | 接口与边界 |
 | --- | --- |
-| UiViewportFrame | `src`、`title`；独立 iframe 保留页面状态，支持390/768/1366/1440/1920预设、自定义宽高、连续宽度、方向、网格和适应/原尺寸。消费方传可信演示URL；不是DPR或原生设备模拟器。16 个完整案例页面现归属工坊 `apps/catalog/src/cases/`，不再打入核心组件包。 |
+| UiViewportFrame | `src`、`title`；独立 iframe 保留页面状态，支持390/768/1366/1440/1920预设、自定义宽高、连续宽度、方向、网格和适应/原尺寸。消费方传可信演示URL；不是DPR或原生设备模拟器。8 套零重复旗舰母版页面现归属工坊 `apps/catalog/src/cases/`，不再打入核心组件包。 |
 | UiSettingsSection | `title`、可选 `description`、默认插槽；短设置行对齐、分组和留白。宿主负责字段、保存、错误与草稿。 |
 | UiMotionSurface | `effect: tilt / magnetic / reveal`、`disabled`、默认插槽；稳定外层命中范围，内部展示层变化，支持减少动态及清理。 |
 | UiTextScramble | `text`、`replay`、`duration`；字素分段、短时解码、完整无障碍文本，减少动态直接显示最终值。不要用于金额、错误或日志正文。 |

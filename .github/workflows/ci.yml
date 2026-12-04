@@ -1,0 +1,33 @@
+name: CI quality, aesthetic audit, and package sandbox
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - name: Check workspace version alignment
+        run: node scripts/bump-version.mjs --check
+      - name: Run full build, typecheck, unit tests, and registry fingerprint check
+        run: npm run check
+      - name: Verify core bundle size budgets
+        run: npm run ui -- doctor
+      - name: Run aesthetic anti-slop gate
+        run: npm run ui -- audit
+      - name: Pack all workspace tarballs
+        run: npm run pack:all
+      - name: Verify isolated offline consumer sandbox
+        run: npm run check:packages

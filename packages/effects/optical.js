@@ -1197,19 +1197,31 @@ export function mountOrbitalMagnifier(host, initial = {}) {
     ctx.lineTo(w - 24, h * 0.5);
     ctx.stroke();
 
-    // Tight-tracking display title
+    // Tight-tracking display title with responsive fit for narrow viewports (e.g. 390px)
     ctx.fillStyle = "#0f172a";
-    const fontSize = Math.round(clamp(w * 0.16, 36, 56));
+    let fontSize = Math.round(clamp(w * 0.16, 20, 56));
     ctx.font = `600 ${fontSize}px "Geist", "Manrope", system-ui, sans-serif`;
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
     if ("letterSpacing" in ctx) ctx.letterSpacing = "-0.045em";
-    ctx.fillText(title, w * 0.5, h * 0.49);
+    const maxTitleW = Math.max(80, w - 44);
+    const measuredW = ctx.measureText?.(title)?.width ?? 0;
+    if (measuredW > maxTitleW && measuredW > 0) {
+      fontSize = Math.max(18, Math.floor(fontSize * (maxTitleW / measuredW)));
+      ctx.font = `600 ${fontSize}px "Geist", "Manrope", system-ui, sans-serif`;
+    }
+    ctx.fillText(title, w * 0.5, h * 0.49, maxTitleW);
     if ("letterSpacing" in ctx) ctx.letterSpacing = "0px";
 
     ctx.fillStyle = "#64748b";
-    ctx.font = '500 11px "Geist Mono", "IBM Plex Mono", ui-monospace, monospace';
-    ctx.fillText("LISSAJOUS · SPHERICAL DOME · RGB 1.12 / 1.00 / 0.88", w * 0.5, h * 0.78);
+    const subSize = w < 380 ? 9.5 : 11;
+    ctx.font = `500 ${subSize}px "Geist Mono", "IBM Plex Mono", ui-monospace, monospace`;
+    ctx.fillText(
+      "LISSAJOUS · SPHERICAL DOME · RGB 1.12 / 1.00 / 0.88",
+      w * 0.5,
+      h * 0.78,
+      Math.max(80, w - 32),
+    );
 
     webgl?.uploadOnce(baseCanvas);
   };
@@ -1312,6 +1324,7 @@ uniform vec2 u_center;
 uniform vec2 u_half;
 uniform float u_radius;
 uniform float u_morphEnergy;
+uniform float u_dark;
 out vec4 outColor;
 
 float sdRoundBox(vec2 p, vec2 b, float r) {
@@ -1331,15 +1344,19 @@ void main() {
   vec2 px = v_uv * u_res;
   vec4 fg = texture(u_tex, v_uv);
 
-  // Ceramic white base
-  vec3 ceramic = vec3(0.968, 0.972, 0.980);
+  // Adaptive stage base: ceramic light vs obsidian dark
+  vec3 lightStage = vec3(0.968, 0.972, 0.980);
+  vec3 darkStage = vec3(0.047, 0.055, 0.078);
+  vec3 stageBase = mix(lightStage, darkStage, u_dark);
   vec2 p = px - u_center;
   float r = min(u_radius, min(u_half.x, u_half.y));
   float d = sdRoundBox(p, u_half, r);
 
   float shDist = sdRoundBox(p - vec2(0.0, -7.0), u_half + vec2(3.0), r);
-  float shadow = smoothstep(26.0, -2.0, shDist) * 0.11;
-  vec3 col = mix(ceramic, vec3(0.07, 0.11, 0.18), shadow * step(0.0, d));
+  float shadow = smoothstep(26.0, -2.0, shDist) * 0.11 * (1.0 - u_dark);
+  float darkHalo = smoothstep(38.0, -4.0, d) * (0.13 + u_morphEnergy * 0.12) * u_dark;
+  vec3 col = mix(stageBase, vec3(0.07, 0.11, 0.18), shadow * step(0.0, d));
+  col += vec3(0.28, 0.62, 0.96) * darkHalo * step(0.0, d);
 
   if (d < 2.0) {
     float mask = smoothstep(1.5, -1.2, d);
@@ -1391,6 +1408,10 @@ export function mountLiquidMorphButton(host, initial = {}) {
   let overlayCanvas = null;
   let overlayCtx = null;
   let webgl = null;
+  let themeObserver = null;
+
+  const isHostDark = () =>
+    Boolean(host.closest?.("[data-ui-mode='dark'], .dark"));
 
   const targetWidthFor = (p) => (p === "syncing" ? 216 : p === "complete" ? 168 : 148);
 
@@ -1432,6 +1453,16 @@ export function mountLiquidMorphButton(host, initial = {}) {
       overlayCtx = overlayCanvas.getContext("2d");
       canvas.addEventListener("pointerdown", onClick);
       host.addEventListener("keydown", onKeyDown);
+      if (typeof MutationObserver === "function") {
+        const themeTarget = host.closest?.(".ui-theme") || document.documentElement;
+        if (themeTarget) {
+          themeObserver = new MutationObserver(() => ctrl.wake());
+          themeObserver.observe(themeTarget, {
+            attributes: true,
+            attributeFilter: ["data-ui-mode", "class"],
+          });
+        }
+      }
     },
     onResize(w, h, dpr) {
       if (overlayCanvas) {
@@ -1559,22 +1590,25 @@ export function mountLiquidMorphButton(host, initial = {}) {
         gl.viewport(0, 0, width * dpr, height * dpr);
         gl.useProgram(program);
         webgl.uploadOnce(overlayCanvas);
+        const dark = isHostDark();
         gl.uniform2f(uniform("u_res"), width * dpr, height * dpr);
         gl.uniform2f(uniform("u_center"), cx * dpr, (height - cy) * dpr);
         gl.uniform2f(uniform("u_half"), capW * 0.5 * dpr, capH * 0.5 * dpr);
         gl.uniform1f(uniform("u_radius"), capH * 0.5 * dpr);
         gl.uniform1f(uniform("u_morphEnergy"), morphEnergy);
+        gl.uniform1f(uniform("u_dark"), dark ? 1 : 0);
         gl.drawArrays(gl.TRIANGLES, 0, 6);
       } else if (overlayCanvas) {
         const ctx = canvas.getContext("2d");
         if (!ctx) return;
+        const dark = isHostDark();
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        ctx.fillStyle = "#f7f8fa";
+        ctx.fillStyle = dark ? "#0c0e14" : "#f7f8fa";
         ctx.fillRect(0, 0, width, height);
         drawRoundedRectPath(ctx, cx - capW * 0.5, cy - capH * 0.5, capW, capH, capH * 0.5);
         ctx.fillStyle = "#ffffff";
         ctx.fill();
-        ctx.strokeStyle = "rgba(15,23,42,0.14)";
+        ctx.strokeStyle = dark ? "rgba(148,163,184,0.32)" : "rgba(15,23,42,0.14)";
         ctx.lineWidth = 1;
         ctx.stroke();
         ctx.setTransform(1, 0, 0, 1, 0, 0);
@@ -1584,6 +1618,8 @@ export function mountLiquidMorphButton(host, initial = {}) {
     onDestroy() {
       ctrl.canvas.removeEventListener("pointerdown", onClick);
       host.removeEventListener("keydown", onKeyDown);
+      themeObserver?.disconnect();
+      themeObserver = null;
       webgl?.destroy();
       webgl = null;
     },

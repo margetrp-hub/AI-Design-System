@@ -1,21 +1,15 @@
 import type { Theme } from "@ai-design-system/ui";
+
 export type DesignCaseId =
   | "apple"
-  | "vercel"
-  | "ibm"
   | "stripe"
-  | "spotify"
-  | "notion"
+  | "vercel"
   | "linear"
-  | "figma"
-  | "airbnb"
-  | "shopify"
+  | "astryx"
+  | "kinetic"
   | "claude"
-  | "supabase"
-  | "nvidia"
-  | "nike"
-  | "miro"
-  | "slack";
+  | "ibm";
+
 export interface DesignCaseDefinition {
   id: DesignCaseId;
   brand: string;
@@ -28,20 +22,34 @@ export interface DesignCaseDefinition {
   theme: Partial<Theme>;
   source: string;
 }
+
 const source = (slug: string) =>
   `https://github.com/VoltAgent/awesome-design-md/blob/fcc70284932276d085f01ef9f83edde90b1258cb/design-md/${slug}/DESIGN.md`;
+
 export const designCases: readonly DesignCaseDefinition[] = [
   {
     id: "apple",
     brand: "Apple",
-    name: "留白 · 产品画廊",
+    name: "流璃 · 光学产品画廊",
     category: "产品展示",
-    description: "让一个产品成为画面的主角，规格与操作退后。",
-    signature: ["居中产品舞台", "大留白与紧标题", "底部悬浮选色器"],
-    action: "更换外观、查看规格",
-    components: ["UiTheme", "UiMotionSurface", "UiDialog"],
+    description:
+      "以居中光学产品舞台与渐进景深层叠留白，将镜组细节、配色选配与悬浮导览收束在同一条视线。",
+    signature: [
+      "轨道光学放大舞台与材质选色",
+      "渐进景深羽化遮罩消除硬边",
+      "逐词聚光标语与液态玻璃 Dock",
+    ],
+    action: "切换镜身外观、点按悬浮 Dock 与查看规格",
+    components: [
+      "UiOrbitalMagnifier",
+      "UiLiquidGlassDock",
+      "UiProgressiveBlur",
+      "UiTaglineReveal",
+      "UiSiteFooter",
+      "UiDialog",
+    ],
     theme: {
-      design: "base",
+      design: "glass",
       palette: "cobalt",
       font: "system",
       headingFont: "system",
@@ -50,38 +58,26 @@ export const designCases: readonly DesignCaseDefinition[] = [
     source: source("apple"),
   },
   {
-    id: "vercel",
-    brand: "Vercel",
-    name: "坐标 · 部署工作台",
-    category: "工作空间",
-    description: "精确网格与单色边界，让构建状态成为视觉重点。",
-    signature: ["十字坐标与细网格", "紧凑部署记录", "单色主操作"],
-    action: "模拟构建、失败后重试",
-    components: ["UiTheme", "UiButton", "UiBadge"],
-    theme: { design: "geist", palette: "neutral-black", mode: "dark" },
-    source: source("vercel"),
-  },
-  {
-    id: "ibm",
-    brand: "IBM / Carbon",
-    name: "格构 · 资源控制台",
-    category: "AI 与数据",
-    description: "深色功能顶栏、无圆角分区与连续数据表面。",
-    signature: ["方正连续工作面", "轻字重标题", "底线输入与蓝色操作"],
-    action: "搜索资源、查看行详情",
-    components: ["UiBadge", "UiInput", "UiDialog"],
-    theme: { design: "carbon", palette: "cobalt", mode: "light" },
-    source: source("ibm"),
-  },
-  {
     id: "stripe",
     brand: "Stripe",
-    name: "织光 · 商业叙事",
+    name: "织光 · 商业转化母版",
     category: "产品展示",
-    description: "斜切色场承托轻盈标题，产品能力以可操作面板呈现。",
-    signature: ["斜切渐变背景", "大字重心偏左", "层叠账单与轻阴影"],
-    action: "切换周期、预览方案",
-    components: ["UiButton", "UiNumberTicker"],
+    description:
+      "遵循单一核心价值与单一主行动原则，串联滚轮槽实时结算读数、便当盒能力矩阵与阶梯定价对比。",
+    signature: [
+      "斜切暖光色场与单一主行动收口",
+      "十进制滚轮槽非整数清结算指标",
+      "便当盒矩阵与多方案能力对比表",
+    ],
+    action: "切换年付周期、对比方案并生成沙盒账本",
+    components: [
+      "UiBentoGrid",
+      "UiSlotCounter",
+      "UiPricingTierCard",
+      "UiFeatureCompareTable",
+      "UiCtaBand",
+      "UiButton",
+    ],
     theme: {
       design: "atelier",
       palette: "iris",
@@ -92,101 +88,139 @@ export const designCases: readonly DesignCaseDefinition[] = [
     source: source("stripe"),
   },
   {
-    id: "spotify",
-    brand: "Spotify",
-    name: "声场 · 私人唱片室",
-    category: "内容与消费",
-    description: "近黑画布退后，让封面、曲目与播放控制显现。",
-    signature: ["封面承担色彩", "圆形播放按钮", "底部持续播放栏"],
-    action: "选曲、播放与暂停模拟",
-    components: ["UiButton", "UiBadge"],
-    theme: {
-      design: "spectrum",
-      palette: "jade",
-      mode: "dark",
-      font: "manrope",
-    },
-    source: source("spotify"),
-  },
-  {
-    id: "notion",
-    brand: "Notion",
-    name: "页间 · 团队手册",
+    id: "vercel",
+    brand: "Vercel",
+    name: "墨界 · 部署与网关中枢",
     category: "工作空间",
-    description: "文档优先的工作页，目录、行内任务与引用自然衔接。",
-    signature: ["收敛阅读宽度", "文本目录与纸面层级", "行内清单和轻提示"],
-    action: "切换章节、完成清单",
-    components: ["UiCheckbox", "UiProgress"],
+    description:
+      "融合边缘构建流水线与只读数据网关面板，在单色坐标网格内统合光学命令栏、构建日志与接口示例。",
+    signature: [
+      "十字坐标与 1px 单色工程网格",
+      "光学扫光命令栏与液态变形触发器",
+      "流水线阶段条、实时日志流与网关示例",
+    ],
+    action: "模拟构建、失败后重试",
+    components: [
+      "UiOpticalCommandBar",
+      "UiLiquidMorphButton",
+      "UiPipelineStageBar",
+      "UiLogStreamPanel",
+      "UiCurlPreview",
+      "UiButton",
+      "UiBadge",
+    ],
     theme: {
-      design: "editorial",
+      design: "geist",
       palette: "neutral-black",
-      headingFont: "noto-serif",
-      mode: "light",
+      mode: "dark",
     },
-    source: source("notion"),
+    source: source("vercel"),
   },
   {
     id: "linear",
     brand: "Linear",
-    name: "轨序 · 项目推进",
+    name: "静序 · 敏捷协作工作台",
     category: "工作空间",
-    description: "低对比工具栏与密集任务轨道，状态变化保持上下文。",
-    signature: ["暗色低对比边界", "状态分列与精确行距", "紫色只标记重点"],
-    action: "推进任务、撤销移动",
-    components: ["UiButton", "UiBadge"],
-    theme: { design: "base", palette: "iris", mode: "dark" },
+    description:
+      "提纯暗色低噪协作空间，把双弹簧视图切换、状态分列看板、同心速记弹层与行内评审草稿融为一体。",
+    signature: [
+      "暗色低对比边界与高密度信息流",
+      "双弹簧指示线视图与状态看板联动",
+      "同心变形速记弹层、快捷键与行内评论",
+    ],
+    action: "切换迭代视图、跨列推进任务与提交评审意见",
+    components: [
+      "UiKanbanBoard",
+      "UiTabs",
+      "UiMorphPopover",
+      "UiShortcutKey",
+      "UiTextarea",
+      "UiButton",
+    ],
+    theme: {
+      design: "base",
+      palette: "iris",
+      mode: "dark",
+    },
     source: source("linear.app"),
   },
   {
-    id: "figma",
-    brand: "Figma",
-    name: "拼色 · 创作画布",
-    category: "工作空间",
-    description: "工具、画布和属性各占其位，大色块成为内容。",
-    signature: ["三栏编辑器", "大色块与黑色细轮廓", "对象选框与控制点"],
-    action: "选择对象、切换形状",
-    components: ["UiButton", "UiBadge"],
-    theme: { design: "brutalist", palette: "neutral-black", mode: "light" },
-    source: source("figma"),
-  },
-  {
-    id: "airbnb",
-    brand: "Airbnb",
-    name: "远屿 · 周末发现",
+    id: "astryx",
+    brand: "Astryx",
+    name: "素构 · 精密光学选配台",
     category: "内容与消费",
-    description: "胶囊搜索与宽松的内容浏览，收藏与详情各有清晰入口。",
-    signature: ["分段胶囊搜索", "内容画面与圆角", "珊瑚色集中在行动"],
-    action: "筛选目的地、收藏与详情",
-    components: ["UiInput", "UiButton", "UiDialog"],
+    description:
+      "以素构暖灰工作面与玉色刻度承载镜头按需装配，实时联动磁吸焦段游标、阻尼光圈旋钮与出厂标定单。",
+    signature: [
+      "精密磁吸焦段游标与光学阻尼旋钮",
+      "卡片式卡口选择与分段镀膜切换",
+      "步进滤镜口径与实时标定元数据表",
+    ],
+    action: "拨动焦段游标与光圈旋钮、选配卡口并确认标定单",
+    components: [
+      "UiMagneticVernier",
+      "UiRotaryDial",
+      "UiRadioGroup",
+      "UiNumberInput",
+      "UiMetadataList",
+      "UiButton",
+    ],
     theme: {
-      design: "base",
-      palette: "dream-pink",
-      font: "manrope",
+      design: "astryx",
+      palette: "jade",
       mode: "light",
     },
-    source: source("airbnb"),
+    source: "https://astryx.atmeta.com/themes",
   },
   {
-    id: "shopify",
-    brand: "Shopify",
-    name: "开店 · 经营起步",
-    category: "工作空间",
-    description: "薄荷底色与聚焦任务清单，把下一步经营动作说明白。",
-    signature: ["薄荷与奶油表面", "紧凑功能顶栏", "任务清单主导层级"],
-    action: "完成开店步骤、撤销",
-    components: ["UiCheckbox", "UiProgress", "UiBadge"],
-    theme: { design: "base", palette: "jade", mode: "light" },
-    source: source("shopify"),
+    id: "kinetic",
+    brand: "Kinetic",
+    name: "光域 · 着色器先锋画报",
+    category: "内容与消费",
+    description:
+      "融合夜间声景母带与先锋运动企划，在有序抖动光影画布上编排焦点卡片、流光选集与四轨信号环。",
+    signature: [
+      "Bayer 有序抖动与半色调网点光影画布",
+      "高反差焦点企划卡片与流光边框母带面板",
+      "四轨空间声场信号轨道实时选通",
+    ],
+    action: "切换抖动网点模式、选择声像企划与切换信号轨道",
+    components: [
+      "UiDitherCanvas",
+      "UiFocusCards",
+      "UiGlowBorder",
+      "UiSignalOrbit",
+      "UiButton",
+      "UiBadge",
+    ],
+    theme: {
+      design: "kinetic",
+      palette: "powder-blue",
+      mode: "dark",
+    },
+    source: source("spotify"),
   },
   {
     id: "claude",
     brand: "Claude",
-    name: "纸语 · 思考伙伴",
+    name: "纸语 · Agent 思考伙伴",
     category: "AI 与数据",
-    description: "温暖纸面、衬线开场与限宽输入，让交流更从容。",
-    signature: ["奶油底与陶土色", "衬线标题", "上下文卡与输入面"],
-    action: "选建议、发送与停止模拟",
-    components: ["UiTextarea", "UiButton", "UiBadge"],
+    description:
+      "温暖纸面与衬线标题承托可审计的 Agent 研究协作流，完整呈现推理链折叠、人工审批与文献溯源。",
+    signature: [
+      "暖纸衬线限宽阅读面与克制留白",
+      "可展开多步推理链与风险分级审批卡",
+      "带原文摘录溯源引用与跨视口草稿保持",
+    ],
+    action: "编辑议题草稿、展开推理链并审批写入请求",
+    components: [
+      "UiThinkingBlock",
+      "UiApprovalCard",
+      "UiCitationList",
+      "UiTextarea",
+      "UiButton",
+      "UiBadge",
+    ],
     theme: {
       design: "editorial",
       palette: "black-gold",
@@ -196,78 +230,31 @@ export const designCases: readonly DesignCaseDefinition[] = [
     source: source("claude"),
   },
   {
-    id: "supabase",
-    brand: "Supabase",
-    name: "翠栈 · 数据浏览器",
+    id: "ibm",
+    brand: "IBM / Carbon",
+    name: "格构 · 算力与数据总控",
     category: "AI 与数据",
-    description: "深色技术表面与翠绿动作，字段结构和查询结果连在一起。",
-    signature: ["数据库对象树", "等宽查询编辑面", "翠绿执行与结果表"],
-    action: "选择数据表、运行只读模拟",
-    components: ["UiButton", "UiBadge"],
+    description:
+      "合并企业云治理与多区域推理集群监控，在无圆角格构平面内集成陀螺谐振仪、遥测磁贴、可用性切片与节点表。",
+    signature: [
+      "方正无圆角 1px 连续暗色工程格构",
+      "3D 陀螺谐振监测与实时阈值遥测磁贴",
+      "多日可用性切片点检与可排序算力节点表",
+    ],
+    action: "检索与排序算力节点、点检可用性切片与切换调度策略",
+    components: [
+      "UiGyroResonator",
+      "UiTelemetryTile",
+      "UiUptimeCard",
+      "UiDataTable",
+      "UiBadge",
+      "UiButton",
+    ],
     theme: {
-      design: "industrial",
-      palette: "jade",
-      headingFont: "plex-mono",
+      design: "carbon",
+      palette: "cobalt",
       mode: "dark",
     },
-    source: source("supabase"),
-  },
-  {
-    id: "nvidia",
-    brand: "NVIDIA",
-    name: "算域 · 算力展厅",
-    category: "产品展示",
-    description: "黑白章节、锋利方角与工程网格，强调技术对象的规模。",
-    signature: ["巨型工程标题", "硬边绿色行动", "机架阵列与技术读数"],
-    action: "切换算力方案",
-    components: ["UiButton", "UiNumberTicker"],
-    theme: {
-      design: "industrial",
-      palette: "jade",
-      mode: "dark",
-      headingFont: "space-grotesk",
-    },
-    source: source("nvidia"),
-  },
-  {
-    id: "nike",
-    brand: "Nike",
-    name: "越界 · 运动企划",
-    category: "内容与消费",
-    description: "倾斜姿态与超大展示字形成张力，零售选择保持克制。",
-    signature: ["超大紧凑标题", "运动轨迹与对角构图", "单色胶囊和尺码选择"],
-    action: "选择尺码、加入清单",
-    components: ["UiButton", "UiBadge"],
-    theme: {
-      design: "brutalist",
-      palette: "neutral-black",
-      headingFont: "space-grotesk",
-      mode: "light",
-    },
-    source: source("nike"),
-  },
-  {
-    id: "miro",
-    brand: "Miro",
-    name: "共想 · 灵感白板",
-    category: "工作空间",
-    description: "点阵画布与彩色便笺，空间用来连接观点。",
-    signature: ["无边界感点阵", "错位便笺与连接线", "悬浮工具条"],
-    action: "新增便笺、选择与编辑",
-    components: ["UiButton", "UiInput"],
-    theme: { design: "base", palette: "yellow-violet", mode: "light" },
-    source: source("miro"),
-  },
-  {
-    id: "slack",
-    brand: "Slack",
-    name: "同频 · 团队消息",
-    category: "工作空间",
-    description: "茄紫导航与白色讨论面分工，消息内容保持连续。",
-    signature: ["工作区与频道双层导航", "连续消息流", "底部编辑与话题上下文"],
-    action: "切换频道、保留草稿并发送",
-    components: ["UiTextarea", "UiButton", "UiBadge"],
-    theme: { design: "base", palette: "iris", mode: "light" },
-    source: source("slack"),
+    source: source("ibm"),
   },
 ];

@@ -321,15 +321,6 @@
 .supplementary {
   margin-top: 20px;
 }
-.theme-family-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
-}
-.theme-family-grid .ui-panel-header {
-  align-items: start;
-  min-height: 120px;
-}
 .palette-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -367,11 +358,6 @@
 }
 .palette-dots > i:nth-child(3) {
   background: var(--ui-text);
-}
-.integration-facts {
-  display: grid;
-  gap: 16px;
-  margin-top: 20px;
 }
 .code-block {
   margin: 0;
@@ -427,12 +413,6 @@
   .palette-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .theme-family-grid {
-    grid-template-columns: 1fr;
-  }
-  .theme-family-grid .ui-panel-header {
-    min-height: 0;
-  }
 }
 @media (max-width: 900px) {
   .studio-shell {
@@ -478,7 +458,6 @@
     margin-bottom: 16px;
   }
   .studio-sidebar > .sidebar-section,
-  .sidebar-note,
   .sidebar-bottom {
     display: none;
   }
@@ -720,9 +699,6 @@
   color: var(--ui-muted);
   font-size: 11px;
 }
-.studio-sidebar .sidebar-note {
-  display: none;
-}
 .studio-sidebar .sidebar-bottom {
   flex: none;
   padding-block: 16px;
@@ -745,28 +721,6 @@
 }
 .catalog-skip:focus {
   transform: none;
-}
-@media (min-width: 1700px) {
-  .case-library-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
-@media (max-width: 900px) {
-  .case-gallery-heading {
-    align-items: flex-start;
-    flex-direction: column;
-    gap: 10px;
-  }
-  .case-library-grid {
-    gap: 20px;
-  }
-  .case-library-card-body {
-    padding: 18px;
-  }
-  .case-library-notes {
-    grid-template-columns: 1fr;
-    gap: 24px;
-  }
 }
 @media (max-width: 800px) {
   .studio-sidebar {
@@ -816,45 +770,8 @@
     display: none;
   }
 }
-@media (max-width: 620px) {
-  .case-library-grid {
-    grid-template-columns: 1fr;
-  }
-  .case-gallery-heading h1,
-  .case-detail-heading h1 {
-    font-size: 26px;
-  }
-  .case-search {
-    width: 100%;
-  }
-  .case-result-count {
-    margin-inline-start: 0;
-  }
-  .case-clear {
-    margin-inline-start: auto;
-  }
-  .case-categories {
-    gap: 6px;
-  }
-  .case-categories button {
-    font-size: 12px;
-    padding: 8px 10px;
-  }
-  .case-detail-heading {
-    align-items: flex-start;
-    flex-direction: column;
-    gap: 14px;
-  }
-  .case-quick-actions {
-    width: 100%;
-  }
-}
 @media (prefers-reduced-motion: reduce) {
-  .catalog-group-toggle > svg,
-  .case-library-grid > article,
-  .case-card-bottom svg,
-  .case-categories button,
-  .case-view-switch button {
+  .catalog-group-toggle > svg {
     transition: none;
   }
 }

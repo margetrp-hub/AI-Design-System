@@ -1,0 +1,15 @@
+title = "OHLao Craft UI gitleaks config"
+
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Allow SHA-256 source file hashes under packages/tokens/* in generated registry/manifest.json"
+condition = "AND"
+paths = [
+  '''^registry/manifest\.json$''',
+]
+regexTarget = "line"
+regexes = [
+  '''^\s*"packages/tokens/[^"]+":\s*"[0-9a-f]{64}",?\s*$''',
+]

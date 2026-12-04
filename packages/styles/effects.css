@@ -1125,6 +1125,12 @@
   cursor: pointer;
 }
 
+:is([data-ui-mode="dark"], .dark) .ui-liquid-morph-button,
+.ui-liquid-morph-button:is([data-ui-mode="dark"], .dark) {
+  background: #0c0e14;
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
 .ui-optical-command-bar,
 .ui-magnetic-vernier,
 .ui-gyro-resonator {
@@ -1139,4 +1145,439 @@
 .ui-liquid-glass-dock,
 .ui-optical-command-bar {
   cursor: pointer;
+}
+
+/* === Craft Batch 2: Shader Dither & Tactile Micro-Interaction Primitives === */
+
+.ui-sr-only,
+.ui-slot-counter-sr,
+.ui-tagline-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+  color: var(--ui-text);
+  background: var(--ui-surface);
+}
+
+/* 1. UiDitherCanvas */
+.ui-dither-canvas {
+  position: relative;
+  display: block;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  min-height: 196px;
+  overflow: hidden;
+  border-radius: var(--ui-panel-radius, 12px);
+  border: 1px solid var(--ui-border);
+  background:
+    radial-gradient(
+      circle at 50% 42%,
+      color-mix(in srgb, var(--ui-dither-color, var(--ui-accent)) 16%, transparent),
+      transparent 70%
+    ),
+    var(--ui-surface);
+  box-sizing: border-box;
+}
+
+.ui-dither-canvas-stage,
+.ui-dither-canvas > canvas,
+.ui-dither-canvas-stage > canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.ui-dither-canvas > canvas,
+.ui-dither-canvas-stage > canvas {
+  pointer-events: none;
+}
+
+.ui-dither-canvas-content {
+  position: relative;
+  z-index: 1;
+  padding: var(--ui-inset, 20px);
+  min-width: 0;
+}
+
+/* 2. UiProgressiveBlur */
+.ui-progressive-blur {
+  position: relative;
+  display: block;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  min-height: var(--ui-pblur-height, 72px);
+  overflow: hidden;
+  border-radius: var(--ui-panel-radius, 12px);
+  box-sizing: border-box;
+}
+
+.ui-progressive-blur-content {
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+}
+
+.ui-progressive-blur-stack {
+  position: absolute;
+  inset-inline: 0;
+  height: var(--ui-pblur-height, 72px);
+  max-height: 100%;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.ui-progressive-blur-stack[data-direction="bottom"] {
+  bottom: 0;
+}
+
+.ui-progressive-blur-stack[data-direction="top"] {
+  top: 0;
+}
+
+.ui-progressive-blur-layer {
+  position: absolute;
+  inset: 0;
+  -webkit-backdrop-filter: blur(var(--ui-pblur-step, 4px)) saturate(1.16);
+  backdrop-filter: blur(var(--ui-pblur-step, 4px)) saturate(1.16);
+  -webkit-mask-image: var(--ui-pblur-mask);
+  mask-image: var(--ui-pblur-mask);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .ui-progressive-blur-layer {
+    display: none;
+  }
+  .ui-progressive-blur-stack[data-direction="bottom"] {
+    background: linear-gradient(
+      to bottom,
+      transparent 0%,
+      color-mix(in srgb, var(--ui-surface) 86%, transparent) 62%,
+      var(--ui-surface) 100%
+    );
+  }
+  .ui-progressive-blur-stack[data-direction="top"] {
+    background: linear-gradient(
+      to top,
+      transparent 0%,
+      color-mix(in srgb, var(--ui-surface) 86%, transparent) 62%,
+      var(--ui-surface) 100%
+    );
+  }
+}
+
+/* 3. UiMorphPopover */
+.ui-morph-popover {
+  --ui-morph-outer-r: var(--ui-panel-radius, 14px);
+  --ui-morph-pad: 6px;
+  --ui-morph-inner-r: max(4px, calc(var(--ui-morph-outer-r) - var(--ui-morph-pad)));
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: stretch;
+  min-width: 0;
+  max-width: 100%;
+  border-radius: 999px;
+  border: 1px solid var(--ui-border);
+  background: var(--ui-surface);
+  color: var(--ui-text);
+  box-sizing: border-box;
+  transition:
+    border-radius 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 200ms ease,
+    background-color 200ms ease;
+}
+
+.ui-morph-popover[data-state="open"] {
+  border-radius: var(--ui-morph-outer-r);
+  padding: var(--ui-morph-pad);
+  box-shadow: var(--ui-overlay-shadow, 0 14px 40px rgba(15, 23, 42, 0.14));
+  width: min(320px, 100%);
+}
+
+.ui-morph-popover-trigger {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: var(--ui-control, 36px);
+  padding: 0 14px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ui-text);
+  font: inherit;
+  font-size: var(--ui-font-base, 14px);
+  font-weight: 500;
+  cursor: pointer;
+  text-align: start;
+  transition:
+    border-radius 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 160ms ease;
+}
+
+.ui-morph-popover-trigger:hover {
+  background: var(--ui-soft);
+}
+
+.ui-morph-popover[data-state="open"] .ui-morph-popover-trigger {
+  border-radius: var(--ui-morph-inner-r);
+  background: var(--ui-soft);
+}
+
+.ui-morph-popover-trigger:focus-visible {
+  outline: 2px solid var(--ui-accent);
+  outline-offset: 2px;
+}
+
+.ui-morph-popover-chevron {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-inline-end: 1.6px solid currentColor;
+  border-bottom: 1.6px solid currentColor;
+  transform: rotate(45deg) translateY(-1px);
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+  flex-shrink: 0;
+}
+
+.ui-morph-popover[data-state="open"] .ui-morph-popover-chevron {
+  transform: rotate(225deg) translateY(-1px);
+}
+
+@keyframes ui-morph-popover-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.ui-morph-popover-surface {
+  margin-top: var(--ui-morph-pad);
+  padding: 12px;
+  border-radius: var(--ui-morph-inner-r);
+  border: 1px solid var(--ui-border);
+  background: var(--ui-raised, var(--ui-surface));
+  color: var(--ui-text);
+  min-width: 0;
+  box-sizing: border-box;
+  transform-origin: top center;
+  animation: ui-morph-popover-reveal 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ui-morph-popover-surface:focus-visible {
+  outline: 2px solid var(--ui-accent);
+  outline-offset: 2px;
+}
+
+/* 4. UiSlotCounter */
+.ui-slot-counter {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  color: var(--ui-text);
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+  line-height: 1.12;
+}
+
+.ui-slot-counter .ui-slot-counter-visual {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  height: 1.12em;
+  color: inherit;
+  font-size: inherit;
+}
+
+.ui-slot-counter .ui-slot-counter-sep {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 1.12em;
+  line-height: 1.12;
+  white-space: pre;
+  color: inherit;
+  font-size: inherit;
+  flex: 0 0 auto;
+}
+
+.ui-slot-counter .ui-slot-counter-affix {
+  display: inline-flex;
+  align-items: center;
+  height: 1.12em;
+  line-height: 1.12;
+  white-space: pre;
+  color: var(--ui-muted);
+  font-size: 0.82em;
+  margin-inline: 0.08em;
+  transform: translateY(0.05em);
+  flex: 0 0 auto;
+}
+
+.ui-slot-counter .ui-slot-counter-reel {
+  display: inline-block;
+  height: 1.12em;
+  overflow: hidden;
+  contain: layout paint;
+  color: inherit;
+  font-size: inherit;
+  flex: 0 0 auto;
+}
+
+.ui-slot-counter .ui-slot-counter-strip {
+  display: flex;
+  flex-direction: column;
+  transform: translate3d(0, calc(var(--ui-slot-digit, 0) * -10%), 0);
+  transition: transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+  color: inherit;
+  font-size: inherit;
+}
+
+.ui-slot-counter .ui-slot-counter-cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 1.12em;
+  line-height: 1.12;
+  min-width: 0.62em;
+  color: inherit;
+  font-size: inherit;
+}
+
+/* 5. UiRotaryDial */
+.ui-rotary-dial {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 18px;
+  min-width: 0;
+  max-width: 100%;
+  border-radius: var(--ui-panel-radius, 16px);
+  border: 1px solid var(--ui-border);
+  background: var(--ui-surface);
+  color: var(--ui-text);
+  user-select: none;
+  -webkit-user-select: none;
+  box-sizing: border-box;
+}
+
+.ui-rotary-dial-knob {
+  position: relative;
+  width: 132px;
+  height: 132px;
+  max-width: 100%;
+  border-radius: 999px;
+  cursor: grab;
+  touch-action: none;
+  outline: none;
+  display: grid;
+  place-items: center;
+}
+
+.ui-rotary-dial-knob:active {
+  cursor: grabbing;
+}
+
+.ui-rotary-dial-knob:focus-visible {
+  outline: 2px solid var(--ui-accent);
+  outline-offset: 4px;
+}
+
+.ui-rotary-dial-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+}
+
+.ui-rotary-dial-rotor {
+  transform-origin: 66px 66px;
+  transition: transform 140ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ui-rotary-dial[data-dragging="true"] .ui-rotary-dial-rotor {
+  transition: none;
+}
+
+.ui-rotary-dial-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.ui-rotary-dial-readout {
+  font-family: var(--ui-font-mono);
+  font-size: 13px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--ui-text);
+  line-height: 1.25;
+}
+
+.ui-rotary-dial-label {
+  font-size: 12px;
+  color: var(--ui-muted);
+  line-height: 1.3;
+  text-align: center;
+}
+
+/* 6. UiTaglineReveal */
+.ui-tagline-reveal {
+  position: relative;
+  margin: 0;
+  width: 100%;
+  max-width: min(100%, var(--ui-tagline-max-w, 680px));
+  min-width: 0;
+  color: var(--ui-text);
+  font-family: var(--ui-font-heading, var(--ui-font-sans));
+  font-size: clamp(1.3rem, 2.6vw, 2.05rem);
+  font-weight: var(--ui-heading-weight, 600);
+  line-height: 1.32;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+  box-sizing: border-box;
+}
+
+.ui-tagline-word {
+  display: inline;
+  opacity: var(--ui-word-opacity, 1);
+  transition: opacity 160ms linear;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-morph-popover,
+  .ui-morph-popover-trigger,
+  .ui-morph-popover-chevron,
+  .ui-slot-counter-strip,
+  .ui-rotary-dial-rotor,
+  .ui-tagline-word {
+    transition: none !important;
+    animation: none !important;
+  }
+  .ui-tagline-word {
+    opacity: 1 !important;
+  }
 }

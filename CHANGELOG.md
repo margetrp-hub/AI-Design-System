@@ -1,0 +1,110 @@
+# Changelog
+
+All notable changes to **OHLao Craft UI** (`@ai-design-system/*`) are documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
+and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [Unreleased]
+
+## [1.7.0] - 2026-12-05
+
+### Added
+
+- **W3C DTCG Design Tokens (`@ai-design-system/tokens/dtcg.tokens.json`)**: Automated generation of W3C Design Tokens Community Group (`$type` / `$value`) token definitions covering color palettes, light/dark semantic roles, spacing, radii, typography scales, and motion curves alongside `tokens.json` and `tokens.css`.
+- **Optical & Shader Primitives (Batch 1 & Batch 2, +12 dual-framework exports -> 427 total: 222 Vue + 205 React)**:
+  - Batch 1 WebGL2 optical & zero-GC primitives: `UiLiquidGlassDock`, `UiOpticalCommandBar`, `UiMagneticVernier`, `UiOrbitalMagnifier`, `UiLiquidMorphButton`, and `UiGyroResonator`.
+  - Batch 2 shader & precision micro-interaction primitives: `UiDitherCanvas` (WebGL2 Bayer 4x4/8x8 ordered dithering & halftone shader), `UiProgressiveBlur` (exponential depth-of-field feather mask), `UiMorphPopover` (concentric radius morphing popover), `UiSlotCounter` (decimal vertical wheel counter), `UiRotaryDial` (optical damped instrument dial), and `UiTaglineReveal` (spotlight word-by-word reveal).
+- **Aesthetic & Bundle Quality Gates (`scripts/ui.mjs`)**:
+  - `npm run ui -- audit [targetPath] [--raw]`: Deterministic CLI scanner catching AI-slop anti-patterns (`hardcoded-indigo-violet`, `banned-marketing-filler`, `black-font-weight`, `raw-window-alert`, `unthrottled-scroll-listener`).
+  - Core CSS/JS **Bundle Size Budgets** integrated into `npm run ui -- doctor` (raw + gzip byte ceilings across `tokens`, `styles`, `effects`, `stream`, `ui`, and `react`).
+- **Modern Repository Engineering**:
+  - `scripts/bump-version.mjs` (`--check` & version bump alignment across root, 6 workspace packages, and internal `@ai-design-system/*` dependencies, with optional `--include-lockfile`).
+  - `.github/workflows/ci.yml` covering `pull_request` and `push` with version check, full build/test/registry check, `ui doctor` budget gate, `ui audit`, `pack:all`, and isolated consumer tarball verification (`check:packages`).
+  - Root `.editorconfig` and `packages/ui/README.md` + symmetric top-level `main`/`types` fields in `@ai-design-system/react`.
+
+### Changed
+
+- **8 Zero-Duplication Flagship Case Templates (`apps/catalog`)**: Distilled the previous 16 workshop cases into 8 distinct, zero-duplication flagship templates (`apple`, `stripe`, `vercel`, `linear`, `astryx`, `kinetic`, `claude`, `ibm` — 2 per category across Product, Workspace, Editorial/Creative, and AI/Data), eliminating structural cloning while preserving full viewport simulation and code/brief handoff.
+- **Root Documentation Alignment**: Updated `README.md`, `README.en.md`, `DESIGN.md`, `docs/*`, `skills/ai-design-system/*`, and `llms.txt` to Tier-1 production visual languages (`geist` / `astryx`), 427 dual-framework exports, 8 flagship templates, DTCG token exports, and `ui audit` workflows.
+
+## [1.6.1] - 2026-12-03
+
+### Added
+
+- **`UiAppearancePicker`** (Vue & React): Visual theme preview mini-cards (6 Tier-1 languages + collapsible archived styles), palette swatches, light/dark mode switch, and continuous font-size range slider (`85%`–`120%`).
+
+### Fixed
+
+- Improved catalog route-level code splitting, ARIA semantics, keyboard `:focus-visible` contrast, and 390px mobile drawer layout stability.
+- Ensured `packages/react` builds prior to running test suites in `npm run check`.
+
+## [1.6.0] - 2026-12-03
+
+### Added
+
+- **Cross-Platform Desktop & Mobile Primitives**: Frameless desktop window titlebars (`-webkit-app-region: drag / no-drag`), `100dvh` safe-area adaptations, `UiBottomNav`, `UiMobileActionSheet`, and coarse-pointer (`44px`) touch targets.
+- **Navbar & Motion Micro-Interactions**: `trackDualSpringIndicator` dual-spring tab underline, `UiPageHeader` (`sticky` / `frosted` / `collapsible` / `autoHide` / `tinted`), `UiExpandableSearch`, and `UiFocusCards`.
+
+### Removed
+
+- Cleaned up deprecated transitional helpers and legacy workshop-only wrappers from consumer bundles.
+
+## [1.5.2] - 2026-12-02
+
+### Fixed
+
+- Enabled global bidirectional WebKit/Chromium custom scrollbars (`scrollbars.css`) without native scrollbar arrows, paired with Firefox `scrollbar-width: thin` fallback.
+
+## [1.5.1] - 2026-12-02
+
+### Fixed
+
+- Resolved deep audit findings across scrollbar coverage, Tailwind CSS v4 unlayered `@property` compatibility in `layered.css`, `UiSelect` keyboard navigation, ARIA attributes, and controlled/uncontrolled state synchronization.
+
+## [1.5.0] - 2026-12-01
+
+### Added
+
+- **Universal Domain Batch 4 (397 total exports)**: Expanded media asset management, inbox workflows, MaaS API gateway panels, and enterprise operational views across Vue and React with full consumer sandbox verification.
+
+## [1.4.0] - 2026-11-29
+
+### Added
+
+- **Universal Domain Batch 3 (+30 components)**: Added billing/metering cards, SRE incident/monitoring timelines, advanced structured inputs, and bidirectional scrollbar refinements across Vue and React.
+
+## [1.3.0] - 2026-11-27
+
+### Added
+
+- **Universal Domain Batch 2 (+30 components)**: Added platform console, RBAC/audit governance, security posture, and multi-agent orchestration components across Vue and React.
+
+## [1.2.0] - 2026-11-25
+
+### Added
+
+- **Universal Domain Batch 1 (+30 components)**: Introduced general workspace, data workbench, and rich feedback primitives for both Vue and React.
+
+### Changed
+
+- Rebranded the system to **OHLao Craft UI** and purged legacy implicit skin aliases in favor of explicit visual languages.
+
+## [1.1.0] - 2026-11-22
+
+### Added
+
+- Automated GitHub Actions release workflow (`release.yml`) packaging offline `.tgz` tarballs and the portable `ai-design-system` Skill archive.
+- Expanded `@ai-design-system/react` parity across core primitives and the Agent UI suite while keeping `@radix-ui/react-slot` as the sole external runtime dependency.
+
+### Changed
+
+- Converged the 13 visual languages into **6 Tier-1 production languages** (`base`, `geist`, `astryx`, `carbon`, `atelier`, `glass`) with per-language on-demand CSS (`@ai-design-system/styles/languages/<name>.css`), archiving the remaining 7 experimental directions under an optional disclosure.
+
+## [1.0.0] - 2026-11-18
+
+### Added
+
+- First stable multi-package architecture (`@ai-design-system/tokens`, `styles`, `effects`, `stream`, `ui`, `react`).
+- **In-Page AI & Agent UI Suite**: `UiAgentShell`, `UiAgentPlanBar`, `UiThinkingSteps`, `UiToolCall`, `UiApprovalCard`, `UiCitationList`, `UiArtifactCard`, `UiCodeBlock`, `UiSlashCommandMenu`, `UiMessageFeedback`, `UiSuggestionBanner`, and `UiTaskLog`, backed by `@ai-design-system/stream` (SSE + AG-UI event adapter).
+- Modular 5-layer CSS architecture (`core`, `languages`, `effects`, `ai`, `studio` + `layered.css` for Tailwind CSS v4) and deterministic AI CLI (`npm run ui -- doctor|find|show|list|prompt|brief|install|sync`) driven by `registry/manifest.json`.

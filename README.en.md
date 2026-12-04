@@ -2,17 +2,17 @@
 
 A reusable component and design workshop for Vue and React (`@ai-design-system/*`), complete visual languages, layout patterns, motion, and a portable design skill for AI agents.
 
-[Live demo](https://margetrp-hub.github.io/AI-Design-System/) · [中文](README.md) · [Skill](skills/ai-design-system/SKILL.md) · [API registry](registry/manifest.json)
+[Live demo](https://margetrp-hub.github.io/AI-Design-System/) · [中文](README.md) · [Skill](skills/ai-design-system/SKILL.md) · [API registry](registry/manifest.json) · [Changelog](CHANGELOG.md)
 
 ![Original studio scene](docs/screenshots/studio.png)
 
-**210 Vue and 193 React production components (403 exports total)** share design tokens, modular CSS layers (`core / languages / effects / ai / studio`), visual theme & font-size slider picker (`UiAppearancePicker`), cross-platform bidirectional & auto-hide scrollbars (`scrollbars.css`), navbar micro-interactions (`trackDualSpringIndicator`, `UiPageHeader` sticky/frosted/collapsible/auto-hide/tinted, `UiExpandableSearch`, `UiFocusCards`), desktop frameless window drag regions, and mobile `100dvh`/safe-area/coarse-pointer touch ergonomics. `@ai-design-system/react` maintains parity while keeping `@radix-ui/react-slot` as its sole external runtime dependency.
+**222 Vue and 205 React production components (427 exports total)** share W3C DTCG design tokens (`@ai-design-system/tokens/dtcg.tokens.json`), modular CSS layers (`core / languages / effects / ai / studio`), visual theme & font-size slider picker (`UiAppearancePicker`), 12 WebGL2 optical/dithering shader & precision craft primitives (`UiLiquidGlassDock`, `UiDitherCanvas`, `UiProgressiveBlur`, `UiMorphPopover`, `UiSlotCounter`, `UiRotaryDial`, `UiTaglineReveal`, etc.), cross-platform bidirectional & auto-hide scrollbars (`scrollbars.css`), navbar micro-interactions (`trackDualSpringIndicator`, `UiPageHeader` sticky/frosted/collapsible/auto-hide/tinted, `UiExpandableSearch`, `UiFocusCards`), desktop frameless window drag regions, and mobile `100dvh`/safe-area/coarse-pointer touch ergonomics. `@ai-design-system/react` maintains parity while keeping `@radix-ui/react-slot` as its sole external runtime dependency.
 
 The Astryx-inspired direction adds flat inset surfaces, deliberate type and rounded actions. Original Vue controls include a localized number stepper, semantic metadata lists, and card/segmented variants of the existing radio group. [Try the controls](https://margetrp-hub.github.io/AI-Design-System/#forms). No Astryx code, branding or images are bundled; React shares the visual language and `UiRadioGroup` card/segment variants.
 
 ![Astryx-inspired controls](docs/screenshots/astryx.jpg)
 
-The [case library](https://margetrp-hub.github.io/AI-Design-System/#cases) contains 16 original interactive page interpretations inspired by brand design analyses. A real iframe viewport supports presets, custom dimensions, rotation and a grid overlay while preserving page state. Tutorial videos feed component details and skill guidance, rather than automatically becoming page cases.
+The [case library](https://margetrp-hub.github.io/AI-Design-System/#cases) contains **8 zero-duplication flagship page templates** (`apple`, `stripe`, `vercel`, `linear`, `astryx`, `kinetic`, `claude`, `ibm`) distilled from brand design analyses across 8 distinct visual languages. A real iframe viewport supports presets, custom dimensions, rotation and a grid overlay while preserving page state. Tutorial videos feed component details and skill guidance, rather than automatically becoming page cases.
 
 Search by task, interaction or component, open a direct case link, and return with filters and reading position intact. Preview and integration views retain drafts; copy Vue usage or an AI design brief from each detail. The overview and page cases lead into four collapsible navigation groups: general components, AI components, visual design, and motion/scenes. The current group opens automatically, and installation stays in the desktop footer. Mobile shares the same categories in a drawer. The [installation guide](https://margetrp-hub.github.io/AI-Design-System/#install) separates Vue and React APIs and supported capabilities. Button demos include Chinese, English and German labels in a narrow container.
 
@@ -33,7 +33,7 @@ npm run dev
 
 Requires Node.js 22.12+. Visit `http://127.0.0.1:4318`. Built with Vite, TypeScript, Vue and scoped CSS. No Tailwind requirement. Vue uses Reka UI primitives; React has its own typed interfaces and shares the visual foundations.
 
-Build tarballs into `dist/packs/` with `npm run pack:ui`, `npm run pack:react`, or `npm run pack:all`. Install the generated tokens, styles, effects, stream and framework `1.6.1` tarballs together (or use `npm run ui -- sync`), and import only the subpath/CSS layers you need (fonts are installed separately by the host on demand). Packages are not yet on the npm registry. [Integration](docs/integration.md) · [Releases](https://github.com/margetrp-hub/AI-Design-System/releases).
+Build tarballs into `dist/packs/` with `npm run pack:ui`, `npm run pack:react`, or `npm run pack:all`. Install the generated tokens, styles, effects, stream and framework `1.7.0` tarballs together (or use `npm run ui -- sync`), and import only the subpath/CSS layers you need (fonts are installed separately by the host on demand). Packages are not yet on the npm registry. [Integration](docs/integration.md) · [Releases](https://github.com/margetrp-hub/AI-Design-System/releases).
 
 ![Visual language composer](docs/screenshots/composer.png)
 
@@ -41,8 +41,9 @@ Copy `skills/ai-design-system` into your agent's skill directory and invoke `$ai
 
 ```sh
 npm run ui -- doctor
+npm run ui -- audit apps/catalog/src/cases --raw
 npm run ui -- list --framework react --layer core
-npm run ui -- find --framework vue scene
+npm run ui -- find --framework vue rotary
 npm run ui -- show --framework react UiDataTable
 ```
 

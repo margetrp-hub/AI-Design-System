@@ -1,5 +1,6 @@
 import { test, expect } from "@playwright/test";
 import reactPackage from "../packages/react/package.json" with { type: "json" };
+import { catalogCounts } from "../apps/catalog/src/catalog-meta";
 
 test("case discovery, preview state and copy recovery form one usable journey", async ({
   page,
@@ -24,12 +25,12 @@ test("case discovery, preview state and copy recovery form one usable journey", 
   await expect(page.getByRole("link", { name: /^体验案例/ })).toHaveCount(1);
   await search.fill("UiTextarea");
   await expect(page.getByRole("link", { name: /^体验案例/ })).toHaveCount(2);
-  await page.getByRole("button", { name: "AI 与数据 3", exact: true }).click();
+  await page.getByRole("button", { name: "AI 与数据 2", exact: true }).click();
   await page
-    .getByRole("link", { name: "体验案例 · 纸语 · 思考伙伴", exact: true })
+    .getByRole("link", { name: "体验案例 · 纸语 · Agent 思考伙伴", exact: true })
     .click();
   await expect(page).toHaveURL(/#cases\/claude\?/);
-  const preview = page.frameLocator('iframe[title="纸语 · 思考伙伴"]');
+  const preview = page.frameLocator('iframe[title="纸语 · Agent 思考伙伴"]');
   const draft = preview.getByRole("textbox", { name: "想和助手讨论什么" });
   await draft.fill("保留这个长中文草稿，切换尺寸和说明后继续编辑。");
   await page.getByRole("button", { name: "手机390", exact: true }).click();
@@ -60,15 +61,15 @@ test("case discovery, preview state and copy recovery form one usable journey", 
   await page.goBack();
   await expect(search).toHaveValue("UiTextarea");
   await expect(
-    page.getByRole("button", { name: "AI 与数据 3" }),
+    page.getByRole("button", { name: "AI 与数据 2" }),
   ).toHaveAttribute("aria-pressed", "true");
   await expect(
-    page.getByRole("link", { name: "体验案例 · 纸语 · 思考伙伴" }),
+    page.getByRole("link", { name: "体验案例 · 纸语 · Agent 思考伙伴" }),
   ).toBeFocused();
   await page.goForward();
   await page.reload();
   await expect(
-    page.getByRole("heading", { name: "纸语 · 思考伙伴", level: 1 }),
+    page.getByRole("heading", { name: "纸语 · Agent 思考伙伴", level: 1 }),
   ).toBeVisible();
 });
 
@@ -77,7 +78,7 @@ test("return restores list position; empty and missing entries have reachable re
 }) => {
   await page.goto("/#cases");
   const link = page.getByRole("link", {
-    name: "体验案例 · 同频 · 团队消息",
+    name: "体验案例 · 格构 · 算力与数据总控",
     exact: true,
   });
   await link.scrollIntoViewIfNeeded();
@@ -98,13 +99,13 @@ test("return restores list position; empty and missing entries have reachable re
     page.getByRole("heading", { name: "没有匹配的案例" }),
   ).toBeVisible();
   await page.getByRole("button", { name: "显示全部案例" }).click();
-  await expect(page.getByRole("link", { name: /^体验案例/ })).toHaveCount(16);
+  await expect(page.getByRole("link", { name: /^体验案例/ })).toHaveCount(8);
   await page.goto("/#cases/missing");
   await expect(
     page.getByRole("heading", { name: "没有找到这个案例" }),
   ).toBeVisible();
   await page.getByRole("link", { name: "返回案例库" }).click();
-  await expect(page.getByRole("link", { name: /^体验案例/ })).toHaveCount(16);
+  await expect(page.getByRole("link", { name: /^体验案例/ })).toHaveCount(8);
 });
 
 test("navigation retains orientation through collapse, history and short windows", async ({
@@ -168,7 +169,10 @@ test("mobile navigation dismisses and reaches the real React installation guide"
     .click();
   await expect(page.getByRole("dialog")).toHaveCount(0);
   await page
-    .getByRole("button", { name: "React 192 个组件", exact: true })
+    .getByRole("button", {
+      name: `React ${catalogCounts.react} 个组件`,
+      exact: true,
+    })
     .click();
   await expect(page.locator(".install-command")).toContainText(
     `ai-design-system-react-${reactPackage.version}.tgz`,

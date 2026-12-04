@@ -1,5 +1,24 @@
 # Verification
 
+## Release · 1.7.0 · Route C Craft Primitives, 8 Flagship Cases, Aesthetic Gate & Modern Repo Hygiene · 2026-12-05
+
+- **Batch 2 Shader & Precision Micro-Interaction Primitives (+12 exports -> 222 Vue + 205 React = 427 total)**:
+  1. `UiDitherCanvas`: WebGL2 Bayer 4×4/8×8 ordered dithering & halftone dot shader with pointer light field, automatic Canvas 2D fallback, offscreen pause, and `prefers-reduced-motion` static frame.
+  2. `UiProgressiveBlur`: Multi-layer exponential `backdrop-filter` + linear `mask-image` depth-of-field feather mask (`top` / `bottom`) with `prefers-reduced-transparency` solid fade fallback.
+  3. `UiMorphPopover`: Capsule trigger smoothly morphing (`cubic-bezier(0.22, 1, 0.36, 1)`) into a concentric-radius `role="dialog"` panel with `Escape` / outside-click dismissal and focus return.
+  4. `UiSlotCounter`: Independent decimal wheel columns (`0–9` vertical slide, `tabular-nums`, `aria-hidden` internal wheels + single accessible formatted readout).
+  5. `UiRotaryDial`: Optical damped instrument dial with luminous scale ring, pointer angle drag, arrow-key stepping, and full `role="slider"` (`aria-valuemin/max/now`) semantics.
+  6. `UiTaglineReveal`: Balanced mid-page spotlight word-by-word reveal (`0.28` -> `1.0` opacity via controlled `progress` or `IntersectionObserver` + `rAF` scroll tracking).
+- **8 Zero-Duplication Flagship Case Templates (`apps/catalog/src/cases/`)**: Distilled the previous 16 cases into 8 distinct visual-language flagship templates (`apple`, `stripe`, `vercel`, `linear`, `astryx`, `kinetic`, `claude`, `ibm` across `templates/{ProductCases,WorkspaceCases,ConsumerCases,AiDataCases}.vue`), preserving viewport iframe state, `claude` textarea draft retention, and `vercel` build-failure retry flow.
+- **Aesthetic Anti-Slop CLI, Bundle Budgets & Modern Design Repo Engineering**:
+  - Added `npm run ui -- audit [targetPath] [--raw]` (`exit 0` on clean, `exit 1` on AI-slop violations) and integrated raw + gzip **Bundle Size Budgets** into `npm run ui -- doctor`.
+  - Added W3C DTCG token generation (`packages/tokens/dtcg.tokens.json`), symmetric `packages/ui/README.md` & `packages/react` `main`/`types` fields, `CHANGELOG.md`, `.editorconfig`, `scripts/bump-version.mjs` (`--check`), and `.github/workflows/ci.yml`.
+- **Verification Results**:
+  - `node scripts/bump-version.mjs --check` → exit 0 (`state: "consistent"`, 6 workspace packages + 9 internal dependencies aligned at `1.7.0`);
+  - `npm run ui -- audit apps/catalog/src/cases` & `npm run ui -- audit apps/catalog/src/examples/CraftPrimitivesExamples.vue` → exit 0 (`state: "clean"`, `issueCount: 0`);
+  - `npm run ui -- doctor` → exit 0 (`components: 427`, `bundleBudgets.status: "ok"`);
+  - `npm run typecheck`, `npx vite build`, `node scripts/build-site-notices.mjs`, and `node scripts/build-registry.mjs --check` → exit 0 (0 errors, 0 chunk warnings).
+
 ## Release · 1.6.1 · Optics & Design-Skills Absorption · 2026-12-04
 
 - Absorbed landing-page conversion, Tailwind scale discipline, mandatory Tagline Reveal rules, and two-layer Figma variable governance (`Core Colors` + `Color System` Light/Dark aliases) from [elayadesign/ai-design-skills](https://github.com/elayadesign/ai-design-skills) (MIT) into [skills/ai-design-system/references/landing-and-figma.md](../skills/ai-design-system/references/landing-and-figma.md), [SKILL.md](../skills/ai-design-system/SKILL.md), and [interaction.md](../skills/ai-design-system/references/interaction.md).

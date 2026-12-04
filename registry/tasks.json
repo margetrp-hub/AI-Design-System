@@ -20,7 +20,7 @@
       "frameworks": ["vue"],
       "components": ["UiViewportFrame"],
       "example": "apps/catalog/src/CaseExamples.vue",
-      "note": "16 full design case studies live in apps/catalog as workshop showcases, not in the core package. UiViewportFrame loads a host-supplied trusted page URL while preserving internal state."
+      "note": "8 zero-duplication flagship design templates live in apps/catalog as workshop showcases, not in the core package. UiViewportFrame loads a host-supplied trusted page URL while preserving internal state."
     },
     {
       "id": "grouped-settings",
@@ -271,6 +271,20 @@
       ],
       "example": "apps/catalog/src/examples/OpticalExamples.vue",
       "note": "WebGL2 single-upload HiDPI capsule/spherical optical refraction lenses with RGB 1.12/1.00/0.88 dispersion and zero-GC Float32Array Canvas renderers."
+    },
+    {
+      "id": "shader-and-craft-primitives",
+      "frameworks": ["vue", "react"],
+      "components": [
+        "UiDitherCanvas",
+        "UiProgressiveBlur",
+        "UiMorphPopover",
+        "UiSlotCounter",
+        "UiRotaryDial",
+        "UiTaglineReveal"
+      ],
+      "example": "apps/catalog/src/examples/CraftPrimitivesExamples.vue",
+      "note": "WebGL2 Bayer/halftone dithering shader, exponential progressive depth-of-field blur, concentric morphing popover, decimal wheel slot counter, optical instrument rotary dial, and spotlight word-by-word tagline reveal."
     }
   ]
 }

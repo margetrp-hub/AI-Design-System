@@ -15,9 +15,9 @@ import * as ReactAi from "../packages/react/dist/ai-entry.js";
 import * as ReactEffects from "../packages/react/dist/effects-entry.js";
 import * as Effects from "../packages/effects/index.js";
 
-test("React subpath exports expose all 199 components without overlap errors", () => {
+test("React subpath exports expose all 205 components without overlap errors", () => {
   const names = Object.keys(ReactAll).filter((key) => /^Ui[A-Z]/.test(key));
-  assert.equal(names.length, 199, `Expected 199 Ui* exports, got ${names.length}: ${names.join(", ")}`);
+  assert.equal(names.length, 205, `Expected 205 Ui* exports, got ${names.length}: ${names.join(", ")}`);
   assert.ok("UiAppearancePicker" in ReactCore);
   assert.ok("UiExpandableSearch" in ReactCore);
   assert.ok("UiFocusCards" in ReactCore);
@@ -76,6 +76,12 @@ test("React subpath exports expose all 199 components without overlap errors", (
   assert.ok("UiOrbitalMagnifier" in ReactEffects);
   assert.ok("UiLiquidMorphButton" in ReactEffects);
   assert.ok("UiGyroResonator" in ReactEffects);
+  assert.ok("UiDitherCanvas" in ReactEffects);
+  assert.ok("UiProgressiveBlur" in ReactEffects);
+  assert.ok("UiMorphPopover" in ReactEffects);
+  assert.ok("UiSlotCounter" in ReactEffects);
+  assert.ok("UiRotaryDial" in ReactEffects);
+  assert.ok("UiTaglineReveal" in ReactEffects);
 });
 
 test("React SSR renders admin controls with matching .ui-* CSS classes and ARIA semantics", () => {
@@ -729,4 +735,61 @@ test("React optical & zero-GC components SSR render semantic stages safely", () 
   assert.match(html, /ui-liquid-morph-button/);
   assert.match(html, /role="button"/);
   assert.match(html, /ui-gyro-resonator/);
+});
+
+test("React craft batch-2 shader & tactile primitives SSR render semantic markup and ARIA attributes", () => {
+  const html = renderToStaticMarkup(
+    h(
+      "div",
+      null,
+      h(ReactEffects.UiDitherCanvas, {
+        mode: "halftone",
+        color: "#38bdf8",
+        label: "半色调光影画布",
+      }),
+      h(
+        ReactEffects.UiProgressiveBlur,
+        { direction: "bottom", blurPx: 20, height: 80, label: "景深渐进遮罩" },
+        h("p", null, "底层滚动内容"),
+      ),
+      h(
+        ReactEffects.UiMorphPopover,
+        { triggerLabel: "快捷筛选", defaultOpen: true, label: "筛选操作面板" },
+        h("div", null, "同心圆角内嵌内容"),
+      ),
+      h(ReactEffects.UiSlotCounter, {
+        value: 128450.5,
+        decimals: 1,
+        prefix: "$",
+        label: "月度营收",
+      }),
+      h(ReactEffects.UiRotaryDial, {
+        value: 72,
+        min: 0,
+        max: 100,
+        unit: "dB",
+        label: "增益阻尼旋钮",
+      }),
+      h(ReactEffects.UiTaglineReveal, {
+        text: "为精密光学与直觉交互而造",
+        progress: 0.5,
+      }),
+    ),
+  );
+
+  assert.match(html, /ui-dither-canvas/);
+  assert.match(html, /data-mode="halftone"/);
+  assert.match(html, /ui-progressive-blur/);
+  assert.match(html, /ui-progressive-blur-layer/);
+  assert.match(html, /ui-morph-popover/);
+  assert.match(html, /aria-expanded="true"/);
+  assert.match(html, /role="dialog"/);
+  assert.match(html, /ui-slot-counter/);
+  assert.match(html, /月度营收: \$128,450\.5/);
+  assert.match(html, /ui-rotary-dial/);
+  assert.match(html, /role="slider"/);
+  assert.match(html, /aria-valuenow="72"/);
+  assert.match(html, /72dB/);
+  assert.match(html, /ui-tagline-reveal/);
+  assert.match(html, /ui-tagline-word/);
 });

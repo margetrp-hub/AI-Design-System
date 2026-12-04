@@ -35,6 +35,21 @@ export {
   type UiGyroResonatorProps,
 } from "./optical.js";
 
+export {
+  UiDitherCanvas,
+  UiProgressiveBlur,
+  UiMorphPopover,
+  UiSlotCounter,
+  UiRotaryDial,
+  UiTaglineReveal,
+  type UiDitherCanvasProps,
+  type UiProgressiveBlurProps,
+  type UiMorphPopoverProps,
+  type UiSlotCounterProps,
+  type UiRotaryDialProps,
+  type UiTaglineRevealProps,
+} from "./craft.js";
+
 export type {
   OrbitNode,
   DockItem,
@@ -46,4 +61,6 @@ export type {
   OpticalDockItem,
   OpticalCommandItem,
   MorphButtonPhase,
+  DitherMode,
+  ProgressiveBlurDirection,
 } from "@ai-design-system/effects";

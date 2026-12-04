@@ -1,5 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { mkdtempSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
+import os from "node:os";
 import { spawnSync } from "node:child_process";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -47,14 +49,28 @@ test("ui prompt exits with code 3 when component is unavailable for target frame
   assert.ok(data.related.includes("vue:UiLayout"));
 });
 
-test("ui doctor reports 415 components and v1.6.1 keywords cover optical glass, appearance picker, navbar, focus cards, expandable search, media, and sync", () => {
+test("ui doctor reports 427 components, bundle size budgets, and v1.7.0 keywords cover optical glass, craft shaders, appearance picker, navbar, and sync", () => {
   const doc = runUi(["doctor"]);
   assert.equal(doc.status, 0, doc.stderr);
   const doctorData = JSON.parse(doc.stdout);
   assert.equal(doctorData.state, "ready");
-  assert.equal(doctorData.components, 415);
-  assert.equal(doctorData.packages.vue.version, "1.6.1");
-  assert.equal(doctorData.packages.react.version, "1.6.1");
+  assert.equal(doctorData.components, 427);
+  assert.equal(doctorData.packages.vue.version, "1.7.0");
+  assert.equal(doctorData.packages.react.version, "1.7.0");
+  assert.equal(doctorData.bundleBudgets.status, "ok");
+  assert.ok(Array.isArray(doctorData.bundleBudgets.items) && doctorData.bundleBudgets.items.length >= 9);
+
+  const dither = runUi(["find", "--framework", "react", "dither"]);
+  assert.equal(dither.status, 0, dither.stderr);
+  assert.ok(JSON.parse(dither.stdout).items.some((i) => i.id === "react:UiDitherCanvas"));
+
+  const rotary = runUi(["find", "--framework", "vue", "rotary"]);
+  assert.equal(rotary.status, 0, rotary.stderr);
+  assert.ok(JSON.parse(rotary.stdout).items.some((i) => i.id === "vue:UiRotaryDial"));
+
+  const tagline = runUi(["find", "--framework", "react", "tagline"]);
+  assert.equal(tagline.status, 0, tagline.stderr);
+  assert.ok(JSON.parse(tagline.stdout).items.some((i) => i.id === "react:UiTaglineReveal"));
 
   const appearance = runUi(["find", "--framework", "react", "appearance"]);
   assert.equal(appearance.status, 0, appearance.stderr);
@@ -137,7 +153,7 @@ test("ui doctor reports 415 components and v1.6.1 keywords cover optical glass, 
 
   const briefRaw = runUi(["brief", "--framework", "vue", "--page", "admin", "--design", "geist", "--raw"]);
   assert.equal(briefRaw.status, 0, briefRaw.stderr);
-  assert.match(briefRaw.stdout, /# DESIGN\.md · ADMIN 设计简报（vue · geist · v1\.6\.1）/);
+  assert.match(briefRaw.stdout, /# DESIGN\.md · ADMIN 设计简报（vue · geist · v1\.7\.0）/);
   assert.match(briefRaw.stdout, /Reference Lock/);
   assert.match(briefRaw.stdout, /Decision Ledger/);
 
@@ -145,11 +161,11 @@ test("ui doctor reports 415 components and v1.6.1 keywords cover optical glass, 
   assert.equal(installReact.status, 0, installReact.stderr);
   const reactInstallData = JSON.parse(installReact.stdout);
   assert.equal(reactInstallData.state, "matched");
-  assert.equal(reactInstallData.pnpmOverrides["@ai-design-system/react"], "file:vendor/ai-design-system-react-1.6.1.tgz");
-  assert.equal(reactInstallData.pnpmOverrides["@ai-design-system/tokens"], "file:vendor/ai-design-system-tokens-1.6.1.tgz");
-  assert.equal(reactInstallData.pnpmOverrides["@ai-design-system/styles"], "file:vendor/ai-design-system-styles-1.6.1.tgz");
-  assert.equal(reactInstallData.pnpmOverrides["@ai-design-system/effects"], "file:vendor/ai-design-system-effects-1.6.1.tgz");
-  assert.equal(reactInstallData.pnpmOverrides["@ai-design-system/stream"], "file:vendor/ai-design-system-stream-1.6.1.tgz");
+  assert.equal(reactInstallData.pnpmOverrides["@ai-design-system/react"], "file:vendor/ai-design-system-react-1.7.0.tgz");
+  assert.equal(reactInstallData.pnpmOverrides["@ai-design-system/tokens"], "file:vendor/ai-design-system-tokens-1.7.0.tgz");
+  assert.equal(reactInstallData.pnpmOverrides["@ai-design-system/styles"], "file:vendor/ai-design-system-styles-1.7.0.tgz");
+  assert.equal(reactInstallData.pnpmOverrides["@ai-design-system/effects"], "file:vendor/ai-design-system-effects-1.7.0.tgz");
+  assert.equal(reactInstallData.pnpmOverrides["@ai-design-system/stream"], "file:vendor/ai-design-system-stream-1.7.0.tgz");
   assert.equal(reactInstallData.styleImports.layered, "@ai-design-system/react/layered.css");
 
   const installVue = runUi(["install", "--framework", "vue", "--dir", "vendor", "--raw"]);
@@ -162,7 +178,7 @@ test("ui doctor reports 415 components and v1.6.1 keywords cover optical glass, 
   const syncTgzData = JSON.parse(syncTgz.stdout);
   assert.equal(syncTgzData.state, "dry-run");
   assert.equal(syncTgzData.mode, "tgz");
-  assert.equal(syncTgzData.version, "1.6.1");
+  assert.equal(syncTgzData.version, "1.7.0");
   assert.equal(syncTgzData.copied.length, 5);
 
   const syncCss = runUi(["sync", "--mode", "css", "--target", "./tmp-sync-css", "--dry-run"]);
@@ -170,7 +186,97 @@ test("ui doctor reports 415 components and v1.6.1 keywords cover optical glass, 
   const syncCssData = JSON.parse(syncCss.stdout);
   assert.equal(syncCssData.state, "dry-run");
   assert.equal(syncCssData.mode, "css");
-  assert.equal(syncCssData.version, "1.6.1");
+  assert.equal(syncCssData.version, "1.7.0");
   assert.ok(syncCssData.files.includes("ai.css"));
   assert.ok(syncCssData.files.includes("languages/astryx.css"));
+});
+
+test("ui audit exits 0 on clean files and exits 1 with structured issues on AI-slop violations", () => {
+  const tmpRoot = mkdtempSync(path.join(os.tmpdir(), "ohlao-ui-audit-"));
+  try {
+    const cleanDir = path.join(tmpRoot, "clean");
+    mkdirSync(cleanDir, { recursive: true });
+    writeFileSync(
+      path.join(cleanDir, "CleanCase.vue"),
+      [
+        "<script setup lang=\"ts\">",
+        "const onScroll = () => requestAnimationFrame(() => {});",
+        "window.addEventListener('scroll', onScroll, { passive: true });",
+        "</script>",
+        "<template><section class=\"hero\"><h2>Ship faster with precision</h2></section></template>",
+        "<style scoped>.hero { color: var(--ui-text); font-weight: 600; }</style>",
+      ].join("\n"),
+      "utf8",
+    );
+
+    const cleanRes = runUi(["audit", cleanDir]);
+    assert.equal(cleanRes.status, 0, cleanRes.stderr);
+    const cleanData = JSON.parse(cleanRes.stdout);
+    assert.equal(cleanData.state, "clean");
+    assert.equal(cleanData.scannedFiles, 1);
+    assert.equal(cleanData.issueCount, 0);
+    assert.deepEqual(cleanData.issues, []);
+
+    const cleanRaw = runUi(["audit", cleanDir, "--raw"]);
+    assert.equal(cleanRaw.status, 0, cleanRaw.stderr);
+    assert.match(cleanRaw.stdout, /# OHLao Craft UI 审美门禁报告（ui audit）/);
+    assert.match(cleanRaw.stdout, /状态：`clean`/);
+
+    const dirtyDir = path.join(tmpRoot, "dirty");
+    mkdirSync(dirtyDir, { recursive: true });
+    writeFileSync(
+      path.join(dirtyDir, "SlopSample.tsx"),
+      [
+        "export function SlopSample() {",
+        "  window.addEventListener('scroll', () => {});",
+        "  window.alert('saved');",
+        "  return (",
+        "    <div className=\"font-black\" style={{ background: '#6366f1', borderColor: '#8b5cf6' }}>",
+        "      Revolutionize your world class product with effortless AI",
+        "    </div>",
+        "  );",
+        "}",
+      ].join("\n"),
+      "utf8",
+    );
+    writeFileSync(
+      path.join(dirtyDir, "slop.css"),
+      ".hero-title { font-weight: 900; color: #8b5cf6; }\n",
+      "utf8",
+    );
+
+    const dirtyRes = runUi(["audit", dirtyDir]);
+    assert.equal(dirtyRes.status, 1, dirtyRes.stderr);
+    const dirtyData = JSON.parse(dirtyRes.stdout);
+    assert.equal(dirtyData.state, "warn");
+    assert.equal(dirtyData.scannedFiles, 2);
+    assert.ok(dirtyData.issueCount >= 6);
+    const hitRules = new Set(dirtyData.issues.map((i) => i.rule));
+    assert.ok(hitRules.has("hardcoded-indigo-violet"));
+    assert.ok(hitRules.has("banned-marketing-filler"));
+    assert.ok(hitRules.has("black-font-weight"));
+    assert.ok(hitRules.has("raw-window-alert"));
+    assert.ok(hitRules.has("unthrottled-scroll-listener"));
+
+    const dirtyRaw = runUi(["audit", dirtyDir, "--raw"]);
+    assert.equal(dirtyRaw.status, 1, dirtyRaw.stderr);
+    assert.match(dirtyRaw.stdout, /状态：`warn`/);
+    assert.match(dirtyRaw.stdout, /\[hardcoded-indigo-violet\]/);
+  } finally {
+    rmSync(tmpRoot, { recursive: true, force: true });
+  }
+});
+
+test("bump-version.mjs --check verifies root and all 6 workspace packages are aligned", () => {
+  const bumpScript = path.join(root, "scripts", "bump-version.mjs");
+  const res = spawnSync(process.execPath, [bumpScript, "--check"], {
+    cwd: root,
+    encoding: "utf8",
+  });
+  assert.equal(res.status, 0, res.stderr);
+  const data = JSON.parse(res.stdout);
+  assert.equal(data.state, "consistent");
+  assert.equal(data.version, "1.7.0");
+  assert.equal(data.packages.length, 6);
+  assert.ok(data.internalDependenciesChecked >= 9);
 });

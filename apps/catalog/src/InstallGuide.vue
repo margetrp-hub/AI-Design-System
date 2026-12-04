@@ -30,9 +30,9 @@ const install = computed(
 );
 const example = computed(() =>
   framework.value === "vue"
-    ? `<script setup lang="ts">\nimport { UiTheme, UiButton } from '@ai-design-system/ui/core'\nimport '@ai-design-system/ui/tokens.css'\nimport '@ai-design-system/ui/core.css'\nimport '@ai-design-system/ui/languages.css'\n/* 若宿主使用 Tailwind CSS v4，可替换为：import '@ai-design-system/ui/layered.css' */\n<` +
-      `/script>\n\n<template>\n  <UiTheme design="industrial" palette="jade" mode="light">\n    <UiButton variant="primary">开始创作</UiButton>\n  </UiTheme>\n</template>`
-    : `import { UiTheme, UiButton } from '@ai-design-system/react/core'\nimport '@ai-design-system/react/tokens.css'\nimport '@ai-design-system/react/core.css'\nimport '@ai-design-system/react/languages.css'\n/* 若宿主使用 Tailwind CSS v4，在 globals.css 用 @import '@ai-design-system/react/layered.css'; */\n\nexport default function App() {\n  return (\n    <UiTheme theme={{ design: 'industrial', palette: 'jade', mode: 'light' }}>\n      <UiButton variant="primary">开始创作</UiButton>\n    </UiTheme>\n  )\n}`,
+    ? `<script setup lang="ts">\nimport { UiTheme, UiButton } from '@ai-design-system/ui/core'\nimport '@ai-design-system/ui/tokens.css'\nimport '@ai-design-system/ui/core.css'\nimport '@ai-design-system/styles/languages/astryx.css'\n/* 若宿主使用 Tailwind CSS v4，可替换为：import '@ai-design-system/ui/layered.css' */\n<` +
+      `/script>\n\n<template>\n  <UiTheme design="astryx" palette="jade" mode="light">\n    <UiButton variant="primary">开始创作</UiButton>\n  </UiTheme>\n</template>`
+    : `import { UiTheme, UiButton } from '@ai-design-system/react/core'\nimport '@ai-design-system/react/tokens.css'\nimport '@ai-design-system/react/core.css'\nimport '@ai-design-system/styles/languages/astryx.css'\n/* 若宿主使用 Tailwind CSS v4，在 globals.css 用 @import '@ai-design-system/react/layered.css'; */\n\nexport default function App() {\n  return (\n    <UiTheme theme={{ design: 'astryx', palette: 'jade', mode: 'light' }}>\n      <UiButton variant="primary">开始创作</UiButton>\n    </UiTheme>\n  )\n}`,
 );
 const pnpmOverrides = computed(() => {
   const active = [
@@ -139,8 +139,9 @@ const pnpmOverrides = computed(() => {
           >获取最新设计 Skill ↗</a
         >
         <pre><code>npm run ui -- doctor
+npm run ui -- audit apps/catalog/src/cases --raw
 npm run ui -- install --framework {{ framework }}
-npm run ui -- find --framework {{ framework }} 日志</code></pre>
+npm run ui -- find --framework {{ framework }} 旋钮</code></pre>
         <a
           :href="repo + '/blob/main/docs/integration.md'"
           target="_blank"

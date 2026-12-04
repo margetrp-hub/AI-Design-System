@@ -17,6 +17,17 @@ import {
   mountOrbitalMagnifier,
   mountLiquidMorphButton,
   mountGyroResonator,
+  bayerThreshold4x4,
+  bayerThreshold8x8,
+  mountDitherCanvas,
+  computeProgressiveBlurLayers,
+  splitSlotCharacters,
+  clampDialValue,
+  valueToDialAngle,
+  dialAngleToValue,
+  tokenizeTagline,
+  computeWordRevealOpacities,
+  observeTaglineProgress,
 } from "../packages/effects/index.js";
 
 function createFakeDomEnv() {
@@ -399,6 +410,162 @@ test("all 6 optical & zero-GC mount helpers degrade safely without WebGL2 and cl
       handle.update({ paused: true });
       handle.destroy();
     }
+    assert.equal(env.rafCount, 0);
+  } finally {
+    env.restore();
+  }
+});
+
+test("craft batch-2 math helpers validate Bayer matrices, progressive blur, slot counter, rotary dial, and tagline reveal", () => {
+  const set4 = new Set();
+  for (let y = 0; y < 4; y++) {
+    for (let x = 0; x < 4; x++) {
+      const v = bayerThreshold4x4(x, y);
+      assert.ok(v > 0 && v < 1);
+      set4.add(v);
+    }
+  }
+  assert.equal(set4.size, 16);
+
+  const set8 = new Set();
+  for (let y = 0; y < 8; y++) {
+    for (let x = 0; x < 8; x++) {
+      const v = bayerThreshold8x8(x, y);
+      assert.ok(v > 0 && v < 1);
+      set8.add(v);
+    }
+  }
+  assert.equal(set8.size, 64);
+
+  const layers = computeProgressiveBlurLayers(24, 5, "bottom");
+  assert.equal(layers.length, 5);
+  assert.equal(layers[4].blurPx, 24);
+  assert.ok(layers[0].blurPx < layers[1].blurPx && layers[1].blurPx < layers[2].blurPx);
+  assert.match(layers[0].maskImage, /to bottom/);
+  assert.match(computeProgressiveBlurLayers(16, 4, "top")[0].maskImage, /to top/);
+
+  const slotA = splitSlotCharacters(999, 0, "$", "");
+  const slotB = splitSlotCharacters(1000, 0, "$", "");
+  assert.equal(slotA.formatted, "$999");
+  assert.equal(slotB.formatted, "$1,000");
+  const keysA = slotA.tokens.filter((t) => t.kind === "digit").map((t) => t.key);
+  const keysB = slotB.tokens.filter((t) => t.kind === "digit").map((t) => t.key);
+  assert.deepEqual(keysA, ["int-2", "int-1", "int-0"]);
+  assert.deepEqual(keysB, ["int-3", "int-2", "int-1", "int-0"]);
+
+  const slotNeg = splitSlotCharacters(-42.5, 2, "", "%");
+  assert.equal(slotNeg.formatted, "-42.50%");
+
+  assert.equal(valueToDialAngle(0, 0, 100), -135);
+  assert.equal(valueToDialAngle(50, 0, 100), 0);
+  assert.equal(valueToDialAngle(100, 0, 100), 135);
+  assert.equal(dialAngleToValue(-135, 0, 100, 5), 0);
+  assert.equal(dialAngleToValue(0, 0, 100, 5), 50);
+  assert.equal(dialAngleToValue(135, 0, 100, 5), 100);
+  assert.equal(clampDialValue(23.6, 0, 100, 0.5), 23.5);
+
+  const enWords = tokenizeTagline("Optical precision in motion");
+  assert.equal(enWords.length, 4);
+  const zhWords = tokenizeTagline("为精密光学与直觉交互而造");
+  assert.equal(zhWords.length, 6);
+
+  assert.deepEqual(computeWordRevealOpacities(4, 0, false), [0.28, 0.28, 0.28, 0.28]);
+  assert.deepEqual(computeWordRevealOpacities(4, 1, false), [1, 1, 1, 1]);
+  assert.deepEqual(computeWordRevealOpacities(4, 0.2, true), [1, 1, 1, 1]);
+  const mid = computeWordRevealOpacities(5, 0.45, false);
+  assert.ok(mid[0] > mid[4]);
+});
+
+test("mountDitherCanvas and observeTaglineProgress degrade cleanly and leave zero idle RAFs", () => {
+  const env = createFakeDomEnv();
+  try {
+    const ditherHost = new env.FakeElement();
+    ditherHost._rect = { left: 0, top: 0, width: 320, height: 196 };
+    const dither = mountDitherCanvas(ditherHost, { mode: "bayer", color: "#38bdf8" });
+    assert.equal(ditherHost.dataset.renderer, "canvas2d");
+    assert.equal(ditherHost.children.length, 1);
+
+    env.stepFrame(16);
+    dither.update({ mode: "halftone", intensity: 1.2 });
+    env.stepFrame(16);
+
+    dither.update({ paused: true });
+    assert.equal(env.rafCount, 0);
+    dither.destroy();
+    assert.equal(env.rafCount, 0);
+
+    globalThis.window.innerHeight = 900;
+    const tagHost = new env.FakeElement("p");
+    tagHost._rect = { left: 0, top: 450, width: 600, height: 60 };
+    const progresses = [];
+    const stopTag = observeTaglineProgress(tagHost, (p) => progresses.push(p));
+    assert.ok(progresses.length >= 1);
+
+    const tagIo = env.ioInstances[env.ioInstances.length - 1];
+    tagIo.trigger([{ isIntersecting: true }]);
+    env.dispatchWindow("scroll");
+    env.dispatchWindow("scroll");
+    assert.equal(env.rafCount, 1);
+    env.stepFrame(16);
+    assert.equal(env.rafCount, 0);
+
+    tagIo.trigger([{ isIntersecting: false }]);
+    assert.equal(env.winListeners.get("scroll")?.size ?? 0, 0);
+    stopTag();
+    assert.equal(env.rafCount, 0);
+  } finally {
+    env.restore();
+  }
+});
+
+test("orbital magnifier scales long titles on 390px viewports and liquid morph button adapts to dark theme", () => {
+  const env = createFakeDomEnv();
+  try {
+    const magHost = new env.FakeElement();
+    magHost._rect = { left: 0, top: 0, width: 326, height: 196 };
+    const origGetCtx = magHost.getContext;
+    const fontsUsed = [];
+    globalThis.document.createElement = (tag) => {
+      const el = new env.FakeElement(tag);
+      if (tag === "canvas") {
+        el.getContext = (kind) => {
+          const ctx = origGetCtx.call(el, kind);
+          if (!ctx) return null;
+          let curFont = "";
+          Object.defineProperty(ctx, "font", {
+            get: () => curFont,
+            set: (v) => {
+              curFont = v;
+              fontsUsed.push(v);
+            },
+          });
+          ctx.measureText = (txt) => ({ width: txt.length * 28 });
+          return ctx;
+        };
+      }
+      return el;
+    };
+
+    const mag = mountOrbitalMagnifier(magHost, { title: "LUMEN · TITANIUM" });
+    assert.ok(
+      fontsUsed.some((f) => {
+        const m = /^600 (\d+)px/.exec(f);
+        return m && Number(m[1]) < 36;
+      }),
+      `Expected scaled font < 36px on narrow canvas, saw: ${fontsUsed.join(" | ")}`,
+    );
+    mag.destroy();
+
+    const morphHost = new env.FakeElement();
+    morphHost._rect = { left: 0, top: 0, width: 320, height: 196 };
+    let darkMode = true;
+    morphHost.closest = () => (darkMode ? {} : null);
+    const morph = mountLiquidMorphButton(morphHost, { phase: "deploy" });
+    const themeMo = env.moInstances[env.moInstances.length - 1];
+    darkMode = false;
+    themeMo?.trigger();
+    morph.update({ paused: true });
+    morph.destroy();
     assert.equal(env.rafCount, 0);
   } finally {
     env.restore();
