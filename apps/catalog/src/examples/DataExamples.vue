@@ -8,6 +8,8 @@ import {
   UiButton,
   UiPagination,
   UiTable,
+  UiFocusCards,
+  UiFeatureCompareTable,
   useToast,
 } from "@ai-design-system/ui";
 import DemoCard from "../DemoCard.vue";
@@ -18,6 +20,7 @@ const paging = ref(1);
 const pagingSize = ref(10);
 const tableState = ref("ready");
 const tableQuery = ref("");
+const focusedCard = ref("design-system");
 
 const rows = Array.from({ length: 26 }, (_, i) => ({
   id: "WS-" + String(i + 1).padStart(3, "0"),
@@ -162,6 +165,73 @@ const columns = [
           <td>次</td>
         </tr>
       </UiTable>
+    </DemoCard>
+    <DemoCard
+      class="settings-demo-card"
+      title="v1.6.0 主次聚焦虚化卡片（移动端主卡置顶）"
+      names="UiFocusCards"
+      :code="`<UiFocusCards :items=&quot;cards&quot; @select=&quot;onSelect&quot; />`"
+    >
+      <div class="form-stack">
+        <UiFocusCards
+          :items="[
+            {
+              id: 'design-system',
+              eyebrow: 'PRIMARY · DESIGN TOKENS',
+              title: '6 套核心视觉语言与语义色分离',
+              summary: '桌面端呈一大两小非对称主次构图，悬停或聚焦一卡时其余卡片柔和虚化；移动端自动单列并将主卡置顶。',
+              actionLabel: '查看选中状态',
+              primary: true,
+            },
+            {
+              id: 'cross-framework',
+              eyebrow: 'PARITY',
+              title: 'Vue 210 + React 193 齐平',
+              summary: '共享同一套 CSS 分层与语义 Token。',
+              actionLabel: '选择此卡片',
+            },
+            {
+              id: 'cross-platform',
+              eyebrow: 'RUNTIME',
+              title: 'Web / 桌面壳 / 移动 H5',
+              summary: '内置安全区、双向滚动条与无边框拖拽。',
+              actionLabel: '选择此卡片',
+            },
+          ]"
+          @select="focusedCard = $event"
+        />
+        <p class="demo-result" role="status">
+          当前选中的聚焦卡片：<code>{{ focusedCard }}</code>
+        </p>
+      </div>
+    </DemoCard>
+    <DemoCard
+      class="settings-demo-card"
+      title="方案能力对比表（横向渐隐滑条）"
+      names="UiFeatureCompareTable"
+      :code="`<UiFeatureCompareTable :tier-names=&quot;['Core 层', '全量全端']&quot; :rows=&quot;rows&quot; />`"
+    >
+      <UiFeatureCompareTable
+        :tier-names="['Core 轻量', 'AI 套件', '全端/桌面']"
+        :rows="[
+          {
+            feature: '零 Tailwind 分层 CSS',
+            tiers: { 'Core 轻量': true, 'AI 套件': true, '全端/桌面': true },
+          },
+          {
+            feature: 'UiAppearancePicker 卡片',
+            tiers: { 'Core 轻量': true, 'AI 套件': true, '全端/桌面': true },
+          },
+          {
+            feature: 'AG-UI SSE 状态机',
+            tiers: { 'Core 轻量': false, 'AI 套件': true, '全端/桌面': true },
+          },
+          {
+            feature: '无边框拖拽与安全区',
+            tiers: { 'Core 轻量': '部分', 'AI 套件': true, '全端/桌面': true },
+          },
+        ]"
+      />
     </DemoCard>
   </div>
 </template>

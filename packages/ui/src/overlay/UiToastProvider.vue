@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { provide, ref } from "vue";
+import { computed, provide, ref } from "vue";
 import {
   ToastProvider,
   ToastRoot,
@@ -15,6 +15,7 @@ withDefaults(defineProps<{ duration?: number; label?: string }>(), {
   label: "通知",
 });
 const theme = useUiTheme();
+const attrs = computed(() => portalThemeProps(theme?.value, "ui-portal"));
 const items = ref<Array<ToastOptions & { id: string }>>([]);
 let sequence = 0;
 const api: ToastApi = {
@@ -39,7 +40,7 @@ defineExpose(api);
       :notify="api.notify"
       :dismiss="api.dismiss"
       :clear="api.clear" /><Teleport to="body"
-      ><div v-bind="portalThemeProps(theme, 'ui-portal')">
+      ><div v-bind="attrs">
         <ToastRoot
           v-for="item in items"
           :key="item.id"

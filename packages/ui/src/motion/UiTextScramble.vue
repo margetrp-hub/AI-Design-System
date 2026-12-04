@@ -15,12 +15,15 @@ function finish() {
 function run() {
   finish();
   if (reduced.value || document.hidden || props.duration <= 0) return;
-  const segments = Array.from(
-    new Intl.Segmenter(undefined, { granularity: "grapheme" }).segment(
-      props.text,
-    ),
-    (part) => part.segment,
-  );
+  const segments =
+    typeof Intl !== "undefined" && typeof Intl.Segmenter === "function"
+      ? Array.from(
+          new Intl.Segmenter(undefined, { granularity: "grapheme" }).segment(
+            props.text,
+          ),
+          (part) => part.segment,
+        )
+      : Array.from(props.text);
   const started = performance.now();
   const duration = Math.min(props.duration, 1600);
   const symbols = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";

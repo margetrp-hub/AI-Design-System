@@ -6,10 +6,12 @@ import {
   useRef,
   useState,
   type CSSProperties,
+  type KeyboardEvent as ReactKeyboardEvent,
   type ReactNode,
 } from "react";
 import { createPortal } from "react-dom";
 import { classes, useUiPortalThemeProps } from "./primitives.js";
+import { focusTriggerTarget } from "./overlays.js";
 
 export type AppearanceTab = "theme" | "style" | "typography";
 
@@ -90,6 +92,7 @@ export interface UiAppearancePickerProps {
   open?: boolean;
   defaultOpen?: boolean;
   inline?: boolean;
+  showReset?: boolean;
   trigger?: ReactNode;
   className?: string;
   onOpenChange?: (open: boolean) => void;
@@ -195,16 +198,28 @@ function computePopoverPosition(
   }
   const rect = anchor.getBoundingClientRect();
   const panelWidth = Math.min(376, window.innerWidth - 16);
-  const top = Math.min(window.innerHeight - 120, rect.bottom + 8);
+  const availableBelow = window.innerHeight - rect.bottom - 16;
+  const availableAbove = rect.top - 16;
+  const placeAbove = availableBelow < 280 && availableAbove > availableBelow;
+  const maxHeight = Math.max(220, Math.min(620, placeAbove ? availableAbove : availableBelow));
+  const top = placeAbove
+    ? Math.max(12, rect.top - Math.min(maxHeight, 520) - 8)
+    : Math.min(window.innerHeight - 120, Math.max(12, rect.bottom + 8));
   let left = rect.left;
   if (align === "end") {
     left = rect.right - panelWidth;
   } else if (align === "center") {
     left = rect.left + rect.width / 2 - panelWidth / 2;
   }
-  left = Math.max(8, Math.min(window.innerWidth - panelWidth - 8, left));
-  return { position: "fixed", top, left };
+  left = Math.max(12, Math.min(window.innerWidth - panelWidth - 12, left));
+  return { position: "fixed", top: Math.round(top), left: Math.round(left), maxHeight };
 }
+
+const TAB_ORDER: ReadonlyArray<{ id: AppearanceTab; label: string }> = [
+  { id: "theme", label: "主题" },
+  { id: "style", label: "风格" },
+  { id: "typography", label: "字体" },
+];
 
 export function UiAppearancePicker({
   mode = "light",
@@ -230,6 +245,7 @@ export function UiAppearancePicker({
   open,
   defaultOpen = false,
   inline = false,
+  showReset,
   trigger,
   className,
   onOpenChange,
@@ -242,26 +258,48 @@ export function UiAppearancePicker({
   onDensityChange,
   onReset,
 }: UiAppearancePickerProps) {
-  const titleId = useId();
+  const baseId = useId();
+  const titleId = `${baseId}-title`;
   const [internalOpen, setInternalOpen] = useState(defaultOpen);
   const [activeTab, setActiveTab] = useState<AppearanceTab>(defaultTab);
   const currentOpen = open !== undefined ? open : internalOpen;
   const anchorRef = useRef<HTMLSpanElement | null>(null);
   const panelRef = useRef<HTMLDivElement | null>(null);
+  const tabRefs = useRef<Partial<Record<AppearanceTab, HTMLButtonElement | null>>>({});
   const [posStyle, setPosStyle] = useState<CSSProperties>({ position: "fixed", top: 52, right: 12 });
   const portalProps = useUiPortalThemeProps();
 
-  const safeSize = Math.max(minFontSize, Math.min(maxFontSize, Math.round(fontSize)));
-  const rangeSpan = Math.max(1, maxFontSize - minFontSize);
-  const fillPercent = ((safeSize - minFontSize) / rangeSpan) * 100;
-  const tickCount = Math.max(2, Math.floor(rangeSpan / Math.max(1, fontSizeStep)) + 1);
+  useEffect(() => {
+    setActiveTab(defaultTab);
+  }, [defaultTab]);
+
+  const safeMin =
+    Number.isFinite(minFontSize) && Number.isFinite(maxFontSize)
+      ? Math.min(minFontSize, maxFontSize)
+      : 13;
+  const safeMax =
+    Number.isFinite(minFontSize) && Number.isFinite(maxFontSize)
+      ? Math.max(minFontSize, maxFontSize)
+      : 19;
+  const safeStep = Number.isFinite(fontSizeStep) && fontSizeStep > 0 ? fontSizeStep : 1;
+  const safeDefaultSize = Math.max(
+    safeMin,
+    Math.min(safeMax, Math.round(Number.isFinite(defaultFontSize) ? defaultFontSize : 16)),
+  );
+  const rawSize = Number.isFinite(fontSize) ? fontSize : safeDefaultSize;
+  const safeSize = Math.max(safeMin, Math.min(safeMax, Math.round(rawSize)));
+  const rangeSpan = Math.max(1, safeMax - safeMin);
+  const fillPercent = ((safeSize - safeMin) / rangeSpan) * 100;
+  const tickCount = Math.max(2, Math.floor(rangeSpan / safeStep) + 1);
   const activeFontFamily = fonts.find((item) => item.value === font)?.family ?? fonts[0]?.family;
   const sizeBadgeLabel = fontSizeTag(safeSize, fontSizeStops);
+  const shouldShowReset = showReset ?? Boolean(onReset);
 
   const setOpenState = useCallback(
-    (next: boolean) => {
+    (next: boolean, restoreFocus = false) => {
       if (open === undefined) setInternalOpen(next);
       onOpenChange?.(next);
+      if (!next && restoreFocus) focusTriggerTarget(anchorRef.current);
     },
     [open, onOpenChange],
   );
@@ -273,10 +311,16 @@ export function UiAppearancePicker({
   useEffect(() => {
     if (inline || !currentOpen || typeof document === "undefined") return;
     syncPosition();
+    const raf = requestAnimationFrame(() => {
+      const target =
+        panelRef.current?.querySelector<HTMLElement>('[role="tab"][aria-selected="true"]') ??
+        panelRef.current;
+      target?.focus();
+    });
     const onKeyDown = (event: globalThis.KeyboardEvent) => {
       if (event.key === "Escape") {
         event.preventDefault();
-        setOpenState(false);
+        setOpenState(false, true);
       }
     };
     const onPointerDown = (event: PointerEvent) => {
@@ -286,7 +330,7 @@ export function UiAppearancePicker({
         !anchorRef.current?.contains(target) &&
         !panelRef.current?.contains(target)
       ) {
-        setOpenState(false);
+        setOpenState(false, false);
       }
     };
     document.addEventListener("keydown", onKeyDown);
@@ -294,6 +338,7 @@ export function UiAppearancePicker({
     window.addEventListener("resize", syncPosition);
     window.addEventListener("scroll", syncPosition, true);
     return () => {
+      cancelAnimationFrame(raf);
       document.removeEventListener("keydown", onKeyDown);
       document.removeEventListener("pointerdown", onPointerDown);
       window.removeEventListener("resize", syncPosition);
@@ -301,8 +346,22 @@ export function UiAppearancePicker({
     };
   }, [inline, currentOpen, syncPosition, setOpenState]);
 
+  const handleTabKeyDown = (event: ReactKeyboardEvent<HTMLButtonElement>, index: number) => {
+    let targetIdx = -1;
+    if (event.key === "ArrowRight") targetIdx = (index + 1) % TAB_ORDER.length;
+    else if (event.key === "ArrowLeft") targetIdx = (index - 1 + TAB_ORDER.length) % TAB_ORDER.length;
+    else if (event.key === "Home") targetIdx = 0;
+    else if (event.key === "End") targetIdx = TAB_ORDER.length - 1;
+    if (targetIdx < 0) return;
+    event.preventDefault();
+    const nextTab = TAB_ORDER[targetIdx].id;
+    setActiveTab(nextTab);
+    requestAnimationFrame(() => tabRefs.current[nextTab]?.focus());
+  };
+
   const emitFontSize = (next: number) => {
-    const clamped = Math.max(minFontSize, Math.min(maxFontSize, next));
+    if (!Number.isFinite(next)) return;
+    const clamped = Math.max(safeMin, Math.min(safeMax, next));
     onFontSizeChange?.(clamped);
   };
 
@@ -314,11 +373,11 @@ export function UiAppearancePicker({
           <span className="ui-ap-size-pill">
             {safeSize}px · {sizeBadgeLabel}
           </span>
-          {!compact && safeSize !== defaultFontSize ? (
+          {!compact && safeSize !== safeDefaultSize ? (
             <button
               type="button"
               className="ui-ap-reset-btn"
-              onClick={() => emitFontSize(defaultFontSize)}
+              onClick={() => emitFontSize(safeDefaultSize)}
             >
               默认
             </button>
@@ -330,8 +389,8 @@ export function UiAppearancePicker({
           type="button"
           className="ui-ap-step-btn"
           aria-label="减小字号"
-          disabled={safeSize <= minFontSize}
-          onClick={() => emitFontSize(safeSize - fontSizeStep)}
+          disabled={safeSize <= safeMin}
+          onClick={() => emitFontSize(safeSize - safeStep)}
           style={{ fontSize: 11 }}
         >
           A-
@@ -350,9 +409,9 @@ export function UiAppearancePicker({
             className="ui-ap-range-input"
             aria-label="调整全站字体大小"
             aria-valuetext={`${safeSize}px (${sizeBadgeLabel})`}
-            min={minFontSize}
-            max={maxFontSize}
-            step={fontSizeStep}
+            min={safeMin}
+            max={safeMax}
+            step={safeStep}
             value={safeSize}
             onChange={(e) => emitFontSize(Number(e.target.value))}
           />
@@ -361,8 +420,8 @@ export function UiAppearancePicker({
           type="button"
           className="ui-ap-step-btn"
           aria-label="增大字号"
-          disabled={safeSize >= maxFontSize}
-          onClick={() => emitFontSize(safeSize + fontSizeStep)}
+          disabled={safeSize >= safeMax}
+          onClick={() => emitFontSize(safeSize + safeStep)}
           style={{ fontSize: 13 }}
         >
           A+
@@ -376,6 +435,7 @@ export function UiAppearancePicker({
               type="button"
               className="ui-ap-stop-btn"
               data-active={safeSize === stop.value ? "true" : undefined}
+              aria-pressed={safeSize === stop.value}
               onClick={() => emitFontSize(stop.value)}
             >
               {stop.label} {stop.value}
@@ -391,29 +451,32 @@ export function UiAppearancePicker({
       ref={panelRef}
       role={inline ? "region" : "dialog"}
       aria-labelledby={titleId}
+      tabIndex={inline ? undefined : -1}
       data-slot="appearance-picker"
       data-inline={inline ? "true" : undefined}
       className={classes("ui-ap-panel", className)}
+      style={!inline && posStyle.maxHeight ? { maxHeight: posStyle.maxHeight } : undefined}
     >
       <div className="ui-ap-head">
         <span id={titleId} className="ui-ap-title">
           {title}
         </span>
         <div className="ui-ap-tabs" role="tablist" aria-label="外观设置分组">
-          {(
-            [
-              { id: "theme", label: "主题" },
-              { id: "style", label: "风格" },
-              { id: "typography", label: "字体" },
-            ] as const
-          ).map((tab) => (
+          {TAB_ORDER.map((tab, tabIdx) => (
             <button
               key={tab.id}
+              id={`${baseId}-tab-${tab.id}`}
+              ref={(el) => {
+                tabRefs.current[tab.id] = el;
+              }}
               type="button"
               role="tab"
               aria-selected={activeTab === tab.id}
+              aria-controls={`${baseId}-panel-${tab.id}`}
+              tabIndex={activeTab === tab.id ? 0 : -1}
               className="ui-ap-tab"
               onClick={() => setActiveTab(tab.id)}
+              onKeyDown={(e) => handleTabKeyDown(e, tabIdx)}
             >
               {tab.label}
             </button>
@@ -421,7 +484,13 @@ export function UiAppearancePicker({
         </div>
       </div>
 
-      <div className="ui-ap-body">
+      <div
+        id={`${baseId}-panel-${activeTab}`}
+        role="tabpanel"
+        aria-labelledby={`${baseId}-tab-${activeTab}`}
+        tabIndex={0}
+        className="ui-ap-body"
+      >
         {activeTab === "theme" ? (
           <>
             <div className="ui-ap-section">
@@ -496,7 +565,10 @@ export function UiAppearancePicker({
                   <span className="ui-ap-section-label">精选主题</span>
                   <span className="ui-ap-section-meta">点击直切</span>
                 </div>
-                <div className="ui-ap-bundle-grid">
+                <div
+                  className="ui-ap-bundle-grid"
+                  data-cols={bundles.length === 4 || bundles.length <= 2 ? "2" : "3"}
+                >
                   {bundles.map((bundle) => {
                     const active =
                       design === bundle.design &&
@@ -737,8 +809,8 @@ export function UiAppearancePicker({
           {mode === "dark" ? "深色" : "浅色"} ·{" "}
           {designs.find((d) => d.value === design)?.label ?? design} · {safeSize}px
         </span>
-        {onReset ? (
-          <button type="button" className="ui-ap-reset-btn" onClick={onReset}>
+        {shouldShowReset ? (
+          <button type="button" className="ui-ap-reset-btn" onClick={() => onReset?.()}>
             恢复默认
           </button>
         ) : null}
@@ -757,7 +829,7 @@ export function UiAppearancePicker({
         className="ui-ap-anchor"
         onClick={(e) => {
           e.stopPropagation();
-          setOpenState(!currentOpen);
+          setOpenState(!currentOpen, currentOpen);
         }}
       >
         {trigger ?? (

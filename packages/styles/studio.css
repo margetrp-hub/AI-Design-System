@@ -348,13 +348,13 @@
   font-weight: 550;
 }
 .studio-person-label small {
-  font-size: 10px;
-  color: #68766a;
+  font-size: 11px;
+  color: #475449;
 }
 .studio-no-members {
   text-align: center;
   padding: 60px 0;
-  color: #627365;
+  color: #4b584d;
 }
 .ui-studio-workbench {
   border: 1px solid var(--ui-border);

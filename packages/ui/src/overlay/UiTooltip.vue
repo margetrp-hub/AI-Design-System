@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { computed } from "vue";
 import {
   TooltipProvider,
   TooltipRoot,
@@ -16,6 +17,7 @@ withDefaults(
   { side: "top", delay: 350 },
 );
 const theme = useUiTheme();
+const attrs = computed(() => portalThemeProps(theme?.value, "ui-tooltip"));
 </script>
 <template>
   <TooltipProvider :delay-duration="delay"
@@ -23,7 +25,7 @@ const theme = useUiTheme();
       ><TooltipTrigger as-child><slot /></TooltipTrigger
       ><TooltipPortal
         ><TooltipContent
-          v-bind="portalThemeProps(theme, 'ui-tooltip')"
+          v-bind="attrs"
           :side="side"
           :side-offset="7"
           :collision-padding="12"

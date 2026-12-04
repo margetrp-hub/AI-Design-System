@@ -30,7 +30,8 @@ import {
   useToast,
 } from "@ai-design-system/ui";
 import { ArrowRight, ArrowUpRight, MoreHorizontal } from "@lucide/vue";
-import manifest from "../../../../registry/manifest.json";
+import { catalogCounts } from "../catalog-meta";
+import CatalogSearchPanel from "./CatalogSearchPanel.vue";
 import {
   demoName,
   demoScope,
@@ -108,9 +109,9 @@ const kvEntries = ref([
   { id: "k2", key: "API_TOKEN", value: "demo-secret", masked: true },
 ]);
 const bulkSelected = ref(3);
-const vueCount = manifest.items.filter(
-  (item) => item.framework === "vue" && item.kind === "component",
-).length;
+const vueCount = catalogCounts.vue;
+const reactCount = catalogCounts.react;
+const totalCount = catalogCounts.total;
 </script>
 
 <template>
@@ -467,7 +468,7 @@ const vueCount = manifest.items.filter(
             <UiBadge>prefers-contrast: more</UiBadge>
             <UiBadge>WebKit corner 透明</UiBadge>
             <UiBadge>overscroll-behavior: contain</UiBadge>
-            <UiBadge>397 双端导出齐平</UiBadge>
+            <UiBadge>{{ totalCount }} 双端导出齐平</UiBadge>
           </div>
         </div>
         <div
@@ -478,18 +479,19 @@ const vueCount = manifest.items.filter(
         >
           <div style="min-width: 720px; display: grid; gap: 6px; font-size: 12px; color: var(--ui-muted)">
             <strong>双向精细滚动区（.ui-scroll-both · 上下左右均可独立滑动且锁定滑槽宽度）</strong>
-            <span>Row 01 · OHLao Craft UI v1.5.0 — Gateway / Workbench / Governance / Billing / Media / Shell 通用组件套件已就绪。</span>
+            <span>Row 01 · OHLao Craft UI v1.6.1 — Gateway / Workbench / Governance / Billing / Media / Shell 通用组件套件已就绪。</span>
             <span>Row 02 · 自动适配深浅色模式与系统高对比度，防止页面整体横向溢出，保持 320px 移动端视口稳态。</span>
             <span>Row 03 · Scrollbar corner transparent fallback & scroll-gutter: stable.</span>
           </div>
         </div>
         <UiBentoGrid
           :tiles="[
-            { id: 't1', title: '207 Vue 组件', summary: '覆盖核心工作台、MaaS 网关、数据平台与多模态收件箱', tag: 'CORE/AI' },
-            { id: 't2', title: '190 React 组件', summary: '零新增三方运行时依赖，全量 Typed Props 与 SSR 齐平', tag: 'PARITY' },
+            { id: 't1', title: `${vueCount} Vue 组件`, summary: '覆盖核心工作台、MaaS 网关、数据平台与多模态收件箱', tag: 'CORE/AI' },
+            { id: 't2', title: `${reactCount} React 组件`, summary: '零新增三方运行时依赖，全量 Typed Props 与 SSR 齐平', tag: 'PARITY' },
           ]"
         />
       </div>
     </UiPanel>
+    <CatalogSearchPanel @navigate="emit('navigate', $event)" />
   </div>
 </template>

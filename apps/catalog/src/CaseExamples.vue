@@ -10,12 +10,7 @@ import UiDesignCase from "./cases/DesignCase.vue";
 import { designCases } from "./cases/design-cases";
 import "./cases.css";
 import "./cases/design-cases.css";
-import manifest from "../../../registry/manifest.json";
-const vueSourceMap = Object.fromEntries(
-  manifest.items
-    .filter((item) => item.framework === "vue" && item.kind === "component")
-    .map((item) => [item.name, item.source]),
-);
+import { vueSourceMap } from "./catalog-sources";
 
 const categories = [
   "全部",

@@ -9,6 +9,11 @@ import {
   UiSeparator,
   UiBreadcrumbs,
   UiAccordion,
+  UiPageHeader,
+  UiExpandableSearch,
+  UiBadge,
+  UiSlider,
+  UiSelect,
 } from "@ai-design-system/ui";
 import { MoreHorizontal } from "@lucide/vue";
 import DemoCard from "../DemoCard.vue";
@@ -19,6 +24,16 @@ const tab = ref("all");
 const segment = ref("month");
 const expanded = ref(["sharing"]);
 const menuResult = ref("尚未执行操作");
+const headerFrosted = ref(true);
+const headerCollapsible = ref(true);
+const headerProgress = ref([0]);
+const headerTint = ref("#0f172a");
+const headerDrag = ref(false);
+const navSearchQuery = ref("");
+const navSearchSubmit = ref("");
+const elasticTabs = ref(true);
+const fadeTabs = ref(true);
+const longTab = ref("core");
 
 const accordionItems = [
   {
@@ -130,6 +145,117 @@ const accordionItems = [
       />
       <UiSeparator />
       <UiAccordion v-model="expanded" :items="accordionItems" />
+    </DemoCard>
+    <DemoCard
+      class="settings-demo-card"
+      title="v1.6.0 吸顶毛玻璃页头、滚动收缩与背景取色反色"
+      names="UiPageHeader"
+      :code="`<UiPageHeader\n  eyebrow=&quot;WORKSPACE / RUNTIME&quot;\n  title=&quot;全局服务与路由控制&quot;\n  description=&quot;支持毛玻璃 backdrop、滚动收缩与自适应反色对比&quot;\n  sticky\n  :frosted=&quot;${headerFrosted}&quot;\n  :collapsible=&quot;${headerCollapsible}&quot;\n  :collapse-progress=&quot;${(headerProgress[0] / 100).toFixed(2)}&quot;\n  ${headerTint ? `tint-color=&quot;${headerTint}&quot;\n  ` : ''}window-drag\n/>`"
+    >
+      <div class="form-stack">
+        <div class="page-header-controls">
+          <UiSwitch v-model="headerFrosted" label="24px 毛玻璃" />
+          <UiSwitch v-model="headerCollapsible" label="滚动收缩" />
+          <UiSwitch v-model="headerDrag" label="无边框窗口拖拽区" />
+          <UiSelect
+            v-model="headerTint"
+            label="背景取色反色"
+            :options="[
+              { value: '', label: '默认语义底' },
+              { value: '#0f172a', label: '深海蓝 (#0f172a · 自动白字)' },
+              { value: '#fef3c7', label: '暖沙金 (#fef3c7 · 自动深字)' },
+              { value: '#064e3b', label: '深翡翠 (#064e3b · 自动白字)' },
+            ]"
+          />
+        </div>
+        <UiSlider
+          v-if="headerCollapsible"
+          v-model="headerProgress"
+          label="模拟滚动收缩进度"
+          :min="0"
+          :max="100"
+          unit="%"
+        />
+        <div class="page-header-stage">
+          <UiPageHeader
+            eyebrow="OHLAO CRAFT · V1.6"
+            title="自适应反色与收缩页头"
+            description="根据背景亮度自动计算文字对比度，并随滚动平滑收敛高度。"
+            :frosted="headerFrosted"
+            :collapsible="headerCollapsible"
+            :collapse-progress="headerCollapsible ? (headerProgress[0] ?? 0) / 100 : undefined"
+            :tint-color="headerTint || undefined"
+            :window-drag="headerDrag"
+          >
+            <template #actions>
+              <UiBadge tone="info">contrast 自动校验</UiBadge>
+              <UiButton size="sm" variant="primary">发布变更</UiButton>
+            </template>
+          </UiPageHeader>
+        </div>
+      </div>
+    </DemoCard>
+    <DemoCard
+      title="v1.6.0 顶栏可展开搜索"
+      names="UiExpandableSearch"
+      :code="`<UiExpandableSearch\n  v-model=&quot;query&quot;\n  placeholder=&quot;输入组件或命令关键词...&quot;\n  @submit=&quot;onSearch&quot;\n/>`"
+    >
+      <div class="form-stack">
+        <div class="expandable-navbar-mock">
+          <strong>控制台顶栏</strong>
+          <div class="ui-actions">
+            <UiExpandableSearch
+              v-model="navSearchQuery"
+              label="顶栏示例搜索"
+              placeholder="输入关键词按 Enter..."
+              @submit="navSearchSubmit = $event"
+            />
+            <UiButton size="sm" variant="secondary">新建</UiButton>
+          </div>
+        </div>
+        <p class="demo-result" role="status">
+          {{
+            navSearchSubmit
+              ? `已提交顶栏搜索：${navSearchSubmit}`
+              : navSearchQuery
+                ? `实时输入：${navSearchQuery}（Escape 收起）`
+                : "常态仅占 1 个图标位，点击 0.3s 展开输入框。"
+          }}
+        </p>
+      </div>
+    </DemoCard>
+    <DemoCard
+      title="v1.6.0 双弹簧弹性下划线与边缘渐隐"
+      names="UiTabs (elastic · edgeFade)"
+      :code="`<UiTabs\n  v-model=&quot;tab&quot;\n  label=&quot;产品工作域&quot;\n  :items=&quot;items&quot;\n  :elastic=&quot;${elasticTabs}&quot;\n  :edge-fade=&quot;${fadeTabs}&quot;\n/>`"
+    >
+      <div class="form-stack">
+        <div class="ui-actions">
+          <UiSwitch v-model="elasticTabs" label="双弹簧弹性指示器" />
+          <UiSwitch v-model="fadeTabs" label="横向边缘渐隐" />
+        </div>
+        <UiTabs
+          v-model="longTab"
+          label="产品工作域"
+          :elastic="elasticTabs"
+          :edge-fade="fadeTabs"
+          :items="[
+            { value: 'core', label: '基础原语' },
+            { value: 'maas', label: 'MaaS 网关' },
+            { value: 'agent', label: '多智能体编排' },
+            { value: 'governance', label: '权限与审计' },
+            { value: 'billing', label: '计费对账' },
+            { value: 'ops', label: '监控产线' },
+            { value: 'media', label: '媒体收件箱' },
+          ]"
+        >
+          <template #default="{ value }">
+            <p class="muted small">
+              当前激活域：{{ value }} · 窄屏横向滚动自动呈现边缘渐隐并保持指示线跟随。
+            </p>
+          </template>
+        </UiTabs>
+      </div>
     </DemoCard>
   </div>
 </template>

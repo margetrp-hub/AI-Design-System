@@ -509,7 +509,9 @@
   }
   .ui-glow-border:before,
   .ui-backdrop:before,
-  .ui-backdrop:after {
+  .ui-backdrop:after,
+  .ui-orbit-track,
+  .ui-orbit-satellite > span {
     animation: none !important;
   }
 }

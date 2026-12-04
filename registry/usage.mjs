@@ -919,6 +919,10 @@ export const limits = {
     UiChartCard: ["只负责图表外框与异步/空/错误态，具体坐标轴曲线交由宿主 Chart 库绘制（可搭配 getChartPalette）。"],
     UiKeyValueEditor: ["提供前端重名提示与掩码切换，不做真实加密存储。"],
     UiBulkActionBar: ["仅当 selectedCount > 0 时渲染，实际批量变更请求与失败回滚归宿主。"],
+    UiAppearancePicker: ["仅收集用户选择的主题、视觉语言、配色、字体、密度与字号事件；持久化保存与 CSS 变量/UiTheme 应用由宿主负责。"],
+    UiPageHeader: ["sticky/autoHide/collapsible 依赖滚动容器环境；windowDrag 需在内部按钮/输入框上添加 .ui-window-no-drag 免除拖拽。"],
+    UiExpandableSearch: ["仅负责收起/展开交互、清空与提交事件；实际搜索请求与防抖由宿主执行。"],
+    UiFocusCards: ["桌面端默认首卡或 primary 项跨主位展示，悬停/聚焦对其余卡施加柔和虚化；移动端统一单列主卡置顶。"],
   },
   react: {
     UiTheme: [
@@ -982,6 +986,10 @@ export const limits = {
     UiTagsInput: ["原生键盘 Enter/逗号/粘贴录入与 Backspace 退格删除，带去重与 max 上限检查。"],
     UiFilePicker: ["浏览器本地 File 批检验（类型/体积/数量），失败批次保留先前选择且不自动上传。"],
     UiAsyncState: ["受控展示 idle/pending/refreshing/success/error/cancelled，异步取消与重试完全归宿主。"],
+    UiAppearancePicker: ["支持 inline 与 UiPopover 触发模式及 13–19px 连续字号滑块；实际主题应用与 localStorage 持久化归宿主。"],
+    UiPageHeader: ["通过 tintColor 自动计算前景色对比度；windowDrag 需为内部可交互元素保留 .ui-window-no-drag。"],
+    UiExpandableSearch: ["受控/非受控展开态与 onSubmit 回调；Escape 收起并将焦点归还触发按钮。"],
+    UiFocusCards: ["支持桌面端主次非对称虚化与移动端单列主卡置顶，不接管路由跳转。"],
   },
 };
 

@@ -104,9 +104,9 @@
   "inputs": {
     "apps/catalog/src/AdditionalExamples.vue": "8b8cbfd47d0ff03532df5dca794112f22e792666930c2a1116dc5d70866f26f7",
     "apps/catalog/src/AiExamples.vue": "49bdb488af5865ae8a959a1a10af0f55b90fcc2afc9268bef5c417980d00070d",
-    "apps/catalog/src/App.vue": "899829754762f79e4fdf6a167016910bab9499ef614d48ca64319067bd92754c",
+    "apps/catalog/src/App.vue": "223ade6b0eaa9fcc1c0a09c0eccd4025a30dfdd19c1356c1cdf61a59a97d0183",
     "apps/catalog/src/AssetExamples.vue": "f958f7ea024e2599b2daf08e60cefc8a4897a349ec812b3526c15ec9af5c3d23",
-    "apps/catalog/src/CaseExamples.vue": "2cc6222a05fbb17d71c01aa601810a75754ea773e35936acfcbe06304a23f2c9",
+    "apps/catalog/src/CaseExamples.vue": "d4ed12fdec4927d99c1a0e950d2d1acf7925e4f8cb1798d5bf2657c2e2b02238",
     "apps/catalog/src/CasePage.vue": "8c41cae06df85a1ee2125a8945e7bb29dc139b77a59ad0e7db183e1e0aa4e40c",
     "apps/catalog/src/CatalogNavigation.vue": "256eea0b65a6b4e4f185b61a861525565332a074c6a2ffca6ca2caf46cf31fd6",
     "apps/catalog/src/ChoiceExamples.vue": "210d1a4cf2e8c9d18532be368e42b607011f9c265590a86025536b96f5518387",
@@ -115,34 +115,39 @@
     "apps/catalog/src/DemoCard.vue": "7744557862f572eec3e5b07751a2188937240027505218e9781efec6fac01faa",
     "apps/catalog/src/DesignComposer.vue": "0276cc1e5303db6ae17d901760923bd3d14df14f4080d88ca67cedf2d2f5382f",
     "apps/catalog/src/GlassExamples.vue": "aa67a86974b7bbc6d3a96b178d124a7f061f546acd2b3334805e93809d3ef8d8",
-    "apps/catalog/src/InstallGuide.vue": "122cefa120a2936cb73d3e88999355297524bb68e49aabfdc7ec2b3bd9034f53",
+    "apps/catalog/src/InstallGuide.vue": "f049f201bdc2bbd6e3b5b0794c7e76cd6bdeee3d057fb4cad04e9979c6cabaf7",
     "apps/catalog/src/LanguagePicker.vue": "e61d1767ca4b5bb33fe3baac4c8c11127797c6dae7a249b00f0f9bb7fafe0461",
     "apps/catalog/src/MotionExamples.vue": "be35487e7c303120299ceca6b093f1b667f0ac16230e40cf7204d9177e317b8a",
     "apps/catalog/src/PatternPreview.vue": "a6abc8bfbb52e1e442ce28c68eb2ed5e653575eb976a18df6c2ec35cd2f1b214",
     "apps/catalog/src/SettingsExamples.vue": "55e26b2171980684c2c0b0d87bb2cd1be1ba26edf831d6659341ad5e16fb1c36",
     "apps/catalog/src/StudioExamples.vue": "f7416228ef8e0986f0fa3fb0195bce23d874439c7e885d2b34492163385cebe8",
     "apps/catalog/src/TaskLogExamples.vue": "2d4d00e6d0095ed0073d6575d26def49cb43a0c27d181d6bfa0c9cc36eb3180b",
-    "apps/catalog/src/assets.css": "542ff925ffcb92a6b56bdb701d5ec761934000da5add227f25bf087eccdadedf",
+    "apps/catalog/src/assets.css": "9e643bb7510cae147875fc4cc781a760ae6f2e87acb5bb8297d6bc65a8f09418",
     "apps/catalog/src/cases.css": "46101d5200991567eac0efb2bf2de4c4c65c597fb435a12b2f79bcbaf9e3a7e7",
     "apps/catalog/src/cases/DesignCase.vue": "d66952de9f0f326767c17c8f7dce1bc4474a1a6e712b7cf5de634471ca1c1500",
     "apps/catalog/src/cases/design-cases.css": "d46c2794d5863f1ea629dbea5218a2a80315dfdd6ff689435fce5d09299f5571",
     "apps/catalog/src/cases/design-cases.ts": "0399671b4ee7c0a9b8b993aa3b65e29c2945b328e2464ac534d1225b426fcd67",
-    "apps/catalog/src/composer.css": "656d13ca68f2aa86a79f2e701dd79d8511c81234806b0db87d8915691340ebce",
+    "apps/catalog/src/catalog-index.json": "6a1a9bd6063905fb7dcd9b317000c77fdd1d1ba54b2539a6cb24e09ea5580841",
+    "apps/catalog/src/catalog-meta.ts": "e8e1e6b998ebecd6509ca20649ea86289098bd35e702000ac5fa3e5ed7fbf568",
+    "apps/catalog/src/catalog-sources.ts": "717b29e43240fb7caf56495c91535380fe2c8d4a553e7e314c485b9a95062663",
+    "apps/catalog/src/composer.css": "ae3db55ca35b720c12e196f916f23d2bd25da90c14c43a6b898d3c7e77209b02",
     "apps/catalog/src/data.ts": "c8a778f1aeb4551652dd46f483f76240ec74f2c50e714914cb3f034bf437c3cc",
-    "apps/catalog/src/examples/DataExamples.vue": "f254d2236b4cac153f0c276d2789eb9b271b8577ba2366ee853058e801e6cdc5",
-    "apps/catalog/src/examples/FeedbackExamples.vue": "ff2aac909544101d8bf69389dda1eb184084c42b12ed3aa59682b3dcbcc4452c",
+    "apps/catalog/src/examples/AppearanceExamples.vue": "d7898b534830a464ec39948be9ee71d659aa622d176dd9893428e30a954542d7",
+    "apps/catalog/src/examples/CatalogSearchPanel.vue": "5eaad179ddd86a4193dc26d247f4472df24aaa6a5679b4da88538dd4122b7639",
+    "apps/catalog/src/examples/DataExamples.vue": "ce2d75b501a7cdcf0ecd4474ce539323d870c70c6851eff240ddf4c5cd531407",
+    "apps/catalog/src/examples/FeedbackExamples.vue": "9db13a65933b5f956de44c842fcec539a3827a76433cfa720a56dbaa1c99f311",
     "apps/catalog/src/examples/FormsExamples.vue": "26c4a6a5868e6799fdade38870f09ff8aeb93a1b619cbcdd1a2ce40847c9d06a",
-    "apps/catalog/src/examples/NavigationExamples.vue": "65a3982bd1c1221b2e4acfe7a7ba156615db8300425a1f8519d2ed265ce91144",
+    "apps/catalog/src/examples/NavigationExamples.vue": "aa87c6757e781c659a467fea2187c9b9a797f8235b48eb5c37d4828b23506005",
     "apps/catalog/src/examples/OverlaysExamples.vue": "e5556303aea1b1e77140a3f895d0a31012c1e705fdcbf5248558269e0e1e6765",
-    "apps/catalog/src/examples/OverviewExamples.vue": "fbda1f9893bd63c3bba1418e34668eac96614d9939424913740077d9da639bd9",
+    "apps/catalog/src/examples/OverviewExamples.vue": "6b2d10a83d554bd175556b94cf48457206da95aeb90153ca2660c04d087fd8a6",
     "apps/catalog/src/examples/demo-state.ts": "225f227c89aafb67d3729ea28452bd5f697510719af219e27c02ef5bfe6d0fc3",
     "apps/catalog/src/fonts.css": "0dd1e41656a735a58f5e21d8af0b77109a08e899834e823465cb447b5c4d59e0",
-    "apps/catalog/src/library.css": "ac0b28300df27d46c881dd8443463f56bb39f82a335a1083cc45306ab705dc0e",
-    "apps/catalog/src/library.ts": "9b68be5f004d540ab3ffa9c7eb27a785d0d5099e573ac88e8f5d3d01d612da4d",
+    "apps/catalog/src/library.css": "d0066c20995153c3025ec8060e7bcc83646733cddc6735f92060095cf7ffb9ba",
+    "apps/catalog/src/library.ts": "2ac3dd60372d226e6173e1a1cc9abdb542f13a8818dec7724bc091ab190dfcf5",
     "apps/catalog/src/main.ts": "bcc3bdf01697dd27c3edb4bd8165d253a8fa916013531773a7a5257a55cc6f19",
     "apps/catalog/src/platforms.ts": "2fbaf434c43f7910b29352b9e0a0777316a3b282d4b4fa84874ccdd4630eda19",
     "apps/catalog/src/settings.css": "3ac85bd69abe1460b96e464efaeb35fbde78f794a2f6187c41c1c77318421484",
-    "apps/catalog/src/studio.css": "d6e44d4506ca6360b95662ce1671689ed8259574dbea5e38db0e772f04fd415f",
+    "apps/catalog/src/studio.css": "f0725e3b77b4b311fdfb85304106443c28120783e3d6b259b3330c0625850a3d",
     "examples/README.md": "e2d315a33b73dfdf3bc256ca34c482fdaed0a7a3d3185c4c7bccb3174e38dda3",
     "examples/react/App.tsx": "4914126a19ab15eda8f34f49b1b2b8d95a81c303bddd7fcb2fa758cf7a9dad74",
     "examples/react/TaskExample.tsx": "3dc85d4e0397404cec7c3cb54305ff72f4ac9ea4d909311d1073098da68e3308",
@@ -158,7 +163,7 @@
     "examples/vue/main.ts": "59d4afd7e1fa41b509cd7893f2ac8c39a9b00fc293b733be74a83d9c1673470d",
     "packages/effects/README.md": "be8ecc93b538a9af421ca3bbcb49ff64c7a09dfd1b7051e3c24d6a5c25c6e2f3",
     "packages/effects/index.d.ts": "aa9e70b8966d565f812dfe32e68c323f1c7efdcf3b20047fb52a3ef8d9206ba1",
-    "packages/effects/index.js": "96e48f04d8fdefe7dd9e9a637a0e8f992fec8829e4cdec2183a346c9ebf77bc0",
+    "packages/effects/index.js": "20f37736c547816e13e82915b94d70e0592bd3456a15637071edb082c8b19fe9",
     "packages/effects/package.json": "f71455f6673bbeee9eee897111272703b5c9b156a1af8ae1ae106e74d3af83f1",
     "packages/effects/particle-shapes.js": "349d26541b2dbd0c6aa37581b556f6a3f5c5fc6a58fe158e4af994a8c6f8e3ae",
     "packages/effects/shaders.js": "dea7e15751886c2cc14399d6816b9f748035e4cb7cd404ed748fac66ac5e8a66",
@@ -177,7 +182,7 @@
     "packages/react/src/ai/multi-agent.tsx": "9806a38aa199791998ea0e884c804237e09adc039036e1e11bae1448e1a0f80f",
     "packages/react/src/ai/multimodal.tsx": "cca0e3aa69c4c17aa029cf34a85880905decaec55d06ee6fa9f3aa5369b1160d",
     "packages/react/src/ai/orchestration.tsx": "691e7b13bcee75d4399b93bc48742a104f7d4d09c26e8afd3c32346e8cfb1336",
-    "packages/react/src/appearance-picker.tsx": "b533bf2d6c7b5c3c8599efef6956a863aba4348bfd7434cd35ca15a44a85aaca",
+    "packages/react/src/appearance-picker.tsx": "761ab815076affe4a52422ace543d7fc9f38700d5ad231029f6b29ff9932cf11",
     "packages/react/src/billing-extra.tsx": "4f111919c2d8a853143089f704b9fb4262a0cc0d4d8b130e367231a5a8051255",
     "packages/react/src/billing.tsx": "51b628c6240dffab3870b03943bb0ad073f616d3c572a2688215d1d61e1339f1",
     "packages/react/src/business.tsx": "0742797d3de7dd1e6bf7eab88f5caa3d413ddd0a412847527e18b03babaa97d3",
@@ -196,14 +201,14 @@
     "packages/react/src/marketing.tsx": "2dd6c3b7a9e6073267f5609f20bdbd4e69e7a8397a309ed98fdc9ac406bd16a5",
     "packages/react/src/media-inbox.tsx": "f2c6542c106e75c1fc931a43e854aed2e8a59079a30f16de16d862ed02d36228",
     "packages/react/src/media.tsx": "4863c0255e5670f1a30e5f126e654bfe625ee5f1ae3f408f85386e22ca805214",
-    "packages/react/src/navigation.tsx": "edd7797cabef2be0cc461892a70f40e90f4e26499f444c78882c8170447ab4a9",
+    "packages/react/src/navigation.tsx": "63973bdd997403b5a44af9242fc97c63b7bbeecced633a4fe976d6ab46361c1e",
     "packages/react/src/ops-monitoring.tsx": "1878b6b9d5132f3e3a58779e0ef58d07eb1106e8953e27d70a3242714bfa7f22",
     "packages/react/src/ops.tsx": "0cd311d3f8bfbbca7d3085c5f1483a2589d1dd11c27f3fa8717449831dede182",
-    "packages/react/src/overlays.tsx": "38a059f5fb63e40814939d3ef0ff5a3f417eaecd9998ab946a11ceaa5bd6543e",
+    "packages/react/src/overlays.tsx": "6808f99cf308e95f66fd03c824f2541c4e9e8af3b9675abb76b22b770fef19a9",
     "packages/react/src/platform-screen.tsx": "240da36fccdf1ddfce682d084afd54b0ade9620a50c967752ae07c5e0a393514",
     "packages/react/src/platform.tsx": "5907b375fb0e4b95d9549ae9c690e18d3993912a8438248b51e4f00ed3c0dd81",
     "packages/react/src/primitives.tsx": "313c6bbe5595c70855afd55b3a8653785418d56d1c5f6950f27b401c88fbdac3",
-    "packages/react/src/shell.tsx": "6c01a01a01dc10f4d7d5cc4d4a56b955cb04610acadcdadd19647777ab40379b",
+    "packages/react/src/shell.tsx": "41c809cce21ec9fd0adb272ef7308a0bd7bb40607e718605395bcd9ef11e97c3",
     "packages/react/src/showcase.tsx": "918e2872e9378f182ab2136bde6deb6d04f5e8d75dd1c320f2494be9b68b6d19",
     "packages/react/src/table-model.ts": "7279f834b7fbcf5318f3476329d41ac4454e2151064ce1bae8385727eed8ba22",
     "packages/react/src/task-log.tsx": "2c0f68713f123df0ed7e2f809f2127f7e807611e22a67e56cfb2e8c654872a96",
@@ -222,8 +227,8 @@
     "packages/styles/THIRD_PARTY_NOTICES.md": "bc080ca893235a93880b98d8b927431b307bc927ae0eeaaf9b1a7a77187439c0",
     "packages/styles/ai.css": "d780e955819fe4b89846fd426df7dde0d010748002852491c50f3cb7cadf9564",
     "packages/styles/components.css": "a9229c0f138535580a449060f03ede451684ca972342d5f867e5fbedec3d19a9",
-    "packages/styles/core.css": "da5c12510caa8d064e65e9e322deb438d0d15b183023c0287104c325c651190d",
-    "packages/styles/effects.css": "7a78b706ab073364ac99ad89c39144d35312999a92877c2d32aaf7aa544b7ecd",
+    "packages/styles/core.css": "09ccff5e1e77d23226614179bf05b4739470780ee93cd50a594e6bac6ab99b70",
+    "packages/styles/effects.css": "26e29647f0393d2f9622b131df480653db4d8e5945f2285780e260d8cabf1f88",
     "packages/styles/languages.css": "f4c0001d2fec137333d4fd30744ff88efaea9143c07452421a39d7d18e0b4e33",
     "packages/styles/languages/astryx.css": "8a6b838215094e9ab9b03762c85912b56d582d27078680732f4d4b26bc818919",
     "packages/styles/languages/atelier.css": "d1b4d86394382bbcd5345d602675535ee43f1e8bb81fd3a6d70fa9bf9cbcb7fd",
@@ -236,19 +241,19 @@
     "packages/styles/src/advanced-inputs.css": "c97513ef64d43468dad0bb79bd5e95805d4cf1d1cbc482dd7a2cd24b44da5868",
     "packages/styles/src/agent.css": "54047d14c50b7e62abc3eedd99bd5b972acd2b3ce92a2ebdd5aa2bc9ad80ba34",
     "packages/styles/src/ai-base.css": "cc627387a635b29ecf3b31956a76b02dcc127df8de7d2d696bbb7bb5e42a0864",
-    "packages/styles/src/appearance-picker.css": "cb3f58613112e2338d10d7c73a0ea154053ec06fc6ba26d4fc6daced1fe5e7d1",
+    "packages/styles/src/appearance-picker.css": "02341baa6d1737a7863df448f1223aaf7d6138a82b3acdf989bc94a6f207cca7",
     "packages/styles/src/billing.css": "3af37ca80a7058ce27e5316e30b48782510688b6bde73ab937baa4d0e8d7479b",
     "packages/styles/src/business.css": "89074fafd6ea8711ec1260625428ba055a82cde06a62ff44d538ff3f494c962e",
-    "packages/styles/src/core-base.css": "17e2546f830950dfc9f32761edd13529bd3afbab3df75eb93168dca0057460d7",
+    "packages/styles/src/core-base.css": "a1e31d45995fa4d3124f017ff8135b45037b926004b7bf3bfd77c8a8b886fcd4",
     "packages/styles/src/data-platform.css": "cc5e126343ba7bc5c0d98048d7b7557a15e437cda756aa4b763becbb1268ba28",
     "packages/styles/src/governance.css": "c90b342a60f1ffa361dcd06fa70890784c22c0711b44b28b75176039264a43ef",
     "packages/styles/src/maas.css": "66f96d7d8f3a57ddcaca3b092b806dbd7f31eb7755f313cca558763e4c2d6b69",
     "packages/styles/src/media.css": "6223003be0e57ad41d14d9795ea0e493b7ff6c4037ca156d6471c4c5d2bc0f67",
     "packages/styles/src/ops.css": "cd366649f9fd9d01766d79ad085955af5fe88d684820e2b0b487427d1821303e",
-    "packages/styles/src/scrollbars.css": "dd705c5a990a8bd6d91a06a20ac3d546c9817fa690145cd191ca3e3eddbc99ca",
-    "packages/styles/src/shell-marketing.css": "853f1005b94fa0e917fe0b7294361b7645c9e829ed1beb8079ab6492b6abf9bb",
+    "packages/styles/src/scrollbars.css": "b6b6afd6178374735889d4df377fb59ab7bec99d4e25fcc34db986b753bcac57",
+    "packages/styles/src/shell-marketing.css": "f6724dfe064b6ac0a2f33a159db26b045657d242c22c797346304c755a49a5b9",
     "packages/styles/src/workbench.css": "844f506f7bdb1ce82dfa0a15dce1f9ce9014353b6a7893d4d9310bb92c1eba69",
-    "packages/styles/studio.css": "a66265503a75d9c52e11581e9c5d9a389e260d396a0fef43d6eab68d9ce1a664",
+    "packages/styles/studio.css": "fd6c821218eb06812fc56d0a86da998c15b74d8fe944aac75a6b75b1526194d6",
     "packages/styles/style.css": "e24798ae3c4b61fe827bf1de1c999834c57b24c4b62e17560435ed14f22689df",
     "packages/styles/tokens.css": "8815bb6f9705bd4260194951c6d7a5a6df47e3c2220a092ec89a8d5a02abd4fb",
     "packages/tokens/README.md": "afe22095c21bfb44a223b1f0a53bb5167234816f216e66e5371abd4ed104e756",
@@ -342,7 +347,7 @@
     "packages/ui/src/effects/UiTerminal.vue": "b7ef5f8c45968d3f282d21e88b7e9efd99a40edc8973227873b7dc2699609e9e",
     "packages/ui/src/effects/UiTimeline.vue": "ab533abdabed510aceac0c44d12d4ed653310bdb773ff20e26c2e11f879d75cf",
     "packages/ui/src/forms/UiCheckbox.vue": "0add3f084812744b1a7bece80474a95c5b96f3925bf00aea2aa7505cf6f2f5eb",
-    "packages/ui/src/forms/UiCombobox.vue": "924b323c0a4868e2edbca268a16f717d5408215dc3a5ea162b1e4158fbf8e3b3",
+    "packages/ui/src/forms/UiCombobox.vue": "b26d3e464f867fe54c319a4bfeaee05d75e42e76023044a6735cc8ed84bc0a17",
     "packages/ui/src/forms/UiDateRangePicker.vue": "b4240c7ca733252e845d3e05491c580b2bf37f8822db7675865eaf805a6bf384",
     "packages/ui/src/forms/UiField.vue": "e42c50ab36a6cfeadcff0966a656c1bf10ea8b2c13da99253462cc8b2d347818",
     "packages/ui/src/forms/UiFilePicker.vue": "6de3414089b404822894bf4a54c7be227de31a9c404b8811b503e709d3c0f9c0",
@@ -352,7 +357,7 @@
     "packages/ui/src/forms/UiNumberInput.vue": "31e3eb49200d682b73f5b3088204d4c2946d957c9a0d999a807ad4f158e3132f",
     "packages/ui/src/forms/UiPinInput.vue": "96580f06bd151ec7825967e511ac69b94a98a90bddb1e910548815e99c8e5d79",
     "packages/ui/src/forms/UiRadioGroup.vue": "3c8eaf95333ddaeff57ae47399eb862ca0977b16a5dd4499e6d34597733f7808",
-    "packages/ui/src/forms/UiSelect.vue": "4195a08e97e6af3ade52520f5ee36d32e132f15422853674f8c7591b9085932d",
+    "packages/ui/src/forms/UiSelect.vue": "66a54ebb31713e89af003a71d44b069fb9a357d05b8383d6d81226057c58d2c0",
     "packages/ui/src/forms/UiSettingsSection.vue": "4a8f1dcd364154c2d8240c284ace2d119944bc38f816b15f88a175926d742018",
     "packages/ui/src/forms/UiSlider.vue": "13f716c0dc5bca702536b13eba92fc0b7123caae8f0ad782d01ba15178a4f839",
     "packages/ui/src/forms/UiSwitch.vue": "6c1646889e37df84542bee2b9ab27a61ee01186e42b4e5d64b22f28bb8b8349b",
@@ -403,17 +408,17 @@
     "packages/ui/src/motion/UiLens.vue": "6dc4c1c90917394f06845aefd75990efff5cdb939fffd2781c6709f7276583de",
     "packages/ui/src/motion/UiMarquee.vue": "1ef65926069fb53ce35dc70b5c042fc0c9599c1f40ee6ce0b6d3feba6d72b8d4",
     "packages/ui/src/motion/UiMotionSurface.vue": "b37bdcf32fcc8d0d0576922f5caef3af217445f0b691a42befe8f75a1e19541e",
-    "packages/ui/src/motion/UiNumberTicker.vue": "068c654523865436cf88beb8fb38b3f5bb9e4d9b9999d3605de75ac47f63d405",
+    "packages/ui/src/motion/UiNumberTicker.vue": "4467323d74daa0967918b2c539eecad18c128c4c72595e8af978101e842cd5ce",
     "packages/ui/src/motion/UiSpotlight.vue": "a46fd9ef3b22ba80d0586f07bfa0c71f79b36af9c53e958f6f7cdad2a03da34a",
     "packages/ui/src/motion/UiTextReveal.vue": "d723367bad7e819951f746040fd7c5c678a5a7ea27f2cd096bf93c82eaff7b37",
-    "packages/ui/src/motion/UiTextScramble.vue": "039923ef6c4cceef31716ba0d696ee505b29c73776169df14a8d5957acd7ee25",
+    "packages/ui/src/motion/UiTextScramble.vue": "59d0d18a92a8e8d8d6b82a4875fdc790dc9db21cf87ff483f38ba410cb81af43",
     "packages/ui/src/motion/UiTransition.vue": "da7e5731b55ae5ca67d0e42b16783bcbeb5347a41a63eec7d3c3f52be063c667",
     "packages/ui/src/motion/UiWordSwitch.vue": "98dddee6a945f758136981d922410682c1180b428866e16346952f7c69ad8e29",
     "packages/ui/src/navigation/UiAccordion.vue": "5263afb28ace5638a8ae73f40d539faeda1728df9d33fe658da1041cd1af0527",
     "packages/ui/src/navigation/UiBottomNav.vue": "9ff350f493031ac55d092730e4985c3ed18cf176a848d1ecc5c2c2caffd0391b",
     "packages/ui/src/navigation/UiBreadcrumbs.vue": "59c0a69c3eab7ede57438409c42ea9873f2d1a8c115619f68d711178c23c1811",
     "packages/ui/src/navigation/UiCommand.vue": "01bee15cd3a3e3da9a7b1847b00aeecf1b739431e20b3ddc482aa27aa76bdee1",
-    "packages/ui/src/navigation/UiDropdownMenu.vue": "18187935917000e7f677eba805143a17c9b8e5305c218b9d6487c0a1532b3b7b",
+    "packages/ui/src/navigation/UiDropdownMenu.vue": "f72343c0f28bb69479f5034657d617e665d534aa6adf551766f55b79f2e952fd",
     "packages/ui/src/navigation/UiPagination.vue": "17c8ef651f88ed3c8fd7d6184fb6c0d60bb458739de6d24c307824aaffb655d0",
     "packages/ui/src/navigation/UiTabs.vue": "018da6df0c97b19bc1f68c7f2af92c6556f19e21d1b5339cd81eee2b4f396039",
     "packages/ui/src/ops/UiBatchProgressCard.vue": "899690c97006f09a8869bb7a43ecc296928da88c58d45c05bd537cff96581256",
@@ -431,9 +436,9 @@
     "packages/ui/src/overlay/UiDialog.vue": "d6441d16781d15ab48f5198e10f0ff8b9fa3066523b6451008419ab12b8ae58a",
     "packages/ui/src/overlay/UiDrawer.vue": "01118ab11538e804c0aadd9bb211d333c5c187723c4efc253412a6b6adacc107",
     "packages/ui/src/overlay/UiPopconfirm.vue": "81251f748118fa9a8b9b47e10140e36a7eaf50745eb52abb77c1f0b0d320c4f8",
-    "packages/ui/src/overlay/UiPopover.vue": "8ff5845d993eecba6e94b90260186bd24012530d07906de5053f9fabe8528bfe",
-    "packages/ui/src/overlay/UiToastProvider.vue": "e805aa596493a0cebee1cb141a2b58c707678fdb15d8830c8268aeffd7589c9f",
-    "packages/ui/src/overlay/UiTooltip.vue": "021592a342958742f63cdab589cc1d08e370b662875da30e7f348a62bf6db974",
+    "packages/ui/src/overlay/UiPopover.vue": "d7b2b114438165b64245c6ae308625a6c14c9f154174311591415b995396cc7f",
+    "packages/ui/src/overlay/UiToastProvider.vue": "3c82471ffa5798252d483ea57954da11b1ce8fc4dd5fac47e5b0c5d32fe0111a",
+    "packages/ui/src/overlay/UiTooltip.vue": "b7952019574a0fadcc2ab3813c5748f634376c78da2f783f3cc1ced4329d9ead",
     "packages/ui/src/platform/UiAuditStamp.vue": "7e435787cb1a07c335676add8b1a208fbe733b4a6c8e933e9db4acb0c3723684",
     "packages/ui/src/platform/UiChecklistCard.vue": "628bf671c487bf5ce9b359205deec0c9d2a71e0066353560a2db0f051aa2a0fb",
     "packages/ui/src/platform/UiDataLineagePath.vue": "801158fab49cdce51f765b41afe9caba2f1ad216f1923d87c98132533f450129",
@@ -458,7 +463,7 @@
     "packages/ui/src/primitives/UiSiteFooter.vue": "57d2d95f0390bbabe4519b40683b09b6cb6be7e59c2dd7d8b2b1c0e936b4390b",
     "packages/ui/src/primitives/UiSurface.vue": "aea91c5bf741b0900f240f738b21cd2c88626abb4468526c310953c1de0bd5d0",
     "packages/ui/src/primitives/UiTheme.vue": "fac0ced53306ed663382189649e0636e16e3da0ea117179ab86d0f1b704e30ed",
-    "packages/ui/src/shell/UiAppearancePicker.vue": "605256c6ca4ff87ff2c289d38c93205d06c7eefd22643598ec1c560d03ff4bfb",
+    "packages/ui/src/shell/UiAppearancePicker.vue": "06891da1fd9c69959709eaff220bdc0aaf615521e5b8d3798e74a0ca88764241",
     "packages/ui/src/shell/UiBentoGrid.vue": "3343b4127b6bb8f80dcbe71d82266cd477feff060e14eaf69e57b4213d1be75b",
     "packages/ui/src/shell/UiChangelogList.vue": "36774204cf0da6deb674cd5e71598c16e921d7bfae435371c3e6cae6cb8bcfe0",
     "packages/ui/src/shell/UiErrorPage.vue": "fd0dee0a31882de7d6ce23dc493f27c5fdf63cc58dd6999e7e0c01d561081dad",
@@ -494,8 +499,8 @@
     "packages/ui/src/workbench/UiWorkspaceTabs.vue": "2bc8bc647f1c57904f649aa77d0c2d622d790b53c284ceff374c4dd18c3da689",
     "packages/ui/tsconfig.json": "0cc7086fe78ec8400d1d373da7470fa39ff7a6ef245127718a9c9861a8b507c5",
     "packages/ui/vite.config.ts": "2b5bec2b29996268038a2b2ddcab11150d1564b6aab909c3d238f89b4ee0c8af",
-    "registry/tasks.json": "7dc26caf7ae13905bb29ecb3f8a9286517584e9c009b2178ade35b57bd628ad6",
-    "registry/usage.mjs": "5b52df15803f592c0fcafefe70bf9919dd575a6defb14ed1ee7d7a9c289253e9",
+    "registry/tasks.json": "61ab19aed120d6e65586ccaed8072d88135a1753f913117819d3b1a45ab22124",
+    "registry/usage.mjs": "9c33c7de93b1c61067ea3e3af262a3952a9ab377f8edb418ec5ed5d7e6603c9f",
     "scripts/build-registry.mjs": "11c4640f94bc8cd0b455a5bf287c2eafbd5a5f920161ed43173b0be3eb50f147"
   },
   "items": [
@@ -2712,8 +2717,13 @@
           "event": "update:open"
         }
       ],
-      "limits": [],
-      "examples": []
+      "limits": [
+        "仅收集用户选择的主题、视觉语言、配色、字体、密度与字号事件；持久化保存与 CSS 变量/UiTheme 应用由宿主负责。"
+      ],
+      "examples": [
+        "apps/catalog/src/examples/FeedbackExamples.vue",
+        "apps/catalog/src/examples/DataExamples.vue"
+      ]
     },
     {
       "id": "vue:UiApprovalCard",
@@ -3537,6 +3547,7 @@
       "limits": [],
       "examples": [
         "apps/catalog/src/examples/OverviewExamples.vue",
+        "apps/catalog/src/examples/NavigationExamples.vue",
         "apps/catalog/src/examples/FeedbackExamples.vue",
         "apps/catalog/src/examples/DataExamples.vue",
         "apps/catalog/src/ChoiceExamples.vue",
@@ -6607,8 +6618,12 @@
           "event": "update:modelValue"
         }
       ],
-      "limits": [],
-      "examples": []
+      "limits": [
+        "仅负责收起/展开交互、清空与提交事件；实际搜索请求与防抖由宿主执行。"
+      ],
+      "examples": [
+        "apps/catalog/src/examples/NavigationExamples.vue"
+      ]
     },
     {
       "id": "vue:UiFaqAccordion",
@@ -6692,7 +6707,9 @@
       "defaults": {},
       "models": [],
       "limits": [],
-      "examples": []
+      "examples": [
+        "apps/catalog/src/examples/DataExamples.vue"
+      ]
     },
     {
       "id": "vue:UiField",
@@ -6994,8 +7011,12 @@
         "label": "\"焦点推荐卡片\""
       },
       "models": [],
-      "limits": [],
-      "examples": []
+      "limits": [
+        "桌面端默认首卡或 primary 项跨主位展示，悬停/聚焦对其余卡施加柔和虚化；移动端统一单列主卡置顶。"
+      ],
+      "examples": [
+        "apps/catalog/src/examples/DataExamples.vue"
+      ]
     },
     {
       "id": "vue:UiFoldedNote",
@@ -8985,7 +9006,9 @@
       "defaults": {},
       "models": [],
       "limits": [],
-      "examples": []
+      "examples": [
+        "apps/catalog/src/examples/FeedbackExamples.vue"
+      ]
     },
     {
       "id": "vue:UiNumberInput",
@@ -9323,8 +9346,12 @@
         "contrastThreshold": "0.35"
       },
       "models": [],
-      "limits": [],
-      "examples": []
+      "limits": [
+        "sticky/autoHide/collapsible 依赖滚动容器环境；windowDrag 需在内部按钮/输入框上添加 .ui-window-no-drag 免除拖拽。"
+      ],
+      "examples": [
+        "apps/catalog/src/examples/NavigationExamples.vue"
+      ]
     },
     {
       "id": "vue:UiPagination",
@@ -11734,6 +11761,16 @@
       ],
       "props": [
         {
+          "name": "error",
+          "required": false,
+          "type": "string | undefined"
+        },
+        {
+          "name": "hint",
+          "required": false,
+          "type": "string | undefined"
+        },
+        {
           "name": "label",
           "required": true,
           "type": "string"
@@ -11746,7 +11783,17 @@
         {
           "name": "options",
           "required": true,
-          "type": "readonly { value: string; label: string; }[]"
+          "type": "readonly { value: string; label: string; disabled?: boolean | undefined; }[]"
+        },
+        {
+          "name": "placeholder",
+          "required": false,
+          "type": "string | undefined"
+        },
+        {
+          "name": "required",
+          "required": false,
+          "type": "boolean | undefined"
         }
       ],
       "events": [
@@ -11769,6 +11816,7 @@
       "examples": [
         "apps/catalog/src/examples/OverviewExamples.vue",
         "apps/catalog/src/examples/FormsExamples.vue",
+        "apps/catalog/src/examples/NavigationExamples.vue",
         "apps/catalog/src/examples/OverlaysExamples.vue",
         "apps/catalog/src/examples/DataExamples.vue",
         "apps/catalog/src/SettingsExamples.vue",
@@ -12498,6 +12546,7 @@
       ],
       "limits": [],
       "examples": [
+        "apps/catalog/src/examples/NavigationExamples.vue",
         "apps/catalog/src/AdditionalExamples.vue",
         "apps/catalog/src/DesignComposer.vue"
       ]
@@ -12817,7 +12866,9 @@
       },
       "models": [],
       "limits": [],
-      "examples": []
+      "examples": [
+        "apps/catalog/src/examples/FeedbackExamples.vue"
+      ]
     },
     {
       "id": "vue:UiStepper",
@@ -14906,7 +14957,9 @@
       },
       "models": [],
       "limits": [],
-      "examples": []
+      "examples": [
+        "apps/catalog/src/examples/FeedbackExamples.vue"
+      ]
     },
     {
       "id": "vue:UiVariableChip",
@@ -17653,6 +17706,11 @@
           "type": "readonly AppearancePaletteOption[] | undefined"
         },
         {
+          "name": "showReset",
+          "required": false,
+          "type": "boolean | undefined"
+        },
+        {
           "name": "title",
           "required": false,
           "type": "string | undefined"
@@ -17667,7 +17725,9 @@
       "slots": [],
       "defaults": {},
       "models": [],
-      "limits": [],
+      "limits": [
+        "支持 inline 与 UiPopover 触发模式及 13–19px 连续字号滑块；实际主题应用与 localStorage 持久化归宿主。"
+      ],
       "examples": []
     },
     {
@@ -22165,7 +22225,9 @@
       "slots": [],
       "defaults": {},
       "models": [],
-      "limits": [],
+      "limits": [
+        "受控/非受控展开态与 onSubmit 回调；Escape 收起并将焦点归还触发按钮。"
+      ],
       "examples": []
     },
     {
@@ -22651,7 +22713,9 @@
       "slots": [],
       "defaults": {},
       "models": [],
-      "limits": [],
+      "limits": [
+        "支持桌面端主次非对称虚化与移动端单列主卡置顶，不接管路由跳转。"
+      ],
       "examples": []
     },
     {
@@ -25056,7 +25120,9 @@
       "slots": [],
       "defaults": {},
       "models": [],
-      "limits": [],
+      "limits": [
+        "通过 tintColor 自动计算前景色对比度；windowDrag 需为内部可交互元素保留 .ui-window-no-drag。"
+      ],
       "examples": []
     },
     {
@@ -30570,6 +30636,11 @@
           "name": "className",
           "required": false,
           "type": "string | undefined"
+        },
+        {
+          "name": "delay",
+          "required": false,
+          "type": "number | undefined"
         },
         {
           "name": "side",

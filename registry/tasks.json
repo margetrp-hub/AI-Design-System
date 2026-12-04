@@ -243,6 +243,20 @@
       "components": ["UiPageHeader", "UiSidebarNav", "UiMobileSheet", "UiNotificationCenter", "UiBentoGrid", "UiFeatureCompareTable", "UiTestimonialCard", "UiFaqAccordion", "UiChangelogList", "UiErrorPage", "UiShortcutHelpDialog", "UiWizardShell"],
       "example": "packages/ui/src/shell/UiBentoGrid.vue",
       "note": "App headers, sidebar navs, bento grids, feature comparison tables, changelogs, error fallbacks and wizards."
+    },
+    {
+      "id": "appearance-customization",
+      "frameworks": ["vue", "react"],
+      "components": ["UiAppearancePicker", "UiTheme"],
+      "example": "apps/catalog/src/examples/AppearanceExamples.vue",
+      "note": "Visual mode cards, curated theme bundles, color swatches, design language previews, density toggles, and continuous 13-19px font-size range slider."
+    },
+    {
+      "id": "navbar-micro-interactions",
+      "frameworks": ["vue", "react"],
+      "components": ["UiPageHeader", "UiExpandableSearch", "UiTabs", "UiFocusCards"],
+      "example": "apps/catalog/src/examples/NavigationExamples.vue",
+      "note": "Frosted sticky/collapsible/tinted headers, expandable navbar search, dual-spring elastic tab indicator with edge fade, and asymmetric focus cards."
     }
   ]
 }

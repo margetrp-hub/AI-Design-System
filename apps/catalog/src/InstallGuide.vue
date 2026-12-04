@@ -7,13 +7,9 @@ import tokensPackage from "../../../packages/tokens/package.json";
 import stylesPackage from "../../../packages/styles/package.json";
 import effectsPackage from "../../../packages/effects/package.json";
 import streamPackage from "../../../packages/stream/package.json";
-import releaseManifest from "../../../registry/manifest.json";
-const vueCount = releaseManifest.items.filter(
-  (item) => item.framework === "vue" && item.kind === "component",
-).length;
-const reactCount = releaseManifest.items.filter(
-  (item) => item.framework === "react" && item.kind === "component",
-).length;
+import { catalogCounts } from "./catalog-meta";
+const vueCount = catalogCounts.vue;
+const reactCount = catalogCounts.react;
 const framework = ref<"vue" | "react">("vue");
 const repo = "https://github.com/margetrp-hub/AI-Design-System";
 const install = computed(
@@ -212,6 +208,8 @@ npm run ui -- find --framework {{ framework }} 日志</code></pre>
   border: 1px solid var(--ui-border);
   border-radius: 8px;
   font: 12px/1.9 var(--ui-font-mono);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }
 .install-columns .install-command,
 .install-columns .install-pnpm-overrides {

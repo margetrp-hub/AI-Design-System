@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { useId } from "vue";
+import { computed, useId } from "vue";
 import {
   PopoverRoot,
   PopoverTrigger,
@@ -18,6 +18,7 @@ withDefaults(
   { side: "bottom", align: "start" },
 );
 const theme = useUiTheme();
+const attrs = computed(() => portalThemeProps(theme?.value, "ui-popover"));
 const titleId = useId();
 </script>
 <template>
@@ -31,7 +32,7 @@ const titleId = useId();
         :side-offset="8"
         :collision-padding="12"
         ><div
-          v-bind="portalThemeProps(theme, 'ui-popover')"
+          v-bind="attrs"
           :aria-labelledby="titleId"
         >
           <span :id="titleId" class="ui-sr-only">{{ label }}</span

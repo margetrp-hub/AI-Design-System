@@ -390,6 +390,7 @@ export function UiExpandableSearch({
 
   const currentValue = value !== undefined ? value : internalValue;
   const isOpen = open !== undefined ? open : internalOpen;
+  const prevOpenRef = useRef(isOpen);
 
   const setOpenState = (next: boolean) => {
     if (open === undefined) setInternalOpen(next);
@@ -402,9 +403,10 @@ export function UiExpandableSearch({
   };
 
   useEffect(() => {
-    if (isOpen) {
+    if (isOpen && !prevOpenRef.current) {
       inputRef.current?.focus();
     }
+    prevOpenRef.current = isOpen;
   }, [isOpen]);
 
   const handleTrigger = () => {

@@ -167,6 +167,9 @@ export interface UiDialogProps {
   className?: string;
 }
 
+const FOCUSABLE_SELECTOR =
+  'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
 export function UiDialog({
   open,
   onOpenChange,
@@ -201,9 +204,7 @@ export function UiDialog({
       openerRef.current = document.activeElement as HTMLElement | null;
       wasOpen.current = true;
       const timer = requestAnimationFrame(() => {
-        const focusable = dialogRef.current?.querySelector<HTMLElement>(
-          'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
-        );
+        const focusable = dialogRef.current?.querySelector<HTMLElement>(FOCUSABLE_SELECTOR);
         (focusable ?? dialogRef.current)?.focus();
       });
       return () => cancelAnimationFrame(timer);
@@ -222,6 +223,29 @@ export function UiDialog({
         event.preventDefault();
         if (preventClose) onCloseRequest?.();
         else onOpenChange(false);
+        return;
+      }
+      if (event.key === "Tab" && dialogRef.current) {
+        const focusables = Array.from(
+          dialogRef.current.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR),
+        ).filter((el) => el.offsetParent !== null || el === document.activeElement);
+        if (!focusables.length) {
+          event.preventDefault();
+          dialogRef.current.focus();
+          return;
+        }
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        const active = document.activeElement as HTMLElement | null;
+        if (event.shiftKey) {
+          if (!active || active === first || !dialogRef.current.contains(active)) {
+            event.preventDefault();
+            last.focus();
+          }
+        } else if (!active || active === last || !dialogRef.current.contains(active)) {
+          event.preventDefault();
+          first.focus();
+        }
       }
     };
     document.addEventListener("keydown", onKeyDown);
@@ -340,15 +364,14 @@ export function computeFloatingStyle(
 }
 
 export function focusTriggerTarget(anchor: HTMLElement | null) {
-  const target = anchor?.querySelector<HTMLElement>(
-    'button:not([disabled]), [href], input:not([disabled]), [tabindex]:not([tabindex="-1"])',
-  ) ?? anchor;
+  const target = anchor?.querySelector<HTMLElement>(FOCUSABLE_SELECTOR) ?? anchor;
   if (target?.isConnected) target.focus();
 }
 
 export interface UiTooltipProps {
   text: string;
   side?: FloatingSide;
+  delay?: number;
   children: ReactNode;
   className?: string;
 }
@@ -356,6 +379,7 @@ export interface UiTooltipProps {
 export function UiTooltip({
   text,
   side = "top",
+  delay = 0,
   children,
   className,
 }: UiTooltipProps) {
@@ -365,17 +389,47 @@ export function UiTooltip({
     computeFloatingStyle(null, side, "center", 220),
   );
   const anchorRef = useRef<HTMLSpanElement>(null);
+  const delayTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const portalProps = useUiPortalThemeProps();
 
   const updatePos = useCallback(() => {
     setFloatingStyle(computeFloatingStyle(anchorRef.current, side, "center", 220));
   }, [side]);
 
+  const clearTimer = useCallback(() => {
+    if (delayTimerRef.current !== null) {
+      clearTimeout(delayTimerRef.current);
+      delayTimerRef.current = null;
+    }
+  }, []);
+
+  const showTip = useCallback(() => {
+    clearTimer();
+    const wait = Number.isFinite(delay) && delay > 0 ? delay : 0;
+    if (wait === 0) {
+      updatePos();
+      setOpen(true);
+      return;
+    }
+    delayTimerRef.current = setTimeout(() => {
+      delayTimerRef.current = null;
+      updatePos();
+      setOpen(true);
+    }, wait);
+  }, [clearTimer, delay, updatePos]);
+
+  const hideTip = useCallback(() => {
+    clearTimer();
+    setOpen(false);
+  }, [clearTimer]);
+
+  useEffect(() => clearTimer, [clearTimer]);
+
   useEffect(() => {
     if (!open || typeof document === "undefined") return;
     updatePos();
     const onKeyDown = (event: globalThis.KeyboardEvent) => {
-      if (event.key === "Escape") setOpen(false);
+      if (event.key === "Escape") hideTip();
     };
     document.addEventListener("keydown", onKeyDown);
     window.addEventListener("resize", updatePos);
@@ -385,23 +439,17 @@ export function UiTooltip({
       window.removeEventListener("resize", updatePos);
       window.removeEventListener("scroll", updatePos, true);
     };
-  }, [open, updatePos]);
+  }, [open, updatePos, hideTip]);
 
   return (
     <span
       ref={anchorRef}
       style={{ display: "inline-flex" }}
       aria-describedby={open ? tipId : undefined}
-      onMouseEnter={() => {
-        updatePos();
-        setOpen(true);
-      }}
-      onMouseLeave={() => setOpen(false)}
-      onFocus={() => {
-        updatePos();
-        setOpen(true);
-      }}
-      onBlur={() => setOpen(false)}
+      onMouseEnter={showTip}
+      onMouseLeave={hideTip}
+      onFocus={showTip}
+      onBlur={hideTip}
     >
       {children}
       {open &&

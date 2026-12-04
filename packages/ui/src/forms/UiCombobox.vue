@@ -30,6 +30,7 @@ const props = withDefaults(
 );
 const emit = defineEmits<{ search: [query: string]; retry: [] }>();
 const theme = useUiTheme(),
+  attrs = computed(() => portalThemeProps(theme?.value, "ui-menu ui-combobox-menu")),
   id = useId(),
   query = ref(""),
   composing = ref(false);
@@ -88,7 +89,7 @@ function display(value: unknown) {
         ></ComboboxAnchor
       ><ComboboxPortal
         ><ComboboxContent
-          v-bind="portalThemeProps(theme, 'ui-menu ui-combobox-menu')"
+          v-bind="attrs"
           position="popper"
           :side-offset="6"
           :collision-padding="12"

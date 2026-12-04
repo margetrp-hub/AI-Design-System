@@ -304,9 +304,16 @@
   border-radius: 8px;
   padding: 18px;
   background: var(--ui-surface);
+  color: var(--ui-text);
 }
 .composer-code summary {
   cursor: pointer;
+}
+.composer-code .ui-button:not([data-variant="primary"]) {
+  background: var(--ui-raised);
+  color: var(--ui-text);
+  border-color: var(--ui-input-border);
+  transition: transform var(--ui-fast) var(--ui-ease-out, var(--ui-ease));
 }
 .composer-code-grid {
   display: grid;
@@ -326,7 +333,12 @@
   margin: 0;
   padding: 14px;
   background: var(--ui-soft);
+  color: var(--ui-text);
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-radius);
   font-size: 12px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }
 @media (max-width: 1350px) {
   .composer-grid {
@@ -442,8 +454,8 @@
   background: var(--ui-accent-soft);
 }
 .sample-showcase-objects span {
-  font-size: 8px;
-  letter-spacing: 0.13em;
+  font-size: 11px;
+  letter-spacing: 0.1em;
   color: var(--ui-muted);
 }
 .sample-canvas-object {
@@ -462,8 +474,8 @@
   overflow-wrap: anywhere;
 }
 .sample-canvas-object > span {
-  font-size: 9px;
-  letter-spacing: 0.15em;
+  font-size: 11px;
+  letter-spacing: 0.12em;
   color: var(--ui-muted);
 }
 .sample-canvas-object h2 {

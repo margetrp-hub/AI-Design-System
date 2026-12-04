@@ -19,10 +19,13 @@ import {
   UiTooltip,
   UiSlider,
   UiDrawer,
+  UiAppearancePicker,
+  type AppearanceBundleOption,
   type Skin,
   type Palette,
   type Mode,
   type Density,
+  type FontFamily,
   type Theme,
   type DesignStyle,
   compositionChoices,
@@ -74,16 +77,15 @@ import LanguagePicker from "./LanguagePicker.vue";
 import DemoCard from "./DemoCard.vue";
 import CatalogNavigation from "./CatalogNavigation.vue";
 const InstallGuide = defineAsyncComponent(() => import("./InstallGuide.vue"));
+const AppearanceExamples = defineAsyncComponent(
+  () => import("./examples/AppearanceExamples.vue"),
+);
 import { skins } from "./data";
 import { components, palettes, groups } from "./library";
 import release from "../../../package.json";
-import manifest from "../../../registry/manifest.json";
-const vueCount = manifest.items.filter(
-  (item) => item.framework === "vue" && item.kind === "component",
-).length;
-const reactCount = manifest.items.filter(
-  (item) => item.framework === "react" && item.kind === "component",
-).length;
+import { catalogCounts } from "./catalog-meta";
+const vueCount = catalogCounts.vue;
+const reactCount = catalogCounts.react;
 const initialView = () => {
   const path = location.hash.slice(1).split(/[/?]/)[0];
   return groups.some((g) => g.id === path) ? path : "overview";
@@ -123,6 +125,63 @@ const glassTransparency = computed({
   get: () => [appearance.value.transparency ?? 72],
   set: (value: number[]) => (appearance.value.transparency = value[0] ?? 72),
 });
+const topbarPickerOpen = ref(false);
+const topbarBundles: AppearanceBundleOption[] = [
+  { id: "base-default", label: "静序 · 默认", design: "base", palette: "default", mode: "light", swatches: ["#f7f8fa", "#282828"] },
+  { id: "glass-cobalt", label: "流璃 · 钴蓝", design: "glass", palette: "cobalt", mode: "light", swatches: ["#eef4fc", "#355ae8"] },
+  { id: "geist-dark", label: "墨界 · 深空", design: "geist", palette: "neutral-black", mode: "dark", swatches: ["#0d1118", "#f8fafc"] },
+  { id: "astryx-jade", label: "素构 · 青绿", design: "astryx", palette: "jade", mode: "light", swatches: ["#f4f5f6", "#35765d"] },
+  { id: "carbon-black-gold", label: "格构 · 黑金", design: "carbon", palette: "black-gold", mode: "dark", swatches: ["#141413", "#d4af37"] },
+  { id: "atelier-iris", label: "织光 · 鸢尾", design: "atelier", palette: "iris", mode: "light", swatches: ["#f7f5ff", "#675bb2"] },
+];
+const pickerFontSize = computed<number>({
+  get: () => {
+    const s = Number(scale.value);
+    if (s >= 1.18) return 19;
+    if (s >= 1.08) return 18;
+    return 16;
+  },
+  set: (px: number) => {
+    scale.value = px >= 19 ? "1.2" : px >= 17 ? "1.1" : "1";
+  },
+});
+function applyAppearancePatch(next: Partial<Theme> & { fontSize?: number }) {
+  if (next.mode) mode.value = next.mode;
+  if (next.palette && palettes.some((p) => p.value === next.palette)) {
+    palette.value = next.palette;
+  }
+  if (next.density) density.value = next.density;
+  if (next.design) visualLanguage.value = next.design;
+  if (next.font) appearance.value.font = next.font;
+  if (next.fontSize !== undefined) pickerFontSize.value = next.fontSize;
+  else if (next.scale !== undefined) {
+    scale.value = next.scale >= 1.15 ? "1.2" : next.scale >= 1.05 ? "1.1" : "1";
+  }
+}
+function handlePickerBundle(bundle: AppearanceBundleOption) {
+  applyAppearancePatch({
+    design: bundle.design as DesignStyle,
+    palette: bundle.palette as Palette,
+    mode: bundle.mode,
+  });
+}
+function handlePickerPalette(val: string) {
+  const mapped = val === "glacier" ? "cobalt" : val;
+  if (palettes.some((p) => p.value === mapped)) palette.value = mapped as Palette;
+}
+function handlePickerFont(val: string) {
+  const mapped: FontFamily =
+    val === "editorial" ? "fraunces" : val === "mono" ? "plex-mono" : (val as FontFamily);
+  appearance.value.font = mapped;
+}
+function resetWorkshopAppearance() {
+  skin.value = "console";
+  palette.value = "default";
+  mode.value = "light";
+  density.value = "comfortable";
+  scale.value = "1";
+  appearance.value = { design: "base", font: "geist", headingFont: "geist", glassVariant: "regular" };
+}
 const readHash = () => {
   view.value = initialView();
 };
@@ -258,7 +317,7 @@ watch(view, () => {
       side="right"
     >
       <CatalogNavigation
-        class="catalog-mobile-nav"
+        class="catalog-mobile-nav ui-safe-bottom"
         :active="view"
         :icons="icons"
         :colors="groupColors"
@@ -275,7 +334,26 @@ watch(view, () => {
         />
         <div class="ui-actions">
           <span class="topbar-version">UI · v{{ release.version }}</span
-          ><UiTooltip text="独立切换深浅色"
+          ><UiAppearancePicker
+            v-model:open="topbarPickerOpen"
+            :mode="mode"
+            :design="visualLanguage"
+            :palette="palette === 'default' ? 'neutral-black' : palette"
+            :font="appearance.font ?? 'geist'"
+            :font-size="pickerFontSize"
+            :density="density"
+            :bundles="topbarBundles"
+            label="快捷外观设置"
+            show-reset
+            @update:mode="mode = $event"
+            @update:design="visualLanguage = $event as DesignStyle"
+            @update:palette="handlePickerPalette"
+            @update:font="handlePickerFont"
+            @update:font-size="pickerFontSize = $event"
+            @update:density="density = $event"
+            @select-bundle="handlePickerBundle"
+            @reset="resetWorkshopAppearance"
+          /><UiTooltip text="独立切换深浅色"
             ><UiButton
               variant="ghost"
               :aria-label="mode === 'light' ? '切换深色' : '切换浅色'"
@@ -389,9 +467,10 @@ watch(view, () => {
           <AiExamples v-else-if="view === 'ai'" />
           <TaskLogExamples v-else-if="view === 'logs'" />
           <template v-else-if="view === 'themes'"
-            ><div class="ui-actions" style="margin-bottom: 24px">
+            ><AppearanceExamples @apply-theme="applyAppearancePatch" />
+            <div class="ui-actions" style="margin: 24px 0">
               <UiButton variant="primary" @click="view = 'compose'"
-                >选择视觉语言、字体与透明度</UiButton
+                >进入完整设计组合器（骨架 / 材质 / 导出）</UiButton
               >
             </div>
             <ColorExamples />

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { ref } from "vue";
 import {
   UiBadge,
   UiAlert,
@@ -8,6 +9,9 @@ import {
   UiProgress,
   UiAvatar,
   UiEmptyState,
+  UiNotificationCenter,
+  UiUptimeCard,
+  UiStatusIsland,
   useToast,
 } from "@ai-design-system/ui";
 import { ArrowRight } from "@lucide/vue";
@@ -23,6 +27,20 @@ const badgeTones = [
   "warning",
   "danger",
 ] as const;
+const notifications = ref([
+  { id: "n1", title: "UiAppearancePicker v1.6.1 已上线", body: "支持可视化主题卡片与连续字号滑块", time: "2 分钟前", unread: true },
+  { id: "n2", title: "registry/manifest.json 校验通过", body: "403 个双端组件导出与声明完整对齐", time: "18 分钟前", unread: true },
+  { id: "n3", title: "工坊静态资源分包优化", body: "首屏移除全量清单打包，改为按需索引", time: "1 小时前", unread: false },
+]);
+const islandStatus = ref<"idle" | "running" | "success" | "error">("running");
+function markAllNotificationsRead() {
+  notifications.value = notifications.value.map((n) => ({ ...n, unread: false }));
+}
+function markNotificationRead(id: string) {
+  notifications.value = notifications.value.map((n) =>
+    n.id === id ? { ...n, unread: false } : n,
+  );
+}
 </script>
 
 <template>
@@ -130,6 +148,50 @@ const badgeTones = [
           试试数据表格 <ArrowRight />
         </UiButton>
       </UiEmptyState>
+    </DemoCard>
+    <DemoCard
+      title="消息通知中心"
+      names="UiNotificationCenter"
+      :code="`<UiNotificationCenter :items=&quot;items&quot; @mark-all-read=&quot;markAll&quot; @select=&quot;openItem&quot; />`"
+    >
+      <UiNotificationCenter
+        title="工作区动态"
+        :items="notifications"
+        @mark-all-read="markAllNotificationsRead"
+        @select="markNotificationRead"
+      />
+    </DemoCard>
+    <DemoCard
+      title="服务可用性切片与动态状态岛"
+      names="UiUptimeCard · UiStatusIsland"
+      :code="`<UiUptimeCard service=&quot;Model Gateway&quot; :uptime-percent=&quot;99.94&quot; :slices=&quot;slices&quot; />\n<UiStatusIsland title=&quot;正在同步资产包&quot; status=&quot;running&quot; summary=&quot;5 个 .tgz 已就绪&quot; />`"
+    >
+      <div class="form-stack">
+        <UiUptimeCard
+          service="Gateway Core API"
+          :uptime-percent="99.94"
+          status="up"
+          :slices="[
+            { date: '11-28', status: 'up', note: '100% 正常' },
+            { date: '11-29', status: 'up', note: '100% 正常' },
+            { date: '11-30', status: 'degraded', note: '华东节点延迟升高 180ms' },
+            { date: '12-01', status: 'up', note: '100% 正常' },
+            { date: '12-02', status: 'up', note: '100% 正常' },
+            { date: '12-03', status: 'up', note: '100% 正常' },
+          ]"
+        />
+        <UiStatusIsland
+          title="后台任务状态岛"
+          :status="islandStatus"
+          summary="点击切片可查看单日故障详情；状态岛支持展开详情与快捷动作。"
+          default-expanded
+        >
+          <template #actions>
+            <UiButton size="sm" @click="islandStatus = 'success'">标记完成</UiButton>
+            <UiButton size="sm" variant="ghost" @click="islandStatus = 'running'">恢复运行</UiButton>
+          </template>
+        </UiStatusIsland>
+      </div>
     </DemoCard>
   </div>
 </template>

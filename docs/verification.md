@@ -1,5 +1,18 @@
 # Verification
 
+## Release · 1.6.1 · 2026-12-03
+
+Added cross-framework `UiAppearancePicker` (visual light/dark mode cards, curated theme bundles, palette swatches, visual language mini-cards, density previews, and a continuous 13–19px font-size range slider in both inline and popover modes) across Vue (`packages/ui/src/shell/UiAppearancePicker.vue`), React (`packages/react/src/appearance-picker.tsx`), and shared CSS (`packages/styles/src/appearance-picker.css`), bringing totals to **210 Vue + 193 React = 403** production exports.
+
+In this audit pass (`apps/catalog/`, `docs/`, `skills/`, `registry/`):
+- Eliminated the 534.86 kB `manifest-*.js` main-bundle bottleneck in `apps/catalog` by extracting lightweight `catalog-meta.ts` / `catalog-sources.ts` and lazy-loading `catalog-index.json` (140 kB raw / ~35 kB gzip) in `CatalogSearchPanel.vue`, making Vite production builds emit **0 errors and 0 chunk-size warnings**.
+- Added live interactive demos and Vue/React snippets for `UiAppearancePicker` (plus side-by-side light/dark contrast comparison in `AppearanceExamples.vue`), `UiPageHeader`, `UiExpandableSearch`, `UiTabs` (`elastic` / `edgeFade`), `UiFocusCards`, `UiFeatureCompareTable`, `UiNotificationCenter`, `UiUptimeCard`, and `UiStatusIsland`.
+- Synchronized `registry/usage.mjs`, `registry/tasks.json`, `docs/components.md`, `docs/ai.md`, `skills/ai-design-system/`, and `llms.txt` to **403 exports (`v1.6.1`)**.
+
+## Release · 1.6.0 · 2026-12-03
+
+Added desktop/mobile cross-platform ergonomics (`.ui-window-drag`, `.ui-window-no-drag`, `.ui-viewport-dvh`, `.ui-safe-*`, 44px coarse pointer targets, WebKit bidirectional auto-hide scrollbars `enableAutoHideScrollbars()`, `withThemeTransition()`), navbar micro-interactions (`UiPageHeader` sticky/frosted/collapsible/autoHide/tinted/windowDrag, `UiExpandableSearch`, `UiFocusCards`, dual-spring `UiTabs` indicator & edge fade), and `@ai-design-system/effects` helpers (`trackDualSpringIndicator`, `observeScrollCollapse`, `observeSmartHeader`, `resolveHeaderContrast`). Totals: **209 Vue + 192 React = 401** exports.
+
 ## Release · 1.5.1 · 2026-12-03
 
 Deep audit & hardening patch fixing 8 subtle defects: expanded `packages/styles/src/scrollbars.css` with `:where()` selectors to cover all real scrollable containers (`.ui-table-scroll`, `.ui-timeline-grid`, `.ui-code-block-pre`, `.ui-dialog`, `.ui-tabs-list`, `.ui-menu`, `.ui-popover`, `.ui-command-list`, `.ui-split-panel`, `.ui-viewport-stage`, `.ui-agent-*`, `.ui-task-viewport`, `.ui-diff-pane`, `.ui-kanban`), moved `@property --ui-fade-start` / `--ui-fade-end` outside CSS cascade layers in `packages/styles/layered.css` for Tailwind CSS v4 builds, added `.ui-select` and `.ui-tree-search` styling, moved `UiNotificationCenter` grid layout out of `.ui-scroll-y` pseudo-element track flow, fixed `UiShareInvitePanel` `defaultRole` sync, fixed `UiScheduleTimeline` right-edge width overflow, added `useId()` unique field IDs in `UiPropertySheet`, and added full `role="radio"` / arrow-key / `Escape` keyboard support across `UiRatingInput`, `UiLightboxModal`, `UiMobileSheet`, and `UiShortcutHelpDialog`.
@@ -181,4 +194,4 @@ Browser checks use installed Edge on Windows, or Playwright Chromium elsewhere. 
 
 AI answers and task logs on the site are browser simulations: no model, backend job or shell command runs. The separate stream client is tested with a local network fixture. Production authentication, business cancellation and persistence remain the consumer's responsibility.
 
-Next.js SSR/hydration, Electron hosts, native Uni-app and React Native controls have not been run. Native support currently means token mappings. Safari/Firefox liquid refraction is not established by Chromium testing; fallback behavior and high-transparency contrast require target-page review. See [platforms.md](platforms.md).
+Next.js SSR/hydration, third-party Electron hosts, native Uni-app and React Native controls have not been run in this repository's CI (desktop WebView2 frameless drag and auto-hide scrollbars were exercised in the companion `ohlao-ops` host). Native support currently means token mappings. Safari/Firefox liquid refraction is not established by Chromium testing; fallback behavior and high-transparency contrast require target-page review. See [platforms.md](platforms.md).

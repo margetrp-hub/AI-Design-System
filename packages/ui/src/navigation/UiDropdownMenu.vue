@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { computed } from "vue";
 import {
   DropdownMenuRoot,
   DropdownMenuTrigger,
@@ -13,13 +14,14 @@ import type { UiMenuItem } from "../core/types";
 defineProps<{ items: ReadonlyArray<UiMenuItem>; label?: string }>();
 const emit = defineEmits<{ select: [id: string] }>();
 const theme = useUiTheme();
+const attrs = computed(() => portalThemeProps(theme?.value, "ui-menu"));
 </script>
 <template>
   <DropdownMenuRoot
     ><DropdownMenuTrigger as-child><slot /></DropdownMenuTrigger
     ><DropdownMenuPortal
       ><DropdownMenuContent
-        v-bind="portalThemeProps(theme, 'ui-menu')"
+        v-bind="attrs"
         :side-offset="6"
         :collision-padding="12"
         align="end"

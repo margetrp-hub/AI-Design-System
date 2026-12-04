@@ -92,7 +92,7 @@ const DEFAULT_FONTS: AppearanceFontOption[] = [
 ];
 </script>
 <script setup lang="ts">
-import { computed, ref } from "vue";
+import { computed, nextTick, ref, useId, watch } from "vue";
 import UiPopover from "../overlay/UiPopover.vue";
 
 const open = defineModel<boolean>("open", { default: false });
@@ -159,15 +159,62 @@ const emit = defineEmits<{
   reset: [];
 }>();
 
+const baseId = useId();
+const titleId = `${baseId}-title`;
 const activeTab = ref<AppearanceTab>(props.defaultTab);
+const tabRefs = ref<Partial<Record<AppearanceTab, HTMLButtonElement | null>>>({});
 
-const safeSize = computed(() =>
-  Math.max(props.minFontSize, Math.min(props.maxFontSize, Math.round(props.fontSize))),
+watch(
+  () => props.defaultTab,
+  (next) => {
+    activeTab.value = next;
+  },
 );
-const rangeSpan = computed(() => Math.max(1, props.maxFontSize - props.minFontSize));
-const fillPercent = computed(() => ((safeSize.value - props.minFontSize) / rangeSpan.value) * 100);
+
+const tabOrder: ReadonlyArray<{ id: AppearanceTab; label: string }> = [
+  { id: "theme", label: "主题" },
+  { id: "style", label: "风格" },
+  { id: "typography", label: "字体" },
+];
+
+function onTabKeyDown(event: KeyboardEvent, index: number) {
+  let targetIndex = -1;
+  if (event.key === "ArrowRight") targetIndex = (index + 1) % tabOrder.length;
+  else if (event.key === "ArrowLeft") targetIndex = (index - 1 + tabOrder.length) % tabOrder.length;
+  else if (event.key === "Home") targetIndex = 0;
+  else if (event.key === "End") targetIndex = tabOrder.length - 1;
+  if (targetIndex < 0) return;
+  event.preventDefault();
+  const nextTab = tabOrder[targetIndex].id;
+  activeTab.value = nextTab;
+  void nextTick(() => tabRefs.value[nextTab]?.focus());
+}
+
+const safeMin = computed(() =>
+  Number.isFinite(props.minFontSize) && Number.isFinite(props.maxFontSize)
+    ? Math.min(props.minFontSize, props.maxFontSize)
+    : 13,
+);
+const safeMax = computed(() =>
+  Number.isFinite(props.minFontSize) && Number.isFinite(props.maxFontSize)
+    ? Math.max(props.minFontSize, props.maxFontSize)
+    : 19,
+);
+const safeStep = computed(() =>
+  Number.isFinite(props.fontSizeStep) && props.fontSizeStep > 0 ? props.fontSizeStep : 1,
+);
+const safeDefaultFontSize = computed(() => {
+  const raw = Number.isFinite(props.defaultFontSize) ? props.defaultFontSize : 16;
+  return Math.max(safeMin.value, Math.min(safeMax.value, Math.round(raw)));
+});
+const safeSize = computed(() => {
+  const raw = Number.isFinite(props.fontSize) ? props.fontSize : safeDefaultFontSize.value;
+  return Math.max(safeMin.value, Math.min(safeMax.value, Math.round(raw)));
+});
+const rangeSpan = computed(() => Math.max(1, safeMax.value - safeMin.value));
+const fillPercent = computed(() => ((safeSize.value - safeMin.value) / rangeSpan.value) * 100);
 const tickCount = computed(() =>
-  Math.max(2, Math.floor(rangeSpan.value / Math.max(1, props.fontSizeStep)) + 1),
+  Math.max(2, Math.floor(rangeSpan.value / safeStep.value) + 1),
 );
 const activeFontFamily = computed(
   () => props.fonts.find((item) => item.value === props.font)?.family ?? props.fonts[0]?.family,
@@ -232,21 +279,48 @@ function bundlePreview(bundle: AppearanceBundleOption): AppearanceBundlePreview 
 }
 
 function setFontSize(next: number) {
-  const clamped = Math.max(props.minFontSize, Math.min(props.maxFontSize, next));
+  if (!Number.isFinite(next)) return;
+  const clamped = Math.max(safeMin.value, Math.min(safeMax.value, next));
   emit("update:fontSize", clamped);
 }
 </script>
 <template>
-  <div v-if="inline" class="ui-ap-panel" data-slot="appearance-picker" data-inline="true">
+  <div
+    v-if="inline"
+    class="ui-ap-panel"
+    role="region"
+    :aria-labelledby="titleId"
+    data-slot="appearance-picker"
+    data-inline="true"
+  >
     <div class="ui-ap-head">
-      <span class="ui-ap-title">{{ title }}</span>
+      <span :id="titleId" class="ui-ap-title">{{ title }}</span>
       <div class="ui-ap-tabs" role="tablist" aria-label="外观设置分组">
-        <button type="button" role="tab" :aria-selected="activeTab === 'theme'" class="ui-ap-tab" @click="activeTab = 'theme'">主题</button>
-        <button type="button" role="tab" :aria-selected="activeTab === 'style'" class="ui-ap-tab" @click="activeTab = 'style'">风格</button>
-        <button type="button" role="tab" :aria-selected="activeTab === 'typography'" class="ui-ap-tab" @click="activeTab = 'typography'">字体</button>
+        <button
+          v-for="(tab, tabIdx) in tabOrder"
+          :id="`${baseId}-tab-${tab.id}`"
+          :key="tab.id"
+          :ref="(el) => { tabRefs[tab.id] = el as HTMLButtonElement | null; }"
+          type="button"
+          role="tab"
+          :aria-selected="activeTab === tab.id"
+          :aria-controls="`${baseId}-panel-${tab.id}`"
+          :tabindex="activeTab === tab.id ? 0 : -1"
+          class="ui-ap-tab"
+          @click="activeTab = tab.id"
+          @keydown="onTabKeyDown($event, tabIdx)"
+        >
+          {{ tab.label }}
+        </button>
       </div>
     </div>
-    <div class="ui-ap-body">
+    <div
+      :id="`${baseId}-panel-${activeTab}`"
+      role="tabpanel"
+      :aria-labelledby="`${baseId}-tab-${activeTab}`"
+      tabindex="0"
+      class="ui-ap-body"
+    >
       <template v-if="activeTab === 'theme'">
         <div class="ui-ap-section">
           <div class="ui-ap-section-head">
@@ -263,7 +337,11 @@ function setFontSize(next: number) {
               :aria-pressed="mode === item.value"
               @click="emit('update:mode', item.value)"
             >
-              <span v-if="mode === item.value" class="ui-ap-check" aria-hidden="true">✓</span>
+              <span v-if="mode === item.value" class="ui-ap-check" aria-hidden="true">
+                <svg width="10" height="10" viewBox="0 0 12 12" fill="none">
+                  <path d="M2.5 6.3 5 8.8 9.7 3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </span>
               <div class="ui-ap-mini-win" :style="{ background: item.bg }">
                 <div class="ui-ap-mini-bar">
                   <span class="ui-ap-mini-dot" style="background: #f87171" />
@@ -291,7 +369,10 @@ function setFontSize(next: number) {
             <span class="ui-ap-section-label">精选主题</span>
             <span class="ui-ap-section-meta">点击直切</span>
           </div>
-          <div class="ui-ap-bundle-grid">
+          <div
+            class="ui-ap-bundle-grid"
+            :data-cols="bundles.length === 4 || bundles.length <= 2 ? '2' : '3'"
+          >
             <button
               v-for="bundle in bundles"
               :key="bundle.id"
@@ -299,9 +380,14 @@ function setFontSize(next: number) {
               class="ui-ap-card"
               :title="bundle.description || bundle.label"
               :data-active="design === bundle.design && palette === bundle.palette && mode === bundle.mode ? 'true' : undefined"
+              :aria-pressed="design === bundle.design && palette === bundle.palette && mode === bundle.mode"
               @click="emit('select-bundle', bundle)"
             >
-              <span v-if="design === bundle.design && palette === bundle.palette && mode === bundle.mode" class="ui-ap-check" aria-hidden="true">✓</span>
+              <span v-if="design === bundle.design && palette === bundle.palette && mode === bundle.mode" class="ui-ap-check" aria-hidden="true">
+                <svg width="10" height="10" viewBox="0 0 12 12" fill="none">
+                  <path d="M2.5 6.3 5 8.8 9.7 3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </span>
               <div
                 class="ui-ap-mini-win"
                 :data-glass="bundlePreview(bundle).glass ? 'true' : undefined"
@@ -334,14 +420,31 @@ function setFontSize(next: number) {
               type="button"
               class="ui-ap-palette-card"
               :data-active="palette === item.value ? 'true' : undefined"
+              :aria-pressed="palette === item.value"
               @click="emit('update:palette', item.value)"
             >
-              <span v-if="palette === item.value" class="ui-ap-check" aria-hidden="true">✓</span>
+              <span v-if="palette === item.value" class="ui-ap-check" aria-hidden="true">
+                <svg width="10" height="10" viewBox="0 0 12 12" fill="none">
+                  <path d="M2.5 6.3 5 8.8 9.7 3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </span>
               <div class="ui-ap-palette-top">
-                <span class="ui-ap-swatch-orb" :style="{ background: item.swatch }" />
+                <span
+                  class="ui-ap-swatch-orb"
+                  :style="{
+                    background: item.accent
+                      ? `linear-gradient(135deg, ${item.swatch}, ${item.accent})`
+                      : item.swatch,
+                  }"
+                />
                 <span class="ui-ap-card-name">{{ item.label.replace('（默认）', '') }}</span>
               </div>
-              <span class="ui-ap-palette-bar" :style="{ background: item.swatch }" />
+              <span
+                class="ui-ap-palette-bar"
+                :style="{
+                  background: `linear-gradient(90deg, ${item.swatch}, color-mix(in srgb, ${item.swatch} 28%, transparent))`,
+                }"
+              />
             </button>
           </div>
         </div>
@@ -351,13 +454,23 @@ function setFontSize(next: number) {
             <span class="ui-ap-size-pill">{{ safeSize }}px · {{ sizeBadgeLabel }}</span>
           </div>
           <div class="ui-ap-slider-row">
-            <button type="button" class="ui-ap-step-btn" aria-label="减小字号" :disabled="safeSize <= minFontSize" @click="setFontSize(safeSize - fontSizeStep)">A-</button>
+            <button type="button" class="ui-ap-step-btn" aria-label="减小字号" :disabled="safeSize <= safeMin" style="font-size: 11px" @click="setFontSize(safeSize - safeStep)">A-</button>
             <div class="ui-ap-range-wrap">
               <div class="ui-ap-range-track" aria-hidden="true"><div class="ui-ap-range-fill" :style="{ width: `${fillPercent}%` }" /></div>
               <div class="ui-ap-range-ticks" aria-hidden="true"><span v-for="i in tickCount" :key="i" class="ui-ap-range-tick" /></div>
-              <input type="range" class="ui-ap-range-input" aria-label="调整全站字体大小" :min="minFontSize" :max="maxFontSize" :step="fontSizeStep" :value="safeSize" @input="setFontSize(Number(($event.target as HTMLInputElement).value))" />
+              <input
+                type="range"
+                class="ui-ap-range-input"
+                aria-label="调整全站字体大小"
+                :aria-valuetext="`${safeSize}px (${sizeBadgeLabel})`"
+                :min="safeMin"
+                :max="safeMax"
+                :step="safeStep"
+                :value="safeSize"
+                @input="setFontSize(Number(($event.target as HTMLInputElement).value))"
+              />
             </div>
-            <button type="button" class="ui-ap-step-btn" aria-label="增大字号" :disabled="safeSize >= maxFontSize" @click="setFontSize(safeSize + fontSizeStep)">A+</button>
+            <button type="button" class="ui-ap-step-btn" aria-label="增大字号" :disabled="safeSize >= safeMax" style="font-size: 13px" @click="setFontSize(safeSize + safeStep)">A+</button>
           </div>
         </div>
       </template>
@@ -368,8 +481,21 @@ function setFontSize(next: number) {
             <span class="ui-ap-section-meta">{{ activeDesignLabel }}</span>
           </div>
           <div class="ui-ap-design-grid">
-            <button v-for="item in designs" :key="item.value" type="button" class="ui-ap-card" :data-active="design === item.value ? 'true' : undefined" @click="emit('update:design', item.value)">
-              <span v-if="design === item.value" class="ui-ap-check" aria-hidden="true">✓</span>
+            <button
+              v-for="item in designs"
+              :key="item.value"
+              type="button"
+              :title="item.description"
+              class="ui-ap-card"
+              :data-active="design === item.value ? 'true' : undefined"
+              :aria-pressed="design === item.value"
+              @click="emit('update:design', item.value)"
+            >
+              <span v-if="design === item.value" class="ui-ap-check" aria-hidden="true">
+                <svg width="10" height="10" viewBox="0 0 12 12" fill="none">
+                  <path d="M2.5 6.3 5 8.8 9.7 3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </span>
               <div class="ui-ap-design-stage" :data-ap-style="item.value">
                 <div class="ui-ap-design-tile">
                   <span class="ui-ap-mini-line" style="background: currentColor; width: 78%" />
@@ -378,6 +504,7 @@ function setFontSize(next: number) {
                 <div class="ui-ap-design-accent" />
               </div>
               <div class="ui-ap-card-caption"><span class="ui-ap-card-name">{{ item.label }}</span></div>
+              <span v-if="item.description" class="ui-ap-card-sub" style="padding-inline: 2px">{{ item.description.split('·')[0].trim() }}</span>
             </button>
           </div>
         </div>
@@ -387,12 +514,27 @@ function setFontSize(next: number) {
             <span class="ui-ap-section-meta">{{ activeDensityLabel }}</span>
           </div>
           <div class="ui-ap-density-grid">
-            <button v-for="item in densities" :key="item.value" type="button" class="ui-ap-card" :data-active="density === item.value ? 'true' : undefined" @click="emit('update:density', item.value)">
-              <span v-if="density === item.value" class="ui-ap-check" aria-hidden="true">✓</span>
+            <button
+              v-for="item in densities"
+              :key="item.value"
+              type="button"
+              class="ui-ap-card"
+              :data-active="density === item.value ? 'true' : undefined"
+              :aria-pressed="density === item.value"
+              @click="emit('update:density', item.value)"
+            >
+              <span v-if="density === item.value" class="ui-ap-check" aria-hidden="true">
+                <svg width="10" height="10" viewBox="0 0 12 12" fill="none">
+                  <path d="M2.5 6.3 5 8.8 9.7 3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </span>
               <div class="ui-ap-density-preview" :data-density="item.value">
                 <span v-for="i in (item.value === 'compact' ? 3 : 2)" :key="i" class="ui-ap-density-row" />
               </div>
-              <div class="ui-ap-card-caption"><span class="ui-ap-card-name">{{ item.label.split('（')[0] }}</span></div>
+              <div class="ui-ap-card-caption">
+                <span class="ui-ap-card-name">{{ item.label.split('（')[0] }}</span>
+                <span class="ui-ap-card-sub">{{ item.description ?? (item.value === 'compact' ? '高密度' : '标准间距') }}</span>
+              </div>
             </button>
           </div>
         </div>
@@ -401,19 +543,39 @@ function setFontSize(next: number) {
         <div class="ui-ap-slider-box">
           <div class="ui-ap-slider-top">
             <span class="ui-ap-section-label">字体大小</span>
-            <span class="ui-ap-size-pill">{{ safeSize }}px · {{ sizeBadgeLabel }}</span>
+            <div style="display: inline-flex; align-items: center; gap: 6px">
+              <span class="ui-ap-size-pill">{{ safeSize }}px · {{ sizeBadgeLabel }}</span>
+              <button
+                v-if="safeSize !== safeDefaultFontSize"
+                type="button"
+                class="ui-ap-reset-btn"
+                @click="setFontSize(safeDefaultFontSize)"
+              >
+                默认
+              </button>
+            </div>
           </div>
           <div class="ui-ap-slider-row">
-            <button type="button" class="ui-ap-step-btn" aria-label="减小字号" :disabled="safeSize <= minFontSize" @click="setFontSize(safeSize - fontSizeStep)">A-</button>
+            <button type="button" class="ui-ap-step-btn" aria-label="减小字号" :disabled="safeSize <= safeMin" style="font-size: 11px" @click="setFontSize(safeSize - safeStep)">A-</button>
             <div class="ui-ap-range-wrap">
               <div class="ui-ap-range-track" aria-hidden="true"><div class="ui-ap-range-fill" :style="{ width: `${fillPercent}%` }" /></div>
               <div class="ui-ap-range-ticks" aria-hidden="true"><span v-for="i in tickCount" :key="i" class="ui-ap-range-tick" /></div>
-              <input type="range" class="ui-ap-range-input" aria-label="调整全站字体大小" :min="minFontSize" :max="maxFontSize" :step="fontSizeStep" :value="safeSize" @input="setFontSize(Number(($event.target as HTMLInputElement).value))" />
+              <input
+                type="range"
+                class="ui-ap-range-input"
+                aria-label="调整全站字体大小"
+                :aria-valuetext="`${safeSize}px (${sizeBadgeLabel})`"
+                :min="safeMin"
+                :max="safeMax"
+                :step="safeStep"
+                :value="safeSize"
+                @input="setFontSize(Number(($event.target as HTMLInputElement).value))"
+              />
             </div>
-            <button type="button" class="ui-ap-step-btn" aria-label="增大字号" :disabled="safeSize >= maxFontSize" @click="setFontSize(safeSize + fontSizeStep)">A+</button>
+            <button type="button" class="ui-ap-step-btn" aria-label="增大字号" :disabled="safeSize >= safeMax" style="font-size: 13px" @click="setFontSize(safeSize + safeStep)">A+</button>
           </div>
           <div v-if="fontSizeStops.length" class="ui-ap-stops">
-            <button v-for="stop in fontSizeStops" :key="stop.value" type="button" class="ui-ap-stop-btn" :data-active="safeSize === stop.value ? 'true' : undefined" @click="setFontSize(stop.value)">
+            <button v-for="stop in fontSizeStops" :key="stop.value" type="button" class="ui-ap-stop-btn" :data-active="safeSize === stop.value ? 'true' : undefined" :aria-pressed="safeSize === stop.value" @click="setFontSize(stop.value)">
               {{ stop.label }} {{ stop.value }}
             </button>
           </div>
@@ -428,8 +590,20 @@ function setFontSize(next: number) {
             <span class="ui-ap-section-meta">{{ activeFontLabel }}</span>
           </div>
           <div class="ui-ap-font-grid">
-            <button v-for="item in fonts" :key="item.value" type="button" class="ui-ap-card" :data-active="font === item.value ? 'true' : undefined" @click="emit('update:font', item.value)">
-              <span v-if="font === item.value" class="ui-ap-check" aria-hidden="true">✓</span>
+            <button
+              v-for="item in fonts"
+              :key="item.value"
+              type="button"
+              class="ui-ap-card"
+              :data-active="font === item.value ? 'true' : undefined"
+              :aria-pressed="font === item.value"
+              @click="emit('update:font', item.value)"
+            >
+              <span v-if="font === item.value" class="ui-ap-check" aria-hidden="true">
+                <svg width="10" height="10" viewBox="0 0 12 12" fill="none">
+                  <path d="M2.5 6.3 5 8.8 9.7 3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </span>
               <div class="ui-ap-font-specimen" :style="{ fontFamily: item.family }">
                 <span class="ui-ap-font-glyph">{{ item.sample || 'Aa' }}</span>
                 <span class="ui-ap-font-demo">中英 0123</span>

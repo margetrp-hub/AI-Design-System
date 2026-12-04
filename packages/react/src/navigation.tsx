@@ -41,6 +41,7 @@ export function UiDropdownMenu({
   children,
   className,
 }: UiDropdownMenuProps) {
+  const baseId = useId();
   const [open, setOpen] = useState(false);
   const [highlightedIndex, setHighlightedIndex] = useState(-1);
   const [floatingStyle, setFloatingStyle] = useState<CSSProperties>(() =>
@@ -63,6 +64,7 @@ export function UiDropdownMenu({
   useEffect(() => {
     if (!open || typeof document === "undefined") return;
     updatePos();
+    const raf = requestAnimationFrame(() => menuRef.current?.focus());
     const enabledIndexes = items
       .map((item, idx) => (!item.disabled ? idx : -1))
       .filter((idx) => idx >= 0);
@@ -71,6 +73,14 @@ export function UiDropdownMenu({
       if (event.key === "Escape") {
         event.preventDefault();
         closeMenu(true);
+      } else if (event.key === "Tab") {
+        closeMenu(false);
+      } else if (event.key === "Home" && enabledIndexes.length) {
+        event.preventDefault();
+        setHighlightedIndex(enabledIndexes[0]);
+      } else if (event.key === "End" && enabledIndexes.length) {
+        event.preventDefault();
+        setHighlightedIndex(enabledIndexes[enabledIndexes.length - 1]);
       } else if (event.key === "ArrowDown" && enabledIndexes.length) {
         event.preventDefault();
         setHighlightedIndex((prev) => {
@@ -83,7 +93,7 @@ export function UiDropdownMenu({
           const pos = enabledIndexes.indexOf(prev);
           return enabledIndexes[(pos - 1 + enabledIndexes.length) % enabledIndexes.length];
         });
-      } else if (event.key === "Enter" && highlightedIndex >= 0) {
+      } else if ((event.key === "Enter" || event.key === " ") && highlightedIndex >= 0) {
         const picked = items[highlightedIndex];
         if (picked && !picked.disabled) {
           event.preventDefault();
@@ -107,6 +117,7 @@ export function UiDropdownMenu({
     window.addEventListener("resize", updatePos);
     window.addEventListener("scroll", updatePos, true);
     return () => {
+      cancelAnimationFrame(raf);
       document.removeEventListener("keydown", onKeyDown);
       document.removeEventListener("pointerdown", onPointerDown);
       window.removeEventListener("resize", updatePos);
@@ -139,7 +150,11 @@ export function UiDropdownMenu({
               <div
                 ref={menuRef}
                 role="menu"
+                tabIndex={-1}
                 aria-label={label}
+                aria-activedescendant={
+                  highlightedIndex >= 0 ? `${baseId}-item-${highlightedIndex}` : undefined
+                }
                 data-state="open"
                 className={classes("ui-menu", className)}
               >
@@ -148,6 +163,7 @@ export function UiDropdownMenu({
                   <Fragment key={item.id}>
                     {item.separator ? <div className="ui-separator" role="separator" /> : null}
                     <div
+                      id={`${baseId}-item-${idx}`}
                       role="menuitem"
                       aria-disabled={item.disabled || undefined}
                       data-disabled={item.disabled || undefined}

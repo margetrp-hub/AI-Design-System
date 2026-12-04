@@ -11,24 +11,26 @@ import { createParticleShapes } from "./particle-shapes.js";
 const clamp = (v, a, b, fallback) =>
   Number.isFinite(v) ? Math.min(b, Math.max(a, v)) : fallback;
 export function observeActivity(host, callback) {
-  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const reduce = window.matchMedia?.("(prefers-reduced-motion: reduce)");
   let visible = true;
-  const sync = () => callback(!document.hidden && !reduce.matches && visible);
+  const sync = () =>
+    callback(!document.hidden && !reduce?.matches && visible);
   const observer =
     typeof IntersectionObserver === "function"
       ? new IntersectionObserver((entries) => {
-          visible = entries[0].isIntersecting;
+          if (!entries?.length) return;
+          visible = entries[entries.length - 1].isIntersecting;
           sync();
         })
       : null;
   observer?.observe(host);
   document.addEventListener("visibilitychange", sync);
-  reduce.addEventListener("change", sync);
+  reduce?.addEventListener?.("change", sync);
   sync();
   return () => {
     observer?.disconnect();
     document.removeEventListener("visibilitychange", sync);
-    reduce.removeEventListener("change", sync);
+    reduce?.removeEventListener?.("change", sync);
   };
 }
 export function mountBackdrop(host, initial = {}) {
@@ -86,7 +88,7 @@ export function mountBackdrop(host, initial = {}) {
   };
   const draw = (stamp) => {
     frame = 0;
-    if (disposed || failed) return;
+    if (disposed || failed || !host.isConnected) return;
     time += last
       ? Math.min(stamp - last, 50) * 0.001 * clamp(options.speed, 0, 3, 1)
       : 0;
@@ -102,11 +104,12 @@ export function mountBackdrop(host, initial = {}) {
     host.dataset.paused = String(!running);
     state(running ? "running" : "paused");
     drawFrame?.(time);
-    if (running && drawFrame) frame = requestAnimationFrame(draw);
+    if (running && drawFrame && host.isConnected) frame = requestAnimationFrame(draw);
   }
   const move = (event) => {
     if (!active || options.paused || event.pointerType === "touch") return;
     const box = host.getBoundingClientRect();
+    if (box.width <= 0 || box.height <= 0) return;
     pointer.x = clamp((event.clientX - box.left) / box.width, 0, 1, 0.5);
     pointer.y = clamp((event.clientY - box.top) / box.height, 0, 1, 0.5);
   };
@@ -373,7 +376,9 @@ export function mountBackdrop(host, initial = {}) {
 export function mountCharacters(host, initial = {}) {
   let options = { mode: "idle", paused: false, ...initial },
     active = true,
-    frame = 0;
+    frame = 0,
+    latestX = 0,
+    latestY = 0;
   const scene = document.createElement("div");
   scene.className = "ui-auth-character-stage";
   for (const shape of ["tall", "dark", "coral", "gold"]) {
@@ -384,45 +389,51 @@ export function mountCharacters(host, initial = {}) {
     scene.append(body);
   }
   host.append(scene);
+  const resetLook = () => {
+    cancelAnimationFrame(frame);
+    frame = 0;
+    host.style.setProperty("--look-x", "0px");
+    host.style.setProperty("--look-y", "0px");
+    host.style.setProperty("--lean", "0deg");
+  };
   const sync = () => {
     host.dataset.mode = options.mode;
     host.dataset.paused = String(options.paused || !active);
-    if (options.paused || !active) {
-      cancelAnimationFrame(frame);
-      frame = 0;
-      host.style.setProperty("--look-x", "0px");
-      host.style.setProperty("--look-y", "0px");
-      host.style.setProperty("--lean", "0deg");
-    }
+    if (options.paused || !active) resetLook();
   };
   const stopActivity = observeActivity(host, (value) => {
     active = value;
     sync();
   });
+  const applyLook = () => {
+    frame = 0;
+    if (!active || options.paused || !host.isConnected) return;
+    const box = host.getBoundingClientRect();
+    if (box.width <= 0 || box.height <= 0) return;
+    const dx = clamp(
+        (latestX - box.left - box.width / 2) / box.width,
+        -1,
+        1,
+        0,
+      ),
+      dy = clamp(
+        (latestY - box.top - box.height / 2) / box.height,
+        -1,
+        1,
+        0,
+      );
+    host.style.setProperty("--look-x", `${dx * 3}px`);
+    host.style.setProperty("--look-y", `${dy * 2}px`);
+    host.style.setProperty("--lean", `${dx * -3}deg`);
+  };
   const move = (event) => {
     if (!active || options.paused || event.pointerType === "touch") return;
-    cancelAnimationFrame(frame);
-    frame = requestAnimationFrame(() => {
-      frame = 0;
-      const box = host.getBoundingClientRect();
-      const dx = clamp(
-          (event.clientX - box.left - box.width / 2) / box.width,
-          -1,
-          1,
-          0,
-        ),
-        dy = clamp(
-          (event.clientY - box.top - box.height / 2) / box.height,
-          -1,
-          1,
-          0,
-        );
-      host.style.setProperty("--look-x", `${dx * 3}px`);
-      host.style.setProperty("--look-y", `${dy * 2}px`);
-      host.style.setProperty("--lean", `${dx * -3}deg`);
-    });
+    latestX = event.clientX;
+    latestY = event.clientY;
+    if (!frame) frame = requestAnimationFrame(applyLook);
   };
   window.addEventListener("pointermove", move, { passive: true });
+  window.addEventListener("blur", resetLook);
   sync();
   return {
     update(next) {
@@ -433,6 +444,7 @@ export function mountCharacters(host, initial = {}) {
       cancelAnimationFrame(frame);
       stopActivity();
       window.removeEventListener("pointermove", move);
+      window.removeEventListener("blur", resetLook);
       scene.remove();
     },
   };
@@ -482,13 +494,14 @@ function springStep(pos, vel, target, stiffness, damping, dt) {
 
 export function trackDualSpringIndicator(host, options = {}) {
   if (!host || typeof window === "undefined") return () => {};
-  const {
-    selector = '[data-state="active"], [aria-selected="true"], [aria-current="page"]',
-    leadingStiffness = 420,
-    leadingDamping = 28,
-    trailingStiffness = 185,
-    trailingDamping = 22,
-  } = options;
+  const MAX_SPRING_FRAMES = 240;
+  const selector =
+    options.selector ??
+    '[data-state="active"], [aria-selected="true"], [aria-current="page"]';
+  const leadingStiffness = clamp(options.leadingStiffness, 10, 2000, 420);
+  const leadingDamping = clamp(options.leadingDamping, 1, 200, 28);
+  const trailingStiffness = clamp(options.trailingStiffness, 10, 2000, 185);
+  const trailingDamping = clamp(options.trailingDamping, 1, 200, 22);
   const reduce = window.matchMedia?.("(prefers-reduced-motion: reduce)");
   let left = 0;
   let right = 0;
@@ -500,6 +513,7 @@ export function trackDualSpringIndicator(host, options = {}) {
   let movingRight = true;
   let rafId = 0;
   let lastStamp = 0;
+  let frames = 0;
 
   const paint = (x, w, visible) => {
     host.style.setProperty("--ui-tab-indicator-x", `${x.toFixed(2)}px`);
@@ -513,6 +527,7 @@ export function trackDualSpringIndicator(host, options = {}) {
     cancelAnimationFrame(rafId);
     rafId = 0;
     lastStamp = 0;
+    frames = 0;
     left = targetLeft = l;
     right = targetRight = r;
     vLeft = 0;
@@ -522,6 +537,14 @@ export function trackDualSpringIndicator(host, options = {}) {
 
   const tick = (stamp) => {
     rafId = 0;
+    if (!host.isConnected) {
+      snap(targetLeft, targetRight, false);
+      return;
+    }
+    if (document.hidden || ++frames >= MAX_SPRING_FRAMES) {
+      snap(targetLeft, targetRight, true);
+      return;
+    }
     const rawDt = lastStamp ? (stamp - lastStamp) / 1000 : 1 / 60;
     const dt = clamp(rawDt, 0.001, 0.032, 1 / 60);
     lastStamp = stamp;
@@ -565,7 +588,7 @@ export function trackDualSpringIndicator(host, options = {}) {
       snap(nextLeft, nextRight, false);
       return;
     }
-    if (!initialized || reduce?.matches) {
+    if (!initialized || reduce?.matches || document.hidden) {
       initialized = true;
       snap(nextLeft, nextRight, true);
       return;
@@ -581,8 +604,13 @@ export function trackDualSpringIndicator(host, options = {}) {
     targetRight = nextRight;
     if (!rafId) {
       lastStamp = 0;
+      frames = 0;
       rafId = requestAnimationFrame(tick);
     }
+  };
+
+  const onVisibility = () => {
+    if (document.hidden && rafId) snap(targetLeft, targetRight, true);
   };
 
   const observeTargets = () => {
@@ -607,14 +635,17 @@ export function trackDualSpringIndicator(host, options = {}) {
   });
   host.addEventListener("scroll", measure, { passive: true });
   reduce?.addEventListener?.("change", measure);
+  document.addEventListener("visibilitychange", onVisibility);
   measure();
 
   return () => {
     cancelAnimationFrame(rafId);
+    rafId = 0;
     resize.disconnect();
     mutation.disconnect();
     host.removeEventListener("scroll", measure);
     reduce?.removeEventListener?.("change", measure);
+    document.removeEventListener("visibilitychange", onVisibility);
     delete host.dataset.indicatorReady;
   };
 }
@@ -688,16 +719,16 @@ export function resolveHeaderContrast(color, threshold = 0.35) {
       luminance,
       tone: "dark",
       foreground: "#ffffff",
-      muted: "rgba(255, 255, 255, 0.78)",
-      border: "rgba(255, 255, 255, 0.18)",
+      muted: "rgba(255, 255, 255, 0.86)",
+      border: "rgba(255, 255, 255, 0.2)",
     };
   }
   return {
     luminance,
     tone: "light",
     foreground: "#0f172a",
-    muted: "rgba(15, 23, 42, 0.68)",
-    border: "rgba(15, 23, 42, 0.12)",
+    muted: "rgba(15, 23, 42, 0.78)",
+    border: "rgba(15, 23, 42, 0.14)",
   };
 }
 

@@ -1,6 +1,6 @@
 # OHLao Craft UI
 
-Reusable Vue/React design workshop (401 exports · Web, Desktop WebView & Mobile H5) with visual languages, layouts, motion and browser-simulated AI examples.
+Reusable Vue/React design workshop (403 exports: 210 Vue + 193 React · Web, Desktop WebView & Mobile H5) with visual languages, layouts, motion, UiAppearancePicker theme cards/font-size slider, navbar micro-interactions, and browser-simulated AI examples.
 
 - [Start](README.md)
 - [Skill](skills/ai-design-system/SKILL.md)

@@ -663,6 +663,7 @@ test("React UiAppearancePicker SSR renders visual theme cards and font-size rang
       design: "glass",
       palette: "black-gold",
       fontSize: 17,
+      onReset: () => {},
       bundles: [
         {
           id: "liquid-black-gold",
@@ -680,4 +681,23 @@ test("React UiAppearancePicker SSR renders visual theme cards and font-size rang
   assert.match(html, /黑金流光/);
   assert.match(html, /type="range"/);
   assert.match(html, /17px/);
+  assert.match(html, /aria-valuetext="17px \(偏大\)"/);
+  assert.match(html, /role="tablist"/);
+  assert.match(html, /role="tabpanel"/);
+  assert.match(html, /aria-controls="[^"]+-panel-theme"/);
+  assert.match(html, /data-cols="2"/);
+  assert.match(html, /恢复默认/);
+
+  const hiddenResetHtml = renderToStaticMarkup(
+    h(ReactCore.UiAppearancePicker, {
+      inline: true,
+      showReset: false,
+      onReset: () => {},
+      fontSize: Number.NaN,
+      minFontSize: 19,
+      maxFontSize: 13,
+    }),
+  );
+  assert.doesNotMatch(hiddenResetHtml, /恢复默认/);
+  assert.match(hiddenResetHtml, /16px/);
 });

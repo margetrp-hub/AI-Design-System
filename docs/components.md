@@ -2,6 +2,18 @@
 
 Vue 入口 `@ai-design-system/ui`（支持 `/core`、`/ai`、`/effects`、`/studio` 子路径），React 入口 `@ai-design-system/react`（支持 `/core`、`/ai`、`/effects` 子路径），共用 `@ai-design-system/styles` 的分层样式（`core.css / languages.css / 6 套主力单语言 languages/<name>.css / effects.css / ai.css / studio.css` 或全量 `style.css`）。当前 **210 个 Vue、193 个 React 生产组件（共 403 导出）**；API 表和可操作示例见[在线工坊](https://margetrp-hub.github.io/AI-Design-System/)。源码维护在 `packages/ui/src/<domain>/` 与 `packages/react/src/`，16 个完整案例页面归属工坊 `apps/catalog/src/cases/`。`v1.2.0`–`v1.6.1` 连续补充通用双端组件与顶栏微交互（`UiAppearancePicker` 可视化主题小卡片与字号滑动选择器、双弹簧弹性下划线 `UiTabs`、边缘渐隐、吸顶/毛玻璃/智能收缩显隐/取色反色 `UiPageHeader`、`UiExpandableSearch` 展开搜索、`UiFocusCards` 聚焦虚化卡片），内置桌面端无边框窗口与移动端 `100dvh`/安全区/粗指针热区原语及双向静止自动隐藏滚动条（`scrollbars.css`）。
 
+## 1.6 外观选择器与顶栏微交互
+
+| 导出 | 接口与边界 |
+| --- | --- |
+| UiAppearancePicker | Vue `v-model:open/mode/design/palette/font/fontSize/density`、React `mode/onModeChange/...`；支持 `bundles` 精选组合、`designs` / `palettes` / `fonts` / `densities` 选项、`minFontSize/maxFontSize/fontSizeStep/fontSizeStops`（默认 13–19px）、`inline` 与 `UiPopover` 触发两种形态及 `showReset` |
+| UiPageHeader | `title/eyebrow/description`、`sticky/frosted/collapsible/autoHide/windowDrag`、`collapseThreshold/collapseProgress`、`tintColor/contrastThreshold`（调用 `resolveHeaderContrast` 自动反色）；桌面无边框拖拽区需在交互子元素加 `.ui-window-no-drag` |
+| UiExpandableSearch | Vue `v-model` + `open/defaultOpen/placeholder/clearable/collapseOnBlur` + `@submit`；React `value/onValueChange/onSubmit`；常态收起为图标按钮，点击展开输入框，Escape 关闭并返回焦点 |
+| UiFocusCards | `items: FocusCardItem[]`（含 `primary` 主卡标记）、`label`、Vue `@select` / React `onSelect`；桌面端一大两小非对称主次排版与聚焦虚化，移动端自动单列主卡置顶 |
+| UiTabs（v1.6.0 增强） | 新增 `elastic`（默认 true，双弹簧弹性指示器 `trackDualSpringIndicator`）、`edgeFade`（默认 true，横向溢出渐隐 `.ui-scroll-x`）与 `fadeSize` |
+
+组合示例：[AppearanceExamples.vue](../apps/catalog/src/examples/AppearanceExamples.vue)、[NavigationExamples.vue](../apps/catalog/src/examples/NavigationExamples.vue)、[DataExamples.vue](../apps/catalog/src/examples/DataExamples.vue)。
+
 ## 0.6 数值、选择与摘要
 
 | 导出 | 接口与边界 |
@@ -53,7 +65,7 @@ conversation 的默认桌面高度为680px，可在布局元素覆盖 `--ui-layo
 | UiInput | v-model: string；label；hint；error；required | 原生 input 属性透传，关联标签与错误 |
 | UiTextarea | 同上；rows | 原生多行输入、保留调整高度能力 |
 | UiField | label；hint；error；required；slot {id, describedby, invalid} | 复用字段外壳，宿主将 slot 属性传入自定义控件 |
-| UiSelect | v-model: string；label；options: {value,label}[] | 原生 select；其他原生属性透传 |
+| UiSelect | v-model: string；label；options: {value,label}[]；placeholder；hint；error；required | 原生 select；支持占位、提示/错误关联与原生属性透传 |
 | UiCheckbox | v-model: boolean / indeterminate；label；hideLabel；name；value；required；disabled | 半选、键盘、表单隐藏输入 |
 | UiRadioGroup | v-model: string；label；options: UiOption[]；name；required；disabled | 原生同组 radio，方向键、禁用跳过、表单提交 |
 | UiSwitch | v-model: boolean；label；disabled | 布尔选择；保存策略由宿主决定 |
