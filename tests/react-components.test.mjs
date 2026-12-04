@@ -15,9 +15,9 @@ import * as ReactAi from "../packages/react/dist/ai-entry.js";
 import * as ReactEffects from "../packages/react/dist/effects-entry.js";
 import * as Effects from "../packages/effects/index.js";
 
-test("React subpath exports expose all 193 components without overlap errors", () => {
+test("React subpath exports expose all 199 components without overlap errors", () => {
   const names = Object.keys(ReactAll).filter((key) => /^Ui[A-Z]/.test(key));
-  assert.equal(names.length, 193, `Expected 193 Ui* exports, got ${names.length}: ${names.join(", ")}`);
+  assert.equal(names.length, 199, `Expected 199 Ui* exports, got ${names.length}: ${names.join(", ")}`);
   assert.ok("UiAppearancePicker" in ReactCore);
   assert.ok("UiExpandableSearch" in ReactCore);
   assert.ok("UiFocusCards" in ReactCore);
@@ -70,6 +70,12 @@ test("React subpath exports expose all 193 components without overlap errors", (
   assert.ok("UiAgentPlanBar" in ReactAi);
   assert.ok("UiMessageFeedback" in ReactAi);
   assert.ok("UiBackdrop" in ReactEffects);
+  assert.ok("UiLiquidGlassDock" in ReactEffects);
+  assert.ok("UiOpticalCommandBar" in ReactEffects);
+  assert.ok("UiMagneticVernier" in ReactEffects);
+  assert.ok("UiOrbitalMagnifier" in ReactEffects);
+  assert.ok("UiLiquidMorphButton" in ReactEffects);
+  assert.ok("UiGyroResonator" in ReactEffects);
 });
 
 test("React SSR renders admin controls with matching .ui-* CSS classes and ARIA semantics", () => {
@@ -700,4 +706,27 @@ test("React UiAppearancePicker SSR renders visual theme cards and font-size rang
   );
   assert.doesNotMatch(hiddenResetHtml, /恢复默认/);
   assert.match(hiddenResetHtml, /16px/);
+});
+
+test("React optical & zero-GC components SSR render semantic stages safely", () => {
+  const html = renderToStaticMarkup(
+    h(
+      "div",
+      null,
+      h(ReactEffects.UiLiquidGlassDock, { label: "液态玻璃悬浮 Dock" }),
+      h(ReactEffects.UiOpticalCommandBar, { label: "光学扫光命令栏" }),
+      h(ReactEffects.UiMagneticVernier, { valueMm: 35, label: "精密磁吸游标尺" }),
+      h(ReactEffects.UiOrbitalMagnifier, { title: "Optics", label: "轨道光学放大镜" }),
+      h(ReactEffects.UiLiquidMorphButton, { phase: "syncing", label: "液态玻璃变形胶囊按钮" }),
+      h(ReactEffects.UiGyroResonator, { label: "3D 陀螺光学谐振仪" }),
+    ),
+  );
+  assert.match(html, /ui-liquid-glass-dock/);
+  assert.match(html, /ui-optical-command-bar/);
+  assert.match(html, /ui-magnetic-vernier/);
+  assert.match(html, /aria-valuenow="35"/);
+  assert.match(html, /ui-orbital-magnifier/);
+  assert.match(html, /ui-liquid-morph-button/);
+  assert.match(html, /role="button"/);
+  assert.match(html, /ui-gyro-resonator/);
 });

@@ -115,3 +115,125 @@ export interface TimelineStep {
   status: "done" | "current" | "pending" | "error";
   action?: string;
 }
+
+export interface OpticalDockItem {
+  id: "home" | "search" | "optics" | "settings" | string;
+  label: string;
+}
+
+export interface LiquidGlassDockOptions {
+  items?: OpticalDockItem[];
+  activeIndex?: number;
+  paused?: boolean;
+  autoCycle?: boolean;
+  onSelect?: (index: number, item: OpticalDockItem) => void;
+}
+
+export interface LiquidGlassDockHandle {
+  update(options: Partial<LiquidGlassDockOptions>): void;
+  select(index: number): void;
+  destroy(): void;
+}
+
+export interface OpticalCommandItem {
+  cmd: string;
+  kbd: string;
+}
+
+export interface OpticalCommandBarOptions {
+  commands?: OpticalCommandItem[];
+  paused?: boolean;
+  onCommand?: (index: number, item: OpticalCommandItem) => void;
+}
+
+export interface OpticalCommandBarHandle {
+  update(options: Partial<OpticalCommandBarOptions>): void;
+  nextBeat(): void;
+  destroy(): void;
+}
+
+export interface MagneticVernierOptions {
+  minMm?: number;
+  maxMm?: number;
+  valueMm?: number;
+  paused?: boolean;
+  onChange?: (focalMm: number) => void;
+}
+
+export interface MagneticVernierHandle {
+  update(options: Partial<MagneticVernierOptions>): void;
+  setFocalMm(focalMm: number): void;
+  destroy(): void;
+}
+
+export interface OrbitalMagnifierOptions {
+  title?: string;
+  paused?: boolean;
+}
+
+export interface OpticalSimpleHandle {
+  update(options: Record<string, unknown>): void;
+  destroy(): void;
+}
+
+export type MorphButtonPhase = "deploy" | "syncing" | "complete";
+
+export interface LiquidMorphButtonOptions {
+  phase?: MorphButtonPhase;
+  progress?: number;
+  paused?: boolean;
+  onPhaseChange?: (phase: MorphButtonPhase) => void;
+}
+
+export interface LiquidMorphButtonHandle {
+  update(options: Partial<LiquidMorphButtonOptions>): void;
+  trigger(): void;
+  destroy(): void;
+}
+
+export interface GyroResonatorOptions {
+  paused?: boolean;
+}
+
+export function quinticEaseOut(t: number): number;
+export function springOvershoot(t: number): number;
+export function sampleRoundedRectPerimeter(
+  w: number,
+  h: number,
+  r: number,
+  t: number,
+): { x: number; y: number; tx: number; ty: number; nx: number; ny: number };
+export function computeVernierTick(
+  signedDistance: number,
+  sigma?: number,
+): { weight: number; heightBoost: number; brightness: number; pushOffset: number };
+export function sampleLissajous(
+  t: number,
+  rx?: number,
+  ry?: number,
+): { x: number; y: number };
+
+export function mountLiquidGlassDock(
+  host: HTMLElement,
+  options?: LiquidGlassDockOptions,
+): LiquidGlassDockHandle;
+export function mountOpticalCommandBar(
+  host: HTMLElement,
+  options?: OpticalCommandBarOptions,
+): OpticalCommandBarHandle;
+export function mountMagneticVernier(
+  host: HTMLElement,
+  options?: MagneticVernierOptions,
+): MagneticVernierHandle;
+export function mountOrbitalMagnifier(
+  host: HTMLElement,
+  options?: OrbitalMagnifierOptions,
+): OpticalSimpleHandle;
+export function mountLiquidMorphButton(
+  host: HTMLElement,
+  options?: LiquidMorphButtonOptions,
+): LiquidMorphButtonHandle;
+export function mountGyroResonator(
+  host: HTMLElement,
+  options?: GyroResonatorOptions,
+): OpticalSimpleHandle;

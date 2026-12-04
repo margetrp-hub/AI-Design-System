@@ -53,8 +53,8 @@ export const groups = [
     title: "背景与场景特效",
     description:
       "原有登录角色、光束、星尘、流光边框与新的交互组件，使用同一套公开接口。",
-    short: "动态背景、角色与科技组件",
-    count: 8,
+    short: "动态背景、角色、光学玻璃与科技组件",
+    count: 14,
   },
   {
     id: "studio",
@@ -502,5 +502,41 @@ export const components = [
     group: "themes",
     api: "title / description / color / actions slot",
     detail: "连续工作面，统一边距和层次",
+  },
+  {
+    name: "UiLiquidGlassDock",
+    group: "assets",
+    api: "items / activeIndex / paused / autoCycle / @select",
+    detail: "WebGL2 胶囊 SDF + 单次 HiDPI 上传 + 22% 速度拉伸 + RGB 1.12/1.00/0.88 色散",
+  },
+  {
+    name: "UiOpticalCommandBar",
+    group: "assets",
+    api: "commands / paused / @command",
+    detail: "微点阵深黑画布 + 圆角矩形精确弧长高速巡航扫光与三拍节奏切换",
+  },
+  {
+    name: "UiMagneticVernier",
+    group: "assets",
+    api: "minMm / maxMm / valueMm / paused / @change",
+    detail: "49 根发丝刻度高斯磁吸拉长增亮、16.0–85.0 mm 读数与拖拽阻尼回弹",
+  },
+  {
+    name: "UiOrbitalMagnifier",
+    group: "assets",
+    api: "title / paused",
+    detail: "球面高度场 WebGL2 透镜沿 8 字利萨如轨迹巡航与悬停接管",
+  },
+  {
+    name: "UiLiquidMorphButton",
+    group: "assets",
+    api: "phase / progress / paused / @phaseChange",
+    detail: "陶瓷白底 Deploy / Syncing 波浪进度 / Complete 勾选光环弹性过冲变形胶囊",
+  },
+  {
+    name: "UiGyroResonator",
+    group: "assets",
+    api: "paused",
+    detail: "预分配 Float32Array 零 GC 三层 3D 轨道环、赤道刻度与 Z 轴景深彗尾光脉冲",
   },
 ];

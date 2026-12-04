@@ -922,3 +922,5 @@ export function observeSmartHeader(target, options = {}) {
     delete target.dataset.headerHidden;
   };
 }
+
+export * from "./optical.js";

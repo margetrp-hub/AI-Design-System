@@ -1,6 +1,19 @@
 # OHLao Craft UI 组件接口 · 1.6.1
 
-Vue 入口 `@ai-design-system/ui`（支持 `/core`、`/ai`、`/effects`、`/studio` 子路径），React 入口 `@ai-design-system/react`（支持 `/core`、`/ai`、`/effects` 子路径），共用 `@ai-design-system/styles` 的分层样式（`core.css / languages.css / 6 套主力单语言 languages/<name>.css / effects.css / ai.css / studio.css` 或全量 `style.css`）。当前 **210 个 Vue、193 个 React 生产组件（共 403 导出）**；API 表和可操作示例见[在线工坊](https://margetrp-hub.github.io/AI-Design-System/)。源码维护在 `packages/ui/src/<domain>/` 与 `packages/react/src/`，16 个完整案例页面归属工坊 `apps/catalog/src/cases/`。`v1.2.0`–`v1.6.1` 连续补充通用双端组件与顶栏微交互（`UiAppearancePicker` 可视化主题小卡片与字号滑动选择器、双弹簧弹性下划线 `UiTabs`、边缘渐隐、吸顶/毛玻璃/智能收缩显隐/取色反色 `UiPageHeader`、`UiExpandableSearch` 展开搜索、`UiFocusCards` 聚焦虚化卡片），内置桌面端无边框窗口与移动端 `100dvh`/安全区/粗指针热区原语及双向静止自动隐藏滚动条（`scrollbars.css`）。
+Vue 入口 `@ai-design-system/ui`（支持 `/core`、`/ai`、`/effects`、`/studio` 子路径），React 入口 `@ai-design-system/react`（支持 `/core`、`/ai`、`/effects` 子路径），共用 `@ai-design-system/styles` 的分层样式（`core.css / languages.css / 6 套主力单语言 languages/<name>.css / effects.css / ai.css / studio.css` 或全量 `style.css`）。当前 **216 个 Vue、199 个 React 生产组件（共 415 导出）**；API 表和可操作示例见[在线工坊](https://margetrp-hub.github.io/AI-Design-System/)。源码维护在 `packages/ui/src/<domain>/` 与 `packages/react/src/`，16 个完整案例页面归属工坊 `apps/catalog/src/cases/`。`v1.2.0`–`v1.6.1` 连续补充通用双端组件、顶栏微交互与 WebGL2/零 GC 光学玻璃特效组件（`UiLiquidGlassDock`、`UiOpticalCommandBar`、`UiMagneticVernier`、`UiOrbitalMagnifier`、`UiLiquidMorphButton`、`UiGyroResonator`、`UiAppearancePicker`、双弹簧弹性下划线 `UiTabs`、边缘渐隐、吸顶/毛玻璃/智能收缩显隐/取色反色 `UiPageHeader`、`UiExpandableSearch`、`UiFocusCards`），内置桌面端无边框窗口与移动端 `100dvh`/安全区/粗指针热区原语及双向静止自动隐藏滚动条（`scrollbars.css`）。
+
+## 1.6.1 WebGL2 光学玻璃与零 GC 画布特效
+
+| 导出 | 接口与边界 |
+| --- | --- |
+| UiLiquidGlassDock | Vue `@select(index, item)` / React `onSelect`、`items / activeIndex / paused / autoCycle`；禁用平面 blur，静态 HiDPI 白底单次上传纹理，WebGL2 胶囊 SDF 五次缓动 + 最高 22% 速度拉伸 + RGB 1.12/1.00/0.88 色散与双菲涅尔亮边 |
+| UiOpticalCommandBar | Vue `@command(index, item)` / React `onCommand`、`commands / paused`；深黑点阵画布，精确圆角矩形弧长巡航天蓝白光束与三拍节奏切换 |
+| UiMagneticVernier | `minMm(16) / maxMm(85) / valueMm / paused`、Vue `@change` / React `onChange`；49 根发丝刻度高斯距离拉长增亮、等宽 mm 实时读数、水平拖拽接管与指数阻尼回弹 |
+| UiOrbitalMagnifier | `title / paused`；纯白底与弥散天蓝光球，WebGL2 解析球面高度场透镜沿闭合 8 字利萨如轨迹巡航与悬停接管 |
+| UiLiquidMorphButton | `phase('deploy' \| 'syncing' \| 'complete') / progress / paused`、Vue `@phaseChange` / React `onPhaseChange`；陶瓷白底弹性过冲三态胶囊、波浪进度填充与勾选光环 |
+| UiGyroResonator | `paused`；深黑底预分配 `Float32Array` 零 GC 渲染三层轨道环、赤道刻度与 Z 轴景深彗尾光脉冲，悬停实时倾转视角 |
+
+组合示例：[OpticalExamples.vue](../apps/catalog/src/examples/OpticalExamples.vue)（挂于 `#assets`）。
 
 ## 1.6 外观选择器与顶栏微交互
 

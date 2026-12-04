@@ -867,6 +867,36 @@ export const usage = Object.fromEntries(
       "带步骤徽标与上下步控制的多步配置向导容器",
       "wizard shell multi step form 向导 多步",
     ],
+    [
+      "UiLiquidGlassDock",
+      "禁用平面模糊的 WebGL2 液态玻璃悬浮 Dock（五次缓动、22% 速度拉伸、RGB 色散与双菲涅尔亮边）",
+      "liquid glass dock webgl2 sdf refraction dispersion 液态玻璃 悬浮 导航 色散",
+    ],
+    [
+      "UiOpticalCommandBar",
+      "深黑点阵光学扫光命令栏，沿精确圆角矩形弧长高速巡航天蓝白光束并配合三拍节奏切词",
+      "optical command bar arc length sweep glow beam 命令栏 扫光 弧长 星芒",
+    ],
+    [
+      "UiMagneticVernier",
+      "49 根发丝刻度精密磁吸游标尺，高斯距离拉长增亮、16.0–85.0 mm 焦段读数与拖拽指数阻尼回弹",
+      "magnetic vernier scale gaussian focal ruler 游标尺 磁吸 刻度 焦段",
+    ],
+    [
+      "UiOrbitalMagnifier",
+      "纯白底轨道光学放大镜，WebGL2 解析球面高度场沿闭合 8 字利萨如轨迹巡航与悬停接管",
+      "orbital magnifier lissajous spherical lens refraction 光学 放大镜 利萨如 透镜",
+    ],
+    [
+      "UiLiquidMorphButton",
+      "陶瓷白底 WebGL2 液态玻璃变形胶囊按钮，弹性过冲切换 Deploy / Syncing 波浪 / Complete 勾选光环",
+      "liquid morph button webgl2 deploy syncing complete capsule 液态玻璃 变形 按钮 波浪",
+    ],
+    [
+      "UiGyroResonator",
+      "预分配 Float32Array 零 GC 的 3D 陀螺光学谐振仪，三层轨道环、赤道刻度与 Z 轴景深彗尾光脉冲",
+      "gyro resonator 3d orbit float32array zero-gc comet 陀螺 3D 谐振 彗尾",
+    ],
   ].map(([name, purpose, keywords]) => [
     name,
     { purpose, keywords: keywords.split(" ") },
@@ -923,6 +953,12 @@ export const limits = {
     UiPageHeader: ["sticky/autoHide/collapsible 依赖滚动容器环境；windowDrag 需在内部按钮/输入框上添加 .ui-window-no-drag 免除拖拽。"],
     UiExpandableSearch: ["仅负责收起/展开交互、清空与提交事件；实际搜索请求与防抖由宿主执行。"],
     UiFocusCards: ["桌面端默认首卡或 primary 项跨主位展示，悬停/聚焦对其余卡施加柔和虚化；移动端统一单列主卡置顶。"],
+    UiLiquidGlassDock: ["纯白底静态 HiDPI 底图仅上传一次 GPU 纹理；无 WebGL2 时自动降级 Canvas 2D。"],
+    UiOpticalCommandBar: ["按圆角矩形精确弧长参数化扫光，尊重 prefers-reduced-motion 并离屏自动暂停。"],
+    UiMagneticVernier: ["支持鼠标/触摸拖拽与左右方向键调节焦段，数值范围由 minMm..maxMm 限定。"],
+    UiOrbitalMagnifier: ["静态底图单次上传，悬停离开后平滑复位 8 字利萨如巡航轨迹。"],
+    UiLiquidMorphButton: ["三态演示按钮；真实部署/同步状态变更应由宿主接口回执驱动。"],
+    UiGyroResonator: ["动画循环采用预分配 Float32Array 零 GC 更新，支持指针倾转视角与移出平滑复位。"],
   },
   react: {
     UiTheme: [
@@ -990,6 +1026,12 @@ export const limits = {
     UiPageHeader: ["通过 tintColor 自动计算前景色对比度；windowDrag 需为内部可交互元素保留 .ui-window-no-drag。"],
     UiExpandableSearch: ["受控/非受控展开态与 onSubmit 回调；Escape 收起并将焦点归还触发按钮。"],
     UiFocusCards: ["支持桌面端主次非对称虚化与移动端单列主卡置顶，不接管路由跳转。"],
+    UiLiquidGlassDock: ["仅在 useEffect 中创建 WebGL2 折射管线，SSR 下安全渲染容器元素。"],
+    UiOpticalCommandBar: ["SSR 安全占位渲染；客户端挂载弧长扫光 Canvas 与三拍点击切换。"],
+    UiMagneticVernier: ["SSR 安全渲染 slider 语义容器；客户端挂载 49 刻度磁吸交互。"],
+    UiOrbitalMagnifier: ["客户端单次上传底图并在 unmount 时完整销毁 WebGL 资源。"],
+    UiLiquidMorphButton: ["受控 phase/progress 与非受控点击循环并用，服务端渲染仅输出语义 button 容器。"],
+    UiGyroResonator: ["客户端采用预分配 Float32Array 零分配渲染，卸载自动清理监听与帧循环。"],
   },
 };
 
@@ -1024,6 +1066,12 @@ export const nativeElements = {
   UiChartCard: "section",
   UiKeyValueEditor: "section",
   UiBulkActionBar: "aside",
+  UiLiquidGlassDock: "div",
+  UiOpticalCommandBar: "div",
+  UiMagneticVernier: "div",
+  UiOrbitalMagnifier: "div",
+  UiLiquidMorphButton: "div",
+  UiGyroResonator: "div",
 };
 export const platforms = {
   vue: {

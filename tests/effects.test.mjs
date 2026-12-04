@@ -6,6 +6,17 @@ import {
   trackDualSpringIndicator,
   observeScrollCollapse,
   observeSmartHeader,
+  quinticEaseOut,
+  springOvershoot,
+  sampleRoundedRectPerimeter,
+  computeVernierTick,
+  sampleLissajous,
+  mountLiquidGlassDock,
+  mountOpticalCommandBar,
+  mountMagneticVernier,
+  mountOrbitalMagnifier,
+  mountLiquidMorphButton,
+  mountGyroResonator,
 } from "../packages/effects/index.js";
 
 function createFakeDomEnv() {
@@ -59,6 +70,39 @@ function createFakeDomEnv() {
     }
     getAttribute(k) {
       return this._attrs.get(k) ?? null;
+    }
+    hasAttribute(k) {
+      return this._attrs.has(k);
+    }
+    replaceChildren(...nodes) {
+      this.children = [...nodes];
+    }
+    getContext(kind) {
+      if (kind !== "2d") return null;
+      const noop = () => {};
+      const grad = { addColorStop: noop };
+      return {
+        setTransform: noop,
+        fillRect: noop,
+        clearRect: noop,
+        beginPath: noop,
+        closePath: noop,
+        moveTo: noop,
+        lineTo: noop,
+        arc: noop,
+        arcTo: noop,
+        stroke: noop,
+        fill: noop,
+        save: noop,
+        restore: noop,
+        translate: noop,
+        scale: noop,
+        clip: noop,
+        drawImage: noop,
+        fillText: noop,
+        createRadialGradient: () => grad,
+        createLinearGradient: () => grad,
+      };
     }
     append(...nodes) {
       for (const n of nodes) this.children.push(n);
@@ -294,6 +338,68 @@ test("observeScrollCollapse and observeSmartHeader cancel pending RAFs on cleanu
     stopSmart();
     assert.equal(env.rafCount, 0);
     assert.equal(scroller._listeners.get("scroll")?.size ?? 0, 0);
+  } finally {
+    env.restore();
+  }
+});
+
+test("optical math helpers validate arc-length perimeter, Gaussian vernier ticks, and Lissajous loop", () => {
+  assert.equal(quinticEaseOut(0), 0);
+  assert.equal(quinticEaseOut(1), 1);
+  assert.ok(quinticEaseOut(0.5) > 0.9);
+  assert.ok(springOvershoot(0.32) > 0.95);
+
+  const p0 = sampleRoundedRectPerimeter(200, 50, 12, 0);
+  const pMid = sampleRoundedRectPerimeter(200, 50, 12, 0.5);
+  assert.ok(Math.abs(p0.x - 12) < 1e-6 && Math.abs(p0.y) < 1e-6);
+  assert.ok(Math.abs(pMid.x - 188) < 1e-4 && Math.abs(pMid.y - 50) < 1e-4);
+
+  const centerTick = computeVernierTick(0);
+  const sideTick = computeVernierTick(0.06);
+  assert.equal(centerTick.weight, 1);
+  assert.equal(centerTick.pushOffset, 0);
+  assert.ok(sideTick.pushOffset > 0);
+  assert.ok(sideTick.brightness < centerTick.brightness);
+
+  const startLoop = sampleLissajous(0);
+  const endLoop = sampleLissajous(1);
+  assert.ok(Math.abs(startLoop.x - endLoop.x) < 1e-9);
+  assert.ok(Math.abs(startLoop.y - endLoop.y) < 1e-9);
+});
+
+test("all 6 optical & zero-GC mount helpers degrade safely without WebGL2 and clean up RAFs on destroy", () => {
+  const env = createFakeDomEnv();
+  try {
+    const mounts = [
+      mountLiquidGlassDock,
+      mountOpticalCommandBar,
+      mountMagneticVernier,
+      mountOrbitalMagnifier,
+      mountLiquidMorphButton,
+      mountGyroResonator,
+    ];
+    const handles = [];
+    for (const mount of mounts) {
+      const host = new env.FakeElement();
+      host._rect = { left: 0, top: 0, width: 320, height: 196 };
+      const handle = mount(host);
+      assert.ok(host.children.length === 1);
+      assert.ok(host.dataset.optical);
+      handles.push(handle);
+    }
+
+    env.stepFrame(16);
+    handles[0].select(2);
+    handles[1].nextBeat();
+    handles[2].setFocalMm(50);
+    handles[4].trigger();
+    env.stepFrame(16);
+
+    for (const handle of handles) {
+      handle.update({ paused: true });
+      handle.destroy();
+    }
+    assert.equal(env.rafCount, 0);
   } finally {
     env.restore();
   }

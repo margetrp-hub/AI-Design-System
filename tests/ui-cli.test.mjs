@@ -47,12 +47,12 @@ test("ui prompt exits with code 3 when component is unavailable for target frame
   assert.ok(data.related.includes("vue:UiLayout"));
 });
 
-test("ui doctor reports 403 components and v1.6.1 keywords cover appearance picker, navbar, focus cards, expandable search, media, and sync", () => {
+test("ui doctor reports 415 components and v1.6.1 keywords cover optical glass, appearance picker, navbar, focus cards, expandable search, media, and sync", () => {
   const doc = runUi(["doctor"]);
   assert.equal(doc.status, 0, doc.stderr);
   const doctorData = JSON.parse(doc.stdout);
   assert.equal(doctorData.state, "ready");
-  assert.equal(doctorData.components, 403);
+  assert.equal(doctorData.components, 415);
   assert.equal(doctorData.packages.vue.version, "1.6.1");
   assert.equal(doctorData.packages.react.version, "1.6.1");
 
@@ -87,6 +87,10 @@ test("ui doctor reports 403 components and v1.6.1 keywords cover appearance pick
   const code = runUi(["find", "--framework", "react", "code"]);
   assert.equal(code.status, 0, code.stderr);
   assert.ok(JSON.parse(code.stdout).items.some((i) => i.id === "react:UiCodeBlock"));
+
+  const optical = runUi(["find", "--framework", "vue", "webgl2"]);
+  assert.equal(optical.status, 0, optical.stderr);
+  assert.ok(JSON.parse(optical.stdout).items.some((i) => i.id === "vue:UiLiquidGlassDock"));
 
   const chart = runUi(["find", "--framework", "vue", "chart"]);
   assert.equal(chart.status, 0, chart.stderr);

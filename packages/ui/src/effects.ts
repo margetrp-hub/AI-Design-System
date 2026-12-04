@@ -15,6 +15,12 @@ export { default as UiSignalOrbit } from "./effects/UiSignalOrbit.vue";
 export { default as UiCommandDock } from "./effects/UiCommandDock.vue";
 export { default as UiTerminal } from "./effects/UiTerminal.vue";
 export { default as UiTimeline } from "./effects/UiTimeline.vue";
+export { default as UiLiquidGlassDock } from "./effects/UiLiquidGlassDock.vue";
+export { default as UiOpticalCommandBar } from "./effects/UiOpticalCommandBar.vue";
+export { default as UiMagneticVernier } from "./effects/UiMagneticVernier.vue";
+export { default as UiOrbitalMagnifier } from "./effects/UiOrbitalMagnifier.vue";
+export { default as UiLiquidMorphButton } from "./effects/UiLiquidMorphButton.vue";
+export { default as UiGyroResonator } from "./effects/UiGyroResonator.vue";
 export type {
   OrbitNode,
   DockItem,
@@ -23,4 +29,7 @@ export type {
   BackdropKind,
   EffectState,
   CharacterMode,
+  OpticalDockItem,
+  OpticalCommandItem,
+  MorphButtonPhase,
 } from "@ai-design-system/effects";

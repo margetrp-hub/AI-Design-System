@@ -1,5 +1,21 @@
 # Verification
 
+## Release · 1.6.1 · Optics & Design-Skills Absorption · 2026-12-04
+
+- Absorbed landing-page conversion, Tailwind scale discipline, mandatory Tagline Reveal rules, and two-layer Figma variable governance (`Core Colors` + `Color System` Light/Dark aliases) from [elayadesign/ai-design-skills](https://github.com/elayadesign/ai-design-skills) (MIT) into [skills/ai-design-system/references/landing-and-figma.md](../skills/ai-design-system/references/landing-and-figma.md), [SKILL.md](../skills/ai-design-system/SKILL.md), and [interaction.md](../skills/ai-design-system/references/interaction.md).
+- Added 6 WebGL2 / Zero-GC Canvas optical & liquid-glass primitives across `@ai-design-system/effects` (`packages/effects/optical.js`), `@ai-design-system/styles` (`effects.css`), Vue (`packages/ui/src/effects/Ui*.vue`), React (`packages/react/src/optical.tsx`), catalog showcase ([OpticalExamples.vue](../apps/catalog/src/examples/OpticalExamples.vue) in `AssetExamples.vue`), and `registry/{usage.mjs,tasks.json,manifest.json}`, bringing total exports to **216 Vue + 199 React = 415**:
+  1. `UiLiquidGlassDock`: static HiDPI offscreen base uploaded once to GPU, quintic easing glide with up to 22% velocity stretch, capsule SDF lens magnification, RGB `1.12/1.00/0.88` dispersion, and dual Fresnel highlights (no flat CSS blur).
+  2. `UiOpticalCommandBar`: dark dot-matrix backdrop, exact rounded-rect arc-length sky-to-white sweeping beam, and 3-beat copy/kbd rhythm.
+  3. `UiMagneticVernier`: 49 hairline ticks with Gaussian magnification/brightness/push response, `16.0 mm`–`85.0 mm` monospace readout, horizontal pointer drag, and exponential damping rebound.
+  4. `UiOrbitalMagnifier`: pure white base + tight `Optics` title + diffuse sky orb, single-upload GPU texture, WebGL2 spherical height-field lens on a closed figure-8 Lissajous loop with pointer takeover.
+  5. `UiLiquidMorphButton`: ceramic-white WebGL2 morphing capsule cycling `deploy` → `syncing` (`0%`–`100%` liquid wave fill) → `complete` (stroke check + halo) with spring overshoot and rim chromatic dispersion.
+  6. `UiGyroResonator`: pre-allocated `Float32Array` zero-GC 3D multi-ring gyro with equator ticks, comet tail pulses, Z-depth perspective fog, and pointer-driven 3D tilt reset.
+- Verified after final code edits:
+  - `npm run build:registry` (exit 0, 415 exports synced with `apps/catalog/src/catalog-index.json` & `catalog-meta.ts`);
+  - `npm run check` (`build:tokens`, `build:styles`, `build:react`, `vue-tsc --noEmit`, `node --test tests/*.test.mjs` **35 / 35** passed, catalog `vite build` 3.17s with 0 warnings, `build:examples` 667ms, `build-styles.mjs --check`, `build-registry.mjs --check`) → exit 0;
+  - `npm run pack:all` (6 tarballs) & `npm run check:packages` (`"state": "verified"`) → exit 0;
+  - Headless Edge Playwright check on `http://127.0.0.1:4318/#assets` (`1440×900` & `390×844`): all 6 `.ui-optical-stage canvas` rendered (`521×196`), click/drag interactions transitioned (`deploy` → `syncing`, `54.1 mm` → `64.0 mm`), `overflowX: 0`, `pageErrors: []`, `consoleErrors: []`.
+
 ## Release · 1.6.1 · 2026-12-03
 
 Added cross-framework `UiAppearancePicker` (visual light/dark mode cards, curated theme bundles, palette swatches, visual language mini-cards, density previews, and a continuous 13–19px font-size range slider in both inline and popover modes) across Vue (`packages/ui/src/shell/UiAppearancePicker.vue`), React (`packages/react/src/appearance-picker.tsx`), and shared CSS (`packages/styles/src/appearance-picker.css`), bringing totals to **210 Vue + 193 React = 403** production exports.

@@ -257,6 +257,20 @@
       "components": ["UiPageHeader", "UiExpandableSearch", "UiTabs", "UiFocusCards"],
       "example": "apps/catalog/src/examples/NavigationExamples.vue",
       "note": "Frosted sticky/collapsible/tinted headers, expandable navbar search, dual-spring elastic tab indicator with edge fade, and asymmetric focus cards."
+    },
+    {
+      "id": "optical-liquid-glass-effects",
+      "frameworks": ["vue", "react"],
+      "components": [
+        "UiLiquidGlassDock",
+        "UiOpticalCommandBar",
+        "UiMagneticVernier",
+        "UiOrbitalMagnifier",
+        "UiLiquidMorphButton",
+        "UiGyroResonator"
+      ],
+      "example": "apps/catalog/src/examples/OpticalExamples.vue",
+      "note": "WebGL2 single-upload HiDPI capsule/spherical optical refraction lenses with RGB 1.12/1.00/0.88 dispersion and zero-GC Float32Array Canvas renderers."
     }
   ]
 }

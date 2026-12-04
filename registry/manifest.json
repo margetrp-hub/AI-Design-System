@@ -105,7 +105,7 @@
     "apps/catalog/src/AdditionalExamples.vue": "8b8cbfd47d0ff03532df5dca794112f22e792666930c2a1116dc5d70866f26f7",
     "apps/catalog/src/AiExamples.vue": "49bdb488af5865ae8a959a1a10af0f55b90fcc2afc9268bef5c417980d00070d",
     "apps/catalog/src/App.vue": "223ade6b0eaa9fcc1c0a09c0eccd4025a30dfdd19c1356c1cdf61a59a97d0183",
-    "apps/catalog/src/AssetExamples.vue": "f958f7ea024e2599b2daf08e60cefc8a4897a349ec812b3526c15ec9af5c3d23",
+    "apps/catalog/src/AssetExamples.vue": "72c90e264a7bd3667ea609487216648a17e7928f994dea23e90e864de6eb78d9",
     "apps/catalog/src/CaseExamples.vue": "d4ed12fdec4927d99c1a0e950d2d1acf7925e4f8cb1798d5bf2657c2e2b02238",
     "apps/catalog/src/CasePage.vue": "8c41cae06df85a1ee2125a8945e7bb29dc139b77a59ad0e7db183e1e0aa4e40c",
     "apps/catalog/src/CatalogNavigation.vue": "256eea0b65a6b4e4f185b61a861525565332a074c6a2ffca6ca2caf46cf31fd6",
@@ -127,23 +127,24 @@
     "apps/catalog/src/cases/DesignCase.vue": "d66952de9f0f326767c17c8f7dce1bc4474a1a6e712b7cf5de634471ca1c1500",
     "apps/catalog/src/cases/design-cases.css": "d46c2794d5863f1ea629dbea5218a2a80315dfdd6ff689435fce5d09299f5571",
     "apps/catalog/src/cases/design-cases.ts": "0399671b4ee7c0a9b8b993aa3b65e29c2945b328e2464ac534d1225b426fcd67",
-    "apps/catalog/src/catalog-index.json": "6a1a9bd6063905fb7dcd9b317000c77fdd1d1ba54b2539a6cb24e09ea5580841",
-    "apps/catalog/src/catalog-meta.ts": "e8e1e6b998ebecd6509ca20649ea86289098bd35e702000ac5fa3e5ed7fbf568",
+    "apps/catalog/src/catalog-index.json": "c5c9bb4520da191cc22a6242e5a2744eb1d713ae83ef0451e50dd2bd43020f92",
+    "apps/catalog/src/catalog-meta.ts": "436e4e60f45a40ce70e4065fbef29d079380f0a0133ff57bcbfa085119e3c2c5",
     "apps/catalog/src/catalog-sources.ts": "717b29e43240fb7caf56495c91535380fe2c8d4a553e7e314c485b9a95062663",
     "apps/catalog/src/composer.css": "ae3db55ca35b720c12e196f916f23d2bd25da90c14c43a6b898d3c7e77209b02",
     "apps/catalog/src/data.ts": "c8a778f1aeb4551652dd46f483f76240ec74f2c50e714914cb3f034bf437c3cc",
     "apps/catalog/src/examples/AppearanceExamples.vue": "d7898b534830a464ec39948be9ee71d659aa622d176dd9893428e30a954542d7",
     "apps/catalog/src/examples/CatalogSearchPanel.vue": "5eaad179ddd86a4193dc26d247f4472df24aaa6a5679b4da88538dd4122b7639",
-    "apps/catalog/src/examples/DataExamples.vue": "ce2d75b501a7cdcf0ecd4474ce539323d870c70c6851eff240ddf4c5cd531407",
-    "apps/catalog/src/examples/FeedbackExamples.vue": "9db13a65933b5f956de44c842fcec539a3827a76433cfa720a56dbaa1c99f311",
+    "apps/catalog/src/examples/DataExamples.vue": "0af0625207c25d9df9e837a05d6195818d0cd2c675980331744bf72b0d174f36",
+    "apps/catalog/src/examples/FeedbackExamples.vue": "6c2b8920463c7d63bd5966d21ab5a33c46896234442481441c1fa7c99836d8e4",
     "apps/catalog/src/examples/FormsExamples.vue": "26c4a6a5868e6799fdade38870f09ff8aeb93a1b619cbcdd1a2ce40847c9d06a",
     "apps/catalog/src/examples/NavigationExamples.vue": "aa87c6757e781c659a467fea2187c9b9a797f8235b48eb5c37d4828b23506005",
+    "apps/catalog/src/examples/OpticalExamples.vue": "6cb94b94c2df082ae8b83a9af83312e92c6d26a94840bed581dee70082fa245f",
     "apps/catalog/src/examples/OverlaysExamples.vue": "e5556303aea1b1e77140a3f895d0a31012c1e705fdcbf5248558269e0e1e6765",
     "apps/catalog/src/examples/OverviewExamples.vue": "6b2d10a83d554bd175556b94cf48457206da95aeb90153ca2660c04d087fd8a6",
     "apps/catalog/src/examples/demo-state.ts": "225f227c89aafb67d3729ea28452bd5f697510719af219e27c02ef5bfe6d0fc3",
     "apps/catalog/src/fonts.css": "0dd1e41656a735a58f5e21d8af0b77109a08e899834e823465cb447b5c4d59e0",
     "apps/catalog/src/library.css": "d0066c20995153c3025ec8060e7bcc83646733cddc6735f92060095cf7ffb9ba",
-    "apps/catalog/src/library.ts": "2ac3dd60372d226e6173e1a1cc9abdb542f13a8818dec7724bc091ab190dfcf5",
+    "apps/catalog/src/library.ts": "a03f038588067514c05f2f4e5ef7d4408d02b41213818f98fefb8ac2246e8837",
     "apps/catalog/src/main.ts": "bcc3bdf01697dd27c3edb4bd8165d253a8fa916013531773a7a5257a55cc6f19",
     "apps/catalog/src/platforms.ts": "2fbaf434c43f7910b29352b9e0a0777316a3b282d4b4fa84874ccdd4630eda19",
     "apps/catalog/src/settings.css": "3ac85bd69abe1460b96e464efaeb35fbde78f794a2f6187c41c1c77318421484",
@@ -162,8 +163,9 @@
     "examples/vue/index.html": "20ecd3e59475721e46b546400cf37e3b8f5444aa15e86dcb53f19ce5034744f7",
     "examples/vue/main.ts": "59d4afd7e1fa41b509cd7893f2ac8c39a9b00fc293b733be74a83d9c1673470d",
     "packages/effects/README.md": "be8ecc93b538a9af421ca3bbcb49ff64c7a09dfd1b7051e3c24d6a5c25c6e2f3",
-    "packages/effects/index.d.ts": "aa9e70b8966d565f812dfe32e68c323f1c7efdcf3b20047fb52a3ef8d9206ba1",
-    "packages/effects/index.js": "20f37736c547816e13e82915b94d70e0592bd3456a15637071edb082c8b19fe9",
+    "packages/effects/index.d.ts": "4e19540624015faf825eb4a70b91f9b69a221110a64319391fa375b84e6a4846",
+    "packages/effects/index.js": "bcedbbaf52e78decc91b546c6296ade0e7626a79cd98b8e89c5654fae1a1541b",
+    "packages/effects/optical.js": "0ab725ef46a3ec80ed5f94121bb233b44bedcbad4b3bb14afcc8f251a0e0b253",
     "packages/effects/package.json": "f71455f6673bbeee9eee897111272703b5c9b156a1af8ae1ae106e74d3af83f1",
     "packages/effects/particle-shapes.js": "349d26541b2dbd0c6aa37581b556f6a3f5c5fc6a58fe158e4af994a8c6f8e3ae",
     "packages/effects/shaders.js": "dea7e15751886c2cc14399d6816b9f748035e4cb7cd404ed748fac66ac5e8a66",
@@ -188,7 +190,7 @@
     "packages/react/src/business.tsx": "0742797d3de7dd1e6bf7eab88f5caa3d413ddd0a412847527e18b03babaa97d3",
     "packages/react/src/core.ts": "4d4c68337186cb0b107c627700971f134202f79b6359edca571321cc4562d0fc",
     "packages/react/src/data.tsx": "16e5449328205aafc39cbda461d983bc22bd3659f9c5a8369f3fca1201699b2a",
-    "packages/react/src/effects-entry.ts": "3d1ab78509bdd5ee8af2cfc5d46ad7a9497a5dee275c5756074c1893c4348b6e",
+    "packages/react/src/effects-entry.ts": "1dd2d4bbf86b768a92ce6508c593d02ba3882967bbae2e1a1b54878d2135654f",
     "packages/react/src/effects.tsx": "bc2dc97966982fa7b18167385a381a88f464c0ac3284f7c9adfc1af16a6cc36a",
     "packages/react/src/feedback.tsx": "bb1478fef5195a2d8036d1ba25e4c5e190feee967678b3e26990596045cbb496",
     "packages/react/src/forms.tsx": "5436bb157d74fdbcdf7836cd20e4ad7d8829d0379e581ced05a3f3726c65728d",
@@ -204,6 +206,7 @@
     "packages/react/src/navigation.tsx": "63973bdd997403b5a44af9242fc97c63b7bbeecced633a4fe976d6ab46361c1e",
     "packages/react/src/ops-monitoring.tsx": "1878b6b9d5132f3e3a58779e0ef58d07eb1106e8953e27d70a3242714bfa7f22",
     "packages/react/src/ops.tsx": "0cd311d3f8bfbbca7d3085c5f1483a2589d1dd11c27f3fa8717449831dede182",
+    "packages/react/src/optical.tsx": "3aa39b096e5a8209bc33fb57ea497d8b059927b4379fc5ec38ea789a271ac1df",
     "packages/react/src/overlays.tsx": "6808f99cf308e95f66fd03c824f2541c4e9e8af3b9675abb76b22b770fef19a9",
     "packages/react/src/platform-screen.tsx": "240da36fccdf1ddfce682d084afd54b0ade9620a50c967752ae07c5e0a393514",
     "packages/react/src/platform.tsx": "5907b375fb0e4b95d9549ae9c690e18d3993912a8438248b51e4f00ed3c0dd81",
@@ -228,7 +231,7 @@
     "packages/styles/ai.css": "d780e955819fe4b89846fd426df7dde0d010748002852491c50f3cb7cadf9564",
     "packages/styles/components.css": "a9229c0f138535580a449060f03ede451684ca972342d5f867e5fbedec3d19a9",
     "packages/styles/core.css": "09ccff5e1e77d23226614179bf05b4739470780ee93cd50a594e6bac6ab99b70",
-    "packages/styles/effects.css": "26e29647f0393d2f9622b131df480653db4d8e5945f2285780e260d8cabf1f88",
+    "packages/styles/effects.css": "97b58bba521007d1cc807692675d769fdb19c0b86a3c606fb650284840a7fb5a",
     "packages/styles/languages.css": "f4c0001d2fec137333d4fd30744ff88efaea9143c07452421a39d7d18e0b4e33",
     "packages/styles/languages/astryx.css": "8a6b838215094e9ab9b03762c85912b56d582d27078680732f4d4b26bc818919",
     "packages/styles/languages/atelier.css": "d1b4d86394382bbcd5345d602675535ee43f1e8bb81fd3a6d70fa9bf9cbcb7fd",
@@ -337,12 +340,18 @@
     "packages/ui/src/data/UiStatCard.vue": "1916e74b39a8caeebb955ed7f8ae6ce1ee2dadde4344291ed28d20fb57ff1a4c",
     "packages/ui/src/data/UiTable.vue": "b6ee281fbd0244c2893e51e6d8cf1c6f3ac6956fce488644723729ff8d92e87c",
     "packages/ui/src/effects.css": "536e175e474fc088d727569b390f896e139652c0a444c3f142c19b99cda8ccdd",
-    "packages/ui/src/effects.ts": "97fa0216b726a9f84261d854962779e7eb94084ab6ca878265158a8fd5045e9d",
+    "packages/ui/src/effects.ts": "2e42eb2bda3a99a184ab2b12b4b7de4beada0f2b52a4cb64cb290ff10cd2f4d4",
     "packages/ui/src/effects/UiAuthCharacters.vue": "4c5030d4cbef6e8ed75c8b364c7bdd3972a0e4e1563abb28a9322941f34bdd00",
     "packages/ui/src/effects/UiAuthLayout.vue": "9d026405598c5e6e116da2597a8cf90298ecaf97822e99e37713abbb9dadefb4",
     "packages/ui/src/effects/UiBackdrop.vue": "f9791079071ad429c78b688fa28530ecaf2a7f94564f927a2fb1fb89667df169",
     "packages/ui/src/effects/UiCommandDock.vue": "e3edccee520e34ed8f169e2686e961704bc12e6ed6f4da1f3f44e21e244694ed",
     "packages/ui/src/effects/UiGlowBorder.vue": "f9fff7d4b3ba37c40022d02c348a5a533495e24be1441f95cb42f1b2f0d8807a",
+    "packages/ui/src/effects/UiGyroResonator.vue": "4ffa667c91bcbf635d0a22aa56d2c28e6979172f2763c15c4eaaf545b406dd32",
+    "packages/ui/src/effects/UiLiquidGlassDock.vue": "92569f23d6ca9e17cea5a72ec0040461fd5fdf7b215accd8c0cd03b15ef20599",
+    "packages/ui/src/effects/UiLiquidMorphButton.vue": "feae9a49394af5d83f574ce9656eda2f2e8307474fa5147c48e7ea38f5dc53a5",
+    "packages/ui/src/effects/UiMagneticVernier.vue": "59ff3b98bdca84c5e8649c187a1d0b60062d785d59cc2ebbdc1fceba0d1d3024",
+    "packages/ui/src/effects/UiOpticalCommandBar.vue": "f1193e35e0a7c7f176d026595bcebd6608b288accdd8b14012781bbf138b44dd",
+    "packages/ui/src/effects/UiOrbitalMagnifier.vue": "a293646300855e9d23b60823c6ca37a9bf5c22423ea56067889b81c2ae6cb668",
     "packages/ui/src/effects/UiSignalOrbit.vue": "34b5ca5058386d6086fc2843952dd3ef48df3f108bc3b56bb3f259119edc2c78",
     "packages/ui/src/effects/UiTerminal.vue": "b7ef5f8c45968d3f282d21e88b7e9efd99a40edc8973227873b7dc2699609e9e",
     "packages/ui/src/effects/UiTimeline.vue": "ab533abdabed510aceac0c44d12d4ed653310bdb773ff20e26c2e11f879d75cf",
@@ -499,9 +508,9 @@
     "packages/ui/src/workbench/UiWorkspaceTabs.vue": "2bc8bc647f1c57904f649aa77d0c2d622d790b53c284ceff374c4dd18c3da689",
     "packages/ui/tsconfig.json": "0cc7086fe78ec8400d1d373da7470fa39ff7a6ef245127718a9c9861a8b507c5",
     "packages/ui/vite.config.ts": "2b5bec2b29996268038a2b2ddcab11150d1564b6aab909c3d238f89b4ee0c8af",
-    "registry/tasks.json": "61ab19aed120d6e65586ccaed8072d88135a1753f913117819d3b1a45ab22124",
-    "registry/usage.mjs": "9c33c7de93b1c61067ea3e3af262a3952a9ab377f8edb418ec5ed5d7e6603c9f",
-    "scripts/build-registry.mjs": "11c4640f94bc8cd0b455a5bf287c2eafbd5a5f920161ed43173b0be3eb50f147"
+    "registry/tasks.json": "36d540f871a64671bcef5dd0ce0acae58ffe67f0efba42e7f0dd70258bb2bb59",
+    "registry/usage.mjs": "52e85d7de78c58251be50bfd3682b962a3cbc7a92d401a3e693588ee1c4796c2",
+    "scripts/build-registry.mjs": "aa4394b060b6cb8e614f680b2a561ec656279b9dee8b2aa07714a5a8e81c08f5"
   },
   "items": [
     {
@@ -1321,6 +1330,18 @@
       "purpose": "ModelOption"
     },
     {
+      "id": "vue:MorphButtonPhase",
+      "framework": "vue",
+      "name": "MorphButtonPhase",
+      "kind": "type",
+      "package": "@ai-design-system/ui",
+      "version": "1.6.1",
+      "source": "packages/ui/src/index.ts",
+      "declaration": "packages/effects/index.d.ts",
+      "signatures": [],
+      "purpose": "MorphButtonPhase"
+    },
+    {
       "id": "vue:MotionPreset",
       "framework": "vue",
       "name": "MotionPreset",
@@ -1343,6 +1364,30 @@
       "declaration": "packages/ui/dist/shell/UiNotificationCenter.vue.d.ts",
       "signatures": [],
       "purpose": "NotificationEntry"
+    },
+    {
+      "id": "vue:OpticalCommandItem",
+      "framework": "vue",
+      "name": "OpticalCommandItem",
+      "kind": "type",
+      "package": "@ai-design-system/ui",
+      "version": "1.6.1",
+      "source": "packages/ui/src/index.ts",
+      "declaration": "packages/effects/index.d.ts",
+      "signatures": [],
+      "purpose": "OpticalCommandItem"
+    },
+    {
+      "id": "vue:OpticalDockItem",
+      "framework": "vue",
+      "name": "OpticalDockItem",
+      "kind": "type",
+      "package": "@ai-design-system/ui",
+      "version": "1.6.1",
+      "source": "packages/ui/src/index.ts",
+      "declaration": "packages/effects/index.d.ts",
+      "signatures": [],
+      "purpose": "OpticalDockItem"
     },
     {
       "id": "vue:OrbitNode",
@@ -3554,6 +3599,7 @@
         "apps/catalog/src/MotionExamples.vue",
         "apps/catalog/src/DesignComposer.vue",
         "apps/catalog/src/ColorExamples.vue",
+        "apps/catalog/src/examples/OpticalExamples.vue",
         "apps/catalog/src/AiExamples.vue",
         "apps/catalog/src/TaskLogExamples.vue"
       ]
@@ -4024,6 +4070,7 @@
         "apps/catalog/src/DesignComposer.vue",
         "apps/catalog/src/ColorExamples.vue",
         "apps/catalog/src/AssetExamples.vue",
+        "apps/catalog/src/examples/OpticalExamples.vue",
         "apps/catalog/src/AiExamples.vue",
         "apps/catalog/src/TaskLogExamples.vue",
         "apps/catalog/src/StudioExamples.vue",
@@ -7206,6 +7253,57 @@
       ]
     },
     {
+      "id": "vue:UiGyroResonator",
+      "framework": "vue",
+      "name": "UiGyroResonator",
+      "kind": "component",
+      "package": "@ai-design-system/ui",
+      "version": "1.6.1",
+      "source": "packages/ui/src/effects/UiGyroResonator.vue",
+      "declaration": "packages/ui/dist/effects/UiGyroResonator.vue.d.ts",
+      "layer": "effects",
+      "importPath": "@ai-design-system/ui/effects",
+      "purpose": "预分配 Float32Array 零 GC 的 3D 陀螺光学谐振仪，三层轨道环、赤道刻度与 Z 轴景深彗尾光脉冲",
+      "keywords": [
+        "gyro",
+        "resonator",
+        "3d",
+        "orbit",
+        "float32array",
+        "zero-gc",
+        "comet",
+        "陀螺",
+        "3D",
+        "谐振",
+        "彗尾"
+      ],
+      "props": [
+        {
+          "name": "label",
+          "required": false,
+          "type": "string | undefined"
+        },
+        {
+          "name": "paused",
+          "required": false,
+          "type": "boolean | undefined"
+        }
+      ],
+      "events": [],
+      "slots": [],
+      "defaults": {
+        "paused": "false",
+        "label": "\"3D 陀螺光学谐振仪\""
+      },
+      "models": [],
+      "limits": [
+        "动画循环采用预分配 Float32Array 零 GC 更新，支持指针倾转视角与移出平滑复位。"
+      ],
+      "examples": [
+        "apps/catalog/src/examples/OpticalExamples.vue"
+      ]
+    },
+    {
       "id": "vue:UiHealthCheckList",
       "framework": "vue",
       "name": "UiHealthCheckList",
@@ -8169,6 +8267,145 @@
       "examples": []
     },
     {
+      "id": "vue:UiLiquidGlassDock",
+      "framework": "vue",
+      "name": "UiLiquidGlassDock",
+      "kind": "component",
+      "package": "@ai-design-system/ui",
+      "version": "1.6.1",
+      "source": "packages/ui/src/effects/UiLiquidGlassDock.vue",
+      "declaration": "packages/ui/dist/effects/UiLiquidGlassDock.vue.d.ts",
+      "layer": "effects",
+      "importPath": "@ai-design-system/ui/effects",
+      "purpose": "禁用平面模糊的 WebGL2 液态玻璃悬浮 Dock（五次缓动、22% 速度拉伸、RGB 色散与双菲涅尔亮边）",
+      "keywords": [
+        "liquid",
+        "glass",
+        "dock",
+        "webgl2",
+        "sdf",
+        "refraction",
+        "dispersion",
+        "液态玻璃",
+        "悬浮",
+        "导航",
+        "色散"
+      ],
+      "props": [
+        {
+          "name": "activeIndex",
+          "required": false,
+          "type": "number | undefined"
+        },
+        {
+          "name": "autoCycle",
+          "required": false,
+          "type": "boolean | undefined"
+        },
+        {
+          "name": "items",
+          "required": false,
+          "type": "OpticalDockItem[] | undefined"
+        },
+        {
+          "name": "label",
+          "required": false,
+          "type": "string | undefined"
+        },
+        {
+          "name": "paused",
+          "required": false,
+          "type": "boolean | undefined"
+        }
+      ],
+      "events": [
+        {
+          "name": "select",
+          "type": "((index: number, item: OpticalDockItem) => any) | undefined"
+        }
+      ],
+      "slots": [],
+      "defaults": {
+        "paused": "false",
+        "autoCycle": "true",
+        "label": "\"液态玻璃悬浮 Dock\""
+      },
+      "models": [],
+      "limits": [
+        "纯白底静态 HiDPI 底图仅上传一次 GPU 纹理；无 WebGL2 时自动降级 Canvas 2D。"
+      ],
+      "examples": [
+        "apps/catalog/src/examples/OpticalExamples.vue"
+      ]
+    },
+    {
+      "id": "vue:UiLiquidMorphButton",
+      "framework": "vue",
+      "name": "UiLiquidMorphButton",
+      "kind": "component",
+      "package": "@ai-design-system/ui",
+      "version": "1.6.1",
+      "source": "packages/ui/src/effects/UiLiquidMorphButton.vue",
+      "declaration": "packages/ui/dist/effects/UiLiquidMorphButton.vue.d.ts",
+      "layer": "effects",
+      "importPath": "@ai-design-system/ui/effects",
+      "purpose": "陶瓷白底 WebGL2 液态玻璃变形胶囊按钮，弹性过冲切换 Deploy / Syncing 波浪 / Complete 勾选光环",
+      "keywords": [
+        "liquid",
+        "morph",
+        "button",
+        "webgl2",
+        "deploy",
+        "syncing",
+        "complete",
+        "capsule",
+        "液态玻璃",
+        "变形",
+        "按钮",
+        "波浪"
+      ],
+      "props": [
+        {
+          "name": "label",
+          "required": false,
+          "type": "string | undefined"
+        },
+        {
+          "name": "paused",
+          "required": false,
+          "type": "boolean | undefined"
+        },
+        {
+          "name": "phase",
+          "required": false,
+          "type": "MorphButtonPhase | undefined"
+        },
+        {
+          "name": "progress",
+          "required": false,
+          "type": "number | undefined"
+        }
+      ],
+      "events": [
+        {
+          "name": "phaseChange",
+          "type": "((phase: MorphButtonPhase) => any) | undefined"
+        }
+      ],
+      "slots": [],
+      "defaults": {
+        "paused": "false",
+        "label": "\"液态玻璃变形胶囊按钮\""
+      },
+      "models": [],
+      "limits": [
+        "三态演示按钮；真实部署/同步状态变更应由宿主接口回执驱动。"
+      ],
+      "examples": [
+        "apps/catalog/src/examples/OpticalExamples.vue"
+      ]
+    },
+    {
       "id": "vue:UiLogStreamPanel",
       "framework": "vue",
       "name": "UiLogStreamPanel",
@@ -8210,6 +8447,78 @@
       "models": [],
       "limits": [],
       "examples": []
+    },
+    {
+      "id": "vue:UiMagneticVernier",
+      "framework": "vue",
+      "name": "UiMagneticVernier",
+      "kind": "component",
+      "package": "@ai-design-system/ui",
+      "version": "1.6.1",
+      "source": "packages/ui/src/effects/UiMagneticVernier.vue",
+      "declaration": "packages/ui/dist/effects/UiMagneticVernier.vue.d.ts",
+      "layer": "effects",
+      "importPath": "@ai-design-system/ui/effects",
+      "purpose": "49 根发丝刻度精密磁吸游标尺，高斯距离拉长增亮、16.0–85.0 mm 焦段读数与拖拽指数阻尼回弹",
+      "keywords": [
+        "magnetic",
+        "vernier",
+        "scale",
+        "gaussian",
+        "focal",
+        "ruler",
+        "游标尺",
+        "磁吸",
+        "刻度",
+        "焦段"
+      ],
+      "props": [
+        {
+          "name": "label",
+          "required": false,
+          "type": "string | undefined"
+        },
+        {
+          "name": "maxMm",
+          "required": false,
+          "type": "number | undefined"
+        },
+        {
+          "name": "minMm",
+          "required": false,
+          "type": "number | undefined"
+        },
+        {
+          "name": "paused",
+          "required": false,
+          "type": "boolean | undefined"
+        },
+        {
+          "name": "valueMm",
+          "required": false,
+          "type": "number | undefined"
+        }
+      ],
+      "events": [
+        {
+          "name": "change",
+          "type": "((focalMm: number) => any) | undefined"
+        }
+      ],
+      "slots": [],
+      "defaults": {
+        "minMm": "16",
+        "maxMm": "85",
+        "paused": "false",
+        "label": "\"精密磁吸游标尺\""
+      },
+      "models": [],
+      "limits": [
+        "支持鼠标/触摸拖拽与左右方向键调节焦段，数值范围由 minMm..maxMm 限定。"
+      ],
+      "examples": [
+        "apps/catalog/src/examples/OpticalExamples.vue"
+      ]
     },
     {
       "id": "vue:UiMarquee",
@@ -9189,6 +9498,68 @@
       ]
     },
     {
+      "id": "vue:UiOpticalCommandBar",
+      "framework": "vue",
+      "name": "UiOpticalCommandBar",
+      "kind": "component",
+      "package": "@ai-design-system/ui",
+      "version": "1.6.1",
+      "source": "packages/ui/src/effects/UiOpticalCommandBar.vue",
+      "declaration": "packages/ui/dist/effects/UiOpticalCommandBar.vue.d.ts",
+      "layer": "effects",
+      "importPath": "@ai-design-system/ui/effects",
+      "purpose": "深黑点阵光学扫光命令栏，沿精确圆角矩形弧长高速巡航天蓝白光束并配合三拍节奏切词",
+      "keywords": [
+        "optical",
+        "command",
+        "bar",
+        "arc",
+        "length",
+        "sweep",
+        "glow",
+        "beam",
+        "命令栏",
+        "扫光",
+        "弧长",
+        "星芒"
+      ],
+      "props": [
+        {
+          "name": "commands",
+          "required": false,
+          "type": "OpticalCommandItem[] | undefined"
+        },
+        {
+          "name": "label",
+          "required": false,
+          "type": "string | undefined"
+        },
+        {
+          "name": "paused",
+          "required": false,
+          "type": "boolean | undefined"
+        }
+      ],
+      "events": [
+        {
+          "name": "command",
+          "type": "((index: number, item: OpticalCommandItem) => any) | undefined"
+        }
+      ],
+      "slots": [],
+      "defaults": {
+        "paused": "false",
+        "label": "\"光学扫光命令栏\""
+      },
+      "models": [],
+      "limits": [
+        "按圆角矩形精确弧长参数化扫光，尊重 prefers-reduced-motion 并离屏自动暂停。"
+      ],
+      "examples": [
+        "apps/catalog/src/examples/OpticalExamples.vue"
+      ]
+    },
+    {
       "id": "vue:UiOption",
       "framework": "vue",
       "name": "UiOption",
@@ -9199,6 +9570,62 @@
       "declaration": "packages/ui/dist/core/types.d.ts",
       "signatures": [],
       "purpose": "UiOption"
+    },
+    {
+      "id": "vue:UiOrbitalMagnifier",
+      "framework": "vue",
+      "name": "UiOrbitalMagnifier",
+      "kind": "component",
+      "package": "@ai-design-system/ui",
+      "version": "1.6.1",
+      "source": "packages/ui/src/effects/UiOrbitalMagnifier.vue",
+      "declaration": "packages/ui/dist/effects/UiOrbitalMagnifier.vue.d.ts",
+      "layer": "effects",
+      "importPath": "@ai-design-system/ui/effects",
+      "purpose": "纯白底轨道光学放大镜，WebGL2 解析球面高度场沿闭合 8 字利萨如轨迹巡航与悬停接管",
+      "keywords": [
+        "orbital",
+        "magnifier",
+        "lissajous",
+        "spherical",
+        "lens",
+        "refraction",
+        "光学",
+        "放大镜",
+        "利萨如",
+        "透镜"
+      ],
+      "props": [
+        {
+          "name": "label",
+          "required": false,
+          "type": "string | undefined"
+        },
+        {
+          "name": "paused",
+          "required": false,
+          "type": "boolean | undefined"
+        },
+        {
+          "name": "title",
+          "required": false,
+          "type": "string | undefined"
+        }
+      ],
+      "events": [],
+      "slots": [],
+      "defaults": {
+        "title": "\"Optics\"",
+        "paused": "false",
+        "label": "\"轨道光学放大镜\""
+      },
+      "models": [],
+      "limits": [
+        "静态底图单次上传，悬停离开后平滑复位 8 字利萨如巡航轨迹。"
+      ],
+      "examples": [
+        "apps/catalog/src/examples/OpticalExamples.vue"
+      ]
     },
     {
       "id": "vue:UiOrderStatusTrack",
@@ -13218,6 +13645,7 @@
         "apps/catalog/src/DesignComposer.vue",
         "apps/catalog/src/ColorExamples.vue",
         "apps/catalog/src/AssetExamples.vue",
+        "apps/catalog/src/examples/OpticalExamples.vue",
         "apps/catalog/src/AiExamples.vue"
       ]
     },
@@ -16298,6 +16726,18 @@
       "purpose": "ModelOption"
     },
     {
+      "id": "react:MorphButtonPhase",
+      "framework": "react",
+      "name": "MorphButtonPhase",
+      "kind": "type",
+      "package": "@ai-design-system/react",
+      "version": "1.6.1",
+      "source": "packages/react/src/index.tsx",
+      "declaration": "packages/effects/index.d.ts",
+      "signatures": [],
+      "purpose": "MorphButtonPhase"
+    },
+    {
       "id": "react:NotificationEntry",
       "framework": "react",
       "name": "NotificationEntry",
@@ -16308,6 +16748,30 @@
       "declaration": "packages/react/dist/shell.d.ts",
       "signatures": [],
       "purpose": "NotificationEntry"
+    },
+    {
+      "id": "react:OpticalCommandItem",
+      "framework": "react",
+      "name": "OpticalCommandItem",
+      "kind": "type",
+      "package": "@ai-design-system/react",
+      "version": "1.6.1",
+      "source": "packages/react/src/index.tsx",
+      "declaration": "packages/effects/index.d.ts",
+      "signatures": [],
+      "purpose": "OpticalCommandItem"
+    },
+    {
+      "id": "react:OpticalDockItem",
+      "framework": "react",
+      "name": "OpticalDockItem",
+      "kind": "type",
+      "package": "@ai-design-system/react",
+      "version": "1.6.1",
+      "source": "packages/react/src/index.tsx",
+      "declaration": "packages/effects/index.d.ts",
+      "signatures": [],
+      "purpose": "OpticalDockItem"
     },
     {
       "id": "react:OrbitNode",
@@ -22866,6 +23330,65 @@
       "purpose": "UiGlowBorderProps"
     },
     {
+      "id": "react:UiGyroResonator",
+      "framework": "react",
+      "name": "UiGyroResonator",
+      "kind": "component",
+      "package": "@ai-design-system/react",
+      "version": "1.6.1",
+      "source": "packages/react/src/optical.tsx",
+      "declaration": "packages/react/dist/optical.d.ts",
+      "layer": "effects",
+      "importPath": "@ai-design-system/react/effects",
+      "purpose": "预分配 Float32Array 零 GC 的 3D 陀螺光学谐振仪，三层轨道环、赤道刻度与 Z 轴景深彗尾光脉冲",
+      "keywords": [
+        "gyro",
+        "resonator",
+        "3d",
+        "orbit",
+        "float32array",
+        "zero-gc",
+        "comet",
+        "陀螺",
+        "3D",
+        "谐振",
+        "彗尾"
+      ],
+      "props": [
+        {
+          "name": "label",
+          "required": false,
+          "type": "string | undefined"
+        },
+        {
+          "name": "paused",
+          "required": false,
+          "type": "boolean | undefined"
+        }
+      ],
+      "events": [],
+      "slots": [],
+      "defaults": {},
+      "models": [],
+      "nativeProps": "React.ComponentPropsWithoutRef<'div'>; native attributes are accepted; see source for owned style/keyboard behavior. Ref forwarding only on UiButton, UiInput, UiTextarea, UiSurface and UiTable.",
+      "limits": [
+        "客户端采用预分配 Float32Array 零分配渲染，卸载自动清理监听与帧循环。"
+      ],
+      "examples": []
+    },
+    {
+      "id": "react:UiGyroResonatorProps",
+      "framework": "react",
+      "name": "UiGyroResonatorProps",
+      "kind": "type",
+      "package": "@ai-design-system/react",
+      "version": "1.6.1",
+      "source": "packages/react/src/index.tsx",
+      "declaration": "packages/react/dist/optical.d.ts",
+      "signatures": [],
+      "purpose": "UiGyroResonatorProps"
+    },
+    {
       "id": "react:UiHealthCheckList",
       "framework": "react",
       "name": "UiHealthCheckList",
@@ -23940,6 +24463,160 @@
       "purpose": "UiLightboxModalProps"
     },
     {
+      "id": "react:UiLiquidGlassDock",
+      "framework": "react",
+      "name": "UiLiquidGlassDock",
+      "kind": "component",
+      "package": "@ai-design-system/react",
+      "version": "1.6.1",
+      "source": "packages/react/src/optical.tsx",
+      "declaration": "packages/react/dist/optical.d.ts",
+      "layer": "effects",
+      "importPath": "@ai-design-system/react/effects",
+      "purpose": "禁用平面模糊的 WebGL2 液态玻璃悬浮 Dock（五次缓动、22% 速度拉伸、RGB 色散与双菲涅尔亮边）",
+      "keywords": [
+        "liquid",
+        "glass",
+        "dock",
+        "webgl2",
+        "sdf",
+        "refraction",
+        "dispersion",
+        "液态玻璃",
+        "悬浮",
+        "导航",
+        "色散"
+      ],
+      "props": [
+        {
+          "name": "activeIndex",
+          "required": false,
+          "type": "number | undefined"
+        },
+        {
+          "name": "autoCycle",
+          "required": false,
+          "type": "boolean | undefined"
+        },
+        {
+          "name": "items",
+          "required": false,
+          "type": "OpticalDockItem[] | undefined"
+        },
+        {
+          "name": "label",
+          "required": false,
+          "type": "string | undefined"
+        },
+        {
+          "name": "onSelect",
+          "required": false,
+          "type": "((index: number, item: OpticalDockItem) => void) | undefined"
+        },
+        {
+          "name": "paused",
+          "required": false,
+          "type": "boolean | undefined"
+        }
+      ],
+      "events": [],
+      "slots": [],
+      "defaults": {},
+      "models": [],
+      "nativeProps": "React.ComponentPropsWithoutRef<'div'>; native attributes are accepted; see source for owned style/keyboard behavior. Ref forwarding only on UiButton, UiInput, UiTextarea, UiSurface and UiTable.",
+      "limits": [
+        "仅在 useEffect 中创建 WebGL2 折射管线，SSR 下安全渲染容器元素。"
+      ],
+      "examples": []
+    },
+    {
+      "id": "react:UiLiquidGlassDockProps",
+      "framework": "react",
+      "name": "UiLiquidGlassDockProps",
+      "kind": "type",
+      "package": "@ai-design-system/react",
+      "version": "1.6.1",
+      "source": "packages/react/src/index.tsx",
+      "declaration": "packages/react/dist/optical.d.ts",
+      "signatures": [],
+      "purpose": "UiLiquidGlassDockProps"
+    },
+    {
+      "id": "react:UiLiquidMorphButton",
+      "framework": "react",
+      "name": "UiLiquidMorphButton",
+      "kind": "component",
+      "package": "@ai-design-system/react",
+      "version": "1.6.1",
+      "source": "packages/react/src/optical.tsx",
+      "declaration": "packages/react/dist/optical.d.ts",
+      "layer": "effects",
+      "importPath": "@ai-design-system/react/effects",
+      "purpose": "陶瓷白底 WebGL2 液态玻璃变形胶囊按钮，弹性过冲切换 Deploy / Syncing 波浪 / Complete 勾选光环",
+      "keywords": [
+        "liquid",
+        "morph",
+        "button",
+        "webgl2",
+        "deploy",
+        "syncing",
+        "complete",
+        "capsule",
+        "液态玻璃",
+        "变形",
+        "按钮",
+        "波浪"
+      ],
+      "props": [
+        {
+          "name": "label",
+          "required": false,
+          "type": "string | undefined"
+        },
+        {
+          "name": "onPhaseChange",
+          "required": false,
+          "type": "((phase: MorphButtonPhase) => void) | undefined"
+        },
+        {
+          "name": "paused",
+          "required": false,
+          "type": "boolean | undefined"
+        },
+        {
+          "name": "phase",
+          "required": false,
+          "type": "MorphButtonPhase | undefined"
+        },
+        {
+          "name": "progress",
+          "required": false,
+          "type": "number | undefined"
+        }
+      ],
+      "events": [],
+      "slots": [],
+      "defaults": {},
+      "models": [],
+      "nativeProps": "React.ComponentPropsWithoutRef<'div'>; native attributes are accepted; see source for owned style/keyboard behavior. Ref forwarding only on UiButton, UiInput, UiTextarea, UiSurface and UiTable.",
+      "limits": [
+        "受控 phase/progress 与非受控点击循环并用，服务端渲染仅输出语义 button 容器。"
+      ],
+      "examples": []
+    },
+    {
+      "id": "react:UiLiquidMorphButtonProps",
+      "framework": "react",
+      "name": "UiLiquidMorphButtonProps",
+      "kind": "type",
+      "package": "@ai-design-system/react",
+      "version": "1.6.1",
+      "source": "packages/react/src/index.tsx",
+      "declaration": "packages/react/dist/optical.d.ts",
+      "signatures": [],
+      "purpose": "UiLiquidMorphButtonProps"
+    },
+    {
       "id": "react:UiLogStreamPanel",
       "framework": "react",
       "name": "UiLogStreamPanel",
@@ -23996,6 +24673,84 @@
       "declaration": "packages/react/dist/ops-monitoring.d.ts",
       "signatures": [],
       "purpose": "UiLogStreamPanelProps"
+    },
+    {
+      "id": "react:UiMagneticVernier",
+      "framework": "react",
+      "name": "UiMagneticVernier",
+      "kind": "component",
+      "package": "@ai-design-system/react",
+      "version": "1.6.1",
+      "source": "packages/react/src/optical.tsx",
+      "declaration": "packages/react/dist/optical.d.ts",
+      "layer": "effects",
+      "importPath": "@ai-design-system/react/effects",
+      "purpose": "49 根发丝刻度精密磁吸游标尺，高斯距离拉长增亮、16.0–85.0 mm 焦段读数与拖拽指数阻尼回弹",
+      "keywords": [
+        "magnetic",
+        "vernier",
+        "scale",
+        "gaussian",
+        "focal",
+        "ruler",
+        "游标尺",
+        "磁吸",
+        "刻度",
+        "焦段"
+      ],
+      "props": [
+        {
+          "name": "label",
+          "required": false,
+          "type": "string | undefined"
+        },
+        {
+          "name": "maxMm",
+          "required": false,
+          "type": "number | undefined"
+        },
+        {
+          "name": "minMm",
+          "required": false,
+          "type": "number | undefined"
+        },
+        {
+          "name": "onChange",
+          "required": false,
+          "type": "((focalMm: number) => void) | undefined"
+        },
+        {
+          "name": "paused",
+          "required": false,
+          "type": "boolean | undefined"
+        },
+        {
+          "name": "valueMm",
+          "required": false,
+          "type": "number | undefined"
+        }
+      ],
+      "events": [],
+      "slots": [],
+      "defaults": {},
+      "models": [],
+      "nativeProps": "React.ComponentPropsWithoutRef<'div'>; native attributes are accepted; see source for owned style/keyboard behavior. Ref forwarding only on UiButton, UiInput, UiTextarea, UiSurface and UiTable.",
+      "limits": [
+        "SSR 安全渲染 slider 语义容器；客户端挂载 49 刻度磁吸交互。"
+      ],
+      "examples": []
+    },
+    {
+      "id": "react:UiMagneticVernierProps",
+      "framework": "react",
+      "name": "UiMagneticVernierProps",
+      "kind": "type",
+      "package": "@ai-design-system/react",
+      "version": "1.6.1",
+      "source": "packages/react/src/index.tsx",
+      "declaration": "packages/react/dist/optical.d.ts",
+      "signatures": [],
+      "purpose": "UiMagneticVernierProps"
     },
     {
       "id": "react:UiMediaGalleryGrid",
@@ -24950,6 +25705,76 @@
       "purpose": "UiNumberInputProps"
     },
     {
+      "id": "react:UiOpticalCommandBar",
+      "framework": "react",
+      "name": "UiOpticalCommandBar",
+      "kind": "component",
+      "package": "@ai-design-system/react",
+      "version": "1.6.1",
+      "source": "packages/react/src/optical.tsx",
+      "declaration": "packages/react/dist/optical.d.ts",
+      "layer": "effects",
+      "importPath": "@ai-design-system/react/effects",
+      "purpose": "深黑点阵光学扫光命令栏，沿精确圆角矩形弧长高速巡航天蓝白光束并配合三拍节奏切词",
+      "keywords": [
+        "optical",
+        "command",
+        "bar",
+        "arc",
+        "length",
+        "sweep",
+        "glow",
+        "beam",
+        "命令栏",
+        "扫光",
+        "弧长",
+        "星芒"
+      ],
+      "props": [
+        {
+          "name": "commands",
+          "required": false,
+          "type": "OpticalCommandItem[] | undefined"
+        },
+        {
+          "name": "label",
+          "required": false,
+          "type": "string | undefined"
+        },
+        {
+          "name": "onCommand",
+          "required": false,
+          "type": "((index: number, item: OpticalCommandItem) => void) | undefined"
+        },
+        {
+          "name": "paused",
+          "required": false,
+          "type": "boolean | undefined"
+        }
+      ],
+      "events": [],
+      "slots": [],
+      "defaults": {},
+      "models": [],
+      "nativeProps": "React.ComponentPropsWithoutRef<'div'>; native attributes are accepted; see source for owned style/keyboard behavior. Ref forwarding only on UiButton, UiInput, UiTextarea, UiSurface and UiTable.",
+      "limits": [
+        "SSR 安全占位渲染；客户端挂载弧长扫光 Canvas 与三拍点击切换。"
+      ],
+      "examples": []
+    },
+    {
+      "id": "react:UiOpticalCommandBarProps",
+      "framework": "react",
+      "name": "UiOpticalCommandBarProps",
+      "kind": "type",
+      "package": "@ai-design-system/react",
+      "version": "1.6.1",
+      "source": "packages/react/src/index.tsx",
+      "declaration": "packages/react/dist/optical.d.ts",
+      "signatures": [],
+      "purpose": "UiOpticalCommandBarProps"
+    },
+    {
       "id": "react:UiOption",
       "framework": "react",
       "name": "UiOption",
@@ -24960,6 +25785,69 @@
       "declaration": "packages/react/dist/forms.d.ts",
       "signatures": [],
       "purpose": "UiOption"
+    },
+    {
+      "id": "react:UiOrbitalMagnifier",
+      "framework": "react",
+      "name": "UiOrbitalMagnifier",
+      "kind": "component",
+      "package": "@ai-design-system/react",
+      "version": "1.6.1",
+      "source": "packages/react/src/optical.tsx",
+      "declaration": "packages/react/dist/optical.d.ts",
+      "layer": "effects",
+      "importPath": "@ai-design-system/react/effects",
+      "purpose": "纯白底轨道光学放大镜，WebGL2 解析球面高度场沿闭合 8 字利萨如轨迹巡航与悬停接管",
+      "keywords": [
+        "orbital",
+        "magnifier",
+        "lissajous",
+        "spherical",
+        "lens",
+        "refraction",
+        "光学",
+        "放大镜",
+        "利萨如",
+        "透镜"
+      ],
+      "props": [
+        {
+          "name": "label",
+          "required": false,
+          "type": "string | undefined"
+        },
+        {
+          "name": "paused",
+          "required": false,
+          "type": "boolean | undefined"
+        },
+        {
+          "name": "title",
+          "required": false,
+          "type": "string | undefined"
+        }
+      ],
+      "events": [],
+      "slots": [],
+      "defaults": {},
+      "models": [],
+      "nativeProps": "React.ComponentPropsWithoutRef<'div'>; native attributes are accepted; see source for owned style/keyboard behavior. Ref forwarding only on UiButton, UiInput, UiTextarea, UiSurface and UiTable.",
+      "limits": [
+        "客户端单次上传底图并在 unmount 时完整销毁 WebGL 资源。"
+      ],
+      "examples": []
+    },
+    {
+      "id": "react:UiOrbitalMagnifierProps",
+      "framework": "react",
+      "name": "UiOrbitalMagnifierProps",
+      "kind": "type",
+      "package": "@ai-design-system/react",
+      "version": "1.6.1",
+      "source": "packages/react/src/index.tsx",
+      "declaration": "packages/react/dist/optical.d.ts",
+      "signatures": [],
+      "purpose": "UiOrbitalMagnifierProps"
     },
     {
       "id": "react:UiOrderStatusTrack",

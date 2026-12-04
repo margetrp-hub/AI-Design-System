@@ -1085,3 +1085,58 @@
     transform: translate(var(--indicator-x, 0), var(--indicator-y, 0));
   }
 }
+
+/* === WebGL2 Optical & Zero-GC Canvas Stages === */
+
+.ui-optical-stage {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 196px;
+  min-height: 168px;
+  overflow: hidden;
+  border-radius: var(--ui-panel-radius, 16px);
+  border: 1px solid var(--ui-border);
+  outline: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.ui-optical-stage:focus-visible {
+  outline: 2px solid var(--ui-accent, #38bdf8);
+  outline-offset: 2px;
+}
+
+.ui-optical-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.ui-liquid-glass-dock,
+.ui-orbital-magnifier {
+  background: #ffffff;
+  border-color: rgba(15, 23, 42, 0.12);
+}
+
+.ui-liquid-morph-button {
+  background: #f7f8fa;
+  border-color: rgba(15, 23, 42, 0.12);
+  cursor: pointer;
+}
+
+.ui-optical-command-bar,
+.ui-magnetic-vernier,
+.ui-gyro-resonator {
+  background: #06070a;
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
+.ui-magnetic-vernier {
+  cursor: ew-resize;
+}
+
+.ui-liquid-glass-dock,
+.ui-optical-command-bar {
+  cursor: pointer;
+}

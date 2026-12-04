@@ -164,7 +164,8 @@ export function buildManifest() {
               sourceFile.endsWith("/task-log.tsx")
             ? "ai"
             : sourceFile.endsWith("/effects.tsx") ||
-                sourceFile.endsWith("/showcase.tsx")
+                sourceFile.endsWith("/showcase.tsx") ||
+                sourceFile.endsWith("/optical.tsx")
               ? "effects"
               : "core"
         : undefined;
@@ -342,6 +343,7 @@ export function buildManifest() {
     "apps/catalog/src/DesignComposer.vue",
     "apps/catalog/src/ColorExamples.vue",
     "apps/catalog/src/AssetExamples.vue",
+    "apps/catalog/src/examples/OpticalExamples.vue",
     "apps/catalog/src/AiExamples.vue",
     "apps/catalog/src/TaskLogExamples.vue",
     "apps/catalog/src/StudioExamples.vue",

@@ -20,6 +20,21 @@ export {
   type UiTimelineProps,
 } from "./showcase.js";
 
+export {
+  UiLiquidGlassDock,
+  UiOpticalCommandBar,
+  UiMagneticVernier,
+  UiOrbitalMagnifier,
+  UiLiquidMorphButton,
+  UiGyroResonator,
+  type UiLiquidGlassDockProps,
+  type UiOpticalCommandBarProps,
+  type UiMagneticVernierProps,
+  type UiOrbitalMagnifierProps,
+  type UiLiquidMorphButtonProps,
+  type UiGyroResonatorProps,
+} from "./optical.js";
+
 export type {
   OrbitNode,
   DockItem,
@@ -28,4 +43,7 @@ export type {
   BackdropKind,
   EffectState,
   CharacterMode,
+  OpticalDockItem,
+  OpticalCommandItem,
+  MorphButtonPhase,
 } from "@ai-design-system/effects";
