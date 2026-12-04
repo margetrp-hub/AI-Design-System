@@ -355,7 +355,7 @@ function setFontSize(next: number) {
             <div class="ui-ap-range-wrap">
               <div class="ui-ap-range-track" aria-hidden="true"><div class="ui-ap-range-fill" :style="{ width: `${fillPercent}%` }" /></div>
               <div class="ui-ap-range-ticks" aria-hidden="true"><span v-for="i in tickCount" :key="i" class="ui-ap-range-tick" /></div>
-              <input type="range" class="ui-ap-range-input" aria-label="调整全站字体大小" :min="minFontSize" :max="maxFontSize" :step="fontSizeStep" :value="safeSize" @input="setFontSize(Number(($event.target as HTMLInputElement).value))" />
+              <input type="range" class="ui-ap-range-input" aria-label="调整全站字体大小" :aria-valuetext="`${safeSize}px (${sizeBadgeLabel})`" :min="minFontSize" :max="maxFontSize" :step="fontSizeStep" :value="safeSize" @input="setFontSize(Number(($event.target as HTMLInputElement).value))" />
             </div>
             <button type="button" class="ui-ap-step-btn" aria-label="增大字号" :disabled="safeSize >= maxFontSize" @click="setFontSize(safeSize + fontSizeStep)">A+</button>
           </div>
@@ -408,7 +408,7 @@ function setFontSize(next: number) {
             <div class="ui-ap-range-wrap">
               <div class="ui-ap-range-track" aria-hidden="true"><div class="ui-ap-range-fill" :style="{ width: `${fillPercent}%` }" /></div>
               <div class="ui-ap-range-ticks" aria-hidden="true"><span v-for="i in tickCount" :key="i" class="ui-ap-range-tick" /></div>
-              <input type="range" class="ui-ap-range-input" aria-label="调整全站字体大小" :min="minFontSize" :max="maxFontSize" :step="fontSizeStep" :value="safeSize" @input="setFontSize(Number(($event.target as HTMLInputElement).value))" />
+              <input type="range" class="ui-ap-range-input" aria-label="调整全站字体大小" :aria-valuetext="`${safeSize}px (${sizeBadgeLabel})`" :min="minFontSize" :max="maxFontSize" :step="fontSizeStep" :value="safeSize" @input="setFontSize(Number(($event.target as HTMLInputElement).value))" />
             </div>
             <button type="button" class="ui-ap-step-btn" aria-label="增大字号" :disabled="safeSize >= maxFontSize" @click="setFontSize(safeSize + fontSizeStep)">A+</button>
           </div>
