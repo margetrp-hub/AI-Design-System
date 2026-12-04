@@ -23,7 +23,7 @@ const emit = defineEmits<{ applyTheme: [theme: Partial<Theme> & { fontSize?: num
 
 const mode = ref<"light" | "dark">("light");
 const design = ref<DesignStyle>("glass");
-const palette = ref<string>("cobalt");
+const palette = ref<string>("glacier");
 const font = ref<string>("geist");
 const density = ref<"comfortable" | "compact">("comfortable");
 const fontSize = ref<number>(16);
@@ -34,22 +34,58 @@ const sampleToggle = ref(true);
 
 const bundles: AppearanceBundleOption[] = [
   {
-    id: "base-default",
-    label: "静序 · 默认",
-    description: "实体工作面与克制边界",
-    design: "base",
-    palette: "neutral-black",
+    id: "liquid-glacier",
+    label: "冰川玻璃 · 液态玻璃",
+    badge: "默认",
+    description: "高透磨砂玻璃与冰川青蓝折射高光",
+    design: "glass",
+    palette: "glacier",
     mode: "light",
-    swatches: ["#f7f8fa", "#282828"],
+    swatches: ["#eef5fc", "#0e63e5"],
+    preview: {
+      bg: "linear-gradient(135deg, #eef6ff 0%, #dcebff 100%)",
+      surface: "rgba(255, 255, 255, 0.86)",
+      accent: "#0e63e5",
+      text: "#1e293b",
+      border: "rgba(14, 99, 229, 0.22)",
+      glass: true,
+    },
   },
   {
-    id: "glass-cobalt",
-    label: "流璃 · 钴蓝",
-    description: "通透边缘折射配钴蓝行动色",
+    id: "liquid-black-gold",
+    label: "黑金流光 · 液态玻璃",
+    badge: "黑金融合",
+    description: "深邃曜石玻璃搭配 24K 香槟金棱线光泽",
     design: "glass",
-    palette: "cobalt",
-    mode: "light",
-    swatches: ["#eef4fc", "#355ae8"],
+    palette: "black-gold",
+    mode: "dark",
+    swatches: ["#0b0a08", "#e2be68"],
+    preview: {
+      bg: "linear-gradient(135deg, #110f0b 0%, #241d11 100%)",
+      surface: "rgba(255, 240, 200, 0.09)",
+      accent: "#e2be68",
+      text: "#f8f0dc",
+      border: "rgba(226, 190, 104, 0.32)",
+      glass: true,
+    },
+  },
+  {
+    id: "liquid-glacier-dark",
+    label: "深海极光 · 液态玻璃",
+    badge: "深邃护眼",
+    description: "夜幕深海磨砂层与天青微光边缘",
+    design: "glass",
+    palette: "glacier",
+    mode: "dark",
+    swatches: ["#091120", "#5cb2ff"],
+    preview: {
+      bg: "linear-gradient(135deg, #071021 0%, #0f2442 100%)",
+      surface: "rgba(148, 203, 255, 0.11)",
+      accent: "#5cb2ff",
+      text: "#e6f3ff",
+      border: "rgba(92, 178, 255, 0.28)",
+      glass: true,
+    },
   },
   {
     id: "geist-dark",
@@ -70,15 +106,6 @@ const bundles: AppearanceBundleOption[] = [
     swatches: ["#f4f5f6", "#35765d"],
   },
   {
-    id: "carbon-black-gold",
-    label: "格构 · 黑金",
-    description: "方角分区与仪器等宽读数",
-    design: "carbon",
-    palette: "black-gold",
-    mode: "dark",
-    swatches: ["#141413", "#d4af37"],
-  },
-  {
     id: "atelier-iris",
     label: "织光 · 鸢尾",
     description: "大标题轻盈彩域展示",
@@ -89,9 +116,7 @@ const bundles: AppearanceBundleOption[] = [
   },
 ];
 
-const mappedPalette = computed<Palette>(() =>
-  palette.value === "glacier" ? "cobalt" : (palette.value as Palette),
-);
+const mappedPalette = computed<Palette>(() => palette.value as Palette);
 const mappedFont = computed<FontFamily>(() =>
   font.value === "editorial"
     ? "fraunces"
@@ -100,7 +125,7 @@ const mappedFont = computed<FontFamily>(() =>
       : (font.value as FontFamily),
 );
 const mappedScale = computed(() =>
-  Number(Math.min(1.2, Math.max(1, fontSize.value / 16)).toFixed(2)),
+  Number((fontSize.value / 16).toFixed(4)),
 );
 
 function selectBundle(bundle: AppearanceBundleOption) {
@@ -112,7 +137,7 @@ function selectBundle(bundle: AppearanceBundleOption) {
 function resetAppearance() {
   mode.value = "light";
   design.value = "glass";
-  palette.value = "cobalt";
+  palette.value = "glacier";
   font.value = "geist";
   density.value = "comfortable";
   fontSize.value = 16;

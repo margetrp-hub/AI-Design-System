@@ -12,7 +12,7 @@ export function resolveTokens({skin='console',mode='light',density='comfortable'
 }
 export function getNativeTokens(options={}) {
   const t=resolveTokens(options)
-  const scale=Math.max(1,Math.min(1.2,Number.isFinite(options.scale)?options.scale:1))
+  const scale=Math.max(0.8,Math.min(1.25,Number.isFinite(options.scale)?options.scale:1))
   const colors={}
   for(const key of ['canvas','surface','raised','soft','text','muted','border','input-border','accent','on-accent','accent-soft','info','info-soft','success','success-soft','warning','warning-soft','danger','danger-soft','backdrop',...Object.keys(t).filter(key=>key.startsWith('category-'))]) colors[key]=t[key]
   return {

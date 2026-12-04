@@ -368,6 +368,34 @@ export const definitions = {
         "on-accent": "#252525",
         "accent-soft": "#3c3c3c"
       }
+    },
+    "glacier": {
+      "base": {
+        "canvas": "#eef4fb",
+        "surface": "#ffffff",
+        "raised": "#f8fbff",
+        "soft": "#e6eff9",
+        "text": "#0f172a",
+        "muted": "#4a5b73",
+        "border": "#d4e0ee",
+        "input-border": "#778ea8",
+        "accent": "#0e63e5",
+        "on-accent": "#ffffff",
+        "accent-soft": "#e4efff"
+      },
+      "dark": {
+        "canvas": "#0e1726",
+        "surface": "#152033",
+        "raised": "#1b283f",
+        "soft": "#19253b",
+        "text": "#eaf1fc",
+        "muted": "#a8b9d3",
+        "border": "#273b5d",
+        "input-border": "#728cb2",
+        "accent": "#7cc0ff",
+        "on-accent": "#0b1c36",
+        "accent-soft": "#1b3254"
+      }
     }
   },
   "colorRecipes": {

@@ -7,7 +7,8 @@ export type Palette =
   | "yellow-violet"
   | "jade"
   | "black-gold"
-  | "neutral-black";
+  | "neutral-black"
+  | "glacier";
 export type CategoryColor =
   "blue" | "violet" | "teal" | "amber" | "rose" | "lime";
 export type ColorRecipe = "workbench" | "soft" | "garden";

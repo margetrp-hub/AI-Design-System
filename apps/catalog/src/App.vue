@@ -98,8 +98,23 @@ const view = ref(initialView()),
   palette = ref<Palette>("default"),
   mode = ref<Mode>("light"),
   density = ref<Density>("comfortable"),
-  scale = ref("1"),
+  fontSize = ref<number>(16),
   enabled = ref(true);
+const fontScale = computed(() => Number((fontSize.value / 16).toFixed(4)));
+const scale = computed<string>({
+  get: () => {
+    if (fontSize.value === 16) return "1";
+    if (fontSize.value === 18) return "1.1";
+    if (fontSize.value >= 19) return "1.2";
+    return String(Number((fontSize.value / 16).toFixed(4)));
+  },
+  set: (val: string) => {
+    const n = Number(val);
+    if (!Number.isFinite(n)) return;
+    const px = n >= 1.18 ? 19 : n <= 2 ? Math.round(n * 16) : Math.round(n);
+    fontSize.value = Math.max(13, Math.min(19, px));
+  },
+});
 const appearance = ref<Partial<Theme>>({
   design: "base",
   font: "geist",
@@ -116,7 +131,7 @@ const visualLanguage = computed({
         palette: palette.value,
         mode: mode.value,
         density: density.value,
-        scale: Number(scale.value),
+        scale: fontScale.value,
       });
   },
 });
@@ -126,22 +141,77 @@ const glassTransparency = computed({
 });
 const topbarPickerOpen = ref(false);
 const topbarBundles: AppearanceBundleOption[] = [
-  { id: "base-default", label: "静序 · 默认", design: "base", palette: "default", mode: "light", swatches: ["#f7f8fa", "#282828"] },
-  { id: "glass-cobalt", label: "流璃 · 钴蓝", design: "glass", palette: "cobalt", mode: "light", swatches: ["#eef4fc", "#355ae8"] },
+  {
+    id: "liquid-glacier",
+    label: "冰川玻璃 · 液态玻璃",
+    badge: "推荐",
+    description: "高透磨砂玻璃与冰川青蓝折射高光",
+    design: "glass",
+    palette: "glacier",
+    mode: "light",
+    swatches: ["#eef5fc", "#0e63e5"],
+    preview: {
+      bg: "linear-gradient(135deg, #eef6ff 0%, #dcebff 100%)",
+      surface: "rgba(255, 255, 255, 0.86)",
+      accent: "#0e63e5",
+      text: "#1e293b",
+      border: "rgba(14, 99, 229, 0.22)",
+      glass: true,
+    },
+  },
+  {
+    id: "liquid-black-gold",
+    label: "黑金流光 · 液态玻璃",
+    badge: "黑金融合",
+    description: "深邃曜石玻璃搭配 24K 香槟金棱线光泽",
+    design: "glass",
+    palette: "black-gold",
+    mode: "dark",
+    swatches: ["#0b0a08", "#e2be68"],
+    preview: {
+      bg: "linear-gradient(135deg, #110f0b 0%, #241d11 100%)",
+      surface: "rgba(255, 240, 200, 0.09)",
+      accent: "#e2be68",
+      text: "#f8f0dc",
+      border: "rgba(226, 190, 104, 0.32)",
+      glass: true,
+    },
+  },
+  {
+    id: "liquid-glacier-dark",
+    label: "深海极光 · 液态玻璃",
+    badge: "深邃护眼",
+    description: "夜幕深海磨砂层与天青微光边缘",
+    design: "glass",
+    palette: "glacier",
+    mode: "dark",
+    swatches: ["#091120", "#5cb2ff"],
+    preview: {
+      bg: "linear-gradient(135deg, #071021 0%, #0f2442 100%)",
+      surface: "rgba(148, 203, 255, 0.11)",
+      accent: "#5cb2ff",
+      text: "#e6f3ff",
+      border: "rgba(92, 178, 255, 0.28)",
+      glass: true,
+    },
+  },
   { id: "geist-dark", label: "墨界 · 深空", design: "geist", palette: "neutral-black", mode: "dark", swatches: ["#0d1118", "#f8fafc"] },
   { id: "astryx-jade", label: "素构 · 青绿", design: "astryx", palette: "jade", mode: "light", swatches: ["#f4f5f6", "#35765d"] },
-  { id: "carbon-black-gold", label: "格构 · 黑金", design: "carbon", palette: "black-gold", mode: "dark", swatches: ["#141413", "#d4af37"] },
   { id: "atelier-iris", label: "织光 · 鸢尾", design: "atelier", palette: "iris", mode: "light", swatches: ["#f7f5ff", "#675bb2"] },
 ];
-const pickerFontSize = computed<number>({
+const pickerFont = computed<string>({
   get: () => {
-    const s = Number(scale.value);
-    if (s >= 1.18) return 19;
-    if (s >= 1.08) return 18;
-    return 16;
+    const f = appearance.value.font ?? "geist";
+    if (f === "fraunces" || f === "noto-serif") return "editorial";
+    if (f === "plex-mono") return "mono";
+    if (f === "system") return "system";
+    return "geist";
   },
-  set: (px: number) => {
-    scale.value = px >= 19 ? "1.2" : px >= 17 ? "1.1" : "1";
+  set: (val: string) => {
+    const mapped: FontFamily =
+      val === "editorial" ? "fraunces" : val === "mono" ? "plex-mono" : (val as FontFamily);
+    appearance.value.font = mapped;
+    appearance.value.headingFont = mapped;
   },
 });
 function applyAppearancePatch(next: Partial<Theme> & { fontSize?: number }) {
@@ -151,10 +221,14 @@ function applyAppearancePatch(next: Partial<Theme> & { fontSize?: number }) {
   }
   if (next.density) density.value = next.density;
   if (next.design) visualLanguage.value = next.design;
-  if (next.font) appearance.value.font = next.font;
-  if (next.fontSize !== undefined) pickerFontSize.value = next.fontSize;
-  else if (next.scale !== undefined) {
-    scale.value = next.scale >= 1.15 ? "1.2" : next.scale >= 1.05 ? "1.1" : "1";
+  if (next.font) {
+    appearance.value.font = next.font;
+    appearance.value.headingFont = next.headingFont ?? next.font;
+  }
+  if (next.fontSize !== undefined && Number.isFinite(next.fontSize)) {
+    fontSize.value = Math.max(13, Math.min(19, Math.round(next.fontSize)));
+  } else if (next.scale !== undefined) {
+    scale.value = String(next.scale);
   }
 }
 function handlePickerBundle(bundle: AppearanceBundleOption) {
@@ -165,20 +239,14 @@ function handlePickerBundle(bundle: AppearanceBundleOption) {
   });
 }
 function handlePickerPalette(val: string) {
-  const mapped = val === "glacier" ? "cobalt" : val;
-  if (palettes.some((p) => p.value === mapped)) palette.value = mapped as Palette;
-}
-function handlePickerFont(val: string) {
-  const mapped: FontFamily =
-    val === "editorial" ? "fraunces" : val === "mono" ? "plex-mono" : (val as FontFamily);
-  appearance.value.font = mapped;
+  if (palettes.some((p) => p.value === val)) palette.value = val as Palette;
 }
 function resetWorkshopAppearance() {
   skin.value = "console";
   palette.value = "default";
   mode.value = "light";
   density.value = "comfortable";
-  scale.value = "1";
+  fontSize.value = 16;
   appearance.value = { design: "base", font: "geist", headingFont: "geist", glassVariant: "regular" };
 }
 const readHash = () => {
@@ -233,7 +301,7 @@ const currentComponents = computed(() =>
 );
 const themeCode = computed(
   () =>
-    `const theme = ${JSON.stringify({ ...appearance.value, skin: skin.value, palette: palette.value, mode: mode.value, density: density.value, scale: Number(scale.value) }, null, 2)}\n\n<UiTheme v-bind="theme">\n  <UiButton variant="primary">保存设置</UiButton>\n</UiTheme>`,
+    `const theme = ${JSON.stringify({ ...appearance.value, skin: skin.value, palette: palette.value, mode: mode.value, density: density.value, scale: fontScale.value }, null, 2)}\n\n<UiTheme v-bind="theme">\n  <UiButton variant="primary">保存设置</UiButton>\n</UiTheme>`,
 );
 onMounted(() => {
   try {
@@ -245,7 +313,11 @@ onMounted(() => {
     if (["light", "dark"].includes(p.mode)) mode.value = p.mode;
     if (["comfortable", "compact"].includes(p.density))
       density.value = p.density;
-    if (["1", "1.1", "1.2"].includes(p.scale)) scale.value = p.scale;
+    if (Number.isFinite(p.fontSize)) {
+      fontSize.value = Math.max(13, Math.min(19, Math.round(p.fontSize)));
+    } else if (p.scale !== undefined) {
+      scale.value = String(p.scale);
+    }
     if (p.appearance)
       appearance.value = parseDesignRecipe({
         version: 1,
@@ -257,7 +329,7 @@ onMounted(() => {
   } catch {}
 });
 watch(
-  [skin, palette, mode, density, scale, appearance],
+  [skin, palette, mode, density, fontSize, appearance],
   () => {
     try {
       localStorage.setItem(
@@ -268,6 +340,7 @@ watch(
           mode: mode.value,
           density: density.value,
           scale: scale.value,
+          fontSize: fontSize.value,
           appearance: appearance.value,
         }),
       );
@@ -282,7 +355,18 @@ watch(view, () => {
 });
 </script>
 <template>
-  <UiTheme skin="console" :mode="mode" class="studio-shell">
+  <UiTheme
+    :skin="skin"
+    :design="visualLanguage"
+    :palette="palette"
+    :mode="mode"
+    :density="density"
+    :font="appearance.font"
+    :heading-font="appearance.headingFont"
+    :motion="appearance.motion"
+    :scale="fontScale"
+    class="studio-shell"
+  >
     <a href="#main-content" class="catalog-skip" @click.prevent="focusMain"
       >跳至内容</a
     >
@@ -338,8 +422,8 @@ watch(view, () => {
             :mode="mode"
             :design="visualLanguage"
             :palette="palette === 'default' ? 'neutral-black' : palette"
-            :font="appearance.font ?? 'geist'"
-            :font-size="pickerFontSize"
+            :font="pickerFont"
+            :font-size="fontSize"
             :density="density"
             :bundles="topbarBundles"
             label="快捷外观设置"
@@ -347,8 +431,8 @@ watch(view, () => {
             @update:mode="mode = $event"
             @update:design="visualLanguage = $event as DesignStyle"
             @update:palette="handlePickerPalette"
-            @update:font="handlePickerFont"
-            @update:font-size="pickerFontSize = $event"
+            @update:font="pickerFont = $event"
+            @update:font-size="fontSize = $event"
             @update:density="density = $event"
             @select-bundle="handlePickerBundle"
             @reset="resetWorkshopAppearance"
@@ -398,9 +482,13 @@ watch(view, () => {
             v-model="scale"
             label="字号"
             :options="[
-              { value: '1', label: '100%' },
-              { value: '1.1', label: '110%' },
-              { value: '1.2', label: '120%' },
+              { value: '0.8125', label: '13px (81%)' },
+              { value: '0.875', label: '14px (88%)' },
+              { value: '0.9375', label: '15px (94%)' },
+              { value: '1', label: '100% (16px)' },
+              { value: '1.0625', label: '17px (106%)' },
+              { value: '1.1', label: '110% (18px)' },
+              { value: '1.2', label: '120% (19px)' },
             ]"
           /><UiSelect
             v-model="appearance.font"
@@ -451,7 +539,7 @@ watch(view, () => {
           :palette="palette"
           :mode="mode"
           :density="density"
-          :scale="Number(scale)"
+          :scale="fontScale"
           class="component-stage"
           :class="{ 'ui-scene': view !== 'compose' }"
         >

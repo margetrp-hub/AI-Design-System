@@ -47,7 +47,7 @@ export function themeAttributes(theme: UiThemeOptions = {}) {
     "data-ui-button-feel": theme.buttonFeel ?? "standard",
     "data-ui-motion": theme.motion ?? "standard",
     style: {
-      "--ui-font-scale": Math.max(1, Math.min(1.2, theme.scale ?? 1)),
+      "--ui-font-scale": Math.max(0.8, Math.min(1.25, theme.scale ?? 1)),
       "--ui-glass-tint": `${100 - Math.max(0, Math.min(100, theme.transparency ?? 72))}%`,
     } as CSSProperties,
   };

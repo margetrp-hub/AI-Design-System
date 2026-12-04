@@ -5,6 +5,7 @@ export const skins = [
 ] as const;
 export const palettes = [
   { value: "default", label: "默认配色" },
+  { value: "glacier", label: "冰川青蓝" },
   { value: "cobalt", label: "钴蓝" },
   { value: "iris", label: "鸢尾紫" },
   { value: "dream-pink", label: "梦境粉" },

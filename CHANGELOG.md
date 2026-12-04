@@ -12,6 +12,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - **W3C DTCG Design Tokens (`@ai-design-system/tokens/dtcg.tokens.json`)**: Automated generation of W3C Design Tokens Community Group (`$type` / `$value`) token definitions covering color palettes, light/dark semantic roles, spacing, radii, typography scales, and motion curves alongside `tokens.json` and `tokens.css`.
+- **Standard `glacier` Palette & Continuous `13px–19px` Font Scaling**: Added WCAG AA-verified light/dark `glacier` palette to `@ai-design-system/tokens`, expanded valid `scale` range from `[1, 1.2]` to `[0.8, 1.25]` across tokens runtime, Vue `themeAttrs`, and React `themeAttributes`.
 - **Optical & Shader Primitives (Batch 1 & Batch 2, +12 dual-framework exports -> 427 total: 222 Vue + 205 React)**:
   - Batch 1 WebGL2 optical & zero-GC primitives: `UiLiquidGlassDock`, `UiOpticalCommandBar`, `UiMagneticVernier`, `UiOrbitalMagnifier`, `UiLiquidMorphButton`, and `UiGyroResonator`.
   - Batch 2 shader & precision micro-interaction primitives: `UiDitherCanvas` (WebGL2 Bayer 4x4/8x8 ordered dithering & halftone shader), `UiProgressiveBlur` (exponential depth-of-field feather mask), `UiMorphPopover` (concentric radius morphing popover), `UiSlotCounter` (decimal vertical wheel counter), `UiRotaryDial` (optical damped instrument dial), and `UiTaglineReveal` (spotlight word-by-word reveal).
@@ -26,6 +27,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - **8 Zero-Duplication Flagship Case Templates (`apps/catalog`)**: Distilled the previous 16 workshop cases into 8 distinct, zero-duplication flagship templates (`apple`, `stripe`, `vercel`, `linear`, `astryx`, `kinetic`, `claude`, `ibm` — 2 per category across Product, Workspace, Editorial/Creative, and AI/Data), eliminating structural cloning while preserving full viewport simulation and code/brief handoff.
+- **Floating Glass Workshop Shell & Full `UiAppearancePicker` Sync (`apps/catalog`)**: Connected `.studio-shell` to full theme attributes (`design`, `palette`, `mode`, `density`, `font`, `headingFont`, `motion`, `scale`), added floating liquid-glass sidebar/topbar styling with proper `-webkit-backdrop-filter` / `backdrop-filter` cascade order, bidirectional font-family mapping, and 1px-granular `13px–19px` live scaling.
 - **Root Documentation Alignment**: Updated `README.md`, `README.en.md`, `DESIGN.md`, `docs/*`, `skills/ai-design-system/*`, and `llms.txt` to Tier-1 production visual languages (`geist` / `astryx`), 427 dual-framework exports, 8 flagship templates, DTCG token exports, and `ui audit` workflows.
 
 ## [1.6.1] - 2026-12-03
