@@ -7,10 +7,13 @@ const props = withDefaults(
 );
 const reduced = useReducedMotion();
 const display = ref(props.text);
+const visualEl = ref<HTMLElement>();
 let frame = 0;
 function finish() {
   cancelAnimationFrame(frame);
+  frame = 0;
   display.value = props.text;
+  if (visualEl.value) visualEl.value.textContent = props.text;
 }
 function run() {
   finish();
@@ -29,15 +32,21 @@ function run() {
   const symbols = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
   const tick = (now: number) => {
     const progress = Math.min(1, (now - started) / duration);
-    display.value = segments
+    const nextText = segments
       .map((part, index) =>
         index / segments.length < progress || /\s/.test(part)
           ? part
           : symbols[(Math.floor(now / 45) + index * 7) % symbols.length],
       )
       .join("");
+    if (visualEl.value) visualEl.value.textContent = nextText;
+    else display.value = nextText;
     if (progress < 1) frame = requestAnimationFrame(tick);
-    else display.value = props.text;
+    else {
+      frame = 0;
+      display.value = props.text;
+      if (visualEl.value) visualEl.value.textContent = props.text;
+    }
   };
   frame = requestAnimationFrame(tick);
 }
@@ -54,7 +63,7 @@ onUnmounted(() => {
 <template>
   <span class="ui-text-scramble"
     ><span class="ui-text-scramble-source">{{ text }}</span
-    ><span class="ui-text-scramble-visual" aria-hidden="true">{{
+    ><span ref="visualEl" class="ui-text-scramble-visual" aria-hidden="true">{{
       display
     }}</span></span
   >

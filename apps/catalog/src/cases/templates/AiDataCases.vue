@@ -304,6 +304,7 @@ onBeforeUnmount(() => clearTimeout(thinkTimer));
         />
 
         <UiApprovalCard
+          v-if="!preview"
           title="在共享评阅目录生成季度归因修订草稿"
           description="Agent 请求将归因摘要写入只读评阅草稿文件，以便团队成员逐段批注，不会修改线上配置。"
           risk="medium"
@@ -315,7 +316,7 @@ onBeforeUnmount(() => clearTimeout(thinkTimer));
           @reject="onRejectWrite"
         />
 
-        <div class="case-claude-citations">
+        <div v-if="!preview" class="case-claude-citations">
           <span class="case-kicker">VERIFIED SOURCES · 溯源摘录</span>
           <UiCitationList
             label="推演引用的内部报告与数据底稿"
@@ -420,7 +421,7 @@ onBeforeUnmount(() => clearTimeout(thinkTimer));
         </aside>
       </div>
 
-      <div class="case-ibm-uptime-grid">
+      <div v-if="!preview" class="case-ibm-uptime-grid">
         <UiUptimeCard
           service="atlas-infer-shanghai（主力推理池）"
           uptime-percent="99.98"
@@ -435,7 +436,7 @@ onBeforeUnmount(() => clearTimeout(thinkTimer));
         />
       </div>
 
-      <div class="case-ibm-table-panel">
+      <div v-if="!preview" class="case-ibm-table-panel">
         <UiDataTable
           v-model:query="nodeQuery"
           v-model:sort="nodeSort"

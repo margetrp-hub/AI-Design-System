@@ -11,7 +11,7 @@
   initial-value: 0px;
 }
 
-:root:has(.ui-theme),
+:root[data-ui-theme="true"],
 :root[data-ui-scrollbar-autohide="true"],
 .ui-theme {
   --ui-scrollbar-size: 7px;
@@ -22,15 +22,14 @@
   --ui-scrollbar-track: transparent;
 }
 
-:root[data-ui-mode="dark"],
-:root:has(.ui-theme[data-ui-mode="dark"]) {
+:root[data-ui-mode="dark"] {
   --ui-scrollbar-thumb: color-mix(in srgb, var(--ui-text, #f1f3f8) 22%, transparent);
   --ui-scrollbar-thumb-hover: color-mix(in srgb, var(--ui-text, #f1f3f8) 38%, transparent);
   --ui-scrollbar-thumb-active: color-mix(in srgb, var(--ui-text, #f1f3f8) 52%, transparent);
 }
 
 @media (prefers-contrast: more) {
-  :root:has(.ui-theme),
+  :root[data-ui-theme="true"],
   :root[data-ui-scrollbar-autohide="true"],
   .ui-theme {
     --ui-scrollbar-thumb: color-mix(in srgb, var(--ui-text, #242529) 80%, transparent);
@@ -41,7 +40,7 @@
 }
 
 /* Global bidirectional WebKit/Blink scrollbar (root viewport + all themed descendants) */
-html:has(.ui-theme)::-webkit-scrollbar,
+html[data-ui-theme="true"]::-webkit-scrollbar,
 html[data-ui-scrollbar-autohide="true"]::-webkit-scrollbar,
 :where(.ui-theme)::-webkit-scrollbar,
 :where(.ui-theme) *::-webkit-scrollbar {
@@ -49,14 +48,14 @@ html[data-ui-scrollbar-autohide="true"]::-webkit-scrollbar,
   height: var(--ui-scrollbar-size);
 }
 
-html:has(.ui-theme)::-webkit-scrollbar-track,
+html[data-ui-theme="true"]::-webkit-scrollbar-track,
 html[data-ui-scrollbar-autohide="true"]::-webkit-scrollbar-track,
 :where(.ui-theme)::-webkit-scrollbar-track,
 :where(.ui-theme) *::-webkit-scrollbar-track {
   background: var(--ui-scrollbar-track);
 }
 
-html:has(.ui-theme)::-webkit-scrollbar-thumb,
+html[data-ui-theme="true"]::-webkit-scrollbar-thumb,
 html[data-ui-scrollbar-autohide="true"]::-webkit-scrollbar-thumb,
 :where(.ui-theme)::-webkit-scrollbar-thumb,
 :where(.ui-theme) *::-webkit-scrollbar-thumb {
@@ -68,7 +67,7 @@ html[data-ui-scrollbar-autohide="true"]::-webkit-scrollbar-thumb,
   background-clip: padding-box;
 }
 
-html:has(.ui-theme)::-webkit-scrollbar-thumb:hover,
+html[data-ui-theme="true"]::-webkit-scrollbar-thumb:hover,
 html[data-ui-scrollbar-autohide="true"]::-webkit-scrollbar-thumb:hover,
 :where(.ui-theme)::-webkit-scrollbar-thumb:hover,
 :where(.ui-theme) *::-webkit-scrollbar-thumb:hover {
@@ -76,7 +75,7 @@ html[data-ui-scrollbar-autohide="true"]::-webkit-scrollbar-thumb:hover,
   background-clip: padding-box;
 }
 
-html:has(.ui-theme)::-webkit-scrollbar-thumb:active,
+html[data-ui-theme="true"]::-webkit-scrollbar-thumb:active,
 html[data-ui-scrollbar-autohide="true"]::-webkit-scrollbar-thumb:active,
 :where(.ui-theme)::-webkit-scrollbar-thumb:active,
 :where(.ui-theme) *::-webkit-scrollbar-thumb:active {
@@ -84,7 +83,7 @@ html[data-ui-scrollbar-autohide="true"]::-webkit-scrollbar-thumb:active,
   background-clip: padding-box;
 }
 
-html:has(.ui-theme)::-webkit-scrollbar-button,
+html[data-ui-theme="true"]::-webkit-scrollbar-button,
 html[data-ui-scrollbar-autohide="true"]::-webkit-scrollbar-button,
 :where(.ui-theme)::-webkit-scrollbar-button,
 :where(.ui-theme) *::-webkit-scrollbar-button {
@@ -93,7 +92,7 @@ html[data-ui-scrollbar-autohide="true"]::-webkit-scrollbar-button,
   height: 0;
 }
 
-html:has(.ui-theme)::-webkit-scrollbar-corner,
+html[data-ui-theme="true"]::-webkit-scrollbar-corner,
 html[data-ui-scrollbar-autohide="true"]::-webkit-scrollbar-corner,
 :where(.ui-theme)::-webkit-scrollbar-corner,
 :where(.ui-theme) *::-webkit-scrollbar-corner {
@@ -139,7 +138,7 @@ html[data-ui-scrollbar-autohide="true"]::-webkit-scrollbar-corner,
 
 /* Standard properties scoped strictly to Firefox so Chromium keeps ::-webkit-scrollbar active */
 @supports (-moz-appearance: none) {
-  :where(:root:has(.ui-theme), :root[data-ui-scrollbar-autohide="true"], .ui-theme, .ui-theme *) {
+  :where(:root[data-ui-theme="true"], :root[data-ui-scrollbar-autohide="true"], .ui-theme, .ui-theme *) {
     scrollbar-width: thin;
     scrollbar-color: var(--ui-scrollbar-thumb) var(--ui-scrollbar-track);
   }

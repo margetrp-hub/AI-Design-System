@@ -231,7 +231,7 @@ function activateSandbox(sourceLabel: string) {
       />
     </section>
 
-    <section class="case-apple-dock-section" aria-label="光学工艺切面导览">
+    <section v-if="!preview" class="case-apple-dock-section" aria-label="光学工艺切面导览">
       <article class="case-apple-detail-card">
         <span class="case-kicker">{{ currentHighlight.eyebrow }}</span>
         <h3>{{ currentHighlight.title }}</h3>
@@ -251,6 +251,7 @@ function activateSandbox(sourceLabel: string) {
     </section>
 
     <UiSiteFooter
+      v-if="!preview"
       brand="LUMEN Atelier"
       description="原创工业与光学界面演绎，型号参数仅作版式与组件组合参考。"
       :columns="appleFooterColumns"
@@ -260,6 +261,7 @@ function activateSandbox(sourceLabel: string) {
     />
 
     <UiDialog
+      v-if="!preview"
       v-model:open="specsOpen"
       title="LUMEN / 01 技术规格"
       description="虚构硬件参数，用于验证光学画廊规格披露交互。"
@@ -369,7 +371,7 @@ function activateSandbox(sourceLabel: string) {
       </aside>
     </section>
 
-    <section class="case-stripe-section">
+    <section v-if="!preview" class="case-stripe-section">
       <div class="case-section-head">
         <h3>围绕真实资金流构建的四项基础设施</h3>
         <span>按模块独立接入，共享同一套客户与账单主键</span>
@@ -377,7 +379,7 @@ function activateSandbox(sourceLabel: string) {
       <UiBentoGrid :tiles="stripeBentoTiles" label="清结算核心能力矩阵" />
     </section>
 
-    <section class="case-stripe-section">
+    <section v-if="!preview" class="case-stripe-section">
       <div class="case-section-head">
         <h3>透明阶梯定价与能力边界</h3>
         <span>{{ annual ? "当前展示年付合约折算月费（省 18.5%）" : "当前展示按月灵活结算标准价" }}</span>
@@ -420,7 +422,7 @@ function activateSandbox(sourceLabel: string) {
       />
     </section>
 
-    <div class="case-stripe-cta-wrap">
+    <div v-if="!preview" class="case-stripe-cta-wrap">
       <UiCtaBand
         eyebrow="DETERMINISTIC SANDBOX"
         title="15 分钟内在本地跑通第一笔跨境分账与税务回单"

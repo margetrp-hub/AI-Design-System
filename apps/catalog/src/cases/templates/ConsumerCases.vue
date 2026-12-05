@@ -322,7 +322,7 @@ function toggleStemMonitor() {
       />
     </section>
 
-    <section class="case-kinetic-stage-grid">
+    <section v-if="!preview" class="case-kinetic-stage-grid">
       <UiGlowBorder :paused="preview" color="#38bdf8" :duration="7">
         <div class="case-kinetic-master-card">
           <div class="case-line">

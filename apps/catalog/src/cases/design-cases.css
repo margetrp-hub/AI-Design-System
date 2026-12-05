@@ -961,6 +961,16 @@
 /* ==========================================================================
    Container Queries: 1024px / 760px / 480px Zero-Overflow Adaptation
    ========================================================================== */
+.ui-design-case[data-preview="true"],
+.ui-design-case[data-preview="true"] *,
+.ui-design-case[data-preview="true"] *::before,
+.ui-design-case[data-preview="true"] *::after {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  animation: none !important;
+  transition: none !important;
+}
+
 .ui-design-case .ui-curl-pre {
   white-space: pre-wrap;
   overflow-wrap: anywhere;

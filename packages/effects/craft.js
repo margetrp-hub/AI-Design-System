@@ -143,6 +143,7 @@ export function mountDitherCanvas(host, initial = {}) {
   let width = 320;
   let height = 180;
   let dpr = 1;
+  let hasRendered = false;
 
   const pointer = { x: 0.5, y: 0.5, tx: 0.5, ty: 0.5, moving: false };
 
@@ -306,6 +307,7 @@ export function mountDitherCanvas(host, initial = {}) {
         }
       }
     }
+    hasRendered = true;
   };
 
   const stop = () => {
@@ -332,14 +334,19 @@ export function mountDitherCanvas(host, initial = {}) {
     }
   };
 
-  const sync = () => {
+  const sync = (forceRender = false) => {
     stop();
     if (disposed) return;
     const running = shouldAnimate();
-    host.dataset.paused = String(!running);
-    renderFrame();
+    const nextPaused = String(!running);
+    if (host.dataset.paused !== nextPaused) {
+      host.dataset.paused = nextPaused;
+    }
     if (running) {
+      renderFrame();
       frame = requestAnimationFrame(tick);
+    } else if (!hasRendered || forceRender) {
+      renderFrame();
     }
   };
 
@@ -392,7 +399,7 @@ export function mountDitherCanvas(host, initial = {}) {
     update(next = {}) {
       options = { ...options, ...next };
       syncHostVars();
-      sync();
+      sync(true);
     },
     destroy() {
       disposed = true;

@@ -7,6 +7,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.11.2] - 2026-12-05
+
+### Changed
+
+- **Effects Engine Reflow & Offscreen Draw Elimination (`packages/effects`)**:
+  - `optical.js`: Cached bounding-rect measurements behind `needsMeasure` (only recomputing on `ResizeObserver` / zero size) and guarded `host.dataset.paused` writes and paused offscreen `renderNow(0)` calls with `hasRendered`, eliminating per-frame forced reflows and scroll-boundary GPU redraws.
+  - `craft.js` & `index.js`: Guarded `mountDitherCanvas`, `observeActivity`, and `mountBackdrop` against redundant attribute writes and paused offscreen redraws; guarded `enableAutoHideScrollbars()` `data-ui-scrolling` writes so repeated scroll ticks do not invalidate styles unnecessarily.
+- **Root `:has()` Selector Removal (`packages/styles/src/scrollbars.css`, `packages/ui`, `packages/react`)**:
+  - Replaced all root-level `:root:has(.ui-theme)` / `html:has(.ui-theme)` selectors in `scrollbars.css` with explicit `:root[data-ui-theme="true"]` / `html[data-ui-theme="true"]` maintained via ref-counted mount hooks in `UiTheme` (Vue & React).
+- **Pointer rAF Coalescing & Zero-VDOM Text Scramble (`packages/ui`)**:
+  - Coalesced `pointermove` CSS variable updates via `requestAnimationFrame` + direct `style.setProperty` on `UiMotionSurface`, `UiSpotlight`, and `UiSurface`, and mutated `.ui-text-scramble-visual` `textContent` directly in `UiTextScramble` without per-frame Vue re-renders.
+- **Route Switch, Cases Preview & Glass Composite Optimization (`apps/catalog`)**:
+  - Removed full-document `startSafeViewTransition` screenshot blocking during sidebar/hash route switches while preserving safe `#main-content` focus handoff (`main:focus:not(:focus-visible) { outline: none; }`).
+  - Pruned below-the-fold sections and dialogs (`v-if="!preview"`) across `#cases` gallery thumbnails (`1511` -> `1060` DOM nodes), added `.case-library-grid > article { contain: layout style; }` and `.case-library-thumbnail { contain: strict; }`, and disabled preview backdrop-filter/animations (`#cases` scroll average `30.4ms` -> `8.8ms`, layout time `80.5ms` -> `0.8ms`).
+  - Replaced default sticky `.catalog-subtabs` blur and full-height glass sidebar `backdrop-filter` with lightweight containment (`contain: layout style;`) and lighter topbar blur (`8px`), cutting glass switching from `287ms` to `181ms` (and direct attribute switch to `22ms`).
+- **Wide-Screen Header, Subtabs & Card Heading Compaction (`apps/catalog`, `packages/styles/src/core-base.css`)**:
+  - Collapsed `.ui-tab-content:empty` (`display: none; padding-top: 0;`), switched `.catalog-subtabs` to `width: fit-content`, compacted `.theme-toolbar` + `.language-picker` inline layout, placed `.demo-card-heading` title/tags on a compact single baseline row, and added footer right padding to prevent overlap with the floating back-to-top button.
+
 ## [1.11.1] - 2026-12-05
 
 ### Changed

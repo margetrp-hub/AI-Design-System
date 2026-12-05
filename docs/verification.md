@@ -1,5 +1,11 @@
 # Verification
 
+## Release · 1.11.2 · Performance Optimization & Wide-Screen Toolbar Compaction · 2026-12-05
+
+- **Runtime Rendering Performance & Wide-Screen Layout Polish (`packages/effects`, `packages/styles`, `packages/ui`, `packages/react`, `apps/catalog`)**:
+  - Eliminated per-frame forced reflows and paused offscreen redraws across `optical.js` / `craft.js` / `index.js`, replaced root `:root:has(.ui-theme)` selectors in `scrollbars.css` with ref-counted `html[data-ui-theme="true"]`, moved `UiMotionSurface` / `UiSpotlight` / `UiSurface` pointer updates to rAF-coalesced DOM CSS properties and `UiTextScramble` animation ticks off reactive VDOM state, removed full-page `ViewTransition` capture blocking on catalog navigation, pruned offscreen `#cases` preview subtrees (`1511` -> `1060` nodes; scroll average `30.4ms` -> `8.8ms`, layout time `80.5ms` -> `0.8ms`), and compacted wide-screen `.theme-toolbar` / `.catalog-subtabs` / `.demo-card-heading` spacing.
+  - Verified with `node scripts/bump-version.mjs --check --include-lockfile`, `BASE_PATH=/AI-Design-System/ npm run check`, `npm run ui -- doctor`, `npm run ui -- audit`, `npm run pack:all && npm run check:packages`, full Playwright regression suite, and desktop `1920×1080` / `1440×900` screenshot QA + CDP performance comparison.
+
 ## Release · 1.11.1 · Top Header & Toolbar Whitespace Elimination · 2026-12-05
 
 - **Header & Toolbar Compression Across Remaining Views (`apps/catalog`)**:

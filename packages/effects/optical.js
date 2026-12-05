@@ -247,6 +247,8 @@ function createHostLoop(host, initial, callbacks) {
   let active = true;
   let disposed = false;
   let dirtyStatic = true;
+  let needsMeasure = true;
+  let hasRendered = false;
   let width = 320;
   let height = 160;
   let dpr = 1;
@@ -290,7 +292,10 @@ function createHostLoop(host, initial, callbacks) {
 
   const renderNow = (dt) => {
     if (disposed) return;
-    measure();
+    if (needsMeasure || canvas.width === 0 || canvas.height === 0) {
+      measure();
+      needsMeasure = false;
+    }
     if (dirtyStatic) {
       callbacks.onResize?.(width, height, dpr);
       dirtyStatic = false;
@@ -307,6 +312,7 @@ function createHostLoop(host, initial, callbacks) {
       isReducedMotion,
       markStaticDirty,
     });
+    hasRendered = true;
   };
 
   const step = (stamp) => {
@@ -342,6 +348,7 @@ function createHostLoop(host, initial, callbacks) {
   const ro =
     typeof ResizeObserver === "function"
       ? new ResizeObserver(() => {
+          needsMeasure = true;
           dirtyStatic = true;
           wake();
         })
@@ -350,11 +357,14 @@ function createHostLoop(host, initial, callbacks) {
 
   const stopActivity = observeActivity(host, (visible) => {
     active = visible;
-    host.dataset.paused = String(!(active && !options.paused));
+    const nextPaused = String(!(active && !options.paused));
+    if (host.dataset.paused !== nextPaused) {
+      host.dataset.paused = nextPaused;
+    }
     if (active && !options.paused) wake();
     else {
       stop();
-      renderNow(0);
+      if (!hasRendered) renderNow(0);
     }
   });
 

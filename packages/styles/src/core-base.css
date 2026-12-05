@@ -682,6 +682,10 @@ select.ui-input,
 .ui-tab-content {
   padding-top: 18px;
 }
+.ui-tab-content:empty {
+  display: none;
+  padding-top: 0;
+}
 .ui-accordion-item {
   border-bottom: 1px solid var(--ui-border);
 }

@@ -29,6 +29,7 @@ export interface UiThemeOptions extends TokenOptions {
 }
 
 const ThemeContext = createContext<UiThemeOptions | null>(null);
+let mountedReactThemeCount = 0;
 export const classes = (...values: (string | undefined | false)[]) =>
   values.filter(Boolean).join(" ");
 
@@ -87,6 +88,18 @@ export function UiTheme({
   theme: UiThemeOptions;
   children: ReactNode;
 }) {
+  useEffect(() => {
+    mountedReactThemeCount += 1;
+    if (mountedReactThemeCount === 1 && typeof document !== "undefined") {
+      document.documentElement.dataset.uiTheme = "true";
+    }
+    return () => {
+      mountedReactThemeCount = Math.max(0, mountedReactThemeCount - 1);
+      if (mountedReactThemeCount === 0 && typeof document !== "undefined") {
+        delete document.documentElement.dataset.uiTheme;
+      }
+    };
+  }, []);
   const attributes = themeAttributes(theme);
   return (
     <ThemeContext.Provider value={theme}>

@@ -13,8 +13,13 @@ const clamp = (v, a, b, fallback) =>
 export function observeActivity(host, callback) {
   const reduce = window.matchMedia?.("(prefers-reduced-motion: reduce)");
   let visible = true;
-  const sync = () =>
-    callback(!document.hidden && !reduce?.matches && visible);
+  let lastActive;
+  const sync = () => {
+    const nextActive = !document.hidden && !reduce?.matches && visible;
+    if (nextActive === lastActive) return;
+    lastActive = nextActive;
+    callback(nextActive);
+  };
   const observer =
     typeof IntersectionObserver === "function"
       ? new IntersectionObserver((entries) => {
@@ -54,6 +59,7 @@ export function mountBackdrop(host, initial = {}) {
     active = true,
     disposed = false,
     failed = false,
+    hasRendered = false,
     stopActivity = () => {},
     size;
   let morphFrom = clamp(options.progress, 0, 1, 0),
@@ -69,7 +75,9 @@ export function mountBackdrop(host, initial = {}) {
     shaders = [],
     pointerRoot = host.parentElement ?? host;
   const state = (value) => {
-    host.dataset.effectState = value;
+    if (host.dataset.effectState !== value) {
+      host.dataset.effectState = value;
+    }
     options.onState?.(value);
   };
   const stop = () => {
@@ -97,14 +105,23 @@ export function mountBackdrop(host, initial = {}) {
     if (active && !options.paused && options.speed !== 0)
       frame = requestAnimationFrame(draw);
   };
-  function sync() {
+  function sync(forceDraw = false) {
     stop();
     if (disposed || failed) return;
     const running = active && !options.paused && options.speed !== 0;
-    host.dataset.paused = String(!running);
+    const nextPaused = String(!running);
+    if (host.dataset.paused !== nextPaused) {
+      host.dataset.paused = nextPaused;
+    }
     state(running ? "running" : "paused");
-    drawFrame?.(time);
-    if (running && drawFrame && host.isConnected) frame = requestAnimationFrame(draw);
+    if (running) {
+      drawFrame?.(time);
+      hasRendered = true;
+      if (drawFrame && host.isConnected) frame = requestAnimationFrame(draw);
+    } else if (!hasRendered || forceDraw) {
+      drawFrame?.(time);
+      hasRendered = true;
+    }
   }
   const move = (event) => {
     if (!active || options.paused || event.pointerType === "touch") return;
@@ -136,7 +153,7 @@ export function mountBackdrop(host, initial = {}) {
     canvas.width = Math.max(1, Math.round(box.width * dpr));
     canvas.height = Math.max(1, Math.round(box.height * dpr));
     gl?.viewport(0, 0, canvas.width, canvas.height);
-    sync();
+    sync(true);
   }
   function init() {
     stop();
@@ -354,7 +371,7 @@ export function mountBackdrop(host, initial = {}) {
           "--ui-effect-intensity",
           String(clamp(options.intensity, 0, 2, 1)),
         );
-        sync();
+        sync(true);
       }
     },
     retry() {
@@ -831,7 +848,9 @@ export function enableAutoHideScrollbars(options = {}) {
           ? event.target
           : null;
     if (!target) return;
-    target.dataset.uiScrolling = "true";
+    if (target.dataset.uiScrolling !== "true") {
+      target.dataset.uiScrolling = "true";
+    }
     const prev = timers.get(target);
     if (prev !== undefined) window.clearTimeout(prev);
     const timer = window.setTimeout(() => {

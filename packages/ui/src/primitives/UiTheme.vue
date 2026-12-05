@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, provide } from "vue";
+import { computed, onMounted, onUnmounted, provide } from "vue";
 import type { DesignStyle, FontFamily, Material, Decoration, ButtonFeel, MotionPreset } from "@ai-design-system/tokens";
 import {
   themeKey,
@@ -50,6 +50,19 @@ const theme = computed(() => ({
   transparency: props.transparency,
   glassVariant: props.glassVariant,
 }));
+let mountedThemeCount = 0;
+onMounted(() => {
+  mountedThemeCount += 1;
+  if (mountedThemeCount === 1 && typeof document !== "undefined") {
+    document.documentElement.dataset.uiTheme = "true";
+  }
+});
+onUnmounted(() => {
+  mountedThemeCount = Math.max(0, mountedThemeCount - 1);
+  if (mountedThemeCount === 0 && typeof document !== "undefined") {
+    delete document.documentElement.dataset.uiTheme;
+  }
+});
 provide(themeKey, theme);
 </script>
 <template>

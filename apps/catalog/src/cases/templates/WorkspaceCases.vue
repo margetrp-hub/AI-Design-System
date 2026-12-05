@@ -408,11 +408,12 @@ onBeforeUnmount(() => clearTimeout(buildTimer));
       </div>
 
       <UiPipelineStageBar
+        v-if="!preview"
         title="部署与数据库只读迁移流水线（commit a8f2c61）"
         :stages="pipelineStages"
       />
 
-      <div class="case-vercel-split">
+      <div v-if="!preview" class="case-vercel-split">
         <UiLogStreamPanel
           title="实时构建与连接池探针日志"
           :lines="logLines"
@@ -522,7 +523,7 @@ onBeforeUnmount(() => clearTimeout(buildTimer));
         </template>
       </UiTabs>
 
-      <section class="case-linear-review" aria-label="事项行内评审讨论">
+      <section v-if="!preview" class="case-linear-review" aria-label="事项行内评审讨论">
         <div class="case-line">
           <div>
             <span class="case-kicker">INLINE ISSUE REVIEW</span>

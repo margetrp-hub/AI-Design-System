@@ -11,10 +11,31 @@ const props = withDefaults(
 const reduced = useReducedMotion();
 const root = ref<HTMLElement>();
 const seen = ref(true);
-const position = ref({ "--ui-pointer-x": "0", "--ui-pointer-y": "0" });
 let observer: IntersectionObserver | undefined;
+let pointerRaf = 0;
+let pendingPointerX = 0;
+let pendingPointerY = 0;
+function applyPointerVars(x: number, y: number) {
+  root.value?.style.setProperty("--ui-pointer-x", String(x));
+  root.value?.style.setProperty("--ui-pointer-y", String(y));
+}
 function reset() {
-  position.value = { "--ui-pointer-x": "0", "--ui-pointer-y": "0" };
+  if (pointerRaf) {
+    cancelAnimationFrame(pointerRaf);
+    pointerRaf = 0;
+  }
+  applyPointerVars(0, 0);
+}
+function flushPointer() {
+  pointerRaf = 0;
+  const el = root.value;
+  if (!el) return;
+  const box = el.getBoundingClientRect();
+  if (box.width <= 0 || box.height <= 0) return;
+  applyPointerVars(
+    (pendingPointerX - box.left) / box.width - 0.5,
+    (pendingPointerY - box.top) / box.height - 0.5,
+  );
 }
 function move(event: PointerEvent) {
   if (
@@ -24,11 +45,9 @@ function move(event: PointerEvent) {
     props.effect === "reveal"
   )
     return;
-  const box = root.value!.getBoundingClientRect();
-  position.value = {
-    "--ui-pointer-x": String((event.clientX - box.left) / box.width - 0.5),
-    "--ui-pointer-y": String((event.clientY - box.top) / box.height - 0.5),
-  };
+  pendingPointerX = event.clientX;
+  pendingPointerY = event.clientY;
+  if (!pointerRaf) pointerRaf = requestAnimationFrame(flushPointer);
 }
 function observe() {
   observer?.disconnect();
@@ -55,10 +74,15 @@ function observe() {
 }
 watch([reduced, () => props.effect, () => props.disabled], observe);
 onMounted(() => {
+  applyPointerVars(0, 0);
   observe();
   document.addEventListener("visibilitychange", reset);
 });
 onUnmounted(() => {
+  if (pointerRaf) {
+    cancelAnimationFrame(pointerRaf);
+    pointerRaf = 0;
+  }
   observer?.disconnect();
   document.removeEventListener("visibilitychange", reset);
 });
@@ -70,7 +94,6 @@ onUnmounted(() => {
     :data-effect="effect"
     :data-seen="seen"
     :data-reduced="reduced || disabled"
-    :style="position"
     @pointermove="move"
     @pointerleave="reset"
     @pointercancel="reset"

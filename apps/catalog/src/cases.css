@@ -157,6 +157,7 @@
   border: 1px solid var(--ui-border);
   border-radius: 12px;
   background: var(--ui-surface);
+  contain: layout style;
   transition:
     border-color 160ms,
     box-shadow 160ms;
@@ -176,6 +177,7 @@
   border-bottom: 1px solid var(--ui-border);
   pointer-events: none;
   container-type: inline-size;
+  contain: strict;
 }
 .case-library-thumbnail > .ui-design-case {
   width: 1000px;

@@ -10,7 +10,6 @@ import {
 } from "vue";
 import {
   enableAutoHideScrollbars,
-  startSafeViewTransition,
 } from "@ai-design-system/effects";
 import {
   UiTheme,
@@ -273,26 +272,21 @@ function resetWorkshopAppearance() {
   fontSize.value = 16;
   appearance.value = { design: "base", font: "geist", headingFont: "geist", glassVariant: "regular" };
 }
-const readHash = () => {
-  const next = initialView();
+async function switchViewFast(next: string) {
   if (next === view.value) return;
-  startSafeViewTransition(
-    async () => {
-      view.value = next;
-      await nextTick();
-    },
-    { focusTarget: "#main-content" },
-  );
+  view.value = next;
+  await nextTick();
+  const el = document.querySelector("#main-content") as HTMLElement | null;
+  if (!el) return;
+  const active = document.activeElement;
+  if (active && active !== el && el.contains(active)) return;
+  el.focus({ preventScroll: true });
+}
+const readHash = () => {
+  void switchViewFast(initialView());
 };
 function navigateView(next: string) {
-  if (next === view.value) return;
-  startSafeViewTransition(
-    async () => {
-      view.value = next;
-      await nextTick();
-    },
-    { focusTarget: "#main-content" },
-  );
+  void switchViewFast(next);
 }
 onMounted(() => window.addEventListener("hashchange", readHash));
 onUnmounted(() => window.removeEventListener("hashchange", readHash));
