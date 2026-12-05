@@ -511,7 +511,6 @@
     flex-wrap: nowrap;
     overflow-x: auto;
     padding-bottom: 4px;
-    scrollbar-width: thin;
   }
   .language-picker-options > * {
     flex: none;

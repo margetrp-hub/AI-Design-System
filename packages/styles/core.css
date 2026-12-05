@@ -2518,36 +2518,53 @@ select.ui-input,
   initial-value: 0px;
 }
 
+:root:has(.ui-theme),
+:root[data-ui-scrollbar-autohide="true"],
 .ui-theme {
   --ui-scrollbar-size: 7px;
   --ui-scrollbar-size-compact: 5px;
-  --ui-scrollbar-thumb: color-mix(in srgb, var(--ui-text) 18%, transparent);
-  --ui-scrollbar-thumb-hover: color-mix(in srgb, var(--ui-text) 34%, transparent);
-  --ui-scrollbar-thumb-active: color-mix(in srgb, var(--ui-text) 48%, transparent);
+  --ui-scrollbar-thumb: color-mix(in srgb, var(--ui-text, #242529) 18%, transparent);
+  --ui-scrollbar-thumb-hover: color-mix(in srgb, var(--ui-text, #242529) 34%, transparent);
+  --ui-scrollbar-thumb-active: color-mix(in srgb, var(--ui-text, #242529) 48%, transparent);
   --ui-scrollbar-track: transparent;
 }
 
+:root[data-ui-mode="dark"],
+:root:has(.ui-theme[data-ui-mode="dark"]) {
+  --ui-scrollbar-thumb: color-mix(in srgb, var(--ui-text, #f1f3f8) 22%, transparent);
+  --ui-scrollbar-thumb-hover: color-mix(in srgb, var(--ui-text, #f1f3f8) 38%, transparent);
+  --ui-scrollbar-thumb-active: color-mix(in srgb, var(--ui-text, #f1f3f8) 52%, transparent);
+}
+
 @media (prefers-contrast: more) {
+  :root:has(.ui-theme),
+  :root[data-ui-scrollbar-autohide="true"],
   .ui-theme {
-    --ui-scrollbar-thumb: color-mix(in srgb, var(--ui-text) 80%, transparent);
-    --ui-scrollbar-thumb-hover: var(--ui-text);
-    --ui-scrollbar-thumb-active: var(--ui-text);
-    --ui-scrollbar-track: var(--ui-soft);
+    --ui-scrollbar-thumb: color-mix(in srgb, var(--ui-text, #242529) 80%, transparent);
+    --ui-scrollbar-thumb-hover: var(--ui-text, #242529);
+    --ui-scrollbar-thumb-active: var(--ui-text, #242529);
+    --ui-scrollbar-track: var(--ui-soft, #f7f7f8);
   }
 }
 
 /* Global bidirectional WebKit/Blink scrollbar (root viewport + all themed descendants) */
+html:has(.ui-theme)::-webkit-scrollbar,
+html[data-ui-scrollbar-autohide="true"]::-webkit-scrollbar,
 :where(.ui-theme)::-webkit-scrollbar,
 :where(.ui-theme) *::-webkit-scrollbar {
   width: var(--ui-scrollbar-size);
   height: var(--ui-scrollbar-size);
 }
 
+html:has(.ui-theme)::-webkit-scrollbar-track,
+html[data-ui-scrollbar-autohide="true"]::-webkit-scrollbar-track,
 :where(.ui-theme)::-webkit-scrollbar-track,
 :where(.ui-theme) *::-webkit-scrollbar-track {
   background: var(--ui-scrollbar-track);
 }
 
+html:has(.ui-theme)::-webkit-scrollbar-thumb,
+html[data-ui-scrollbar-autohide="true"]::-webkit-scrollbar-thumb,
 :where(.ui-theme)::-webkit-scrollbar-thumb,
 :where(.ui-theme) *::-webkit-scrollbar-thumb {
   min-height: 36px;
@@ -2558,18 +2575,24 @@ select.ui-input,
   background-clip: padding-box;
 }
 
+html:has(.ui-theme)::-webkit-scrollbar-thumb:hover,
+html[data-ui-scrollbar-autohide="true"]::-webkit-scrollbar-thumb:hover,
 :where(.ui-theme)::-webkit-scrollbar-thumb:hover,
 :where(.ui-theme) *::-webkit-scrollbar-thumb:hover {
   background: var(--ui-scrollbar-thumb-hover);
   background-clip: padding-box;
 }
 
+html:has(.ui-theme)::-webkit-scrollbar-thumb:active,
+html[data-ui-scrollbar-autohide="true"]::-webkit-scrollbar-thumb:active,
 :where(.ui-theme)::-webkit-scrollbar-thumb:active,
 :where(.ui-theme) *::-webkit-scrollbar-thumb:active {
   background: var(--ui-scrollbar-thumb-active);
   background-clip: padding-box;
 }
 
+html:has(.ui-theme)::-webkit-scrollbar-button,
+html[data-ui-scrollbar-autohide="true"]::-webkit-scrollbar-button,
 :where(.ui-theme)::-webkit-scrollbar-button,
 :where(.ui-theme) *::-webkit-scrollbar-button {
   display: none;
@@ -2577,6 +2600,8 @@ select.ui-input,
   height: 0;
 }
 
+html:has(.ui-theme)::-webkit-scrollbar-corner,
+html[data-ui-scrollbar-autohide="true"]::-webkit-scrollbar-corner,
 :where(.ui-theme)::-webkit-scrollbar-corner,
 :where(.ui-theme) *::-webkit-scrollbar-corner {
   background: transparent;
@@ -2621,7 +2646,7 @@ select.ui-input,
 
 /* Standard properties scoped strictly to Firefox so Chromium keeps ::-webkit-scrollbar active */
 @supports (-moz-appearance: none) {
-  :where(.ui-theme, .ui-theme *) {
+  :where(:root:has(.ui-theme), :root[data-ui-scrollbar-autohide="true"], .ui-theme, .ui-theme *) {
     scrollbar-width: thin;
     scrollbar-color: var(--ui-scrollbar-thumb) var(--ui-scrollbar-track);
   }
@@ -2769,23 +2794,31 @@ select.ui-input,
 }
 
 /* Optional idle auto-hide mode activated by enableAutoHideScrollbars() */
+:root[data-ui-scrollbar-autohide="true"]::-webkit-scrollbar-thumb,
+:root[data-ui-scrollbar-autohide="true"] *::-webkit-scrollbar-thumb,
 :where(.ui-theme[data-ui-scrollbar-autohide="true"])::-webkit-scrollbar-thumb,
 :where(.ui-theme[data-ui-scrollbar-autohide="true"]) *::-webkit-scrollbar-thumb {
   background: transparent;
 }
 
+:root[data-ui-scrollbar-autohide="true"][data-ui-scrolling="true"]::-webkit-scrollbar-thumb,
+:root[data-ui-scrollbar-autohide="true"] [data-ui-scrolling="true"]::-webkit-scrollbar-thumb,
 :where(.ui-theme[data-ui-scrollbar-autohide="true"][data-ui-scrolling="true"])::-webkit-scrollbar-thumb,
 :where(.ui-theme[data-ui-scrollbar-autohide="true"]) [data-ui-scrolling="true"]::-webkit-scrollbar-thumb {
   background: var(--ui-scrollbar-thumb);
   background-clip: padding-box;
 }
 
+:root[data-ui-scrollbar-autohide="true"]::-webkit-scrollbar-thumb:hover,
+:root[data-ui-scrollbar-autohide="true"] *::-webkit-scrollbar-thumb:hover,
 :where(.ui-theme[data-ui-scrollbar-autohide="true"])::-webkit-scrollbar-thumb:hover,
 :where(.ui-theme[data-ui-scrollbar-autohide="true"]) *::-webkit-scrollbar-thumb:hover {
   background: var(--ui-scrollbar-thumb-hover);
   background-clip: padding-box;
 }
 
+:root[data-ui-scrollbar-autohide="true"]::-webkit-scrollbar-thumb:active,
+:root[data-ui-scrollbar-autohide="true"] *::-webkit-scrollbar-thumb:active,
 :where(.ui-theme[data-ui-scrollbar-autohide="true"])::-webkit-scrollbar-thumb:active,
 :where(.ui-theme[data-ui-scrollbar-autohide="true"]) *::-webkit-scrollbar-thumb:active {
   background: var(--ui-scrollbar-thumb-active);
@@ -2793,11 +2826,15 @@ select.ui-input,
 }
 
 @supports (-moz-appearance: none) {
+  :root[data-ui-scrollbar-autohide="true"],
+  :root[data-ui-scrollbar-autohide="true"] *,
   :where(.ui-theme[data-ui-scrollbar-autohide="true"]),
   :where(.ui-theme[data-ui-scrollbar-autohide="true"]) * {
     scrollbar-color: transparent transparent;
   }
 
+  :root[data-ui-scrollbar-autohide="true"][data-ui-scrolling="true"],
+  :root[data-ui-scrollbar-autohide="true"] [data-ui-scrolling="true"],
   :where(.ui-theme[data-ui-scrollbar-autohide="true"][data-ui-scrolling="true"]),
   :where(.ui-theme[data-ui-scrollbar-autohide="true"]) [data-ui-scrolling="true"] {
     scrollbar-color: var(--ui-scrollbar-thumb) var(--ui-scrollbar-track);
@@ -2805,6 +2842,8 @@ select.ui-input,
 }
 
 @media (prefers-contrast: more) {
+  :root[data-ui-scrollbar-autohide="true"]::-webkit-scrollbar-thumb,
+  :root[data-ui-scrollbar-autohide="true"] *::-webkit-scrollbar-thumb,
   :where(.ui-theme[data-ui-scrollbar-autohide="true"])::-webkit-scrollbar-thumb,
   :where(.ui-theme[data-ui-scrollbar-autohide="true"]) *::-webkit-scrollbar-thumb {
     background: var(--ui-scrollbar-thumb);

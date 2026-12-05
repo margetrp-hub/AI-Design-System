@@ -118,6 +118,7 @@ test('v1.1.0 style modularity, Tier-1 per-language stylesheets, chart palette, v
   assert.match(coreCss, /@supports \(-moz-appearance:\s*none\)/)
   assert.match(coreCss, /::-webkit-scrollbar-button/)
   assert.match(coreCss, /::-webkit-scrollbar-corner/)
+  assert.match(coreCss, /:root\[data-ui-scrollbar-autohide="true"\]/)
   assert.doesNotMatch(aiCss, /scrollbar-color:/)
   assert.match(coreCss, /--ui-fade-start/)
   assert.match(coreCss, /\.ui-select\b/)

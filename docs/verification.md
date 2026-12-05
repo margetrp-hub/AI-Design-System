@@ -1,5 +1,11 @@
 # Verification
 
+## Release · 1.9.1 · Root Scrollbar Arrow-Free & Idle Auto-Hide Fix · 2026-12-05
+
+- **Root & Sidebar Scrollbar Polish (`packages/styles/src/scrollbars.css`, `apps/catalog/src/App.vue`, `library.css`)**:
+  - Added root `html:has(.ui-theme)` and `html[data-ui-scrollbar-autohide="true"]` scrollbar rules (`7px` pill thumb, hidden `::-webkit-scrollbar-button`, transparent corner, dark mode contrast variables) plus `enableAutoHideScrollbars({ idleMs: 800 })` and `:root[data-ui-mode]` sync in the catalog workbench, eliminating both the idle sidebar gray bar and native Windows arrowed viewport scrollbars.
+  - Verified with `node scripts/bump-version.mjs --check --include-lockfile`, `BASE_PATH=/AI-Design-System/ npm run check`, `npm run ui -- doctor`, `npm run ui -- audit`, `npm run pack:all && npm run check:packages`, `tests/a11y-audit.spec.ts`, `tests/catalog-journeys.spec.ts`, and `1680×950` idle/scrolling Chromium screenshots.
+
 ## Release · 1.9.0 · Tier-1 Language Convergence, Radius Clipping Guard & Modular Catalog Routes · 2026-12-05
 
 - **6 Tier-1 Production Visual Languages Only**: Removed the 7 legacy/archived visual languages (`brutalist`, `industrial`, `editorial`, `soft`, `kinetic`, `spectrum`, `material`) from `@ai-design-system/tokens`, `@ai-design-system/styles/languages.css`, `@ai-design-system/ui/core/composition`, `scripts/ui.mjs`, and catalog pickers.

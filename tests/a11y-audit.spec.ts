@@ -111,6 +111,12 @@ test("automated a11y audit passes across overview, cases, and motion routes on d
   expect(wideLayout!.headingHeight).toBeLessThanOrEqual(56);
   expect(wideLayout!.topbarHeight).toBeLessThanOrEqual(54);
   expect(wideLayout!.avatarText).toBe("OHLAO");
+  const rootScrollbarAttrs = await page.evaluate(() => ({
+    autohide: document.documentElement.dataset.uiScrollbarAutohide,
+    mode: document.documentElement.dataset.uiMode,
+  }));
+  expect(rootScrollbarAttrs.autohide).toBe("true");
+  expect(rootScrollbarAttrs.mode).toBe("light");
   await expect(
     page.getByRole("group", { name: "视觉语言" }).getByRole("button", { name: /归档风格/ }),
   ).toHaveCount(0);

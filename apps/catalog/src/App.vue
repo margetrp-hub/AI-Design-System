@@ -8,7 +8,10 @@ import {
   ref,
   watch,
 } from "vue";
-import { startSafeViewTransition } from "@ai-design-system/effects";
+import {
+  enableAutoHideScrollbars,
+  startSafeViewTransition,
+} from "@ai-design-system/effects";
 import {
   UiTheme,
   UiButton,
@@ -329,7 +332,9 @@ const themeCode = computed(
   () =>
     `const theme = ${JSON.stringify({ ...appearance.value, skin: skin.value, palette: palette.value, mode: mode.value, density: density.value, scale: fontScale.value }, null, 2)}\n\n<UiTheme v-bind="theme">\n  <UiButton variant="primary">保存设置</UiButton>\n</UiTheme>`,
 );
+let stopAutoHideScrollbars: (() => void) | undefined;
 onMounted(() => {
+  stopAutoHideScrollbars = enableAutoHideScrollbars({ idleMs: 800 });
   try {
     const p = JSON.parse(
       localStorage.getItem("ai-design-system-preferences") || "{}",
@@ -354,6 +359,17 @@ onMounted(() => {
       }).theme;
   } catch {}
 });
+onUnmounted(() => {
+  stopAutoHideScrollbars?.();
+});
+watch(
+  mode,
+  (next) => {
+    document.documentElement.dataset.uiMode = next;
+    document.documentElement.style.colorScheme = next;
+  },
+  { immediate: true },
+);
 watch(
   [skin, palette, mode, density, fontSize, appearance],
   () => {

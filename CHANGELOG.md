@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.9.1] - 2026-12-05
+
+### Fixed
+
+- **Root Viewport Scrollbar Styling & Idle Auto-Hide (`packages/styles/src/scrollbars.css`, `apps/catalog/src/App.vue`)**:
+  - Extended custom WebKit/Chromium scrollbar rules (including `::-webkit-scrollbar-button { display: none; width: 0; height: 0; }`, `7px` rounded thumb, and dark-mode contrast variables) directly to root `html:has(.ui-theme)` and `html[data-ui-scrollbar-autohide="true"]` so root viewport scrollbars never fall back to Windows native arrowed bars.
+  - Enabled `enableAutoHideScrollbars({ idleMs: 800 })` and `:root[data-ui-mode]` sync in the catalog workbench, hiding idle sidebar and viewport scrollbar thumbs transparently until scrolling or hovering, and removed bare `scrollbar-width: thin` from `library.css` mobile rules.
+
 ## [1.9.0] - 2026-12-05
 
 ### Changed
