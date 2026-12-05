@@ -24,6 +24,7 @@ import {
   UiTooltip,
   UiSlider,
   UiDrawer,
+  UiTabs,
   UiAppearancePicker,
   type AppearanceBundleOption,
   type Skin,
@@ -59,6 +60,10 @@ import {
   Terminal,
   LayoutPanelTop,
   Briefcase,
+  Cpu,
+  Wand2,
+  Aperture,
+  ArrowUp,
 } from "@lucide/vue";
 const ComponentExamples = defineAsyncComponent(
   () => import("./ComponentExamples.vue"),
@@ -72,6 +77,15 @@ const DesignComposer = defineAsyncComponent(
 );
 const AssetExamples = defineAsyncComponent(() => import("./AssetExamples.vue"));
 const AiExamples = defineAsyncComponent(() => import("./AiExamples.vue"));
+const AgentExamples = defineAsyncComponent(
+  () => import("./AgentExamples.vue"),
+);
+const CraftPrimitivesExamples = defineAsyncComponent(
+  () => import("./examples/CraftPrimitivesExamples.vue"),
+);
+const OpticalExamples = defineAsyncComponent(
+  () => import("./examples/OpticalExamples.vue"),
+);
 const TaskLogExamples = defineAsyncComponent(
   () => import("./TaskLogExamples.vue"),
 );
@@ -97,6 +111,9 @@ const initialView = () => {
   return groups.some((g) => g.id === path) ? path : "overview";
 };
 const navigationOpen = ref(false);
+const apiDrawerOpen = ref(false);
+const themesTab = ref<"semantic" | "palettes" | "all">("semantic");
+const showBackToTop = ref(false);
 function focusMain() {
   document.getElementById("main-content")?.focus();
 }
@@ -310,9 +327,12 @@ const icons = {
   assets: Sparkles,
   studio: Bot,
   ai: MessageSquare,
+  agent: Cpu,
   logs: Terminal,
   blocks: LayoutPanelTop,
   workbench: Briefcase,
+  craft: Wand2,
+  optical: Aperture,
 };
 const groupColors: Record<string, string> = {
   forms: "blue",
@@ -323,6 +343,9 @@ const groupColors: Record<string, string> = {
   blocks: "teal",
   workbench: "amber",
   themes: "lime",
+  agent: "violet",
+  craft: "rose",
+  optical: "blue",
 };
 const currentGroup = computed(() => groups.find((g) => g.id === view.value)!);
 const currentComponents = computed(() =>
@@ -333,8 +356,22 @@ const themeCode = computed(
     `const theme = ${JSON.stringify({ ...appearance.value, skin: skin.value, palette: palette.value, mode: mode.value, density: density.value, scale: fontScale.value }, null, 2)}\n\n<UiTheme v-bind="theme">\n  <UiButton variant="primary">保存设置</UiButton>\n</UiTheme>`,
 );
 let stopAutoHideScrollbars: (() => void) | undefined;
+let scrollRaf = 0;
+function handleBackToTopScroll() {
+  if (scrollRaf) return;
+  scrollRaf = window.requestAnimationFrame(() => {
+    scrollRaf = 0;
+    showBackToTop.value = window.scrollY > 560;
+  });
+}
+function scrollToTop() {
+  const reduced = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+  window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
+}
 onMounted(() => {
   stopAutoHideScrollbars = enableAutoHideScrollbars({ idleMs: 800 });
+  window.addEventListener("scroll", handleBackToTopScroll, { passive: true });
+  handleBackToTopScroll();
   try {
     const p = JSON.parse(
       localStorage.getItem("ai-design-system-preferences") || "{}",
@@ -361,6 +398,11 @@ onMounted(() => {
 });
 onUnmounted(() => {
   stopAutoHideScrollbars?.();
+  window.removeEventListener("scroll", handleBackToTopScroll);
+  if (scrollRaf) {
+    window.cancelAnimationFrame(scrollRaf);
+    scrollRaf = 0;
+  }
 });
 watch(
   mode,
@@ -393,6 +435,8 @@ watch(
 watch(view, () => {
   if (initialView() !== view.value) location.hash = view.value;
   navigationOpen.value = false;
+  apiDrawerOpen.value = false;
+  themesTab.value = "semantic";
   window.scrollTo({ top: 0 });
 });
 </script>
@@ -506,7 +550,13 @@ watch(view, () => {
             </UiButton>
           </div>
           <div v-else-if="currentComponents.length" class="page-heading-actions">
-            <span class="edition-mark">本组 {{ currentComponents.length }} 项导出</span>
+            <UiButton
+              size="sm"
+              variant="secondary"
+              @click="apiDrawerOpen = true"
+            >
+              导出接口 ({{ currentComponents.length }})
+            </UiButton>
             <UiButton size="sm" variant="ghost" @click="navigateView('overview')">
               返回总览
             </UiButton>
@@ -602,22 +652,39 @@ watch(view, () => {
           />
           <StudioExamples v-else-if="view === 'studio'" />
           <AssetExamples v-else-if="view === 'assets'" />
+          <OpticalExamples v-else-if="view === 'optical'" />
           <AiExamples v-else-if="view === 'ai'" />
+          <AgentExamples v-else-if="view === 'agent'" />
           <TaskLogExamples v-else-if="view === 'logs'" />
-          <template v-else-if="view === 'themes'"
-            ><AppearanceExamples @apply-theme="applyAppearancePatch" />
-            <div class="ui-actions" style="margin: 24px 0">
-              <UiButton variant="primary" @click="view = 'compose'"
-                >进入完整设计组合器（骨架 / 材质 / 导出）</UiButton
-              >
+          <template v-else-if="view === 'themes'">
+            <div class="catalog-subtabs">
+              <UiTabs
+                v-model="themesTab"
+                label="配色内容分组"
+                variant="segment"
+                :items="[
+                  { value: 'semantic', label: '外观与语义色' },
+                  { value: 'palettes', label: '全部配色方案 (9)' },
+                  { value: 'all', label: '全部展示' },
+                ]"
+              />
             </div>
-            <ColorExamples />
-            <div class="section-heading">
-              <div>
-                <h2>以前的配色，现在可以直接用</h2>
-                <p>配色与组件结构分开，所有控件与浮层共同切换。</p>
+            <template v-if="themesTab === 'semantic' || themesTab === 'all'">
+              <AppearanceExamples @apply-theme="applyAppearancePatch" />
+              <div class="ui-actions" style="margin: 18px 0">
+                <UiButton variant="primary" @click="view = 'compose'"
+                  >进入完整设计组合器（骨架 / 材质 / 导出）</UiButton
+                >
               </div>
-            </div>
+              <ColorExamples />
+            </template>
+            <template v-if="themesTab === 'palettes' || themesTab === 'all'">
+              <div class="section-heading">
+                <div>
+                  <h2>以前的配色，现在可以直接用</h2>
+                  <p>配色与组件结构分开，所有控件与浮层共同切换。</p>
+                </div>
+              </div>
             <div class="palette-grid">
               <UiTheme
                 v-for="item in palettes.filter((p) => p.value !== 'default')"
@@ -656,9 +723,12 @@ watch(view, () => {
                     <strong>主题跟随到浮层</strong
                     ><UiSwitch v-model="enabled" label="活动提醒" /></div
                 ></UiPopover></div></DemoCard
-          ></template>
+              >
+            </template>
+          </template>
           <InstallGuide v-else-if="view === 'install'" />
           <MotionExamples v-else-if="view === 'motion'" />
+          <CraftPrimitivesExamples v-else-if="view === 'craft'" />
           <ComponentExamples v-else :view="view" @navigate="view = $event" />
         </UiTheme>
         <div v-if="view === 'overview'" class="category-grid">
@@ -681,30 +751,40 @@ watch(view, () => {
             <span>{{ group.count }} <ArrowUpRight :size="14" /></span>
           </button>
         </div>
-        <div v-if="currentComponents.length" class="api-section">
-          <div class="section-heading">
-            <div>
-              <h2>本组导出与接口</h2>
-              <p>演示使用的就是这些组件。</p>
-            </div>
-          </div>
-          <UiTable caption="组件接口"
-            ><template #head
-              ><tr>
-                <th scope="col">导出</th>
-                <th scope="col">主要接口</th>
-                <th scope="col">可以复用的行为</th>
-              </tr></template
+        <UiDrawer
+          v-model:open="apiDrawerOpen"
+          :title="`${currentGroup.label} · 导出与接口 (${currentComponents.length})`"
+          description="当前分组演示使用的组件导出与核心接口。"
+        >
+          <div v-if="currentComponents.length" class="catalog-api-drawer-body">
+            <UiTable caption="组件接口"
+              ><template #head
+                ><tr>
+                  <th scope="col">导出</th>
+                  <th scope="col">主要接口</th>
+                  <th scope="col">可以复用的行为</th>
+                </tr></template
+              >
+              <tr v-for="item in currentComponents" :key="item.name">
+                <td>
+                  <code>{{ item.name }}</code>
+                </td>
+                <td>{{ item.api }}</td>
+                <td>{{ item.detail }}</td>
+              </tr></UiTable
             >
-            <tr v-for="item in currentComponents" :key="item.name">
-              <td>
-                <code>{{ item.name }}</code>
-              </td>
-              <td>{{ item.api }}</td>
-              <td>{{ item.detail }}</td>
-            </tr></UiTable
-          >
-        </div>
+          </div>
+        </UiDrawer>
+        <UiButton
+          v-if="showBackToTop"
+          size="sm"
+          variant="secondary"
+          class="back-to-top-btn"
+          aria-label="回到顶部"
+          @click="scrollToTop"
+        >
+          <ArrowUp :size="14" /> 回到顶部
+        </UiButton>
         <footer class="studio-footer">
           <span>OHLao Craft UI / BUILT TO BE USED</span
           ><span>一套代码，多种表达。</span>

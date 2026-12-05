@@ -13,11 +13,15 @@ import {
   UiSelect,
   UiCheckbox,
   UiRadioGroup,
+  UiTabs,
   useToast,
 } from "@ai-design-system/ui";
 import { Plus } from "@lucide/vue";
 import DemoCard from "../DemoCard.vue";
 import ChoiceExamples from "../ChoiceExamples.vue";
+const tab = defineModel<"all" | "inputs" | "choices" | "advanced">("tab", {
+  default: "all",
+});
 import {
   demoName,
   demoBio,
@@ -61,8 +65,22 @@ const plans = [{ value: "personal", label: "个人", description: "独立创作"
 </script>
 
 <template>
-  <div class="demo-grid">
+  <div class="catalog-subtabs">
+    <UiTabs
+      v-model="tab"
+      label="表单分组筛选"
+      variant="segment"
+      :items="[
+        { value: 'all', label: '全部 (10)' },
+        { value: 'inputs', label: '输入与校验' },
+        { value: 'choices', label: '选择与动作' },
+        { value: 'advanced', label: '滑块与上传' },
+      ]"
+    />
+  </div>
+  <div v-if="tab !== 'advanced'" class="demo-grid">
     <DemoCard
+      v-if="tab === 'all' || tab === 'inputs'"
       class="settings-demo-card"
       title="数量与方案选择"
       names="UiNumberInput · UiRadioGroup · UiMetadataList"
@@ -71,6 +89,7 @@ const plans = [{ value: "personal", label: "个人", description: "独立创作"
       <ChoiceExamples />
     </DemoCard>
     <DemoCard
+      v-if="tab === 'all' || tab === 'inputs'"
       title="数值输入的状态"
       names="UiNumberInput"
       code='<UiNumberInput v-model="hours" label="预计时长" :min="0" :max="4" :step="0.25" locale="de-DE" unit="小时" />'
@@ -103,6 +122,7 @@ const plans = [{ value: "personal", label: "个人", description: "独立创作"
       </div>
     </DemoCard>
     <DemoCard
+      v-if="tab === 'all' || tab === 'inputs'"
       title="输入与表单"
       names="UiInput · UiTextarea · UiField"
       :code="`<UiInput v-model=&quot;name&quot; label=&quot;名称&quot; :error=&quot;error&quot; />\n<UiTextarea v-model=&quot;description&quot; label=&quot;说明&quot; />\n<UiField label=&quot;日期&quot; v-slot=&quot;field&quot;>\n  <input :id=&quot;field.id&quot; type=&quot;date&quot; class=&quot;ui-input&quot; />\n</UiField>`"
@@ -138,6 +158,7 @@ const plans = [{ value: "personal", label: "个人", description: "独立创作"
       </form>
     </DemoCard>
     <DemoCard
+      v-if="tab === 'all' || tab === 'inputs'"
       title="勾选与偏好"
       names="UiCheckbox · UiSwitch"
       :code="`<UiCheckbox v-model=&quot;checked&quot; label=&quot;共享组件&quot; />\n<UiSwitch v-model=&quot;enabled&quot; label=&quot;活动提醒&quot; />`"
@@ -155,6 +176,7 @@ const plans = [{ value: "personal", label: "个人", description: "独立创作"
       </div>
     </DemoCard>
     <DemoCard
+      v-if="tab === 'all' || tab === 'choices'"
       title="明确选择一个值"
       names="UiRadioGroup · UiSelect"
       :code="`<UiRadioGroup v-model=&quot;type&quot; label=&quot;空间类型&quot; :options=&quot;options&quot; />\n<UiSelect v-model=&quot;scope&quot; label=&quot;访问范围&quot; :options=&quot;scopes&quot; />`"
@@ -177,6 +199,7 @@ const plans = [{ value: "personal", label: "个人", description: "独立创作"
       </div>
     </DemoCard>
     <DemoCard
+      v-if="tab === 'all' || tab === 'choices'"
       class="settings-demo-card"
       title="动作与轻重"
       names="UiButton · UiCopyButton"

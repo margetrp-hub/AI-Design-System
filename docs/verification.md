@@ -1,5 +1,13 @@
 # Verification
 
+## Release · 1.11.0 · Long Page Splitting, API Table Drawer & Section Sub-Tabs · 2026-12-05
+
+- **Long Page Splitting (`apps/catalog`)**:
+  - Split `#ai` -> `#ai` + `#agent`, `#motion` -> `#motion` + `#craft`, and `#assets` -> `#assets` + `#optical` across navigation, routes, and component registry, and flattened `32px` in-page secondary headers into single-row compact `.catalog-subbar` headers while preserving `H1 -> H2` hierarchy.
+- **API Drawer, Sub-Tabs & RAF Back-to-Top (`apps/catalog`)**:
+  - Moved the per-group exported API table into a right `UiDrawer` (`导出接口 (N)` button in `.page-heading-actions`), added sticky `.catalog-subtabs` segment filters on `#forms`, `#data`, `#blocks`, and `#themes`, and added an `rAF`-throttled floating `回到顶部` button.
+  - Verified with `BASE_PATH=/AI-Design-System/ npm run check`, `npm run ui -- doctor`, `npm run ui -- audit`, `tests/a11y-audit.spec.ts` (expanded across `/#ai`, `/#agent`, `/#craft`, `/#optical`, `/#data`, `/#themes` + API drawer Escape focus return), full Playwright regression, and desktop height comparison + screenshot QA.
+
 ## Release · 1.10.0 · Native Browser Controls & Pseudo-Elements Unification · 2026-12-05
 
 - **Full P0/P1/P2 Native Controls Unification (`packages/styles/src/native-controls.css`, `core-base.css`, `languages.css`, `ai-base.css`)**:

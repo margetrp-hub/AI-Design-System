@@ -14,7 +14,6 @@ import {
   UiTextReveal,UiNumberTicker,UiSpotlight,UiMarquee,UiAsyncState,
 } from "@ai-design-system/ui";
 import DemoCard from "./DemoCard.vue";
-import CraftPrimitivesExamples from "./examples/CraftPrimitivesExamples.vue";
 const preset = ref<"fade" | "slide" | "scale">("slide"),
   shown = ref(true),
   draft = ref("切换和收起后，这段草稿还在"),
@@ -42,7 +41,6 @@ onUnmounted(()=>request?.abort())
 </script>
 <template>
   <section class="motion-examples" aria-label="动效演示">
-    <CraftPrimitivesExamples />
     <div class="demo-grid">
       <DemoCard title="指针倾斜与磁吸" names="UiMotionSurface" code='<UiMotionSurface effect="tilt"><UiPanel title="作品预览">你的内容</UiPanel></UiMotionSurface>'><div class="motion-surface-samples"><UiMotionSurface effect="tilt"><UiPanel title="随指针轻轻转动"><p>保持点击区域稳定，只让展示层回应指针。</p></UiPanel></UiMotionSurface><UiMotionSurface effect="magnetic"><UiButton variant="primary">轻量磁吸 ↗</UiButton></UiMotionSurface></div></DemoCard>
       <DemoCard title="字符解码" names="UiTextScramble" code='<UiTextScramble text="DESIGN IN MOTION" :replay="replay" />'><h2 class="motion-display"><UiTextScramble text="DESIGN IN MOTION" :replay="replay" /></h2><UiButton @click="replay++">重播字符解码</UiButton><p class="muted small">用于短标题；日志、错误和金额直接显示。减少动态时立即显示完整文字。</p></DemoCard>

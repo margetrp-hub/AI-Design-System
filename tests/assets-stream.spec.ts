@@ -120,6 +120,7 @@ test("in-page AI streams simulated events, retains draft and recovers interrupte
     original,
   );
 
+  await page.goto("/#agent");
   const shell = page.getByRole("region", { name: "Agent 工作区" });
   await expect(shell).toHaveAttribute("data-mode", "standalone");
   await expect(shell.locator(".ui-agent-plan")).toBeVisible();

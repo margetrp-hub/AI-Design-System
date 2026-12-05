@@ -23,13 +23,10 @@ const morphPhase = ref<MorphButtonPhase>("deploy");
 
 <template>
   <section class="optical-examples" aria-label="WebGL2 光学与零 GC 画布组件">
-    <div class="optical-header">
-      <div>
-        <span class="asset-kicker">WEBGL2 OPTICS · ZERO-GC CANVAS</span>
-        <h2>光学折射与零分配精密交互</h2>
-        <p class="asset-muted">
-          静态 HiDPI 底图仅上传一次 GPU 纹理；片元着色器实时计算胶囊 SDF / 球面高度场凸透镜放大、RGB 1.12 / 1.00 / 0.88 色散与双方向菲涅尔亮边。
-        </p>
+    <div class="catalog-subbar">
+      <div class="catalog-subbar-meta">
+        <h2 class="catalog-subbar-title">光学折射与零分配精密交互</h2>
+        <span class="catalog-subbar-desc">单次 HiDPI 纹理上传 · 片元实时计算胶囊 SDF / 球面凸透镜色散与菲涅尔亮边</span>
       </div>
       <div class="optical-controls">
         <UiSwitch v-model="paused" label="暂停光学循环" />

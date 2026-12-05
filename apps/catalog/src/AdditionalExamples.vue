@@ -11,7 +11,7 @@ import {
   UiResizable,
 } from "@ai-design-system/ui";
 import DemoCard from "./DemoCard.vue";
-defineProps<{ view: string }>();
+const props = defineProps<{ view: string; tab?: string }>();
 const amount = ref([40]),
   range = ref([20, 80]),
   pin = ref<string[]>([]),
@@ -40,7 +40,10 @@ const codes = {
 };
 </script>
 <template>
-  <div v-if="view === 'forms'" class="demo-grid supplementary">
+  <div
+    v-if="view === 'forms' && (!props.tab || props.tab === 'all' || props.tab === 'advanced')"
+    class="demo-grid supplementary"
+  >
     <DemoCard title="连续数值与区间" names="UiSlider" :code="codes.slider"
       ><div class="form-stack">
         <UiSlider v-model="amount" label="音量" unit="%" /><UiSlider
@@ -108,7 +111,10 @@ const codes = {
       </p></DemoCard
     >
   </div>
-  <div v-else-if="view === 'data'" class="supplementary">
+  <div
+    v-else-if="view === 'data' && (!props.tab || props.tab === 'all' || props.tab === 'focus')"
+    class="supplementary"
+  >
     <DemoCard title="可以调整的工作面" names="UiResizable" :code="codes.split"
       ><UiResizable label="编辑与预览"
         ><template #first

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { defineAsyncComponent } from "vue";
+import { defineAsyncComponent, ref, watch } from "vue";
 import {
   UiToastProvider,
   UiDialog,
@@ -16,8 +16,17 @@ import {
   applyDemoDraft,
 } from "./examples/demo-state";
 
-defineProps<{ view: string }>();
+const props = defineProps<{ view: string }>();
 const emit = defineEmits<{ navigate: [view: string] }>();
+const formsTab = ref<"all" | "inputs" | "choices" | "advanced">("all");
+const dataTab = ref<"all" | "table" | "focus">("all");
+watch(
+  () => props.view,
+  () => {
+    formsTab.value = "all";
+    dataTab.value = "all";
+  },
+);
 
 const OverviewExamples = defineAsyncComponent(
   () => import("./examples/OverviewExamples.vue"),
@@ -54,14 +63,14 @@ const AdditionalExamples = defineAsyncComponent(
       v-if="view === 'overview'"
       @navigate="emit('navigate', $event)"
     />
-    <FormsExamples v-else-if="view === 'forms'" />
+    <FormsExamples v-else-if="view === 'forms'" v-model:tab="formsTab" />
     <NavigationExamples v-else-if="view === 'navigation'" />
     <OverlaysExamples v-else-if="view === 'overlays'" />
     <FeedbackExamples
       v-else-if="view === 'feedback'"
       @navigate="emit('navigate', $event)"
     />
-    <DataExamples v-else-if="view === 'data'" />
+    <DataExamples v-else-if="view === 'data'" v-model:tab="dataTab" />
     <BlocksExamples
       v-else-if="view === 'blocks'"
       @navigate="emit('navigate', $event)"
@@ -126,6 +135,9 @@ const AdditionalExamples = defineAsyncComponent(
         </UiButton>
       </template>
     </UiDialog>
-    <AdditionalExamples :view="view" />
+    <AdditionalExamples
+      :view="view"
+      :tab="view === 'forms' ? formsTab : view === 'data' ? dataTab : undefined"
+    />
   </UiToastProvider>
 </template>

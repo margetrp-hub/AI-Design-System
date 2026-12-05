@@ -936,7 +936,10 @@ export function startSafeViewTransition(updateDom, options = {}) {
     if (!target || typeof document === "undefined") return;
     const el =
       typeof target === "string" ? document.querySelector(target) : target;
-    el?.focus?.({ preventScroll: true });
+    if (!el) return;
+    const active = document.activeElement;
+    if (active && active !== el && el.contains?.(active)) return;
+    el.focus?.({ preventScroll: true });
   };
   if (
     typeof document === "undefined" ||

@@ -49,14 +49,14 @@ test("ui prompt exits with code 3 when component is unavailable for target frame
   assert.ok(data.related.includes("vue:UiLayout"));
 });
 
-test("ui doctor reports 433 components, bundle size budgets, and v1.10.0 keywords cover optical glass, craft shaders, appearance picker, navbar, and sync", () => {
+test("ui doctor reports 433 components, bundle size budgets, and v1.11.0 keywords cover optical glass, craft shaders, appearance picker, navbar, and sync", () => {
   const doc = runUi(["doctor"]);
   assert.equal(doc.status, 0, doc.stderr);
   const doctorData = JSON.parse(doc.stdout);
   assert.equal(doctorData.state, "ready");
   assert.equal(doctorData.components, 433);
-  assert.equal(doctorData.packages.vue.version, "1.10.0");
-  assert.equal(doctorData.packages.react.version, "1.10.0");
+  assert.equal(doctorData.packages.vue.version, "1.11.0");
+  assert.equal(doctorData.packages.react.version, "1.11.0");
   assert.equal(doctorData.bundleBudgets.status, "ok");
   assert.ok(Array.isArray(doctorData.bundleBudgets.items) && doctorData.bundleBudgets.items.length >= 9);
 
@@ -153,7 +153,7 @@ test("ui doctor reports 433 components, bundle size budgets, and v1.10.0 keyword
 
   const briefRaw = runUi(["brief", "--framework", "vue", "--page", "admin", "--design", "geist", "--raw"]);
   assert.equal(briefRaw.status, 0, briefRaw.stderr);
-  assert.match(briefRaw.stdout, /# DESIGN\.md · ADMIN 设计简报（vue · geist · v1\.10\.0）/);
+  assert.match(briefRaw.stdout, /# DESIGN\.md · ADMIN 设计简报（vue · geist · v1\.11\.0）/);
   assert.match(briefRaw.stdout, /Reference Lock/);
   assert.match(briefRaw.stdout, /Decision Ledger/);
 
@@ -161,11 +161,11 @@ test("ui doctor reports 433 components, bundle size budgets, and v1.10.0 keyword
   assert.equal(installReact.status, 0, installReact.stderr);
   const reactInstallData = JSON.parse(installReact.stdout);
   assert.equal(reactInstallData.state, "matched");
-  assert.equal(reactInstallData.pnpmOverrides["@ai-design-system/react"], "file:vendor/ai-design-system-react-1.10.0.tgz");
-  assert.equal(reactInstallData.pnpmOverrides["@ai-design-system/tokens"], "file:vendor/ai-design-system-tokens-1.10.0.tgz");
-  assert.equal(reactInstallData.pnpmOverrides["@ai-design-system/styles"], "file:vendor/ai-design-system-styles-1.10.0.tgz");
-  assert.equal(reactInstallData.pnpmOverrides["@ai-design-system/effects"], "file:vendor/ai-design-system-effects-1.10.0.tgz");
-  assert.equal(reactInstallData.pnpmOverrides["@ai-design-system/stream"], "file:vendor/ai-design-system-stream-1.10.0.tgz");
+  assert.equal(reactInstallData.pnpmOverrides["@ai-design-system/react"], "file:vendor/ai-design-system-react-1.11.0.tgz");
+  assert.equal(reactInstallData.pnpmOverrides["@ai-design-system/tokens"], "file:vendor/ai-design-system-tokens-1.11.0.tgz");
+  assert.equal(reactInstallData.pnpmOverrides["@ai-design-system/styles"], "file:vendor/ai-design-system-styles-1.11.0.tgz");
+  assert.equal(reactInstallData.pnpmOverrides["@ai-design-system/effects"], "file:vendor/ai-design-system-effects-1.11.0.tgz");
+  assert.equal(reactInstallData.pnpmOverrides["@ai-design-system/stream"], "file:vendor/ai-design-system-stream-1.11.0.tgz");
   assert.equal(reactInstallData.styleImports.layered, "@ai-design-system/react/layered.css");
 
   const installVue = runUi(["install", "--framework", "vue", "--dir", "vendor", "--raw"]);
@@ -178,7 +178,7 @@ test("ui doctor reports 433 components, bundle size budgets, and v1.10.0 keyword
   const syncTgzData = JSON.parse(syncTgz.stdout);
   assert.equal(syncTgzData.state, "dry-run");
   assert.equal(syncTgzData.mode, "tgz");
-  assert.equal(syncTgzData.version, "1.10.0");
+  assert.equal(syncTgzData.version, "1.11.0");
   assert.equal(syncTgzData.copied.length, 5);
 
   const syncCss = runUi(["sync", "--mode", "css", "--target", "./tmp-sync-css", "--dry-run"]);
@@ -186,7 +186,7 @@ test("ui doctor reports 433 components, bundle size budgets, and v1.10.0 keyword
   const syncCssData = JSON.parse(syncCss.stdout);
   assert.equal(syncCssData.state, "dry-run");
   assert.equal(syncCssData.mode, "css");
-  assert.equal(syncCssData.version, "1.10.0");
+  assert.equal(syncCssData.version, "1.11.0");
   assert.ok(syncCssData.files.includes("ai.css"));
   assert.ok(syncCssData.files.includes("languages/astryx.css"));
 });
@@ -277,7 +277,7 @@ test("bump-version.mjs --check verifies root and all 6 workspace packages are al
   assert.equal(res.status, 0, res.stderr);
   const data = JSON.parse(res.stdout);
   assert.equal(data.state, "consistent");
-  assert.equal(data.version, "1.10.0");
+  assert.equal(data.version, "1.11.0");
   assert.equal(data.packages.length, 6);
   assert.ok(data.internalDependenciesChecked >= 9);
 });

@@ -10,11 +10,13 @@ import {
   UiTable,
   UiFocusCards,
   UiFeatureCompareTable,
+  UiTabs,
   useToast,
 } from "@ai-design-system/ui";
 import DemoCard from "../DemoCard.vue";
 import { catalogCounts } from "../catalog-meta";
 import { demoSelectedRows } from "./demo-state";
+const tab = defineModel<"all" | "table" | "focus">("tab", { default: "all" });
 
 const toast = useToast();
 const paging = ref(1);
@@ -44,7 +46,20 @@ const columns = [
 </script>
 
 <template>
+  <div class="catalog-subtabs">
+    <UiTabs
+      v-model="tab"
+      label="数据展示筛选"
+      variant="segment"
+      :items="[
+        { value: 'all', label: '全部 (7)' },
+        { value: 'table', label: '数据表格与分页' },
+        { value: 'focus', label: '聚焦卡片与对比' },
+      ]"
+    />
+  </div>
   <DemoCard
+    v-if="tab === 'all' || tab === 'table'"
     title="信息摘要"
     names="UiMetadataList"
     code='<UiMetadataList label="任务信息" :items="facts"><template #status><UiBadge tone="success">已完成</UiBadge></template></UiMetadataList>'
@@ -66,6 +81,7 @@ const columns = [
     </UiMetadataList>
   </DemoCard>
   <DemoCard
+    v-if="tab === 'all' || tab === 'table'"
     title="一张可工作的表格"
     names="UiDataTable · UiTable · UiPagination"
     :code="`<UiDataTable :rows=&quot;rows&quot; :columns=&quot;columns&quot; row-key=&quot;id&quot;\n  caption=&quot;空间列表&quot; selectable v-model:selected=&quot;selected&quot;\n  :loading=&quot;loading&quot; :error=&quot;error&quot; @retry=&quot;loadRows&quot;>\n  <template #cell-status=&quot;{value}&quot;><UiBadge>{{ value }}</UiBadge></template>\n</UiDataTable>`"
@@ -135,6 +151,7 @@ const columns = [
   </DemoCard>
   <div class="demo-grid supplementary">
     <DemoCard
+      v-if="tab === 'all' || tab === 'table'"
       title="分页可以独立使用"
       names="UiPagination"
       :code="`<UiPagination v-model=&quot;page&quot; v-model:page-size=&quot;pageSize&quot; :total=&quot;126&quot; />`"
@@ -146,6 +163,7 @@ const columns = [
       />
     </DemoCard>
     <DemoCard
+      v-if="tab === 'all' || tab === 'table'"
       title="只需要表面时"
       names="UiTable · UiPanel"
       :code="`<UiTable caption=&quot;计量单位&quot;>\n  <template #head><tr><th>项目</th><th>单位</th></tr></template>\n  <tr><td>用量</td><td>次</td></tr>\n</UiTable>`"
@@ -168,6 +186,7 @@ const columns = [
       </UiTable>
     </DemoCard>
     <DemoCard
+      v-if="tab === 'all' || tab === 'focus'"
       class="settings-demo-card"
       title="v1.6.0 主次聚焦虚化卡片（移动端主卡置顶）"
       names="UiFocusCards"
@@ -207,6 +226,7 @@ const columns = [
       </div>
     </DemoCard>
     <DemoCard
+      v-if="tab === 'all' || tab === 'focus'"
       class="settings-demo-card"
       title="方案能力对比表（横向渐隐滑条）"
       names="UiFeatureCompareTable"

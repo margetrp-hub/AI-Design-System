@@ -19,6 +19,7 @@ import DemoCard from "../DemoCard.vue";
 import SettingsExamples from "../SettingsExamples.vue";
 
 const emit = defineEmits<{ navigate: [view: string] }>();
+const tab = ref<"settings" | "header" | "cta" | "bento" | "all">("settings");
 
 const headerFrosted = ref(true);
 const headerCollapsible = ref(true);
@@ -54,8 +55,24 @@ const footerLegal = [
 </script>
 
 <template>
+  <h2 class="ui-sr-only">区块演示</h2>
+  <div class="catalog-subtabs">
+    <UiTabs
+      v-model="tab"
+      label="区块分组切换"
+      variant="segment"
+      :items="[
+        { value: 'settings', label: '分组设置' },
+        { value: 'header', label: '吸顶页头' },
+        { value: 'cta', label: 'CTA 与页脚' },
+        { value: 'bento', label: 'Bento 网格' },
+        { value: 'all', label: '全部展示' },
+      ]"
+    />
+  </div>
   <div class="demo-grid">
     <DemoCard
+      v-if="tab === 'settings' || tab === 'all'"
       class="settings-demo-card"
       title="分组设置：对齐、去框、留白"
       names="UiSettingsSection"
@@ -65,6 +82,7 @@ const footerLegal = [
     </DemoCard>
 
     <DemoCard
+      v-if="tab === 'header' || tab === 'all'"
       class="settings-demo-card"
       title="吸顶毛玻璃页头、滚动收缩与背景取色反色"
       names="UiPageHeader"
@@ -115,6 +133,7 @@ const footerLegal = [
     </DemoCard>
 
     <UiPanel
+      v-if="tab === 'cta' || tab === 'all'"
       style="grid-column: 1 / -1"
       title="官网全链路：高转化 CTA 与站点页脚"
       description="遵循 60/30/10 配色角色、text-wrap: balance 排版平衡与语义化多栏响应式页脚"
@@ -184,6 +203,7 @@ const footerLegal = [
     </UiPanel>
 
     <UiPanel
+      v-if="tab === 'bento' || tab === 'all'"
       style="grid-column: 1 / -1"
       title="主次 Bento 信息网格"
       description="按业务权重分栏展示核心能力，响应式自动堆叠不截断"

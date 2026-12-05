@@ -84,7 +84,7 @@ const demoRateMax = ref(80);
             label="平均构建拦截耗时"
             value="3.2"
             unit="秒"
-            period="v1.10.0"
+            period="v1.11.0"
             delta="-14%"
             delta-tone="success"
             hint="开启 Tier-1 单语言按需 CSS 后继续降低"
@@ -212,7 +212,7 @@ const demoRateMax = ref(80);
         >
           <div style="min-width: 720px; display: grid; gap: 6px; font-size: 12px; color: var(--ui-muted)">
             <strong>双向精细滚动区（.ui-scroll-both · 上下左右均可独立滑动且锁定滑槽宽度）</strong>
-            <span>Row 01 · OHLao Craft UI v1.10.0 — Gateway / Workbench / Governance / Billing / Media / Shell 通用组件套件已就绪。</span>
+            <span>Row 01 · OHLao Craft UI v1.11.0 — Gateway / Workbench / Governance / Billing / Media / Shell 通用组件套件已就绪。</span>
             <span>Row 02 · 自动适配深浅色模式与系统高对比度，防止页面整体横向溢出，保持 320px 移动端视口稳态。</span>
             <span>Row 03 · Scrollbar corner transparent fallback & scroll-gutter: stable.</span>
           </div>

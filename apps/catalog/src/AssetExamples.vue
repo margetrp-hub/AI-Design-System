@@ -21,7 +21,6 @@ import {
   type TerminalLine,
 } from "@ai-design-system/ui";
 import DemoCard from "./DemoCard.vue";
-import OpticalExamples from "./examples/OpticalExamples.vue";
 const scene = ref<"admin" | "field" | "split">("admin"),
   progress = ref(0),
   adminName = ref(""),
@@ -374,7 +373,6 @@ const dockCode = '<UiCommandDock v-model="view" :items="items" />';
         >
       </div></DemoCard
     >
-    <OpticalExamples />
     <div class="asset-code-row">
       <pre class="code-block"><code>{{code}}</code></pre>
       <UiCopyButton :text="code" label="复制入口布局用法" />

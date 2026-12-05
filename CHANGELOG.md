@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.11.0] - 2026-12-05
+
+### Changed
+
+- **Long Page Splitting & Section Sub-Bar Flattening (`apps/catalog`)**:
+  - Split three overloaded multi-concept catalog views into focused single-purpose routes: `#ai` (In-Context AI Assistant) + `#agent` (Tri-Mode `UiAgentShell` Workbench & Multi-Agent Telemetry), `#motion` (Transitions & Motion Primitives) + `#craft` (Shaders & KitesMotion Micro-Interactions), and `#assets` (Backdrops & Login Scenes) + `#optical` (WebGL2 Optical Glass).
+  - Replaced oversized `32px` in-page secondary headers (`.ai-demo-heading`, `.craft-primitives-header`, `.optical-header`) with single-row compact `.catalog-subbar` toolbars while keeping `H1 -> H2` accessibility hierarchy.
+- **API Table Drawer, Page Sub-Tabs & RAF-Throttled Back-to-Top (`apps/catalog`)**:
+  - Moved the per-group exported API table from bottom-of-page flow into an on-demand right `UiDrawer` (`导出接口 (N)` button in `.page-heading-actions`), reducing component page heights by up to ~785px.
+  - Added sticky `.catalog-subtabs` segment filters to `#forms`, `#data`, `#blocks` (defaulting to `分组设置`), and `#themes` (defaulting to `外观与语义色`), plus an `rAF`-throttled floating `回到顶部` button when scrolled past `560px`.
+
 ## [1.10.0] - 2026-12-05
 
 ### Added

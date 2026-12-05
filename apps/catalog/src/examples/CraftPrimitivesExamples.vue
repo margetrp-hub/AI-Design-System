@@ -48,12 +48,10 @@ const taglineProgress = computed(() =>
     class="craft-primitives-examples"
     aria-label="着色器抖动与精工微交互原语"
   >
-    <div class="craft-primitives-header">
-      <div>
-        <h2>着色器抖动、景深羽化与仪器级微交互</h2>
-        <p class="muted">
-          有序抖动光场、多层指数渐进羽化、同心圆角变形浮层、十进制滚轮跳字、光学阻尼旋钮与逐词聚光揭示；全部支持减少动态与键盘可达。
-        </p>
+    <div class="catalog-subbar">
+      <div class="catalog-subbar-meta">
+        <h2 class="catalog-subbar-title">着色器抖动、景深羽化与仪器级微交互</h2>
+        <span class="catalog-subbar-desc">有序抖动光场、渐进羽化、变形浮层、滚轮跳字、阻尼旋钮与拉绳/弹性/声波原语；均支持减少动态</span>
       </div>
       <div class="craft-primitives-controls">
         <UiSwitch v-model="ditherPaused" label="暂停着色器帧循环" />

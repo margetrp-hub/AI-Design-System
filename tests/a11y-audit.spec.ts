@@ -125,11 +125,18 @@ test("automated a11y audit passes across overview, cases, and motion routes on d
     "/#overview",
     "/#forms",
     "/#navigation",
+    "/#data",
     "/#overlays",
     "/#blocks",
     "/#workbench",
     "/#cases",
+    "/#ai",
+    "/#agent",
+    "/#themes",
     "/#motion",
+    "/#craft",
+    "/#assets",
+    "/#optical",
   ]) {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto(hash, { waitUntil: "networkidle" });
@@ -167,7 +174,7 @@ test("automated a11y audit passes across overview, cases, and motion routes on d
       expect(halfRowGaps, `${hash} half-row grid holes`).toEqual([]);
     }
 
-    if (hash === "/#forms") {
+    if (hash === "/#data") {
       const maxTableRadius = await page.evaluate(() => {
         const radii = Array.from(document.querySelectorAll(".ui-table-scroll")).map((el) =>
           parseFloat(getComputedStyle(el).borderTopLeftRadius || "0"),
@@ -177,14 +184,26 @@ test("automated a11y audit passes across overview, cases, and motion routes on d
       expect(maxTableRadius).toBeLessThanOrEqual(14);
     }
 
+    if (hash === "/#forms") {
+      const drawerTrigger = page.getByRole("button", { name: /^导出接口/ });
+      await expect(drawerTrigger).toBeVisible();
+      await drawerTrigger.click();
+      const drawer = page.getByRole("dialog", { name: /导出与接口/ });
+      await expect(drawer).toBeVisible();
+      await expect(drawer.getByRole("table")).toBeVisible();
+      await page.keyboard.press("Escape");
+      await expect(drawer).toBeHidden();
+      await expect(drawerTrigger).toBeFocused();
+    }
+
     await page.setViewportSize({ width: 390, height: 844 });
     const mobileAudit = await inspectPageA11y(page);
     expect(mobileAudit.overflowX, `${hash} mobile overflow`).toBeLessThanOrEqual(1);
   }
 
-  // Test KitesMotion micro-interaction primitives interactive semantics on #motion
+  // Test KitesMotion micro-interaction primitives interactive semantics on #craft
   await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto("/#motion", { waitUntil: "networkidle" });
+  await page.goto("/#craft", { waitUntil: "networkidle" });
   const cordSwitch = page.getByRole("switch", { name: "环境光开关" });
   await expect(cordSwitch).toHaveAttribute("aria-checked", "true");
   await cordSwitch.click();
