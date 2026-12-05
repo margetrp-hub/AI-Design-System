@@ -15,9 +15,9 @@ import * as ReactAi from "../packages/react/dist/ai-entry.js";
 import * as ReactEffects from "../packages/react/dist/effects-entry.js";
 import * as Effects from "../packages/effects/index.js";
 
-test("React subpath exports expose all 205 components without overlap errors", () => {
+test("React subpath exports expose all 208 components without overlap errors", () => {
   const names = Object.keys(ReactAll).filter((key) => /^Ui[A-Z]/.test(key));
-  assert.equal(names.length, 205, `Expected 205 Ui* exports, got ${names.length}: ${names.join(", ")}`);
+  assert.equal(names.length, 208, `Expected 208 Ui* exports, got ${names.length}: ${names.join(", ")}`);
   assert.ok("UiAppearancePicker" in ReactCore);
   assert.ok("UiExpandableSearch" in ReactCore);
   assert.ok("UiFocusCards" in ReactCore);
@@ -293,6 +293,7 @@ test("React themeAttributes, AI className forwarding and layered CSS exports wor
         ReactCore.UiSurface,
         { material: "glass", decoration: "gradient", glassVariant: "clear" },
         h(ReactCore.UiAvatar, { name: "王二", size: "md" }),
+        h(ReactCore.UiAvatar, { name: "OHLAO", fallback: "OHLAO", size: "lg" }),
         h(ReactCore.UiSeparator),
         h(ReactCore.UiCopyButton, { text: "v1.0.0" }),
         h(ReactCore.UiSkeleton, { lines: 2 }),
@@ -340,6 +341,7 @@ test("React themeAttributes, AI className forwarding and layered CSS exports wor
   assert.match(v1Html, /data-material="glass"/);
   assert.match(v1Html, /data-decoration="gradient"/);
   assert.match(v1Html, /data-ui-glass="clear"/);
+  assert.match(v1Html, /data-dense="true"[^>]*>OHLAO</);
   assert.match(v1Html, /class="ui-stat-card"/);
   assert.match(v1Html, /class="ui-filter-bar"/);
   assert.match(v1Html, /class="ui-date-range"/);
@@ -774,6 +776,20 @@ test("React craft batch-2 shader & tactile primitives SSR render semantic markup
         text: "为精密光学与直觉交互而造",
         progress: 0.5,
       }),
+      h(ReactEffects.UiPullCordSwitch, {
+        checked: true,
+        label: "夜间拉绳",
+      }),
+      h(ReactEffects.UiElasticSlider, {
+        value: 42,
+        unit: "%",
+        label: "阻尼强度",
+      }),
+      h(ReactEffects.UiWaveLoader, {
+        variant: "heartbeat",
+        showPauseToggle: true,
+        label: "心电采样",
+      }),
     ),
   );
 
@@ -792,4 +808,10 @@ test("React craft batch-2 shader & tactile primitives SSR render semantic markup
   assert.match(html, /72dB/);
   assert.match(html, /ui-tagline-reveal/);
   assert.match(html, /ui-tagline-word/);
+  assert.match(html, /ui-pull-cord/);
+  assert.match(html, /role="switch"/);
+  assert.match(html, /ui-elastic-slider/);
+  assert.match(html, /42%/);
+  assert.match(html, /ui-wave-loader/);
+  assert.match(html, /data-variant="heartbeat"/);
 });

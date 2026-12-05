@@ -632,3 +632,259 @@ export function UiTaglineReveal({
     </p>
   );
 }
+
+export interface UiPullCordSwitchProps
+  extends Omit<ComponentPropsWithoutRef<"button">, "onChange"> {
+  checked?: boolean;
+  defaultChecked?: boolean;
+  onCheckedChange?: (checked: boolean) => void;
+  label?: string;
+  cordLength?: number;
+}
+
+export function UiPullCordSwitch({
+  checked,
+  defaultChecked = false,
+  onCheckedChange,
+  label = "拉绳开关",
+  cordLength = 36,
+  disabled = false,
+  className = "",
+  style,
+  onClick,
+  ...rest
+}: UiPullCordSwitchProps) {
+  const [innerChecked, setInnerChecked] = useState(defaultChecked);
+  const [pulling, setPulling] = useState(false);
+  const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const isChecked = checked !== undefined ? checked : innerChecked;
+
+  useEffect(() => {
+    return () => {
+      if (timerRef.current) clearTimeout(timerRef.current);
+    };
+  }, []);
+
+  const handleToggle = (e: Parameters<NonNullable<ComponentPropsWithoutRef<"button">["onClick"]>>[0]) => {
+    onClick?.(e);
+    if (disabled || e.defaultPrevented) return;
+    setPulling(true);
+    if (timerRef.current) clearTimeout(timerRef.current);
+    timerRef.current = setTimeout(() => {
+      setPulling(false);
+      timerRef.current = null;
+    }, 240);
+    const next = !isChecked;
+    if (checked === undefined) setInnerChecked(next);
+    onCheckedChange?.(next);
+  };
+
+  return (
+    <button
+      {...rest}
+      type="button"
+      className={("ui-pull-cord " + className).trim()}
+      role="switch"
+      aria-checked={isChecked}
+      aria-label={label}
+      disabled={disabled}
+      data-checked={isChecked ? "true" : undefined}
+      data-pulling={pulling ? "true" : undefined}
+      style={
+        {
+          "--ui-cord-len": `${Math.max(20, Math.min(72, cordLength))}px`,
+          ...style,
+        } as CSSProperties
+      }
+      onClick={handleToggle}
+    >
+      <span className="ui-pull-cord-rig" aria-hidden="true">
+        <span className="ui-pull-cord-anchor" />
+        <span className="ui-pull-cord-line" />
+        <span className="ui-pull-cord-knob" />
+      </span>
+      <span className="ui-pull-cord-meta">
+        <span className="ui-pull-cord-label">{label}</span>
+        <span className="ui-pull-cord-state">{isChecked ? "已开启" : "已关闭"}</span>
+      </span>
+    </button>
+  );
+}
+
+export interface UiElasticSliderProps
+  extends Omit<ComponentPropsWithoutRef<"div">, "onChange"> {
+  value?: number;
+  defaultValue?: number;
+  onValueChange?: (value: number) => void;
+  min?: number;
+  max?: number;
+  step?: number;
+  unit?: string;
+  label?: string;
+  disabled?: boolean;
+}
+
+export function UiElasticSlider({
+  value,
+  defaultValue = 50,
+  onValueChange,
+  min = 0,
+  max = 100,
+  step = 1,
+  unit = "",
+  label = "弹性滑块",
+  disabled = false,
+  className = "",
+  style,
+  ...rest
+}: UiElasticSliderProps) {
+  const inputId = useId();
+  const [innerValue, setInnerValue] = useState(defaultValue);
+  const [dragging, setDragging] = useState(false);
+  const [stretchX, setStretchX] = useState(0);
+  const current = value !== undefined ? value : innerValue;
+  const clamped = Math.min(max, Math.max(min, Number.isFinite(current) ? current : min));
+  const span = Math.max(0.0001, max - min);
+  const percent = ((clamped - min) / span) * 100;
+  const displayValue = `${clamped}${unit}`;
+
+  const onPointerMove = (e: ReactPointerEvent<HTMLInputElement>) => {
+    if (!dragging || disabled) return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    if (rect.width <= 0) return;
+    let over = 0;
+    if (e.clientX < rect.left) over = -Math.min(10, (rect.left - e.clientX) * 0.25);
+    else if (e.clientX > rect.right) over = Math.min(10, (e.clientX - rect.right) * 0.25);
+    setStretchX(Math.round(over * 10) / 10);
+  };
+
+  const release = () => {
+    setDragging(false);
+    setStretchX(0);
+  };
+
+  return (
+    <div
+      {...rest}
+      className={("ui-elastic-slider " + className).trim()}
+      data-dragging={dragging ? "true" : undefined}
+      data-disabled={disabled ? "true" : undefined}
+      style={
+        {
+          "--ui-elastic-x": `${stretchX}px`,
+          "--ui-elastic-bulge": dragging ? "1.38" : "1",
+          ...style,
+        } as CSSProperties
+      }
+    >
+      <div className="ui-elastic-slider-head">
+        <label htmlFor={inputId} className="ui-elastic-slider-label">
+          {label}
+        </label>
+        <span className="ui-elastic-slider-value">{displayValue}</span>
+      </div>
+      <div className="ui-elastic-slider-stage">
+        <div className="ui-elastic-slider-track" aria-hidden="true">
+          <div className="ui-elastic-slider-fill" style={{ width: `${percent}%` }} />
+        </div>
+        <input
+          id={inputId}
+          type="range"
+          className="ui-elastic-slider-input"
+          min={min}
+          max={max}
+          step={step}
+          value={clamped}
+          disabled={disabled}
+          aria-valuetext={displayValue}
+          onChange={(e) => {
+            const next = Number(e.target.value);
+            if (!Number.isFinite(next)) return;
+            if (value === undefined) setInnerValue(next);
+            onValueChange?.(next);
+          }}
+          onPointerDown={() => {
+            if (!disabled) setDragging(true);
+          }}
+          onPointerMove={onPointerMove}
+          onPointerUp={release}
+          onPointerCancel={release}
+          onBlur={release}
+        />
+      </div>
+    </div>
+  );
+}
+
+export type WaveLoaderVariant = "rings" | "bars" | "orbit" | "pulse" | "heartbeat";
+
+export interface UiWaveLoaderProps extends ComponentPropsWithoutRef<"div"> {
+  variant?: WaveLoaderVariant;
+  size?: "sm" | "md" | "lg";
+  label?: string;
+  paused?: boolean;
+  defaultPaused?: boolean;
+  onPausedChange?: (paused: boolean) => void;
+  showPauseToggle?: boolean;
+}
+
+export function UiWaveLoader({
+  variant = "bars",
+  size = "md",
+  label = "加载中",
+  paused,
+  defaultPaused = false,
+  onPausedChange,
+  showPauseToggle = false,
+  className = "",
+  ...rest
+}: UiWaveLoaderProps) {
+  const [innerPaused, setInnerPaused] = useState(defaultPaused);
+  const isPaused = paused !== undefined ? paused : innerPaused;
+
+  const togglePause = () => {
+    const next = !isPaused;
+    if (paused === undefined) setInnerPaused(next);
+    onPausedChange?.(next);
+  };
+
+  return (
+    <div
+      {...rest}
+      className={("ui-wave-loader " + className).trim()}
+      role="status"
+      aria-live="polite"
+      aria-label={label}
+      data-variant={variant}
+      data-size={size}
+      data-paused={isPaused ? "true" : undefined}
+    >
+      <span className="ui-wave-loader-stage" aria-hidden="true">
+        {variant === "heartbeat" ? (
+          <svg className="ui-wave-loader-ecg" viewBox="0 0 48 20" fill="none">
+            <path
+              d="M2 10h9l3-7 4 14 4-10 3 3h21"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
+        ) : (
+          <>
+            <span className="ui-wave-loader-node" />
+            <span className="ui-wave-loader-node" />
+            <span className="ui-wave-loader-node" />
+            {variant === "bars" ? <span className="ui-wave-loader-node" /> : null}
+          </>
+        )}
+      </span>
+      <span className="ui-wave-loader-text">{label}</span>
+      {showPauseToggle ? (
+        <button type="button" className="ui-wave-loader-toggle" onClick={togglePause}>
+          {isPaused ? "继续" : "暂停"}
+        </button>
+      ) : null}
+    </div>
+  );
+}

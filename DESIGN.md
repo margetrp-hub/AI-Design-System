@@ -1,6 +1,59 @@
+---
+version: alpha
+name: OHLao Craft UI
+description: Multi-framework (Vue 3 & React 18/19) design system combining strict neutral-surface hierarchy, 6 Tier-1 visual languages, W3C DTCG tokens, and deterministic anti-slop quality gates.
+colors:
+  primary: "#282828"
+  on-primary: "#ffffff"
+  secondary: "#61636c"
+  accent: "#0e63e5"
+  surface: "#ffffff"
+  background: "#f1f2f4"
+  border: "#dedfe4"
+  glacier-accent: "#0e63e5"
+  black-gold-dark: "#e2be68"
+typography:
+  display:
+    fontFamily: Geist, Noto Sans SC, sans-serif
+    fontSize: 22px
+    fontWeight: 600
+    lineHeight: 1.25
+    letterSpacing: -0.03em
+  body-md:
+    fontFamily: Geist, Noto Sans SC, sans-serif
+    fontSize: 14px
+    fontWeight: 400
+    lineHeight: 1.6
+rounded:
+  sm: 6px
+  md: 10px
+  lg: 16px
+spacing:
+  unit: 4px
+  sm: 8px
+  md: 16px
+  lg: 24px
+motion:
+  fast:
+    duration: 120ms
+    timingFunction: cubic-bezier(0.2, 0.8, 0.2, 1)
+  normal:
+    duration: 200ms
+    timingFunction: cubic-bezier(0.2, 0.8, 0.2, 1)
+components:
+  button-primary:
+    backgroundColor: "{colors.primary}"
+    textColor: "{colors.on-primary}"
+    rounded: "{rounded.sm}"
+  surface-panel:
+    backgroundColor: "{colors.surface}"
+    borderColor: "{colors.border}"
+    rounded: "{rounded.lg}"
+---
+
 # OHLao Craft UI · 设计契约
 
-版本：1.7.0，2026-12-05。设计值以 [tokens.json](packages/tokens/tokens.json) 为唯一事实源（自动同步生成符合 W3C DTCG 规范的 [dtcg.tokens.json](packages/tokens/dtcg.tokens.json) 与 `tokens.css`）；组件接口以 [components.md](docs/components.md) 与 [registry/manifest.json](registry/manifest.json)（**427 导出：222 Vue + 205 React**）为准。支持自由组合的完整视觉语言，颜色变化或几个圆角参数不等于新风格。核心样式通过 `packages/styles/src/` 模块构建为 `core / languages / languages/<tier1>.css / effects / ai / studio`，内置 `scrollbars.css` 上下左右滑动条优化（兼容 Tailwind v4 unlayered `@property`）；字体包由宿主按需单独安装，8 套零重复旗舰母版归属工坊演示，并由 `npm run ui -- audit` 反 AI Slop 审美门禁与 `npm run ui -- doctor` 核心体积预算门禁守护。实际支持平台及验证见 [verification.md](docs/verification.md)。
+版本：1.8.0，2026-12-05。设计值以 [tokens.json](packages/tokens/tokens.json) 为唯一事实源（自动同步生成符合 W3C DTCG 规范的 [dtcg.tokens.json](packages/tokens/dtcg.tokens.json) 与 `tokens.css`）；组件接口以 [components.md](docs/components.md) 与 [registry/manifest.json](registry/manifest.json)（**433 导出：225 Vue + 208 React**）为准。支持自由组合的完整视觉语言，颜色变化或几个圆角参数不等于新风格。核心样式通过 `packages/styles/src/` 模块构建为 `core / languages / languages/<tier1>.css / effects / ai / studio`，内置 `scrollbars.css` 上下左右滑动条优化（兼容 Tailwind v4 unlayered `@property`）；字体包由宿主按需单独安装，8 套零重复旗舰母版归属工坊演示，并由 `npm run ui -- audit` 反 AI Slop 审美门禁与 `npm run ui -- doctor` 核心体积预算门禁守护。实际支持平台及验证见 [verification.md](docs/verification.md)。
 
 ## 完整视觉语言与独立搭配
 

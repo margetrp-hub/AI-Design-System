@@ -7,6 +7,9 @@ import {
   UiSlotCounter,
   UiRotaryDial,
   UiTaglineReveal,
+  UiPullCordSwitch,
+  UiElasticSlider,
+  UiWaveLoader,
   UiBadge,
   UiButton,
   UiSwitch,
@@ -27,6 +30,11 @@ const morphNote = ref("等待选择发布通道");
 
 const slotRevenue = ref(48290.65);
 const dialGain = ref(64);
+const cordLampOn = ref(true);
+const elasticLevel = ref(68);
+const waveVariant = ref<"bars" | "rings" | "orbit" | "pulse" | "heartbeat">("bars");
+const wavePaused = ref(false);
+const boardClicks = ref(128);
 
 const taglineControlled = ref(true);
 const taglineStep = ref([68]);
@@ -42,7 +50,6 @@ const taglineProgress = computed(() =>
   >
     <div class="craft-primitives-header">
       <div>
-        <span class="eyebrow">WEBGL2 SHADERS · PRECISION MICRO-INTERACTIONS</span>
         <h2>着色器抖动、景深羽化与仪器级微交互</h2>
         <p class="muted">
           有序抖动光场、多层指数渐进羽化、同心圆角变形浮层、十进制滚轮跳字、光学阻尼旋钮与逐词聚光揭示；全部支持减少动态与键盘可达。
@@ -304,6 +311,70 @@ const taglineProgress = computed(() =>
           />
         </div>
       </DemoCard>
+
+      <DemoCard
+        title="7 · 物理拉绳开关与五形态波形加载器"
+        names="UiPullCordSwitch, UiWaveLoader"
+        code='<UiPullCordSwitch v-model="on" /><UiWaveLoader :variant="variant" show-pause-toggle />'
+      >
+        <div class="form-stack">
+          <div class="ui-actions" style="align-items: center; gap: 14px">
+            <UiPullCordSwitch v-model="cordLampOn" label="环境光开关" />
+            <UiWaveLoader
+              :variant="waveVariant"
+              v-model:paused="wavePaused"
+              show-pause-toggle
+              :label="wavePaused ? '已暂停波形' : '合成层实时运行'"
+            />
+          </div>
+          <div class="ui-actions">
+            <UiButton
+              v-for="v in (['bars', 'rings', 'orbit', 'pulse', 'heartbeat'] as const)"
+              :key="v"
+              size="sm"
+              :variant="waveVariant === v ? 'primary' : 'secondary'"
+              @click="waveVariant = v"
+            >
+              {{ v }}
+            </UiButton>
+          </div>
+        </div>
+      </DemoCard>
+
+      <DemoCard
+        title="8 · 弹性鼓胀滑块与 UI Moments 精选微交互板"
+        names="UiElasticSlider"
+        code='<UiElasticSlider v-model="level" unit="%" label="阻尼音量滑块" />'
+      >
+        <div class="form-stack">
+          <UiElasticSlider
+            v-model="elasticLevel"
+            :min="0"
+            :max="100"
+            unit="%"
+            label="弹性阻尼调节（拖拽至边缘外拉触发拉伸回弹）"
+          />
+          <div class="craft-moments-board" aria-label="UI Moments 微交互精选展板">
+            <div class="craft-moment-tile">
+              <span class="craft-moment-code">01 · CORD</span>
+              <UiPullCordSwitch v-model="cordLampOn" label="拉绳" :cord-length="24" />
+            </div>
+            <div class="craft-moment-tile">
+              <span class="craft-moment-code">02 · PULSE</span>
+              <UiWaveLoader variant="rings" size="sm" label="呼吸环" />
+            </div>
+            <div class="craft-moment-tile">
+              <span class="craft-moment-code">03 · SLOT</span>
+              <UiSlotCounter :value="boardClicks" label="交互次数" />
+              <UiButton size="sm" variant="secondary" @click="boardClicks += 1">+1</UiButton>
+            </div>
+            <div class="craft-moment-tile">
+              <span class="craft-moment-code">04 · HEART</span>
+              <UiWaveLoader variant="heartbeat" size="sm" label="72 bpm" />
+            </div>
+          </div>
+        </div>
+      </DemoCard>
     </div>
   </section>
 </template>
@@ -422,5 +493,38 @@ const taglineProgress = computed(() =>
   display: flex;
   justify-content: center;
   padding: 8px 0;
+}
+
+.craft-moments-board {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  padding: 10px;
+  border-radius: var(--ui-radius);
+  border: 1px solid var(--ui-border);
+  background: color-mix(in srgb, var(--ui-soft) 75%, var(--ui-canvas));
+}
+
+.craft-moment-tile {
+  display: grid;
+  gap: 6px;
+  align-content: start;
+  padding: 10px;
+  border-radius: calc(var(--ui-radius) - 2px);
+  border: 1px solid var(--ui-border);
+  background: var(--ui-surface);
+  min-width: 0;
+}
+
+.craft-moment-code {
+  font-family: var(--ui-font-mono);
+  font-size: 11px;
+  color: var(--ui-muted);
+}
+
+@media (max-width: 540px) {
+  .craft-moments-board {
+    grid-template-columns: 1fr;
+  }
 }
 </style>

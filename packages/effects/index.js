@@ -923,5 +923,43 @@ export function observeSmartHeader(target, options = {}) {
   };
 }
 
+export function startSafeViewTransition(updateDom, options = {}) {
+  const run = () => {
+    try {
+      return updateDom?.();
+    } catch {
+      return undefined;
+    }
+  };
+  const moveFocus = () => {
+    const target = options?.focusTarget;
+    if (!target || typeof document === "undefined") return;
+    const el =
+      typeof target === "string" ? document.querySelector(target) : target;
+    el?.focus?.({ preventScroll: true });
+  };
+  if (
+    typeof document === "undefined" ||
+    typeof document.startViewTransition !== "function"
+  ) {
+    const res = run();
+    if (res && typeof res.then === "function") res.finally(moveFocus);
+    else moveFocus();
+    return null;
+  }
+  const reduced =
+    typeof window !== "undefined" &&
+    window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
+  if (reduced) {
+    const res = run();
+    if (res && typeof res.then === "function") res.finally(moveFocus);
+    else moveFocus();
+    return null;
+  }
+  const transition = document.startViewTransition(() => run());
+  transition?.finished?.finally?.(() => moveFocus());
+  return transition;
+}
+
 export * from "./optical.js";
 export * from "./craft.js";

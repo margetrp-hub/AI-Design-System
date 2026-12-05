@@ -28,6 +28,7 @@ import {
   tokenizeTagline,
   computeWordRevealOpacities,
   observeTaglineProgress,
+  startSafeViewTransition,
 } from "../packages/effects/index.js";
 
 function createFakeDomEnv() {
@@ -567,6 +568,37 @@ test("orbital magnifier scales long titles on 390px viewports and liquid morph b
     morph.update({ paused: true });
     morph.destroy();
     assert.equal(env.rafCount, 0);
+  } finally {
+    env.restore();
+  }
+});
+
+test("startSafeViewTransition falls back safely and routes focus on completion", async () => {
+  const env = createFakeDomEnv();
+  try {
+    let updated = 0;
+    let focused = 0;
+    const targetEl = { focus: () => { focused += 1; } };
+    const noVt = startSafeViewTransition(() => {
+      updated += 1;
+    }, { focusTarget: targetEl });
+    assert.equal(noVt, null);
+    assert.equal(updated, 1);
+    assert.equal(focused, 1);
+
+    let vtCalled = 0;
+    globalThis.document.startViewTransition = (cb) => {
+      vtCalled += 1;
+      cb();
+      return { finished: Promise.resolve() };
+    };
+    startSafeViewTransition(() => {
+      updated += 1;
+    }, { focusTarget: targetEl });
+    await Promise.resolve();
+    assert.equal(vtCalled, 1);
+    assert.equal(updated, 2);
+    assert.equal(focused, 2);
   } finally {
     env.restore();
   }

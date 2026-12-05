@@ -1,0 +1,146 @@
+import { test, expect } from "@playwright/test";
+
+interface RouteAuditResult {
+  hasH1: boolean;
+  headingJumps: Array<{ prev: number; current: number; text: string }>;
+  orphanedInputs: Array<{ tag: string; type: string; id: string }>;
+  namelessButtons: Array<{ className: string; html: string }>;
+  overflowX: number;
+  pageHeight: number;
+}
+
+async function inspectPageA11y(page: import("@playwright/test").Page): Promise<RouteAuditResult> {
+  return page.evaluate(() => {
+    const isVisible = (el: Element) => {
+      const style = getComputedStyle(el);
+      if (style.display === "none" || style.visibility === "hidden") return false;
+      const rect = el.getBoundingClientRect();
+      return rect.width > 0 && rect.height > 0;
+    };
+
+    const headings = Array.from(document.querySelectorAll("h1, h2, h3, h4, h5, h6")).filter(
+      (h) => isVisible(h) && !h.closest("[aria-hidden='true']"),
+    );
+    const hasH1 = headings.some((h) => h.tagName === "H1");
+    const headingJumps: Array<{ prev: number; current: number; text: string }> = [];
+    let prevLevel = 0;
+    for (const h of headings) {
+      const level = Number(h.tagName.slice(1));
+      if (prevLevel > 0 && level - prevLevel > 1) {
+        headingJumps.push({
+          prev: prevLevel,
+          current: level,
+          text: (h.textContent || "").trim().slice(0, 60),
+        });
+      }
+      prevLevel = level;
+    }
+
+    const orphanedInputs: Array<{ tag: string; type: string; id: string }> = [];
+    for (const el of Array.from(document.querySelectorAll("input, select, textarea"))) {
+      if (!isVisible(el) || el.getAttribute("type") === "hidden") continue;
+      if (el.getAttribute("aria-label") || el.getAttribute("aria-labelledby") || el.getAttribute("title")) {
+        continue;
+      }
+      const id = el.getAttribute("id");
+      const hasForLabel = id ? Boolean(document.querySelector(`label[for="${CSS.escape(id)}"]`)) : false;
+      const wrappedInLabel = Boolean(el.closest("label"));
+      if (!hasForLabel && !wrappedInLabel) {
+        orphanedInputs.push({
+          tag: el.tagName.toLowerCase(),
+          type: el.getAttribute("type") || "",
+          id: id || "",
+        });
+      }
+    }
+
+    const namelessButtons: Array<{ className: string; html: string }> = [];
+    for (const btn of Array.from(document.querySelectorAll("button"))) {
+      if (!isVisible(btn) || btn.closest("[aria-hidden='true']")) continue;
+      const text = (btn.textContent || "").replace(/\s+/g, " ").trim();
+      const aria = btn.getAttribute("aria-label") || btn.getAttribute("aria-labelledby") || btn.getAttribute("title");
+      if (!text && !aria) {
+        namelessButtons.push({
+          className: btn.className,
+          html: btn.outerHTML.slice(0, 120),
+        });
+      }
+    }
+
+    return {
+      hasH1,
+      headingJumps,
+      orphanedInputs,
+      namelessButtons,
+      overflowX: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+      pageHeight: document.documentElement.scrollHeight,
+    };
+  });
+}
+
+test("automated a11y audit passes across overview, cases, and motion routes on desktop and mobile", async ({
+  page,
+}) => {
+  const pageErrors: string[] = [];
+  const consoleErrors: string[] = [];
+  page.on("pageerror", (err) => pageErrors.push(err.message));
+  page.on("console", (msg) => {
+    if (msg.type() === "error") consoleErrors.push(msg.text());
+  });
+
+  // 1680px wide screen: verify no wasted lateral gray gutters, compact single-line header, and OHLAO avatar
+  await page.setViewportSize({ width: 1680, height: 950 });
+  await page.goto("/#overview", { waitUntil: "networkidle" });
+  const wideLayout = await page.evaluate(() => {
+    const body = document.querySelector(".studio-body") as HTMLElement | null;
+    const main = document.querySelector("#main-content") as HTMLElement | null;
+    const heading = document.querySelector(".page-heading") as HTMLElement | null;
+    const topbar = document.querySelector(".studio-topbar") as HTMLElement | null;
+    const avatar = document.querySelector(".profile-row .ui-avatar") as HTMLElement | null;
+    if (!body || !main || !heading || !topbar || !avatar) return null;
+    return {
+      bodyWidth: body.getBoundingClientRect().width,
+      mainWidth: main.getBoundingClientRect().width,
+      headingHeight: heading.getBoundingClientRect().height,
+      topbarHeight: topbar.getBoundingClientRect().height,
+      avatarText: (avatar.textContent || "").trim(),
+    };
+  });
+  expect(wideLayout).not.toBeNull();
+  expect(wideLayout!.mainWidth).toBeGreaterThanOrEqual(wideLayout!.bodyWidth * 0.96);
+  expect(wideLayout!.headingHeight).toBeLessThanOrEqual(56);
+  expect(wideLayout!.topbarHeight).toBeLessThanOrEqual(54);
+  expect(wideLayout!.avatarText).toBe("OHLAO");
+
+  for (const hash of ["/#overview", "/#cases", "/#motion"]) {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto(hash, { waitUntil: "networkidle" });
+    await page.locator("#main-content h1").first().waitFor({ state: "visible" });
+    const desktopAudit = await inspectPageA11y(page);
+    expect(desktopAudit.hasH1, `${hash} missing h1`).toBe(true);
+    expect(desktopAudit.headingJumps, `${hash} heading jumps`).toEqual([]);
+    expect(desktopAudit.orphanedInputs, `${hash} orphaned inputs`).toEqual([]);
+    expect(desktopAudit.namelessButtons, `${hash} nameless buttons`).toEqual([]);
+    expect(desktopAudit.overflowX, `${hash} desktop overflow`).toBeLessThanOrEqual(1);
+
+    await page.setViewportSize({ width: 390, height: 844 });
+    const mobileAudit = await inspectPageA11y(page);
+    expect(mobileAudit.overflowX, `${hash} mobile overflow`).toBeLessThanOrEqual(1);
+  }
+
+  // Test KitesMotion micro-interaction primitives interactive semantics on #motion
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/#motion", { waitUntil: "networkidle" });
+  const cordSwitch = page.getByRole("switch", { name: "环境光开关" });
+  await expect(cordSwitch).toHaveAttribute("aria-checked", "true");
+  await cordSwitch.click();
+  await expect(cordSwitch).toHaveAttribute("aria-checked", "false");
+
+  const elasticSlider = page.getByRole("slider", {
+    name: /弹性阻尼调节/,
+  });
+  await expect(elasticSlider).toHaveValue("68");
+
+  expect(pageErrors).toEqual([]);
+  expect(consoleErrors).toEqual([]);
+});

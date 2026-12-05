@@ -118,7 +118,7 @@ const popconfirmResult = ref("");
         </template>
         <div class="form-stack">
           <div class="profile-row">
-            <UiAvatar name="林晓" /><strong>{{ demoName }}</strong>
+            <UiAvatar name="OHLAO" fallback="OHLAO" /><strong>{{ demoName }}</strong>
           </div>
           <UiSeparator />
           <p>{{ demoBio }}</p>

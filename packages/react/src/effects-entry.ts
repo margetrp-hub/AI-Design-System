@@ -42,12 +42,19 @@ export {
   UiSlotCounter,
   UiRotaryDial,
   UiTaglineReveal,
+  UiPullCordSwitch,
+  UiElasticSlider,
+  UiWaveLoader,
   type UiDitherCanvasProps,
   type UiProgressiveBlurProps,
   type UiMorphPopoverProps,
   type UiSlotCounterProps,
   type UiRotaryDialProps,
   type UiTaglineRevealProps,
+  type UiPullCordSwitchProps,
+  type UiElasticSliderProps,
+  type UiWaveLoaderProps,
+  type WaveLoaderVariant,
 } from "./craft.js";
 
 export type {

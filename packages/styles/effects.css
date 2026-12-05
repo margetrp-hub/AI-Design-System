@@ -1580,4 +1580,281 @@
   .ui-tagline-word {
     opacity: 1 !important;
   }
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
+/* Native CSS Scroll-Driven Animations progressive reveal */
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    @keyframes uiScrollReveal {
+      from {
+        opacity: 0.01;
+        transform: translate3d(0, 14px, 0);
+      }
+      to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+      }
+    }
+    .ui-scroll-reveal {
+      animation: uiScrollReveal auto cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 32%;
+    }
+  }
+}
+
+/* 7. UiPullCordSwitch (KitesMotion #33 Pull Cord) */
+.ui-pull-cord {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  border-radius: var(--ui-radius, 8px);
+  border: 1px solid var(--ui-border);
+  background: var(--ui-surface);
+  color: var(--ui-text);
+  cursor: pointer;
+  text-align: left;
+  min-height: 44px;
+  transition: border-color 180ms ease, background-color 180ms ease;
+}
+.ui-pull-cord:hover:not(:disabled) {
+  border-color: var(--ui-accent);
+}
+.ui-pull-cord:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.ui-pull-cord-rig {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  width: 18px;
+  flex: none;
+}
+.ui-pull-cord-anchor {
+  width: 10px;
+  height: 4px;
+  border-radius: 999px;
+  background: var(--ui-border);
+}
+.ui-pull-cord-line {
+  width: 2px;
+  height: var(--ui-cord-len, 36px);
+  background: color-mix(in srgb, var(--ui-muted) 65%, transparent);
+  transform-origin: top center;
+  transition: transform 260ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.ui-pull-cord-knob {
+  width: 12px;
+  height: 12px;
+  border-radius: 999px;
+  border: 2px solid var(--ui-border);
+  background: var(--ui-soft);
+  transition:
+    transform 260ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    background-color 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease;
+}
+.ui-pull-cord[data-pulling="true"] .ui-pull-cord-line {
+  transform: scaleY(1.26);
+}
+.ui-pull-cord[data-pulling="true"] .ui-pull-cord-knob {
+  transform: translate3d(0, 9px, 0);
+}
+.ui-pull-cord[data-checked="true"] .ui-pull-cord-knob {
+  background: var(--ui-accent);
+  border-color: var(--ui-accent);
+  box-shadow: 0 0 12px color-mix(in srgb, var(--ui-accent) 55%, transparent);
+}
+.ui-pull-cord-meta {
+  display: grid;
+  gap: 2px;
+}
+.ui-pull-cord-label {
+  font-size: 13px;
+  font-weight: 600;
+}
+.ui-pull-cord-state {
+  font-size: 11px;
+  color: var(--ui-muted);
+}
+
+/* 8. UiElasticSlider (KitesMotion #34 Elastic & #25 Bulge) */
+.ui-elastic-slider {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+  width: 100%;
+}
+.ui-elastic-slider-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+}
+.ui-elastic-slider-label {
+  font-weight: 600;
+  color: var(--ui-text);
+}
+.ui-elastic-slider-value {
+  font-variant-numeric: tabular-nums;
+  color: var(--ui-muted);
+  font-size: 12px;
+}
+.ui-elastic-slider-stage {
+  position: relative;
+  height: 28px;
+  display: flex;
+  align-items: center;
+}
+.ui-elastic-slider-track {
+  position: relative;
+  width: 100%;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--ui-soft);
+  border: 1px solid var(--ui-border);
+  overflow: hidden;
+  transform: translate3d(var(--ui-elastic-x, 0px), 0, 0) scaleY(var(--ui-elastic-bulge, 1));
+  transition: transform 280ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  pointer-events: none;
+}
+.ui-elastic-slider-fill {
+  height: 100%;
+  border-radius: inherit;
+  background: var(--ui-accent);
+}
+.ui-elastic-slider-input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.ui-elastic-slider[data-disabled="true"] {
+  opacity: 0.55;
+}
+.ui-elastic-slider[data-disabled="true"] .ui-elastic-slider-input {
+  cursor: not-allowed;
+}
+.ui-elastic-slider-stage:has(.ui-elastic-slider-input:focus-visible) .ui-elastic-slider-track {
+  outline: 2px solid var(--ui-accent);
+  outline-offset: 3px;
+}
+
+/* 9. UiWaveLoader (KitesMotion #01/#16/#21/#23/#31) */
+.ui-wave-loader {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 10px;
+  border-radius: var(--ui-radius, 8px);
+  border: 1px solid var(--ui-border);
+  background: var(--ui-surface);
+  color: var(--ui-text);
+  font-size: 12px;
+}
+.ui-wave-loader-stage {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  width: 28px;
+  height: 20px;
+  color: var(--ui-accent);
+  flex: none;
+}
+.ui-wave-loader[data-size="sm"] .ui-wave-loader-stage { width: 22px; height: 16px; }
+.ui-wave-loader[data-size="lg"] .ui-wave-loader-stage { width: 34px; height: 24px; }
+.ui-wave-loader-node {
+  display: block;
+  background: currentColor;
+  border-radius: 999px;
+}
+.ui-wave-loader[data-variant="bars"] .ui-wave-loader-node {
+  width: 3px;
+  height: 14px;
+  transform: scaleY(0.55);
+}
+.ui-wave-loader[data-variant="pulse"] .ui-wave-loader-node {
+  width: 5px;
+  height: 5px;
+}
+.ui-wave-loader[data-variant="rings"] .ui-wave-loader-node,
+.ui-wave-loader[data-variant="orbit"] .ui-wave-loader-node {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  background: transparent;
+  border: 1.8px solid currentColor;
+}
+.ui-wave-loader[data-variant="orbit"] .ui-wave-loader-node {
+  width: 5px;
+  height: 5px;
+  border: 0;
+  background: currentColor;
+}
+.ui-wave-loader-ecg {
+  width: 28px;
+  height: 16px;
+}
+.ui-wave-loader-toggle {
+  appearance: none;
+  border: 1px solid var(--ui-border);
+  background: var(--ui-soft);
+  color: var(--ui-text);
+  border-radius: 6px;
+  padding: 2px 8px;
+  font-size: 11px;
+  cursor: pointer;
+}
+.ui-wave-loader[data-paused="true"] .ui-wave-loader-node,
+.ui-wave-loader[data-paused="true"] .ui-wave-loader-ecg {
+  animation-play-state: paused !important;
+}
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes uiWaveBar {
+    0%, 100% { transform: scaleY(0.4); opacity: 0.55; }
+    50% { transform: scaleY(1); opacity: 1; }
+  }
+  @keyframes uiWavePulse {
+    0%, 100% { transform: scale(0.72); opacity: 0.45; }
+    50% { transform: scale(1.15); opacity: 1; }
+  }
+  @keyframes uiWaveRing {
+    0% { transform: scale(0.55); opacity: 0.9; }
+    100% { transform: scale(1.25); opacity: 0; }
+  }
+  @keyframes uiWaveOrbit {
+    0% { transform: rotate(0deg) translateX(7px); }
+    100% { transform: rotate(360deg) translateX(7px); }
+  }
+  .ui-wave-loader[data-variant="bars"] .ui-wave-loader-node { animation: uiWaveBar 900ms ease-in-out infinite; }
+  .ui-wave-loader[data-variant="pulse"] .ui-wave-loader-node { animation: uiWavePulse 900ms ease-in-out infinite; }
+  .ui-wave-loader[data-variant="rings"] .ui-wave-loader-node { animation: uiWaveRing 1.4s ease-out infinite; }
+  .ui-wave-loader[data-variant="orbit"] .ui-wave-loader-node { animation: uiWaveOrbit 1.1s linear infinite; }
+  .ui-wave-loader[data-variant="heartbeat"] .ui-wave-loader-ecg { animation: uiWavePulse 1.1s ease-in-out infinite; }
+  .ui-wave-loader-node:nth-child(2) { animation-delay: 150ms !important; }
+  .ui-wave-loader-node:nth-child(3) { animation-delay: 300ms !important; }
+  .ui-wave-loader-node:nth-child(4) { animation-delay: 450ms !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ui-pull-cord-line,
+  .ui-pull-cord-knob,
+  .ui-elastic-slider-track {
+    transition: none !important;
+  }
 }

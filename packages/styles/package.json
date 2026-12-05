@@ -1,6 +1,6 @@
 {
   "name": "@ai-design-system/styles",
-  "version": "1.7.0",
+  "version": "1.8.0",
   "private": true,
   "type": "module",
   "description": "Shared web component CSS for the owned Vue and React adapters",
@@ -24,7 +24,7 @@
     "LICENSE"
   ],
   "dependencies": {
-    "@ai-design-system/tokens": "1.7.0"
+    "@ai-design-system/tokens": "1.8.0"
   },
   "sideEffects": [
     "*.css"

@@ -29,7 +29,7 @@ const badgeTones = [
 ] as const;
 const notifications = ref([
   { id: "n1", title: "UiAppearancePicker v1.6.1 已上线", body: "支持可视化主题卡片与连续字号滑块", time: "2 分钟前", unread: true },
-  { id: "n2", title: "registry/manifest.json 校验通过", body: "427 个双端组件导出与声明完整对齐", time: "18 分钟前", unread: true },
+  { id: "n2", title: "registry/manifest.json 校验通过", body: "433 个双端组件导出与声明完整对齐", time: "18 分钟前", unread: true },
   { id: "n3", title: "工坊静态资源分包优化", body: "首屏移除全量清单打包，改为按需索引", time: "1 小时前", unread: false },
 ]);
 const islandStatus = ref<"idle" | "running" | "success" | "error">("running");
@@ -132,11 +132,11 @@ function markNotificationRead(id: string) {
     <DemoCard
       title="身份与空结果"
       names="UiAvatar · UiEmptyState"
-      :code="`<UiAvatar name=&quot;林晓&quot; :src=&quot;avatarUrl&quot; />\n<UiEmptyState title=&quot;没有匹配结果&quot; description=&quot;试试清除筛选&quot;>\n  <UiButton @click=&quot;reset&quot;>清除筛选</UiButton>\n</UiEmptyState>`"
+      :code="`<UiAvatar name=&quot;OHLAO&quot; fallback=&quot;OHLAO&quot; :src=&quot;avatarUrl&quot; />\n<UiEmptyState title=&quot;没有匹配结果&quot; description=&quot;试试清除筛选&quot;>\n  <UiButton @click=&quot;reset&quot;>清除筛选</UiButton>\n</UiEmptyState>`"
     >
       <div class="ui-actions">
-        <UiAvatar name="林晓" size="sm" />
-        <UiAvatar name="林晓" />
+        <UiAvatar name="OHLAO" fallback="OHLAO" size="sm" />
+        <UiAvatar name="OHLAO" fallback="OHLAO" />
         <UiAvatar name="TY" size="lg" />
         <span class="muted small">缺少图片时显示姓名缩写</span>
       </div>

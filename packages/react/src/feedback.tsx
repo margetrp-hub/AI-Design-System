@@ -141,6 +141,7 @@ export function UiToastProvider({
 
 export interface UiAvatarProps extends ComponentPropsWithoutRef<"span"> {
   name: string;
+  fallback?: string;
   src?: string;
   size?: "sm" | "md" | "lg";
   color?: CategoryColor;
@@ -148,6 +149,7 @@ export interface UiAvatarProps extends ComponentPropsWithoutRef<"span"> {
 
 export function UiAvatar({
   name,
+  fallback,
   src,
   size = "md",
   color,
@@ -156,7 +158,8 @@ export function UiAvatar({
 }: UiAvatarProps) {
   const [failedSrc, setFailedSrc] = useState<string | undefined>(undefined);
   const showImage = Boolean(src) && failedSrc !== src;
-  const initials = Array.from(name.trim()).slice(0, 2).join("") || "?";
+  const initials =
+    fallback?.trim() || Array.from(name.trim()).slice(0, 2).join("") || "?";
 
   return (
     <span
@@ -164,6 +167,7 @@ export function UiAvatar({
       className={classes("ui-avatar", className)}
       data-size={size}
       data-ui-color={color}
+      data-dense={Array.from(initials).length > 2 ? "true" : undefined}
       role={showImage ? undefined : "img"}
       aria-label={showImage ? undefined : name}
     >

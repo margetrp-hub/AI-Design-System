@@ -1,6 +1,6 @@
-# @ai-design-system/react 1.7.0
+# @ai-design-system/react 1.8.0
 
-**205** owned React production components (zero extra runtime dependencies beyond `@radix-ui/react-slot`) organized into three subpath entries (`@ai-design-system/react/core`, `/ai`, `/effects`, plus the root barrel `.`):
+**208** owned React production components (zero extra runtime dependencies beyond `@radix-ui/react-slot`) organized into three subpath entries (`@ai-design-system/react/core`, `/ai`, `/effects`, plus the root barrel `.`):
 
 - **core (`@ai-design-system/react/core`)**: `UiTheme`, `UiAppearancePicker`, `themeAttributes`, `useUiThemeAttributes`, `useUiPortalThemeProps`, all form/table/navigation/overlay/workbench/MaaS/data-platform/governance/billing/ops/media/marketing primitives, `UiPageHeader` (sticky, `24px` frosted glass, scroll collapse, smart auto-hide, background tint contrast & `windowDrag`), `UiExpandableSearch` (`0.3s` icon-to-input pill expansion), `UiFocusCards` (asymmetric priority grid on desktop + single-column mobile stack), and `UiTabs` (dual-spring indicator & horizontal edge fade).
 - **effects (`@ai-design-system/react/effects`)**: `UiBackdrop`, `UiAuthCharacters`, `UiGlowBorder`, `UiAuthLayout`, `UiSignalOrbit`, `UiCommandDock`, `UiTerminal`, `UiTimeline`, `UiLiquidGlassDock`, `UiOpticalCommandBar`, `UiMagneticVernier`, `UiOrbitalMagnifier`, `UiLiquidMorphButton`, `UiGyroResonator`, `UiDitherCanvas`, `UiProgressiveBlur`, `UiMorphPopover`, `UiSlotCounter`, `UiRotaryDial`, `UiTaglineReveal`.

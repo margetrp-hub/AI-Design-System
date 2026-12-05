@@ -45,7 +45,7 @@ const tasks = [
     description: "输入、校验与保存",
     icon: LayoutTemplate,
     progress: 72,
-    owner: "林晓",
+    owner: "OHLAO",
   },
   {
     id: "styles",
@@ -66,7 +66,7 @@ const tasks = [
 ];
 const code = computed(
   () =>
-    `import { colorRecipes } from '@ai-design-system/tokens'\nconst projectColor = colorRecipes.${recipe.value}.colors[0]\n\n<UiPanel :color="projectColor" title="项目">\n  <UiAvatar name="林晓" :color="projectColor" />\n  <UiBadge :color="projectColor">项目分类</UiBadge>\n  <UiProgress :color="projectColor" label="进度" :value="72" />\n  <UiBadge tone="success">已保存</UiBadge>\n</UiPanel>`,
+    `import { colorRecipes } from '@ai-design-system/tokens'\nconst projectColor = colorRecipes.${recipe.value}.colors[0]\n\n<UiPanel :color="projectColor" title="项目">\n  <UiAvatar name="OHLAO" fallback="OHLAO" :color="projectColor" />\n  <UiBadge :color="projectColor">项目分类</UiBadge>\n  <UiProgress :color="projectColor" label="进度" :value="72" />\n  <UiBadge tone="success">已保存</UiBadge>\n</UiPanel>`,
 );
 </script>
 <template>

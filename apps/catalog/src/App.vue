@@ -2,11 +2,13 @@
 import {
   computed,
   defineAsyncComponent,
+  nextTick,
   onMounted,
   onUnmounted,
   ref,
   watch,
 } from "vue";
+import { startSafeViewTransition } from "@ai-design-system/effects";
 import {
   UiTheme,
   UiButton,
@@ -250,8 +252,26 @@ function resetWorkshopAppearance() {
   appearance.value = { design: "base", font: "geist", headingFont: "geist", glassVariant: "regular" };
 }
 const readHash = () => {
-  view.value = initialView();
+  const next = initialView();
+  if (next === view.value) return;
+  startSafeViewTransition(
+    async () => {
+      view.value = next;
+      await nextTick();
+    },
+    { focusTarget: "#main-content" },
+  );
 };
+function navigateView(next: string) {
+  if (next === view.value) return;
+  startSafeViewTransition(
+    async () => {
+      view.value = next;
+      await nextTick();
+    },
+    { focusTarget: "#main-content" },
+  );
+}
 onMounted(() => window.addEventListener("hashchange", readHash));
 onUnmounted(() => window.removeEventListener("hashchange", readHash));
 function applyAppearance(next: Theme) {
@@ -450,16 +470,25 @@ watch(view, () => {
       </header>
       <main id="main-content" tabindex="-1">
         <div v-if="view !== 'cases'" class="page-heading">
-          <div>
-            <span class="eyebrow"
-              >OHLAO CRAFT UI / {{ view.toUpperCase() }}</span
-            >
+          <div class="page-heading-title">
             <h1>{{ currentGroup.title }}</h1>
             <p>{{ currentGroup.description }}</p>
           </div>
-          <span v-if="view === 'overview'" class="edition-mark"
-            >{{ vueCount }} VUE · {{ reactCount }} REACT</span
-          >
+          <div v-if="view === 'overview'" class="page-heading-actions">
+            <span class="edition-mark">{{ vueCount }} Vue · {{ reactCount }} React</span>
+            <UiButton size="sm" variant="secondary" @click="navigateView('cases')">
+              页面案例 8
+            </UiButton>
+            <UiButton size="sm" variant="secondary" @click="navigateView('compose')">
+              组合器
+            </UiButton>
+          </div>
+          <div v-else-if="currentComponents.length" class="page-heading-actions">
+            <span class="edition-mark">本组 {{ currentComponents.length }} 项导出</span>
+            <UiButton size="sm" variant="ghost" @click="navigateView('overview')">
+              返回总览
+            </UiButton>
+          </div>
         </div>
         <div
           v-if="!['compose', 'studio', 'cases', 'install'].includes(view)"

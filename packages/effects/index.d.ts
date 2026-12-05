@@ -318,6 +318,22 @@ export function computeWordRevealOpacities(
   progress: number,
   reducedMotion?: boolean,
 ): number[];
+export interface ViewTransitionOptions {
+  focusTarget?: string | HTMLElement | null;
+}
+
+export interface ViewTransitionLike {
+  finished: Promise<void>;
+  ready: Promise<void>;
+  updateCallbackDone: Promise<void>;
+  skipTransition?: () => void;
+}
+
+export function startSafeViewTransition(
+  updateDom: () => unknown | Promise<unknown>,
+  options?: ViewTransitionOptions,
+): ViewTransitionLike | null;
+
 export function observeTaglineProgress(
   host: HTMLElement,
   onProgress: (progress: number) => void,

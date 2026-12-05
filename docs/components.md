@@ -1,6 +1,16 @@
-# OHLao Craft UI 组件接口 · 1.7.0
+# OHLao Craft UI 组件接口 · 1.8.0
 
-Vue 入口 `@ai-design-system/ui`（支持 `/core`、`/ai`、`/effects`、`/studio` 子路径），React 入口 `@ai-design-system/react`（支持 `/core`、`/ai`、`/effects` 子路径），共用 `@ai-design-system/tokens`（含 W3C DTCG 标准 `dtcg.tokens.json`）与 `@ai-design-system/styles` 的分层样式（`core.css / languages.css / 6 套主力单语言 languages/<name>.css / effects.css / ai.css / studio.css` 或全量 `style.css`）。当前 **222 个 Vue、205 个 React 生产组件（共 427 导出）**；API 表和可操作示例见[在线工坊](https://margetrp-hub.github.io/AI-Design-System/)。源码维护在 `packages/ui/src/<domain>/` 与 `packages/react/src/`，8 套零重复旗舰母版页面归属工坊 `apps/catalog/src/cases/`。`v1.2.0`–`v1.7.0` 连续补充通用双端组件、顶栏微交互与 12 个 WebGL2 光学玻璃、着色器抖动及精工微交互原语（`UiLiquidGlassDock`、`UiOpticalCommandBar`、`UiMagneticVernier`、`UiOrbitalMagnifier`、`UiLiquidMorphButton`、`UiGyroResonator`、`UiDitherCanvas`、`UiProgressiveBlur`、`UiMorphPopover`、`UiSlotCounter`、`UiRotaryDial`、`UiTaglineReveal`、`UiAppearancePicker`、双弹簧弹性下划线 `UiTabs`、边缘渐隐、吸顶/毛玻璃/智能收缩显隐/取色反色 `UiPageHeader`、`UiExpandableSearch`、`UiFocusCards`），内置桌面端无边框窗口与移动端 `100dvh`/安全区/粗指针热区原语及双向静止自动隐藏滚动条（`scrollbars.css`）。
+Vue 入口 `@ai-design-system/ui`（支持 `/core`、`/ai`、`/effects`、`/studio` 子路径），React 入口 `@ai-design-system/react`（支持 `/core`、`/ai`、`/effects` 子路径），共用 `@ai-design-system/tokens`（含 W3C DTCG 标准 `dtcg.tokens.json`）与 `@ai-design-system/styles` 的分层样式（`core.css / languages.css / 6 套主力单语言 languages/<name>.css / effects.css / ai.css / studio.css` 或全量 `style.css`）。当前 **225 个 Vue、208 个 React 生产组件（共 433 导出）**；API 表和可操作示例见[在线工坊](https://margetrp-hub.github.io/AI-Design-System/)。源码维护在 `packages/ui/src/<domain>/` 与 `packages/react/src/`，8 套零重复旗舰母版页面归属工坊 `apps/catalog/src/cases/`。`v1.2.0`–`v1.8.0` 连续补充通用双端组件、顶栏微交互与 15 个 WebGL2 光学玻璃、着色器抖动及精工微交互原语（`UiLiquidGlassDock`、`UiOpticalCommandBar`、`UiMagneticVernier`、`UiOrbitalMagnifier`、`UiLiquidMorphButton`、`UiGyroResonator`、`UiDitherCanvas`、`UiProgressiveBlur`、`UiMorphPopover`、`UiSlotCounter`、`UiRotaryDial`、`UiTaglineReveal`、`UiPullCordSwitch`、`UiElasticSlider`、`UiWaveLoader`、`UiAppearancePicker`、双弹簧弹性下划线 `UiTabs`、边缘渐隐、吸顶/毛玻璃/智能收缩显隐/取色反色 `UiPageHeader`、`UiExpandableSearch`、`UiFocusCards`），内置桌面端无边框窗口与移动端 `100dvh`/安全区/粗指针热区原语及双向静止自动隐藏滚动条（`scrollbars.css`）。
+
+## 1.8.0 KitesMotion 精工微交互与安全视图过渡
+
+| 导出 | 接口与边界 |
+| --- | --- |
+| UiPullCordSwitch | Vue `v-model / @change`、React `checked / defaultChecked / onCheckedChange`、`label`；带物理过冲回弹的手工拉绳拨动开关，提供 `role="switch"`、`aria-checked` 与 `Enter`/`Space` 键盘无障碍切换 |
+| UiElasticSlider | Vue `v-model / @change`、React `value / defaultValue / onChange`、`min / max / step / unit / label`；带过冲弹性形变胶囊与实时毫米/百分比徽标的渐变轨道滑块，保持标准 `<input type="range">` 语义 |
+| UiWaveLoader | `bars / paused / label`；纯 compositor 缩放声波脉冲加载条，默认遵循 WCAG 2.2.2 暂停文案规范且无 `aria-pressed` 冲突，`prefers-reduced-motion` 自动静止 |
+| UiAvatar (`fallback` / `data-dense`) | 新增可选 `fallback` 属性（Vue / React），支持 3–5 字符品牌缩写（如 `OHLAO`）自动触发 `data-dense="true"` 紧缩排版，圆框内清晰居中不裁切 |
+| `startSafeViewTransition` / `.ui-scroll-reveal` | 导出于 `@ai-design-system/effects` 与 `@ai-design-system/styles/effects.css`；对齐 Modern Web Guidance 的 SSR/减弱动态安全视图过渡，与原生 CSS Scroll-Driven 渐进增强滚动入场动画 |
 
 ## 1.7.0 着色器抖动与精工微交互原语（Batch 2）
 

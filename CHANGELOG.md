@@ -7,6 +7,28 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.8.0] - 2026-12-05
+
+### Added
+
+- **KitesMotion Precision Micro-Interaction Primitives (+6 exports -> 433 total: 225 Vue + 208 React)**:
+  - `UiPullCordSwitch`: Tactile suspended pull-cord switch with spring overshoot (`role="switch"`, `aria-checked`, keyboard Enter/Space toggle).
+  - `UiElasticSlider`: Overshoot-damped range slider with real-time capsule pill indicator and standard `<input type="range">` semantics.
+  - `UiWaveLoader`: Audio-spectrum pulse loader honoring WCAG 2.2.2 pause-button labeling (`暂停` without `aria-pressed` conflict) and `prefers-reduced-motion`.
+- **Modern Web Guidance Native Transitions & Scroll Reveals**:
+  - Added SSR/reduced-motion-safe `startSafeViewTransition(updateDom, { focusTarget })` in `@ai-design-system/effects`.
+  - Added pure CSS scroll-driven `.ui-scroll-reveal` in `@ai-design-system/styles/effects.css` (progressive enhancement with `@supports ((animation-timeline: view()) and (animation-range: entry))`) plus `css-transition-all` enforcement in `npm run ui -- audit`.
+- **Google `DESIGN.md` & `a11y-debugging` Integration**:
+  - Added Google Labs-compliant YAML frontmatter (`colors`, `typography`, `rounded`, `spacing`, `motion`, `components`) to root `DESIGN.md`.
+  - Added [stitch-and-design-md.md](skills/ai-design-system/references/stitch-and-design-md.md) reference and automated Playwright desktop/mobile accessibility & wide-screen density tests (`tests/a11y-audit.spec.ts`).
+- **`UiAvatar` Custom `fallback` & `data-dense` Formatting (Vue & React)**:
+  - Added optional `fallback` prop and automatic `data-dense="true"` compact sizing for 3–5 character identifiers (e.g., `OHLAO`).
+
+### Changed
+
+- **High-Density Workbench Catalog Layout (`apps/catalog`)**:
+  - Eliminated excessive lateral gutters and stacked headers by converting `<main>` to fluid full-width (`width: 100%; max-width: none`), compressing `.studio-topbar` to `50px`, unifying `.page-heading` into a `34px` single-row workbench bar, preserving semantic `H1 -> H2 -> H3` via `.ui-sr-only`, and replacing hardcoded sample owner names (`林晓`) with `OHLAO`.
+
 ## [1.7.0] - 2026-12-05
 
 ### Added

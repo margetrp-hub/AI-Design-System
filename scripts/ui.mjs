@@ -65,6 +65,10 @@ if (command === "audit") {
       rule: "raw-window-alert",
       regex: /\bwindow\.alert\s*\(/,
     },
+    {
+      rule: "css-transition-all",
+      regex: /\btransition\s*:\s*all\b|\btransition-all\b/,
+    },
   ];
   const issues = [];
   for (const absFile of files) {

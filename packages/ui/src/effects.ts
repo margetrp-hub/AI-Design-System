@@ -27,6 +27,10 @@ export { default as UiMorphPopover } from "./effects/UiMorphPopover.vue";
 export { default as UiSlotCounter } from "./effects/UiSlotCounter.vue";
 export { default as UiRotaryDial } from "./effects/UiRotaryDial.vue";
 export { default as UiTaglineReveal } from "./effects/UiTaglineReveal.vue";
+export { default as UiPullCordSwitch } from "./effects/UiPullCordSwitch.vue";
+export { default as UiElasticSlider } from "./effects/UiElasticSlider.vue";
+export { default as UiWaveLoader } from "./effects/UiWaveLoader.vue";
+export type { WaveLoaderVariant } from "./effects/UiWaveLoader.vue";
 export type {
   OrbitNode,
   DockItem,

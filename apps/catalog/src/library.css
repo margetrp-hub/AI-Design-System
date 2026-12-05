@@ -18,9 +18,9 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 12px 22px;
-  padding: 16px 18px;
-  margin-bottom: 24px;
+  gap: 8px 14px;
+  padding: 10px 14px;
+  margin-bottom: 12px;
   border: 1px solid var(--ui-border);
   border-radius: 10px;
   background: var(--ui-surface);
@@ -28,7 +28,7 @@
 .motion-display {font-size:clamp(26px,3vw,40px);font-weight:600;line-height:1.5;margin:12px 0;}
 .motion-page-slot {min-height:170px;}
 .motion-result {padding:20px;border:1px solid var(--ui-border);border-radius:var(--ui-radius);background:var(--ui-surface);}
-.language-picker {display:grid;gap:10px;flex-basis:100%;min-width:0;}
+.language-picker {display:grid;gap:6px;flex-basis:100%;min-width:0;}
 .language-picker-label {font-size:12px;color:var(--ui-muted);}
 .language-picker-options {display:flex;gap:8px;flex-wrap:wrap;}
 .theme-toolbar > .ui-field:has(.ui-slider) {display:grid;min-width:200px;flex:1;}
@@ -69,7 +69,7 @@
 .overview-grid {
   display: grid;
   grid-template-columns: 1.1fr 1fr;
-  gap: 20px;
+  gap: 14px;
 }
 .overview-grid > .ui-panel {
   display: flex;
@@ -79,7 +79,7 @@
   flex: 1;
 }
 .overview-grid > .ui-panel:last-child .ui-panel-body {
-  padding: 26px;
+  padding: 20px;
 }
 .profile-row {
   display: flex;
@@ -98,11 +98,11 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin: 25px 0 24px;
+  margin: 16px 0 14px;
   gap: 14px;
 }
 .metric-number {
-  font-size: 64px;
+  font-size: 52px;
   font-weight: 450;
   letter-spacing: -0.06em;
   line-height: 1.1;
@@ -400,7 +400,10 @@
 }
 @media (min-width: 1500px) {
   .studio-shell {
-    grid-template-columns: 240px minmax(0, 1fr);
+    grid-template-columns: 228px minmax(0, 1fr);
+  }
+  .category-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
 @media (max-width: 1200px) {
@@ -422,10 +425,10 @@
     padding: 26px 12px 0;
   }
   main {
-    padding: 28px 24px;
+    padding: 18px 20px;
   }
   .studio-topbar {
-    padding: 0 24px;
+    padding: 0 20px;
   }
   .overview-grid,
   .demo-grid {
@@ -480,7 +483,7 @@
     height: 15px;
   }
   .studio-topbar {
-    height: 60px;
+    height: 52px;
     padding: 0 16px;
     gap: 8px;
   }
@@ -488,21 +491,21 @@
     font-size: 12px;
   }
   main {
-    padding: 20px 16px 16px;
+    padding: 14px 14px 16px;
   }
   h1 {
-    font-size: 24px;
+    font-size: 18px;
   }
   .page-heading p {
     font-size: 12px;
   }
   .page-heading {
-    margin-bottom: 16px;
+    margin-bottom: 10px;
   }
   .theme-toolbar {
     padding: 10px 12px;
     gap: 8px 10px;
-    margin-bottom: 16px;
+    margin-bottom: 12px;
   }
   .language-picker-options {
     flex-wrap: nowrap;

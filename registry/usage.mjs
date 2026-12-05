@@ -927,6 +927,21 @@ export const usage = Object.fromEntries(
       "中段大字逐词聚光揭示组件，随滚动或受控进度按阅读顺序点亮词元",
       "tagline reveal spotlight word scroll balance 标语 逐词 聚光 揭示",
     ],
+    [
+      "UiPullCordSwitch",
+      "物理拉绳弹性开关，点击触发绳索下坠阻尼回弹与发光状态切换",
+      "pull cord switch spring toggle physical 拉绳 开关 弹性 物理",
+    ],
+    [
+      "UiElasticSlider",
+      "弹性微鼓胀轨道滑块，支持越界外拉阻尼拉伸回弹与键盘精准调节",
+      "elastic slider bulge range spring 弹性 滑块 鼓胀 阻尼",
+    ],
+    [
+      "UiWaveLoader",
+      "五形态 compositor 加载器（波形/呼吸环/轨道/脉冲/心电），内置暂停控制",
+      "wave loader spinner rings orbit pulse heartbeat 加载 波形 呼吸环 轨道 脉冲 心电",
+    ],
   ].map(([name, purpose, keywords]) => [
     name,
     { purpose, keywords: keywords.split(" ") },
@@ -995,6 +1010,9 @@ export const limits = {
     UiSlotCounter: ["内部十进制滚轮列标记 aria-hidden，屏幕阅读器仅读取单一格式化终值；prefers-reduced-motion 下直接切换。"],
     UiRotaryDial: ["具备 role='slider' 与 aria-valuemin/max/now 完整语义，支持指针旋转拖拽与上下左右方向键步进。"],
     UiTaglineReveal: ["未传受控 progress 时通过 IntersectionObserver 与 rAF 节流按阅读顺序点亮词元；prefers-reduced-motion 下直接全色呈现。"],
+    UiPullCordSwitch: ["纯 CSS 阻尼物理拉绳 switch，prefers-reduced-motion 下禁用拉伸位移并保持即时切换语义。"],
+    UiElasticSlider: ["基于原生 input[type='range'] 构建，拖拽越界回弹纯展示装饰且严格遵循 reduced-motion。"],
+    UiWaveLoader: ["仅采用 transform/opacity 合成层动效；支持 showPauseToggle 满足 WCAG 2.2.2 暂停要求。"],
   },
   react: {
     UiTheme: [
@@ -1074,6 +1092,9 @@ export const limits = {
     UiSlotCounter: ["按数位拆分 0-9 垂直滚轮槽并保持 tabular-nums 等宽对齐，读屏仅暴露完整格式化数值。"],
     UiRotaryDial: ["支持 value/defaultValue/onChange，兼具指针角度阻尼拖拽与方向键步进调节。"],
     UiTaglineReveal: ["支持可选 0..1 progress 受控或客户端滚动自动逐词揭示，应用 text-wrap: balance。"],
+    UiPullCordSwitch: ["支持 checked/defaultChecked/onCheckedChange 受控或非受控，role='switch' 语义完整。"],
+    UiElasticSlider: ["支持 value/defaultValue/onValueChange，带关联 label 与实时 aria-valuetext。"],
+    UiWaveLoader: ["支持 variants 与可选 paused/onPausedChange 受控暂停状态。"],
   },
 };
 
@@ -1120,6 +1141,9 @@ export const nativeElements = {
   UiSlotCounter: "span",
   UiRotaryDial: "div",
   UiTaglineReveal: "p",
+  UiPullCordSwitch: "button",
+  UiElasticSlider: "div",
+  UiWaveLoader: "div",
 };
 export const platforms = {
   vue: {

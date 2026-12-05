@@ -1,5 +1,17 @@
 # Verification
 
+## Release · 1.8.0 · High-Density Workbench, KitesMotion Micro-Interactions, Modern Web Guidance & A11y Audit · 2026-12-05
+
+- **KitesMotion UI Moments & `UiAvatar` Brand Polish (+6 exports -> 225 Vue + 208 React = 433 total)**:
+  1. Added `UiPullCordSwitch`, `UiElasticSlider`, and `UiWaveLoader` (WCAG 2.2.2 pause semantics without conflicting `aria-pressed`) across Vue, React, and `@ai-design-system/styles/effects.css`.
+  2. Added optional `fallback` prop and `data-dense="true"` compact sizing to Vue/React `UiAvatar` and replaced workshop demo placeholder `林晓` with `OHLAO`.
+- **High-Density Workbench Layout (`apps/catalog`)**:
+  - Removed centered `max-width` lateral gutters (`1680px` `#main-content` fills `100%` of `.studio-body`), compressed `.studio-topbar` to `50px`, unified `.page-heading` into a `34px` single-row workbench bar, and retained `H1 -> H2 -> H3` heading hierarchy at zero visual height via `.ui-sr-only`.
+- **Modern Web Guidance, Google `DESIGN.md` & Automated `a11y-debugging`**:
+  - Added `startSafeViewTransition` (`@ai-design-system/effects`), progressive pure CSS scroll-driven `.ui-scroll-reveal` (`@supports ((animation-timeline: view()) and (animation-range: entry))`), `css-transition-all` enforcement in `npm run ui -- audit`, Google Labs YAML frontmatter in `DESIGN.md`, and Playwright layout/a11y test suite `tests/a11y-audit.spec.ts`.
+- **Verification Gate**:
+  - Verified with `node scripts/bump-version.mjs --check --include-lockfile`, `BASE_PATH=/AI-Design-System/ npm run check`, `npm run ui -- doctor` (433 exports, 9/9 bundle budgets `ok`), `npm run ui -- audit` (`clean`, 0 issues), `npm run pack:all && npm run check:packages` (`verified`), and Playwright (`tests/a11y-audit.spec.ts` + `tests/catalog-journeys.spec.ts`).
+
 ## Release · 1.7.0 · Route C Craft Primitives, 8 Flagship Cases, Aesthetic Gate & Modern Repo Hygiene · 2026-12-05
 
 - **Batch 2 Shader & Precision Micro-Interaction Primitives (+12 exports -> 222 Vue + 205 React = 427 total)**:
