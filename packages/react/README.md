@@ -1,4 +1,4 @@
-# @ai-design-system/react 1.11.2
+# @ai-design-system/react 1.11.3
 
 **208** owned React production components (zero extra runtime dependencies beyond `@radix-ui/react-slot`) organized into three subpath entries (`@ai-design-system/react/core`, `/ai`, `/effects`, plus the root barrel `.`):
 

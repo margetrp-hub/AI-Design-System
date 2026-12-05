@@ -645,14 +645,15 @@ select.ui-input,
   position: absolute;
   left: 0;
   bottom: 0;
+  width: 100px;
   height: 2px;
   border-radius: 999px;
   background: var(--ui-accent);
-  transform: translate3d(var(--ui-tab-indicator-x, 0px), 0, 0);
-  width: var(--ui-tab-indicator-w, 0px);
+  transform-origin: left center;
+  transform: translate3d(var(--ui-tab-indicator-x, 0px), 0, 0)
+    scaleX(var(--ui-tab-indicator-scale, 0));
   opacity: var(--ui-tab-indicator-opacity, 0);
   pointer-events: none;
-  will-change: transform, width;
 }
 .ui-tabs[data-variant="segment"] .ui-tabs-indicator {
   display: none;
@@ -993,6 +994,7 @@ select.ui-input,
   height: 12px;
   border-radius: 4px;
   background: var(--ui-soft);
+  contain: strict;
 }
 .ui-skeleton::after {
   content: "";
@@ -1039,15 +1041,23 @@ select.ui-input,
   height: 7px;
   border-radius: 7px;
   background: var(--ui-border);
+  contain: strict;
 }
 .ui-progress-fill {
+  width: 100%;
   height: 100%;
   background: var(--ui-accent);
   border-radius: inherit;
-  transition: width 600ms cubic-bezier(0.33, 1, 0.68, 1);
+  transform-origin: left center;
+  transform: scaleX(var(--ui-progress-scale, 0));
+  transition: transform 500ms cubic-bezier(0.33, 1, 0.68, 1);
+}
+.ui-progress-fill:dir(rtl) {
+  transform-origin: right center;
 }
 .ui-progress-track[data-indeterminate] > .ui-progress-fill {
   width: 35%;
+  transition: none;
   animation: ui-progress-indeterminate 1500ms ease-in-out infinite;
 }
 .ui-avatar {
@@ -2406,6 +2416,7 @@ select.ui-input,
 .ui-aurora-bg {
   position: relative;
   overflow: hidden;
+  contain: paint;
 }
 .ui-aurora-bg::before {
   content: "";

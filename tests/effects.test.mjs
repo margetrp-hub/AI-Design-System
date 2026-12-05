@@ -603,3 +603,65 @@ test("startSafeViewTransition falls back safely and routes focus on completion",
     env.restore();
   }
 });
+
+test("observeActivity shares a single IntersectionObserver and cleans up all global listeners when stopped", () => {
+  const env = createFakeDomEnv();
+  try {
+    let ioConstructions = 0;
+    let unobservedCount = 0;
+    let disconnectedCount = 0;
+    const observedEls = new Set();
+
+    globalThis.IntersectionObserver = class SharedFakeIO {
+      constructor(cb) {
+        ioConstructions += 1;
+        this.cb = cb;
+        env.ioInstances.push(this);
+      }
+      observe(el) {
+        observedEls.add(el);
+      }
+      unobserve(el) {
+        observedEls.delete(el);
+        unobservedCount += 1;
+      }
+      disconnect() {
+        observedEls.clear();
+        disconnectedCount += 1;
+      }
+      trigger(entries) {
+        this.cb(entries);
+      }
+    };
+
+    const states = new Array(50).fill(true);
+    const stops = [];
+    const hosts = [];
+    for (let i = 0; i < 50; i++) {
+      const host = new env.FakeElement();
+      hosts.push(host);
+      stops.push(observeActivity(host, (v) => { states[i] = v; }));
+    }
+
+    assert.equal(ioConstructions, 1);
+    assert.equal(env.docListeners.get("visibilitychange")?.size ?? 0, 1);
+    assert.equal(observedEls.size, 50);
+
+    env.ioInstances[0].trigger([{ target: hosts[3], isIntersecting: false }]);
+    assert.equal(states[3], false);
+    assert.equal(states[0], true);
+
+    env.setHidden(true);
+    assert.equal(states[0], false);
+    env.setHidden(false);
+    assert.equal(states[0], true);
+    assert.equal(states[3], false);
+
+    for (const stop of stops) stop();
+    assert.equal(unobservedCount, 50);
+    assert.equal(disconnectedCount, 1);
+    assert.equal(env.docListeners.get("visibilitychange")?.size ?? 0, 0);
+  } finally {
+    env.restore();
+  }
+});

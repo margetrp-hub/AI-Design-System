@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { ref, watch } from "vue";
+import { onBeforeUnmount, onMounted, ref, watch } from "vue";
+import { observeActivity } from "@ai-design-system/effects";
 
 export type WaveLoaderVariant = "rings" | "bars" | "orbit" | "pulse" | "heartbeat";
 
@@ -25,6 +26,20 @@ const emit = defineEmits<{
 }>();
 
 const localPaused = ref(props.paused);
+const host = ref<HTMLElement>();
+const inView = ref(true);
+let stopActivity: (() => void) | undefined;
+onMounted(() => {
+  if (host.value) {
+    stopActivity = observeActivity(host.value, (visible) => {
+      inView.value = visible;
+    });
+  }
+});
+onBeforeUnmount(() => {
+  stopActivity?.();
+  stopActivity = undefined;
+});
 watch(
   () => props.paused,
   (next) => {
@@ -40,13 +55,14 @@ function togglePause() {
 
 <template>
   <div
+    ref="host"
     class="ui-wave-loader"
     role="status"
     aria-live="polite"
     :aria-label="label"
     :data-variant="variant"
     :data-size="size"
-    :data-paused="localPaused ? 'true' : undefined"
+    :data-paused="localPaused || !inView ? 'true' : undefined"
   >
     <span class="ui-wave-loader-stage" aria-hidden="true">
       <svg

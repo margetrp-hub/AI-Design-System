@@ -10,8 +10,100 @@ import {
 import { createParticleShapes } from "./particle-shapes.js";
 const clamp = (v, a, b, fallback) =>
   Number.isFinite(v) ? Math.min(b, Math.max(a, v)) : fallback;
+let sharedActivityHub = null;
+
+function acquireActivityHub(reduceQuery) {
+  if (
+    sharedActivityHub &&
+    sharedActivityHub.IO === IntersectionObserver &&
+    sharedActivityHub.doc === document
+  ) {
+    return sharedActivityHub;
+  }
+
+  const targets = new Map();
+  let disposed = false;
+
+  const isEnvActive = () => !document.hidden && !reduceQuery?.matches;
+
+  const notifySub = (sub, active) => {
+    if (active === sub.lastActive) return;
+    sub.lastActive = active;
+    sub.callback(active);
+  };
+
+  const syncAll = () => {
+    const envOk = isEnvActive();
+    for (const set of targets.values()) {
+      for (const sub of set) {
+        notifySub(sub, envOk && sub.visible);
+      }
+    }
+  };
+
+  const io = new IntersectionObserver((entries) => {
+    if (!entries?.length) return;
+    const envOk = isEnvActive();
+    for (const entry of entries) {
+      const set = targets.get(entry.target);
+      if (!set) continue;
+      for (const sub of set) {
+        sub.visible = entry.isIntersecting;
+        notifySub(sub, envOk && sub.visible);
+      }
+    }
+  });
+
+  document.addEventListener("visibilitychange", syncAll);
+  reduceQuery?.addEventListener?.("change", syncAll);
+
+  const hub = {
+    IO: IntersectionObserver,
+    doc: document,
+    subscribe(host, callback) {
+      let set = targets.get(host);
+      if (!set) {
+        set = new Set();
+        targets.set(host, set);
+        io.observe(host);
+      }
+      const sub = { visible: true, lastActive: undefined, callback };
+      set.add(sub);
+      notifySub(sub, isEnvActive());
+      return () => {
+        if (disposed) return;
+        const curSet = targets.get(host);
+        if (curSet) {
+          curSet.delete(sub);
+          if (curSet.size === 0) {
+            io.unobserve(host);
+            targets.delete(host);
+          }
+        }
+        if (targets.size === 0) {
+          disposed = true;
+          io.disconnect();
+          document.removeEventListener("visibilitychange", syncAll);
+          reduceQuery?.removeEventListener?.("change", syncAll);
+          if (sharedActivityHub === hub) sharedActivityHub = null;
+        }
+      };
+    },
+  };
+
+  sharedActivityHub = hub;
+  return hub;
+}
+
 export function observeActivity(host, callback) {
   const reduce = window.matchMedia?.("(prefers-reduced-motion: reduce)");
+  if (
+    typeof IntersectionObserver === "function" &&
+    typeof IntersectionObserver.prototype?.unobserve === "function"
+  ) {
+    return acquireActivityHub(reduce).subscribe(host, callback);
+  }
+
   let visible = true;
   let lastActive;
   const sync = () => {
@@ -533,8 +625,13 @@ export function trackDualSpringIndicator(host, options = {}) {
   let frames = 0;
 
   const paint = (x, w, visible) => {
+    const safeW = Math.max(0, w);
     host.style.setProperty("--ui-tab-indicator-x", `${x.toFixed(2)}px`);
-    host.style.setProperty("--ui-tab-indicator-w", `${Math.max(0, w).toFixed(2)}px`);
+    host.style.setProperty("--ui-tab-indicator-w", `${safeW.toFixed(2)}px`);
+    host.style.setProperty(
+      "--ui-tab-indicator-scale",
+      (safeW / 100).toFixed(4),
+    );
     host.style.setProperty("--ui-tab-indicator-opacity", visible ? "1" : "0");
     if (visible) host.dataset.indicatorReady = "true";
     else delete host.dataset.indicatorReady;
@@ -639,8 +736,14 @@ export function trackDualSpringIndicator(host, options = {}) {
   };
 
   const resize = new ResizeObserver(measure);
-  const mutation = new MutationObserver(() => {
-    observeTargets();
+  const mutation = new MutationObserver((records) => {
+    if (
+      !Array.isArray(records) ||
+      records.length === 0 ||
+      records.some((r) => r.type === "childList")
+    ) {
+      observeTargets();
+    }
     measure();
   });
   observeTargets();

@@ -58,7 +58,7 @@ npm run dev
 
 ## 在自己的项目中使用
 
-运行 `npm run pack:ui`、`npm run pack:react` 或 `npm run pack:all`（产物统一输出至 `dist/packs/`；打 `v*` Tag 时由 GitHub Actions [release.yml](.github/workflows/release.yml) 自动校验打包发布），在消费方可通过 `npm run ui -- sync --target <dir> [--mode tgz|css] [--framework <vue|react>]` 一键同步生成的 tokens、styles、effects、stream 和框架包五个 `1.11.2` tgz（或纯静态 CSS）。推荐按分层导入组件与 CSS（`core` / `ai` / `effects` / `studio` 及 `languages/<name>.css` 单语言按需样式），图表可配合 `@ai-design-system/tokens` 的 `getChartPalette()` 自动适配明暗模式，字体包按需由消费方自行安装。详见 [接入指南](docs/integration.md)。
+运行 `npm run pack:ui`、`npm run pack:react` 或 `npm run pack:all`（产物统一输出至 `dist/packs/`；打 `v*` Tag 时由 GitHub Actions [release.yml](.github/workflows/release.yml) 自动校验打包发布），在消费方可通过 `npm run ui -- sync --target <dir> [--mode tgz|css] [--framework <vue|react>]` 一键同步生成的 tokens、styles、effects、stream 和框架包五个 `1.11.3` tgz（或纯静态 CSS）。推荐按分层导入组件与 CSS（`core` / `ai` / `effects` / `studio` 及 `languages/<name>.css` 单语言按需样式），图表可配合 `@ai-design-system/tokens` 的 `getChartPalette()` 自动适配明暗模式，字体包按需由消费方自行安装。详见 [接入指南](docs/integration.md)。
 
 ```vue
 <script setup lang="ts">
@@ -74,7 +74,7 @@ import '@ai-design-system/styles/languages/astryx.css'
 </template>
 ```
 
-React 使用 `@ai-design-system/react/core`、`@ai-design-system/react/ai` 与 `@ai-design-system/react/effects`（`v1.11.2` 已导出 **208 个生产组件**，在保持仅 `@radix-ui/react-slot` 单一外部运行时依赖前提下，与 Vue 核心原语、Agent UI 套件、10 大通用业务域、WebGL2 光学/着色器微交互原语、顶栏微交互与桌面/移动端跨端能力全面齐平；设计令牌同时提供 W3C DTCG 标准文件 `@ai-design-system/tokens/dtcg.tokens.json`）。包可自行构建或从 [Releases](https://github.com/margetrp-hub/AI-Design-System/releases) 下载；目前未发布到 npm registry。类型和 API 以 [组件清单](registry/manifest.json) 为准，同名 Vue / React 组件仅保留各自必要框架差异。
+React 使用 `@ai-design-system/react/core`、`@ai-design-system/react/ai` 与 `@ai-design-system/react/effects`（`v1.11.3` 已导出 **208 个生产组件**，在保持仅 `@radix-ui/react-slot` 单一外部运行时依赖前提下，与 Vue 核心原语、Agent UI 套件、10 大通用业务域、WebGL2 光学/着色器微交互原语、顶栏微交互与桌面/移动端跨端能力全面齐平；设计令牌同时提供 W3C DTCG 标准文件 `@ai-design-system/tokens/dtcg.tokens.json`）。包可自行构建或从 [Releases](https://github.com/margetrp-hub/AI-Design-System/releases) 下载；目前未发布到 npm registry。类型和 API 以 [组件清单](registry/manifest.json) 为准，同名 Vue / React 组件仅保留各自必要框架差异。
 
 ## 让 AI 直接使用
 

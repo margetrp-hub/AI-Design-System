@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, ref, watch, onMounted, onBeforeUnmount } from "vue";
+import { useReducedMotion } from "../core/motion-preference";
 const props = withDefaults(
   defineProps<{
     words: string[];
@@ -9,14 +10,13 @@ const props = withDefaults(
   }>(),
   { interval: 2400, paused: false },
 );
+const reduced = useReducedMotion();
 const index = ref(0),
-  reduced = ref(false),
   hidden = ref(false);
 const current = computed(
   () => props.words[index.value % Math.max(1, props.words.length)] || "",
 );
-let timer: ReturnType<typeof setInterval> | undefined,
-  media: MediaQueryList | undefined;
+let timer: ReturnType<typeof setInterval> | undefined;
 function schedule() {
   clearInterval(timer);
   if (
@@ -33,20 +33,16 @@ function schedule() {
     );
 }
 function sync() {
-  reduced.value = !!media?.matches;
   hidden.value = document.hidden;
   schedule();
 }
-watch(() => [props.paused, props.interval, props.words], schedule);
+watch(() => [props.paused, props.interval, props.words, reduced.value], schedule);
 onMounted(() => {
-  media = matchMedia("(prefers-reduced-motion: reduce)");
-  media.addEventListener("change", sync);
   document.addEventListener("visibilitychange", sync);
   sync();
 });
 onBeforeUnmount(() => {
   clearInterval(timer);
-  media?.removeEventListener("change", sync);
   document.removeEventListener("visibilitychange", sync);
 });
 </script>

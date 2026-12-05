@@ -21,16 +21,20 @@ const props = withDefaults(
 );
 
 const emit = defineEmits<{ holdConfirm: [] }>();
-const holdProgress = ref(0);
+const btnEl = ref<HTMLButtonElement>();
 let rafId: number | null = null;
 let startTime = 0;
+
+function setHoldCss(ratio: number) {
+  btnEl.value?.style.setProperty("--ui-hold-progress", String(ratio));
+}
 
 function cancelHold() {
   if (rafId !== null) {
     cancelAnimationFrame(rafId);
     rafId = null;
   }
-  holdProgress.value = 0;
+  setHoldCss(0);
 }
 
 function tickHold(now: number) {
@@ -41,10 +45,10 @@ function tickHold(now: number) {
   }
   const elapsed = now - startTime;
   const ratio = Math.min(1, elapsed / duration);
-  holdProgress.value = ratio;
+  setHoldCss(ratio);
   if (ratio >= 1) {
     rafId = null;
-    holdProgress.value = 0;
+    setHoldCss(0);
     emit("holdConfirm");
     return;
   }
@@ -61,7 +65,7 @@ function startHold() {
     return;
   if (rafId !== null) return;
   startTime = performance.now();
-  holdProgress.value = 0;
+  setHoldCss(0);
   rafId = requestAnimationFrame(tickHold);
 }
 
@@ -93,6 +97,7 @@ onUnmounted(cancelHold);
 </script>
 <template>
   <button
+    ref="btnEl"
     class="ui-button"
     :data-variant="variant"
     :data-size="size"
@@ -100,7 +105,7 @@ onUnmounted(cancelHold);
     :data-hold="holdDuration && holdDuration > 0 ? 'true' : undefined"
     :style="
       holdDuration && holdDuration > 0
-        ? { '--ui-hold-progress': String(holdProgress) }
+        ? { '--ui-hold-progress': '0' }
         : undefined
     "
     :type="type"

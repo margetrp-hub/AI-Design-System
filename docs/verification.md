@@ -1,5 +1,12 @@
 # Verification
 
+## Release · 1.11.3 · Consumer Bundle Tree-Shaking, Shared Observers & Compositor Transitions · 2026-12-05
+
+- **Consumer Footprint & Runtime Resource Checks (`scripts/annotate-react-pure.mjs`, `packages/effects`, `packages/styles`, `packages/ui`, `packages/react`)**:
+  - Isolated Vite 8 (`minify: true`) consumer tree-shaking measurements: React `{ UiBadge }` (`0.29 KB` min / `0.22 KB` gzip), React `{ UiInput }` (`0.94 KB` min / `0.53 KB` gzip), React `{ UiButton }` (`3.74 KB` min / `1.60 KB` gzip, retaining `asChild` `@radix-ui/react-slot` with all 12 sibling exports tree-shaken), React `{ UiWaveLoader }` (`3.12 KB` min / `1.39 KB` gzip), Vue `{ UiButton }` (`1.84 KB` min / `0.87 KB` gzip), Vue `{ UiWaveLoader }` (`3.29 KB` min / `1.47 KB` gzip), Effects `{ enableAutoHideScrollbars }` (`0.79 KB` min / `0.41 KB` gzip).
+  - Unit & compositor runtime checks: `tests/effects.test.mjs` verifies 50 concurrent `observeActivity` subscribers share 1 `IntersectionObserver` and 1 `visibilitychange` listener and drop to 0 after teardown; Playwright `#craft` confirms `UiWaveLoader` toggles `data-paused` (`null` visible -> `"true"` offscreen -> `null` on return); CDP `Performance.getMetrics` on `#feedback` `.ui-progress-fill` over 20 frames of `--ui-progress-scale` (`0.05` -> `1.00`) measured `LayoutCount` delta `0` (`0 ms`).
+  - Verified with `node scripts/bump-version.mjs --check --include-lockfile`, `npm run build:registry`, `npm run check` (`node --test tests/*.test.mjs`: `45/45` passed), `npm run ui -- audit` (`clean`, `0` issues), `npm run ui -- doctor` (`ready`, `433` components, `9/9` bundle budgets ok), `npx playwright test --reporter=line` (`44` passed, `4.2m`), and `npm run pack:all && npm run check:packages` (`6` `.tgz` packages verified).
+
 ## Release · 1.11.2 · Performance Optimization & Wide-Screen Toolbar Compaction · 2026-12-05
 
 - **Runtime Rendering Performance & Wide-Screen Layout Polish (`packages/effects`, `packages/styles`, `packages/ui`, `packages/react`, `apps/catalog`)**:

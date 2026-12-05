@@ -151,18 +151,28 @@ export const UiButton = forwardRef<HTMLButtonElement, UiButtonProps>(
     },
     ref,
   ) {
-    const [holdProgress, setHoldProgress] = useState(0);
+    const btnRef = useRef<HTMLButtonElement | null>(null);
     const rafRef = useRef<number | null>(null);
     const startTimeRef = useRef(0);
     const confirmRef = useRef(onHoldConfirm);
     confirmRef.current = onHoldConfirm;
+
+    function setMergedRef(node: HTMLButtonElement | null) {
+      btnRef.current = node;
+      if (typeof ref === "function") ref(node);
+      else if (ref) ref.current = node;
+    }
+
+    function setHoldCss(ratio: number) {
+      btnRef.current?.style.setProperty("--ui-hold-progress", String(ratio));
+    }
 
     function cancelHold() {
       if (rafRef.current !== null) {
         cancelAnimationFrame(rafRef.current);
         rafRef.current = null;
       }
-      setHoldProgress(0);
+      setHoldCss(0);
     }
 
     function tickHold(now: number) {
@@ -171,10 +181,10 @@ export const UiButton = forwardRef<HTMLButtonElement, UiButtonProps>(
         return;
       }
       const ratio = Math.min(1, (now - startTimeRef.current) / holdDuration);
-      setHoldProgress(ratio);
+      setHoldCss(ratio);
       if (ratio >= 1) {
         rafRef.current = null;
-        setHoldProgress(0);
+        setHoldCss(0);
         confirmRef.current?.();
         return;
       }
@@ -185,7 +195,7 @@ export const UiButton = forwardRef<HTMLButtonElement, UiButtonProps>(
       if (!holdDuration || holdDuration <= 0 || disabled || loading) return;
       if (rafRef.current !== null) return;
       startTimeRef.current = performance.now();
-      setHoldProgress(0);
+      setHoldCss(0);
       rafRef.current = requestAnimationFrame(tickHold);
     }
 
@@ -211,7 +221,7 @@ export const UiButton = forwardRef<HTMLButtonElement, UiButtonProps>(
     return (
       <button
         {...props}
-        ref={ref}
+        ref={setMergedRef}
         type={type}
         className={classes("ui-button", className)}
         data-variant={variant}
@@ -222,7 +232,7 @@ export const UiButton = forwardRef<HTMLButtonElement, UiButtonProps>(
         aria-busy={loading || undefined}
         style={
           isHold
-            ? ({ ...style, "--ui-hold-progress": String(holdProgress) } as CSSProperties)
+            ? ({ ...style, "--ui-hold-progress": "0" } as CSSProperties)
             : style
         }
         onPointerDown={(event) => {

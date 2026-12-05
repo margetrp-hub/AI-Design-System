@@ -7,6 +7,26 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.11.3] - 2026-12-05
+
+### Performance & Consumer Resource Optimization
+
+- **Consumer Tree-Shaking & Pure Annotations (`scripts/annotate-react-pure.mjs`, `package.json`)**:
+  - Added `scripts/annotate-react-pure.mjs` as a post-`tsc` step in `build:react` to automatically inject `/*#__PURE__*/` before unannotated `forwardRef(` and `createContext(` calls in `packages/react/dist/**/*.js` (8 calls across 4 dist modules), enabling clean single-component tree-shaking while preserving the `UiButton` `asChild` (`@radix-ui/react-slot`) API.
+  - Verified via Vite 8 isolated consumer bundles: React `{ UiBadge }` `0.29 KB` min (`0.22 KB` gzip), `{ UiInput }` `0.94 KB` min (`0.53 KB` gzip), `{ UiButton }` `3.74 KB` min (`1.60 KB` gzip), `{ UiWaveLoader }` `3.12 KB` min (`1.39 KB` gzip); Vue `{ UiButton }` `1.84 KB` min (`0.87 KB` gzip), `{ UiWaveLoader }` `3.29 KB` min (`1.47 KB` gzip); Effects `{ enableAutoHideScrollbars }` `0.79 KB` min (`0.41 KB` gzip).
+- **Shared Global Observers & Media Query Singleton (`packages/effects`, `packages/ui`)**:
+  - Updated `observeActivity` in `packages/effects/index.js` with `sharedActivityHub` (keyed by `IntersectionObserver` + `document` when `IntersectionObserver.prototype.unobserve` is available) so any number of mounted instances share a single `IntersectionObserver`, a single `visibilitychange` listener, and a single `matchMedia` listener, disconnecting everything on last `stop()` while preserving legacy mock compatibility.
+  - Guarded `trackDualSpringIndicator`'s `MutationObserver` to re-collect targets only when records are absent or include `childList` mutations.
+  - Refactored `useReducedMotion` in `packages/ui/src/core/motion-preference.ts` into a ref-counted module singleton and reused it in `UiWordSwitch.vue` to eliminate duplicate `matchMedia` listeners.
+- **Compositor Transitions, Paint Containment & Offscreen Wave Pause (`packages/styles`, `packages/ui`, `packages/react`)**:
+  - Converted `.ui-progress-fill` and `.ui-tabs-indicator` to GPU compositor `transform: scaleX(...)` transitions (with RTL support and preserved `--ui-tab-indicator-x`/`--ui-tab-indicator-w` CSS vars), removing `.ui-tabs-indicator`'s permanent `will-change: transform, width;` layer promotion.
+  - Added `contain: strict` to `.ui-progress-track` and `.ui-skeleton`, `contain: paint` to `.ui-aurora-bg` and `.ui-glow-border:before`, `contain: layout paint` to `.ui-wave-loader-stage`, and removed 4 hover `box-shadow` transitions in `appearance-picker.css`.
+  - Connected Vue & React `UiWaveLoader` to `observeActivity` (keeping React's initial `inView = true` for SSR parity) so offscreen/background wave loaders set `data-paused="true"` automatically without altering the explicit toggle label.
+- **Ticker, Hold Progress & Optical Lens CPU/VDOM Reduction (`packages/ui`, `packages/react`)**:
+  - `UiNumberTicker.vue`: Cached `Intl.NumberFormat` instances via `computed` and updated `visualEl.value.textContent` directly during 650ms animation frames, syncing reactive `display` only on completion or cancellation.
+  - `UiButton` (Vue & React): Drove `holdDuration` fill progress directly via `--ui-hold-progress` CSS custom property, eliminating per-frame VDOM/React state re-renders while preserving external function/object `ref` forwarding and `asChild`.
+  - `UiLens.vue`: Added a module-scoped 24-entry LRU `lensCache` (`<script lang="ts">`) and per-instance dimension deduplication to skip redundant pixel-displacement canvas generation.
+
 ## [1.11.2] - 2026-12-05
 
 ### Changed

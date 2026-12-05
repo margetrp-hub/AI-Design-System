@@ -1,3 +1,7 @@
+<script lang="ts">
+const lensCache = new Map<string, string>()
+const MAX_LENS_CACHE = 24
+</script>
 <script setup lang="ts">
 // Internal optical layer. Foreground content never enters the displacement filter.
 import { ref, useId, watch, onMounted, onUnmounted } from 'vue'
@@ -7,12 +11,26 @@ const element=ref<HTMLElement>(),map=ref(''),enabled=ref(false),bounds=ref({widt
 const id='ui-lens-'+useId().replace(/[^a-zA-Z0-9_-]/g,'')
 let observer:ResizeObserver|undefined
 let frame=0
+let lastW=0
+let lastH=0
+let lastDesign=''
 function measure(){
  const el=element.value;if(!el)return
  const {width,height}=el.getBoundingClientRect();if(!width||!height)return
+ const roundW=Math.round(width),roundH=Math.round(height),design=theme?.value.design??''
+ if(roundW===lastW&&roundH===lastH&&design===lastDesign&&map.value)return
+ lastW=roundW;lastH=roundH;lastDesign=design
  bounds.value={width,height}
  const ratio=Math.min(1,640/width,400/height),w=Math.max(2,Math.round(width*ratio)),h=Math.max(2,Math.round(height*ratio))
  const radius=Math.min(parseFloat(getComputedStyle(el).borderTopLeftRadius)||0,width/2,height/2)*ratio
+ const cacheKey=`${w}x${h}r${Math.round(radius*2)}`
+ const cached=lensCache.get(cacheKey)
+ if(cached){
+  lensCache.delete(cacheKey)
+  lensCache.set(cacheKey,cached)
+  map.value=cached
+  return
+ }
  const rim=Math.max(1,Math.min(14*ratio,Math.max(radius*.75,4*ratio),w/4,h/4))
  const canvas=document.createElement('canvas');canvas.width=w;canvas.height=h
  const ctx=canvas.getContext('2d');if(!ctx)return
@@ -30,7 +48,14 @@ function measure(){
   pixels.data[index+1]=Math.round(128-127*ny*Math.sign(py)*strength)
   pixels.data[index+2]=128;pixels.data[index+3]=255
  }
- ctx.putImageData(pixels,0,0);map.value=canvas.toDataURL()
+ ctx.putImageData(pixels,0,0)
+ const dataUrl=canvas.toDataURL()
+ if(lensCache.size>=MAX_LENS_CACHE){
+  const oldest=lensCache.keys().next().value
+  if(oldest!==undefined)lensCache.delete(oldest)
+ }
+ lensCache.set(cacheKey,dataUrl)
+ map.value=dataUrl
 }
 onMounted(()=>{
  // Chromium implements SVG backdrop displacement. Other engines retain CSS glass.

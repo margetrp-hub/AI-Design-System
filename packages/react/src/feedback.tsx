@@ -8,6 +8,7 @@ import {
   useRef,
   useState,
   type ComponentPropsWithoutRef,
+  type CSSProperties,
   type ReactNode,
 } from "react";
 import { createPortal } from "react-dom";
@@ -346,7 +347,11 @@ export function UiProgress({
       >
         <div
           className="ui-progress-fill"
-          style={percent === undefined ? undefined : { width: `${percent}%` }}
+          style={
+            percent === undefined
+              ? undefined
+              : ({ "--ui-progress-scale": String(percent / 100) } as CSSProperties)
+          }
         />
       </div>
     </div>

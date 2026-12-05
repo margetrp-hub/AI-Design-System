@@ -18,6 +18,7 @@ import {
   computeWordRevealOpacities,
   dialAngleToValue,
   mountDitherCanvas,
+  observeActivity,
   observeTaglineProgress,
   splitSlotCharacters,
   tokenizeTagline,
@@ -839,8 +840,15 @@ export function UiWaveLoader({
   className = "",
   ...rest
 }: UiWaveLoaderProps) {
+  const hostRef = useRef<HTMLDivElement>(null);
   const [innerPaused, setInnerPaused] = useState(defaultPaused);
+  const [inView, setInView] = useState(true);
   const isPaused = paused !== undefined ? paused : innerPaused;
+
+  useEffect(() => {
+    if (!hostRef.current) return;
+    return observeActivity(hostRef.current, setInView);
+  }, []);
 
   const togglePause = () => {
     const next = !isPaused;
@@ -851,13 +859,14 @@ export function UiWaveLoader({
   return (
     <div
       {...rest}
+      ref={hostRef}
       className={("ui-wave-loader " + className).trim()}
       role="status"
       aria-live="polite"
       aria-label={label}
       data-variant={variant}
       data-size={size}
-      data-paused={isPaused ? "true" : undefined}
+      data-paused={isPaused || !inView ? "true" : undefined}
     >
       <span className="ui-wave-loader-stage" aria-hidden="true">
         {variant === "heartbeat" ? (

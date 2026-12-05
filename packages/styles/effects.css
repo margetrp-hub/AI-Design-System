@@ -473,6 +473,7 @@
   inset: 0;
   padding: 1px;
   border-radius: inherit;
+  contain: paint;
   background: conic-gradient(
     from var(--ui-glow-angle),
     transparent 0 55%,
@@ -1776,6 +1777,7 @@
   height: 20px;
   color: var(--ui-accent);
   flex: none;
+  contain: layout paint;
 }
 .ui-wave-loader[data-size="sm"] .ui-wave-loader-stage { width: 22px; height: 16px; }
 .ui-wave-loader[data-size="lg"] .ui-wave-loader-stage { width: 34px; height: 24px; }

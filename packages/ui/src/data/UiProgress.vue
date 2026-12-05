@@ -45,7 +45,11 @@ const percent = computed(() =>
     >
       <div
         class="ui-progress-fill"
-        :style="percent === undefined ? undefined : { width: percent + '%' }"
+        :style="
+          percent === undefined
+            ? undefined
+            : { '--ui-progress-scale': String(percent / 100) }
+        "
       />
     </div>
   </div>

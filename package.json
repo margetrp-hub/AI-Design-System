@@ -1,7 +1,7 @@
 {
   "name": "ai-design-system",
   "private": true,
-  "version": "1.11.2",
+  "version": "1.11.3",
   "type": "module",
   "workspaces": [
     "packages/tokens",
@@ -16,7 +16,7 @@
     "build:tokens": "node scripts/build-tokens.mjs",
     "build:styles": "node scripts/build-styles.mjs",
     "build:ui": "npm run build:tokens && npm run build:styles && vite build --config packages/ui/vite.config.ts && vue-tsc -p packages/ui/tsconfig.json --declaration --emitDeclarationOnly",
-    "build:react": "tsc -p packages/react/tsconfig.json",
+    "build:react": "tsc -p packages/react/tsconfig.json && node scripts/annotate-react-pure.mjs",
     "build:registry": "npm run build:ui && npm run build:react && node scripts/build-registry.mjs",
     "ui": "node scripts/ui.mjs",
     "dev:examples": "vite --config examples/vite.config.ts",
