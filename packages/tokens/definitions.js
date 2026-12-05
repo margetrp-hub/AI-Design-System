@@ -511,28 +511,6 @@ export const definitions = {
       "button-shadow": "none",
       "button-travel": "1px"
     },
-    "brutalist": {
-      "radius": "2px",
-      "panel-radius": "2px",
-      "stroke": "2px",
-      "frame": "var(--ui-text)",
-      "heading-weight": "800",
-      "shadow": "5px 5px 0 var(--ui-text)",
-      "overlay-shadow": "7px 7px 0 var(--ui-text)",
-      "button-shadow": "3px 3px 0 var(--ui-text)",
-      "button-travel": "3px"
-    },
-    "industrial": {
-      "radius": "0px",
-      "panel-radius": "0px",
-      "stroke": "1px",
-      "frame": "var(--ui-input-border)",
-      "heading-weight": "600",
-      "shadow": "none",
-      "overlay-shadow": "0 12px 24px #0003",
-      "button-shadow": "inset 0 -3px 0 #0002",
-      "button-travel": "1px"
-    },
     "glass": {
       "radius": "22px",
       "panel-radius": "26px",
@@ -542,39 +520,6 @@ export const definitions = {
       "shadow": "inset 0 1px 0 #ffffff80,0 12px 36px #18223c14",
       "overlay-shadow": "inset 0 1px 0 #ffffff60,0 22px 70px #101a3433",
       "button-shadow": "inset 0 1px 0 #ffffff70,0 3px 8px #101a3412",
-      "button-travel": "1px"
-    },
-    "editorial": {
-      "radius": "0px",
-      "panel-radius": "0px",
-      "stroke": "1px",
-      "frame": "var(--ui-border)",
-      "heading-weight": "500",
-      "shadow": "none",
-      "overlay-shadow": "0 12px 36px #0002",
-      "button-shadow": "none",
-      "button-travel": "0px"
-    },
-    "soft": {
-      "radius": "16px",
-      "panel-radius": "28px",
-      "stroke": "1px",
-      "frame": "var(--ui-border)",
-      "heading-weight": "700",
-      "shadow": "8px 8px 20px #00000014,-8px -8px 20px #ffffff25",
-      "overlay-shadow": "0 20px 50px #0003",
-      "button-shadow": "inset 0 2px 1px #ffffff80,0 4px 6px #0002",
-      "button-travel": "2px"
-    },
-    "kinetic": {
-      "radius": "4px",
-      "panel-radius": "8px",
-      "stroke": "1px",
-      "frame": "color-mix(in srgb,var(--ui-accent) 40%,var(--ui-border))",
-      "heading-weight": "700",
-      "shadow": "0 0 0 1px var(--ui-border),0 0 28px color-mix(in srgb,var(--ui-accent) 12%,transparent)",
-      "overlay-shadow": "0 20px 60px #0004",
-      "button-shadow": "inset 0 1px 0 #ffffff60",
       "button-travel": "1px"
     },
     "geist": {
@@ -599,17 +544,6 @@ export const definitions = {
       "button-shadow": "none",
       "button-travel": "1px"
     },
-    "spectrum": {
-      "radius": "999px",
-      "panel-radius": "12px",
-      "stroke": "1px",
-      "frame": "var(--ui-border)",
-      "heading-weight": "750",
-      "shadow": "0 8px 28px #0002",
-      "overlay-shadow": "0 20px 60px #0003",
-      "button-shadow": "none",
-      "button-travel": "1px"
-    },
     "atelier": {
       "radius": "7px",
       "panel-radius": "18px",
@@ -629,17 +563,6 @@ export const definitions = {
       "heading-weight": "650",
       "shadow": "none",
       "overlay-shadow": "0 12px 40px #0002",
-      "button-shadow": "none",
-      "button-travel": "1px"
-    },
-    "material": {
-      "radius": "999px",
-      "panel-radius": "28px",
-      "stroke": "1px",
-      "frame": "var(--ui-border)",
-      "heading-weight": "500",
-      "shadow": "0 2px 6px #0000000d",
-      "overlay-shadow": "0 20px 60px #0003",
       "button-shadow": "none",
       "button-travel": "1px"
     }

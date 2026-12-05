@@ -7,7 +7,7 @@
 - 任意 JS：`resolveTokens({skin:'warm',palette:'jade',mode:'dark'})` 返回语义值。
 - 原生端：`getNativeTokens({skin:'workspace',palette:'cobalt',mode:'light',reducedMotion:true})` 返回颜色、数字尺寸（含固定图标容器档位 `iconSizes: 16/24/32/40`、同心圆角 `radii.inner`、`4/8px` 倍数 `spacing`）和时间。原生字号仍尊重系统字体放大；不要关闭 allowFontScaling。
 
-console / workspace / warm 为底层兼容种子，工作台不再提供项目预设入口。`design` 为 base / brutalist / industrial / glass / editorial / soft / kinetic / geist / carbon / spectrum / atelier / material / astryx；完整视觉语言还需配合UI包的布局和材质实现，不能把几个设计值等同于完整页面。配色为 default / cobalt / iris / dream-pink / powder-blue / yellow-violet / jade / black-gold / neutral-black / glacier；仅覆盖语义颜色，密度和文字缩放独立。
+console / workspace / warm 为底层兼容种子，工作台不再提供项目预设入口。`design` 为 base / glass / geist / carbon / atelier / astryx；完整视觉语言还需配合UI包的布局和材质实现，不能把几个设计值等同于完整页面。配色为 default / cobalt / iris / dream-pink / powder-blue / yellow-violet / jade / black-gold / neutral-black / glacier；仅覆盖语义颜色，密度和文字缩放独立。
 
 `font` / `headingFont` 可选系统、Geist、Noto Sans/Serif SC、Plex Mono、Manrope、Space Grotesk、Fraunces、文楷；本包只提供CSS字体栈，实际字体资源由消费方按需安装对应 `@fontsource/*` 字体包（未安装时回退系统字体栈）。玻璃透明度、clear/regular材质和SVG折射由Web UI层处理，不在原生数值映射中伪造。
 

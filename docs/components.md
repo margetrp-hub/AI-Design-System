@@ -1,6 +1,6 @@
-# OHLao Craft UI 组件接口 · 1.8.0
+# OHLao Craft UI 组件接口 · 1.9.0
 
-Vue 入口 `@ai-design-system/ui`（支持 `/core`、`/ai`、`/effects`、`/studio` 子路径），React 入口 `@ai-design-system/react`（支持 `/core`、`/ai`、`/effects` 子路径），共用 `@ai-design-system/tokens`（含 W3C DTCG 标准 `dtcg.tokens.json`）与 `@ai-design-system/styles` 的分层样式（`core.css / languages.css / 6 套主力单语言 languages/<name>.css / effects.css / ai.css / studio.css` 或全量 `style.css`）。当前 **225 个 Vue、208 个 React 生产组件（共 433 导出）**；API 表和可操作示例见[在线工坊](https://margetrp-hub.github.io/AI-Design-System/)。源码维护在 `packages/ui/src/<domain>/` 与 `packages/react/src/`，8 套零重复旗舰母版页面归属工坊 `apps/catalog/src/cases/`。`v1.2.0`–`v1.8.0` 连续补充通用双端组件、顶栏微交互与 15 个 WebGL2 光学玻璃、着色器抖动及精工微交互原语（`UiLiquidGlassDock`、`UiOpticalCommandBar`、`UiMagneticVernier`、`UiOrbitalMagnifier`、`UiLiquidMorphButton`、`UiGyroResonator`、`UiDitherCanvas`、`UiProgressiveBlur`、`UiMorphPopover`、`UiSlotCounter`、`UiRotaryDial`、`UiTaglineReveal`、`UiPullCordSwitch`、`UiElasticSlider`、`UiWaveLoader`、`UiAppearancePicker`、双弹簧弹性下划线 `UiTabs`、边缘渐隐、吸顶/毛玻璃/智能收缩显隐/取色反色 `UiPageHeader`、`UiExpandableSearch`、`UiFocusCards`），内置桌面端无边框窗口与移动端 `100dvh`/安全区/粗指针热区原语及双向静止自动隐藏滚动条（`scrollbars.css`）。
+Vue 入口 `@ai-design-system/ui`（支持 `/core`、`/ai`、`/effects`、`/studio` 子路径），React 入口 `@ai-design-system/react`（支持 `/core`、`/ai`、`/effects` 子路径），共用 `@ai-design-system/tokens`（含 W3C DTCG 标准 `dtcg.tokens.json`）与 `@ai-design-system/styles` 的分层样式（`core.css / languages.css / 6 套主力单语言 languages/<name>.css / effects.css / ai.css / studio.css` 或全量 `style.css`）。当前 **225 个 Vue、208 个 React 生产组件（共 433 导出）**；API 表和可操作示例见[在线工坊](https://margetrp-hub.github.io/AI-Design-System/)。源码维护在 `packages/ui/src/<domain>/` 与 `packages/react/src/`，8 套零重复旗舰母版页面归属工坊 `apps/catalog/src/cases/`。`v1.2.0`–`v1.9.0` 连续补充通用双端组件、顶栏微交互与 15 个 WebGL2 光学玻璃、着色器抖动及精工微交互原语（`UiLiquidGlassDock`、`UiOpticalCommandBar`、`UiMagneticVernier`、`UiOrbitalMagnifier`、`UiLiquidMorphButton`、`UiGyroResonator`、`UiDitherCanvas`、`UiProgressiveBlur`、`UiMorphPopover`、`UiSlotCounter`、`UiRotaryDial`、`UiTaglineReveal`、`UiPullCordSwitch`、`UiElasticSlider`、`UiWaveLoader`、`UiAppearancePicker`、双弹簧弹性下划线 `UiTabs`、边缘渐隐、吸顶/毛玻璃/智能收缩显隐/取色反色 `UiPageHeader`、`UiExpandableSearch`、`UiFocusCards`），内置桌面端无边框窗口与移动端 `100dvh`/安全区/粗指针热区原语及双向静止自动隐藏滚动条（`scrollbars.css`）。
 
 ## 1.8.0 KitesMotion 精工微交互与安全视图过渡
 
@@ -85,7 +85,7 @@ Vue 入口 `@ai-design-system/ui`（支持 `/core`、`/ai`、`/effects`、`/stud
 | UiMarquee | items: readonly string[]；label；v-model:paused（默认true）；duration；reverse | 播放/暂停、悬停/聚焦暂停；重复轨道隐藏读屏且 inert；减少动态展开静态文本 |
 | UiAsyncState | status: idle / pending / refreshing / success / error / cancelled；label；message；progress；retainContent；cancellable；@cancel / @retry；default/loading/error slots | 等待骨架和未知/已知进度，刷新保留内容，失败/取消提供重试；宿主拥有请求和回执 |
 
-UiTheme 新增 `design`、`font`、`headingFont`、`material`、`glassVariant`（clear清透 / regular柔透，默认regular）、`transparency`（0–100）、`decoration`、`buttonFeel`、`motion`，全部通过注入与 portal 外壳传播。`design` 当前十三种视觉语言取值见 `compositionChoices`；可独立组合，完整初始方案由 `designRecipes` 导出。旧 `skin` 仅兼容，工作台不再提供项目预设选择。
+UiTheme 新增 `design`、`font`、`headingFont`、`material`、`glassVariant`（clear清透 / regular柔透，默认regular）、`transparency`（0–100）、`decoration`、`buttonFeel`、`motion`，全部通过注入与 portal 外壳传播。`design` 当前六套主力视觉语言取值见 `compositionChoices`；可独立组合，完整初始方案由 `designRecipes` 导出。旧 `skin` 仅兼容，工作台不再提供项目预设选择。
 
 `DesignRecipe = {version:1,name,layout,theme,override}`；`parseDesignRecipe(objectOrJson)`验证字段、枚举、字号1–1.2、透明度0–100与名称，返回规范配置，出错抛异常，不接受任意CSS/HTML。局部使用 `<UiTheme v-bind="{...recipe.theme,...recipe.override}">`。`layoutGuides` 给出任务建议和来源。
 

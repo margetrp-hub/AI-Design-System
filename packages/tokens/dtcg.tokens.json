@@ -2102,42 +2102,6 @@
           "$value": 600
         }
       },
-      "brutalist": {
-        "radius": {
-          "$type": "dimension",
-          "$value": "2px"
-        },
-        "panel-radius": {
-          "$type": "dimension",
-          "$value": "2px"
-        },
-        "stroke": {
-          "$type": "dimension",
-          "$value": "2px"
-        },
-        "heading-weight": {
-          "$type": "fontWeight",
-          "$value": 800
-        }
-      },
-      "industrial": {
-        "radius": {
-          "$type": "dimension",
-          "$value": "0px"
-        },
-        "panel-radius": {
-          "$type": "dimension",
-          "$value": "0px"
-        },
-        "stroke": {
-          "$type": "dimension",
-          "$value": "1px"
-        },
-        "heading-weight": {
-          "$type": "fontWeight",
-          "$value": 600
-        }
-      },
       "glass": {
         "radius": {
           "$type": "dimension",
@@ -2154,60 +2118,6 @@
         "heading-weight": {
           "$type": "fontWeight",
           "$value": 500
-        }
-      },
-      "editorial": {
-        "radius": {
-          "$type": "dimension",
-          "$value": "0px"
-        },
-        "panel-radius": {
-          "$type": "dimension",
-          "$value": "0px"
-        },
-        "stroke": {
-          "$type": "dimension",
-          "$value": "1px"
-        },
-        "heading-weight": {
-          "$type": "fontWeight",
-          "$value": 500
-        }
-      },
-      "soft": {
-        "radius": {
-          "$type": "dimension",
-          "$value": "16px"
-        },
-        "panel-radius": {
-          "$type": "dimension",
-          "$value": "28px"
-        },
-        "stroke": {
-          "$type": "dimension",
-          "$value": "1px"
-        },
-        "heading-weight": {
-          "$type": "fontWeight",
-          "$value": 700
-        }
-      },
-      "kinetic": {
-        "radius": {
-          "$type": "dimension",
-          "$value": "4px"
-        },
-        "panel-radius": {
-          "$type": "dimension",
-          "$value": "8px"
-        },
-        "stroke": {
-          "$type": "dimension",
-          "$value": "1px"
-        },
-        "heading-weight": {
-          "$type": "fontWeight",
-          "$value": 700
         }
       },
       "geist": {
@@ -2246,24 +2156,6 @@
           "$value": 400
         }
       },
-      "spectrum": {
-        "radius": {
-          "$type": "dimension",
-          "$value": "999px"
-        },
-        "panel-radius": {
-          "$type": "dimension",
-          "$value": "12px"
-        },
-        "stroke": {
-          "$type": "dimension",
-          "$value": "1px"
-        },
-        "heading-weight": {
-          "$type": "fontWeight",
-          "$value": 750
-        }
-      },
       "atelier": {
         "radius": {
           "$type": "dimension",
@@ -2298,24 +2190,6 @@
         "heading-weight": {
           "$type": "fontWeight",
           "$value": 650
-        }
-      },
-      "material": {
-        "radius": {
-          "$type": "dimension",
-          "$value": "999px"
-        },
-        "panel-radius": {
-          "$type": "dimension",
-          "$value": "28px"
-        },
-        "stroke": {
-          "$type": "dimension",
-          "$value": "1px"
-        },
-        "heading-weight": {
-          "$type": "fontWeight",
-          "$value": 500
         }
       }
     }

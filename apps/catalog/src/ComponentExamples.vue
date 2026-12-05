@@ -37,6 +37,12 @@ const FeedbackExamples = defineAsyncComponent(
 const DataExamples = defineAsyncComponent(
   () => import("./examples/DataExamples.vue"),
 );
+const BlocksExamples = defineAsyncComponent(
+  () => import("./examples/BlocksExamples.vue"),
+);
+const WorkbenchExamples = defineAsyncComponent(
+  () => import("./examples/WorkbenchExamples.vue"),
+);
 const AdditionalExamples = defineAsyncComponent(
   () => import("./AdditionalExamples.vue"),
 );
@@ -56,6 +62,11 @@ const AdditionalExamples = defineAsyncComponent(
       @navigate="emit('navigate', $event)"
     />
     <DataExamples v-else-if="view === 'data'" />
+    <BlocksExamples
+      v-else-if="view === 'blocks'"
+      @navigate="emit('navigate', $event)"
+    />
+    <WorkbenchExamples v-else-if="view === 'workbench'" />
 
     <UiDialog
       v-model:open="demoDialogOpen"

@@ -449,28 +449,6 @@
   --ui-button-shadow:none;
   --ui-button-travel:1px;
 }
-.ui-theme[data-ui-design='brutalist'] {
-  --ui-radius:2px;
-  --ui-panel-radius:2px;
-  --ui-stroke:2px;
-  --ui-frame:var(--ui-text);
-  --ui-heading-weight:800;
-  --ui-shadow:5px 5px 0 var(--ui-text);
-  --ui-overlay-shadow:7px 7px 0 var(--ui-text);
-  --ui-button-shadow:3px 3px 0 var(--ui-text);
-  --ui-button-travel:3px;
-}
-.ui-theme[data-ui-design='industrial'] {
-  --ui-radius:0px;
-  --ui-panel-radius:0px;
-  --ui-stroke:1px;
-  --ui-frame:var(--ui-input-border);
-  --ui-heading-weight:600;
-  --ui-shadow:none;
-  --ui-overlay-shadow:0 12px 24px #0003;
-  --ui-button-shadow:inset 0 -3px 0 #0002;
-  --ui-button-travel:1px;
-}
 .ui-theme[data-ui-design='glass'] {
   --ui-radius:22px;
   --ui-panel-radius:26px;
@@ -480,39 +458,6 @@
   --ui-shadow:inset 0 1px 0 #ffffff80,0 12px 36px #18223c14;
   --ui-overlay-shadow:inset 0 1px 0 #ffffff60,0 22px 70px #101a3433;
   --ui-button-shadow:inset 0 1px 0 #ffffff70,0 3px 8px #101a3412;
-  --ui-button-travel:1px;
-}
-.ui-theme[data-ui-design='editorial'] {
-  --ui-radius:0px;
-  --ui-panel-radius:0px;
-  --ui-stroke:1px;
-  --ui-frame:var(--ui-border);
-  --ui-heading-weight:500;
-  --ui-shadow:none;
-  --ui-overlay-shadow:0 12px 36px #0002;
-  --ui-button-shadow:none;
-  --ui-button-travel:0px;
-}
-.ui-theme[data-ui-design='soft'] {
-  --ui-radius:16px;
-  --ui-panel-radius:28px;
-  --ui-stroke:1px;
-  --ui-frame:var(--ui-border);
-  --ui-heading-weight:700;
-  --ui-shadow:8px 8px 20px #00000014,-8px -8px 20px #ffffff25;
-  --ui-overlay-shadow:0 20px 50px #0003;
-  --ui-button-shadow:inset 0 2px 1px #ffffff80,0 4px 6px #0002;
-  --ui-button-travel:2px;
-}
-.ui-theme[data-ui-design='kinetic'] {
-  --ui-radius:4px;
-  --ui-panel-radius:8px;
-  --ui-stroke:1px;
-  --ui-frame:color-mix(in srgb,var(--ui-accent) 40%,var(--ui-border));
-  --ui-heading-weight:700;
-  --ui-shadow:0 0 0 1px var(--ui-border),0 0 28px color-mix(in srgb,var(--ui-accent) 12%,transparent);
-  --ui-overlay-shadow:0 20px 60px #0004;
-  --ui-button-shadow:inset 0 1px 0 #ffffff60;
   --ui-button-travel:1px;
 }
 .ui-theme[data-ui-design='geist'] {
@@ -537,17 +482,6 @@
   --ui-button-shadow:none;
   --ui-button-travel:1px;
 }
-.ui-theme[data-ui-design='spectrum'] {
-  --ui-radius:999px;
-  --ui-panel-radius:12px;
-  --ui-stroke:1px;
-  --ui-frame:var(--ui-border);
-  --ui-heading-weight:750;
-  --ui-shadow:0 8px 28px #0002;
-  --ui-overlay-shadow:0 20px 60px #0003;
-  --ui-button-shadow:none;
-  --ui-button-travel:1px;
-}
 .ui-theme[data-ui-design='atelier'] {
   --ui-radius:7px;
   --ui-panel-radius:18px;
@@ -567,17 +501,6 @@
   --ui-heading-weight:650;
   --ui-shadow:none;
   --ui-overlay-shadow:0 12px 40px #0002;
-  --ui-button-shadow:none;
-  --ui-button-travel:1px;
-}
-.ui-theme[data-ui-design='material'] {
-  --ui-radius:999px;
-  --ui-panel-radius:28px;
-  --ui-stroke:1px;
-  --ui-frame:var(--ui-border);
-  --ui-heading-weight:500;
-  --ui-shadow:0 2px 6px #0000000d;
-  --ui-overlay-shadow:0 20px 60px #0003;
   --ui-button-shadow:none;
   --ui-button-travel:1px;
 }

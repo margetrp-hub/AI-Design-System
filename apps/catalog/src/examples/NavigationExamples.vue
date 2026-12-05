@@ -9,11 +9,7 @@ import {
   UiSeparator,
   UiBreadcrumbs,
   UiAccordion,
-  UiPageHeader,
   UiExpandableSearch,
-  UiBadge,
-  UiSlider,
-  UiSelect,
 } from "@ai-design-system/ui";
 import { MoreHorizontal } from "@lucide/vue";
 import DemoCard from "../DemoCard.vue";
@@ -24,11 +20,6 @@ const tab = ref("all");
 const segment = ref("month");
 const expanded = ref(["sharing"]);
 const menuResult = ref("尚未执行操作");
-const headerFrosted = ref(true);
-const headerCollapsible = ref(true);
-const headerProgress = ref([0]);
-const headerTint = ref("#0f172a");
-const headerDrag = ref(false);
 const navSearchQuery = ref("");
 const navSearchSubmit = ref("");
 const elasticTabs = ref(true);
@@ -145,55 +136,6 @@ const accordionItems = [
       />
       <UiSeparator />
       <UiAccordion v-model="expanded" :items="accordionItems" />
-    </DemoCard>
-    <DemoCard
-      class="settings-demo-card"
-      title="v1.6.0 吸顶毛玻璃页头、滚动收缩与背景取色反色"
-      names="UiPageHeader"
-      :code="`<UiPageHeader\n  eyebrow=&quot;WORKSPACE / RUNTIME&quot;\n  title=&quot;全局服务与路由控制&quot;\n  description=&quot;支持毛玻璃 backdrop、滚动收缩与自适应反色对比&quot;\n  sticky\n  :frosted=&quot;${headerFrosted}&quot;\n  :collapsible=&quot;${headerCollapsible}&quot;\n  :collapse-progress=&quot;${(headerProgress[0] / 100).toFixed(2)}&quot;\n  ${headerTint ? `tint-color=&quot;${headerTint}&quot;\n  ` : ''}window-drag\n/>`"
-    >
-      <div class="form-stack">
-        <div class="page-header-controls">
-          <UiSwitch v-model="headerFrosted" label="24px 毛玻璃" />
-          <UiSwitch v-model="headerCollapsible" label="滚动收缩" />
-          <UiSwitch v-model="headerDrag" label="无边框窗口拖拽区" />
-          <UiSelect
-            v-model="headerTint"
-            label="背景取色反色"
-            :options="[
-              { value: '', label: '默认语义底' },
-              { value: '#0f172a', label: '深海蓝 (#0f172a · 自动白字)' },
-              { value: '#fef3c7', label: '暖沙金 (#fef3c7 · 自动深字)' },
-              { value: '#064e3b', label: '深翡翠 (#064e3b · 自动白字)' },
-            ]"
-          />
-        </div>
-        <UiSlider
-          v-if="headerCollapsible"
-          v-model="headerProgress"
-          label="模拟滚动收缩进度"
-          :min="0"
-          :max="100"
-          unit="%"
-        />
-        <div class="page-header-stage">
-          <UiPageHeader
-            eyebrow="OHLAO CRAFT · V1.6"
-            title="自适应反色与收缩页头"
-            description="根据背景亮度自动计算文字对比度，并随滚动平滑收敛高度。"
-            :frosted="headerFrosted"
-            :collapsible="headerCollapsible"
-            :collapse-progress="headerCollapsible ? (headerProgress[0] ?? 0) / 100 : undefined"
-            :tint-color="headerTint || undefined"
-            :window-drag="headerDrag"
-          >
-            <template #actions>
-              <UiBadge tone="info">contrast 自动校验</UiBadge>
-              <UiButton size="sm" variant="primary">发布变更</UiButton>
-            </template>
-          </UiPageHeader>
-        </div>
-      </div>
     </DemoCard>
     <DemoCard
       title="v1.6.0 顶栏可展开搜索"

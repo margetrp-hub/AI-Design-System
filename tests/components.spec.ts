@@ -293,8 +293,7 @@ test("palette reaches portals and persists independently of shape and density", 
   page,
 }) => {
   await nav(page, "浮层与面板");
-  await page.getByRole('group',{name:'视觉语言'}).getByRole('button',{name:'更多归档风格 (7)',exact:true}).click();
-  await page.getByRole('group',{name:'视觉语言'}).getByRole('button',{name:'工造 · 工业仪器',exact:true}).click();
+  await page.getByRole('group',{name:'视觉语言'}).getByRole('button',{name:'格构 · IBM 启发',exact:true}).click();
   await page
     .getByRole("combobox", { name: "配色", exact: true })
     .selectOption("jade");
@@ -314,7 +313,7 @@ test("palette reaches portals and persists independently of shape and density", 
     page.getByRole("combobox", { name: "配色", exact: true }),
   ).toHaveValue("jade");
   await expect(
-    page.getByRole('group',{name:'视觉语言'}).getByRole('button',{name:'工造 · 工业仪器',exact:true}),
+    page.getByRole('group',{name:'视觉语言'}).getByRole('button',{name:'格构 · IBM 启发',exact:true}),
   ).toHaveAttribute('aria-pressed','true');
 });
 
@@ -334,6 +333,8 @@ test("all sections fit narrow screens at largest text and reduced motion", async
     "浮层与面板",
     "状态与反馈",
     "数据与摘要",
+    "页面区块与官网",
+    "业务工作台套件",
     "配色与语义色",
     "动效与过渡",
     "安装与接入",

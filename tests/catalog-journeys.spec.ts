@@ -137,7 +137,7 @@ test("navigation retains orientation through collapse, history and short windows
   await page.goBack();
   await expect(colors).toBeVisible();
   await expect(colors).toHaveAttribute("aria-current", "page");
-  for (const name of ["通用组件", "AI 组件", "动效与场景"])
+  for (const name of ["基础控件", "区块与业务", "AI 组件", "动效与场景"])
     await navigation.getByRole("button", { name, exact: true }).click();
   const install = navigation.getByRole("link", {
     name: "安装与接入",

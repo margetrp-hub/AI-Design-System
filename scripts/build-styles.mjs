@@ -12,17 +12,10 @@ const read = (file) => readFileSync(file, "utf8").replaceAll("\r\n", "\n");
 
 const allDesigns = [
   "base",
-  "brutalist",
-  "industrial",
   "glass",
-  "editorial",
-  "soft",
-  "kinetic",
   "geist",
   "carbon",
-  "spectrum",
   "atelier",
-  "material",
   "astryx",
 ];
 

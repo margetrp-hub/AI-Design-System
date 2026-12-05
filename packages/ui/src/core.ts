@@ -247,9 +247,7 @@ export type {
 export {
   compositionChoices,
   coreDesignIds,
-  extendedDesignIds,
   coreDesignChoices,
-  extendedDesignChoices,
   designRecipes,
   layoutGuides,
   parseDesignRecipe,

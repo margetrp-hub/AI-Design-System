@@ -1,4 +1,4 @@
-# @ai-design-system/ui 1.8.0
+# @ai-design-system/ui 1.9.0
 
 **225** owned Vue 3 production components organized into four subpath entries (`@ai-design-system/ui/core`, `/ai`, `/effects`, `/studio`, plus the root barrel `.`):
 

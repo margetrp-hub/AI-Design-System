@@ -20,18 +20,11 @@ export const colorRecipes: Readonly<
 >;
 export type DesignStyle =
   | "base"
-  | "brutalist"
-  | "industrial"
   | "glass"
-  | "editorial"
-  | "soft"
-  | "kinetic"
   | "geist"
   | "carbon"
-  | "spectrum"
   | "atelier"
-  | "astryx"
-  | "material";
+  | "astryx";
 export type FontFamily =
   | "system"
   | "geist"

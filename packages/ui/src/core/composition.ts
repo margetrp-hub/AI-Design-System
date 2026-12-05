@@ -29,29 +29,13 @@ export const coreDesignIds = [
   "atelier",
   "glass",
 ] as const;
-export const extendedDesignIds = [
-  "brutalist",
-  "industrial",
-  "editorial",
-  "soft",
-  "kinetic",
-  "spectrum",
-  "material",
-] as const;
 export const compositionChoices = {
   design: [
     ["base", "静序 · 清晰工作台"],
-    ["brutalist", "硬线 · 新粗犷"],
-    ["industrial", "工造 · 工业仪器"],
     ["glass", "流璃 · 液态玻璃"],
-    ["editorial", "书页 · 编辑排版"],
-    ["soft", "云塑 · 柔塑拟物"],
-    ["kinetic", "光域 · 数字光场"],
     ["geist", "墨界 · Vercel 启发"],
     ["carbon", "格构 · IBM 启发"],
-    ["spectrum", "声场 · Spotify 启发"],
     ["atelier", "织光 · Stripe 启发"],
-    ["material", "彩阶 · Material 启发"],
     ["astryx", "素构 · Astryx 启发"],
   ],
   material: [
@@ -111,9 +95,6 @@ export const compositionChoices = {
 } as const;
 export const coreDesignChoices = compositionChoices.design.filter(([id]) =>
   (coreDesignIds as readonly string[]).includes(id),
-);
-export const extendedDesignChoices = compositionChoices.design.filter(([id]) =>
-  (extendedDesignIds as readonly string[]).includes(id),
 );
 export const layoutGuides: Record<
   LayoutPattern,
@@ -215,32 +196,6 @@ export const designRecipes: ReadonlyArray<DesignRecipe> = [
   },
   {
     version: 1,
-    name: "硬线 · 新粗犷",
-    layout: "bento",
-    theme: {
-      ...theme,
-      design: "brutalist",
-      buttonFeel: "standard",
-      motion: "crisp",
-    },
-    override: {},
-  },
-  {
-    version: 1,
-    name: "工造 · 工业仪器",
-    layout: "workbench",
-    theme: {
-      ...theme,
-      design: "industrial",
-      headingFont: "plex-mono",
-      decoration: "grid",
-      palette: "neutral-black",
-      motion: "crisp",
-    },
-    override: {},
-  },
-  {
-    version: 1,
     name: "流璃 · 液态玻璃",
     layout: "topbar",
     theme: {
@@ -257,19 +212,6 @@ export const designRecipes: ReadonlyArray<DesignRecipe> = [
   },
   {
     version: 1,
-    name: "书页 · 编辑排版",
-    layout: "editorial",
-    theme: {
-      ...theme,
-      design: "editorial",
-      headingFont: "noto-serif",
-      palette: "neutral-black",
-      motion: "crisp",
-    },
-    override: {},
-  },
-  {
-    version: 1,
     name: "渐变 · 创作空间",
     layout: "master-detail",
     theme: {
@@ -278,37 +220,6 @@ export const designRecipes: ReadonlyArray<DesignRecipe> = [
       decoration: "gradient",
       palette: "iris",
       buttonFeel: "tactile",
-    },
-    override: {},
-  },
-  {
-    version: 1,
-    name: "云塑 · 柔塑拟物",
-    layout: "bento",
-    theme: {
-      ...theme,
-      design: "soft",
-      font: "manrope",
-      headingFont: "manrope",
-      palette: "dream-pink",
-      buttonFeel: "tactile",
-      motion: "soft",
-    },
-    override: {},
-  },
-  {
-    version: 1,
-    name: "光域 · 数字光场",
-    layout: "command-center",
-    theme: {
-      ...theme,
-      design: "kinetic",
-      font: "geist",
-      headingFont: "space-grotesk",
-      palette: "iris",
-      mode: "dark",
-      decoration: "grid",
-      motion: "crisp",
     },
     override: {},
   },
@@ -341,20 +252,6 @@ export const designRecipes: ReadonlyArray<DesignRecipe> = [
   },
   {
     version: 1,
-    name: "声场 · Spotify 启发",
-    layout: "bento",
-    theme: {
-      ...theme,
-      design: "spectrum",
-      palette: "jade",
-      mode: "dark",
-      font: "manrope",
-      headingFont: "manrope",
-    },
-    override: {},
-  },
-  {
-    version: 1,
     name: "织光 · Stripe 启发",
     layout: "showcase",
     theme: {
@@ -364,20 +261,6 @@ export const designRecipes: ReadonlyArray<DesignRecipe> = [
       font: "manrope",
       headingFont: "manrope",
       decoration: "gradient",
-      motion: "soft",
-    },
-    override: {},
-  },
-  {
-    version: 1,
-    name: "彩阶 · Material 启发",
-    layout: "sidebar",
-    theme: {
-      ...theme,
-      design: "material",
-      palette: "iris",
-      font: "manrope",
-      headingFont: "manrope",
       motion: "soft",
     },
     override: {},
@@ -402,6 +285,7 @@ const options: Record<string, readonly string[]> = {
   skin: ["console", "workspace", "warm"],
   palette: [
     "default",
+    "glacier",
     "cobalt",
     "iris",
     "dream-pink",
@@ -429,10 +313,10 @@ function parseTheme(input: unknown, partial = false): Partial<Theme> {
       if (
         typeof value !== "number" ||
         !Number.isFinite(value) ||
-        value < 1 ||
-        value > 1.2
+        value < 0.8 ||
+        value > 1.25
       )
-        throw new TypeError("字号范围为 1–1.2");
+        throw new TypeError("字号范围为 0.8–1.25");
       result.scale = value;
     } else if (key === "transparency") {
       if (

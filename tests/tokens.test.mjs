@@ -56,7 +56,7 @@ test('concentric radius, icon container steps, spacing grid and motion easing cu
     assert.equal(n.radii.inner,Math.max(0,n.radii.panel-n.sizes.inset),`${design} concentric inner radius`)
   }
   assert.equal(getNativeTokens({design:'carbon'}).radii.inner,0)
-  assert.equal(getNativeTokens({design:'material'}).radii.inner,8)
+  assert.equal(getNativeTokens({design:'glass'}).radii.inner,6)
   const base=getNativeTokens()
   assert.deepEqual(base.iconSizes,{sm:16,md:24,lg:32,xl:40})
   assert.ok(base.spacing.every((step)=>step%4===0))

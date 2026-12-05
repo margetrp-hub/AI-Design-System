@@ -406,17 +406,10 @@ if (designAt >= 0 && command !== "brief")
   fail("invalid", "--design is only supported with brief");
 const validDesigns = [
   "base",
-  "brutalist",
-  "industrial",
   "glass",
-  "editorial",
-  "soft",
-  "kinetic",
   "geist",
   "carbon",
-  "spectrum",
   "atelier",
-  "material",
   "astryx",
 ];
 if (designArg !== undefined && !validDesigns.includes(designArg))
@@ -572,7 +565,7 @@ if (command === "brief") {
     ...components.map((c) => `- \`${c.name}\` (\`${c.importPath}\`, layer: \`${c.layer}\`) — ${c.purpose}`),
     ``,
     `## 3. 样式接入层`,
-    `- 推荐样式层：${[...styleLayers].map((l) => `\`@ai-design-system/styles/${l}.css\``).join(" → ")}（Tailwind v4 宿主使用 \`${pkgMeta.layeredStyles}\`）；**核心 6 套主力语言**（\`base\` / \`geist\` / \`astryx\` / \`carbon\` / \`atelier\` / \`glass\`，生产推荐）支持单语言按需引入 \`@ai-design-system/styles/languages/<name>.css\`，其余 **7 套归档实验语言**（\`brutalist\` / \`industrial\` / \`editorial\` / \`soft\` / \`kinetic\` / \`spectrum\` / \`material\`）通过 \`languages.css\` 兼容保留，\`skins\` 为兼容别名层。`,
+    `- 推荐样式层：${[...styleLayers].map((l) => `\`@ai-design-system/styles/${l}.css\``).join(" → ")}（Tailwind v4 宿主使用 \`${pkgMeta.layeredStyles}\`）；**6 套主力视觉语言**（\`base\` / \`geist\` / \`astryx\` / \`carbon\` / \`atelier\` / \`glass\`）均支持单语言按需引入 \`@ai-design-system/styles/languages/<name>.css\`，\`skins\` 为兼容别名层。`,
     ``,
     `## 4. Decision Ledger（设计决策台账模板）`,
     `| ${decisionLedgerColumns.join(" | ")} |`,

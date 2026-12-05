@@ -120,7 +120,7 @@
 .ui-layout[data-layout="focused"] {padding:14px;}
 .ui-layout[data-layout="settings"] > .ui-layout-content,.ui-layout[data-layout="split"] > .ui-layout-content {padding:24px 16px;}
 .ui-layout[data-layout="split"] > .ui-layout-aside {border-left:0;}
-.ui-layout[data-language="glass"],.ui-layout[data-language="brutalist"],.ui-layout[data-language="soft"],.ui-layout[data-language="kinetic"] {padding:14px;gap:14px;}
+.ui-layout[data-language="glass"] {padding:14px;gap:14px;}
 .ui-layout[data-language="glass"] > .ui-layout-header {border-radius:24px;}
 .ui-surface-content > h2 {font-size:min(var(--ui-heading-size),2.7em);}
 }

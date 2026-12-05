@@ -957,7 +957,9 @@ export function startSafeViewTransition(updateDom, options = {}) {
     return null;
   }
   const transition = document.startViewTransition(() => run());
-  transition?.finished?.finally?.(() => moveFocus());
+  transition?.ready?.catch?.(() => {});
+  transition?.updateCallbackDone?.catch?.(() => {});
+  transition?.finished?.then?.(moveFocus, moveFocus);
   return transition;
 }
 

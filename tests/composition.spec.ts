@@ -3,8 +3,8 @@ const preview='[data-testid="composition-preview"]'
 test('compose, save, reload, export and reject bad imports without losing work',async({page})=>{
  test.setTimeout(60000)
  await page.goto('/#compose')
- await page.getByRole('combobox',{name:'整套方案',exact:true}).selectOption('preset:3')
- await page.getByRole('combobox',{name:'局部卡片造型'}).selectOption('brutalist')
+ await page.getByRole('combobox',{name:'整套方案',exact:true}).selectOption('preset:1')
+ await page.getByRole('combobox',{name:'局部卡片造型'}).selectOption('carbon')
  await page.getByRole('combobox',{name:'标题字体'}).selectOption('wenkai')
  await page.getByRole('combobox',{name:'玻璃质感'}).selectOption('regular')
  await page.getByRole('slider',{name:'玻璃透明度'}).focus();await page.keyboard.press('Home');await page.keyboard.press('ArrowRight')
@@ -15,14 +15,14 @@ test('compose, save, reload, export and reject bad imports without losing work',
  await expect(page.getByRole('slider',{name:'玻璃透明度'})).toHaveAttribute('aria-valuenow','1')
  await expect(page.getByRole('combobox',{name:'玻璃质感'})).toHaveValue('regular')
  await page.getByText('导入配置与接入代码',{exact:true}).click()
- await expect(page.locator('.composer-code code')).toContainText('"design": "brutalist"')
+ await expect(page.locator('.composer-code code')).toContainText('"design": "carbon"')
  await page.getByRole('textbox',{name:'导入方案 JSON'}).fill('{"version":9}')
  await page.getByRole('button',{name:'应用导入配置'}).click()
  await expect(page.getByText(/导入失败，当前搭配未改变/)).toBeVisible()
  await expect(page.getByRole('textbox',{name:'方案名称'})).toHaveValue('透明度与中文标题')
  const downloadEvent=page.waitForEvent('download');await page.getByRole('button',{name:'导出 JSON'}).click()
  const download=await downloadEvent,stream=await download.createReadStream();const chunks=[];for await(const chunk of stream!)chunks.push(chunk)
- const exported=JSON.parse(Buffer.concat(chunks).toString());expect(exported.theme.transparency).toBe(1);expect(exported.override.design).toBe('brutalist')
+ const exported=JSON.parse(Buffer.concat(chunks).toString());expect(exported.theme.transparency).toBe(1);expect(exported.override.design).toBe('carbon')
  await page.getByRole('button',{name:'重置',exact:true}).click()
  await page.getByRole('textbox',{name:'导入方案 JSON'}).fill(JSON.stringify(exported));await page.getByRole('button',{name:'应用导入配置'}).click()
  await expect(page.getByRole('combobox',{name:'标题字体'})).toHaveValue('wenkai')
@@ -55,18 +55,17 @@ test('languages change geometry and hierarchy with the same palette, and local o
  await page.goto('/#compose');const forms=[]
  const picker = page.getByRole('group',{name:'视觉语言'})
  await expect(picker.getByRole('button',{name:'静序 · 清晰工作台',exact:true})).toBeVisible()
- await expect(picker.getByRole('button',{name:'硬线 · 新粗犷',exact:true})).toHaveCount(0)
- await picker.getByRole('button',{name:'更多归档风格 (7)',exact:true}).click()
- for(const design of ['base','brutalist','industrial','glass','editorial','soft','kinetic','geist','carbon','spectrum','atelier','material','astryx']){
-  const labels:Record<string,string>={base:'静序 · 清晰工作台',brutalist:'硬线 · 新粗犷',industrial:'工造 · 工业仪器',glass:'流璃 · 液态玻璃',editorial:'书页 · 编辑排版',soft:'云塑 · 柔塑拟物',kinetic:'光域 · 数字光场',geist:'墨界 · Vercel 启发',carbon:'格构 · IBM 启发',spectrum:'声场 · Spotify 启发',atelier:'织光 · Stripe 启发',material:'彩阶 · Material 启发',astryx:'素构 · Astryx 启发'}
+ await expect(picker.getByRole('button',{name:/归档风格/})).toHaveCount(0)
+ for(const design of ['base','glass','geist','carbon','atelier','astryx']){
+  const labels:Record<string,string>={base:'静序 · 清晰工作台',glass:'流璃 · 液态玻璃',geist:'墨界 · Vercel 启发',carbon:'格构 · IBM 启发',atelier:'织光 · Stripe 启发',astryx:'素构 · Astryx 启发'}
   await page.getByRole('group',{name:'视觉语言'}).getByRole('button',{name:labels[design],exact:true}).click()
-  forms.push(await page.locator(preview).evaluate(e=>{const s=getComputedStyle(e),h=getComputedStyle(e.querySelector('.ui-surface h2')!);return [s.getPropertyValue('--ui-radius'),s.getPropertyValue('--ui-stroke'),h.fontSize,h.fontWeight].join('/')}))
+  forms.push(await page.locator(preview).evaluate(e=>{const s=getComputedStyle(e),h=getComputedStyle(e.querySelector('.ui-surface h2')!);return [s.getPropertyValue('--ui-radius'),s.getPropertyValue('--ui-panel-radius'),h.fontSize,h.fontWeight].join('/')}))
   await expect(page.getByRole('combobox',{name:'配色方案'})).toHaveValue('cobalt')
  }
- expect(new Set(forms).size).toBeGreaterThanOrEqual(7)
- await page.getByRole('group',{name:'视觉语言'}).getByRole('button',{name:'硬线 · 新粗犷',exact:true}).click();await page.getByRole('combobox',{name:'局部卡片造型'}).selectOption('base')
- await expect(page.locator('.sample-local-override .ui-panel-header')).toHaveCSS('border-bottom-width','1px')
- await expect(page.locator('.composer-preview .ui-surface')).toHaveCSS('border-top-width','2px')
+ expect(new Set(forms).size).toBeGreaterThanOrEqual(5)
+ await page.getByRole('group',{name:'视觉语言'}).getByRole('button',{name:'流璃 · 液态玻璃',exact:true}).click();await page.getByRole('combobox',{name:'局部卡片造型'}).selectOption('carbon')
+ await expect(page.locator('.sample-local-override .ui-panel')).toHaveCSS('border-top-left-radius','0px')
+ await expect(page.locator('.composer-preview .ui-layout-content .ui-surface')).toHaveCSS('border-top-left-radius','26px')
 })
 test('all typography choices load actual font resources',async({page})=>{
  await page.goto('/#compose')
@@ -79,7 +78,7 @@ test('all typography choices load actual font resources',async({page})=>{
 test('liquid transparency changes surfaces and portals, with refraction and accessible fallback',async({page})=>{
  const cdp=await page.context().newCDPSession(page)
  await cdp.send('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-transparency',value:'no-preference'}]})
- await page.goto('/#compose');await page.getByRole('combobox',{name:'整套方案',exact:true}).selectOption('preset:3')
+ await page.goto('/#compose');await page.getByRole('combobox',{name:'整套方案',exact:true}).selectOption('preset:1')
  await expect(page.locator('.ui-lens[data-refraction="true"]').first()).toBeAttached()
  const slider=page.getByRole('slider',{name:'玻璃透明度'});await slider.focus();await slider.press('End')
  await expect(page.locator('.ui-layout-content .ui-lens')).toHaveCSS('background-color','color(srgb 0 0 0 / 0)')

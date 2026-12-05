@@ -7,6 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.9.0] - 2026-12-05
+
+### Changed
+
+- **Visual Language Convergence (6 Tier-1 Production Languages)**: Permanently removed the 7 legacy/archived visual languages (`brutalist`, `industrial`, `editorial`, `soft`, `kinetic`, `spectrum`, `material`) across `@ai-design-system/tokens`, `@ai-design-system/styles/languages.css`, `@ai-design-system/ui/core/composition`, `scripts/ui.mjs`, and catalog pickers, leaving the 6 cohesive Tier-1 languages (`base`, `glass`, `geist`, `carbon`, `atelier`, `astryx`).
+- **Modular Catalog Navigation & Zero-Hole Grid Layout (`apps/catalog`)**:
+  - Split heavy page-level sections and business workbench suites out of `#overview`, `#forms`, and `#navigation` into two dedicated catalog routes under **区块与业务**: **页面区块与官网** (`#blocks`: `UiSettingsSection`, `UiPageHeader`, `UiCtaBand`, `UiSiteFooter`, `UiBentoGrid`) and **业务工作台套件** (`#workbench`: `UiStatCard`, `UiFilterBar`, `UiDateRangePicker`, `UiKeyValueEditor`, `UiBulkActionBar`, `UiChartCard`, `UiModelSelector`, `UiRateLimitBadge`, `UiRangeSlider`, `UiBottomNav`).
+  - Balanced all 2-column `.overview-grid` and `.demo-grid` routes (`#overview`, `#forms`, `#navigation`, `#overlays`, `#blocks`, `#workbench`) to eliminate single-card half-row empty holes.
+
+### Fixed
+
+- **Large Container Border-Radius Clipping Guard (`packages/styles/src/core-base.css`)**: Updated `.ui-table-scroll`, `.ui-menu`/`.ui-popover`/`.ui-popconfirm`/`.ui-tooltip`, `.ui-alert`, `.ui-tags`, `.ui-file-drop`, and `.ui-split-group` to clamp radii via `min(var(--ui-radius), 12px)` so pill-shaped control radii never clip multi-line tables or panels into ovals.
+
 ## [1.8.0] - 2026-12-05
 
 ### Added

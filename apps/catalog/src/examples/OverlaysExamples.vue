@@ -130,6 +130,7 @@ const popconfirmResult = ref("");
       </UiDrawer>
     </DemoCard>
     <DemoCard
+      class="settings-demo-card"
       title="从底部展开"
       names="UiDrawer / bottom"
       :code="`<UiDrawer side=&quot;bottom&quot; v-model:open=&quot;open&quot;\n  title=&quot;显示选项&quot; description=&quot;移动端短设置&quot;>…</UiDrawer>`"

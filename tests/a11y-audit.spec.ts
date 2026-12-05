@@ -38,7 +38,7 @@ async function inspectPageA11y(page: import("@playwright/test").Page): Promise<R
 
     const orphanedInputs: Array<{ tag: string; type: string; id: string }> = [];
     for (const el of Array.from(document.querySelectorAll("input, select, textarea"))) {
-      if (!isVisible(el) || el.getAttribute("type") === "hidden") continue;
+      if (!isVisible(el) || el.getAttribute("type") === "hidden" || el.closest("[aria-hidden='true']")) continue;
       if (el.getAttribute("aria-label") || el.getAttribute("aria-labelledby") || el.getAttribute("title")) {
         continue;
       }
@@ -111,8 +111,20 @@ test("automated a11y audit passes across overview, cases, and motion routes on d
   expect(wideLayout!.headingHeight).toBeLessThanOrEqual(56);
   expect(wideLayout!.topbarHeight).toBeLessThanOrEqual(54);
   expect(wideLayout!.avatarText).toBe("OHLAO");
+  await expect(
+    page.getByRole("group", { name: "视觉语言" }).getByRole("button", { name: /归档风格/ }),
+  ).toHaveCount(0);
 
-  for (const hash of ["/#overview", "/#cases", "/#motion"]) {
+  for (const hash of [
+    "/#overview",
+    "/#forms",
+    "/#navigation",
+    "/#overlays",
+    "/#blocks",
+    "/#workbench",
+    "/#cases",
+    "/#motion",
+  ]) {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto(hash, { waitUntil: "networkidle" });
     await page.locator("#main-content h1").first().waitFor({ state: "visible" });
@@ -122,6 +134,42 @@ test("automated a11y audit passes across overview, cases, and motion routes on d
     expect(desktopAudit.orphanedInputs, `${hash} orphaned inputs`).toEqual([]);
     expect(desktopAudit.namelessButtons, `${hash} nameless buttons`).toEqual([]);
     expect(desktopAudit.overflowX, `${hash} desktop overflow`).toBeLessThanOrEqual(1);
+
+    if (["/#overview", "/#forms", "/#navigation", "/#overlays"].includes(hash)) {
+      const halfRowGaps = await page.evaluate(() => {
+        const gaps: string[] = [];
+        for (const grid of Array.from(document.querySelectorAll(".overview-grid, .demo-grid"))) {
+          const gridRect = grid.getBoundingClientRect();
+          const kids = Array.from(grid.children).filter(
+            (el) => !el.classList.contains("ui-sr-only") && getComputedStyle(el).display !== "none",
+          );
+          const rows: HTMLElement[][] = [];
+          for (const kid of kids) {
+            const rect = kid.getBoundingClientRect();
+            const row = rows.find((r) => Math.abs(r[0].getBoundingClientRect().top - rect.top) < 8);
+            if (row) row.push(kid as HTMLElement);
+            else rows.push([kid as HTMLElement]);
+          }
+          for (const row of rows) {
+            if (row.length === 1 && row[0].getBoundingClientRect().width < gridRect.width * 0.6) {
+              gaps.push(row[0].textContent?.slice(0, 30) || row[0].className);
+            }
+          }
+        }
+        return gaps;
+      });
+      expect(halfRowGaps, `${hash} half-row grid holes`).toEqual([]);
+    }
+
+    if (hash === "/#forms") {
+      const maxTableRadius = await page.evaluate(() => {
+        const radii = Array.from(document.querySelectorAll(".ui-table-scroll")).map((el) =>
+          parseFloat(getComputedStyle(el).borderTopLeftRadius || "0"),
+        );
+        return radii.length ? Math.max(...radii) : 0;
+      });
+      expect(maxTableRadius).toBeLessThanOrEqual(14);
+    }
 
     await page.setViewportSize({ width: 390, height: 844 });
     const mobileAudit = await inspectPageA11y(page);

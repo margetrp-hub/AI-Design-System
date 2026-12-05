@@ -17,7 +17,6 @@ import {
 } from "@ai-design-system/ui";
 import { Plus } from "@lucide/vue";
 import DemoCard from "../DemoCard.vue";
-import SettingsExamples from "../SettingsExamples.vue";
 import ChoiceExamples from "../ChoiceExamples.vue";
 import {
   demoName,
@@ -104,14 +103,6 @@ const plans = [{ value: "personal", label: "个人", description: "独立创作"
       </div>
     </DemoCard>
     <DemoCard
-      class="settings-demo-card"
-      title="分组设置：对齐、去框、留白"
-      names="UiSettingsSection"
-      code='<UiSettingsSection title="阅读" description="常用阅读偏好"><UiSelect v-model="font" label="字体" :options="fonts" /><UiSwitch v-model="sync" label="同步标注" /></UiSettingsSection>'
-    >
-      <SettingsExamples />
-    </DemoCard>
-    <DemoCard
       title="输入与表单"
       names="UiInput · UiTextarea · UiField"
       :code="`<UiInput v-model=&quot;name&quot; label=&quot;名称&quot; :error=&quot;error&quot; />\n<UiTextarea v-model=&quot;description&quot; label=&quot;说明&quot; />\n<UiField label=&quot;日期&quot; v-slot=&quot;field&quot;>\n  <input :id=&quot;field.id&quot; type=&quot;date&quot; class=&quot;ui-input&quot; />\n</UiField>`"
@@ -147,6 +138,46 @@ const plans = [{ value: "personal", label: "个人", description: "独立创作"
       </form>
     </DemoCard>
     <DemoCard
+      title="勾选与偏好"
+      names="UiCheckbox · UiSwitch"
+      :code="`<UiCheckbox v-model=&quot;checked&quot; label=&quot;共享组件&quot; />\n<UiSwitch v-model=&quot;enabled&quot; label=&quot;活动提醒&quot; />`"
+    >
+      <div class="form-stack">
+        <UiCheckbox v-model="agreed" label="允许团队成员复用组件" />
+        <UiCheckbox model-value="indeterminate" label="部分成员已选择" />
+        <UiCheckbox :model-value="false" label="由管理员管理" disabled />
+        <UiSeparator />
+        <UiSwitch v-model="demoEnabled" label="接收活动提醒" />
+        <span class="muted small">
+          当前：{{ demoEnabled ? "开启" : "关闭" }} ·
+          {{ agreed ? "已勾选" : "未勾选" }}
+        </span>
+      </div>
+    </DemoCard>
+    <DemoCard
+      title="明确选择一个值"
+      names="UiRadioGroup · UiSelect"
+      :code="`<UiRadioGroup v-model=&quot;type&quot; label=&quot;空间类型&quot; :options=&quot;options&quot; />\n<UiSelect v-model=&quot;scope&quot; label=&quot;访问范围&quot; :options=&quot;scopes&quot; />`"
+    >
+      <div class="form-stack">
+        <UiRadioGroup
+          v-model="demoChoice"
+          label="空间类型"
+          :options="demoOptions"
+        />
+        <UiSeparator />
+        <UiSelect
+          v-model="demoScope"
+          label="访问范围"
+          :options="[
+            { value: 'private', label: '仅成员' },
+            { value: 'public', label: '公开可见' },
+          ]"
+        />
+      </div>
+    </DemoCard>
+    <DemoCard
+      class="settings-demo-card"
       title="动作与轻重"
       names="UiButton · UiCopyButton"
       :code="`<UiButton variant=&quot;primary&quot; :loading=&quot;saving&quot;>保存</UiButton>\n<UiCopyButton :text=&quot;value&quot; />`"
@@ -210,45 +241,6 @@ const plans = [{ value: "personal", label: "个人", description: "独立创作"
         <span v-if="actionFeedback" class="small muted" role="status">
           {{ actionFeedback }}
         </span>
-      </div>
-    </DemoCard>
-    <DemoCard
-      title="勾选与偏好"
-      names="UiCheckbox · UiSwitch"
-      :code="`<UiCheckbox v-model=&quot;checked&quot; label=&quot;共享组件&quot; />\n<UiSwitch v-model=&quot;enabled&quot; label=&quot;活动提醒&quot; />`"
-    >
-      <div class="form-stack">
-        <UiCheckbox v-model="agreed" label="允许团队成员复用组件" />
-        <UiCheckbox model-value="indeterminate" label="部分成员已选择" />
-        <UiCheckbox :model-value="false" label="由管理员管理" disabled />
-        <UiSeparator />
-        <UiSwitch v-model="demoEnabled" label="接收活动提醒" />
-        <span class="muted small">
-          当前：{{ demoEnabled ? "开启" : "关闭" }} ·
-          {{ agreed ? "已勾选" : "未勾选" }}
-        </span>
-      </div>
-    </DemoCard>
-    <DemoCard
-      title="明确选择一个值"
-      names="UiRadioGroup · UiSelect"
-      :code="`<UiRadioGroup v-model=&quot;type&quot; label=&quot;空间类型&quot; :options=&quot;options&quot; />\n<UiSelect v-model=&quot;scope&quot; label=&quot;访问范围&quot; :options=&quot;scopes&quot; />`"
-    >
-      <div class="form-stack">
-        <UiRadioGroup
-          v-model="demoChoice"
-          label="空间类型"
-          :options="demoOptions"
-        />
-        <UiSeparator />
-        <UiSelect
-          v-model="demoScope"
-          label="访问范围"
-          :options="[
-            { value: 'private', label: '仅成员' },
-            { value: 'public', label: '公开可见' },
-          ]"
-        />
       </div>
     </DemoCard>
   </div>

@@ -13,6 +13,7 @@ import {
   useToast,
 } from "@ai-design-system/ui";
 import DemoCard from "../DemoCard.vue";
+import { catalogCounts } from "../catalog-meta";
 import { demoSelectedRows } from "./demo-state";
 
 const toast = useToast();
@@ -186,7 +187,7 @@ const columns = [
             {
               id: 'cross-framework',
               eyebrow: 'PARITY',
-              title: 'Vue 222 + React 205 齐平',
+              title: `Vue ${catalogCounts.vue} + React ${catalogCounts.react} 齐平`,
               summary: '共享同一套 CSS 分层、WebGL2 光学渲染器与语义 Token。',
               actionLabel: '选择此卡片',
             },

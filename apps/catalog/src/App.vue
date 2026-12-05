@@ -54,6 +54,8 @@ import {
   Bot,
   MessageSquare,
   Terminal,
+  LayoutPanelTop,
+  Briefcase,
 } from "@lucide/vue";
 const ComponentExamples = defineAsyncComponent(
   () => import("./ComponentExamples.vue"),
@@ -306,6 +308,8 @@ const icons = {
   studio: Bot,
   ai: MessageSquare,
   logs: Terminal,
+  blocks: LayoutPanelTop,
+  workbench: Briefcase,
 };
 const groupColors: Record<string, string> = {
   forms: "blue",
@@ -313,6 +317,8 @@ const groupColors: Record<string, string> = {
   overlays: "teal",
   feedback: "amber",
   data: "rose",
+  blocks: "teal",
+  workbench: "amber",
   themes: "lime",
 };
 const currentGroup = computed(() => groups.find((g) => g.id === view.value)!);

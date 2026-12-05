@@ -194,7 +194,7 @@ export const designCases: readonly DesignCaseDefinition[] = [
       "UiBadge",
     ],
     theme: {
-      design: "kinetic",
+      design: "geist",
       palette: "powder-blue",
       mode: "dark",
     },
@@ -222,7 +222,7 @@ export const designCases: readonly DesignCaseDefinition[] = [
       "UiBadge",
     ],
     theme: {
-      design: "editorial",
+      design: "atelier",
       palette: "black-gold",
       headingFont: "noto-serif",
       mode: "light",

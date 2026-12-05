@@ -1,5 +1,12 @@
 # Verification
 
+## Release · 1.9.0 · Tier-1 Language Convergence, Radius Clipping Guard & Modular Catalog Routes · 2026-12-05
+
+- **6 Tier-1 Production Visual Languages Only**: Removed the 7 legacy/archived visual languages (`brutalist`, `industrial`, `editorial`, `soft`, `kinetic`, `spectrum`, `material`) from `@ai-design-system/tokens`, `@ai-design-system/styles/languages.css`, `@ai-design-system/ui/core/composition`, `scripts/ui.mjs`, and catalog pickers.
+- **Container Border-Radius Clipping Fix**: Clamped large container radii (`.ui-table-scroll`, `.ui-menu`/`.ui-popover`, `.ui-alert`, `.ui-tags`, `.ui-file-drop`, `.ui-split-group`) via `min(var(--ui-radius), 12px)` in `packages/styles/src/core-base.css`.
+- **Modular Catalog IA & Zero-Hole 2-Column Grids**: Added `blocks` (`页面区块与官网`) and `workbench` (`业务工作台套件`) catalog routes, trimmed `#overview` / `#forms` / `#navigation` back to crisp domain boundaries, and eliminated single-card half-row grid gaps across overview/forms/navigation/overlays.
+- **Verification Gate**: Verified via `node scripts/bump-version.mjs --check --include-lockfile`, `BASE_PATH=/AI-Design-System/ npm run check`, `npm run ui -- doctor` (`1.9.0`, `433` exports, 9/9 budgets `ok`), `npm run ui -- audit` (`clean`), `npm run pack:all && npm run check:packages` (`verified`), and full Playwright regression + `1680×950` screenshots.
+
 ## Release · 1.8.0 · High-Density Workbench, KitesMotion Micro-Interactions, Modern Web Guidance & A11y Audit · 2026-12-05
 
 - **KitesMotion UI Moments & `UiAvatar` Brand Polish (+6 exports -> 225 Vue + 208 React = 433 total)**:
