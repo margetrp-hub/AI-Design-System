@@ -33,7 +33,7 @@ npm run dev
 
 Requires Node.js 22.12+. Visit `http://127.0.0.1:4318`. Built with Vite, TypeScript, Vue and scoped CSS. No Tailwind requirement. Vue uses Reka UI primitives; React has its own typed interfaces and shares the visual foundations.
 
-Build tarballs into `dist/packs/` with `npm run pack:ui`, `npm run pack:react`, or `npm run pack:all`. Install the generated tokens, styles, effects, stream and framework `1.11.0` tarballs together (or use `npm run ui -- sync`), and import only the subpath/CSS layers you need (fonts are installed separately by the host on demand). Packages are not yet on the npm registry. [Integration](docs/integration.md) · [Releases](https://github.com/margetrp-hub/AI-Design-System/releases).
+Build tarballs into `dist/packs/` with `npm run pack:ui`, `npm run pack:react`, or `npm run pack:all`. Install the generated tokens, styles, effects, stream and framework `1.11.1` tarballs together (or use `npm run ui -- sync`), and import only the subpath/CSS layers you need (fonts are installed separately by the host on demand). Packages are not yet on the npm registry. [Integration](docs/integration.md) · [Releases](https://github.com/margetrp-hub/AI-Design-System/releases).
 
 ![Visual language composer](docs/screenshots/composer.png)
 

@@ -53,7 +53,7 @@ components:
 
 # OHLao Craft UI · 设计契约
 
-版本：1.11.0，2026-12-05。设计值以 [tokens.json](packages/tokens/tokens.json) 为唯一事实源（自动同步生成符合 W3C DTCG 规范的 [dtcg.tokens.json](packages/tokens/dtcg.tokens.json) 与 `tokens.css`）；组件接口以 [components.md](docs/components.md) 与 [registry/manifest.json](registry/manifest.json)（**433 导出：225 Vue + 208 React**）为准。支持自由组合的完整视觉语言，颜色变化或几个圆角参数不等于新风格。核心样式通过 `packages/styles/src/` 模块构建为 `core / languages / languages/<tier1>.css / effects / ai / studio`，内置 `native-controls.css`（原生 `<select>`/滑块/日期/自动填充/选区/折叠统一样式）与 `scrollbars.css`（上下左右滑动条与静止自动隐身，兼容 Tailwind v4 unlayered `@property`）；字体包由宿主按需单独安装，8 套零重复旗舰母版归属工坊演示，并由 `npm run ui -- audit` 反 AI Slop 审美门禁与 `npm run ui -- doctor` 核心体积预算门禁守护。实际支持平台及验证见 [verification.md](docs/verification.md)。
+版本：1.11.1，2026-12-05。设计值以 [tokens.json](packages/tokens/tokens.json) 为唯一事实源（自动同步生成符合 W3C DTCG 规范的 [dtcg.tokens.json](packages/tokens/dtcg.tokens.json) 与 `tokens.css`）；组件接口以 [components.md](docs/components.md) 与 [registry/manifest.json](registry/manifest.json)（**433 导出：225 Vue + 208 React**）为准。支持自由组合的完整视觉语言，颜色变化或几个圆角参数不等于新风格。核心样式通过 `packages/styles/src/` 模块构建为 `core / languages / languages/<tier1>.css / effects / ai / studio`，内置 `native-controls.css`（原生 `<select>`/滑块/日期/自动填充/选区/折叠统一样式）与 `scrollbars.css`（上下左右滑动条与静止自动隐身，兼容 Tailwind v4 unlayered `@property`）；字体包由宿主按需单独安装，8 套零重复旗舰母版归属工坊演示，并由 `npm run ui -- audit` 反 AI Slop 审美门禁与 `npm run ui -- doctor` 核心体积预算门禁守护。实际支持平台及验证见 [verification.md](docs/verification.md)。
 
 ## 完整视觉语言与独立搭配
 

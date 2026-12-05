@@ -218,22 +218,24 @@ onMounted(() => {
 </script>
 <template>
   <section class="design-composer" aria-label="设计组合器">
-    <div class="composer-actions">
-      <UiSelect
-        v-model="selected"
-        label="整套方案"
-        :options="[{ value: '', label: '选择一个起点' }, ...choices]"
-        @update:model-value="choose"
-      />
-      <div class="ui-actions">
-        <UiButton @click="focused = !focused">{{
-          focused ? "显示搭配选项" : "展开预览"
-        }}</UiButton><UiButton @click="emit('apply', { ...draft.theme })"
-          >应用到全部组件</UiButton
-        >
+    <div class="composer-top-bar">
+      <div class="composer-actions">
+        <UiSelect
+          v-model="selected"
+          label="整套方案"
+          :options="[{ value: '', label: '选择一个起点' }, ...choices]"
+          @update:model-value="choose"
+        />
+        <div class="ui-actions">
+          <UiButton size="sm" @click="focused = !focused">{{
+            focused ? "显示搭配选项" : "展开预览"
+          }}</UiButton><UiButton size="sm" variant="primary" @click="emit('apply', { ...draft.theme })"
+            >应用到全部组件</UiButton
+          >
+        </div>
       </div>
+      <LanguagePicker v-model="language" @studio="emit('studio')" />
     </div>
-    <LanguagePicker v-model="language" @studio="emit('studio')" />
     <div class="composer-grid" :data-focused="focused || undefined">
       <div v-show="!focused" class="composer-controls">
         <div class="composer-control-heading">
@@ -338,10 +340,12 @@ onMounted(() => {
       </div>
       <div class="composer-preview-column">
         <div class="composer-scenario">
-          <strong>{{
-            options("layout").find((o) => o.value === draft.layout)?.label
-          }}</strong><span>{{ guide.use }}</span
-          ><a :href="guide.url" target="_blank" rel="noreferrer">布局依据 ↗</a>
+          <div class="composer-scenario-meta">
+            <strong>{{
+              options("layout").find((o) => o.value === draft.layout)?.label
+            }}</strong><span>{{ guide.use }}</span>
+          </div>
+          <a :href="guide.url" target="_blank" rel="noreferrer">布局依据 ↗</a>
         </div>
         <UiTheme
           v-bind="draft.theme"

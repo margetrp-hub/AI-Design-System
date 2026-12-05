@@ -230,7 +230,7 @@ onUnmounted(() => window.removeEventListener("hashchange", readRoute));
     </header>
     <div class="case-library-toolbar">
       <label class="case-search"
-        ><Search :size="17" aria-hidden="true" /><span class="ui-sr-only"
+        ><Search :size="15" aria-hidden="true" /><span class="ui-sr-only"
           >搜索案例</span
         ><input
           v-model="query"
@@ -238,14 +238,6 @@ onUnmounted(() => window.removeEventListener("hashchange", readRoute));
           placeholder="搜索场景、品牌、交互或组件"
           aria-label="搜索案例"
       /></label>
-      <span class="case-result-count" role="status">{{
-        filtered
-          ? `找到 ${results.length} 个案例`
-          : `${designCases.length} 个可交互页面`
-      }}</span>
-      <button v-if="filtered" class="case-clear" @click="reset">
-        <X :size="14" />清除筛选
-      </button>
       <div class="case-categories" role="group" aria-label="案例类型">
         <button
           v-for="category in categories"
@@ -261,6 +253,14 @@ onUnmounted(() => window.removeEventListener("hashchange", readRoute));
           }}</span>
         </button>
       </div>
+      <span class="case-result-count" role="status">{{
+        filtered
+          ? `找到 ${results.length} 个案例`
+          : `${designCases.length} 个可交互页面`
+      }}</span>
+      <button v-if="filtered" class="case-clear" @click="reset">
+        <X :size="14" />清除筛选
+      </button>
     </div>
     <div class="case-library-grid">
       <article v-for="item in results" :key="item.id">

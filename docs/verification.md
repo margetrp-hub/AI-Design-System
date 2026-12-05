@@ -1,5 +1,11 @@
 # Verification
 
+## Release · 1.11.1 · Top Header & Toolbar Whitespace Elimination · 2026-12-05
+
+- **Header & Toolbar Compression Across Remaining Views (`apps/catalog`)**:
+  - Compressed `#cases` gallery heading (`18px` inline baseline) and single-row `.case-library-toolbar` (`width: auto` categories), flattened `#compose` top preset/language controls (`.composer-top-bar`) and scenario strip (`.composer-scenario`), and replaced `#studio` / `#logs` / `#assets` tall hero intros and split toolbars with compact single-row `.catalog-subbar` headers.
+  - Verified with `BASE_PATH=/AI-Design-System/ npm run check`, `npm run ui -- doctor`, `npm run ui -- audit`, Playwright regression (`a11y-audit`, `catalog-journeys`, `composition`, `assets-stream`), and desktop screenshot QA across `#cases`, `#compose`, `#studio`, `#logs`, and `#assets`.
+
 ## Release · 1.11.0 · Long Page Splitting, API Table Drawer & Section Sub-Tabs · 2026-12-05
 
 - **Long Page Splitting (`apps/catalog`)**:

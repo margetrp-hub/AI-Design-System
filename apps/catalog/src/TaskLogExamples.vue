@@ -37,11 +37,10 @@ onBeforeUnmount(() => { session.destroy(); demo.destroy(); });
 </script>
 <template>
   <div class="asset-stack">
-    <div class="task-demo-intro">
-      <div>
-        <span class="asset-kicker">LIVE TASK / TERMINAL</span>
-        <h2>每一步，都看得见。</h2>
-        <p>同一条任务流，两种熟悉的终端。滚动停在你正在阅读的位置。</p>
+    <div class="catalog-subbar">
+      <div class="catalog-subbar-meta">
+        <h2 class="catalog-subbar-title">每一步，都看得见。</h2>
+        <span class="catalog-subbar-desc">同一条任务流，macOS 与 Windows 双终端外观，滚动停在你正在阅读的位置。</span>
       </div>
       <UiBadge tone="info">SSE 设计实例 · 浏览器模拟</UiBadge>
     </div>
@@ -110,19 +109,6 @@ onBeforeUnmount(() => { session.destroy(); demo.destroy(); });
   </div>
 </template>
 <style scoped>
-.task-demo-intro {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-  flex-wrap: wrap;
-}
-.task-demo-intro h2 {
-  font: 500 clamp(26px, 3vw, 38px)/1.3 var(--ui-font-heading);
-  letter-spacing: -0.04em;
-  margin: 12px 0;
-}
-.task-demo-intro p,
 .task-demo-notes p {
   font-size: 12px;
   color: var(--ui-muted);

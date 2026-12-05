@@ -1,6 +1,6 @@
 .asset-stack {
   display: grid;
-  gap: 24px;
+  gap: 14px;
   min-width: 0;
 }
 .asset-scene-picker {
@@ -141,12 +141,22 @@
 }
 .asset-toolbar {
   display: flex;
-  gap: 18px;
-  align-items: end;
+  gap: 8px 14px;
+  align-items: center;
   flex-wrap: wrap;
 }
 .asset-toolbar > .ui-field {
-  min-width: 240px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.asset-toolbar > .ui-field label {
+  white-space: nowrap;
+}
+.asset-toolbar > .ui-field select {
+  width: auto;
+  min-width: 150px;
 }
 .asset-source-note {
   font-size: 12px;

@@ -45,16 +45,15 @@ const code = `import { UiStudioScene, UiStudioAvatar } from '@ai-design-system/u
 </script>
 <template>
   <div class="asset-stack">
-    <div class="studio-intro">
-      <div>
-        <span class="asset-kicker">A SMALL PLACE FOR BIG IDEAS</span>
-        <h2>栖间 <span>Studio</span></h2>
-        <p>
-          给<UiWordSwitch
+    <div class="catalog-subbar">
+      <div class="catalog-subbar-meta">
+        <h2 class="catalog-subbar-title">栖间 Studio</h2>
+        <span class="catalog-subbar-desc"
+          >给<UiWordSwitch
             :words="['灵感', '专注', '好奇心']"
             :paused="paused"
-          />留一个位置。
-        </p>
+          />留一个位置。</span
+        >
       </div>
       <UiButton size="sm" @click="paused = !paused">{{
         paused ? "播放文字" : "暂停文字"
@@ -120,27 +119,6 @@ const code = `import { UiStudioScene, UiStudioAvatar } from '@ai-design-system/u
   </div>
 </template>
 <style scoped>
-.studio-intro {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 18px;
-  flex-wrap: wrap;
-  padding: 12px 0 20px;
-}
-.studio-intro h2 {
-  font: 500 clamp(38px, 4vw, 54px)/1.1 var(--ui-font-heading);
-  letter-spacing: -0.05em;
-  margin: 14px 0;
-}
-.studio-intro h2 span {
-  font-weight: 350;
-  color: var(--ui-muted);
-}
-.studio-intro p {
-  font-size: 16px;
-  color: var(--ui-muted);
-}
 .studio-wordmark {
   display: flex;
   align-items: center;

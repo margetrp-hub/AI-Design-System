@@ -104,52 +104,58 @@ const dockCode = '<UiCommandDock v-model="view" :items="items" />';
 </script>
 <template>
   <div class="asset-stack">
-    <div class="asset-scene-picker" role="group" aria-label="选择场景资产">
-      <UiButton
-        :aria-pressed="scene === 'admin'"
-        :variant="scene === 'admin' ? 'primary' : 'secondary'"
-        @click="scene = 'admin'"
-        >管理员登录</UiButton
-      >
-      <UiButton
-        :aria-pressed="scene === 'field'"
-        :variant="scene === 'field' ? 'primary' : 'secondary'"
-        @click="scene = 'field'"
-        >企业首页粒子</UiButton
-      >
-      <UiButton
-        :aria-pressed="scene === 'split'"
-        :variant="scene === 'split' ? 'primary' : 'secondary'"
-        @click="scene = 'split'"
-        >左右分屏登录</UiButton
-      >
-    </div>
-    <div class="asset-toolbar">
-      <UiSelect
-        v-if="scene === 'split'"
-        v-model="backdrop"
-        label="背景资产"
-        :options="[
-          { value: 'rays', label: '穿云 · 光束' },
-          { value: 'particles', label: '星尘 · 发光粒子' },
-          { value: 'fluid', label: '流光 · 流体着色器' },
-          { value: 'fluted-glass', label: '棱纹 · 光学玻璃折射' },
-          { value: 'nebula', label: '星雾 · 旧登录光晕' },
-        ]"
-      /><UiSwitch v-model="paused" label="暂停环境动态" /><UiButton
-        @click="retryKey++"
-        >重新加载动效</UiButton
-      ><span class="asset-source-note">{{
-        effectState === "fallback"
-          ? "当前使用静态背景，可重新加载"
-          : effectState === "paused"
-            ? "动态已暂停"
-            : scene === "admin"
-              ? "深网 · 四面透视与往返扫描"
-              : scene === "field"
-                ? "星序 · OHLAOO 原首页五形态粒子"
-                : "移动指针，或聚焦输入框"
-      }}</span>
+    <div class="catalog-subbar">
+      <div class="asset-scene-picker" role="group" aria-label="选择场景资产">
+        <UiButton
+          size="sm"
+          :aria-pressed="scene === 'admin'"
+          :variant="scene === 'admin' ? 'primary' : 'secondary'"
+          @click="scene = 'admin'"
+          >管理员登录</UiButton
+        >
+        <UiButton
+          size="sm"
+          :aria-pressed="scene === 'field'"
+          :variant="scene === 'field' ? 'primary' : 'secondary'"
+          @click="scene = 'field'"
+          >企业首页粒子</UiButton
+        >
+        <UiButton
+          size="sm"
+          :aria-pressed="scene === 'split'"
+          :variant="scene === 'split' ? 'primary' : 'secondary'"
+          @click="scene = 'split'"
+          >左右分屏登录</UiButton
+        >
+      </div>
+      <div class="asset-toolbar">
+        <UiSelect
+          v-if="scene === 'split'"
+          v-model="backdrop"
+          label="背景资产"
+          :options="[
+            { value: 'rays', label: '穿云 · 光束' },
+            { value: 'particles', label: '星尘 · 发光粒子' },
+            { value: 'fluid', label: '流光 · 流体着色器' },
+            { value: 'fluted-glass', label: '棱纹 · 光学玻璃折射' },
+            { value: 'nebula', label: '星雾 · 旧登录光晕' },
+          ]"
+        /><UiSwitch v-model="paused" label="暂停环境动态" /><UiButton
+          size="sm"
+          @click="retryKey++"
+          >重新加载动效</UiButton
+        ><span class="asset-source-note">{{
+          effectState === "fallback"
+            ? "当前使用静态背景，可重新加载"
+            : effectState === "paused"
+              ? "动态已暂停"
+              : scene === "admin"
+                ? "深网 · 四面透视与往返扫描"
+                : scene === "field"
+                  ? "星序 · OHLAOO 原首页五形态粒子"
+                  : "移动指针，或聚焦输入框"
+        }}</span>
+      </div>
     </div>
     <UiAuthLayout
       v-if="scene === 'admin'"

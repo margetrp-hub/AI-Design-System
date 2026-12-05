@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.11.1] - 2026-12-05
+
+### Changed
+
+- **Eliminated Top Header & Toolbar Whitespace Across Remaining Views (`apps/catalog`)**:
+  - `#cases`: Compressed `.case-gallery-heading` to `18px` inline baseline title matching `.page-heading`, merged search input, 5 category buttons, result count, and clear action onto a single compact `.case-library-toolbar` row (`width: auto` categories), and tightened grid gap from `28px` to `16px`.
+  - `#compose`: Wrapped preset selector, `LanguagePicker`, and preview actions inside a compact `.composer-top-bar` surface with inline preset controls, and flattened `.composer-scenario` into a single horizontal strip.
+  - `#studio` / `#logs` / `#assets`: Replaced oversized `.studio-intro` (`54px`) and `.task-demo-intro` (`38px`) hero headers and split `.asset-scene-picker` / `.asset-toolbar` controls with compact single-row `.catalog-subbar` strips, and tightened `.asset-stack` gap from `24px` to `14px`.
+
 ## [1.11.0] - 2026-12-05
 
 ### Changed
