@@ -7,6 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.10.0] - 2026-12-05
+
+### Added
+
+- **Unified Native Browser Controls & Pseudo-Elements Layer (`packages/styles/src/native-controls.css`)**:
+  - **P0 (`color-scheme`, `autofill`, `<select>`, `search`)**: Declared `color-scheme: light` / `color-scheme: dark` directly on `.ui-theme`; took over `:-webkit-autofill` background and text fill with `--ui-surface` / `--ui-text` (plus `--task-bg` inside `.ui-task-log`); hid Chromium's default blue `::-webkit-search-cancel-button` across all search inputs; added cross-browser `<select>` styling with dark/light theme-aware chevron fallback (`appearance: none`) and progressive Chromium `appearance: base-select` (`::picker-icon`, `::picker(select)`, `::checkmark`, and option states).
+  - **P1 (`range`, `date`/`time`, `number`, `textarea` resizer, `<details>`)**: Unified native `<input type="range">` tracks and thumbs (excluding bespoke `.ui-ap-range-input` and `.ui-elastic-slider-input`), styled `::-webkit-calendar-picker-indicator` and `::-webkit-resizer` for both light and dark modes, hid native `input[type="number"]` spinner buttons, and replaced default `<details> > summary` black disclosure triangles with a rotatable SVG-mask chevron (excluding `.ui-thinking-block`).
+  - **P2 (`::selection`, `caret-color`, bare `checkbox`/`radio`)**: Styled global `::selection` and `caret-color` with `--ui-accent`, and aligned bare native `checkbox`/`radio` controls (excluding `.ui-checkbox`, `.ui-radio`, `[role="switch"]`, and `[aria-hidden="true"]` sync inputs) with `--ui-accent` and `--ui-on-accent`, plus `prefers-reduced-motion` and `forced-colors: active` fallbacks.
+
+### Fixed
+
+- **Background Shorthand Conflict Prevention (`core-base.css`, `languages.css`, `ai-base.css`)**: Switched `.ui-input`/`.ui-select` and `.ui-task-toolbar select` fills from `background` shorthand to `background-color` so language skins do not wipe `<select>` fallback arrow backgrounds, and added `carbon` select end-padding protection.
+
 ## [1.9.1] - 2026-12-05
 
 ### Fixed

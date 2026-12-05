@@ -132,7 +132,7 @@
   border: 1px solid var(--ui-input-border);
   border-radius: var(--ui-radius);
   color: var(--ui-text);
-  background: var(--ui-surface);
+  background-color: var(--ui-surface);
   line-height: 1.4;
 }
 select.ui-select {

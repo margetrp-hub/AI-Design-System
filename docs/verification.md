@@ -1,5 +1,11 @@
 # Verification
 
+## Release · 1.10.0 · Native Browser Controls & Pseudo-Elements Unification · 2026-12-05
+
+- **Full P0/P1/P2 Native Controls Unification (`packages/styles/src/native-controls.css`, `core-base.css`, `languages.css`, `ai-base.css`)**:
+  - Unified `.ui-theme` `color-scheme` (`light`/`dark`), `:-webkit-autofill` takeover, `::-webkit-search-cancel-button` removal, cross-browser `<select>` chevrons with progressive Chromium `appearance: base-select` (`::picker(select)` / `::picker-icon` / `::checkmark`), `<input type="range">` tracks/thumbs (excluding `.ui-ap-range-input` & `.ui-elastic-slider-input`), `::-webkit-calendar-picker-indicator`, `input[type="number"]` spinner removal, `::-webkit-resizer`, rotatable `<details> > summary` chevrons (excluding `.ui-thinking-block`), `::selection`/`caret-color`, and bare native `checkbox`/`radio` controls (excluding `.ui-checkbox`, `.ui-radio`, `[role="switch"]`, and `[aria-hidden="true"]`).
+  - Converted `background` shorthands on `.ui-input`/`.ui-select` and `.ui-task-toolbar select` to `background-color` so language rules preserve `<select>` chevron icons, and verified in desktop Chromium light/dark screenshots (`select`, `range`, `date`, `checkbox`, `details`).
+
 ## Release · 1.9.1 · Root Scrollbar Arrow-Free & Idle Auto-Hide Fix · 2026-12-05
 
 - **Root & Sidebar Scrollbar Polish (`packages/styles/src/scrollbars.css`, `apps/catalog/src/App.vue`, `library.css`)**:

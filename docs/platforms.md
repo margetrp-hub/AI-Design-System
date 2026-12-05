@@ -5,11 +5,11 @@
 | 层级 | 唯一维护位置 | 当前状态 |
 | --- | --- | --- |
 | 设计值 | `packages/tokens/tokens.json` | 6 套主力视觉语言、9 套指定配色及默认配色、字体栈/动效、深浅色和密度；自动生成 CSS / JS 与符合 W3C DTCG 规范的 `dtcg.tokens.json` |
-| Web 基础控件 | `packages/ui` | `1.9.1`：Vue / 原生控件 / Reka，**225** 个生产组件（不含工坊案例），按 `core / ai / effects / studio` 分层导出 |
-| Web 共用 CSS | `packages/styles` | `1.9.1`：Vue/React 共用，模块化源文件 `src/` 构建生成 `core / languages / languages/<tier1>.css / effects / ai / studio`（含桌面无边框拖拽、移动端安全区、GPU 扫光骨架、分层微动效及双向/静止自动隐藏滑条） |
-| React 控件 | `packages/react` | `1.9.1`：**208** 个组件（仅保留 `@radix-ui/react-slot` 单一外部运行时依赖），全面覆盖 10 大通用产品域、WebGL2 光学与着色器原语、顶栏微交互与桌面/移动端跨端能力；Next.js SSR 尚未运行 |
-| 桌面端（Desktop） | WebView2 / Electron / Tauri | `1.9.1`：**已支持**，提供 `.ui-window-drag` / `.ui-window-no-drag`、顶栏 `windowDrag`、静止自动隐藏滑条、零闪屏主题切换与无边框兼容，并在 `ohlao-ops` 桌面壳落地；窗口 IPC 仍归宿主 |
-| 移动端（Mobile H5） | 响应式 Web / H5 壳 | `1.9.1`：**已支持**，提供 `.ui-viewport-dvh` (`100dvh`)、`.ui-safe-top/bottom/x` 安全区、`44px` 粗指针触控热区、`UiMobileSheet`、`UiBottomNav` 与无悬停单列主卡置顶 `UiFocusCards` |
+| Web 基础控件 | `packages/ui` | `1.10.0`：Vue / 原生控件 / Reka，**225** 个生产组件（不含工坊案例），按 `core / ai / effects / studio` 分层导出 |
+| Web 共用 CSS | `packages/styles` | `1.10.0`：Vue/React 共用，模块化源文件 `src/` 构建生成 `core / languages / languages/<tier1>.css / effects / ai / studio`（含原生控件与伪元素统一层 `native-controls.css`、桌面无边框拖拽、移动端安全区、GPU 扫光骨架、分层微动效及双向/静止自动隐藏滑条） |
+| React 控件 | `packages/react` | `1.10.0`：**208** 个组件（仅保留 `@radix-ui/react-slot` 单一外部运行时依赖），全面覆盖 10 大通用产品域、WebGL2 光学与着色器原语、顶栏微交互与桌面/移动端跨端能力；Next.js SSR 尚未运行 |
+| 桌面端（Desktop） | WebView2 / Electron / Tauri | `1.10.0`：**已支持**，提供 `.ui-window-drag` / `.ui-window-no-drag`、顶栏 `windowDrag`、静止自动隐藏滑条、零闪屏主题切换与无边框兼容，并在 `ohlao-ops` 桌面壳落地；窗口 IPC 仍归宿主 |
+| 移动端（Mobile H5） | 响应式 Web / H5 壳 | `1.10.0`：**已支持**，提供 `.ui-viewport-dvh` (`100dvh`)、`.ui-safe-top/bottom/x` 安全区、`44px` 粗指针触控热区、`UiMobileSheet`、`UiBottomNav` 与无悬停单列主卡置顶 `UiFocusCards` |
 | 共享传输与动效 | packages/stream、packages/effects | SSE framing / 可选任务客户端、Web动效生命周期；不等于原生组件 |
 | Uni-app / RN 控件 | 各端真实组件适配 | 可读 token 值，原生 UI 尚未验证 |
 | 页面与领域 | 各项目 owner | 不共享后端、权限、导航与业务状态机 |

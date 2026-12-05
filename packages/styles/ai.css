@@ -417,7 +417,7 @@
 .ui-task-toolbar input,
 .ui-task-toolbar select {
   color: var(--task-text);
-  background: #ffffff08;
+  background-color: #ffffff08;
   border: 1px solid #ffffff25;
   border-radius: 5px;
   padding: 5px 8px;
