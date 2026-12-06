@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.12.1] - 2026-12-06
+
+### Fixed
+
+- **Single-Line `base-select` Overflow & Workshop Toolbar Slider Geometry (`packages/styles/src/native-controls.css`, `apps/catalog/src/library.css`)**:
+  - Enforced `white-space: nowrap; overflow: hidden; text-overflow: ellipsis;` on native/base-select controls (and `white-space: nowrap;` on `option` items) in `native-controls.css` so long labels no longer wrap into two lines and bloat trigger heights in Chromium `appearance: base-select`.
+  - Refined `.theme-toolbar` controls in `apps/catalog/src/library.css`: aligned `select` and `.ui-button` heights to `30px`, widened `select` `max-width` to `176px` for single-line labels (`100% (16px)`, `Geist + Noto 中文`, `清透 · 背景细节`), and converted the glass transparency slider row to a compact single-line inline control (`200px–280px` width on desktop, `100%` stacked on `< 800px`).
+
 ## [1.12.0] - 2026-12-06
 
 ### Added & Enhanced

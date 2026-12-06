@@ -1,5 +1,11 @@
 # Verification
 
+## Release · 1.12.1 · Single-Line `base-select` & Compact Toolbar Slider Fix · 2026-12-06
+
+- **Native Select Wrapping & Toolbar Alignment (`packages/styles/src/native-controls.css`, `apps/catalog/src/library.css`)**:
+  - Edge (`1440×900`) Playwright geometry measurement on `/#overview` (`glass` mode): all 6 `.theme-toolbar select` elements render on a single line at exact `30px` height (`maxSelectHeight: 30`), `.theme-toolbar > .ui-field:has(.ui-slider)` measures `250×30px`, and both `1440×900` and `390×844` have zero horizontal overflow (`overflow: false`).
+  - Verified with `node scripts/bump-version.mjs --check --include-lockfile` (`consistent` `1.12.1`), `npm run build:registry`, `npm run check` (`node --test tests/*.test.mjs`: `46/46` passed), `npm run ui -- audit` (`clean`, `0` issues), `npm run ui -- doctor` (`ready`, `433` components, `9/9` bundle budgets ok), `npx playwright test tests/composition.spec.ts tests/colors.spec.ts tests/components.spec.ts --reporter=line` (`18 passed`, `2.1m`), and `npm run pack:all && npm run check:packages` (`6` `.tgz` packages verified).
+
 ## Release · 1.12.0 · Physical Textures, Stamp Feel, Vermilion Palette, Virtual Pinned DataTable, React Overlay Stack & Audit Guardrails · 2026-12-06
 
 - **Tokens, Styles, Components & CLI Guardrails (`packages/tokens`, `packages/styles`, `packages/ui`, `packages/react`, `scripts/ui.mjs`)**:
