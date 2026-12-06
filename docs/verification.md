@@ -1,5 +1,12 @@
 # Verification
 
+## Release · 1.12.0 · Physical Textures, Stamp Feel, Vermilion Palette, Virtual Pinned DataTable, React Overlay Stack & Audit Guardrails · 2026-12-06
+
+- **Tokens, Styles, Components & CLI Guardrails (`packages/tokens`, `packages/styles`, `packages/ui`, `packages/react`, `scripts/ui.mjs`)**:
+  - Verified `vermilion` contrast across every `skin × category × mode` (`>= 4.5` text/accent, `>= 3.0` input boundary), propagation of `paper` / `brushed` / `halftone`, `stamp` button feel, and CJK heading tracking across all 6 Tier-1 CSS language subsets, `"use client";` directives across React component dist outputs, and symmetric `computeVirtualWindow` windowing across Vue and React.
+  - Added nested `UiDialog` + `UiPopconfirm` stack-top Escape & focus-restoration E2E coverage in `tests/react-overlays.spec.ts` and downstream `ui audit` rule assertions in `tests/ui-cli.test.mjs`.
+  - Verified with `node scripts/bump-version.mjs --check --include-lockfile` (`consistent` `1.12.0`), `npm run build:registry`, `npm run check` (`node --test tests/*.test.mjs`: `46/46` passed), `npm run ui -- audit` (`clean`, `0` issues), `npm run ui -- doctor` (`ready`, `433` components, `9/9` bundle budgets ok), `npx playwright test --reporter=line` (`45 passed`, `3.9m`), and `npm run pack:all && npm run check:packages` (`6` `.tgz` packages verified).
+
 ## Release · 1.11.3 · Consumer Bundle Tree-Shaking, Shared Observers & Compositor Transitions · 2026-12-05
 
 - **Consumer Footprint & Runtime Resource Checks (`scripts/annotate-react-pure.mjs`, `packages/effects`, `packages/styles`, `packages/ui`, `packages/react`)**:

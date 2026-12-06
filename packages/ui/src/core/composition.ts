@@ -53,6 +53,9 @@ export const compositionChoices = {
     ["gradient", "渐变封面"],
     ["fluted", "棱纹玻璃"],
     ["grid", "工作网格"],
+    ["paper", "微纤维纸纹"],
+    ["brushed", "拉丝金属"],
+    ["halftone", "半色调网点"],
   ],
   font: [
     ["system", "系统字体"],
@@ -69,6 +72,7 @@ export const compositionChoices = {
     ["standard", "轻按"],
     ["tactile", "立体按压"],
     ["flat", "平面"],
+    ["stamp", "硬压印"],
   ],
   motion: [
     ["standard", "标准"],
@@ -294,6 +298,7 @@ const options: Record<string, readonly string[]> = {
     "jade",
     "black-gold",
     "neutral-black",
+    "vermilion",
   ],
   mode: ["light", "dark"],
   density: ["comfortable", "compact"],

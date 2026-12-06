@@ -3,9 +3,13 @@ import {
   forwardRef,
   useEffect,
   useMemo,
+  useRef,
   useState,
   type ComponentPropsWithoutRef,
+  type CSSProperties,
   type ReactNode,
+  type Ref,
+  type UIEvent,
 } from "react";
 import {
   classes,
@@ -15,6 +19,7 @@ import {
 } from "./primitives.js";
 import { UiCheckbox, UiInput, UiSelect } from "./forms.js";
 import {
+  computeVirtualWindow,
   filterRows,
   paginationState,
   sortRows,
@@ -26,10 +31,26 @@ import {
 
 export interface UiTableProps extends ComponentPropsWithoutRef<"table"> {
   caption?: string;
+  stickyHeader?: boolean;
+  maxHeight?: string | number;
+  scrollRef?: Ref<HTMLDivElement>;
+  onScrollContainer?: (event: UIEvent<HTMLDivElement>) => void;
 }
 
 export const UiTable = forwardRef<HTMLTableElement, UiTableProps>(
-  function UiTable({ className, caption, children, ...props }, ref) {
+  function UiTable(
+    {
+      className,
+      caption,
+      stickyHeader = false,
+      maxHeight,
+      scrollRef,
+      onScrollContainer,
+      children,
+      ...props
+    },
+    ref,
+  ) {
     const tableEl = (
       <table {...props} ref={ref} className={classes("ui-table", className)}>
         {caption && <caption className="ui-sr-only">{caption}</caption>}
@@ -37,12 +58,23 @@ export const UiTable = forwardRef<HTMLTableElement, UiTableProps>(
       </table>
     );
     if (!caption) return tableEl;
+    const scrollStyle: CSSProperties | undefined =
+      maxHeight != null
+        ? {
+            maxHeight:
+              typeof maxHeight === "number" ? `${maxHeight}px` : maxHeight,
+          }
+        : undefined;
     return (
       <div
+        ref={scrollRef}
         className="ui-table-scroll"
+        data-sticky-header={stickyHeader || undefined}
+        style={scrollStyle}
         tabIndex={0}
         role="region"
         aria-label={caption}
+        onScroll={onScrollContainer}
       >
         {tableEl}
       </div>
@@ -164,6 +196,11 @@ export interface UiDataTableProps<T extends Record<string, unknown>> {
   loading?: boolean;
   error?: string;
   onRetry?: () => void;
+  stickyHeader?: boolean;
+  maxHeight?: string | number;
+  virtual?: boolean;
+  rowHeight?: number;
+  overscan?: number;
   toolbar?: ReactNode;
   selectionActions?: (ctx: {
     ids: ReactRowId[];
@@ -195,6 +232,11 @@ export function UiDataTable<T extends Record<string, unknown>>({
   loading = false,
   error,
   onRetry,
+  stickyHeader = false,
+  maxHeight,
+  virtual = false,
+  rowHeight = 48,
+  overscan = 4,
   toolbar,
   selectionActions,
   empty,
@@ -205,6 +247,32 @@ export function UiDataTable<T extends Record<string, unknown>>({
   const [internalSize, setInternalSize] = useState(10);
   const [internalSelected, setInternalSelected] = useState<ReactRowId[]>([]);
   const [internalSort, setInternalSort] = useState<ReactSortState>(null);
+  const scrollElRef = useRef<HTMLDivElement>(null);
+  const scrollRafRef = useRef(0);
+  const [scrollTop, setScrollTop] = useState(0);
+  const [viewportHeight, setViewportHeight] = useState(384);
+
+  useEffect(() => {
+    const el = scrollElRef.current;
+    if (el && el.clientHeight > 0) setViewportHeight(el.clientHeight);
+    return () => {
+      if (scrollRafRef.current) {
+        cancelAnimationFrame(scrollRafRef.current);
+        scrollRafRef.current = 0;
+      }
+    };
+  }, [virtual, rows.length]);
+
+  function handleContainerScroll() {
+    if (!virtual || scrollRafRef.current) return;
+    scrollRafRef.current = requestAnimationFrame(() => {
+      scrollRafRef.current = 0;
+      const el = scrollElRef.current;
+      if (!el) return;
+      setScrollTop(el.scrollTop);
+      if (el.clientHeight > 0) setViewportHeight(el.clientHeight);
+    });
+  }
 
   const currentQuery = query !== undefined ? query : internalQuery;
   const currentPage = page !== undefined ? page : internalPage;
@@ -244,12 +312,32 @@ export function UiDataTable<T extends Record<string, unknown>>({
   );
   const totalRows = manual ? (total ?? rows.length) : filtered.length;
   const pagination = paginationState(totalRows, currentPage, currentSize);
-  const visible = manual
-    ? filtered
-    : filtered.slice(
-        (pagination.current - 1) * pagination.size,
-        pagination.current * pagination.size,
-      );
+  const virtualWindow = computeVirtualWindow(
+    filtered.length,
+    scrollTop,
+    viewportHeight,
+    rowHeight,
+    overscan,
+  );
+  const visible = virtual
+    ? filtered.slice(virtualWindow.start, virtualWindow.end)
+    : manual
+      ? filtered
+      : filtered.slice(
+          (pagination.current - 1) * pagination.size,
+          pagination.current * pagination.size,
+        );
+  const hasPinnedLeft = columns.some((column) => column.pinned === "left");
+  const colSpanCount = columns.length + (selectable ? 1 : 0);
+  function colStyle(column: ReactDataColumn<T>): CSSProperties | undefined {
+    if (column.width == null && column.minWidth == null) return undefined;
+    const toSize = (val: string | number | undefined) =>
+      typeof val === "number" ? `${val}px` : val;
+    return {
+      width: toSize(column.width),
+      minWidth: toSize(column.minWidth),
+    };
+  }
   const rowIds = visible.map((row) => row[rowKey] as ReactRowId);
   const checkedInPage = rowIds.filter((id) => currentSelected.includes(id)).length;
   const allChecked: boolean | "indeterminate" =
@@ -328,11 +416,21 @@ export function UiDataTable<T extends Record<string, unknown>>({
           {rows.length ? "正在刷新，保留现有数据…" : "正在加载数据…"}
         </div>
       )}
-      <UiTable caption={caption}>
+      <UiTable
+        caption={caption}
+        stickyHeader={stickyHeader || virtual}
+        maxHeight={maxHeight ?? (virtual ? 384 : undefined)}
+        scrollRef={scrollElRef}
+        onScrollContainer={handleContainerScroll}
+      >
         <thead>
           <tr>
             {selectable && (
-              <th scope="col" className="ui-selection-cell">
+              <th
+                scope="col"
+                className="ui-selection-cell"
+                data-pinned={hasPinnedLeft ? "left" : undefined}
+              >
                 <UiCheckbox
                   checked={allChecked}
                   label="选择本页"
@@ -349,6 +447,8 @@ export function UiDataTable<T extends Record<string, unknown>>({
                 key={column.key}
                 scope="col"
                 className={column.numeric ? "ui-number" : undefined}
+                data-pinned={column.pinned || undefined}
+                style={colStyle(column)}
                 aria-sort={
                   column.sortable
                     ? currentSort?.key === column.key
@@ -382,13 +482,21 @@ export function UiDataTable<T extends Record<string, unknown>>({
           </tr>
         </thead>
         <tbody>
+          {virtual && virtualWindow.topPadding > 0 && (
+            <tr className="ui-table-spacer" aria-hidden="true">
+              <td colSpan={colSpanCount} style={{ height: `${virtualWindow.topPadding}px` }} />
+            </tr>
+          )}
           {visible.map((row) => {
             const id = row[rowKey] as ReactRowId;
             const isSelected = currentSelected.includes(id);
             return (
               <tr key={String(id)} data-selected={isSelected || undefined}>
                 {selectable && (
-                  <td className="ui-selection-cell">
+                  <td
+                    className="ui-selection-cell"
+                    data-pinned={hasPinnedLeft ? "left" : undefined}
+                  >
                     <UiCheckbox
                       checked={isSelected}
                       label={`选择 ${String(id)}`}
@@ -405,6 +513,8 @@ export function UiDataTable<T extends Record<string, unknown>>({
                     <td
                       key={column.key}
                       className={column.numeric ? "ui-number" : undefined}
+                      data-pinned={column.pinned || undefined}
+                      style={colStyle(column)}
                     >
                       {column.render
                         ? column.render(val, row)
@@ -419,6 +529,11 @@ export function UiDataTable<T extends Record<string, unknown>>({
               </tr>
             );
           })}
+          {virtual && virtualWindow.bottomPadding > 0 && (
+            <tr className="ui-table-spacer" aria-hidden="true">
+              <td colSpan={colSpanCount} style={{ height: `${virtualWindow.bottomPadding}px` }} />
+            </tr>
+          )}
         </tbody>
       </UiTable>
       {!loading && !error && !visible.length && (
@@ -439,14 +554,16 @@ export function UiDataTable<T extends Record<string, unknown>>({
           )}
         </UiEmptyState>
       )}
-      <UiPagination
-        total={totalRows}
-        page={pagination.current}
-        pageSize={pagination.size}
-        disabled={loading}
-        onPageChange={setPage}
-        onPageSizeChange={setSize}
-      />
+      {!virtual && (
+        <UiPagination
+          total={totalRows}
+          page={pagination.current}
+          pageSize={pagination.size}
+          disabled={loading}
+          onPageChange={setPage}
+          onPageSizeChange={setSize}
+        />
+      )}
     </section>
   );
 }

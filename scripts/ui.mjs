@@ -51,23 +51,44 @@ if (command === "audit") {
     {
       rule: "hardcoded-indigo-violet",
       regex: /#(?:6366f1|8b5cf6)\b/i,
+      suggestion: "改用 var(--ui-accent) / var(--ui-accent-soft) 等主题 Token，保持多色板切换一致性。",
     },
     {
       rule: "banned-marketing-filler",
       regex:
         /\b(?:revolutionize|supercharge|world[\s-]class|effortless|cutting[\s-]edge|transform your workflow|take it to the next level|harness the power)\b/i,
+      suggestion: "替换为真实具体的功能或数据描述，避免空洞营销套话。",
     },
     {
       rule: "black-font-weight",
       regex: /font-weight\s*:\s*900\b|\bfont-black\b/,
+      suggestion: "建议改用 600–700 字重配合合理字号层级，保持正文与标题清晰收敛。",
     },
     {
       rule: "raw-window-alert",
       regex: /\bwindow\.alert\s*\(/,
+      suggestion: "改用 useToast() 或 UiAlert / UiDialog 呈现非阻塞、可访问的状态提示。",
     },
     {
       rule: "css-transition-all",
       regex: /\btransition\s*:\s*all\b|\btransition-all\b/,
+      suggestion: "显式指定需要过渡的合成器属性（如 transform、opacity），避免 transition: all 触发布局重算。",
+    },
+    {
+      rule: "inline-hardcoded-color",
+      regex:
+        /(?:style\s*=\s*["'][^"']*(?:color|background(?:-color)?)\s*:\s*#(?:fff(?:fff)?|000(?:000)?)\b|(?:color|backgroundColor|background)\s*:\s*["']#(?:fff(?:fff)?|000(?:000)?)\b)/i,
+      suggestion: "行内样式禁止写死纯白/纯黑颜色，请改用 var(--ui-surface) / var(--ui-text) 以支持深浅色切换。",
+    },
+    {
+      rule: "important-ui-override",
+      regex: /\.ui-[a-z0-9_-]+[^}]*!important/i,
+      suggestion: "不要用 !important 强行覆盖 .ui-* 类样式，请通过 --ui-* CSS 变量或 UiTheme 属性定制。",
+    },
+    {
+      rule: "excessive-backdrop-blur",
+      regex: /backdrop-filter\s*:[^;]*blur\(\s*(?:[3-9]\d|[1-9]\d{2,})px/i,
+      suggestion: "避免 30px 以上超大半径 backdrop-filter 模糊，建议改用 material=\"frosted\" 或 <=16px 模糊。",
     },
   ];
   const issues = [];
@@ -76,12 +97,13 @@ if (command === "audit") {
     const lines = content.split(/\r?\n/);
     const fileLabel = formatFile(absFile);
     lines.forEach((lineText, idx) => {
-      for (const { rule, regex } of lineRules) {
+      for (const { rule, regex, suggestion } of lineRules) {
         if (regex.test(lineText)) {
           issues.push({
             file: fileLabel,
             line: idx + 1,
             rule,
+            suggestion,
             snippet: lineText.trim().slice(0, 140),
           });
         }
@@ -96,6 +118,7 @@ if (command === "audit") {
           file: fileLabel,
           line: lineNum,
           rule: "unthrottled-scroll-listener",
+          suggestion: "使用 passive: true 并配合 requestAnimationFrame 合并同帧滚动读取。",
           snippet: (lines[lineNum - 1] ?? match[0]).trim().slice(0, 140),
         });
       }
@@ -122,7 +145,7 @@ if (command === "audit") {
       mdLines.push("", "## 违规明细");
       for (const issue of issues) {
         mdLines.push(
-          `- **[${issue.rule}]** \`${issue.file}:${issue.line}\` — \`${issue.snippet}\``,
+          `- **[${issue.rule}]** \`${issue.file}:${issue.line}\` — \`${issue.snippet}\`（建议：${issue.suggestion}）`,
         );
       }
     }

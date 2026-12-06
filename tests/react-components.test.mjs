@@ -1,14 +1,16 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { createElement as h } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import {
+  computeVirtualWindow,
   paginationState,
   filterRows,
   sortRows,
   toggleSelection,
 } from "../packages/react/dist/table-model.js";
+import { computeVirtualWindow as computeVueVirtualWindow } from "../packages/ui/src/core/table-model.ts";
 import * as ReactAll from "../packages/react/dist/index.js";
 import * as ReactCore from "../packages/react/dist/core.js";
 import * as ReactAi from "../packages/react/dist/ai-entry.js";
@@ -256,6 +258,82 @@ test("React themeAttributes, AI className forwarding and layered CSS exports wor
   assert.equal(attrs["data-ui-decoration"], "gradient");
   assert.equal(attrs["data-ui-button-feel"], "tactile");
   assert.equal(attrs.style["--ui-glass-tint"], "12%");
+
+  const vermilionAttrs = ReactCore.themeAttributes({
+    palette: "vermilion",
+    decoration: "paper",
+    buttonFeel: "stamp",
+  });
+  assert.equal(vermilionAttrs["data-ui-palette"], "vermilion");
+  assert.equal(vermilionAttrs["data-ui-decoration"], "paper");
+  assert.equal(vermilionAttrs["data-ui-button-feel"], "stamp");
+
+  const virtualReact = computeVirtualWindow(10000, 4800, 384, 48, 4);
+  const virtualVue = computeVueVirtualWindow(10000, 4800, 384, 48, 4);
+  assert.deepEqual(virtualReact, virtualVue);
+  assert.equal(virtualReact.start, 96);
+  assert.equal(virtualReact.end, 112);
+  assert.equal(virtualReact.totalHeight, 480000);
+  assert.deepEqual(computeVirtualWindow(0, 100, 384), {
+    start: 0,
+    end: 0,
+    topPadding: 0,
+    bottomPadding: 0,
+    totalHeight: 0,
+  });
+
+  const virtualTableHtml = renderToStaticMarkup(
+    h(ReactCore.UiDataTable, {
+      caption: "虚拟节点表",
+      rowKey: "id",
+      stickyHeader: true,
+      virtual: true,
+      maxHeight: 320,
+      rows: Array.from({ length: 40 }, (_, idx) => ({ id: idx + 1, name: `node-${idx + 1}` })),
+      columns: [
+        { key: "id", label: "ID", pinned: "left", width: 80 },
+        { key: "name", label: "节点名", pinned: "right" },
+      ],
+    }),
+  );
+  assert.match(virtualTableHtml, /data-sticky-header="true"/);
+  assert.match(virtualTableHtml, /data-pinned="left"/);
+  assert.match(virtualTableHtml, /data-pinned="right"/);
+  assert.match(virtualTableHtml, /class="ui-table-spacer"/);
+
+  const agentHtml = renderToStaticMarkup(
+    h(
+      ReactAi.UiAgentShell,
+      { title: "流式助手", autoFollow: true },
+      h("p", null, "streaming message"),
+    ),
+  );
+  assert.match(agentHtml, /class="ui-agent-stream-wrap"/);
+
+  const distFiles = [];
+  const collectDist = (dir) => {
+    for (const entry of readdirSync(dir, { withFileTypes: true })) {
+      const full = `${dir}/${entry.name}`;
+      if (entry.isDirectory()) collectDist(full);
+      else if (entry.name.endsWith(".js")) distFiles.push({ name: entry.name, path: full });
+    }
+  };
+  collectDist(new URL("../packages/react/dist", import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, "$1"));
+  const pureNonClient = new Set([
+    "index.js",
+    "core.js",
+    "ai-entry.js",
+    "effects-entry.js",
+    "table-model.js",
+  ]);
+  for (const file of distFiles) {
+    if (pureNonClient.has(file.name)) continue;
+    const head = readFileSync(file.path, "utf8").trimStart();
+    assert.ok(
+      head.startsWith('"use client";') || head.startsWith("'use client';"),
+      `Expected ${file.name} to keep "use client" directive at top`,
+    );
+  }
 
   const aiHtml = renderToStaticMarkup(
     h(

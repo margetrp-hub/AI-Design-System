@@ -168,6 +168,7 @@ export const designCases: readonly DesignCaseDefinition[] = [
     theme: {
       design: "astryx",
       palette: "jade",
+      decoration: "brushed",
       mode: "light",
     },
     source: "https://astryx.atmeta.com/themes",
@@ -223,7 +224,8 @@ export const designCases: readonly DesignCaseDefinition[] = [
     ],
     theme: {
       design: "atelier",
-      palette: "black-gold",
+      palette: "vermilion",
+      decoration: "paper",
       headingFont: "noto-serif",
       mode: "light",
     },

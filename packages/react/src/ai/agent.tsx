@@ -1,7 +1,9 @@
 "use client";
 import {
+  useCallback,
   useEffect,
   useMemo,
+  useRef,
   useState,
   type ComponentPropsWithoutRef,
   type KeyboardEvent as ReactKeyboardEvent,
@@ -18,6 +20,7 @@ export interface UiAgentShellProps extends ComponentPropsWithoutRef<"section"> {
   sidebarOpen?: boolean;
   inspectorOpen?: boolean;
   label?: string;
+  autoFollow?: boolean;
   sidebar?: ReactNode;
   headerActions?: ReactNode;
   composer?: ReactNode;
@@ -32,6 +35,7 @@ export function UiAgentShell({
   sidebarOpen = true,
   inspectorOpen = true,
   label = "Agent 工作区",
+  autoFollow = true,
   sidebar,
   headerActions,
   composer,
@@ -40,6 +44,52 @@ export function UiAgentShell({
   children,
   ...props
 }: UiAgentShellProps) {
+  const streamRef = useRef<HTMLDivElement>(null);
+  const pinnedRef = useRef(true);
+  const scrollRafRef = useRef(0);
+  const [showJump, setShowJump] = useState(false);
+
+  const jumpToBottom = useCallback(() => {
+    const el = streamRef.current;
+    if (!el) return;
+    pinnedRef.current = true;
+    setShowJump(false);
+    el.scrollTop = el.scrollHeight;
+  }, []);
+
+  const handleStreamScroll = useCallback(() => {
+    if (scrollRafRef.current) return;
+    scrollRafRef.current = requestAnimationFrame(() => {
+      scrollRafRef.current = 0;
+      const el = streamRef.current;
+      if (!el) return;
+      const near = el.scrollHeight - el.scrollTop - el.clientHeight <= 48;
+      pinnedRef.current = near;
+      setShowJump(autoFollow && !near && el.scrollHeight > el.clientHeight + 24);
+    });
+  }, [autoFollow]);
+
+  useEffect(() => {
+    const el = streamRef.current;
+    if (!el || typeof MutationObserver === "undefined") return;
+    const observer = new MutationObserver(() => {
+      if (!autoFollow) return;
+      if (pinnedRef.current) {
+        el.scrollTop = el.scrollHeight;
+        setShowJump(false);
+      } else if (el.scrollHeight > el.clientHeight + 24) {
+        setShowJump(true);
+      }
+    });
+    observer.observe(el, { childList: true, subtree: true, characterData: true });
+    return () => {
+      observer.disconnect();
+      if (scrollRafRef.current) {
+        cancelAnimationFrame(scrollRafRef.current);
+        scrollRafRef.current = 0;
+      }
+    };
+  }, [autoFollow]);
   return (
     <section
       {...props}
@@ -72,8 +122,25 @@ export function UiAgentShell({
             ) : null}
           </header>
         ) : null}
-        <div className="ui-agent-stream" role="log" aria-live="polite">
-          {children}
+        <div className="ui-agent-stream-wrap">
+          <div
+            ref={streamRef}
+            className="ui-agent-stream"
+            role="log"
+            aria-live="polite"
+            onScroll={handleStreamScroll}
+          >
+            {children}
+          </div>
+          {showJump ? (
+            <button
+              type="button"
+              className="ui-agent-jump-bottom"
+              onClick={jumpToBottom}
+            >
+              回到底部 ↓
+            </button>
+          ) : null}
         </div>
         {composer ? <div className="ui-agent-composer">{composer}</div> : null}
       </div>

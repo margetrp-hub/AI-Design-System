@@ -14,6 +14,7 @@ export const palettes = [
   { value: "jade", label: "青绿" },
   { value: "black-gold", label: "黑金" },
   { value: "neutral-black", label: "中性黑" },
+  { value: "vermilion", label: "和纸朱印" },
 ];
 export const navigationSections = [
   { label: "", ids: ["overview", "cases"] },

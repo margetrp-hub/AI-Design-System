@@ -1,7 +1,8 @@
 <script setup lang="ts" generic="T extends Record<string, unknown>">
-import { computed, watch } from "vue";
+import { computed, onBeforeUnmount, onMounted, ref, watch, type CSSProperties } from "vue";
 import type { DataColumn, RowId, SortState } from "../core/types";
 import {
+  computeVirtualWindow,
   filterRows,
   sortRows,
   toggleSelection,
@@ -27,8 +28,13 @@ const props = withDefaults(
     error?: string;
     manual?: boolean;
     total?: number;
+    stickyHeader?: boolean;
+    maxHeight?: string | number;
+    virtual?: boolean;
+    rowHeight?: number;
+    overscan?: number;
   }>(),
-  { searchable: true },
+  { searchable: true, rowHeight: 48, overscan: 4 },
 );
 const query = defineModel<string>("query", { default: "" }),
   page = defineModel<number>("page", { default: 1 }),
@@ -36,6 +42,34 @@ const query = defineModel<string>("query", { default: "" }),
 const selected = defineModel<RowId[]>("selected", { default: () => [] }),
   sort = defineModel<SortState>("sort", { default: null });
 const emit = defineEmits<{ retry: [] }>();
+const tableRef = ref<InstanceType<typeof UiTable> | null>(null);
+const scrollTop = ref(0);
+const viewportHeight = ref(384);
+let scrollRaf = 0;
+
+function syncScrollMetrics() {
+  const el = tableRef.value?.scrollEl;
+  if (!el) return;
+  scrollTop.value = el.scrollTop;
+  if (el.clientHeight > 0) viewportHeight.value = el.clientHeight;
+}
+
+function onTableScroll() {
+  if (!props.virtual || scrollRaf) return;
+  scrollRaf = requestAnimationFrame(() => {
+    scrollRaf = 0;
+    syncScrollMetrics();
+  });
+}
+
+onMounted(syncScrollMetrics);
+onBeforeUnmount(() => {
+  if (scrollRaf) {
+    cancelAnimationFrame(scrollRaf);
+    scrollRaf = 0;
+  }
+});
+
 const filtered = computed(() =>
   props.manual
     ? [...props.rows]
@@ -51,14 +85,40 @@ const totalRows = computed(() =>
 const pagination = computed(() =>
   paginationState(totalRows.value, page.value, pageSize.value),
 );
-const visible = computed(() =>
-  props.manual
-    ? filtered.value
-    : filtered.value.slice(
-        (pagination.value.current - 1) * pagination.value.size,
-        pagination.value.current * pagination.value.size,
-      ),
+const virtualWindow = computed(() =>
+  computeVirtualWindow(
+    filtered.value.length,
+    scrollTop.value,
+    viewportHeight.value,
+    props.rowHeight,
+    props.overscan,
+  ),
 );
+const visible = computed(() =>
+  props.virtual
+    ? filtered.value.slice(virtualWindow.value.start, virtualWindow.value.end)
+    : props.manual
+      ? filtered.value
+      : filtered.value.slice(
+          (pagination.value.current - 1) * pagination.value.size,
+          pagination.value.current * pagination.value.size,
+        ),
+);
+const colSpanCount = computed(
+  () => props.columns.length + (props.selectable ? 1 : 0),
+);
+const hasPinnedLeft = computed(() =>
+  props.columns.some((col) => col.pinned === "left"),
+);
+function colStyle(column: DataColumn<T>): CSSProperties | undefined {
+  if (column.width == null && column.minWidth == null) return undefined;
+  const toSize = (val: string | number | undefined) =>
+    typeof val === "number" ? `${val}px` : val;
+  return {
+    width: toSize(column.width),
+    minWidth: toSize(column.minWidth),
+  };
+}
 const rowIds = computed(() =>
   visible.value.map((row) => row[props.rowKey] as RowId),
 );
@@ -126,10 +186,20 @@ function select(ids: RowId[], checked: boolean | "indeterminate") {
       {{ rows.length ? "正在刷新，保留现有数据…" : "正在加载数据…"
       }}<UiSkeleton v-if="!rows.length" :lines="4" />
     </div>
-    <UiTable :caption="caption"
+    <UiTable
+      ref="tableRef"
+      :caption="caption"
+      :sticky-header="stickyHeader || virtual"
+      :max-height="maxHeight ?? (virtual ? 384 : undefined)"
+      @scroll="onTableScroll"
       ><template #head
         ><tr>
-          <th v-if="selectable" scope="col" class="ui-selection-cell">
+          <th
+            v-if="selectable"
+            scope="col"
+            class="ui-selection-cell"
+            :data-pinned="hasPinnedLeft ? 'left' : undefined"
+          >
             <UiCheckbox
               :model-value="allChecked"
               label="选择本页"
@@ -143,6 +213,8 @@ function select(ids: RowId[], checked: boolean | "indeterminate") {
             :key="column.key"
             scope="col"
             :class="{ 'ui-number': column.numeric }"
+            :data-pinned="column.pinned || undefined"
+            :style="colStyle(column)"
             :aria-sort="
               column.sortable
                 ? sort?.key === column.key
@@ -172,11 +244,22 @@ function select(ids: RowId[], checked: boolean | "indeterminate") {
         </tr></template
       >
       <tr
+        v-if="virtual && virtualWindow.topPadding > 0"
+        class="ui-table-spacer"
+        aria-hidden="true"
+      >
+        <td :colspan="colSpanCount" :style="{ height: virtualWindow.topPadding + 'px' }" />
+      </tr>
+      <tr
         v-for="row in visible"
         :key="row[rowKey] as RowId"
         :data-selected="selected.includes(row[rowKey] as RowId) || undefined"
       >
-        <td v-if="selectable" class="ui-selection-cell">
+        <td
+          v-if="selectable"
+          class="ui-selection-cell"
+          :data-pinned="hasPinnedLeft ? 'left' : undefined"
+        >
           <UiCheckbox
             :model-value="selected.includes(row[rowKey] as RowId)"
             :label="'选择 ' + String(row[rowKey])"
@@ -188,6 +271,8 @@ function select(ids: RowId[], checked: boolean | "indeterminate") {
           v-for="column in columns"
           :key="column.key"
           :class="{ 'ui-number': column.numeric }"
+          :data-pinned="column.pinned || undefined"
+          :style="colStyle(column)"
         >
           <slot
             :name="'cell-' + column.key"
@@ -202,6 +287,13 @@ function select(ids: RowId[], checked: boolean | "indeterminate") {
             }}</slot
           >
         </td>
+      </tr>
+      <tr
+        v-if="virtual && virtualWindow.bottomPadding > 0"
+        class="ui-table-spacer"
+        aria-hidden="true"
+      >
+        <td :colspan="colSpanCount" :style="{ height: virtualWindow.bottomPadding + 'px' }" />
       </tr></UiTable
     ><UiEmptyState
       v-if="!loading && !error && !visible.length"
@@ -212,6 +304,7 @@ function select(ids: RowId[], checked: boolean | "indeterminate") {
       ><UiButton v-if="query" @click="query = ''">清除搜索</UiButton
       ><slot v-else name="empty" /></UiEmptyState
     ><UiPagination
+      v-if="!virtual"
       v-model="page"
       v-model:page-size="pageSize"
       :total="totalRows"

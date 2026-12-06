@@ -453,6 +453,15 @@ select.ui-input,
   border: 1px solid var(--ui-border);
   border-radius: min(var(--ui-radius), 12px);
 }
+.ui-table-scroll[data-sticky-header="true"] {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.ui-table-scroll[data-sticky-header="true"] .ui-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+}
 .ui-table {
   width: 100%;
   border-collapse: collapse;
@@ -471,8 +480,33 @@ select.ui-input,
   border-bottom: 1px solid var(--ui-border);
   vertical-align: middle;
 }
+.ui-theme[data-ui-density="compact"] .ui-table :where(th, td) {
+  padding: 6px 10px;
+}
 .ui-table td {
   background: var(--ui-surface);
+}
+.ui-table :where(th, td)[data-pinned="left"] {
+  position: sticky;
+  left: 0;
+  z-index: 2;
+  box-shadow: 1px 0 0 var(--ui-border);
+}
+.ui-table :where(th, td)[data-pinned="right"] {
+  position: sticky;
+  right: 0;
+  z-index: 2;
+  box-shadow: -1px 0 0 var(--ui-border);
+}
+.ui-table thead th[data-pinned] {
+  z-index: 4;
+}
+.ui-table tr.ui-table-spacer td {
+  padding: 0;
+  border: 0;
+  height: 0;
+  background: transparent;
+  pointer-events: none;
 }
 .ui-table tbody tr:last-child td {
   border-bottom: 0;
@@ -1234,6 +1268,7 @@ select.ui-input,
 .ui-pagination-summary {
   color: var(--ui-muted);
   margin-right: auto;
+  font-variant-numeric: tabular-nums;
 }
 .ui-pagination > .ui-field {
   display: flex;

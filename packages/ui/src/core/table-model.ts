@@ -64,3 +64,42 @@ export function toggleSelection(
   }
   return [...result];
 }
+export interface VirtualWindow {
+  start: number;
+  end: number;
+  topPadding: number;
+  bottomPadding: number;
+  totalHeight: number;
+}
+export function computeVirtualWindow(
+  total: number,
+  scrollTop: number,
+  viewportHeight: number,
+  rowHeight = 48,
+  overscan = 4,
+): VirtualWindow {
+  const count = Math.max(0, Math.floor(total));
+  const step = Math.max(20, Math.floor(rowHeight));
+  const totalHeight = count * step;
+  if (count === 0) {
+    return { start: 0, end: 0, topPadding: 0, bottomPadding: 0, totalHeight: 0 };
+  }
+  const safeTop = Math.max(0, Number.isFinite(scrollTop) ? scrollTop : 0);
+  const safeView = Math.max(
+    step,
+    Number.isFinite(viewportHeight) && viewportHeight > 0
+      ? viewportHeight
+      : step * 8,
+  );
+  const pad = Math.max(0, Math.floor(overscan));
+  const start = Math.max(0, Math.floor(safeTop / step) - pad);
+  const visibleCount = Math.ceil(safeView / step) + pad * 2;
+  const end = Math.min(count, start + visibleCount);
+  return {
+    start,
+    end,
+    topPadding: start * step,
+    bottomPadding: Math.max(0, (count - end) * step),
+    totalHeight,
+  };
+}

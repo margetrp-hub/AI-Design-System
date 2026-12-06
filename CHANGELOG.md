@@ -7,6 +7,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.12.0] - 2026-12-06
+
+### Added & Enhanced
+
+- **Orthogonal Textures, Stamp Press Feel, `vermilion` Palette & CJK Serif Tracking (`packages/tokens`, `packages/styles`, `packages/ui`, `packages/react`)**:
+  - Added three zero-repaint static surface textures (`decoration`: `paper`, `brushed`, `halftone`) with `contain: paint;` boundary isolation across `languages.css` and all 6 Tier-1 language slices (`base`, `geist`, `astryx`, `carbon`, `atelier`, `glass`).
+  - Added `buttonFeel="stamp"` solid-offset press feedback and refactored dark-mode `tactile` top highlight to theme-aware `color-mix`.
+  - Added WCAG AA verified `vermilion` (和纸朱印) palette in `tokens.json` / `dtcg.tokens.json` and calibrated `--ui-heading-tracking: 0.03em` when `noto-serif` or `wenkai` is paired with tight Latin languages.
+  - Upgraded flagship showcase cases in `apps/catalog/src/cases/design-cases.ts`: `claude` uses `vermilion` + `paper`, and `astryx` uses `brushed`.
+- **React Overlay Stack Isolation & RSC Boundary Guard (`packages/react`, `tests/react-overlays.spec.ts`)**:
+  - Added module-level `overlayStack` and ref-counted `lockBodyScroll` across `UiDialog` (`UiDrawer`), `UiPopover`, and `UiPopconfirm` so nested Escape/Tab interactions only act on the topmost active overlay and restore trigger focus accurately.
+  - Added build-output `"use client";` verification across `packages/react/dist/**/*.js` and an end-to-end nested `UiDialog` + `UiPopconfirm` test in `tests/react-overlays.spec.ts`.
+- **Virtual Pinned `UiDataTable` & Streaming `UiAgentShell` Auto-Follow (`packages/ui`, `packages/react`, `packages/styles`)**:
+  - Added `stickyHeader`, `maxHeight`, `virtual` (`computeVirtualWindow`), `rowHeight`, `overscan`, and column `pinned?: "left" | "right"` / `width` / `minWidth` symmetrically to both Vue and React `UiDataTable` & `UiTable`.
+  - Added `autoFollow` scrolling lock (throttled via `requestAnimationFrame` + `MutationObserver`) and a floating "回到底部 ↓" jump button to both Vue and React `UiAgentShell`, plus `tabular-nums` on `.ui-pagination-summary` and compact table cell spacing under `data-ui-density="compact"`.
+- **Downstream `ui audit` Compliance Guardrails & Portable Skill Sync (`scripts/ui.mjs`, `skills/ai-design-system`)**:
+  - Extended `ui audit` with actionable `suggestion` guidance per finding and added three consumer rules (`inline-hardcoded-color`, `important-ui-override`, `excessive-backdrop-blur`).
+  - Synced `skills/ai-design-system/SKILL.md` and `references/visual-language.md` with all v1.12.0 tokens, table/agent primitives, and audit rules.
+
 ## [1.11.3] - 2026-12-05
 
 ### Performance & Consumer Resource Optimization

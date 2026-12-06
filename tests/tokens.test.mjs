@@ -181,3 +181,21 @@ test('W3C DTCG dtcg.tokens.json and dual-package metadata stay valid and symmetr
   assert.equal(reactPkg.main, './dist/index.js')
   assert.equal(reactPkg.types, './dist/index.d.ts')
 })
+
+test('vermilion palette, paper/brushed/halftone decorations, stamp feel and CJK serif tracking propagate to all language slices', () => {
+  assert.ok(definitions.palettes.vermilion)
+  const dtcg = JSON.parse(readFileSync(new URL('../packages/tokens/dtcg.tokens.json', import.meta.url), 'utf8'))
+  assert.equal(dtcg.palettes.vermilion.light.accent.$value, definitions.palettes.vermilion.base.accent)
+  const files = [
+    '../packages/styles/languages.css',
+    ...['base', 'geist', 'astryx', 'carbon', 'atelier', 'glass'].map((id) => `../packages/styles/languages/${id}.css`),
+  ]
+  for (const rel of files) {
+    const css = readFileSync(new URL(rel, import.meta.url), 'utf8')
+    assert.match(css, /data-ui-decoration="paper"/, `${rel} paper`)
+    assert.match(css, /data-ui-decoration="brushed"/, `${rel} brushed`)
+    assert.match(css, /data-ui-decoration="halftone"/, `${rel} halftone`)
+    assert.match(css, /data-ui-button-feel="stamp"/, `${rel} stamp`)
+    assert.match(css, /data-ui-heading-font="noto-serif"/, `${rel} CJK serif tracking`)
+  }
+})

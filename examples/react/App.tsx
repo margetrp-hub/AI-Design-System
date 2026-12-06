@@ -273,9 +273,25 @@ export default function App() {
           title="工作室预览"
           description="查看当前草稿，关闭后继续编辑。"
           footer={
-            <UiButton type="button" onClick={() => setOpen(false)}>
-              继续编辑
-            </UiButton>
+            <>
+              <UiPopconfirm
+                title="重置示例草稿？"
+                description="将恢复默认工作室名称与备注内容。"
+                confirmLabel="确认恢复"
+                onConfirm={() => {
+                  setDraft({ ...defaults });
+                  setLastNotice("已在预览窗内重置草稿。");
+                }}
+                trigger={
+                  <UiButton type="button" variant="secondary">
+                    重置示例草稿
+                  </UiButton>
+                }
+              />
+              <UiButton type="button" onClick={() => setOpen(false)}>
+                继续编辑
+              </UiButton>
+            </>
           }
         >
           <strong>{draft.name}</strong>

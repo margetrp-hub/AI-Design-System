@@ -8,7 +8,8 @@ export type Palette =
   | "jade"
   | "black-gold"
   | "neutral-black"
-  | "glacier";
+  | "glacier"
+  | "vermilion";
 export type CategoryColor =
   "blue" | "violet" | "teal" | "amber" | "rose" | "lime";
 export type ColorRecipe = "workbench" | "soft" | "garden";
@@ -36,8 +37,8 @@ export type FontFamily =
   | "fraunces"
   | "wenkai";
 export type Material = "solid" | "frosted" | "glass" | "liquid";
-export type Decoration = "none" | "gradient" | "fluted" | "grid";
-export type ButtonFeel = "standard" | "tactile" | "flat";
+export type Decoration = "none" | "gradient" | "fluted" | "grid" | "paper" | "brushed" | "halftone";
+export type ButtonFeel = "standard" | "tactile" | "flat" | "stamp";
 export type MotionPreset = "standard" | "crisp" | "soft" | "none";
 export interface TokenOptions {
   skin?: "console" | "workspace" | "warm";

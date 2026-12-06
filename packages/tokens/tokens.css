@@ -370,6 +370,32 @@
   --ui-on-accent:#0b1c36;
   --ui-accent-soft:#1b3254;
 }
+.ui-theme[data-ui-palette='vermilion'] {
+  --ui-canvas:#f4efe4;
+  --ui-surface:#faf6ed;
+  --ui-raised:#fdfaf2;
+  --ui-soft:#ede6d6;
+  --ui-text:#271f1a;
+  --ui-muted:#5f5247;
+  --ui-border:#dcd2bf;
+  --ui-input-border:#8b7b68;
+  --ui-accent:#b83828;
+  --ui-on-accent:#ffffff;
+  --ui-accent-soft:#f7e6e1;
+}
+.ui-theme[data-ui-palette='vermilion'][data-ui-mode='dark'] {
+  --ui-canvas:#191512;
+  --ui-surface:#231d18;
+  --ui-raised:#2c241e;
+  --ui-soft:#2e2620;
+  --ui-text:#f0e8da;
+  --ui-muted:#bdb09d;
+  --ui-border:#4a3e34;
+  --ui-input-border:#968572;
+  --ui-accent:#e37e6b;
+  --ui-on-accent:#23120e;
+  --ui-accent-soft:#3f241f;
+}
 .ui-theme {
   --ui-category-blue-soft:#eaf2ff;
   --ui-category-blue-ink:#1e4fab;

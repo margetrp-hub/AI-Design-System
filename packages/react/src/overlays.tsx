@@ -13,6 +13,43 @@ import { createPortal } from "react-dom";
 import { trackDualSpringIndicator } from "@ai-design-system/effects";
 import { classes, useUiPortalThemeProps, UiButton } from "./primitives.js";
 
+const overlayStack: symbol[] = [];
+let bodyScrollLockCount = 0;
+let savedBodyOverflow = "";
+
+function pushOverlay(id: symbol) {
+  const idx = overlayStack.indexOf(id);
+  if (idx >= 0) overlayStack.splice(idx, 1);
+  overlayStack.push(id);
+}
+
+function removeOverlay(id: symbol) {
+  const idx = overlayStack.indexOf(id);
+  if (idx >= 0) overlayStack.splice(idx, 1);
+}
+
+function isTopOverlay(id: symbol) {
+  return overlayStack.length === 0 || overlayStack[overlayStack.length - 1] === id;
+}
+
+function lockBodyScroll() {
+  if (typeof document === "undefined") return () => {};
+  if (bodyScrollLockCount === 0) {
+    savedBodyOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+  }
+  bodyScrollLockCount += 1;
+  let released = false;
+  return () => {
+    if (released) return;
+    released = true;
+    bodyScrollLockCount = Math.max(0, bodyScrollLockCount - 1);
+    if (bodyScrollLockCount === 0 && typeof document !== "undefined") {
+      document.body.style.overflow = savedBodyOverflow;
+    }
+  };
+}
+
 export interface UiTabItem {
   value: string;
   label: string;
@@ -186,6 +223,7 @@ export function UiDialog({
   const titleId = useId();
   const descriptionId = useId();
   const portalProps = useUiPortalThemeProps();
+  const overlayIdRef = useRef<symbol>(Symbol("ui-dialog"));
   const dialogRef = useRef<HTMLDivElement>(null);
   const openerRef = useRef<HTMLElement | null>(null);
   const wasOpen = useRef(false);
@@ -218,7 +256,11 @@ export function UiDialog({
 
   useEffect(() => {
     if (!open || typeof document === "undefined") return;
+    const overlayId = overlayIdRef.current;
+    pushOverlay(overlayId);
+    const unlockScroll = lockBodyScroll();
     const onKeyDown = (event: globalThis.KeyboardEvent) => {
+      if (!isTopOverlay(overlayId)) return;
       if (event.key === "Escape") {
         event.preventDefault();
         if (preventClose) onCloseRequest?.();
@@ -249,7 +291,11 @@ export function UiDialog({
       }
     };
     document.addEventListener("keydown", onKeyDown);
-    return () => document.removeEventListener("keydown", onKeyDown);
+    return () => {
+      document.removeEventListener("keydown", onKeyDown);
+      removeOverlay(overlayId);
+      unlockScroll();
+    };
   }, [open, preventClose, onCloseRequest, onOpenChange]);
 
   if (!open || typeof document === "undefined") return null;
@@ -504,6 +550,7 @@ export function UiPopover({
   );
   const anchorRef = useRef<HTMLSpanElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
+  const overlayIdRef = useRef<symbol>(Symbol("ui-popover"));
   const portalProps = useUiPortalThemeProps();
 
   const setOpenState = useCallback(
@@ -521,14 +568,19 @@ export function UiPopover({
 
   useEffect(() => {
     if (!currentOpen || typeof document === "undefined") return;
+    const overlayId = overlayIdRef.current;
+    pushOverlay(overlayId);
     updatePos();
     const onKeyDown = (event: globalThis.KeyboardEvent) => {
+      if (!isTopOverlay(overlayId)) return;
       if (event.key === "Escape") {
         event.preventDefault();
+        event.stopImmediatePropagation?.();
         setOpenState(false, true);
       }
     };
     const onPointerDown = (event: PointerEvent) => {
+      if (!isTopOverlay(overlayId)) return;
       const target = event.target as Node | null;
       if (
         target &&
@@ -547,6 +599,7 @@ export function UiPopover({
       document.removeEventListener("pointerdown", onPointerDown);
       window.removeEventListener("resize", updatePos);
       window.removeEventListener("scroll", updatePos, true);
+      removeOverlay(overlayId);
     };
   }, [currentOpen, updatePos, setOpenState]);
 
@@ -638,6 +691,7 @@ export function UiPopconfirm({
   const anchorRef = useRef<HTMLSpanElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
   const cancelBtnRef = useRef<HTMLButtonElement>(null);
+  const overlayIdRef = useRef<symbol>(Symbol("ui-popconfirm"));
   const portalProps = useUiPortalThemeProps();
 
   const setOpenState = useCallback(
@@ -655,16 +709,21 @@ export function UiPopconfirm({
 
   useEffect(() => {
     if (!currentOpen || typeof document === "undefined") return;
+    const overlayId = overlayIdRef.current;
+    pushOverlay(overlayId);
     updatePos();
     const timer = requestAnimationFrame(() => cancelBtnRef.current?.focus());
     const onKeyDown = (event: globalThis.KeyboardEvent) => {
+      if (!isTopOverlay(overlayId)) return;
       if (event.key === "Escape") {
         event.preventDefault();
+        event.stopImmediatePropagation?.();
         onCancel?.();
         setOpenState(false, true);
       }
     };
     const onPointerDown = (event: PointerEvent) => {
+      if (!isTopOverlay(overlayId)) return;
       const target = event.target as Node | null;
       if (
         target &&
@@ -684,6 +743,7 @@ export function UiPopconfirm({
       document.removeEventListener("pointerdown", onPointerDown);
       window.removeEventListener("resize", updatePos);
       window.removeEventListener("scroll", updatePos, true);
+      removeOverlay(overlayId);
     };
   }, [currentOpen, updatePos, onCancel, setOpenState]);
 

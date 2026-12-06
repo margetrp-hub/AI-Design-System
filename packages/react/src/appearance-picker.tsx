@@ -130,6 +130,7 @@ const DEFAULT_DESIGNS: ReadonlyArray<AppearanceDesignOption> = [
 const DEFAULT_PALETTES: ReadonlyArray<AppearancePaletteOption> = [
   { value: "glacier", label: "冰川蓝", swatch: "#0E63E5" },
   { value: "black-gold", label: "黑金流光", swatch: "#D4AF37" },
+  { value: "vermilion", label: "和纸朱印", swatch: "#B83828" },
   { value: "neutral-black", label: "中性墨黑", swatch: "#282828" },
   { value: "cobalt", label: "钴蓝", swatch: "#355AE8" },
   { value: "jade", label: "翡翠绿", swatch: "#35765D" },

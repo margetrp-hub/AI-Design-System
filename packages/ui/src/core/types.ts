@@ -29,6 +29,9 @@ export interface DataColumn<T = Record<string, unknown>> {
   label: string;
   sortable?: boolean;
   numeric?: boolean;
+  pinned?: "left" | "right";
+  width?: string | number;
+  minWidth?: string | number;
   format?: (value: T[keyof T], row: T) => string;
 }
 export type SortState = { key: string; direction: "asc" | "desc" } | null;
