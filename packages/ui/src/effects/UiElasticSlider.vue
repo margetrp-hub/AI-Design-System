@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, ref, useId } from "vue";
+import { computeElasticStretch } from "@ai-design-system/effects";
 
 const value = defineModel<number>({ default: 50 });
 
@@ -48,13 +49,7 @@ function onPointerMove(event: PointerEvent) {
   if (!el) return;
   const rect = el.getBoundingClientRect();
   if (rect.width <= 0) return;
-  let over = 0;
-  if (event.clientX < rect.left) {
-    over = -Math.min(10, (rect.left - event.clientX) * 0.25);
-  } else if (event.clientX > rect.right) {
-    over = Math.min(10, (event.clientX - rect.right) * 0.25);
-  }
-  stretchX.value = Math.round(over * 10) / 10;
+  stretchX.value = computeElasticStretch(event.clientX, rect.left, rect.right);
 }
 
 function releaseDrag() {

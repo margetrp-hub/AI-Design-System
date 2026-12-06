@@ -7,6 +7,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.13.0] - 2026-12-06
+
+### Added & Refactored
+
+- **Shared Core Compaction & Single-Source Deduplication (`packages/tokens`, `packages/effects`, `packages/ui`, `packages/react`)**:
+  - Added `@ai-design-system/tokens/table-model` (with module-level `Intl.Collator` cache, unifying `paginationState`, `filterRows`, `sortRows`, `toggleSelection`, and `computeVirtualWindow`) and `@ai-design-system/tokens/appearance-presets` (frozen `DEFAULT_BUNDLES`, `DEFAULT_FONT_STOPS`, `DEFAULT_FONT_SIZE_STOPS`, `DEFAULT_DENSITIES`, `DEFAULT_DESIGNS`, `DEFAULT_PALETTES`, and `DEFAULT_FONTS` registries exported via `packages/tokens/package.json`).
+  - Converted Vue (`packages/ui/src/core/table-model.ts`, `UiAppearancePicker.vue`) and React (`packages/react/src/table-model.ts`, `appearance-picker.tsx`) consumers into thin re-export/binding layers over the single source of truth.
+  - Consolidated `clampNumber` across `packages/effects/{index,optical,craft}.js` alongside `DIAL_TICKS`, `DIAL_ARC_*`, `pointerDeltaToDialValue`, `formatDialReadout`, and `computeElasticStretch`; updated `UiTaglineReveal.vue` to share the ref-counted `useReducedMotion()` singleton; removed unused imports in `packages/react/src/primitives.tsx`.
+- **UI Token System Optimization (`packages/tokens`, `scripts/build-tokens.mjs`)**:
+  - Added semantic `base` tokens in `tokens.json` for focus rings (`focus-ring-width: 2px`, `focus-ring-offset: 2px`), layered stacking (`z-sticky: 10`, `z-dropdown: 1000`, `z-overlay: 2200`, `z-toast: 2400`, while retaining `overlay-z` for compatibility), and typography line heights (`line-height-tight: 1.25`, `line-height-base: 1.6`).
+  - Converted `designs.glass` inner edge highlight to theme-adaptive `color-mix(in srgb,var(--ui-glass-edge,#ffffff80) 85%,transparent)`.
+  - Precomputed frozen `categoryTokens.{light,dark}` and native color keys at module load in `packages/tokens/runtime.js`, exported zero-dependency `getContrastRatio(hexA, hexB)` and `toCssVars(options)` helpers, and emitted `zIndex` + `typography.lineHeight` groups in `dtcg.tokens.json`.
+- **Style Compaction & Documentation Sync (`packages/styles`, `docs/mcp.md`, `skills/ai-design-system`)**:
+  - Compacted shared stylesheet rules across `packages/styles/src/{agent,ai-base,appearance-picker,business,core-base,data-platform,governance,maas,media,workbench}.css` with zero visual regression (`core.css` `160,402 B`, `ai.css` `33,221 B`).
+  - Added sanitized native MCP server guide (`docs/mcp.md`) and synced `README.md`, `README.en.md`, `skills/ai-design-system/SKILL.md`, and `skills/ai-design-system/references/integration.md`.
+- **AI Proactive Optimization & Native Zero-Dependency MCP Server (`scripts/lib/ui-engine.mjs`, `scripts/ui.mjs`, `scripts/mcp-server.mjs`)**:
+  - Extracted pure design-system engine logic into `scripts/lib/ui-engine.mjs`, keeping `scripts/ui.mjs` CLI behavior and exit codes compatible while adding `npm run ui -- optimize [targetPath] [--fix] [--raw]`.
+  - Added zero-dependency stdio JSON-RPC 2.0 MCP server (`npm run ui:mcp` / `scripts/mcp-server.mjs`) supporting dual NDJSON and `Content-Length` framing, 9 tools (`design_doctor`, `design_find`, `design_show`, `design_list`, `design_brief`, `design_prompt`, `design_audit`, `design_optimize`, `design_tokens`), 3 resources (`design://manifest`, `design://tokens/dtcg`, `design://contract`), and 2 prompts (`design_build_page`, `design_review_page`), covered by `tests/mcp-server.test.mjs` and `tests/ui-cli.test.mjs`.
+
 ## [1.12.1] - 2026-12-06
 
 ### Fixed

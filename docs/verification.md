@@ -1,5 +1,11 @@
 # Verification
 
+## Release · 1.13.0 · Core Compaction, UI Tokens, `ui optimize` & Native MCP · 2026-12-06
+
+- **Shared Core, UI Tokens, `ui optimize` & Stdio MCP Server (`packages/tokens`, `packages/styles`, `packages/effects`, `packages/ui`, `packages/react`, `scripts/lib/ui-engine.mjs`, `scripts/mcp-server.mjs`)**:
+  - Verified shared token submodules (`@ai-design-system/tokens/table-model` and `@ai-design-system/tokens/appearance-presets`), semantic focus/z-index/line-height tokens + `dtcg.tokens.json` (`zIndex` & `typography.lineHeight`), adaptive glass edge highlight, `getContrastRatio()` / `toCssVars()` helpers, `ui optimize --fix` on consumer fixtures, and dual-framing (NDJSON & `Content-Length`) MCP Server across 9 tools, 3 resources, and 2 prompts in `tests/tokens.test.mjs`, `tests/ui-cli.test.mjs`, and `tests/mcp-server.test.mjs`.
+  - Verified with `node scripts/bump-version.mjs --check --include-lockfile` (`consistent` `1.13.0`), `npm run build:registry`, `npm run check` (`node --test tests/*.test.mjs`: `51/51` passed, `32.85s`), `npm run ui -- audit` (`clean`, `7` files scanned, `0` issues), `npm run ui -- optimize apps/catalog/src/cases` (`clean`, `7` files scanned, `0` suggestions), `npm run ui -- doctor` (`ready`, `433` components, `9/9` bundle budgets ok: `styles/core.css` `160,402 B` raw / `25,447 B` gzip, `styles/ai.css` `33,221 B` raw / `6,056 B` gzip, `tokens/tokens.css` `18,151 B` raw / `3,816 B` gzip), `npx playwright test --reporter=line` (`45 passed`, `3.3m`), and `npm run pack:all && npm run check:packages` (`6` `.tgz` packages verified).
+
 ## Release · 1.12.1 · Single-Line `base-select` & Compact Toolbar Slider Fix · 2026-12-06
 
 - **Native Select Wrapping & Toolbar Alignment (`packages/styles/src/native-controls.css`, `apps/catalog/src/library.css`)**:

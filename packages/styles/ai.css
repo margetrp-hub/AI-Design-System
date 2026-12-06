@@ -295,25 +295,6 @@
     rotate: 360deg;
   }
 }
-@media (max-width: 600px) {
-  .ui-ai-diff {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .ui-ai-diff > div + div {
-    border-left: 0;
-    border-top: 1px solid var(--ui-border);
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .ui-tool-status-icon {
-    animation: none !important;
-  }
-  .ui-ai-input-surface,
-  .ui-ai-send,
-  .ui-ai-suggestions button {
-    transition: none !important;
-  }
-}
 
 /* === Task Log === */
 
@@ -366,6 +347,7 @@
   border-radius: 50%;
   background: #ff6057;
   box-shadow: inset 0 0 0 1px #0002;
+  opacity: 1;
 }
 .ui-task-log .ui-terminal-lights i:nth-child(2) {
   background: #febc2e;
@@ -427,9 +409,6 @@
 }
 .ui-task-toolbar input {
   width: 100%;
-}
-.ui-task-toolbar input::placeholder {
-  color: var(--task-muted);
 }
 .ui-task-log button {
   font: inherit;
@@ -498,13 +477,17 @@
 .ui-task-row[data-level="success"] .ui-task-level {
   color: #83d8b1;
 }
-.ui-task-row[data-level="debug"] .ui-task-level {
+.ui-task-toolbar input::placeholder,
+.ui-task-row[data-level="debug"] .ui-task-level,
+.ui-task-footer [role="status"] > span:last-child,
+.ui-task-count,
+.ui-task-empty,
+.ui-task-notice {
   color: var(--task-muted);
 }
 .ui-task-empty,
 .ui-task-notice {
   margin: 0;
-  color: var(--task-muted);
 }
 .ui-task-notice {
   padding-bottom: 12px;
@@ -538,10 +521,6 @@
 }
 .ui-task-footer strong {
   font-weight: 500;
-}
-.ui-task-footer [role="status"] > span:last-child,
-.ui-task-count {
-  color: var(--task-muted);
 }
 .ui-task-status-dot {
   width: 6px;
@@ -577,37 +556,45 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
+  .ui-tool-status-icon {
+    animation: none !important;
+  }
+  .ui-ai-input-surface,
+  .ui-ai-send,
+  .ui-ai-suggestions button {
+    transition: none !important;
+  }
   .ui-task-cursor {
     animation: none;
   }
 }
 @media (max-width: 600px) {
+  .ui-ai-diff {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ui-ai-diff > div + div {
+    border-left: 0;
+    border-top: 1px solid var(--ui-border);
+  }
   .ui-task-row {
     grid-template-columns: 60px minmax(0, 1fr);
+    grid-template-rows: 14px auto;
     gap: 7px;
   }
   .ui-task-row time {
     grid-column: 1;
+    grid-row: 1;
     font-size: 9px;
   }
   .ui-task-level {
     grid-column: 1;
     grid-row: auto;
   }
-  .ui-task-row code {
-    grid-column: 2;
-    grid-row: span 2;
-  }
-  .ui-task-row {
-    grid-template-rows: 14px auto;
-  }
-  .ui-task-row time {
-    grid-row: 1;
-  }
   .ui-task-row .ui-task-level {
     grid-row: 2;
   }
   .ui-task-row code {
+    grid-column: 2;
     grid-row: 1/3;
   }
   .ui-task-viewport {
@@ -617,9 +604,6 @@
     margin-left: 0;
     width: 100%;
   }
-}
-.ui-task-log .ui-terminal-lights i {
-  opacity: 1;
 }
 .ui-task-log .ui-button[data-variant] {
   background: #ffffff09;
@@ -668,19 +652,18 @@
   width: min(100%, 720px);
   margin-inline: auto;
 }
-.ui-agent-sidebar {
-  border-right: 1px solid var(--ui-border);
+.ui-agent-sidebar,
+.ui-agent-inspector {
   background: var(--ui-soft);
   padding: var(--ui-space-3);
   min-width: 0;
   overflow-y: auto;
 }
+.ui-agent-sidebar {
+  border-right: 1px solid var(--ui-border);
+}
 .ui-agent-inspector {
   border-left: 1px solid var(--ui-border);
-  background: var(--ui-soft);
-  padding: var(--ui-space-3);
-  min-width: 0;
-  overflow-y: auto;
 }
 .ui-agent-main {
   display: grid;
@@ -892,7 +875,8 @@
   background: var(--ui-accent);
   animation: ui-task-blink 900ms steps(2) infinite;
 }
-.ui-chat-actions {
+.ui-chat-actions,
+.ui-approval-actions {
   display: flex;
   flex-wrap: wrap;
   gap: var(--ui-space-2);
@@ -1020,11 +1004,6 @@
   margin: 0;
   font-family: var(--ui-font-mono);
   overflow-wrap: anywhere;
-}
-.ui-approval-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--ui-space-2);
 }
 .ui-approval-resolved {
   margin: 0;
@@ -1267,7 +1246,8 @@ a.ui-citation-link:hover {
   font-variant-numeric: tabular-nums;
   color: var(--ui-muted);
 }
-.ui-agent-plan-list {
+.ui-agent-plan-list,
+.ui-agent-queue-list {
   list-style: none;
   margin: 0;
   padding: 0;
@@ -1366,8 +1346,16 @@ a.ui-citation-link:hover {
     border-top: 1px solid var(--ui-border);
   }
 }
-/* Batch 1 · Multi-Agent (4 components) */
-.ui-context-meter {
+/* Batch 1–4 · Multi-Agent, Orchestration & Multimodal Surfaces */
+.ui-context-meter,
+.ui-agent-queue,
+.ui-prompt-compare-col,
+.ui-eval-card,
+.ui-memory-card,
+.ui-workflow-node,
+.ui-knowledge-chunk,
+.ui-tool-schema,
+.ui-voice-wave {
   display: grid;
   gap: 8px;
   padding: 12px;
@@ -1409,14 +1397,6 @@ a.ui-citation-link:hover {
   color: var(--ui-muted);
 }
 
-.ui-agent-queue {
-  display: grid;
-  gap: 8px;
-  padding: 12px;
-  border: 1px solid var(--ui-border);
-  border-radius: var(--ui-panel-radius);
-  background: var(--ui-surface);
-}
 .ui-agent-queue-head {
   display: flex;
   align-items: center;
@@ -1424,13 +1404,6 @@ a.ui-citation-link:hover {
   gap: 8px;
   font-size: var(--ui-font-caption);
   font-weight: 600;
-}
-.ui-agent-queue-list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  gap: 6px;
 }
 .ui-agent-queue-item {
   display: flex;
@@ -1483,14 +1456,6 @@ a.ui-citation-link:hover {
   grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
   gap: 12px;
 }
-.ui-prompt-compare-col {
-  display: grid;
-  gap: 8px;
-  padding: 12px;
-  border: 1px solid var(--ui-border);
-  border-radius: var(--ui-panel-radius);
-  background: var(--ui-surface);
-}
 .ui-prompt-compare-col[data-selected="true"] {
   border-color: var(--ui-accent);
   background: color-mix(in srgb, var(--ui-accent-soft) 35%, var(--ui-surface));
@@ -1532,18 +1497,6 @@ a.ui-citation-link:hover {
   border-color: var(--ui-accent);
   background: var(--ui-accent-soft);
 }
-
-.ui-eval-card,
-.ui-memory-card,
-.ui-workflow-node,
-.ui-knowledge-chunk {
-  display: grid;
-  gap: 8px;
-  padding: 12px;
-  border: 1px solid var(--ui-border);
-  border-radius: var(--ui-panel-radius);
-  background: var(--ui-surface);
-}
 .ui-workflow-node[data-status="running"] {
   border-color: var(--ui-info);
 }
@@ -1554,16 +1507,6 @@ a.ui-citation-link:hover {
   border-color: var(--ui-success);
 }
 
-/* Batch 4 · Domain 04 Multimodal AI Schema & Voice Wave (2) */
-.ui-tool-schema,
-.ui-voice-wave {
-  display: grid;
-  gap: 8px;
-  padding: 12px;
-  border: 1px solid var(--ui-border);
-  border-radius: var(--ui-panel-radius);
-  background: var(--ui-surface);
-}
 .ui-voice-bars {
   display: flex;
   align-items: center;

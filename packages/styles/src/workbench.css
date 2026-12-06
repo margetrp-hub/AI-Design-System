@@ -1,11 +1,15 @@
 /* Batch 1 · Domain 01: Professional Workbench & Scheduling (12 components) */
-.ui-tree {
+.ui-tree,
+.ui-timeline-grid {
   display: grid;
   gap: 8px;
   padding: var(--ui-inset);
   border: 1px solid var(--ui-border);
   border-radius: var(--ui-panel-radius);
   background: var(--ui-surface);
+}
+.ui-timeline-grid {
+  overflow-x: auto;
 }
 .ui-tree-search {
   margin-bottom: 4px;
@@ -56,11 +60,6 @@
   font-size: var(--ui-font-caption);
   text-align: left;
   cursor: pointer;
-}
-.ui-tree-item[aria-selected="true"] {
-  background: var(--ui-accent-soft);
-  color: var(--ui-accent);
-  font-weight: 600;
 }
 .ui-tree-item:disabled {
   opacity: 0.45;
@@ -123,15 +122,6 @@
   flex-wrap: wrap;
 }
 
-.ui-timeline-grid {
-  display: grid;
-  gap: 8px;
-  padding: var(--ui-inset);
-  border: 1px solid var(--ui-border);
-  border-radius: var(--ui-panel-radius);
-  background: var(--ui-surface);
-  overflow-x: auto;
-}
 .ui-timeline-header {
   display: grid;
   grid-template-columns: 150px minmax(380px, 1fr);
@@ -183,17 +173,9 @@
   text-overflow: ellipsis;
   cursor: pointer;
 }
-.ui-timeline-bar[data-tone="success"] {
-  background: var(--ui-success-soft);
-  color: var(--ui-success);
-}
 .ui-timeline-bar[data-tone="warning"] {
   background: var(--ui-warning-soft);
   color: var(--ui-warning);
-}
-.ui-timeline-bar[data-tone="danger"] {
-  background: var(--ui-danger-soft);
-  color: var(--ui-danger);
 }
 .ui-timeline-bar[data-tone="info"] {
   background: var(--ui-info-soft);
@@ -241,10 +223,12 @@
   border-radius: 3px;
   white-space: pre-wrap;
 }
+.ui-timeline-bar[data-tone="success"],
 .ui-diff-line[data-kind="add"] {
   background: var(--ui-success-soft);
   color: var(--ui-success);
 }
+.ui-timeline-bar[data-tone="danger"],
 .ui-diff-line[data-kind="remove"] {
   background: var(--ui-danger-soft);
   color: var(--ui-danger);
@@ -270,10 +254,6 @@
   border: 1px solid var(--ui-border);
   border-radius: var(--ui-panel-radius);
   background: var(--ui-surface);
-}
-.ui-stepper-step[data-status="current"] {
-  border-color: var(--ui-accent);
-  background: var(--ui-accent-soft);
 }
 .ui-stepper-step[data-status="done"] {
   border-color: var(--ui-success);
@@ -379,7 +359,8 @@
   padding: var(--ui-inset);
 }
 
-.ui-calendar-month {
+.ui-calendar-month,
+.ui-property-sheet {
   display: grid;
   gap: 10px;
   padding: var(--ui-inset);
@@ -421,6 +402,7 @@
 .ui-calendar-day[data-outside="true"] {
   opacity: 0.45;
 }
+.ui-stepper-step[data-status="current"],
 .ui-calendar-day[aria-pressed="true"] {
   border-color: var(--ui-accent);
   background: var(--ui-accent-soft);
@@ -430,14 +412,6 @@
   color: var(--ui-accent);
 }
 
-.ui-property-sheet {
-  display: grid;
-  gap: 10px;
-  padding: var(--ui-inset);
-  border: 1px solid var(--ui-border);
-  border-radius: var(--ui-panel-radius);
-  background: var(--ui-surface);
-}
 .ui-property-row {
   display: grid;
   grid-template-columns: minmax(110px, 0.7fr) minmax(0, 1.3fr);
@@ -467,6 +441,7 @@
   text-decoration: none;
   font-size: var(--ui-font-caption);
 }
+.ui-tree-item[aria-selected="true"],
 .ui-section-nav a[aria-current="location"] {
   background: var(--ui-accent-soft);
   color: var(--ui-accent);

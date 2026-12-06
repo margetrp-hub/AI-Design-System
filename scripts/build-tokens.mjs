@@ -143,6 +143,8 @@ function buildDtcgTokens(src) {
     "icon-md",
     "icon-lg",
     "icon-xl",
+    "focus-ring-width",
+    "focus-ring-offset",
   ]) {
     if (src.base[key]) {
       spacing[key] = { $type: "dimension", $value: src.base[key] };
@@ -206,7 +208,17 @@ function buildDtcgTokens(src) {
         base: { $type: "dimension", $value: src.base["font-base"] },
         title: { $type: "dimension", $value: src.base["font-title"] },
       },
+      lineHeight: {
+        tight: { $type: "number", $value: Number(src.base["line-height-tight"]) },
+        base: { $type: "number", $value: Number(src.base["line-height-base"]) },
+      },
       families,
+    },
+    zIndex: {
+      sticky: { $type: "number", $value: Number(src.base["z-sticky"]) },
+      dropdown: { $type: "number", $value: Number(src.base["z-dropdown"]) },
+      overlay: { $type: "number", $value: Number(src.base["z-overlay"]) },
+      toast: { $type: "number", $value: Number(src.base["z-toast"]) },
     },
     motion,
   };

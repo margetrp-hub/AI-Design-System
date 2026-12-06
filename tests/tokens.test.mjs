@@ -1,10 +1,11 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { readFileSync } from 'node:fs'
-import { resolveTokens, getNativeTokens, getChartPalette } from '../packages/tokens/runtime.js'
+import { existsSync, readFileSync } from 'node:fs'
+import { resolveTokens, getNativeTokens, getChartPalette, getContrastRatio, toCssVars } from '../packages/tokens/runtime.js'
 import { definitions } from '../packages/tokens/definitions.js'
-function luminance(hex) {const c=hex.slice(1).match(/../g).map(v=>parseInt(v,16)/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4);return c[0]*.2126+c[1]*.7152+c[2]*.0722}
-function contrast(a,b) {const [light,dark]=[luminance(a),luminance(b)].sort((a,b)=>b-a);return (light+.05)/(dark+.05)}
+import * as appearancePresets from '../packages/tokens/appearance-presets.js'
+import * as sharedTableModel from '../packages/tokens/table-model.js'
+const contrast = getContrastRatio
 test('every skin, palette and appearance retains readable text and controls',()=>{
   for(const skin of Object.keys(definitions.skins)) for(const palette of Object.keys(definitions.palettes)) for(const mode of ['light','dark']) {
     const t=resolveTokens({skin,mode,palette})
@@ -198,4 +199,54 @@ test('vermilion palette, paper/brushed/halftone decorations, stamp feel and CJK 
     assert.match(css, /data-ui-button-feel="stamp"/, `${rel} stamp`)
     assert.match(css, /data-ui-heading-font="noto-serif"/, `${rel} CJK serif tracking`)
   }
+})
+
+test('semantic focus/z-index/line-height tokens, adaptive glass edge highlight, toCssVars, getContrastRatio and shared token submodules work cleanly', () => {
+  const baseTokens = resolveTokens({ design: 'glass', mode: 'dark', palette: 'iris' })
+  assert.equal(baseTokens['focus-ring-width'], '2px')
+  assert.equal(baseTokens['focus-ring-offset'], '2px')
+  assert.equal(baseTokens['z-sticky'], '10')
+  assert.equal(baseTokens['z-dropdown'], '1000')
+  assert.equal(baseTokens['z-overlay'], '2200')
+  assert.equal(baseTokens['z-toast'], '2400')
+  assert.equal(baseTokens['overlay-z'], '2200')
+  assert.equal(baseTokens['line-height-tight'], '1.25')
+  assert.equal(baseTokens['line-height-base'], '1.6')
+  assert.match(baseTokens.shadow, /color-mix\(in srgb,var\(--ui-glass-edge,#ffffff80\) 85%,transparent\)/)
+  assert.match(baseTokens['overlay-shadow'], /color-mix\(in srgb,var\(--ui-glass-edge,#ffffff80\) 85%,transparent\)/)
+  assert.match(baseTokens['button-shadow'], /color-mix\(in srgb,var\(--ui-glass-edge,#ffffff80\) 85%,transparent\)/)
+
+  const vars = toCssVars({ mode: 'dark', palette: 'iris', design: 'glass' })
+  assert.equal(vars['--ui-canvas'], baseTokens.canvas)
+  assert.equal(vars['--ui-z-toast'], '2400')
+  assert.equal(vars['--ui-focus-ring-width'], '2px')
+
+  assert.equal(getContrastRatio('#ffffff', '#000000'), 21)
+  assert.equal(getContrastRatio('#fff', '#000'), 21)
+  assert.throws(() => getContrastRatio('invalid', '#000'), TypeError)
+
+  const dtcg = JSON.parse(readFileSync(new URL('../packages/tokens/dtcg.tokens.json', import.meta.url), 'utf8'))
+  assert.deepEqual(dtcg.zIndex.sticky, { $type: 'number', $value: 10 })
+  assert.deepEqual(dtcg.zIndex.dropdown, { $type: 'number', $value: 1000 })
+  assert.deepEqual(dtcg.zIndex.overlay, { $type: 'number', $value: 2200 })
+  assert.deepEqual(dtcg.zIndex.toast, { $type: 'number', $value: 2400 })
+  assert.deepEqual(dtcg.typography.lineHeight.tight, { $type: 'number', $value: 1.25 })
+  assert.deepEqual(dtcg.typography.lineHeight.base, { $type: 'number', $value: 1.6 })
+
+  const tokensPkg = JSON.parse(readFileSync(new URL('../packages/tokens/package.json', import.meta.url), 'utf8'))
+  for (const sub of ['table-model', 'appearance-presets']) {
+    assert.ok(`./${sub}` in tokensPkg.exports, `missing ./${sub} in exports`)
+    assert.ok(tokensPkg.files.includes(`${sub}.js`), `missing ${sub}.js in files`)
+    assert.ok(tokensPkg.files.includes(`${sub}.d.ts`), `missing ${sub}.d.ts in files`)
+    assert.ok(existsSync(new URL(`../packages/tokens/${sub}.js`, import.meta.url)))
+    assert.ok(existsSync(new URL(`../packages/tokens/${sub}.d.ts`, import.meta.url)))
+  }
+
+  assert.ok(Object.isFrozen(appearancePresets.DEFAULT_BUNDLES) && appearancePresets.DEFAULT_BUNDLES.length >= 4)
+  assert.ok(Object.isFrozen(appearancePresets.DEFAULT_FONT_STOPS))
+  assert.ok(Object.isFrozen(appearancePresets.DEFAULT_DENSITIES))
+  assert.ok(Object.isFrozen(appearancePresets.DEFAULT_DESIGNS))
+  assert.ok(Object.isFrozen(appearancePresets.DEFAULT_PALETTES))
+  assert.ok(Object.isFrozen(appearancePresets.DEFAULT_FONTS))
+  assert.equal(typeof sharedTableModel.computeVirtualWindow, 'function')
 })

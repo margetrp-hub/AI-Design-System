@@ -1,7 +1,4 @@
-import { observeActivity } from "./index.js";
-
-const clamp = (v, min, max, fallback) =>
-  Number.isFinite(v) ? Math.min(max, Math.max(min, v)) : fallback;
+import { observeActivity, clampNumber as clamp } from "./index.js";
 
 const BAYER_4X4 = [
   [0, 8, 2, 10],
@@ -535,6 +532,59 @@ export function dialAngleToValue(angleDeg, min = 0, max = 100, step = 1) {
   const lo = Number.isFinite(min) ? min : 0;
   const hi = Number.isFinite(max) && max > lo ? max : lo + 100;
   return clampDialValue(lo + ratio * (hi - lo), lo, hi, step);
+}
+
+export const DIAL_ARC_CIRCUMFERENCE = 2 * Math.PI * 43;
+export const DIAL_ARC_TOTAL = DIAL_ARC_CIRCUMFERENCE * 0.75;
+
+export const DIAL_TICKS = Object.freeze(
+  Array.from({ length: 29 }, (_, idx) => {
+    const deg = -135 + (idx / 28) * 270;
+    const rad = ((deg - 90) * Math.PI) / 180;
+    const major = idx % 7 === 0;
+    const rInner = major ? 49 : 52;
+    const rOuter = 58;
+    return Object.freeze({
+      idx,
+      deg,
+      major,
+      x1: Number((66 + Math.cos(rad) * rInner).toFixed(2)),
+      y1: Number((66 + Math.sin(rad) * rInner).toFixed(2)),
+      x2: Number((66 + Math.cos(rad) * rOuter).toFixed(2)),
+      y2: Number((66 + Math.sin(rad) * rOuter).toFixed(2)),
+    });
+  }),
+);
+
+export function pointerDeltaToDialValue(
+  dx,
+  dy,
+  currentAngle,
+  min = 0,
+  max = 100,
+  step = 1,
+) {
+  if (Math.hypot(dx, dy) < 6) return null;
+  const deg = (Math.atan2(dx, -dy) * 180) / Math.PI;
+  if (Math.abs(deg) > 155) {
+    return clampDialValue(currentAngle >= 0 ? max : min, min, max, step);
+  }
+  return dialAngleToValue(deg, min, max, step);
+}
+
+export function formatDialReadout(value, step = 1, unit = "") {
+  const decimals = Math.min(4, (String(step).split(".")[1] || "").length);
+  return `${Number(value).toFixed(decimals)}${unit}`;
+}
+
+export function computeElasticStretch(clientX, left, right, maxStretch = 10) {
+  let over = 0;
+  if (clientX < left) {
+    over = -Math.min(maxStretch, (left - clientX) * 0.25);
+  } else if (clientX > right) {
+    over = Math.min(maxStretch, (clientX - right) * 0.25);
+  }
+  return Math.round(over * 10) / 10;
 }
 
 export function tokenizeTagline(text) {

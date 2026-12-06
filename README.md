@@ -4,7 +4,7 @@
 
 一个持续生长的个人设计工坊：可安装的 Vue / React 组件（`@ai-design-system/*`）、完整视觉语言、页面骨架、动效与 AI 设计技能。自由搭配外观，也保留每种设计自己的性格。
 
-[在线体验](https://margetrp-hub.github.io/AI-Design-System/) · [English](README.en.md) · [设计 Skill](skills/ai-design-system/SKILL.md) · [接入指南](docs/integration.md) · [设计契约](DESIGN.md) · [更新日志](CHANGELOG.md)
+[在线体验](https://margetrp-hub.github.io/AI-Design-System/) · [English](README.en.md) · [设计 Skill](skills/ai-design-system/SKILL.md) · [MCP 接入](docs/mcp.md) · [接入指南](docs/integration.md) · [设计契约](DESIGN.md) · [更新日志](CHANGELOG.md)
 
 ![栖间：原创空间、家具与几何伙伴](docs/screenshots/studio.png)
 
@@ -19,7 +19,7 @@
 | 完整案例 | **8 套零重复旗舰母版**（`apple`、`stripe`、`vercel`、`linear`、`astryx`、`kinetic`、`claude`、`ibm`，已从核心消费包解耦至 `apps/catalog`）；真实视口预览、宽度滑杆、旋转与辅助网格 |
 | 交互资产 | 光束、星尘、流体（`fluid`）、棱纹玻璃（`fluted-glass`）、Bayer/半色调抖动（`UiDitherCanvas`）、渐进景深羽化（`UiProgressiveBlur`）、角色、轨道、流光边框、文字与滚轮跳字动效、折页札记、原创栖间场景 |
 | 页面内 AI & Agent | 建议审阅、三态 `UiAgentShell`、多步计划条 `UiAgentPlanBar`、代码块 `UiCodeBlock`、斜杠命令 `UiSlashCommandMenu`、思考链、审批卡、引用、评价追问 `UiMessageFeedback`、Mac / Windows 任务日志 |
-| AI 使用入口 | 源码生成的接口清单、`doctor`（含核心包体积预算门禁）/ `audit`（反 AI Slop 审美门禁）/ `brief` / `prompt` / `install` / `sync` CLI、任务组合、可移植 Skill |
+| AI 使用入口 | 零外部依赖原生 **MCP Server**（`npm run ui:mcp`，9 Tools / 3 Resources / 2 Prompts，直连 Antigravity / Claude Code / Codex / Cursor）、源码生成的接口清单、`doctor`（核心包体积预算门禁）/ `audit`（反 AI Slop 审美门禁）/ `optimize`（消费侧性能与主题主动优化引擎，支持 `--fix` 安全重写）/ `brief` / `prompt` / `install` / `sync` CLI、任务组合、可移植 Skill |
 
 ![视觉语言与页面组合器](docs/screenshots/composer.png)
 
@@ -58,7 +58,7 @@ npm run dev
 
 ## 在自己的项目中使用
 
-运行 `npm run pack:ui`、`npm run pack:react` 或 `npm run pack:all`（产物统一输出至 `dist/packs/`；打 `v*` Tag 时由 GitHub Actions [release.yml](.github/workflows/release.yml) 自动校验打包发布），在消费方可通过 `npm run ui -- sync --target <dir> [--mode tgz|css] [--framework <vue|react>]` 一键同步生成的 tokens、styles、effects、stream 和框架包五个 `1.12.1` tgz（或纯静态 CSS）。推荐按分层导入组件与 CSS（`core` / `ai` / `effects` / `studio` 及 `languages/<name>.css` 单语言按需样式），图表可配合 `@ai-design-system/tokens` 的 `getChartPalette()` 自动适配明暗模式，字体包按需由消费方自行安装。详见 [接入指南](docs/integration.md)。
+运行 `npm run pack:ui`、`npm run pack:react` 或 `npm run pack:all`（产物统一输出至 `dist/packs/`；打 `v*` Tag 时由 GitHub Actions [release.yml](.github/workflows/release.yml) 自动校验打包发布），在消费方可通过 `npm run ui -- sync --target <dir> [--mode tgz|css] [--framework <vue|react>]` 一键同步生成的 tokens、styles、effects、stream 和框架包五个 `1.13.0` tgz（或纯静态 CSS）。推荐按分层导入组件与 CSS（`core` / `ai` / `effects` / `studio` 及 `languages/<name>.css` 单语言按需样式），图表可配合 `@ai-design-system/tokens` 的 `getChartPalette()` 自动适配明暗模式，字体包按需由消费方自行安装。详见 [接入指南](docs/integration.md)。
 
 ```vue
 <script setup lang="ts">
@@ -74,15 +74,17 @@ import '@ai-design-system/styles/languages/astryx.css'
 </template>
 ```
 
-React 使用 `@ai-design-system/react/core`、`@ai-design-system/react/ai` 与 `@ai-design-system/react/effects`（`v1.12.1` 已导出 **208 个生产组件**，在保持仅 `@radix-ui/react-slot` 单一外部运行时依赖前提下，与 Vue 核心原语、Agent UI 套件、10 大通用业务域、WebGL2 光学/着色器微交互原语、顶栏微交互与桌面/移动端跨端能力全面齐平；设计令牌同时提供 W3C DTCG 标准文件 `@ai-design-system/tokens/dtcg.tokens.json`）。包可自行构建或从 [Releases](https://github.com/margetrp-hub/AI-Design-System/releases) 下载；目前未发布到 npm registry。类型和 API 以 [组件清单](registry/manifest.json) 为准，同名 Vue / React 组件仅保留各自必要框架差异。
+React 使用 `@ai-design-system/react/core`、`@ai-design-system/react/ai` 与 `@ai-design-system/react/effects`（`v1.13.0` 已导出 **208 个生产组件**，在保持仅 `@radix-ui/react-slot` 单一外部运行时依赖前提下，与 Vue 核心原语、Agent UI 套件、10 大通用业务域、WebGL2 光学/着色器微交互原语、顶栏微交互与桌面/移动端跨端能力全面齐平；设计令牌同时提供 W3C DTCG 标准文件 `@ai-design-system/tokens/dtcg.tokens.json`）。包可自行构建或从 [Releases](https://github.com/margetrp-hub/AI-Design-System/releases) 下载；目前未发布到 npm registry。类型和 API 以 [组件清单](registry/manifest.json) 为准，同名 Vue / React 组件仅保留各自必要框架差异。
 
 ## 让 AI 直接使用
 
-将 [skills/ai-design-system](skills/ai-design-system) 目录复制到工具支持的 skills 目录，调用 `$ai-design-system`。它先识别框架、任务与参考，再查询真正存在的组件。
+将 [skills/ai-design-system](skills/ai-design-system) 目录复制到工具支持的 skills 目录调用 `$ai-design-system`，或在 Antigravity、Claude Code、Codex、Cursor 中直接挂载内置零依赖 **MCP Server**（`npm run ui:mcp` / `node scripts/mcp-server.mjs`，四端配置见 [MCP 接入指南](docs/mcp.md)）。它会先识别框架、任务与参考，查询真正存在的组件与实时 `--ui-*` 令牌，并在交付前主动运行 `audit` 与 `optimize` 收敛样式体积、主题语义和渲染性能。
 
 ```sh
+npm run ui:mcp
 npm run ui -- doctor
 npm run ui -- audit apps/catalog/src/cases --raw
+npm run ui -- optimize apps/catalog/src/cases --raw
 npm run ui -- brief --framework react --page landing --raw
 npm run ui -- list --framework react --layer core
 npm run ui -- find --framework vue 旋钮
@@ -91,7 +93,7 @@ npm run ui -- show --framework react UiDataTable
 
 > 用 OHLao Craft UI 做一个墨界（`geist`）风格的部署与日志总控页。保留钴蓝配色，使用侧导航和 Mac 风格日志；明确加载、失败和重试状态。
 
-Skill 将视觉语言、配色、字体和页面骨架分别选择，并使用真实组件接口。[AI 接入](docs/ai.md) · [任务组合](registry/tasks.json) · [规划与吸收方式](docs/architecture.md)
+Skill 将视觉语言、配色、字体和页面骨架分别选择，并使用真实组件接口。[MCP 接入指南](docs/mcp.md) · [AI 接入](docs/ai.md) · [任务组合](registry/tasks.json) · [规划与吸收方式](docs/architecture.md)
 
 ![流式日志设计实例](docs/screenshots/terminal.png)
 

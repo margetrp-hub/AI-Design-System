@@ -747,7 +747,7 @@ test("React table-model retains numeric sorting, filtering, selection and pagina
   });
 });
 
-test("React UiAppearancePicker SSR renders visual theme cards and font-size range slider", () => {
+test("React UiAppearancePicker SSR renders visual theme cards and font-size range slider", async () => {
   const html = renderToStaticMarkup(
     h(ReactCore.UiAppearancePicker, {
       inline: true,
@@ -792,6 +792,14 @@ test("React UiAppearancePicker SSR renders visual theme cards and font-size rang
   );
   assert.doesNotMatch(hiddenResetHtml, /恢复默认/);
   assert.match(hiddenResetHtml, /16px/);
+
+  const reactApMod = await import("../packages/react/dist/appearance-picker.js");
+  const tokenApMod = await import("@ai-design-system/tokens/appearance-presets");
+  assert.equal(reactApMod.DEFAULT_BUNDLES, tokenApMod.DEFAULT_BUNDLES);
+  assert.equal(reactApMod.DEFAULT_FONT_STOPS, tokenApMod.DEFAULT_FONT_STOPS);
+  assert.equal(reactApMod.DEFAULT_DESIGNS, tokenApMod.DEFAULT_DESIGNS);
+  assert.equal(reactApMod.DEFAULT_PALETTES, tokenApMod.DEFAULT_PALETTES);
+  assert.equal(reactApMod.DEFAULT_FONTS, tokenApMod.DEFAULT_FONTS);
 });
 
 test("React optical & zero-GC components SSR render semantic stages safely", () => {

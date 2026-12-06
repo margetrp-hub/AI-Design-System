@@ -49,14 +49,14 @@ test("ui prompt exits with code 3 when component is unavailable for target frame
   assert.ok(data.related.includes("vue:UiLayout"));
 });
 
-test("ui doctor reports 433 components, bundle size budgets, and v1.12.1 keywords cover optical glass, craft shaders, appearance picker, navbar, and sync", () => {
+test("ui doctor reports 433 components, bundle size budgets, and v1.13.0 keywords cover optical glass, craft shaders, appearance picker, navbar, and sync", () => {
   const doc = runUi(["doctor"]);
   assert.equal(doc.status, 0, doc.stderr);
   const doctorData = JSON.parse(doc.stdout);
   assert.equal(doctorData.state, "ready");
   assert.equal(doctorData.components, 433);
-  assert.equal(doctorData.packages.vue.version, "1.12.1");
-  assert.equal(doctorData.packages.react.version, "1.12.1");
+  assert.equal(doctorData.packages.vue.version, "1.13.0");
+  assert.equal(doctorData.packages.react.version, "1.13.0");
   assert.equal(doctorData.bundleBudgets.status, "ok");
   assert.ok(Array.isArray(doctorData.bundleBudgets.items) && doctorData.bundleBudgets.items.length >= 9);
 
@@ -153,7 +153,7 @@ test("ui doctor reports 433 components, bundle size budgets, and v1.12.1 keyword
 
   const briefRaw = runUi(["brief", "--framework", "vue", "--page", "admin", "--design", "geist", "--raw"]);
   assert.equal(briefRaw.status, 0, briefRaw.stderr);
-  assert.match(briefRaw.stdout, /# DESIGN\.md · ADMIN 设计简报（vue · geist · v1\.12\.1）/);
+  assert.match(briefRaw.stdout, /# DESIGN\.md · ADMIN 设计简报（vue · geist · v1\.13\.0）/);
   assert.match(briefRaw.stdout, /Reference Lock/);
   assert.match(briefRaw.stdout, /Decision Ledger/);
 
@@ -161,11 +161,11 @@ test("ui doctor reports 433 components, bundle size budgets, and v1.12.1 keyword
   assert.equal(installReact.status, 0, installReact.stderr);
   const reactInstallData = JSON.parse(installReact.stdout);
   assert.equal(reactInstallData.state, "matched");
-  assert.equal(reactInstallData.pnpmOverrides["@ai-design-system/react"], "file:vendor/ai-design-system-react-1.12.1.tgz");
-  assert.equal(reactInstallData.pnpmOverrides["@ai-design-system/tokens"], "file:vendor/ai-design-system-tokens-1.12.1.tgz");
-  assert.equal(reactInstallData.pnpmOverrides["@ai-design-system/styles"], "file:vendor/ai-design-system-styles-1.12.1.tgz");
-  assert.equal(reactInstallData.pnpmOverrides["@ai-design-system/effects"], "file:vendor/ai-design-system-effects-1.12.1.tgz");
-  assert.equal(reactInstallData.pnpmOverrides["@ai-design-system/stream"], "file:vendor/ai-design-system-stream-1.12.1.tgz");
+  assert.equal(reactInstallData.pnpmOverrides["@ai-design-system/react"], "file:vendor/ai-design-system-react-1.13.0.tgz");
+  assert.equal(reactInstallData.pnpmOverrides["@ai-design-system/tokens"], "file:vendor/ai-design-system-tokens-1.13.0.tgz");
+  assert.equal(reactInstallData.pnpmOverrides["@ai-design-system/styles"], "file:vendor/ai-design-system-styles-1.13.0.tgz");
+  assert.equal(reactInstallData.pnpmOverrides["@ai-design-system/effects"], "file:vendor/ai-design-system-effects-1.13.0.tgz");
+  assert.equal(reactInstallData.pnpmOverrides["@ai-design-system/stream"], "file:vendor/ai-design-system-stream-1.13.0.tgz");
   assert.equal(reactInstallData.styleImports.layered, "@ai-design-system/react/layered.css");
 
   const installVue = runUi(["install", "--framework", "vue", "--dir", "vendor", "--raw"]);
@@ -178,7 +178,7 @@ test("ui doctor reports 433 components, bundle size budgets, and v1.12.1 keyword
   const syncTgzData = JSON.parse(syncTgz.stdout);
   assert.equal(syncTgzData.state, "dry-run");
   assert.equal(syncTgzData.mode, "tgz");
-  assert.equal(syncTgzData.version, "1.12.1");
+  assert.equal(syncTgzData.version, "1.13.0");
   assert.equal(syncTgzData.copied.length, 5);
 
   const syncCss = runUi(["sync", "--mode", "css", "--target", "./tmp-sync-css", "--dry-run"]);
@@ -186,7 +186,7 @@ test("ui doctor reports 433 components, bundle size budgets, and v1.12.1 keyword
   const syncCssData = JSON.parse(syncCss.stdout);
   assert.equal(syncCssData.state, "dry-run");
   assert.equal(syncCssData.mode, "css");
-  assert.equal(syncCssData.version, "1.12.1");
+  assert.equal(syncCssData.version, "1.13.0");
   assert.ok(syncCssData.files.includes("ai.css"));
   assert.ok(syncCssData.files.includes("languages/astryx.css"));
 });
@@ -282,7 +282,7 @@ test("bump-version.mjs --check verifies root and all 6 workspace packages are al
   assert.equal(res.status, 0, res.stderr);
   const data = JSON.parse(res.stdout);
   assert.equal(data.state, "consistent");
-  assert.equal(data.version, "1.12.1");
+  assert.equal(data.version, "1.13.0");
   assert.equal(data.packages.length, 6);
   assert.ok(data.internalDependenciesChecked >= 9);
 });
@@ -303,5 +303,99 @@ test("core.css includes native-controls.css browser polish & pseudo-elements", (
     "caret-color: var(--ui-accent);",
   ]) {
     assert.ok(coreCss.includes(needle), `Missing ${needle} in packages/styles/core.css`);
+  }
+});
+
+test("ui optimize prioritizes consumer performance/theme/aesthetic suggestions and safely applies --fix in temp dir", () => {
+  const tmpRoot = mkdtempSync(path.join(os.tmpdir(), "ohlao-ui-optimize-"));
+  try {
+    const appDir = path.join(tmpRoot, "app");
+    mkdirSync(appDir, { recursive: true });
+    const vueFile = path.join(appDir, "SamplePage.vue");
+    const cssFile = path.join(appDir, "sample.css");
+
+    writeFileSync(
+      vueFile,
+      [
+        "<script setup lang=\"ts\">",
+        "import '@ai-design-system/ui/style.css';",
+        "window.addEventListener('scroll', () => {});",
+        "</script>",
+        "<template><h1 class=\"font-black\" style=\"color: #ffffff\">Revolutionize workflow</h1></template>",
+      ].join("\n"),
+      "utf8",
+    );
+    writeFileSync(
+      cssFile,
+      [
+        ".card { font-weight: 900; transition: all 200ms ease; backdrop-filter: blur(48px); }",
+        ".badge { transition: all; }",
+        ".ui-button { color: #000 !important; }",
+      ].join("\n"),
+      "utf8",
+    );
+
+    const previewRes = runUi(["optimize", appDir]);
+    assert.equal(previewRes.status, 0, previewRes.stderr);
+    const previewData = JSON.parse(previewRes.stdout);
+    assert.equal(previewData.state, "advised");
+    assert.equal(previewData.scannedFiles, 2);
+    assert.equal(previewData.fixedCount, 0);
+    assert.ok(previewData.summary.high >= 4);
+    assert.ok(previewData.summary.fixable >= 4);
+    const rules = new Set(previewData.suggestions.map((s) => s.rule));
+    assert.ok(rules.has("full-bundle-style-import"));
+    assert.ok(rules.has("inline-hardcoded-color"));
+    assert.ok(rules.has("css-transition-all"));
+    assert.ok(rules.has("black-font-weight"));
+    assert.ok(rules.has("excessive-backdrop-blur"));
+    assert.ok(rules.has("important-ui-override"));
+    assert.ok(rules.has("unthrottled-scroll-listener"));
+    assert.ok(rules.has("banned-marketing-filler"));
+    assert.ok(previewData.expectedBenefits.length >= 4);
+    // High-priority suggestions precede low-priority ones
+    const priorities = previewData.suggestions.map((s) => s.priority);
+    const firstLow = priorities.indexOf("low");
+    const lastHigh = priorities.lastIndexOf("high");
+    assert.ok(firstLow > lastHigh, "high priority suggestions must appear before low priority ones");
+
+    const rawPreview = runUi(["optimize", appDir, "--raw"]);
+    assert.equal(rawPreview.status, 0, rawPreview.stderr);
+    assert.match(rawPreview.stdout, /# OHLao Craft UI 主动优化报告（ui optimize）/);
+    assert.match(rawPreview.stdout, /layered\.css/);
+    assert.match(rawPreview.stdout, /预期收益：/);
+
+    const fixRes = runUi(["optimize", appDir, "--fix"]);
+    assert.equal(fixRes.status, 0, fixRes.stderr);
+    const fixData = JSON.parse(fixRes.stdout);
+    assert.equal(fixData.state, "fixed");
+    assert.ok(fixData.fixedCount >= 5);
+    assert.equal(fixData.modifiedFiles.length, 2);
+
+    const updatedVue = readFileSync(vueFile, "utf8");
+    const updatedCss = readFileSync(cssFile, "utf8");
+    assert.ok(!updatedVue.includes("font-black"));
+    assert.ok(updatedVue.includes("font-bold"));
+    assert.ok(updatedVue.includes("color: #ffffff"), "unsafe inline color rewrite should not happen");
+    assert.ok(updatedCss.includes("font-weight: 700"));
+    assert.ok(!updatedCss.includes("font-weight: 900"));
+    assert.ok(!updatedCss.includes("transition: all"));
+    assert.ok(updatedCss.includes("transition: color, background-color, border-color, transform, opacity;"));
+    assert.ok(updatedCss.includes("color 200ms ease, background-color 200ms ease, border-color 200ms ease, transform 200ms ease, opacity 200ms ease"));
+    assert.ok(updatedCss.includes("blur(16px)"));
+    assert.ok(updatedCss.includes(".ui-button { color: #000 !important; }"), "unsafe !important override stays untouched");
+
+    const cleanTargetDir = path.join(tmpRoot, "clean");
+    mkdirSync(cleanTargetDir, { recursive: true });
+    writeFileSync(
+      path.join(cleanTargetDir, "Clean.css"),
+      ".card { color: var(--ui-text); font-weight: 600; transition: transform 150ms ease; }\n",
+      "utf8",
+    );
+    const cleanOptRes = runUi(["optimize", cleanTargetDir]);
+    assert.equal(cleanOptRes.status, 0, cleanOptRes.stderr);
+    assert.equal(JSON.parse(cleanOptRes.stdout).state, "clean");
+  } finally {
+    rmSync(tmpRoot, { recursive: true, force: true });
   }
 });

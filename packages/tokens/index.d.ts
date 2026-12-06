@@ -51,6 +51,8 @@ export interface TokenOptions {
   motion?: MotionPreset;
 }
 export function resolveTokens(options?: TokenOptions): Record<string, string>;
+export function toCssVars(options?: TokenOptions): Record<string, string>;
+export function getContrastRatio(hexA: string, hexB: string): number;
 export function getNativeTokens(
   options?: TokenOptions & { scale?: number; reducedMotion?: boolean },
 ): {

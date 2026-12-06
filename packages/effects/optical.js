@@ -1,7 +1,4 @@
-import { observeActivity } from "./index.js";
-
-const clamp = (v, a, b, fallback = a) =>
-  Number.isFinite(v) ? Math.min(b, Math.max(a, v)) : fallback;
+import { observeActivity, clampNumber as clamp } from "./index.js";
 
 const clamp01 = (v) => clamp(v, 0, 1, 0);
 

@@ -1,11 +1,15 @@
 /* Batch 2 · Domain 07 (12 Access Governance, Multi-Tenant & Security Components) */
-.ui-perm-matrix {
+.ui-perm-matrix,
+.ui-share-invite,
+.ui-two-factor {
   display: grid;
   gap: 10px;
   padding: var(--ui-inset);
   border: 1px solid var(--ui-border);
   border-radius: var(--ui-panel-radius);
   background: var(--ui-surface);
+}
+.ui-perm-matrix {
   overflow-x: auto;
 }
 .ui-perm-table {
@@ -75,15 +79,6 @@
   background: var(--ui-surface);
 }
 
-.ui-share-invite {
-  display: grid;
-  gap: 10px;
-  padding: var(--ui-inset);
-  border: 1px solid var(--ui-border);
-  border-radius: var(--ui-panel-radius);
-  background: var(--ui-surface);
-}
-
 .ui-role-badge {
   display: inline-flex;
   align-items: center;
@@ -131,14 +126,6 @@
   background: color-mix(in srgb, var(--ui-danger-soft) 35%, var(--ui-surface));
 }
 
-.ui-two-factor {
-  display: grid;
-  gap: 10px;
-  padding: var(--ui-inset);
-  border: 1px solid var(--ui-border);
-  border-radius: var(--ui-panel-radius);
-  background: var(--ui-surface);
-}
 .ui-recovery-codes {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));

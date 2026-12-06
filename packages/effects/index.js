@@ -8,8 +8,9 @@ import {
   flutedGlass,
 } from "./shaders.js";
 import { createParticleShapes } from "./particle-shapes.js";
-const clamp = (v, a, b, fallback) =>
+export const clampNumber = (v, a, b, fallback = a) =>
   Number.isFinite(v) ? Math.min(b, Math.max(a, v)) : fallback;
+const clamp = clampNumber;
 let sharedActivityHub = null;
 
 function acquireActivityHub(reduceQuery) {

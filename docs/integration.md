@@ -4,13 +4,13 @@
 
 更新本地 tgz 后，若已经运行的 Vite 仍展示旧接口，用 `vite --force` 重启消费方以刷新依赖预构建；单纯刷新浏览器不会保证清掉旧依赖缓存。打包应在构建完成后执行，避免读取正在生成的声明文件。
 
-1.12.1 全仓锁步同一版本号：Vue 需要 `tokens`、`styles`、`effects`、`stream`、`ui` 五个 `1.12.1` 包；React 将 `ui` 换为 `react` 1.12.1。在放有这些包的目录执行（或直接用 `npm run ui -- sync --target <dir> --mode tgz --framework <vue|react>` 自动清理旧包并同步新版 `.tgz`；纯静态项目使用 `--mode css`）：
+1.13.0 全仓锁步同一版本号：Vue 需要 `tokens`、`styles`、`effects`、`stream`、`ui` 五个 `1.13.0` 包；React 将 `ui` 换为 `react` 1.13.0。在放有这些包的目录执行（或直接用 `npm run ui -- sync --target <dir> --mode tgz --framework <vue|react>` 自动清理旧包并同步新版 `.tgz`；纯静态项目使用 `--mode css`）：
 
 ```sh
-npm install ./ai-design-system-tokens-1.12.1.tgz ./ai-design-system-styles-1.12.1.tgz ./ai-design-system-effects-1.12.1.tgz ./ai-design-system-stream-1.12.1.tgz ./ai-design-system-ui-1.12.1.tgz
+npm install ./ai-design-system-tokens-1.13.0.tgz ./ai-design-system-styles-1.13.0.tgz ./ai-design-system-effects-1.13.0.tgz ./ai-design-system-stream-1.13.0.tgz ./ai-design-system-ui-1.13.0.tgz
 ```
 
-> **pnpm 离线防坑**：由于包内相互引用锁定了版本 `"1.12.1"`，使用 `pnpm` 安装本地 `.tgz`（如置于 `vendor/`）时，必须在消费项目 `package.json` 的 `dependencies` 与 `pnpm.overrides` 中**同时**覆盖全部 5 个包的 `file:` 路径，避免 pnpm 回源公共 npm registry 报 404；可直接执行 `npm run ui -- install --framework <vue|react> --dir vendor --raw` 生成配置片段，或使用 `npm run ui -- sync` 自动同步更新。
+> **pnpm 离线防坑**：由于包内相互引用锁定了版本 `"1.13.0"`，使用 `pnpm` 安装本地 `.tgz`（如置于 `vendor/`）时，必须在消费项目 `package.json` 的 `dependencies` 与 `pnpm.overrides` 中**同时**覆盖全部 5 个包的 `file:` 路径，避免 pnpm 回源公共 npm registry 报 404；可直接执行 `npm run ui -- install --framework <vue|react> --dir vendor --raw` 生成配置片段，或使用 `npm run ui -- sync` 自动同步更新。
 
 ### 按分层导入（推荐）
 

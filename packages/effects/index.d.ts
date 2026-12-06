@@ -278,6 +278,47 @@ export interface TaglineWordToken {
   spaceAfter: boolean;
 }
 
+export function clampNumber(
+  v: number,
+  min: number,
+  max: number,
+  fallback?: number,
+): number;
+
+export interface DialTickMark {
+  readonly idx: number;
+  readonly deg: number;
+  readonly major: boolean;
+  readonly x1: number;
+  readonly y1: number;
+  readonly x2: number;
+  readonly y2: number;
+}
+
+export const DIAL_ARC_CIRCUMFERENCE: number;
+export const DIAL_ARC_TOTAL: number;
+export const DIAL_TICKS: ReadonlyArray<DialTickMark>;
+
+export function pointerDeltaToDialValue(
+  dx: number,
+  dy: number,
+  currentAngle: number,
+  min?: number,
+  max?: number,
+  step?: number,
+): number | null;
+export function formatDialReadout(
+  value: number,
+  step?: number,
+  unit?: string,
+): string;
+export function computeElasticStretch(
+  clientX: number,
+  left: number,
+  right: number,
+  maxStretch?: number,
+): number;
+
 export function bayerThreshold4x4(x: number, y: number): number;
 export function bayerThreshold8x8(x: number, y: number): number;
 export function mountDitherCanvas(

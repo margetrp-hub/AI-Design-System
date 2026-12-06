@@ -2236,6 +2236,14 @@
     "icon-xl": {
       "$type": "dimension",
       "$value": "40px"
+    },
+    "focus-ring-width": {
+      "$type": "dimension",
+      "$value": "2px"
+    },
+    "focus-ring-offset": {
+      "$type": "dimension",
+      "$value": "2px"
     }
   },
   "radii": {
@@ -2375,6 +2383,16 @@
         "$value": "22px"
       }
     },
+    "lineHeight": {
+      "tight": {
+        "$type": "number",
+        "$value": 1.25
+      },
+      "base": {
+        "$type": "number",
+        "$value": 1.6
+      }
+    },
     "families": {
       "sans": {
         "$type": "fontFamily",
@@ -2467,6 +2485,24 @@
           "serif"
         ]
       }
+    }
+  },
+  "zIndex": {
+    "sticky": {
+      "$type": "number",
+      "$value": 10
+    },
+    "dropdown": {
+      "$type": "number",
+      "$value": 1000
+    },
+    "overlay": {
+      "$type": "number",
+      "$value": 2200
+    },
+    "toast": {
+      "$type": "number",
+      "$value": 2400
     }
   },
   "motion": {

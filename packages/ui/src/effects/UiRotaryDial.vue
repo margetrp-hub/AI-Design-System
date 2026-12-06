@@ -1,8 +1,12 @@
 <script setup lang="ts">
 import { computed, ref } from "vue";
 import {
+  DIAL_ARC_CIRCUMFERENCE,
+  DIAL_ARC_TOTAL,
+  DIAL_TICKS,
   clampDialValue,
-  dialAngleToValue,
+  formatDialReadout,
+  pointerDeltaToDialValue,
   valueToDialAngle,
 } from "@ai-design-system/effects";
 
@@ -52,26 +56,7 @@ const angle = computed(() =>
 );
 
 const ratio = computed(() => (angle.value + 135) / 270);
-const ARC_CIRCUMFERENCE = 2 * Math.PI * 43;
-const ARC_TOTAL = ARC_CIRCUMFERENCE * 0.75;
-const activeArc = computed(() => ARC_TOTAL * ratio.value);
-
-const TICKS = Array.from({ length: 29 }, (_, idx) => {
-  const deg = -135 + (idx / 28) * 270;
-  const rad = ((deg - 90) * Math.PI) / 180;
-  const major = idx % 7 === 0;
-  const rInner = major ? 49 : 52;
-  const rOuter = 58;
-  return {
-    idx,
-    deg,
-    major,
-    x1: Number((66 + Math.cos(rad) * rInner).toFixed(2)),
-    y1: Number((66 + Math.sin(rad) * rInner).toFixed(2)),
-    x2: Number((66 + Math.cos(rad) * rOuter).toFixed(2)),
-    y2: Number((66 + Math.sin(rad) * rOuter).toFixed(2)),
-  };
-});
+const activeArc = computed(() => DIAL_ARC_TOTAL * ratio.value);
 
 function commitValue(nextRaw: number) {
   const next = clampDialValue(nextRaw, props.min, props.max, props.step);
@@ -88,15 +73,15 @@ function updateFromPointer(event: PointerEvent) {
   if (!el) return;
   const rect = el.getBoundingClientRect();
   if (rect.width <= 0 || rect.height <= 0) return;
-  const dx = event.clientX - (rect.left + rect.width * 0.5);
-  const dy = event.clientY - (rect.top + rect.height * 0.5);
-  if (Math.hypot(dx, dy) < 6) return;
-  const deg = (Math.atan2(dx, -dy) * 180) / Math.PI;
-  if (Math.abs(deg) > 155) {
-    commitValue(angle.value >= 0 ? props.max : props.min);
-    return;
-  }
-  commitValue(dialAngleToValue(deg, props.min, props.max, props.step));
+  const next = pointerDeltaToDialValue(
+    event.clientX - (rect.left + rect.width * 0.5),
+    event.clientY - (rect.top + rect.height * 0.5),
+    angle.value,
+    props.min,
+    props.max,
+    props.step,
+  );
+  if (next !== null) commitValue(next);
 }
 
 function onPointerDown(event: PointerEvent) {
@@ -139,11 +124,8 @@ function onKeyDown(event: KeyboardEvent) {
   }
 }
 
-const stepDecimals = computed(() =>
-  Math.min(4, (String(props.step).split(".")[1] || "").length),
-);
-const displayValue = computed(
-  () => `${currentValue.value.toFixed(stepDecimals.value)}${props.unit}`,
+const displayValue = computed(() =>
+  formatDialReadout(currentValue.value, props.step, props.unit),
 );
 </script>
 
@@ -172,7 +154,7 @@ const displayValue = computed(
       >
         <g class="ui-rotary-dial-ticks">
           <line
-            v-for="tick in TICKS"
+            v-for="tick in DIAL_TICKS"
             :key="tick.idx"
             :x1="tick.x1"
             :y1="tick.y1"
@@ -191,7 +173,7 @@ const displayValue = computed(
           stroke="var(--ui-border)"
           stroke-width="3"
           stroke-linecap="round"
-          :stroke-dasharray="`${ARC_TOTAL} ${ARC_CIRCUMFERENCE}`"
+          :stroke-dasharray="`${DIAL_ARC_TOTAL} ${DIAL_ARC_CIRCUMFERENCE}`"
           transform="rotate(135 66 66)"
         />
         <circle
@@ -202,7 +184,7 @@ const displayValue = computed(
           stroke="var(--ui-accent)"
           stroke-width="3"
           stroke-linecap="round"
-          :stroke-dasharray="`${activeArc} ${ARC_CIRCUMFERENCE}`"
+          :stroke-dasharray="`${activeArc} ${DIAL_ARC_CIRCUMFERENCE}`"
           transform="rotate(135 66 66)"
         />
         <g

@@ -13,13 +13,18 @@ import {
   type ReactNode,
 } from "react";
 import {
+  DIAL_ARC_CIRCUMFERENCE,
+  DIAL_ARC_TOTAL,
+  DIAL_TICKS,
   clampDialValue,
+  computeElasticStretch,
   computeProgressiveBlurLayers,
   computeWordRevealOpacities,
-  dialAngleToValue,
+  formatDialReadout,
   mountDitherCanvas,
   observeActivity,
   observeTaglineProgress,
+  pointerDeltaToDialValue,
   splitSlotCharacters,
   tokenizeTagline,
   valueToDialAngle,
@@ -333,25 +338,6 @@ export function UiSlotCounter({
   );
 }
 
-const DIAL_ARC_CIRCUMFERENCE = 2 * Math.PI * 43;
-const DIAL_ARC_TOTAL = DIAL_ARC_CIRCUMFERENCE * 0.75;
-const DIAL_TICKS = Array.from({ length: 29 }, (_, idx) => {
-  const deg = -135 + (idx / 28) * 270;
-  const rad = ((deg - 90) * Math.PI) / 180;
-  const major = idx % 7 === 0;
-  const rInner = major ? 49 : 52;
-  const rOuter = 58;
-  return {
-    idx,
-    deg,
-    major,
-    x1: Number((66 + Math.cos(rad) * rInner).toFixed(2)),
-    y1: Number((66 + Math.sin(rad) * rInner).toFixed(2)),
-    x2: Number((66 + Math.cos(rad) * rOuter).toFixed(2)),
-    y2: Number((66 + Math.sin(rad) * rOuter).toFixed(2)),
-  };
-});
-
 export interface UiRotaryDialProps
   extends Omit<ComponentPropsWithoutRef<"div">, "onChange" | "defaultValue"> {
   value?: number;
@@ -392,8 +378,7 @@ export function UiRotaryDial({
   const angle = valueToDialAngle(currentValue, min, max);
   const ratio = (angle + 135) / 270;
   const activeArc = DIAL_ARC_TOTAL * ratio;
-  const stepDecimals = Math.min(4, (String(step).split(".")[1] || "").length);
-  const displayValue = `${currentValue.toFixed(stepDecimals)}${unit}`;
+  const displayValue = formatDialReadout(currentValue, step, unit);
 
   const commitValue = (nextRaw: number) => {
     const next = clampDialValue(nextRaw, min, max, step);
@@ -409,15 +394,15 @@ export function UiRotaryDial({
     if (!el) return;
     const rect = el.getBoundingClientRect();
     if (rect.width <= 0 || rect.height <= 0) return;
-    const dx = clientX - (rect.left + rect.width * 0.5);
-    const dy = clientY - (rect.top + rect.height * 0.5);
-    if (Math.hypot(dx, dy) < 6) return;
-    const deg = (Math.atan2(dx, -dy) * 180) / Math.PI;
-    if (Math.abs(deg) > 155) {
-      commitValue(angle >= 0 ? max : min);
-      return;
-    }
-    commitValue(dialAngleToValue(deg, min, max, step));
+    const next = pointerDeltaToDialValue(
+      clientX - (rect.left + rect.width * 0.5),
+      clientY - (rect.top + rect.height * 0.5),
+      angle,
+      min,
+      max,
+      step,
+    );
+    if (next !== null) commitValue(next);
   };
 
   const onPointerDown = (event: ReactPointerEvent<HTMLDivElement>) => {
@@ -753,10 +738,7 @@ export function UiElasticSlider({
     if (!dragging || disabled) return;
     const rect = e.currentTarget.getBoundingClientRect();
     if (rect.width <= 0) return;
-    let over = 0;
-    if (e.clientX < rect.left) over = -Math.min(10, (rect.left - e.clientX) * 0.25);
-    else if (e.clientX > rect.right) over = Math.min(10, (e.clientX - rect.right) * 0.25);
-    setStretchX(Math.round(over * 10) / 10);
+    setStretchX(computeElasticStretch(e.clientX, rect.left, rect.right));
   };
 
   const release = () => {

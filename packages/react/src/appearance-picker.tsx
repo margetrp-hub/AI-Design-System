@@ -12,61 +12,46 @@ import {
 import { createPortal } from "react-dom";
 import { classes, useUiPortalThemeProps } from "./primitives.js";
 import { focusTriggerTarget } from "./overlays.js";
+import {
+  APPEARANCE_MODE_CARDS,
+  APPEARANCE_TAB_ORDER,
+  DEFAULT_BUNDLES,
+  DEFAULT_DENSITIES,
+  DEFAULT_DESIGNS,
+  DEFAULT_FONTS,
+  DEFAULT_FONT_SIZE_STOPS,
+  DEFAULT_FONT_STOPS,
+  DEFAULT_PALETTES,
+  formatAppearanceFontSizeTag,
+  normalizeAppearanceFontMetrics,
+  resolveAppearanceBundlePreview,
+  type AppearanceBundleOption,
+  type AppearanceBundlePreview,
+  type AppearanceDensityOption,
+  type AppearanceDesignOption,
+  type AppearanceFontOption,
+  type AppearanceFontSizeStop,
+  type AppearancePaletteOption,
+  type AppearanceTab,
+} from "@ai-design-system/tokens/appearance-presets";
 
-export type AppearanceTab = "theme" | "style" | "typography";
-
-export interface AppearanceBundlePreview {
-  bg: string;
-  surface: string;
-  accent: string;
-  text?: string;
-  border?: string;
-  glass?: boolean;
-}
-
-export interface AppearanceBundleOption {
-  id: string;
-  label: string;
-  description?: string;
-  badge?: string;
-  design: string;
-  palette: string;
-  mode: "light" | "dark";
-  preview?: AppearanceBundlePreview;
-  swatches?: readonly [string, string];
-}
-
-export interface AppearanceDesignOption {
-  value: string;
-  label: string;
-  description?: string;
-}
-
-export interface AppearancePaletteOption {
-  value: string;
-  label: string;
-  swatch: string;
-  accent?: string;
-}
-
-export interface AppearanceFontOption {
-  value: string;
-  label: string;
-  sample?: string;
-  family: string;
-  description?: string;
-}
-
-export interface AppearanceDensityOption {
-  value: "comfortable" | "compact";
-  label: string;
-  description?: string;
-}
-
-export interface AppearanceFontSizeStop {
-  value: number;
-  label: string;
-}
+export {
+  DEFAULT_BUNDLES,
+  DEFAULT_FONT_STOPS,
+  DEFAULT_FONT_SIZE_STOPS,
+  DEFAULT_DENSITIES,
+  DEFAULT_DESIGNS,
+  DEFAULT_PALETTES,
+  DEFAULT_FONTS,
+  type AppearanceTab,
+  type AppearanceBundlePreview,
+  type AppearanceBundleOption,
+  type AppearanceDesignOption,
+  type AppearancePaletteOption,
+  type AppearanceFontOption,
+  type AppearanceDensityOption,
+  type AppearanceFontSizeStop,
+};
 
 export interface UiAppearancePickerProps {
   mode?: "light" | "dark";
@@ -106,44 +91,6 @@ export interface UiAppearancePickerProps {
   onReset?: () => void;
 }
 
-const DEFAULT_FONT_SIZE_STOPS: ReadonlyArray<AppearanceFontSizeStop> = [
-  { value: 14, label: "较小" },
-  { value: 16, label: "标准" },
-  { value: 17, label: "偏大" },
-  { value: 18, label: "大号" },
-];
-
-const DEFAULT_DENSITIES: ReadonlyArray<AppearanceDensityOption> = [
-  { value: "comfortable", label: "舒适", description: "均衡舒展留白" },
-  { value: "compact", label: "紧凑", description: "高密多行视野" },
-];
-
-const DEFAULT_DESIGNS: ReadonlyArray<AppearanceDesignOption> = [
-  { value: "glass", label: "液态玻璃", description: "通透折射棱线" },
-  { value: "base", label: "经典极简", description: "标准均衡工作台" },
-  { value: "geist", label: "极简线框", description: "高反差精密网格" },
-  { value: "astryx", label: "轻盈层级", description: "柔和圆角景深" },
-  { value: "soft", label: "柔光纸感", description: "温润低对比纸面" },
-  { value: "industrial", label: "硬朗仪表", description: "0px 锐角控制台" },
-];
-
-const DEFAULT_PALETTES: ReadonlyArray<AppearancePaletteOption> = [
-  { value: "glacier", label: "冰川蓝", swatch: "#0E63E5" },
-  { value: "black-gold", label: "黑金流光", swatch: "#D4AF37" },
-  { value: "vermilion", label: "和纸朱印", swatch: "#B83828" },
-  { value: "neutral-black", label: "中性墨黑", swatch: "#282828" },
-  { value: "cobalt", label: "钴蓝", swatch: "#355AE8" },
-  { value: "jade", label: "翡翠绿", swatch: "#35765D" },
-  { value: "iris", label: "暮紫", swatch: "#675BB2" },
-];
-
-const DEFAULT_FONTS: ReadonlyArray<AppearanceFontOption> = [
-  { value: "geist", label: "极简现代", sample: "Aa", family: "'Geist Variable', 'PingFang SC', sans-serif" },
-  { value: "system", label: "系统原生", sample: "Aa", family: "-apple-system, 'Microsoft YaHei UI', sans-serif" },
-  { value: "editorial", label: "雅致衬线", sample: "文", family: "Georgia, 'Songti SC', serif" },
-  { value: "mono", label: "极客等宽", sample: "01", family: "'Geist Mono Variable', Consolas, monospace" },
-];
-
 function CheckMark() {
   return (
     <span className="ui-ap-check" aria-hidden="true">
@@ -164,30 +111,6 @@ function PaletteGlyph() {
       <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.9 0 1.6-.7 1.6-1.6 0-.4-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1 0-.9.7-1.6 1.6-1.6H16c3.3 0 6-2.7 6-6 0-5-4.5-8.6-10-8.6Z" />
     </svg>
   );
-}
-
-function resolveBundlePreview(bundle: AppearanceBundleOption): AppearanceBundlePreview {
-  if (bundle.preview) return bundle.preview;
-  const isDark = bundle.mode === "dark";
-  const bg = bundle.swatches?.[0] ?? (isDark ? "#0d111a" : "#eff5fc");
-  const accent = bundle.swatches?.[1] ?? (isDark ? "#5cb2ff" : "#0e63e5");
-  return {
-    bg,
-    surface: isDark ? "rgba(255,255,255,0.09)" : "rgba(255,255,255,0.86)",
-    accent,
-    text: isDark ? "#f1f5f9" : "#1e293b",
-    border: isDark ? "rgba(255,255,255,0.16)" : "rgba(15,23,42,0.12)",
-    glass: bundle.design === "glass" || bundle.design === "liquid-glass",
-  };
-}
-
-function fontSizeTag(value: number, stops: ReadonlyArray<AppearanceFontSizeStop>): string {
-  const exact = stops.find((s) => s.value === value);
-  if (exact) return exact.label;
-  if (value <= 13) return "极小";
-  if (value === 15) return "略小";
-  if (value >= 19) return "特大";
-  return `${value}px`;
 }
 
 function computePopoverPosition(
@@ -215,12 +138,6 @@ function computePopoverPosition(
   left = Math.max(12, Math.min(window.innerWidth - panelWidth - 12, left));
   return { position: "fixed", top: Math.round(top), left: Math.round(left), maxHeight };
 }
-
-const TAB_ORDER: ReadonlyArray<{ id: AppearanceTab; label: string }> = [
-  { id: "theme", label: "主题" },
-  { id: "style", label: "风格" },
-  { id: "typography", label: "字体" },
-];
 
 export function UiAppearancePicker({
   mode = "light",
@@ -274,26 +191,23 @@ export function UiAppearancePicker({
     setActiveTab(defaultTab);
   }, [defaultTab]);
 
-  const safeMin =
-    Number.isFinite(minFontSize) && Number.isFinite(maxFontSize)
-      ? Math.min(minFontSize, maxFontSize)
-      : 13;
-  const safeMax =
-    Number.isFinite(minFontSize) && Number.isFinite(maxFontSize)
-      ? Math.max(minFontSize, maxFontSize)
-      : 19;
-  const safeStep = Number.isFinite(fontSizeStep) && fontSizeStep > 0 ? fontSizeStep : 1;
-  const safeDefaultSize = Math.max(
+  const {
     safeMin,
-    Math.min(safeMax, Math.round(Number.isFinite(defaultFontSize) ? defaultFontSize : 16)),
-  );
-  const rawSize = Number.isFinite(fontSize) ? fontSize : safeDefaultSize;
-  const safeSize = Math.max(safeMin, Math.min(safeMax, Math.round(rawSize)));
-  const rangeSpan = Math.max(1, safeMax - safeMin);
-  const fillPercent = ((safeSize - safeMin) / rangeSpan) * 100;
-  const tickCount = Math.max(2, Math.floor(rangeSpan / safeStep) + 1);
+    safeMax,
+    safeStep,
+    safeDefaultSize,
+    safeSize,
+    fillPercent,
+    tickCount,
+  } = normalizeAppearanceFontMetrics({
+    fontSize,
+    defaultFontSize,
+    minFontSize,
+    maxFontSize,
+    fontSizeStep,
+  });
   const activeFontFamily = fonts.find((item) => item.value === font)?.family ?? fonts[0]?.family;
-  const sizeBadgeLabel = fontSizeTag(safeSize, fontSizeStops);
+  const sizeBadgeLabel = formatAppearanceFontSizeTag(safeSize, fontSizeStops);
   const shouldShowReset = showReset ?? Boolean(onReset);
 
   const setOpenState = useCallback(
@@ -349,13 +263,14 @@ export function UiAppearancePicker({
 
   const handleTabKeyDown = (event: ReactKeyboardEvent<HTMLButtonElement>, index: number) => {
     let targetIdx = -1;
-    if (event.key === "ArrowRight") targetIdx = (index + 1) % TAB_ORDER.length;
-    else if (event.key === "ArrowLeft") targetIdx = (index - 1 + TAB_ORDER.length) % TAB_ORDER.length;
+    if (event.key === "ArrowRight") targetIdx = (index + 1) % APPEARANCE_TAB_ORDER.length;
+    else if (event.key === "ArrowLeft")
+      targetIdx = (index - 1 + APPEARANCE_TAB_ORDER.length) % APPEARANCE_TAB_ORDER.length;
     else if (event.key === "Home") targetIdx = 0;
-    else if (event.key === "End") targetIdx = TAB_ORDER.length - 1;
+    else if (event.key === "End") targetIdx = APPEARANCE_TAB_ORDER.length - 1;
     if (targetIdx < 0) return;
     event.preventDefault();
-    const nextTab = TAB_ORDER[targetIdx].id;
+    const nextTab = APPEARANCE_TAB_ORDER[targetIdx].id;
     setActiveTab(nextTab);
     requestAnimationFrame(() => tabRefs.current[nextTab]?.focus());
   };
@@ -463,7 +378,7 @@ export function UiAppearancePicker({
           {title}
         </span>
         <div className="ui-ap-tabs" role="tablist" aria-label="外观设置分组">
-          {TAB_ORDER.map((tab, tabIdx) => (
+          {APPEARANCE_TAB_ORDER.map((tab, tabIdx) => (
             <button
               key={tab.id}
               id={`${baseId}-tab-${tab.id}`}
@@ -500,30 +415,7 @@ export function UiAppearancePicker({
                 <span className="ui-ap-section-meta">{mode === "dark" ? "深色" : "浅色"}</span>
               </div>
               <div className="ui-ap-mode-grid">
-                {(
-                  [
-                    {
-                      value: "light" as const,
-                      label: "浅色模式",
-                      sub: "通透明亮",
-                      bg: "#f3f6fb",
-                      surface: "#ffffff",
-                      rail: "#e2e8f0",
-                      accent: "#0e63e5",
-                      line: "#334155",
-                    },
-                    {
-                      value: "dark" as const,
-                      label: "深色模式",
-                      sub: "低眩护眼",
-                      bg: "#0e1118",
-                      surface: "#1a1f2c",
-                      rail: "#262d3d",
-                      accent: "#d4af37",
-                      line: "#cbd5e1",
-                    },
-                  ]
-                ).map((item) => {
+                {APPEARANCE_MODE_CARDS.map((item) => {
                   const active = mode === item.value;
                   return (
                     <button
@@ -575,7 +467,7 @@ export function UiAppearancePicker({
                       design === bundle.design &&
                       palette === bundle.palette &&
                       mode === bundle.mode;
-                    const pv = resolveBundlePreview(bundle);
+                    const pv = resolveAppearanceBundlePreview(bundle);
                     const shortLabel = bundle.label.split("·")[0].trim();
                     return (
                       <button

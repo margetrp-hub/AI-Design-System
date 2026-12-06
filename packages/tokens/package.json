@@ -1,6 +1,6 @@
 {
   "name": "@ai-design-system/tokens",
-  "version": "1.12.1",
+  "version": "1.13.0",
   "private": true,
   "type": "module",
   "description": "Framework-neutral design values, scoped web CSS and native token mapping",
@@ -11,7 +11,15 @@
     },
     "./tokens.css": "./tokens.css",
     "./tokens.json": "./tokens.json",
-    "./dtcg.tokens.json": "./dtcg.tokens.json"
+    "./dtcg.tokens.json": "./dtcg.tokens.json",
+    "./table-model": {
+      "types": "./table-model.d.ts",
+      "import": "./table-model.js"
+    },
+    "./appearance-presets": {
+      "types": "./appearance-presets.d.ts",
+      "import": "./appearance-presets.js"
+    }
   },
   "files": [
     "tokens.json",
@@ -20,6 +28,10 @@
     "definitions.js",
     "runtime.js",
     "index.d.ts",
+    "table-model.js",
+    "table-model.d.ts",
+    "appearance-presets.js",
+    "appearance-presets.d.ts",
     "README.md",
     "LICENSE"
   ],

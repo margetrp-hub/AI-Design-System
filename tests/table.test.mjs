@@ -5,7 +5,9 @@ import {
   sortRows,
   toggleSelection,
   paginationState,
+  computeVirtualWindow,
 } from "../packages/ui/src/core/table-model.ts";
+import * as tokenTableModel from "@ai-design-system/tokens/table-model";
 const rows = [
   { id: 1, name: "空间10", amount: 10 },
   { id: 2, name: "空间2", amount: null },
@@ -73,5 +75,14 @@ test("pagination keeps empty, invalid and shortened result sets inside usable bo
     size: 10,
     count: 1,
     current: 1,
+  });
+  assert.equal(paginationState, tokenTableModel.paginationState);
+  assert.equal(computeVirtualWindow, tokenTableModel.computeVirtualWindow);
+  assert.deepEqual(computeVirtualWindow(100, 240, 200, 40, 2), {
+    start: 4,
+    end: 13,
+    topPadding: 160,
+    bottomPadding: 3480,
+    totalHeight: 4000,
   });
 });

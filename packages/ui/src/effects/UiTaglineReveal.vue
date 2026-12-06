@@ -5,6 +5,7 @@ import {
   observeTaglineProgress,
   tokenizeTagline,
 } from "@ai-design-system/effects";
+import { useReducedMotion } from "../core/motion-preference";
 
 const props = withDefaults(
   defineProps<{
@@ -21,7 +22,7 @@ const props = withDefaults(
 
 const host = ref<HTMLElement>();
 const autoProgress = ref(1);
-const reducedMotion = ref(false);
+const reducedMotion = useReducedMotion();
 let stopObserver: (() => void) | undefined;
 
 const cssMaxWidth = computed(() =>
@@ -44,11 +45,7 @@ const opacities = computed(() =>
 function setupObserver() {
   stopObserver?.();
   stopObserver = undefined;
-  if (typeof window === "undefined" || !host.value) return;
-  reducedMotion.value = Boolean(
-    window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches,
-  );
-  if (props.progress !== undefined) return;
+  if (typeof window === "undefined" || !host.value || props.progress !== undefined) return;
   stopObserver = observeTaglineProgress(host.value, (next) => {
     autoProgress.value = next;
   });

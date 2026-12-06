@@ -1,99 +1,43 @@
 <script lang="ts">
-export type AppearanceTab = "theme" | "style" | "typography";
-
-export interface AppearanceBundlePreview {
-  bg: string;
-  surface: string;
-  accent: string;
-  text?: string;
-  border?: string;
-  glass?: boolean;
-}
-
-export interface AppearanceBundleOption {
-  id: string;
-  label: string;
-  description?: string;
-  badge?: string;
-  design: string;
-  palette: string;
-  mode: "light" | "dark";
-  preview?: AppearanceBundlePreview;
-  swatches?: readonly [string, string];
-}
-
-export interface AppearanceDesignOption {
-  value: string;
-  label: string;
-  description?: string;
-}
-
-export interface AppearancePaletteOption {
-  value: string;
-  label: string;
-  swatch: string;
-  accent?: string;
-}
-
-export interface AppearanceFontOption {
-  value: string;
-  label: string;
-  sample?: string;
-  family: string;
-  description?: string;
-}
-
-export interface AppearanceDensityOption {
-  value: "comfortable" | "compact";
-  label: string;
-  description?: string;
-}
-
-export interface AppearanceFontSizeStop {
-  value: number;
-  label: string;
-}
-
-const DEFAULT_STOPS: AppearanceFontSizeStop[] = [
-  { value: 14, label: "较小" },
-  { value: 16, label: "标准" },
-  { value: 17, label: "偏大" },
-  { value: 18, label: "大号" },
-];
-
-const DEFAULT_DENSITIES: AppearanceDensityOption[] = [
-  { value: "comfortable", label: "舒适", description: "均衡舒展留白" },
-  { value: "compact", label: "紧凑", description: "高密多行视野" },
-];
-
-const DEFAULT_DESIGNS: AppearanceDesignOption[] = [
-  { value: "glass", label: "液态玻璃", description: "通透折射棱线" },
-  { value: "base", label: "经典极简", description: "标准均衡工作台" },
-  { value: "geist", label: "极简线框", description: "高反差精密网格" },
-  { value: "astryx", label: "轻盈层级", description: "柔和圆角景深" },
-  { value: "soft", label: "柔光纸感", description: "温润低对比纸面" },
-  { value: "industrial", label: "硬朗仪表", description: "0px 锐角控制台" },
-];
-
-const DEFAULT_PALETTES: AppearancePaletteOption[] = [
-  { value: "glacier", label: "冰川蓝", swatch: "#0E63E5" },
-  { value: "black-gold", label: "黑金流光", swatch: "#D4AF37" },
-  { value: "vermilion", label: "和纸朱印", swatch: "#B83828" },
-  { value: "neutral-black", label: "中性墨黑", swatch: "#282828" },
-  { value: "cobalt", label: "钴蓝", swatch: "#355AE8" },
-  { value: "jade", label: "翡翠绿", swatch: "#35765D" },
-  { value: "iris", label: "暮紫", swatch: "#675BB2" },
-];
-
-const DEFAULT_FONTS: AppearanceFontOption[] = [
-  { value: "geist", label: "极简现代", sample: "Aa", family: "'Geist Variable', 'PingFang SC', sans-serif" },
-  { value: "system", label: "系统原生", sample: "Aa", family: "-apple-system, 'Microsoft YaHei UI', sans-serif" },
-  { value: "editorial", label: "雅致衬线", sample: "文", family: "Georgia, 'Songti SC', serif" },
-  { value: "mono", label: "极客等宽", sample: "01", family: "'Geist Mono Variable', Consolas, monospace" },
-];
+export {
+  DEFAULT_BUNDLES,
+  DEFAULT_FONT_STOPS,
+  DEFAULT_FONT_SIZE_STOPS,
+  DEFAULT_DENSITIES,
+  DEFAULT_DESIGNS,
+  DEFAULT_PALETTES,
+  DEFAULT_FONTS,
+  type AppearanceTab,
+  type AppearanceBundlePreview,
+  type AppearanceBundleOption,
+  type AppearanceDesignOption,
+  type AppearancePaletteOption,
+  type AppearanceFontOption,
+  type AppearanceDensityOption,
+  type AppearanceFontSizeStop,
+} from "@ai-design-system/tokens/appearance-presets";
 </script>
 <script setup lang="ts">
 import { computed, nextTick, ref, useId, watch } from "vue";
+import {
+  APPEARANCE_MODE_CARDS,
+  APPEARANCE_TAB_ORDER,
+  DEFAULT_DENSITIES,
+  DEFAULT_DESIGNS,
+  DEFAULT_FONTS,
+  DEFAULT_FONT_STOPS,
+  DEFAULT_PALETTES,
+  formatAppearanceFontSizeTag,
+  normalizeAppearanceFontMetrics,
+  resolveAppearanceBundlePreview,
+  type AppearanceBundleOption,
+  type AppearanceDensityOption,
+  type AppearanceDesignOption,
+  type AppearanceFontOption,
+  type AppearanceFontSizeStop,
+  type AppearancePaletteOption,
+  type AppearanceTab,
+} from "@ai-design-system/tokens/appearance-presets";
 import UiPopover from "../overlay/UiPopover.vue";
 
 const open = defineModel<boolean>("open", { default: false });
@@ -135,7 +79,7 @@ const props = withDefaults(
     palettes: () => DEFAULT_PALETTES,
     fonts: () => DEFAULT_FONTS,
     densities: () => DEFAULT_DENSITIES,
-    fontSizeStops: () => DEFAULT_STOPS,
+    fontSizeStops: () => DEFAULT_FONT_STOPS,
     minFontSize: 13,
     maxFontSize: 19,
     fontSizeStep: 1,
@@ -160,6 +104,7 @@ const emit = defineEmits<{
   reset: [];
 }>();
 
+const CHECK_PATH = "M2.5 6.3 5 8.8 9.7 3.5";
 const baseId = useId();
 const titleId = `${baseId}-title`;
 const activeTab = ref<AppearanceTab>(props.defaultTab);
@@ -172,62 +117,43 @@ watch(
   },
 );
 
-const tabOrder: ReadonlyArray<{ id: AppearanceTab; label: string }> = [
-  { id: "theme", label: "主题" },
-  { id: "style", label: "风格" },
-  { id: "typography", label: "字体" },
-];
-
 function onTabKeyDown(event: KeyboardEvent, index: number) {
   let targetIndex = -1;
-  if (event.key === "ArrowRight") targetIndex = (index + 1) % tabOrder.length;
-  else if (event.key === "ArrowLeft") targetIndex = (index - 1 + tabOrder.length) % tabOrder.length;
+  if (event.key === "ArrowRight") targetIndex = (index + 1) % APPEARANCE_TAB_ORDER.length;
+  else if (event.key === "ArrowLeft")
+    targetIndex = (index - 1 + APPEARANCE_TAB_ORDER.length) % APPEARANCE_TAB_ORDER.length;
   else if (event.key === "Home") targetIndex = 0;
-  else if (event.key === "End") targetIndex = tabOrder.length - 1;
+  else if (event.key === "End") targetIndex = APPEARANCE_TAB_ORDER.length - 1;
   if (targetIndex < 0) return;
   event.preventDefault();
-  const nextTab = tabOrder[targetIndex].id;
+  const nextTab = APPEARANCE_TAB_ORDER[targetIndex].id;
   activeTab.value = nextTab;
   void nextTick(() => tabRefs.value[nextTab]?.focus());
 }
 
-const safeMin = computed(() =>
-  Number.isFinite(props.minFontSize) && Number.isFinite(props.maxFontSize)
-    ? Math.min(props.minFontSize, props.maxFontSize)
-    : 13,
+const metrics = computed(() =>
+  normalizeAppearanceFontMetrics({
+    fontSize: props.fontSize,
+    defaultFontSize: props.defaultFontSize,
+    minFontSize: props.minFontSize,
+    maxFontSize: props.maxFontSize,
+    fontSizeStep: props.fontSizeStep,
+  }),
 );
-const safeMax = computed(() =>
-  Number.isFinite(props.minFontSize) && Number.isFinite(props.maxFontSize)
-    ? Math.max(props.minFontSize, props.maxFontSize)
-    : 19,
-);
-const safeStep = computed(() =>
-  Number.isFinite(props.fontSizeStep) && props.fontSizeStep > 0 ? props.fontSizeStep : 1,
-);
-const safeDefaultFontSize = computed(() => {
-  const raw = Number.isFinite(props.defaultFontSize) ? props.defaultFontSize : 16;
-  return Math.max(safeMin.value, Math.min(safeMax.value, Math.round(raw)));
-});
-const safeSize = computed(() => {
-  const raw = Number.isFinite(props.fontSize) ? props.fontSize : safeDefaultFontSize.value;
-  return Math.max(safeMin.value, Math.min(safeMax.value, Math.round(raw)));
-});
-const rangeSpan = computed(() => Math.max(1, safeMax.value - safeMin.value));
-const fillPercent = computed(() => ((safeSize.value - safeMin.value) / rangeSpan.value) * 100);
-const tickCount = computed(() =>
-  Math.max(2, Math.floor(rangeSpan.value / safeStep.value) + 1),
-);
+const safeMin = computed(() => metrics.value.safeMin);
+const safeMax = computed(() => metrics.value.safeMax);
+const safeStep = computed(() => metrics.value.safeStep);
+const safeDefaultFontSize = computed(() => metrics.value.safeDefaultSize);
+const safeSize = computed(() => metrics.value.safeSize);
+const fillPercent = computed(() => metrics.value.fillPercent);
+const tickCount = computed(() => metrics.value.tickCount);
+
 const activeFontFamily = computed(
   () => props.fonts.find((item) => item.value === props.font)?.family ?? props.fonts[0]?.family,
 );
-const sizeBadgeLabel = computed(() => {
-  const exact = props.fontSizeStops.find((s) => s.value === safeSize.value);
-  if (exact) return exact.label;
-  if (safeSize.value <= 13) return "极小";
-  if (safeSize.value === 15) return "略小";
-  if (safeSize.value >= 19) return "特大";
-  return `${safeSize.value}px`;
-});
+const sizeBadgeLabel = computed(() =>
+  formatAppearanceFontSizeTag(safeSize.value, props.fontSizeStops),
+);
 const activeDesignLabel = computed(
   () => props.designs.find((d) => d.value === props.design)?.label ?? props.design,
 );
@@ -241,43 +167,17 @@ const activeDensityLabel = computed(
   () => props.densities.find((d) => d.value === props.density)?.label.split("（")[0] ?? props.density,
 );
 
-const modeCards = [
-  {
-    value: "light" as const,
-    label: "浅色模式",
-    sub: "通透明亮",
-    bg: "#f3f6fb",
-    surface: "#ffffff",
-    rail: "#e2e8f0",
-    accent: "#0e63e5",
-    line: "#334155",
-  },
-  {
-    value: "dark" as const,
-    label: "深色模式",
-    sub: "低眩护眼",
-    bg: "#0e1118",
-    surface: "#1a1f2c",
-    rail: "#262d3d",
-    accent: "#d4af37",
-    line: "#cbd5e1",
-  },
-];
-
-function bundlePreview(bundle: AppearanceBundleOption): AppearanceBundlePreview {
-  if (bundle.preview) return bundle.preview;
-  const isDark = bundle.mode === "dark";
-  const bg = bundle.swatches?.[0] ?? (isDark ? "#0d111a" : "#eff5fc");
-  const accent = bundle.swatches?.[1] ?? (isDark ? "#5cb2ff" : "#0e63e5");
-  return {
-    bg,
-    surface: isDark ? "rgba(255,255,255,0.09)" : "rgba(255,255,255,0.86)",
-    accent,
-    text: isDark ? "#f1f5f9" : "#1e293b",
-    border: isDark ? "rgba(255,255,255,0.16)" : "rgba(15,23,42,0.12)",
-    glass: bundle.design === "glass" || bundle.design === "liquid-glass",
-  };
-}
+const resolvedBundles = computed(() =>
+  props.bundles.map((bundle) => ({
+    bundle,
+    preview: resolveAppearanceBundlePreview(bundle),
+    shortLabel: bundle.label.split("·")[0].trim(),
+    active:
+      props.design === bundle.design &&
+      props.palette === bundle.palette &&
+      props.mode === bundle.mode,
+  })),
+);
 
 function setFontSize(next: number) {
   if (!Number.isFinite(next)) return;
@@ -298,7 +198,7 @@ function setFontSize(next: number) {
       <span :id="titleId" class="ui-ap-title">{{ title }}</span>
       <div class="ui-ap-tabs" role="tablist" aria-label="外观设置分组">
         <button
-          v-for="(tab, tabIdx) in tabOrder"
+          v-for="(tab, tabIdx) in APPEARANCE_TAB_ORDER"
           :id="`${baseId}-tab-${tab.id}`"
           :key="tab.id"
           :ref="(el) => { tabRefs[tab.id] = el as HTMLButtonElement | null; }"
@@ -330,7 +230,7 @@ function setFontSize(next: number) {
           </div>
           <div class="ui-ap-mode-grid">
             <button
-              v-for="item in modeCards"
+              v-for="item in APPEARANCE_MODE_CARDS"
               :key="item.value"
               type="button"
               class="ui-ap-card"
@@ -340,7 +240,7 @@ function setFontSize(next: number) {
             >
               <span v-if="mode === item.value" class="ui-ap-check" aria-hidden="true">
                 <svg width="10" height="10" viewBox="0 0 12 12" fill="none">
-                  <path d="M2.5 6.3 5 8.8 9.7 3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                  <path :d="CHECK_PATH" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
                 </svg>
               </span>
               <div class="ui-ap-mini-win" :style="{ background: item.bg }">
@@ -365,46 +265,46 @@ function setFontSize(next: number) {
             </button>
           </div>
         </div>
-        <div v-if="bundles.length" class="ui-ap-section">
+        <div v-if="resolvedBundles.length" class="ui-ap-section">
           <div class="ui-ap-section-head">
             <span class="ui-ap-section-label">精选主题</span>
             <span class="ui-ap-section-meta">点击直切</span>
           </div>
           <div
             class="ui-ap-bundle-grid"
-            :data-cols="bundles.length === 4 || bundles.length <= 2 ? '2' : '3'"
+            :data-cols="resolvedBundles.length === 4 || resolvedBundles.length <= 2 ? '2' : '3'"
           >
             <button
-              v-for="bundle in bundles"
-              :key="bundle.id"
+              v-for="entry in resolvedBundles"
+              :key="entry.bundle.id"
               type="button"
               class="ui-ap-card"
-              :title="bundle.description || bundle.label"
-              :data-active="design === bundle.design && palette === bundle.palette && mode === bundle.mode ? 'true' : undefined"
-              :aria-pressed="design === bundle.design && palette === bundle.palette && mode === bundle.mode"
-              @click="emit('select-bundle', bundle)"
+              :title="entry.bundle.description || entry.bundle.label"
+              :data-active="entry.active ? 'true' : undefined"
+              :aria-pressed="entry.active"
+              @click="emit('select-bundle', entry.bundle)"
             >
-              <span v-if="design === bundle.design && palette === bundle.palette && mode === bundle.mode" class="ui-ap-check" aria-hidden="true">
+              <span v-if="entry.active" class="ui-ap-check" aria-hidden="true">
                 <svg width="10" height="10" viewBox="0 0 12 12" fill="none">
-                  <path d="M2.5 6.3 5 8.8 9.7 3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                  <path :d="CHECK_PATH" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
                 </svg>
               </span>
               <div
                 class="ui-ap-mini-win"
-                :data-glass="bundlePreview(bundle).glass ? 'true' : undefined"
-                :style="{ background: bundlePreview(bundle).bg, borderColor: bundlePreview(bundle).border }"
+                :data-glass="entry.preview.glass ? 'true' : undefined"
+                :style="{ background: entry.preview.bg, borderColor: entry.preview.border }"
               >
                 <div class="ui-ap-mini-bar">
-                  <span class="ui-ap-mini-dot" :style="{ background: bundlePreview(bundle).accent }" />
-                  <span class="ui-ap-mini-pill" :style="{ background: bundlePreview(bundle).accent }" />
+                  <span class="ui-ap-mini-dot" :style="{ background: entry.preview.accent }" />
+                  <span class="ui-ap-mini-pill" :style="{ background: entry.preview.accent }" />
                 </div>
-                <div class="ui-ap-mini-main" :style="{ background: bundlePreview(bundle).surface, flex: 1 }">
-                  <span class="ui-ap-mini-line" :style="{ background: bundlePreview(bundle).text || bundlePreview(bundle).accent }" />
-                  <span class="ui-ap-mini-line-short" :style="{ background: bundlePreview(bundle).accent }" />
+                <div class="ui-ap-mini-main" :style="{ background: entry.preview.surface, flex: 1 }">
+                  <span class="ui-ap-mini-line" :style="{ background: entry.preview.text || entry.preview.accent }" />
+                  <span class="ui-ap-mini-line-short" :style="{ background: entry.preview.accent }" />
                 </div>
               </div>
               <div class="ui-ap-card-caption">
-                <span class="ui-ap-card-name">{{ bundle.label.split('·')[0].trim() }}</span>
+                <span class="ui-ap-card-name">{{ entry.shortLabel }}</span>
               </div>
             </button>
           </div>
@@ -426,7 +326,7 @@ function setFontSize(next: number) {
             >
               <span v-if="palette === item.value" class="ui-ap-check" aria-hidden="true">
                 <svg width="10" height="10" viewBox="0 0 12 12" fill="none">
-                  <path d="M2.5 6.3 5 8.8 9.7 3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                  <path :d="CHECK_PATH" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
                 </svg>
               </span>
               <div class="ui-ap-palette-top">
@@ -494,7 +394,7 @@ function setFontSize(next: number) {
             >
               <span v-if="design === item.value" class="ui-ap-check" aria-hidden="true">
                 <svg width="10" height="10" viewBox="0 0 12 12" fill="none">
-                  <path d="M2.5 6.3 5 8.8 9.7 3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                  <path :d="CHECK_PATH" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
                 </svg>
               </span>
               <div class="ui-ap-design-stage" :data-ap-style="item.value">
@@ -526,7 +426,7 @@ function setFontSize(next: number) {
             >
               <span v-if="density === item.value" class="ui-ap-check" aria-hidden="true">
                 <svg width="10" height="10" viewBox="0 0 12 12" fill="none">
-                  <path d="M2.5 6.3 5 8.8 9.7 3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                  <path :d="CHECK_PATH" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
                 </svg>
               </span>
               <div class="ui-ap-density-preview" :data-density="item.value">
@@ -602,7 +502,7 @@ function setFontSize(next: number) {
             >
               <span v-if="font === item.value" class="ui-ap-check" aria-hidden="true">
                 <svg width="10" height="10" viewBox="0 0 12 12" fill="none">
-                  <path d="M2.5 6.3 5 8.8 9.7 3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                  <path :d="CHECK_PATH" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
                 </svg>
               </span>
               <div class="ui-ap-font-specimen" :style="{ fontFamily: item.family }">

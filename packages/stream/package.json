@@ -1,6 +1,6 @@
 {
   "name": "@ai-design-system/stream",
-  "version": "1.12.1",
+  "version": "1.13.0",
   "private": true,
   "type": "module",
   "description": "Fetch SSE parser for host-owned AI runs; explicit cancellation and resume cursor",

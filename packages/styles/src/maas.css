@@ -1,11 +1,16 @@
 /* Batch 1 · Domain 02 (12 MaaS/Gateway) + Uptime & Status Island */
-.ui-model-selector {
+.ui-model-selector,
+.ui-pricing-matrix,
+.ui-uptime-card {
   display: grid;
   gap: 10px;
   padding: var(--ui-inset);
   border: 1px solid var(--ui-border);
   border-radius: var(--ui-panel-radius);
   background: var(--ui-surface);
+}
+.ui-pricing-matrix {
+  overflow-x: auto;
 }
 .ui-model-group {
   display: grid;
@@ -51,15 +56,6 @@
   color: var(--ui-muted);
 }
 
-.ui-pricing-matrix {
-  display: grid;
-  gap: 10px;
-  padding: var(--ui-inset);
-  border: 1px solid var(--ui-border);
-  border-radius: var(--ui-panel-radius);
-  background: var(--ui-surface);
-  overflow-x: auto;
-}
 .ui-pricing-table {
   width: 100%;
   border-collapse: collapse;
@@ -77,7 +73,8 @@
   text-align: right;
 }
 
-.ui-secret-field {
+.ui-secret-field,
+.ui-curl-preview {
   display: grid;
   gap: 8px;
   padding: 12px;
@@ -111,7 +108,9 @@
 
 .ui-endpoint-card,
 .ui-routing-card,
-.ui-proxy-card {
+.ui-proxy-card,
+.ui-quota-gauge,
+.ui-token-breakdown {
   display: grid;
   gap: 8px;
   padding: var(--ui-inset);
@@ -133,14 +132,6 @@
   word-break: break-all;
 }
 
-.ui-quota-gauge {
-  display: grid;
-  gap: 8px;
-  padding: var(--ui-inset);
-  border: 1px solid var(--ui-border);
-  border-radius: var(--ui-panel-radius);
-  background: var(--ui-surface);
-}
 .ui-quota-numbers {
   display: flex;
   justify-content: space-between;
@@ -170,14 +161,6 @@
   color: var(--ui-danger);
 }
 
-.ui-token-breakdown {
-  display: grid;
-  gap: 8px;
-  padding: var(--ui-inset);
-  border: 1px solid var(--ui-border);
-  border-radius: var(--ui-panel-radius);
-  background: var(--ui-surface);
-}
 .ui-token-bar {
   display: flex;
   height: 10px;
@@ -205,14 +188,18 @@
   gap: 10px;
   flex-wrap: wrap;
 }
-.ui-webhook-payload {
+.ui-webhook-payload,
+.ui-curl-pre {
   margin: 0;
-  padding: 10px;
+  padding: 10px 12px;
   border-radius: var(--ui-radius);
   background: var(--ui-canvas);
   font-family: var(--ui-font-mono);
   font-size: 12px;
   overflow-x: auto;
+}
+.ui-webhook-payload {
+  padding: 10px;
 }
 
 .ui-provider-badge {
@@ -227,32 +214,6 @@
   font-weight: 600;
 }
 
-.ui-curl-preview {
-  display: grid;
-  gap: 8px;
-  padding: 12px;
-  border: 1px solid var(--ui-border);
-  border-radius: var(--ui-panel-radius);
-  background: var(--ui-surface);
-}
-.ui-curl-pre {
-  margin: 0;
-  padding: 10px 12px;
-  border-radius: var(--ui-radius);
-  background: var(--ui-canvas);
-  font-family: var(--ui-font-mono);
-  font-size: 12px;
-  overflow-x: auto;
-}
-
-.ui-uptime-card {
-  display: grid;
-  gap: 10px;
-  padding: var(--ui-inset);
-  border: 1px solid var(--ui-border);
-  border-radius: var(--ui-panel-radius);
-  background: var(--ui-surface);
-}
 .ui-uptime-head {
   display: flex;
   align-items: center;

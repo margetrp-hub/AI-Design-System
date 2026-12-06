@@ -34,7 +34,8 @@
 .ui-image-compare,
 .ui-video-markers,
 .ui-asset-drawer,
-.ui-rich-preview {
+.ui-rich-preview,
+.ui-verify-code-card {
   display: grid;
   gap: 8px;
   padding: var(--ui-inset);
@@ -117,14 +118,6 @@
   border-left: 3px solid var(--ui-accent);
 }
 
-.ui-verify-code-card {
-  display: grid;
-  gap: 8px;
-  padding: var(--ui-inset);
-  border: 1px solid var(--ui-border);
-  border-radius: var(--ui-panel-radius);
-  background: var(--ui-surface);
-}
 .ui-verify-code {
   font-family: var(--ui-font-mono);
   font-size: 1.5rem;
