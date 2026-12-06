@@ -798,6 +798,36 @@ export const usage = Object.fromEntries(
       "voice wave audio bar level 语音 波形 音频",
     ],
     [
+      "UiPresenceOrb",
+      "6 态 AI 实时在场呼吸/声波球指示器，支持响应电平缩放、多语言切换与低动态降级",
+      "presence orb voice listening thinking speaking idle ai i18n 语音 在场 呼吸 声波 多语言",
+    ],
+    [
+      "UiVoicePicker",
+      "多语种多音色选择器，内置语种筛选与独立试听状态按钮",
+      "voice picker tts multilingual locale preview speech 语音 音色 多语种 试听",
+    ],
+    [
+      "UiVoiceCallBar",
+      "全双工实时语音通话控制条，集成呼吸球、静音、扬声器、语速调节与挂断操作",
+      "voice call bar rtc duplex mute speaker rate end 语音 通话 全双工 静音 语速",
+    ],
+    [
+      "UiLocaleSwitcher",
+      "多语言切换器（zh-CN / en-US / ja-JP / ar-SA RTL），配合 UiTheme 同步文本与排版方向",
+      "locale switcher i18n language rtl zh en ja ar 语言 切换 国际化",
+    ],
+    [
+      "UiCanvasToolbar",
+      "自由画布与预览视口悬浮控制条（选择/平移切换、缩放百分比、重置与适配）",
+      "canvas toolbar zoom pan fit viewport studio 画布 视口 缩放 平移 工具条",
+    ],
+    [
+      "UiTaskLifecycleBadge",
+      "8 态工程任务生命周期徽章，显性呈现 unknown/manual/interrupted 与下一步恢复动作",
+      "task lifecycle status unknown manual interrupted evidence action 任务 生命周期 未知 人工 恢复",
+    ],
+    [
       "UiPageHeader",
       "标准化页面眉标、大标题、动作区页头，支持吸顶、24px 毛玻璃、滚动收缩与背景取色反色",
       "page header title actions sticky frosted collapsible tint 页头 标题 吸顶 毛玻璃",

@@ -1,10 +1,11 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { existsSync, readFileSync } from 'node:fs'
-import { resolveTokens, getNativeTokens, getChartPalette, getContrastRatio, toCssVars } from '../packages/tokens/runtime.js'
+import { resolveTokens, getNativeTokens, getChartPalette, getContrastRatio, toCssVars, resolveSystemThemePair, BREAKPOINTS, CONTAINERS, resolveViewportProfile } from '../packages/tokens/runtime.js'
 import { definitions } from '../packages/tokens/definitions.js'
 import * as appearancePresets from '../packages/tokens/appearance-presets.js'
 import * as sharedTableModel from '../packages/tokens/table-model.js'
+import * as i18n from '../packages/tokens/i18n.js'
 const contrast = getContrastRatio
 test('every skin, palette and appearance retains readable text and controls',()=>{
   for(const skin of Object.keys(definitions.skins)) for(const palette of Object.keys(definitions.palettes)) for(const mode of ['light','dark']) {
@@ -249,4 +250,113 @@ test('semantic focus/z-index/line-height tokens, adaptive glass edge highlight, 
   assert.ok(Object.isFrozen(appearancePresets.DEFAULT_PALETTES))
   assert.ok(Object.isFrozen(appearancePresets.DEFAULT_FONTS))
   assert.equal(typeof sharedTableModel.computeVirtualWindow, 'function')
+})
+
+test('mineral palette, system day/night theme pairing, text-autospace, and i18n submodule work cleanly', () => {
+  assert.ok(definitions.palettes.mineral)
+  assert.ok(appearancePresets.DEFAULT_PALETTES.some((p) => p.value === 'mineral'))
+  const dtcg = JSON.parse(readFileSync(new URL('../packages/tokens/dtcg.tokens.json', import.meta.url), 'utf8'))
+  assert.equal(dtcg.palettes.mineral.light.accent.$value, definitions.palettes.mineral.base.accent)
+  assert.equal(dtcg.palettes.mineral.dark.accent.$value, definitions.palettes.mineral.dark.accent)
+
+  const pairDark = resolveSystemThemePair({
+    systemDark: true,
+    followSystem: true,
+    lightPreset: { design: 'astryx', palette: 'mineral' },
+    darkPreset: { design: 'glass', palette: 'black-gold' },
+  })
+  assert.equal(pairDark.mode, 'dark')
+  assert.equal(pairDark.followSystem, true)
+  assert.equal(pairDark.tokenOptions.palette, 'black-gold')
+  assert.equal(pairDark.tokenOptions.design, 'glass')
+
+  const pairManualLight = resolveSystemThemePair({
+    systemDark: true,
+    followSystem: false,
+    mode: 'light',
+    lightPreset: { design: 'astryx', palette: 'mineral' },
+    darkPreset: { design: 'glass', palette: 'black-gold' },
+  })
+  assert.equal(pairManualLight.mode, 'light')
+  assert.equal(pairManualLight.tokenOptions.palette, 'mineral')
+
+  assert.equal(i18n.DEFAULT_LOCALE, 'zh-CN')
+  assert.equal(i18n.SUPPORTED_LOCALES.length, 4)
+  assert.equal(i18n.normalizeLocale('en-GB'), 'en-US')
+  assert.equal(i18n.normalizeLocale('ar-EG'), 'ar-SA')
+  assert.equal(i18n.getLocaleDirection('ar-SA'), 'rtl')
+  assert.equal(i18n.getLocaleDirection('zh-CN'), 'ltr')
+  assert.equal(i18n.t('en-US', 'presence.listening'), 'Listening')
+  assert.equal(i18n.t('ja-JP', 'taskLifecycle.unknown'), '状態不明')
+  assert.equal(i18n.t('ar-SA', 'voice.endCall'), 'إنهاء')
+  const customMsgs = i18n.getUiMessages('en-US', { presence: { idle: 'Standby' } })
+  assert.equal(customMsgs.presence.idle, 'Standby')
+  assert.equal(i18n.UI_MESSAGES['en-US'].presence.idle, 'Idle')
+
+  const tokensPkg = JSON.parse(readFileSync(new URL('../packages/tokens/package.json', import.meta.url), 'utf8'))
+  assert.ok('./i18n' in tokensPkg.exports)
+  assert.ok(tokensPkg.files.includes('i18n.js'))
+  assert.ok(tokensPkg.files.includes('i18n.d.ts'))
+
+  const coreCss = readFileSync(new URL('../packages/styles/core.css', import.meta.url), 'utf8')
+  const aiCss = readFileSync(new URL('../packages/styles/ai.css', import.meta.url), 'utf8')
+  assert.match(coreCss, /text-autospace:\s*normal/)
+  assert.match(coreCss, /text-autospace:\s*no-autospace/)
+  assert.match(coreCss, /\.ui-canvas-toolbar\s*\{/)
+  assert.match(coreCss, /\.ui-task-lifecycle\s*\{/)
+  assert.match(coreCss, /\.ui-locale-switcher\s*\{/)
+  assert.match(aiCss, /\.ui-presence-orb\s*\{/)
+  assert.match(aiCss, /\.ui-voice-picker\s*\{/)
+  assert.match(aiCss, /\.ui-voice-call-bar\s*\{/)
+})
+
+test('responsive breakpoints, container tokens, viewport profile, and pixel-grammar/adaptive CSS primitives work cleanly', () => {
+  assert.equal(BREAKPOINTS.xs, 360)
+  assert.equal(BREAKPOINTS['2xl'], 1536)
+  assert.equal(CONTAINERS.compact, '320px')
+  assert.equal(CONTAINERS['max-prose'], '65ch')
+
+  const xs = resolveViewportProfile(360)
+  assert.equal(xs.tier, 'xs')
+  assert.equal(xs.columns, 1)
+  assert.equal(xs.density, 'compact')
+  assert.equal(xs.sidebarMode, 'drawer')
+  assert.equal(xs.toolbarMode, 'stacked')
+
+  const md = resolveViewportProfile(820)
+  assert.equal(md.tier, 'md')
+  assert.equal(md.columns, 2)
+  assert.equal(md.sidebarMode, 'collapsible')
+
+  const xl = resolveViewportProfile(1440)
+  assert.equal(xl.tier, 'xl')
+  assert.equal(xl.columns, 4)
+  assert.equal(xl.maxContainer, '1360px')
+  assert.equal(xl.sidebarMode, 'docked')
+
+  const dtcg = JSON.parse(readFileSync(new URL('../packages/tokens/dtcg.tokens.json', import.meta.url), 'utf8'))
+  assert.equal(dtcg.breakpoints.xs.$value, '360px')
+  assert.equal(dtcg.containers.wide.$value, '960px')
+  assert.equal(dtcg.layout['container-max'].$value, '1360px')
+
+  const coreCss = readFileSync(new URL('../packages/styles/core.css', import.meta.url), 'utf8')
+  const langCss = readFileSync(new URL('../packages/styles/languages.css', import.meta.url), 'utf8')
+  for (const selector of [
+    '.ui-surface-block',
+    '.ui-display-metric',
+    '.ui-breath-stack',
+    '.ui-breath-pad',
+    '.ui-optical-play',
+    '.ui-optical-icon',
+    '.ui-lock-inline',
+    '.ui-scroll-fade-bar',
+    '.ui-adaptive-container',
+    '.ui-adaptive-grid',
+    '.ui-adaptive-split',
+    '.ui-adaptive-bar',
+  ]) {
+    assert.ok(coreCss.includes(selector), `expected ${selector} in core.css`)
+  }
+  assert.match(coreCss, /@container\s+ui-adaptive/)
+  assert.match(langCss, /\.ui-surface\[data-interactive="true"\]/)
 })

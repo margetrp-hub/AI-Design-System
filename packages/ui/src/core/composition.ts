@@ -299,6 +299,7 @@ const options: Record<string, readonly string[]> = {
     "black-gold",
     "neutral-black",
     "vermilion",
+    "mineral",
   ],
   mode: ["light", "dark"],
   density: ["comfortable", "compact"],

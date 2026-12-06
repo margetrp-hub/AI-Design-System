@@ -62,7 +62,10 @@ export const definitions = {
     "z-dropdown": "1000",
     "z-overlay": "2200",
     "z-toast": "2400",
-    "overlay-z": "2200"
+    "overlay-z": "2200",
+    "container-max": "1360px",
+    "fluid-gutter": "clamp(16px, 3.2vw, 40px)",
+    "fluid-gap": "clamp(12px, 2.2vw, 32px)"
   },
   "dark": {
     "canvas": "#17181b",
@@ -432,6 +435,34 @@ export const definitions = {
         "on-accent": "#23120e",
         "accent-soft": "#3f241f"
       }
+    },
+    "mineral": {
+      "base": {
+        "canvas": "#f3f1ec",
+        "surface": "#faf9f5",
+        "raised": "#fdfcf9",
+        "soft": "#e9e6de",
+        "text": "#1f2a2d",
+        "muted": "#4f5c60",
+        "border": "#d4d0c5",
+        "input-border": "#758285",
+        "accent": "#355a66",
+        "on-accent": "#ffffff",
+        "accent-soft": "#e5eff2"
+      },
+      "dark": {
+        "canvas": "#151819",
+        "surface": "#1e2224",
+        "raised": "#272c2f",
+        "soft": "#282d30",
+        "text": "#eceae3",
+        "muted": "#b4b9b5",
+        "border": "#3c4447",
+        "input-border": "#7f8d91",
+        "accent": "#8bb8c4",
+        "on-accent": "#142328",
+        "accent-soft": "#22343a"
+      }
     }
   },
   "colorRecipes": {
@@ -678,5 +709,20 @@ export const definitions = {
     "control": "32px",
     "row": "40px",
     "inset": "14px"
+  },
+  "breakpoints": {
+    "xs": "360px",
+    "sm": "640px",
+    "md": "768px",
+    "lg": "1024px",
+    "xl": "1280px",
+    "2xl": "1536px"
+  },
+  "containers": {
+    "compact": "320px",
+    "narrow": "480px",
+    "panel": "640px",
+    "wide": "960px",
+    "max-prose": "65ch"
   }
 };

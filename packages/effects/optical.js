@@ -1835,3 +1835,82 @@ export function mountGyroResonator(host, initial = {}) {
     destroy: () => ctrl.destroy(),
   };
 }
+
+const LIQUID_LENS_CACHE = new Map();
+const MAX_LIQUID_LENS_CACHE = 24;
+
+export function computeLiquidBevelProfile(depth, bend = 0.68) {
+  const d = clamp(depth, 0, 1, 0);
+  const strength = clamp(bend, 0, 1, 0.68);
+  const arc = 1 - Math.sqrt(Math.max(0, (2 - d) * d));
+  return arc * strength;
+}
+
+export function buildLiquidLensDataUrl(options = {}) {
+  const width = Number(options.width);
+  const height = Number(options.height);
+  if (!Number.isFinite(width) || !Number.isFinite(height) || width <= 0 || height <= 0) {
+    return "";
+  }
+  const maxRes = clamp(Number(options.maxResolution), 32, 1024, 400);
+  const bend = clamp(Number(options.bend), 0, 1, 0.68);
+  const ratio = Math.min(1, 640 / width, maxRes / height);
+  const w = Math.max(2, Math.round(width * ratio));
+  const h = Math.max(2, Math.round(height * ratio));
+  const radiusRaw = clamp(Number(options.radius), 0, Math.min(width, height) / 2, 0);
+  const radius = radiusRaw * ratio;
+  const cacheKey = `${w}x${h}r${Math.round(radius * 2)}b${Math.round(bend * 100)}`;
+
+  if (LIQUID_LENS_CACHE.has(cacheKey)) {
+    const hit = LIQUID_LENS_CACHE.get(cacheKey);
+    LIQUID_LENS_CACHE.delete(cacheKey);
+    LIQUID_LENS_CACHE.set(cacheKey, hit);
+    return hit;
+  }
+
+  const canvas =
+    typeof options.createCanvas === "function"
+      ? options.createCanvas(w, h)
+      : typeof document !== "undefined"
+        ? document.createElement("canvas")
+        : null;
+  if (!canvas) return "";
+  canvas.width = w;
+  canvas.height = h;
+  const ctx = canvas.getContext?.("2d");
+  if (!ctx) return "";
+
+  const rim = Math.max(1, Math.min(14 * ratio, Math.max(radius * 0.75, 4 * ratio), w / 4, h / 4));
+  const pixels = ctx.createImageData(w, h);
+  for (let y = 0; y < h; y++) {
+    for (let x = 0; x < w; x++) {
+      const px = x + 0.5 - w / 2;
+      const py = y + 0.5 - h / 2;
+      const qx = Math.abs(px) - w / 2 + radius;
+      const qy = Math.abs(py) - h / 2 + radius;
+      const ox = Math.max(qx, 0);
+      const oy = Math.max(qy, 0);
+      const len = Math.hypot(ox, oy);
+      const distance = len + Math.min(Math.max(qx, qy), 0) - radius;
+      let strength = 0;
+      if (distance <= 0 && distance > -rim) {
+        strength = computeLiquidBevelProfile(-distance / rim, bend);
+      }
+      const nx = len ? ox / len : qx > qy ? 1 : 0;
+      const ny = len ? oy / len : qx > qy ? 0 : 1;
+      const idx = (y * w + x) * 4;
+      pixels.data[idx] = Math.round(128 - 127 * nx * Math.sign(px) * strength);
+      pixels.data[idx + 1] = Math.round(128 - 127 * ny * Math.sign(py) * strength);
+      pixels.data[idx + 2] = 128;
+      pixels.data[idx + 3] = 255;
+    }
+  }
+  ctx.putImageData(pixels, 0, 0);
+  const dataUrl = canvas.toDataURL();
+  if (LIQUID_LENS_CACHE.size >= MAX_LIQUID_LENS_CACHE) {
+    const oldest = LIQUID_LENS_CACHE.keys().next().value;
+    if (oldest !== undefined) LIQUID_LENS_CACHE.delete(oldest);
+  }
+  LIQUID_LENS_CACHE.set(cacheKey, dataUrl);
+  return dataUrl;
+}

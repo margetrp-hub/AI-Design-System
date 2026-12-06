@@ -49,14 +49,14 @@ test("ui prompt exits with code 3 when component is unavailable for target frame
   assert.ok(data.related.includes("vue:UiLayout"));
 });
 
-test("ui doctor reports 433 components, bundle size budgets, and v1.13.0 keywords cover optical glass, craft shaders, appearance picker, navbar, and sync", () => {
+test("ui doctor reports 445 components, bundle size budgets, and v1.14.0 keywords cover optical glass, craft shaders, appearance picker, navbar, and sync", () => {
   const doc = runUi(["doctor"]);
   assert.equal(doc.status, 0, doc.stderr);
   const doctorData = JSON.parse(doc.stdout);
   assert.equal(doctorData.state, "ready");
-  assert.equal(doctorData.components, 433);
-  assert.equal(doctorData.packages.vue.version, "1.13.0");
-  assert.equal(doctorData.packages.react.version, "1.13.0");
+  assert.equal(doctorData.components, 445);
+  assert.equal(doctorData.packages.vue.version, "1.14.0");
+  assert.equal(doctorData.packages.react.version, "1.14.0");
   assert.equal(doctorData.bundleBudgets.status, "ok");
   assert.ok(Array.isArray(doctorData.bundleBudgets.items) && doctorData.bundleBudgets.items.length >= 9);
 
@@ -153,19 +153,30 @@ test("ui doctor reports 433 components, bundle size budgets, and v1.13.0 keyword
 
   const briefRaw = runUi(["brief", "--framework", "vue", "--page", "admin", "--design", "geist", "--raw"]);
   assert.equal(briefRaw.status, 0, briefRaw.stderr);
-  assert.match(briefRaw.stdout, /# DESIGN\.md · ADMIN 设计简报（vue · geist · v1\.13\.0）/);
+  assert.match(briefRaw.stdout, /# DESIGN\.md · ADMIN 设计简报（vue · geist · v1\.14\.0）/);
   assert.match(briefRaw.stdout, /Reference Lock/);
   assert.match(briefRaw.stdout, /Decision Ledger/);
+  assert.match(briefRaw.stdout, /正式系统感与交互契约/);
+  assert.match(briefRaw.stdout, /像素级视觉词搭配/);
+  assert.match(briefRaw.stdout, /UiTaskLifecycleBadge/);
+
+  const voiceFind = runUi(["find", "--framework", "react", "UiVoicePicker"]);
+  assert.equal(voiceFind.status, 0, voiceFind.stderr);
+  assert.ok(JSON.parse(voiceFind.stdout).items.some((i) => i.id === "react:UiVoicePicker"));
+
+  const localeFind = runUi(["find", "--framework", "vue", "i18n"]);
+  assert.equal(localeFind.status, 0, localeFind.stderr);
+  assert.ok(JSON.parse(localeFind.stdout).items.some((i) => i.id === "vue:UiLocaleSwitcher"));
 
   const installReact = runUi(["install", "--framework", "react"]);
   assert.equal(installReact.status, 0, installReact.stderr);
   const reactInstallData = JSON.parse(installReact.stdout);
   assert.equal(reactInstallData.state, "matched");
-  assert.equal(reactInstallData.pnpmOverrides["@ai-design-system/react"], "file:vendor/ai-design-system-react-1.13.0.tgz");
-  assert.equal(reactInstallData.pnpmOverrides["@ai-design-system/tokens"], "file:vendor/ai-design-system-tokens-1.13.0.tgz");
-  assert.equal(reactInstallData.pnpmOverrides["@ai-design-system/styles"], "file:vendor/ai-design-system-styles-1.13.0.tgz");
-  assert.equal(reactInstallData.pnpmOverrides["@ai-design-system/effects"], "file:vendor/ai-design-system-effects-1.13.0.tgz");
-  assert.equal(reactInstallData.pnpmOverrides["@ai-design-system/stream"], "file:vendor/ai-design-system-stream-1.13.0.tgz");
+  assert.equal(reactInstallData.pnpmOverrides["@ai-design-system/react"], "file:vendor/ai-design-system-react-1.14.0.tgz");
+  assert.equal(reactInstallData.pnpmOverrides["@ai-design-system/tokens"], "file:vendor/ai-design-system-tokens-1.14.0.tgz");
+  assert.equal(reactInstallData.pnpmOverrides["@ai-design-system/styles"], "file:vendor/ai-design-system-styles-1.14.0.tgz");
+  assert.equal(reactInstallData.pnpmOverrides["@ai-design-system/effects"], "file:vendor/ai-design-system-effects-1.14.0.tgz");
+  assert.equal(reactInstallData.pnpmOverrides["@ai-design-system/stream"], "file:vendor/ai-design-system-stream-1.14.0.tgz");
   assert.equal(reactInstallData.styleImports.layered, "@ai-design-system/react/layered.css");
 
   const installVue = runUi(["install", "--framework", "vue", "--dir", "vendor", "--raw"]);
@@ -178,7 +189,7 @@ test("ui doctor reports 433 components, bundle size budgets, and v1.13.0 keyword
   const syncTgzData = JSON.parse(syncTgz.stdout);
   assert.equal(syncTgzData.state, "dry-run");
   assert.equal(syncTgzData.mode, "tgz");
-  assert.equal(syncTgzData.version, "1.13.0");
+  assert.equal(syncTgzData.version, "1.14.0");
   assert.equal(syncTgzData.copied.length, 5);
 
   const syncCss = runUi(["sync", "--mode", "css", "--target", "./tmp-sync-css", "--dry-run"]);
@@ -186,7 +197,7 @@ test("ui doctor reports 433 components, bundle size budgets, and v1.13.0 keyword
   const syncCssData = JSON.parse(syncCss.stdout);
   assert.equal(syncCssData.state, "dry-run");
   assert.equal(syncCssData.mode, "css");
-  assert.equal(syncCssData.version, "1.13.0");
+  assert.equal(syncCssData.version, "1.14.0");
   assert.ok(syncCssData.files.includes("ai.css"));
   assert.ok(syncCssData.files.includes("languages/astryx.css"));
 });
@@ -241,7 +252,7 @@ test("ui audit exits 0 on clean files and exits 1 with structured issues on AI-s
     );
     writeFileSync(
       path.join(dirtyDir, "slop.css"),
-      ".hero-title { font-weight: 900; color: #8b5cf6; transition: all 200ms ease; backdrop-filter: blur(48px); }\n.ui-button { color: #000 !important; }\n",
+      ".hero-title { font-weight: 900; color: #8b5cf6; transition: all 200ms ease; backdrop-filter: blur(48px); }\n.ui-button { color: #000 !important; }\n.custom-override { --ui-surface: #ffffff !important; }\n",
       "utf8",
     );
 
@@ -250,7 +261,7 @@ test("ui audit exits 0 on clean files and exits 1 with structured issues on AI-s
     const dirtyData = JSON.parse(dirtyRes.stdout);
     assert.equal(dirtyData.state, "warn");
     assert.equal(dirtyData.scannedFiles, 2);
-    assert.ok(dirtyData.issueCount >= 10);
+    assert.ok(dirtyData.issueCount >= 11);
     const hitRules = new Set(dirtyData.issues.map((i) => i.rule));
     assert.ok(hitRules.has("hardcoded-indigo-violet"));
     assert.ok(hitRules.has("banned-marketing-filler"));
@@ -261,6 +272,7 @@ test("ui audit exits 0 on clean files and exits 1 with structured issues on AI-s
     assert.ok(hitRules.has("inline-hardcoded-color"));
     assert.ok(hitRules.has("important-ui-override"));
     assert.ok(hitRules.has("excessive-backdrop-blur"));
+    assert.ok(hitRules.has("theme-token-override-risk"));
     assert.ok(dirtyData.issues.every((i) => typeof i.suggestion === "string" && i.suggestion.length > 0));
 
     const dirtyRaw = runUi(["audit", dirtyDir, "--raw"]);
@@ -282,7 +294,7 @@ test("bump-version.mjs --check verifies root and all 6 workspace packages are al
   assert.equal(res.status, 0, res.stderr);
   const data = JSON.parse(res.stdout);
   assert.equal(data.state, "consistent");
-  assert.equal(data.version, "1.13.0");
+  assert.equal(data.version, "1.14.0");
   assert.equal(data.packages.length, 6);
   assert.ok(data.internalDependenciesChecked >= 9);
 });
@@ -330,7 +342,10 @@ test("ui optimize prioritizes consumer performance/theme/aesthetic suggestions a
       [
         ".card { font-weight: 900; transition: all 200ms ease; backdrop-filter: blur(48px); }",
         ".badge { transition: all; }",
+        ".fade { transition: opacity 250ms linear; }",
+        ".spin-indicator { transition: transform 1s linear; }",
         ".ui-button { color: #000 !important; }",
+        ".panel { opacity: 0.5; --ui-surface: #ffffff; }",
       ].join("\n"),
       "utf8",
     );
@@ -341,7 +356,7 @@ test("ui optimize prioritizes consumer performance/theme/aesthetic suggestions a
     assert.equal(previewData.state, "advised");
     assert.equal(previewData.scannedFiles, 2);
     assert.equal(previewData.fixedCount, 0);
-    assert.ok(previewData.summary.high >= 4);
+    assert.ok(previewData.summary.high >= 5);
     assert.ok(previewData.summary.fixable >= 4);
     const rules = new Set(previewData.suggestions.map((s) => s.rule));
     assert.ok(rules.has("full-bundle-style-import"));
@@ -352,6 +367,11 @@ test("ui optimize prioritizes consumer performance/theme/aesthetic suggestions a
     assert.ok(rules.has("important-ui-override"));
     assert.ok(rules.has("unthrottled-scroll-listener"));
     assert.ok(rules.has("banned-marketing-filler"));
+    assert.ok(rules.has("container-opacity-dimming"));
+    assert.ok(rules.has("hardcoded-ui-token-override"));
+    assert.ok(rules.has("linear-ui-transition"));
+    const linearHits = previewData.suggestions.filter((s) => s.rule === "linear-ui-transition");
+    assert.equal(linearHits.length, 1, "continuous spin-indicator should be excluded from linear-ui-transition");
     assert.ok(previewData.expectedBenefits.length >= 4);
     // High-priority suggestions precede low-priority ones
     const priorities = previewData.suggestions.map((s) => s.priority);
@@ -383,6 +403,8 @@ test("ui optimize prioritizes consumer performance/theme/aesthetic suggestions a
     assert.ok(updatedCss.includes("transition: color, background-color, border-color, transform, opacity;"));
     assert.ok(updatedCss.includes("color 200ms ease, background-color 200ms ease, border-color 200ms ease, transform 200ms ease, opacity 200ms ease"));
     assert.ok(updatedCss.includes("blur(16px)"));
+    assert.ok(updatedCss.includes(".fade { transition: opacity 250ms var(--ui-ease-out); }"));
+    assert.ok(updatedCss.includes(".spin-indicator { transition: transform 1s linear; }"), "spin indicator transition should not be altered");
     assert.ok(updatedCss.includes(".ui-button { color: #000 !important; }"), "unsafe !important override stays untouched");
 
     const cleanTargetDir = path.join(tmpRoot, "clean");

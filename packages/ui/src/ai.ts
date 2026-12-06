@@ -32,6 +32,11 @@ export { default as UiKnowledgeChunkCard } from "./ai/UiKnowledgeChunkCard.vue";
 export { default as UiToolSchemaPreview } from "./ai/UiToolSchemaPreview.vue";
 export type { ToolParam } from "./ai/UiToolSchemaPreview.vue";
 export { default as UiVoiceWaveBar } from "./ai/UiVoiceWaveBar.vue";
+export { default as UiPresenceOrb } from "./ai/UiPresenceOrb.vue";
+export type { PresenceOrbState } from "./ai/UiPresenceOrb.vue";
+export { default as UiVoicePicker } from "./ai/UiVoicePicker.vue";
+export type { VoiceOption } from "./ai/UiVoicePicker.vue";
+export { default as UiVoiceCallBar } from "./ai/UiVoiceCallBar.vue";
 export type {
   TaskLogEntry,
   TaskStatus,

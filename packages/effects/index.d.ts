@@ -379,3 +379,64 @@ export function observeTaglineProgress(
   host: HTMLElement,
   onProgress: (progress: number) => void,
 ): () => void;
+
+export interface AnalyticSpringConfig {
+  stiffness?: number;
+  damping?: number;
+  mass?: number;
+  restDelta?: number;
+  restSpeed?: number;
+}
+
+export interface AnalyticSpringState {
+  value: number;
+  velocity: number;
+  settled?: boolean;
+}
+
+export interface AnalyticSpringHandle {
+  readonly value: number;
+  readonly velocity: number;
+  readonly target: number;
+  setTarget(next: number): void;
+  snap(next?: number): AnalyticSpringState;
+  step(dt?: number): AnalyticSpringState;
+  isSettled(): boolean;
+}
+
+export function stepAnalyticSpring(
+  state: Pick<AnalyticSpringState, "value" | "velocity"> | undefined,
+  target: number,
+  config?: AnalyticSpringConfig,
+  dt?: number,
+): AnalyticSpringState;
+
+export function createAnalyticSpring(
+  initial?: number,
+  config?: AnalyticSpringConfig,
+): AnalyticSpringHandle;
+
+export interface LiquidPressOptions extends AnalyticSpringConfig {
+  pointerPressScale?: number;
+  touchPressScale?: number;
+  pointerFollow?: number;
+  touchFollow?: number;
+  maxOffset?: number;
+}
+
+export function attachLiquidPress(
+  host: HTMLElement,
+  options?: LiquidPressOptions,
+): () => void;
+
+export interface LiquidLensOptions {
+  width: number;
+  height: number;
+  radius?: number;
+  bend?: number;
+  maxResolution?: number;
+  createCanvas?: (w: number, h: number) => HTMLCanvasElement | null;
+}
+
+export function computeLiquidBevelProfile(depth: number, bend?: number): number;
+export function buildLiquidLensDataUrl(options: LiquidLensOptions): string;

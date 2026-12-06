@@ -21,7 +21,7 @@ import * as tokensRuntime from "../packages/tokens/runtime.js";
 const pkgJson = JSON.parse(readFileSync(path.join(root, "package.json"), "utf8"));
 const SERVER_INFO = {
   name: "ohlao-craft-ui-mcp",
-  version: pkgJson.version ?? "1.13.0",
+  version: pkgJson.version ?? "1.14.0",
 };
 const SUPPORTED_PROTOCOL_VERSIONS = ["2025-06-18", "2025-03-26", "2024-11-05"];
 const DEFAULT_PROTOCOL_VERSION = "2024-11-05";
@@ -38,6 +38,7 @@ const TOKEN_PALETTES = [
   "neutral-black",
   "glacier",
   "vermilion",
+  "mineral",
 ];
 const TOKEN_FONTS = [
   "system",
@@ -167,7 +168,7 @@ export const TOOL_DEFINITIONS = [
         fix: {
           type: "boolean",
           default: false,
-          description: "Safely rewrite deterministic fixes (e.g. font-weight: 900 -> 700, transition: all -> compositor properties, blur >= 30px -> 16px)",
+          description: "Safely rewrite deterministic fixes (e.g. font-weight: 900 -> 700, transition: all -> compositor properties, linear transition -> var(--ui-ease-out), blur >= 30px -> 16px)",
         },
         raw: { type: "boolean", default: false },
       },
@@ -191,6 +192,10 @@ export const TOOL_DEFINITIONS = [
         motion: { type: "string", enum: TOKEN_MOTIONS },
         scale: { type: "number", description: "Typography scale factor clamped to [0.8, 1.25]" },
         reducedMotion: { type: "boolean", default: false },
+        viewportWidth: {
+          type: "number",
+          description: "Optional viewport width in px (e.g. 360, 768, 1280, 1440) to resolve adaptive tier, columns, density, gutter, and container max width",
+        },
       },
       additionalProperties: false,
     },
@@ -271,6 +276,7 @@ function executeDesignTokens(args = {}) {
     motion,
     scale,
     reducedMotion,
+    viewportWidth,
   } = args;
 
   const tokenOptions = {
@@ -297,6 +303,11 @@ function executeDesignTokens(args = {}) {
         ? tokensRuntime.toCssVars(tokenOptions)
         : Object.fromEntries(Object.entries(tokens).map(([key, val]) => [`--ui-${key}`, val]));
 
+    const viewportProfile =
+      viewportWidth !== undefined && typeof tokensRuntime.resolveViewportProfile === "function"
+        ? tokensRuntime.resolveViewportProfile(Number(viewportWidth))
+        : undefined;
+
     const payload = {
       state: "resolved",
       options: tokenOptions,
@@ -305,6 +316,9 @@ function executeDesignTokens(args = {}) {
       native,
       chartPalette,
       colorRecipes: tokensRuntime.colorRecipes,
+      breakpoints: tokensRuntime.BREAKPOINTS,
+      containers: tokensRuntime.CONTAINERS,
+      ...(viewportProfile ? { viewportProfile } : {}),
     };
     return {
       content: [{ type: "text", text: JSON.stringify(payload, null, 2) }],
@@ -391,13 +405,19 @@ function getPromptPayload(name, args = {}) {
     const framework = VALID_FRAMEWORKS.includes(args.framework) ? args.framework : undefined;
     const autoFix = args.autoFix === true || args.autoFix === "true";
     const text = [
-      `Review and proactively optimize target \`${targetPath}\`${framework ? ` (${framework})` : ""} against OHLao Craft UI gates.`,
+      `Review and proactively optimize target \`${targetPath}\`${framework ? ` (${framework})` : ""} against OHLao Craft UI gates & 4-Layer Real Browser Verification.`,
       "",
       "Required review & optimization steps:",
-      `1. Call \`design_audit\` on \`${targetPath}\` to detect Anti-AI-Slop violations (hardcoded indigo/violet, marketing filler, window.alert, inline #fff/#000, !important overrides, transition: all, blur >= 30px, unthrottled scroll).`,
-      `2. Call \`design_optimize\` on \`${targetPath}\` with \`fix: ${autoFix}\` to prioritize performance/theme/aesthetic improvements and inspect expected benefits.`,
-      "3. Check `design://contract` (`DESIGN.md`) for color roles, 16/24/32/40px icon steps, concentric inner radii, and typography balance.",
-      "4. Replace full `style.css` / `languages.css` imports with `layered.css` or single-language CSS slices where applicable, and report remaining manual refactors.",
+      `1. Call \`design_audit\` on \`${targetPath}\` to detect Anti-AI-Slop & theme-isolation violations (hardcoded indigo/violet, marketing filler, window.alert, inline #fff/#000, !important overrides, direct --ui-* token color overrides, transition: all, blur >= 30px, unthrottled scroll).`,
+      `2. Call \`design_optimize\` on \`${targetPath}\` with \`fix: ${autoFix}\` to prioritize performance/theme/aesthetic improvements (including container opacity dimming) and inspect expected benefits.`,
+      "3. Check `design://contract` (`DESIGN.md`) for color roles, 16/24/32/40px icon steps, concentric inner radii, text-autospace exemptions, and typography balance.",
+      "4. Replace full `style.css` / `languages.css` imports with `layered.css` or single-language CSS slices where applicable.",
+      "5. Verify rendered UI across the **4-Layer Browser Review Model**:",
+      "   - **Layer 1 (Technical Reachability)**: Direct URL refresh, auth guards, zero blank screens, zero console/page errors, zero critical 4xx/5xx, zero raw JSON payloads on initial viewport.",
+      "   - **Layer 2 (Content Contract)**: Core domain objects match route purpose; statuses show clear next actions (`unknown`/`manual`/`interrupted` remain visible and recoverable); empty states explain cause + next step; traceable source/timestamp.",
+      "   - **Layer 3 (Real User Journeys)**: Walk through primary creation/edit/retry/recovery/back-navigation flows (preserve filters/pagination on return; Chinese IME Enter does not prematurely submit).",
+      "   - **Layer 4 (Visual & Interaction Judgement)**: Primary/secondary hierarchy over flat card-in-card borders, action buttons close to objects, zero overlap at 390px and 1440px, and verified light/dark contrast.",
+      "   - Report unresolved blockers as `P0` (release blocker), `P1` (must schedule), or `P2` (polish).",
     ].join("\n");
     return {
       description: `Review & optimize workflow for ${targetPath}`,

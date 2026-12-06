@@ -112,6 +112,8 @@ export type { CodeSnippetTab } from "./maas/UiCurlPreview.vue";
 export { default as UiUptimeCard } from "./ops/UiUptimeCard.vue";
 export type { UptimeSlice } from "./ops/UiUptimeCard.vue";
 export { default as UiStatusIsland } from "./ops/UiStatusIsland.vue";
+export { default as UiTaskLifecycleBadge } from "./ops/UiTaskLifecycleBadge.vue";
+export type { TaskLifecycleStatus } from "./ops/UiTaskLifecycleBadge.vue";
 
 export { default as UiEntityBanner } from "./platform/UiEntityBanner.vue";
 export type { EntityFact } from "./platform/UiEntityBanner.vue";
@@ -208,6 +210,7 @@ export { default as UiAssetMetaDrawer } from "./media/UiAssetMetaDrawer.vue";
 export type { AssetMetaItem } from "./media/UiAssetMetaDrawer.vue";
 export { default as UiRichCardPreview } from "./media/UiRichCardPreview.vue";
 export { default as UiFormatConverterBar } from "./media/UiFormatConverterBar.vue";
+export { default as UiCanvasToolbar } from "./media/UiCanvasToolbar.vue";
 
 export { default as UiPageHeader } from "./shell/UiPageHeader.vue";
 export { default as UiExpandableSearch } from "./shell/UiExpandableSearch.vue";
@@ -233,6 +236,7 @@ export type { ShortcutBinding } from "./shell/UiShortcutHelpDialog.vue";
 export { default as UiWizardShell } from "./shell/UiWizardShell.vue";
 export type { WizardStep } from "./shell/UiWizardShell.vue";
 export { default as UiAppearancePicker } from "./shell/UiAppearancePicker.vue";
+export { default as UiLocaleSwitcher } from "./shell/UiLocaleSwitcher.vue";
 export type {
   AppearanceTab,
   AppearanceBundlePreview,
@@ -255,6 +259,7 @@ export {
 export type { DesignRecipe, LayoutPattern } from "./core/composition";
 export { useToast } from "./core/toast";
 export type { ToastOptions, ToastApi } from "./core/toast";
+export { useUiLocale } from "./core/theme";
 export type {
   UiOption,
   UiTab,
@@ -264,7 +269,17 @@ export type {
   SortState,
   RowId,
 } from "./core/types";
-export type { Skin, Mode, Density, Theme, Palette } from "./core/theme";
+export type {
+  Skin,
+  Mode,
+  Density,
+  Theme,
+  Palette,
+  UiLocale,
+  TextDirection,
+  LocaleOption,
+  PartialUiMessages,
+} from "./core/theme";
 export type {
   CategoryColor,
   DesignStyle,

@@ -170,9 +170,28 @@ const AUDIT_LINE_RULES = [
     expectedBenefit: "显著降低 GPU 离屏合成与大面积模糊渲染耗时。",
     fixable: true,
   },
+  {
+    rule: "theme-token-override-risk",
+    priority: "high",
+    category: "theme",
+    regex: /--ui-[a-z0-9-]+\s*:[^;]*!important/i,
+    suggestion: "禁止用 !important 强行覆盖 --ui-* Token 变量，请通过 UiTheme 或 --ui-palette / --ui-mode 切换，避免破坏多配色与深色模式。",
+    expectedBenefit: "消除强权重覆写导致的多配色失效与深色可读性崩塌。",
+    fixable: false,
+  },
 ];
 
 const OPTIMIZE_EXTRA_LINE_RULES = [
+  {
+    rule: "hardcoded-ui-token-override",
+    priority: "high",
+    category: "theme",
+    regex: /--ui-(?:canvas|surface|raised|soft|text|muted|border|accent|on-accent)\s*:\s*(?:#[0-9a-f]{3,8}|rgba?\s*\()/i,
+    suggestion: "禁止在消费端用固定色值覆写基础 --ui-* 变量，请通过 UiTheme 或 --ui-palette / --ui-mode 切换，避免破坏多配色与深色模式。",
+    expectedBenefit: "消除后加载 CSS 覆盖导致的多配色失效与深色可读性崩塌。",
+    fixable: false,
+    skipDemoCaseScope: true,
+  },
   {
     rule: "full-bundle-style-import",
     priority: "high",
@@ -183,6 +202,25 @@ const OPTIMIZE_EXTRA_LINE_RULES = [
     expectedBenefit: "减少 60%–80% 未使用视觉语言 CSS 体积，并避免 Tailwind v4 层叠冲突。",
     fixable: false,
   },
+  {
+    rule: "container-opacity-dimming",
+    priority: "medium",
+    category: "aesthetics",
+    regex: /(?:card|panel|row|list|item|container|section)[^{};]*\{[^}]*opacity\s*:\s*0?\.[3-7]\d*|style\s*=\s*["'][^"']*opacity\s*:\s*0?\.[3-7]\d*|\bopacity-(?:40|50|60|70)\b/i,
+    suggestion: "非禁用态容器避免直接设置 0.3–0.7 不透明度来弱化文本，请改用 var(--ui-muted) 与 var(--ui-soft) 区分信息层级。",
+    expectedBenefit: "防止整体透明度折损对比度，确保正文与辅助文字均满足 WCAG AA (>=4.5:1)。",
+    fixable: false,
+  },
+  {
+    rule: "linear-ui-transition",
+    priority: "medium",
+    category: "aesthetics",
+    regex: /\btransition\s*:[^;\n]*\blinear\b/i,
+    excludeRegex: /\b(?:progress|marquee|spin|wave|orb|ticker|linear-gradient|animation)\b/i,
+    suggestion: "UI 交互过渡避免使用机械匀速 linear 缓动，请改用 var(--ui-ease-out) 与 <=200ms 时长（进度条/跑马灯/旋转加载器等连续动画除外）。",
+    expectedBenefit: "消除机械生硬的匀速感，对齐自然起停加速减速韵律。",
+    fixable: true,
+  },
 ];
 
 function scanLinesAndScroll(files, lineRules) {
@@ -191,8 +229,21 @@ function scanLinesAndScroll(files, lineRules) {
     const content = readFileSync(absFile, "utf8");
     const lines = content.split(/\r?\n/);
     const fileLabel = formatRepoPath(absFile);
+    let inDemoCaseBlock = false;
+    let demoCaseDepth = 0;
     lines.forEach((lineText, idx) => {
+      if (!inDemoCaseBlock && /\[data-case\s*=/.test(lineText) && lineText.includes("{")) {
+        inDemoCaseBlock = true;
+        demoCaseDepth = 0;
+      }
+      if (inDemoCaseBlock) {
+        const opens = (lineText.match(/\{/g) ?? []).length;
+        const closes = (lineText.match(/\}/g) ?? []).length;
+        demoCaseDepth += opens - closes;
+      }
       for (const spec of lineRules) {
+        if (spec.skipDemoCaseScope && inDemoCaseBlock) continue;
+        if (spec.excludeRegex && spec.excludeRegex.test(lineText)) continue;
         if (spec.regex.test(lineText)) {
           issues.push({
             file: fileLabel,
@@ -206,6 +257,9 @@ function scanLinesAndScroll(files, lineRules) {
             snippet: lineText.trim().slice(0, 140),
           });
         }
+      }
+      if (inDemoCaseBlock && demoCaseDepth <= 0) {
+        inDemoCaseBlock = false;
       }
     });
     if (!/\brequestAnimationFrame\b/.test(content)) {
@@ -327,6 +381,22 @@ function applySafeLineFixes(lineText) {
     );
     if (replaced !== next) {
       lineChanges.push({ rule: "excessive-backdrop-blur", before: next.trim(), after: replaced.trim() });
+      next = replaced;
+    }
+  }
+  if (
+    /\btransition\s*:[^;\n]*\blinear\b/i.test(next) &&
+    !/\b(?:progress|marquee|spin|wave|orb|ticker|linear-gradient|animation)\b/i.test(next)
+  ) {
+    const replaced = next.replace(
+      /(\btransition\s*:[^;\n]*?)\blinear\b/gi,
+      (_full, prefix) =>
+        /\d+(?:ms|s)\b/i.test(prefix)
+          ? `${prefix}var(--ui-ease-out)`
+          : `${prefix}180ms var(--ui-ease-out)`,
+    );
+    if (replaced !== next) {
+      lineChanges.push({ rule: "linear-ui-transition", before: next.trim(), after: replaced.trim() });
       next = replaced;
     }
   }
@@ -737,10 +807,10 @@ export function runBrief({ framework, page = "landing", design } = {}) {
   };
   const resolvedDesign = design ?? defaultDesignByPage[page];
   const recommendedByPage = {
-    landing: ["UiTheme", "UiBackdrop", "UiCtaBand", "UiSiteFooter", "UiButton", "UiBadge", "UiMotionSurface"],
-    admin: ["UiTheme", "UiStatCard", "UiFilterBar", "UiDateRangePicker", "UiDataTable", "UiPagination", "UiTabs", "UiDialog", "UiDrawer", "UiPopconfirm", "UiAlert", "UiBadge", "UiMetadataList"],
-    settings: ["UiTheme", "UiSettingsSection", "UiInput", "UiSelect", "UiSwitch", "UiRadioGroup", "UiNumberInput", "UiButton", "UiAlert"],
-    ai: ["UiTheme", "UiAgentShell", "UiAgentPlanBar", "UiChatMessage", "UiThinkingBlock", "UiCodeBlock", "UiSlashCommandMenu", "UiMessageFeedback", "UiApprovalCard", "UiCitationList", "UiAiComposer", "UiAiSuggestion", "UiToolActivity", "UiTaskLog"],
+    landing: ["UiTheme", "UiLocaleSwitcher", "UiBackdrop", "UiCtaBand", "UiSiteFooter", "UiButton", "UiBadge", "UiMotionSurface"],
+    admin: ["UiTheme", "UiStatCard", "UiFilterBar", "UiDateRangePicker", "UiDataTable", "UiPagination", "UiTabs", "UiDialog", "UiDrawer", "UiPopconfirm", "UiAlert", "UiBadge", "UiMetadataList", "UiTaskLifecycleBadge"],
+    settings: ["UiTheme", "UiLocaleSwitcher", "UiSettingsSection", "UiInput", "UiSelect", "UiSwitch", "UiRadioGroup", "UiNumberInput", "UiButton", "UiAlert", "UiTaskLifecycleBadge"],
+    ai: ["UiTheme", "UiPresenceOrb", "UiVoicePicker", "UiVoiceCallBar", "UiAgentShell", "UiAgentPlanBar", "UiChatMessage", "UiThinkingBlock", "UiCodeBlock", "UiSlashCommandMenu", "UiMessageFeedback", "UiApprovalCard", "UiCitationList", "UiAiComposer", "UiAiSuggestion", "UiToolActivity", "UiTaskLog"],
     auth: ["UiTheme", "UiAuthLayout", "UiBackdrop", "UiAuthCharacters", "UiGlowBorder", "UiInput", "UiButton", "UiAlert"],
   };
   const components = recommendedByPage[page]
@@ -790,6 +860,60 @@ export function runBrief({ framework, page = "landing", design } = {}) {
     "空/加载/错误/恢复与 prefers-reduced-motion 均按真实服务状态实现",
   ];
   const decisionLedgerColumns = ["Decision", "Source", "Source rule / role", "Why"];
+  const systemCraftGuidelinesByPage = {
+    admin: [
+      "正式系统感首屏契约：首屏必须回答当前风险/待处理项与下一步安全动作，不为视觉填充堆砌等大统计卡。",
+      "8 态任务生命周期：使用 `UiTaskLifecycleBadge` 显性呈现 `ready / queued / running / succeeded / failed / unknown / manual / interrupted`，`unknown / manual / interrupted` 禁止隐藏且须附带对账/接管/恢复入口。",
+      "可解释空态与证据降级：空状态说明具体原因（未配置/未同步/筛选为空/接口异常）与下一步；raw JSON、payload、trace 退居详情抽屉，操作按钮紧贴所属对象。",
+      "配置测活与发布回滚：端点/数据源配置支持连通性测试与错误详情；发布类对象明示当前生效版本、候选范围与回滚点；中文 IME 选字 Enter 不误提交，返回列表保留原筛选与页码。",
+    ],
+    settings: [
+      "正式配置与分段秩序：高内聚配置采用 `UiSettingsSection` 两端对齐 + 连续分隔组，配置保存提供连通性测试与失败保留草稿。",
+      "日夜配对与护眼字阶：通过 `resolveSystemThemePair()` 独立保存浅色与深色预设组合，护眼偏大字档保持表格高可读且不撑破三栏布局。",
+      "操作与状态反馈：使用 `UiTaskLifecycleBadge` 与 `useToast()` 反馈保存/验证结果，不插入推挤布局的顶部状态条。",
+    ],
+    ai: [
+      "AI 实时在场与五级提示阶梯：以 `UiPresenceOrb` 表达 `idle / connecting / listening / thinking / speaking / disconnected` 态；严格按 `Tooltip → Toast → Alert → Popconfirm → Dialog/Drawer` 分级反馈。",
+      "桌面伴侣与窄栏防跳高度：窄栏多选统一用等宽分段控件（`UiRadioGroup variant=\"segment\"`），绝不靠动态拼入前缀符号改变宽度；禁止 UI 装饰性 Emoji。",
+      "中文输入安全与流式锁定：中文 IME 选字期间 Enter 不触发提交；长流式输出通过 `autoFollow` 靠近底部自动跟随并保留回到底部入口。",
+    ],
+    landing: [
+      "转化诚实度：卖点、费率与指标声明严格对齐真实后端能力；媒体占位使用 `.ui-media-slot`。",
+      "跨媒介排版：`core.css` 对普通正文启用 `text-autospace: normal`（代码/等宽数字自动豁免），保持 65ch 阅读宽度与移动端 390px 首屏动作可达。",
+    ],
+    auth: [
+      "聚焦登录骨架：认证区在 390px 与 1440px 均须保证主提交按钮处于首屏可达区域，不让装饰视觉或媒体区挤出提交与协议入口。",
+      "降级与防误触：遵循 `prefers-reduced-motion` 关闭背景位移动画，中文选字与错误保留输入框已有账号草稿。",
+    ],
+  };
+  const visualGrammarByPage = {
+    admin: [
+      "主搭「用块不用框」(`.ui-surface-block`) +「等宽数字」(`tabular-nums`) +「完整状态零挤偏」(`.ui-lock-inline` 锁宽)。",
+      "自适应策略：外层包裹 `.ui-adaptive-container`，多栏指标用 `.ui-adaptive-grid` / `.ui-adaptive-split` 自动响应 360px–1536px。",
+    ],
+    settings: [
+      "主搭「用块不用框」(`.ui-surface-block` 连续分段) +「完整状态」(`hover/active/focus-visible` + 锁宽防跳) + `<=200ms var(--ui-ease-out)` 缓动。",
+      "自适应策略：借助 `resolveViewportProfile(width)` 在 `sm/xs` 下收敛为单栏、`comfortable/compact` 自动调校。",
+    ],
+    landing: [
+      "主搭「3.8x 大字阶比」(`.ui-display-metric`) +「呼吸感负空间」(`.ui-breath-stack` / `.ui-breath-pad`) + `<=200ms var(--ui-ease-out)` 缓动。",
+      "光学精修：播放三角加 `.ui-optical-play` (+2px)，图标基线微调加 `.ui-optical-icon` (-1.5px)，92% 中性灰配合单个强调色。",
+    ],
+    ai: [
+      "主搭「用块不用框」(`.ui-surface-block`) +「光学对齐」(`.ui-optical-icon`) +「滚动区渐隐边界」(`.ui-scroll-fade-bar`)。",
+      "液态玻璃 4 纪律：仅在顶栏/浮窗/悬浮胶囊 (`UiCanvasToolbar`/`UiVoiceCallBar`) 启用 `material=\"liquid\" interactive`，严禁在大块正文、高密度表格或低对比背景滥用。",
+    ],
+    auth: [
+      "主搭「3.8x 字阶比」+「高呼吸负空间」(`.ui-breath-pad`) +「完整焦点与加载防抖」。",
+      "自适应策略：390px 与 1440px 下首屏保持主动作可达，外层使用 `.ui-adaptive-container` 守住流式边距。",
+    ],
+  };
+  const visualGrammar = visualGrammarByPage[page] ?? visualGrammarByPage.landing;
+  const adaptiveGuide = [
+    "视口断点与容器令牌：`tokens.json` 提供 `xs(360)/sm(640)/md(768)/lg(1024)/xl(1280)/2xl(1536)` 断点与 `compact(320)/narrow(480)/panel(640)/wide(960)/max-prose(65ch)` 容器档位；CSS `@container ui-adaptive` 会在 `<=640px` 自动降维。",
+    "JS/MCP 适配：调用 `resolveViewportProfile(width)` 或 MCP `design_tokens(viewportWidth)` 获取当前视口的列数、密度与间距建议。",
+  ];
+  const systemCraftGuidelines = systemCraftGuidelinesByPage[page] ?? systemCraftGuidelinesByPage.landing;
   const briefLines = [
     `# DESIGN.md · ${page.toUpperCase()} 设计简报（${framework} · ${resolvedDesign} · v${pkgMeta.version}）`,
     "",
@@ -813,6 +937,13 @@ export function runBrief({ framework, page = "landing", design } = {}) {
     "",
     "## 5. Anti-AI-Slop 交付门禁",
     ...antiAiSlopChecklist.map((item) => `- [ ] ${item}`),
+    "",
+    `## 6. 正式系统感与交互契约（${page} 场景约束）`,
+    ...systemCraftGuidelines.map((item) => `- ${item}`),
+    "",
+    `## 7. 像素级视觉词搭配、液态玻璃纪律与全尺寸自适应`,
+    ...visualGrammar.map((item) => `- ${item}`),
+    ...adaptiveGuide.map((item) => `- ${item}`),
   ];
   const prompt = briefLines.join("\n");
   return okResult(
@@ -824,6 +955,9 @@ export function runBrief({ framework, page = "landing", design } = {}) {
       design: resolvedDesign,
       referenceLock,
       antiAiSlopChecklist,
+      systemCraftGuidelines,
+      visualGrammar,
+      adaptiveGuide,
       decisionLedgerColumns,
       styleLayers: [...styleLayers],
       components,

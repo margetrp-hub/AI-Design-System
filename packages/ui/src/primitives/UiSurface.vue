@@ -1,9 +1,10 @@
 <script setup lang="ts">
 import type { Decoration, Material } from '@ai-design-system/tokens'
-import { computed, onMounted, onUnmounted, ref } from 'vue'
+import { attachLiquidPress } from '@ai-design-system/effects'
+import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
 import { useUiTheme } from '../core/theme'
 import UiLens from '../motion/UiLens.vue'
-const props=defineProps<{decoration?:Decoration;material?:Material;glassVariant?:'clear'|'regular'}>()
+const props=defineProps<{decoration?:Decoration;material?:Material;glassVariant?:'clear'|'regular';interactive?:boolean}>()
 const theme=useUiTheme()
 const activeMaterial=computed(()=>props.material??theme?.value.material??'solid')
 const activeDecoration=computed(()=>props.decoration??theme?.value.decoration??'none')
@@ -34,7 +35,23 @@ function move(event:PointerEvent){
   pendingY=event.clientY
   if(!lightRaf)lightRaf=requestAnimationFrame(flushLight)
 }
+let cleanupPress:(() => void)|undefined
+watch(
+  () => [root.value, props.interactive] as const,
+  ([el, isInteractive], _prev, onCleanup) => {
+    cleanupPress?.()
+    cleanupPress = undefined
+    if (el && isInteractive) {
+      cleanupPress = attachLiquidPress(el)
+    }
+    onCleanup(() => {
+      cleanupPress?.()
+      cleanupPress = undefined
+    })
+  },
+  { flush: 'post', immediate: true },
+)
 onMounted(()=>applyLight('35%','0%'))
-onUnmounted(()=>{if(lightRaf){cancelAnimationFrame(lightRaf);lightRaf=0}})
+onUnmounted(()=>{cleanupPress?.();cleanupPress=undefined;if(lightRaf){cancelAnimationFrame(lightRaf);lightRaf=0}})
 </script>
-<template><div ref="root" class="ui-surface" :data-decoration="activeDecoration" :data-material="activeMaterial" :data-ui-glass="activeGlass" @pointermove="move" @pointerleave="resetLight"><UiLens v-if="activeMaterial==='liquid'"/><div class="ui-surface-content"><slot /></div></div></template>
+<template><div ref="root" class="ui-surface" :data-decoration="activeDecoration" :data-material="activeMaterial" :data-ui-glass="activeGlass" :data-interactive="interactive ? 'true' : undefined" @pointermove="move" @pointerleave="resetLight"><UiLens v-if="activeMaterial==='liquid'"/><div class="ui-surface-content"><slot /></div></div></template>

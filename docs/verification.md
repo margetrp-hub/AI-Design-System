@@ -1,5 +1,11 @@
 # Verification
 
+## Release · 1.14.0 · i18n/Multi-Voice, Glisse Liquid Optics, Pixel Visual Grammar & Responsive Adaptation · 2026-12-07
+
+- **i18n/RTL, 6 Cross-Framework Components, Glisse Physics, 8 Visual Tokens & Container Queries (`packages/tokens`, `packages/effects`, `packages/styles`, `packages/ui`, `packages/react`, `scripts/lib/ui-engine.mjs`, `scripts/mcp-server.mjs`)**:
+  - Verified Morandi `mineral` palette, `resolveSystemThemePair()`, `@ai-design-system/tokens/i18n` (`zh-CN` / `en-US` / `ja-JP` / `ar-SA` RTL), 6 symmetric Vue/React components (`UiLocaleSwitcher`, `UiPresenceOrb`, `UiVoicePicker`, `UiVoiceCallBar`, `UiCanvasToolbar`, `UiTaskLifecycleBadge`), `computeLiquidBevelProfile` / `buildLiquidLensDataUrl` / `stepAnalyticSpring` / `createAnalyticSpring` / `attachLiquidPress`, dual-specular `.ui-lens::after` + SSR-safe React `UiSurface`, `BREAKPOINTS` / `CONTAINERS` / `resolveViewportProfile(width)` / `@container ui-adaptive`, `ui optimize --fix` (`linear-ui-transition`), and MCP `design_tokens(viewportWidth)`.
+  - Verified with `node scripts/bump-version.mjs --check --include-lockfile` (`consistent` `1.14.0`), `npm run build:registry`, `npm run check` (`node --test tests/*.test.mjs`: `55/55` passed, `36.49s`), `npm run ui -- audit` (`clean`, `7` files scanned, `0` issues), `npm run ui -- optimize apps/catalog/src/cases` (`clean`, `7` files scanned, `0` suggestions), `npm run ui -- doctor` (`ready`, `445` components, `9/9` bundle budgets ok: `styles/core.css` `167,703 B` raw / `26,579 B` gzip, `styles/ai.css` `38,697 B` raw / `6,879 B` gzip, `tokens/tokens.css` `18,898 B` raw / `4,005 B` gzip, `effects/index.js` `40,887 B` raw / `10,336 B` gzip), and `npm run pack:all && npm run check:packages` (`6` `1.14.0` `.tgz` packages verified); targeted Playwright suite (`tests/a11y-audit.spec.ts`, `tests/components.spec.ts`, `tests/composition.spec.ts`, `tests/react-overlays.spec.ts`, `19 passed`, `2.5m`) passed against identical pre-bump implementation sources.
+
 ## Release · 1.13.0 · Core Compaction, UI Tokens, `ui optimize` & Native MCP · 2026-12-06
 
 - **Shared Core, UI Tokens, `ui optimize` & Stdio MCP Server (`packages/tokens`, `packages/styles`, `packages/effects`, `packages/ui`, `packages/react`, `scripts/lib/ui-engine.mjs`, `scripts/mcp-server.mjs`)**:

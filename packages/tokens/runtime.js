@@ -1,5 +1,11 @@
 import { definitions } from './definitions.js'
 export const colorRecipes = definitions.colorRecipes
+export const BREAKPOINTS = Object.freeze(
+  Object.fromEntries(
+    Object.entries(definitions.breakpoints ?? {}).map(([k, v]) => [k, parseFloat(v)]),
+  ),
+)
+export const CONTAINERS = Object.freeze({ ...(definitions.containers ?? {}) })
 
 const buildCategoryMap = (mode) =>
   Object.freeze(
@@ -128,6 +134,26 @@ export function toCssVars(options = {}) {
   return vars
 }
 
+export function resolveSystemThemePair({
+  systemDark = false,
+  followSystem = true,
+  mode = 'light',
+  lightPreset = {},
+  darkPreset = {},
+} = {}) {
+  const safeMode = mode === 'dark' ? 'dark' : 'light'
+  const resolvedMode = followSystem ? (systemDark ? 'dark' : 'light') : safeMode
+  const activePreset = resolvedMode === 'dark' ? darkPreset : lightPreset
+  const preset = activePreset && typeof activePreset === 'object' ? { ...activePreset } : {}
+  const tokenOptions = { ...preset, mode: resolvedMode }
+  return {
+    mode: resolvedMode,
+    followSystem: Boolean(followSystem),
+    preset,
+    tokenOptions,
+  }
+}
+
 export function getNativeTokens(options = {}) {
   const t = resolveTokens(options)
   const scale = Math.max(0.8, Math.min(1.25, Number.isFinite(options.scale) ? options.scale : 1))
@@ -185,5 +211,72 @@ export function getChartPalette(options = {}) {
     positive: t.success,
     warning: t.warning,
     negative: t.danger,
+  }
+}
+
+export function resolveViewportProfile(width = 1280) {
+  const w = Number.isFinite(width) && width > 0 ? Math.round(width) : 1280
+  if (w < 480) {
+    return {
+      tier: 'xs',
+      width: w,
+      columns: 1,
+      density: 'compact',
+      gutter: '16px',
+      gap: '12px',
+      maxContainer: '100%',
+      sidebarMode: 'drawer',
+      toolbarMode: 'stacked',
+    }
+  }
+  if (w < 768) {
+    return {
+      tier: 'sm',
+      width: w,
+      columns: 1,
+      density: 'compact',
+      gutter: '20px',
+      gap: '16px',
+      maxContainer: definitions.breakpoints?.sm ?? '640px',
+      sidebarMode: 'drawer',
+      toolbarMode: 'wrapped',
+    }
+  }
+  if (w < 1024) {
+    return {
+      tier: 'md',
+      width: w,
+      columns: 2,
+      density: 'comfortable',
+      gutter: '24px',
+      gap: '20px',
+      maxContainer: definitions.breakpoints?.md ?? '768px',
+      sidebarMode: 'collapsible',
+      toolbarMode: 'wrapped',
+    }
+  }
+  if (w < 1440) {
+    return {
+      tier: 'lg',
+      width: w,
+      columns: 3,
+      density: 'comfortable',
+      gutter: '32px',
+      gap: '24px',
+      maxContainer: definitions.breakpoints?.xl ?? '1280px',
+      sidebarMode: 'docked',
+      toolbarMode: 'inline',
+    }
+  }
+  return {
+    tier: 'xl',
+    width: w,
+    columns: 4,
+    density: 'comfortable',
+    gutter: '40px',
+    gap: '32px',
+    maxContainer: definitions.base['container-max'] ?? '1360px',
+    sidebarMode: 'docked',
+    toolbarMode: 'inline',
   }
 }

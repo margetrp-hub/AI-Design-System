@@ -14,7 +14,13 @@ import {
   observeSmartHeader,
   resolveHeaderContrast,
 } from "@ai-design-system/effects";
-import { classes, UiButton } from "./primitives.js";
+import {
+  SUPPORTED_LOCALES,
+  normalizeLocale,
+  type LocaleOption,
+  type UiLocale,
+} from "@ai-design-system/tokens/i18n";
+import { classes, UiButton, useUiLocale } from "./primitives.js";
 
 export interface UiPageHeaderProps {
   title: string;
@@ -570,5 +576,75 @@ export function UiFocusCards({
         );
       })}
     </section>
+  );
+}
+
+export interface UiLocaleSwitcherProps {
+  value?: UiLocale;
+  defaultValue?: UiLocale;
+  locales?: ReadonlyArray<LocaleOption>;
+  variant?: "segmented" | "select" | "pill";
+  ariaLabel?: string;
+  onValueChange?: (value: UiLocale) => void;
+  className?: string;
+}
+
+export function UiLocaleSwitcher({
+  value,
+  defaultValue,
+  locales = SUPPORTED_LOCALES,
+  variant = "segmented",
+  ariaLabel,
+  onValueChange,
+  className,
+}: UiLocaleSwitcherProps) {
+  const { locale: themeLocale, t } = useUiLocale();
+  const [internal, setInternal] = useState<UiLocale | undefined>(defaultValue);
+  const currentLocale = normalizeLocale(value ?? internal ?? themeLocale);
+  const resolvedLabel = ariaLabel ?? t("locale.switcherLabel");
+
+  const choose = (next: UiLocale) => {
+    const normalized = normalizeLocale(next);
+    if (value === undefined) setInternal(normalized);
+    onValueChange?.(normalized);
+  };
+
+  if (variant === "select") {
+    return (
+      <select
+        className={classes("ui-select ui-locale-switcher-select", className)}
+        value={currentLocale}
+        aria-label={resolvedLabel}
+        onChange={(e) => choose(e.target.value as UiLocale)}
+      >
+        {locales.map((item) => (
+          <option key={item.code} value={item.code}>
+            {item.nativeLabel}
+          </option>
+        ))}
+      </select>
+    );
+  }
+
+  return (
+    <div
+      className={classes("ui-locale-switcher", className)}
+      data-variant={variant}
+      role="group"
+      aria-label={resolvedLabel}
+    >
+      {locales.map((item) => (
+        <button
+          key={item.code}
+          type="button"
+          className="ui-locale-switcher-btn"
+          lang={item.code}
+          aria-pressed={currentLocale === item.code}
+          onClick={() => choose(item.code)}
+        >
+          {variant === "pill" ? item.shortLabel : item.nativeLabel}
+        </button>
+      ))}
+    </div>
   );
 }

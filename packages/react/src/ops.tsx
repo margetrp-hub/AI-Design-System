@@ -1,6 +1,6 @@
 "use client";
 import { useState, type ReactNode } from "react";
-import { classes, UiButton } from "./primitives.js";
+import { classes, UiButton, useUiLocale } from "./primitives.js";
 
 export interface UptimeSlice {
   date: string;
@@ -106,5 +106,49 @@ export function UiStatusIsland({
         </div>
       ) : null}
     </aside>
+  );
+}
+
+export type TaskLifecycleStatus =
+  | "ready"
+  | "queued"
+  | "running"
+  | "succeeded"
+  | "failed"
+  | "unknown"
+  | "manual"
+  | "interrupted";
+
+export interface UiTaskLifecycleBadgeProps {
+  status: TaskLifecycleStatus;
+  label?: string;
+  nextAction?: string;
+  evidence?: string;
+  onAction?: () => void;
+  className?: string;
+}
+
+export function UiTaskLifecycleBadge({
+  status,
+  label,
+  nextAction,
+  evidence,
+  onAction,
+  className,
+}: UiTaskLifecycleBadgeProps) {
+  const { t } = useUiLocale();
+  const resolvedLabel = label ?? t(`taskLifecycle.${status}`);
+
+  return (
+    <span className={classes("ui-task-lifecycle", className)} data-status={status} role="status">
+      <span className="ui-task-lifecycle-dot" aria-hidden="true" />
+      <span className="ui-task-lifecycle-label">{resolvedLabel}</span>
+      {evidence ? <code className="ui-task-lifecycle-evidence">{evidence}</code> : null}
+      {nextAction ? (
+        <button type="button" className="ui-task-lifecycle-action" onClick={onAction}>
+          {nextAction}
+        </button>
+      ) : null}
+    </span>
   );
 }

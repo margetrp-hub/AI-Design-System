@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useState, type ReactNode } from "react";
-import { classes, UiButton } from "./primitives.js";
+import { classes, UiButton, useUiLocale } from "./primitives.js";
 
 export interface MediaGalleryItem {
   id: string;
@@ -304,6 +304,108 @@ export function UiColorSwatchPicker({
           onClick={() => choose(item.id)}
         />
       ))}
+    </div>
+  );
+}
+
+export interface UiCanvasToolbarProps {
+  zoom?: number;
+  minZoom?: number;
+  maxZoom?: number;
+  step?: number;
+  mode?: "select" | "pan";
+  showModeSwitch?: boolean;
+  ariaLabel?: string;
+  onZoomIn?: (nextZoom: number) => void;
+  onZoomOut?: (nextZoom: number) => void;
+  onZoomReset?: (nextZoom: number) => void;
+  onFitView?: () => void;
+  onModeChange?: (mode: "select" | "pan") => void;
+  children?: ReactNode;
+  className?: string;
+}
+
+export function UiCanvasToolbar({
+  zoom = 100,
+  minZoom = 25,
+  maxZoom = 400,
+  step = 25,
+  mode = "select",
+  showModeSwitch = true,
+  ariaLabel,
+  onZoomIn,
+  onZoomOut,
+  onZoomReset,
+  onFitView,
+  onModeChange,
+  children,
+  className,
+}: UiCanvasToolbarProps) {
+  const { t } = useUiLocale();
+  const resolvedAriaLabel = ariaLabel ?? t("canvas.toolbarLabel");
+  const stepZoom = (delta: number) => Math.max(minZoom, Math.min(maxZoom, zoom + delta));
+
+  return (
+    <div className={classes("ui-canvas-toolbar", className)} role="toolbar" aria-label={resolvedAriaLabel}>
+      {showModeSwitch ? (
+        <div className="ui-canvas-toolbar-group" role="group" aria-label={t("canvas.modeGroupLabel")}>
+          <button
+            type="button"
+            className="ui-seg-btn"
+            aria-pressed={mode === "select"}
+            onClick={() => onModeChange?.("select")}
+          >
+            {t("canvas.selectMode")}
+          </button>
+          <button
+            type="button"
+            className="ui-seg-btn"
+            aria-pressed={mode === "pan"}
+            onClick={() => onModeChange?.("pan")}
+          >
+            {t("canvas.panMode")}
+          </button>
+        </div>
+      ) : null}
+
+      <div className="ui-canvas-toolbar-group" role="group" aria-label={t("canvas.zoomGroupLabel")}>
+        <button
+          type="button"
+          className="ui-canvas-toolbar-btn"
+          aria-label={t("canvas.zoomOut")}
+          disabled={zoom <= minZoom}
+          onClick={() => onZoomOut?.(stepZoom(-step))}
+        >
+          -
+        </button>
+        <button
+          type="button"
+          className="ui-canvas-toolbar-zoom ui-tabular-nums"
+          aria-label={t("canvas.zoomReset")}
+          onClick={() => onZoomReset?.(100)}
+        >
+          {zoom}%
+        </button>
+        <button
+          type="button"
+          className="ui-canvas-toolbar-btn"
+          aria-label={t("canvas.zoomIn")}
+          disabled={zoom >= maxZoom}
+          onClick={() => onZoomIn?.(stepZoom(step))}
+        >
+          +
+        </button>
+        <button
+          type="button"
+          className="ui-canvas-toolbar-btn"
+          aria-label={t("canvas.fitView")}
+          onClick={() => onFitView?.()}
+        >
+          {t("canvas.fitLabel")}
+        </button>
+      </div>
+
+      {children ? <div className="ui-canvas-toolbar-group">{children}</div> : null}
     </div>
   );
 }

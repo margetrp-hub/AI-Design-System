@@ -1,10 +1,21 @@
-import { inject, type ComputedRef, type InjectionKey } from "vue";
+import { computed, inject, type ComputedRef, type InjectionKey } from "vue";
 export type Skin = "console" | "workspace" | "warm";
 export type Mode = "light" | "dark";
 export type Density = "comfortable" | "compact";
 export type { Palette } from "@ai-design-system/tokens";
 import type { Palette } from "@ai-design-system/tokens";
 import type { DesignStyle, FontFamily, Material, Decoration, ButtonFeel, MotionPreset } from "@ai-design-system/tokens";
+import {
+  DEFAULT_LOCALE,
+  getLocaleDirection,
+  getUiMessages,
+  normalizeLocale,
+  t as translateMessage,
+  type PartialUiMessages,
+  type TextDirection,
+  type UiLocale,
+} from "@ai-design-system/tokens/i18n";
+export type { UiLocale, TextDirection, LocaleOption, PartialUiMessages } from "@ai-design-system/tokens/i18n";
 export type Theme = {
   skin: Skin;
   mode: Mode;
@@ -20,13 +31,27 @@ export type Theme = {
   motion?: MotionPreset;
   transparency?: number;
   glassVariant?: 'clear' | 'regular';
+  locale?: UiLocale;
+  dir?: TextDirection;
+  messages?: PartialUiMessages;
 };
 export const themeKey: InjectionKey<ComputedRef<Theme>> =
   Symbol("wiki-ui-theme");
 export function useUiTheme() {
   return inject(themeKey, undefined);
 }
+export function useUiLocale() {
+  const theme = useUiTheme();
+  const locale = computed<UiLocale>(() => normalizeLocale(theme?.value.locale ?? DEFAULT_LOCALE));
+  const dir = computed<TextDirection>(() => theme?.value.dir ?? getLocaleDirection(locale.value));
+  const messages = computed(() => getUiMessages(locale.value, theme?.value.messages));
+  const t = (key: string, params?: Record<string, string | number>) =>
+    translateMessage(locale.value, key, params, theme?.value.messages);
+  return { locale, dir, messages, t };
+}
 export function themeAttrs(theme?: Theme) {
+  const normalizedLocale = theme?.locale ? normalizeLocale(theme.locale) : undefined;
+  const resolvedDir = theme?.dir ?? (normalizedLocale ? getLocaleDirection(normalizedLocale) : undefined);
   return {
     "data-ui-skin": theme?.skin ?? "console",
     "data-ui-mode": theme?.mode ?? "light",
@@ -40,6 +65,8 @@ export function themeAttrs(theme?: Theme) {
     "data-ui-decoration": theme?.decoration ?? "none",
     "data-ui-button-feel": theme?.buttonFeel ?? "standard",
     "data-ui-motion": theme?.motion,
+    ...(normalizedLocale ? { lang: normalizedLocale } : {}),
+    ...(resolvedDir ? { dir: resolvedDir } : {}),
     style: { "--ui-font-scale": Math.max(0.8, Math.min(1.25, theme?.scale ?? 1)), "--ui-glass-tint": `${100-Math.max(0,Math.min(100,theme?.transparency??72))}%` },
   };
 }

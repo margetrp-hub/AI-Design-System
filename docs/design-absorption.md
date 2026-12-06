@@ -127,6 +127,14 @@ UiWordSwitch 和 UiFoldedNote 分别吸收文字切换、纸张折角与渐进�
 
 完整案例是独立于核心消费包的工坊展示资产：`UiDesignCase` 根据 awesome-design-md 固定修订中的品牌设计关系分析，将早期的 16 个演示页面去重提纯压缩为 **8 套零重复旗舰母版**（`apple` 流璃光学画廊、`stripe` 织光商业转化、`vercel` 墨界部署与网关中枢、`linear` 静序敏捷协作工作台、`astryx` 素构精密光学选配台、`kinetic` 光域着色器先锋画报、`claude` 纸语 Agent 思考伙伴、`ibm` 格构算力与数据总控——4 大分类每类精确 2 套，覆盖 8 种不重复视觉语言）。营销与产品关系被转译到对应任务，不宣称还原品牌真实产品，每项均保留参考链接、视口仿真与接入代码。
 
+## 2026-12-07（v1.14.0）Glisse 液态光学物理、8 像素级视觉词与全尺寸自适应
+
+| 来源 | 核验要点与本轮代码落位 | 使用边界 |
+| --- | --- | --- |
+| [0kzh/glisse](https://github.com/0kzh/glisse)，MIT | 学习其圆弧凸面折射公式、二阶阻尼弹簧解析解与双档按压橡皮筋交互思路，在 `@ai-design-system/effects` 自有实现 `computeLiquidBevelProfile` / `buildLiquidLensDataUrl`（24 项 LRU 缓存）、`stepAnalyticSpring` / `createAnalyticSpring`（欠阻尼/临界/过阻尼三态）与 `attachLiquidPress`（鼠标/触控分层阻尼）；升级 Vue `UiLens`/`UiSurface` 与 React `UiSurface`（新增 SSR-safe `.ui-lens` + `interactive`），增强 `.ui-lens::after` 双角反射高光，并在 `core-base.css` 新增 `.ui-scroll-fade-bar` | 纯自有 ES/TS/CSS 实现，不安装任何第三方运行包、不拷贝源仓库文件；严守 4 条液态玻璃纪律（仅限浮动控制面，不覆盖大面积正文、长表格或低对比背景） |
+| 抖音 `@小小欧`（《换成这8个词》像素级视觉表达） | 提取 8 个可执行视觉约束：字阶比 `3.8x`（`.ui-display-metric`）、负空间（`.ui-breath-stack` / `.ui-breath-pad`）、用块不用框（`.ui-surface-block` 零描边明度分区）、克制色域（92% 中性 + 单强调色）、等宽数字（`tabular-nums`）、光学对齐（`.ui-optical-play` `+2px` / `.ui-optical-icon` `-1.5px`）、状态完整零挤偏（`.ui-lock-inline` 锁宽）及缓动曲线（`<=200ms var(--ui-ease-out)`）；在 `ui optimize` 落地 `linear-ui-transition` 检测与 `--fix` 确定性重写，在 `ui brief` 内嵌分场景视觉词搭配矩阵 | 只将真实结构排版约束抽象为工具类与门禁规则，跳过进度条/跑马灯/旋转加载器连续动画避免误伤 |
+| 多终端全尺寸响应式体系 | 在 `tokens.json` 新增 `container-max` / `fluid-gutter` / `fluid-gap` 及顶级 `breakpoints`（`xs` 360px ~ `2xl` 1536px）与 `containers`（`compact` ~ `max-prose`）并导出至 DTCG；在 `runtime.js` 导出 `BREAKPOINTS`、`CONTAINERS` 与 5 档视口分级 `resolveViewportProfile(width)`；在 `core-base.css` 新增 `@container ui-adaptive`（`.ui-adaptive-container` / `.ui-adaptive-grid` / `.ui-adaptive-split` / `.ui-adaptive-bar`）并加固 `UiVoicePicker`/`UiVoiceCallBar`/`UiCanvasToolbar` 窄屏表现；MCP `design_tokens` 新增 `viewportWidth` 入参 | CSS 原语与 `resolveViewportProfile` 为纯布局数据与容器规则，不强行覆盖消费者既定顶层栅格体系 |
+
 ## 分发边界
 
 自有代码与本仓库新写 skill 使用根目录 MIT。Magic UI 改编保留 MIT notice。Vue、React、Reka、Lucide 以及 Fontsource 依赖保留各自声明。字体使用 SIL OFL；分发构建后的字体时仍需保留许可，见 packages/ui/THIRD_PARTY_NOTICES.md。静态站构建自动附带八个字体包的实际版权/OFL全文，可从[在线许可页](https://margetrp-hub.github.io/AI-Design-System/licenses/)查阅。

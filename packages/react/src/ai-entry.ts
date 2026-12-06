@@ -67,9 +67,17 @@ export {
 export {
   UiToolSchemaPreview,
   UiVoiceWaveBar,
+  UiPresenceOrb,
+  UiVoicePicker,
+  UiVoiceCallBar,
   type ToolParam,
   type UiToolSchemaPreviewProps,
   type UiVoiceWaveBarProps,
+  type PresenceOrbState,
+  type UiPresenceOrbProps,
+  type VoiceOption,
+  type UiVoicePickerProps,
+  type UiVoiceCallBarProps,
 } from "./ai/multimodal.js";
 
 export type {

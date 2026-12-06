@@ -29,6 +29,11 @@ import {
   computeWordRevealOpacities,
   observeTaglineProgress,
   startSafeViewTransition,
+  stepAnalyticSpring,
+  createAnalyticSpring,
+  attachLiquidPress,
+  computeLiquidBevelProfile,
+  buildLiquidLensDataUrl,
 } from "../packages/effects/index.js";
 
 function createFakeDomEnv() {
@@ -75,6 +80,7 @@ function createFakeDomEnv() {
         _props: new Map(),
         setProperty: (k, v) => this.style._props.set(k, String(v)),
         getPropertyValue: (k) => this.style._props.get(k) ?? "",
+        removeProperty: (k) => this.style._props.delete(k),
       };
     }
     setAttribute(k, v) {
@@ -661,6 +667,81 @@ test("observeActivity shares a single IntersectionObserver and cleans up all glo
     assert.equal(unobservedCount, 50);
     assert.equal(disconnectedCount, 1);
     assert.equal(env.docListeners.get("visibilitychange")?.size ?? 0, 0);
+  } finally {
+    env.restore();
+  }
+});
+
+test("analytic spring three damping regimes, convex lens refraction LRU cache, and attachLiquidPress cleanup", () => {
+  // 1. Underdamped / critical / overdamped analytical spring convergence
+  for (const cfg of [
+    { stiffness: 380, damping: 20, mass: 1 },
+    { stiffness: 400, damping: 40, mass: 1 },
+    { stiffness: 300, damping: 55, mass: 1 },
+  ]) {
+    const spring = createAnalyticSpring(0, cfg);
+    spring.setTarget(1);
+    for (let i = 0; i < 180 && !spring.isSettled(); i++) {
+      spring.step(1 / 60);
+    }
+    assert.equal(spring.isSettled(), true);
+    assert.equal(spring.value, 1);
+  }
+  const snapped = stepAnalyticSpring({ value: 0.9999, velocity: 0.001 }, 1, {}, 1 / 60);
+  assert.equal(snapped.settled, true);
+
+  // 2. Convex arc bevel profile & LRU cache
+  assert.ok(computeLiquidBevelProfile(0) > computeLiquidBevelProfile(0.4));
+  assert.equal(computeLiquidBevelProfile(1), 0);
+  let canvasCreates = 0;
+  const mockCreateCanvas = () => {
+    canvasCreates += 1;
+    return {
+      width: 0,
+      height: 0,
+      getContext() {
+        return {
+          createImageData: (w, h) => ({ data: new Uint8ClampedArray(w * h * 4) }),
+          putImageData: () => {},
+        };
+      },
+      toDataURL: () => `data:image/png;base64,MOCK${canvasCreates}`,
+    };
+  };
+  const url1 = buildLiquidLensDataUrl({ width: 240, height: 64, radius: 18, createCanvas: mockCreateCanvas });
+  const url2 = buildLiquidLensDataUrl({ width: 240, height: 64, radius: 18, createCanvas: mockCreateCanvas });
+  assert.equal(url1, "data:image/png;base64,MOCK1");
+  assert.equal(url2, url1);
+  assert.equal(canvasCreates, 1);
+
+  // 3. attachLiquidPress pointer/touch scaling and zero-leak cleanup
+  const env = createFakeDomEnv();
+  try {
+    const host = new env.FakeElement("div");
+    const detach = attachLiquidPress(host);
+    assert.equal(host.dataset.interactive, "true");
+
+    const fire = (type, eventObj) => {
+      for (const fn of host._listeners.get(type) ?? []) fn(eventObj);
+    };
+    fire("pointerdown", { button: 0, pointerId: 1, pointerType: "mouse", clientX: 100, clientY: 20 });
+    assert.equal(host.dataset.pressed, "true");
+    fire("pointermove", { pointerId: 1, pointerType: "mouse", clientX: 140, clientY: 40 });
+    for (let i = 0; i < 12; i++) env.stepFrame(16);
+    const mouseScale = Number(host.style.getPropertyValue("--ui-press-scale"));
+    assert.ok(mouseScale < 1 && mouseScale >= 0.98, `expected mouse press < 1, got ${mouseScale}`);
+    fire("pointerup", { pointerId: 1 });
+
+    fire("pointerdown", { button: 0, pointerId: 2, pointerType: "touch", clientX: 100, clientY: 20 });
+    for (let i = 0; i < 12; i++) env.stepFrame(16);
+    const touchScale = Number(host.style.getPropertyValue("--ui-press-scale"));
+    assert.ok(touchScale > 1.01, `expected touch press > 1.01, got ${touchScale}`);
+
+    detach();
+    assert.equal(host.dataset.interactive, undefined);
+    assert.equal(host.dataset.pressed, undefined);
+    assert.equal(host.style.getPropertyValue("--ui-press-scale"), "");
+    assert.equal(host._listeners.get("pointerdown")?.size ?? 0, 0);
   } finally {
     env.restore();
   }

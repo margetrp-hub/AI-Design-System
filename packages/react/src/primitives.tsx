@@ -3,13 +3,20 @@ import {
   createContext,
   useContext,
   useEffect,
+  useId,
   useRef,
+  useState,
   forwardRef,
   type ComponentPropsWithoutRef,
   type CSSProperties,
+  type PointerEvent as ReactPointerEvent,
   type ReactNode,
 } from "react";
 import { Slot } from "@radix-ui/react-slot";
+import {
+  attachLiquidPress,
+  buildLiquidLensDataUrl,
+} from "@ai-design-system/effects";
 import type {
   ButtonFeel,
   CategoryColor,
@@ -17,6 +24,19 @@ import type {
   Material,
   TokenOptions,
 } from "@ai-design-system/tokens";
+import {
+  DEFAULT_LOCALE,
+  getLocaleDirection,
+  getUiMessages,
+  normalizeLocale,
+  t as translateMessage,
+  type LocaleOption,
+  type PartialUiMessages,
+  type TextDirection,
+  type UiLocale,
+} from "@ai-design-system/tokens/i18n";
+
+export type { UiLocale, TextDirection, LocaleOption, PartialUiMessages };
 
 export interface UiThemeOptions extends TokenOptions {
   scale?: number;
@@ -25,6 +45,9 @@ export interface UiThemeOptions extends TokenOptions {
   transparency?: number;
   decoration?: Decoration;
   buttonFeel?: ButtonFeel;
+  locale?: UiLocale;
+  dir?: TextDirection;
+  messages?: PartialUiMessages;
 }
 
 const ThemeContext = createContext<UiThemeOptions | null>(null);
@@ -33,6 +56,8 @@ export const classes = (...values: (string | undefined | false)[]) =>
   values.filter(Boolean).join(" ");
 
 export function themeAttributes(theme: UiThemeOptions = {}) {
+  const normalizedLocale = theme.locale ? normalizeLocale(theme.locale) : undefined;
+  const resolvedDir = theme.dir ?? (normalizedLocale ? getLocaleDirection(normalizedLocale) : undefined);
   return {
     "data-ui-skin": theme.skin ?? "console",
     "data-ui-mode": theme.mode ?? "light",
@@ -46,6 +71,8 @@ export function themeAttributes(theme: UiThemeOptions = {}) {
     "data-ui-decoration": theme.decoration ?? "none",
     "data-ui-button-feel": theme.buttonFeel ?? "standard",
     "data-ui-motion": theme.motion ?? "standard",
+    ...(normalizedLocale ? { lang: normalizedLocale } : {}),
+    ...(resolvedDir ? { dir: resolvedDir } : {}),
     style: {
       "--ui-font-scale": Math.max(0.8, Math.min(1.25, theme.scale ?? 1)),
       "--ui-glass-tint": `${100 - Math.max(0, Math.min(100, theme.transparency ?? 72))}%`,
@@ -55,6 +82,16 @@ export function themeAttributes(theme: UiThemeOptions = {}) {
 
 export function useUiThemeAttributes() {
   return themeAttributes(useContext(ThemeContext) ?? {});
+}
+
+export function useUiLocale() {
+  const ctx = useContext(ThemeContext);
+  const locale = normalizeLocale(ctx?.locale ?? DEFAULT_LOCALE);
+  const dir = ctx?.dir ?? getLocaleDirection(locale);
+  const messages = getUiMessages(locale, ctx?.messages);
+  const t = (key: string, params?: Record<string, string | number>) =>
+    translateMessage(locale, key, params, ctx?.messages);
+  return { locale, dir, messages, t };
 }
 
 export function useUiPortalThemeProps(extraClass = "ui-portal") {
@@ -282,22 +319,227 @@ export interface UiSurfaceProps extends ComponentPropsWithoutRef<"div"> {
   material?: Material;
   decoration?: Decoration;
   glassVariant?: "clear" | "regular";
+  interactive?: boolean;
+}
+
+function ReactLiquidLens() {
+  const elementRef = useRef<HTMLSpanElement | null>(null);
+  const rawId = useId();
+  const id = `ui-lens-${rawId.replace(/[^a-zA-Z0-9_-]/g, "")}`;
+  const [lens, setLens] = useState({
+    enabled: false,
+    map: "",
+    width: 1,
+    height: 1,
+  });
+
+  useEffect(() => {
+    if (
+      typeof navigator === "undefined" ||
+      !/Chrome|Chromium|Edg\//.test(navigator.userAgent)
+    ) {
+      return;
+    }
+    const el = elementRef.current;
+    if (!el || typeof ResizeObserver === "undefined") return;
+    let rafId = 0;
+    let lastW = 0;
+    let lastH = 0;
+    const measure = () => {
+      rafId = 0;
+      const box = el.getBoundingClientRect();
+      if (!box.width || !box.height) return;
+      const rw = Math.round(box.width);
+      const rh = Math.round(box.height);
+      if (rw === lastW && rh === lastH) return;
+      lastW = rw;
+      lastH = rh;
+      const radius = parseFloat(getComputedStyle(el).borderTopLeftRadius) || 0;
+      const map = buildLiquidLensDataUrl({
+        width: box.width,
+        height: box.height,
+        radius,
+      });
+      setLens({ enabled: true, map, width: box.width, height: box.height });
+    };
+    const observer = new ResizeObserver(() => {
+      cancelAnimationFrame(rafId);
+      rafId = requestAnimationFrame(measure);
+    });
+    observer.observe(el);
+    rafId = requestAnimationFrame(measure);
+    return () => {
+      observer.disconnect();
+      cancelAnimationFrame(rafId);
+    };
+  }, []);
+
+  const hasMap = lens.enabled && Boolean(lens.map);
+  return (
+    <span
+      ref={elementRef}
+      aria-hidden="true"
+      className="ui-lens"
+      data-refraction={hasMap}
+      style={
+        hasMap
+          ? ({ "--ui-refraction": `url(#${id})` } as CSSProperties)
+          : undefined
+      }
+    >
+      {hasMap ? (
+        <svg
+          className="ui-lens-definition"
+          width="0"
+          height="0"
+          focusable="false"
+        >
+          <defs>
+            <filter
+              id={id}
+              filterUnits="userSpaceOnUse"
+              primitiveUnits="userSpaceOnUse"
+              x="0"
+              y="0"
+              width={lens.width}
+              height={lens.height}
+              colorInterpolationFilters="sRGB"
+            >
+              <feImage
+                href={lens.map}
+                x="0"
+                y="0"
+                width={lens.width}
+                height={lens.height}
+                preserveAspectRatio="none"
+                result="lens-map"
+              />
+              <feDisplacementMap
+                in="SourceGraphic"
+                in2="lens-map"
+                scale="28"
+                xChannelSelector="R"
+                yChannelSelector="G"
+              />
+            </filter>
+          </defs>
+        </svg>
+      ) : null}
+    </span>
+  );
 }
 
 export const UiSurface = forwardRef<HTMLDivElement, UiSurfaceProps>(
   function UiSurface(
-    { material, decoration, glassVariant, className, ...props },
+    {
+      material,
+      decoration,
+      glassVariant,
+      interactive = false,
+      className,
+      children,
+      onPointerMove,
+      onPointerLeave,
+      ...props
+    },
     ref,
   ) {
+    const themeCtx = useContext(ThemeContext);
+    const activeMaterial = material ?? themeCtx?.material;
+    const activeDecoration = decoration ?? themeCtx?.decoration;
+    const activeGlass = glassVariant ?? themeCtx?.glassVariant;
+    const rootRef = useRef<HTMLDivElement | null>(null);
+    const lightRafRef = useRef(0);
+    const pendingRef = useRef({ x: 0, y: 0 });
+
+    const setRefs = (node: HTMLDivElement | null) => {
+      rootRef.current = node;
+      if (typeof ref === "function") ref(node);
+      else if (ref) ref.current = node;
+    };
+
+    useEffect(() => {
+      const el = rootRef.current;
+      if (!el || !interactive) return;
+      return attachLiquidPress(el);
+    }, [interactive]);
+
+    useEffect(() => {
+      const el = rootRef.current;
+      if (!el || activeMaterial !== "liquid") return;
+      el.style.setProperty("--ui-light-x", "35%");
+      el.style.setProperty("--ui-light-y", "0%");
+      return () => {
+        if (lightRafRef.current) {
+          cancelAnimationFrame(lightRafRef.current);
+          lightRafRef.current = 0;
+        }
+      };
+    }, [activeMaterial]);
+
+    const handlePointerMove = (e: ReactPointerEvent<HTMLDivElement>) => {
+      onPointerMove?.(e);
+      if (
+        activeMaterial !== "liquid" ||
+        e.pointerType === "touch" ||
+        typeof window === "undefined" ||
+        window.matchMedia?.("(prefers-reduced-motion:reduce)").matches
+      ) {
+        return;
+      }
+      pendingRef.current = { x: e.clientX, y: e.clientY };
+      if (!lightRafRef.current) {
+        lightRafRef.current = requestAnimationFrame(() => {
+          lightRafRef.current = 0;
+          const el = rootRef.current;
+          if (!el) return;
+          const box = el.getBoundingClientRect();
+          if (box.width <= 0 || box.height <= 0) return;
+          el.style.setProperty(
+            "--ui-light-x",
+            `${((pendingRef.current.x - box.left) / box.width) * 100}%`,
+          );
+          el.style.setProperty(
+            "--ui-light-y",
+            `${((pendingRef.current.y - box.top) / box.height) * 100}%`,
+          );
+        });
+      }
+    };
+
+    const handlePointerLeave = (e: ReactPointerEvent<HTMLDivElement>) => {
+      onPointerLeave?.(e);
+      if (lightRafRef.current) {
+        cancelAnimationFrame(lightRafRef.current);
+        lightRafRef.current = 0;
+      }
+      if (activeMaterial === "liquid" && rootRef.current) {
+        rootRef.current.style.setProperty("--ui-light-x", "35%");
+        rootRef.current.style.setProperty("--ui-light-y", "0%");
+      }
+    };
+
     return (
       <div
         {...props}
-        ref={ref}
+        ref={setRefs}
         className={classes("ui-surface", className)}
-        data-material={material}
-        data-decoration={decoration}
-        data-ui-glass={glassVariant}
-      />
+        data-material={activeMaterial}
+        data-decoration={activeDecoration}
+        data-ui-glass={activeGlass}
+        data-interactive={interactive ? "true" : undefined}
+        onPointerMove={handlePointerMove}
+        onPointerLeave={handlePointerLeave}
+      >
+        {activeMaterial === "liquid" ? (
+          <>
+            <ReactLiquidLens />
+            <div className="ui-surface-content">{children}</div>
+          </>
+        ) : (
+          children
+        )}
+      </div>
     );
   },
 );

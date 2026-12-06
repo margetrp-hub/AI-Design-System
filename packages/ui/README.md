@@ -1,6 +1,6 @@
-# @ai-design-system/ui 1.13.0
+# @ai-design-system/ui 1.14.0
 
-**225** owned Vue 3 production components organized into four subpath entries (`@ai-design-system/ui/core`, `/ai`, `/effects`, `/studio`, plus the root barrel `.`):
+**231** owned Vue 3 production components organized into four subpath entries (`@ai-design-system/ui/core`, `/ai`, `/effects`, `/studio`, plus the root barrel `.`):
 
 - **core (`@ai-design-system/ui/core`)**: `UiTheme`, `UiAppearancePicker`, `UiLayout`, `UiPageHeader`, `UiExpandableSearch`, `UiFocusCards`, `UiTabs`, `UiDataTable`, and full form, navigation, overlay, workbench, MaaS, data-platform, governance, billing, ops, media, and marketing primitives.
 - **effects (`@ai-design-system/ui/effects`)**: Motion & shader primitives including `UiBackdrop`, `UiGlowBorder`, `UiLiquidGlassDock`, `UiOpticalCommandBar`, `UiMagneticVernier`, `UiOrbitalMagnifier`, `UiLiquidMorphButton`, `UiGyroResonator`, `UiDitherCanvas`, `UiProgressiveBlur`, `UiMorphPopover`, `UiSlotCounter`, `UiRotaryDial`, and `UiTaglineReveal`.

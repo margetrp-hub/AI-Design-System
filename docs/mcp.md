@@ -1,6 +1,6 @@
 # MCP Server 接入与主动优化指南
 
-OHLao Craft UI 内置**零外部运行时依赖**的原生 Model Context Protocol（MCP）Server（`ohlao-craft-ui-mcp`），让 Antigravity、Grok Build、Claude Code、Codex、Gemini CLI、Cursor 等 AI 编程工具无需拼接命令行参数即可直接查询**已验证的 433 个 Vue / React 生产导出**、实时解析语义与 W3C DTCG 令牌、读取 `DESIGN.md` 设计契约，并在交付前后执行审美门禁（`design_audit`）与消费侧主动优化（`design_optimize`）。
+OHLao Craft UI 内置**零外部运行时依赖**的原生 Model Context Protocol（MCP）Server（`ohlao-craft-ui-mcp`），让 Antigravity、Grok Build、Claude Code、Codex、Gemini CLI、Cursor 等 AI 编程工具无需拼接命令行参数即可直接查询**已验证的 445 个 Vue / React 生产导出**、实时解析语义与 W3C DTCG 令牌、读取 `DESIGN.md` 设计契约，并在交付前后执行审美门禁（`design_audit`）与消费侧主动优化（`design_optimize`）。
 
 ## 运行前置与协议特性
 
@@ -129,7 +129,7 @@ Grok Build 支持标准 `stdio` MCP 接入（自动兼容 NDJSON 与 `Content-Le
 
 | Tool 名称 | 参数签名 | 功能与返回要点 |
 | --- | --- | --- |
-| `design_doctor` | `{}` | 检查 `registry/manifest.json` 新鲜度、已验证组件计数（Vue `225` / React `208`，共 `433`）、6 个工作区包版本一致性及核心构建产物体积预算（`bundleBudgets`）。 |
+| `design_doctor` | `{}` | 检查 `registry/manifest.json` 新鲜度、已验证组件计数（Vue `231` / React `214`，共 `445`）、6 个工作区包版本一致性及核心构建产物体积预算（`bundleBudgets`）。 |
 | `design_find` | `{ framework: "vue" \| "react", query: string, layer?: "core" \| "ai" \| "effects" \| "studio" }` | 按空格分词关键词（AND 匹配）与可选分层检索真实导出的组件，返回匹配的 `id`、`importPath`、用途摘要与关键词。 |
 | `design_show` | `{ framework: "vue" \| "react", query: string, layer?: "core" \| "ai" \| "effects" \| "studio" }` | 查询单个组件（如 `"UiDataTable"` 或 `"react:UiDataTable"`）的完整类型化 API：`props`、`models`、`events`、`slots`、`limits`、`examples` 与关联组件 `related`。 |
 | `design_list` | `{ framework: "vue" \| "react", layer?: "core" \| "ai" \| "effects" \| "studio" }` | 列出目标框架（及可选子包分层）下的全部已导出组件清单。 |

@@ -1992,6 +1992,172 @@
           "$value": "#04060ab3"
         }
       }
+    },
+    "mineral": {
+      "light": {
+        "canvas": {
+          "$type": "color",
+          "$value": "#f3f1ec"
+        },
+        "surface": {
+          "$type": "color",
+          "$value": "#faf9f5"
+        },
+        "raised": {
+          "$type": "color",
+          "$value": "#fdfcf9"
+        },
+        "soft": {
+          "$type": "color",
+          "$value": "#e9e6de"
+        },
+        "text": {
+          "$type": "color",
+          "$value": "#1f2a2d"
+        },
+        "muted": {
+          "$type": "color",
+          "$value": "#4f5c60"
+        },
+        "border": {
+          "$type": "color",
+          "$value": "#d4d0c5"
+        },
+        "input-border": {
+          "$type": "color",
+          "$value": "#758285"
+        },
+        "accent": {
+          "$type": "color",
+          "$value": "#355a66"
+        },
+        "on-accent": {
+          "$type": "color",
+          "$value": "#ffffff"
+        },
+        "accent-soft": {
+          "$type": "color",
+          "$value": "#e5eff2"
+        },
+        "info": {
+          "$type": "color",
+          "$value": "#2458b2"
+        },
+        "info-soft": {
+          "$type": "color",
+          "$value": "#eaf2ff"
+        },
+        "success": {
+          "$type": "color",
+          "$value": "#176d43"
+        },
+        "success-soft": {
+          "$type": "color",
+          "$value": "#e6f5ed"
+        },
+        "warning": {
+          "$type": "color",
+          "$value": "#815009"
+        },
+        "warning-soft": {
+          "$type": "color",
+          "$value": "#fff2d7"
+        },
+        "danger": {
+          "$type": "color",
+          "$value": "#b32939"
+        },
+        "danger-soft": {
+          "$type": "color",
+          "$value": "#fcebed"
+        },
+        "backdrop": {
+          "$type": "color",
+          "$value": "#11131c66"
+        }
+      },
+      "dark": {
+        "canvas": {
+          "$type": "color",
+          "$value": "#151819"
+        },
+        "surface": {
+          "$type": "color",
+          "$value": "#1e2224"
+        },
+        "raised": {
+          "$type": "color",
+          "$value": "#272c2f"
+        },
+        "soft": {
+          "$type": "color",
+          "$value": "#282d30"
+        },
+        "text": {
+          "$type": "color",
+          "$value": "#eceae3"
+        },
+        "muted": {
+          "$type": "color",
+          "$value": "#b4b9b5"
+        },
+        "border": {
+          "$type": "color",
+          "$value": "#3c4447"
+        },
+        "input-border": {
+          "$type": "color",
+          "$value": "#7f8d91"
+        },
+        "accent": {
+          "$type": "color",
+          "$value": "#8bb8c4"
+        },
+        "on-accent": {
+          "$type": "color",
+          "$value": "#142328"
+        },
+        "accent-soft": {
+          "$type": "color",
+          "$value": "#22343a"
+        },
+        "info": {
+          "$type": "color",
+          "$value": "#b4cfff"
+        },
+        "info-soft": {
+          "$type": "color",
+          "$value": "#1d304c"
+        },
+        "success": {
+          "$type": "color",
+          "$value": "#83dfae"
+        },
+        "success-soft": {
+          "$type": "color",
+          "$value": "#18382a"
+        },
+        "warning": {
+          "$type": "color",
+          "$value": "#f4cc82"
+        },
+        "warning-soft": {
+          "$type": "color",
+          "$value": "#42331c"
+        },
+        "danger": {
+          "$type": "color",
+          "$value": "#ffabb6"
+        },
+        "danger-soft": {
+          "$type": "color",
+          "$value": "#48252c"
+        },
+        "backdrop": {
+          "$type": "color",
+          "$value": "#04060ab3"
+        }
+      }
     }
   },
   "categories": {
@@ -2244,6 +2410,68 @@
     "focus-ring-offset": {
       "$type": "dimension",
       "$value": "2px"
+    }
+  },
+  "layout": {
+    "container-max": {
+      "$type": "dimension",
+      "$value": "1360px"
+    },
+    "fluid-gutter": {
+      "$type": "string",
+      "$value": "clamp(16px, 3.2vw, 40px)"
+    },
+    "fluid-gap": {
+      "$type": "string",
+      "$value": "clamp(12px, 2.2vw, 32px)"
+    }
+  },
+  "breakpoints": {
+    "xs": {
+      "$type": "dimension",
+      "$value": "360px"
+    },
+    "sm": {
+      "$type": "dimension",
+      "$value": "640px"
+    },
+    "md": {
+      "$type": "dimension",
+      "$value": "768px"
+    },
+    "lg": {
+      "$type": "dimension",
+      "$value": "1024px"
+    },
+    "xl": {
+      "$type": "dimension",
+      "$value": "1280px"
+    },
+    "2xl": {
+      "$type": "dimension",
+      "$value": "1536px"
+    }
+  },
+  "containers": {
+    "compact": {
+      "$type": "dimension",
+      "$value": "320px"
+    },
+    "narrow": {
+      "$type": "dimension",
+      "$value": "480px"
+    },
+    "panel": {
+      "$type": "dimension",
+      "$value": "640px"
+    },
+    "wide": {
+      "$type": "dimension",
+      "$value": "960px"
+    },
+    "max-prose": {
+      "$type": "dimension",
+      "$value": "65ch"
     }
   },
   "radii": {

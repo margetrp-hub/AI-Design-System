@@ -17,9 +17,15 @@ import * as ReactAi from "../packages/react/dist/ai-entry.js";
 import * as ReactEffects from "../packages/react/dist/effects-entry.js";
 import * as Effects from "../packages/effects/index.js";
 
-test("React subpath exports expose all 208 components without overlap errors", () => {
+test("React subpath exports expose all 214 components without overlap errors", () => {
   const names = Object.keys(ReactAll).filter((key) => /^Ui[A-Z]/.test(key));
-  assert.equal(names.length, 208, `Expected 208 Ui* exports, got ${names.length}: ${names.join(", ")}`);
+  assert.equal(names.length, 214, `Expected 214 Ui* exports, got ${names.length}: ${names.join(", ")}`);
+  assert.ok("UiLocaleSwitcher" in ReactCore);
+  assert.ok("UiCanvasToolbar" in ReactCore);
+  assert.ok("UiTaskLifecycleBadge" in ReactCore);
+  assert.ok("UiPresenceOrb" in ReactAi);
+  assert.ok("UiVoicePicker" in ReactAi);
+  assert.ok("UiVoiceCallBar" in ReactAi);
   assert.ok("UiAppearancePicker" in ReactCore);
   assert.ok("UiExpandableSearch" in ReactCore);
   assert.ok("UiFocusCards" in ReactCore);
@@ -900,4 +906,61 @@ test("React craft batch-2 shader & tactile primitives SSR render semantic markup
   assert.match(html, /42%/);
   assert.match(html, /ui-wave-loader/);
   assert.match(html, /data-variant="heartbeat"/);
+});
+
+test("React i18n theme propagation, RTL dir, and multi-voice/canvas/lifecycle SSR render cleanly", () => {
+  const voices = [
+    { id: "v-zh", name: "晨露", locale: "zh-CN", style: "温柔" },
+    { id: "v-en", name: "Nova", locale: "en-US", style: "Crisp" },
+  ];
+
+  const enHtml = renderToStaticMarkup(
+    h(
+      ReactCore.UiTheme,
+      { theme: { skin: "workspace", mode: "light", density: "comfortable", palette: "mineral", locale: "en-US" } },
+      h(ReactCore.UiLocaleSwitcher, { variant: "segmented" }),
+      h(ReactAi.UiPresenceOrb, { state: "listening", level: 0.7 }),
+      h(ReactAi.UiVoicePicker, { voices, value: "v-en", previewingId: "v-en" }),
+      h(ReactAi.UiVoiceCallBar, { state: "speaking", voiceName: "Nova", durationLabel: "01:12", muted: true, rate: 1.25 }),
+      h(ReactCore.UiCanvasToolbar, { zoom: 125, mode: "pan" }),
+      h(ReactCore.UiTaskLifecycleBadge, { status: "manual", nextAction: "Approve", evidence: "job-42" }),
+    ),
+  );
+  assert.match(enHtml, /data-ui-palette="mineral"/);
+  assert.match(enHtml, /lang="en-US"/);
+  assert.match(enHtml, /dir="ltr"/);
+  assert.match(enHtml, /Listening/);
+  assert.match(enHtml, /Voice and language selector/);
+  assert.match(enHtml, /Stop/);
+  assert.match(enHtml, /Unmute mic/);
+  assert.match(enHtml, /1\.25x/);
+  assert.match(enHtml, /125%/);
+  assert.match(enHtml, /Manual review/);
+  assert.match(enHtml, /job-42/);
+  assert.match(enHtml, /Approve/);
+
+  const arHtml = renderToStaticMarkup(
+    h(
+      ReactCore.UiTheme,
+      { theme: { skin: "console", mode: "dark", density: "compact", locale: "ar-SA" } },
+      h(ReactAi.UiPresenceOrb, { state: "thinking" }),
+      h(ReactCore.UiTaskLifecycleBadge, { status: "unknown" }),
+    ),
+  );
+  assert.match(arHtml, /lang="ar-SA"/);
+  assert.match(arHtml, /dir="rtl"/);
+  assert.match(arHtml, /يفكر/);
+  assert.match(arHtml, /حالة غير معروفة/);
+
+  const liquidHtml = renderToStaticMarkup(
+    h(
+      ReactCore.UiTheme,
+      { theme: { skin: "workspace", mode: "light", design: "glass", material: "liquid" } },
+      h(ReactCore.UiSurface, { interactive: true }, "Liquid Surface"),
+    ),
+  );
+  assert.match(liquidHtml, /data-material="liquid"/);
+  assert.match(liquidHtml, /data-interactive="true"/);
+  assert.match(liquidHtml, /class="ui-lens"/);
+  assert.match(liquidHtml, /class="ui-surface-content"/);
 });

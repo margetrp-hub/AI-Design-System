@@ -219,7 +219,7 @@
     {
       "id": "ops-pipelines-monitoring",
       "frameworks": ["vue", "react"],
-      "components": ["UiLogStreamPanel", "UiMetricSparkCard", "UiPipelineStageBar", "UiBatchProgressCard", "UiDiagnosticBuckets", "UiHeartbeatDot", "UiIncidentBanner", "UiCronPreview", "UiQuotaAlertStrip", "UiHealthCheckList"],
+      "components": ["UiLogStreamPanel", "UiMetricSparkCard", "UiPipelineStageBar", "UiBatchProgressCard", "UiDiagnosticBuckets", "UiHeartbeatDot", "UiIncidentBanner", "UiCronPreview", "UiQuotaAlertStrip", "UiHealthCheckList", "UiTaskLifecycleBadge"],
       "example": "packages/ui/src/ops/UiLogStreamPanel.vue",
       "note": "Bidirectional scrollable log streams, sparkline metrics, pipeline stages, batch progress and health probes."
     },
@@ -233,14 +233,14 @@
     {
       "id": "media-assets-inbox",
       "frameworks": ["vue", "react"],
-      "components": ["UiMediaGalleryGrid", "UiImageCompareSlider", "UiLightboxModal", "UiVideoMarkerBar", "UiAspectRatioPicker", "UiColorSwatchPicker", "UiInboxMessageRow", "UiVerificationCodeCard", "UiAttachmentChip", "UiAssetMetaDrawer", "UiRichCardPreview", "UiFormatConverterBar", "UiToolSchemaPreview", "UiVoiceWaveBar"],
+      "components": ["UiMediaGalleryGrid", "UiImageCompareSlider", "UiLightboxModal", "UiVideoMarkerBar", "UiAspectRatioPicker", "UiColorSwatchPicker", "UiInboxMessageRow", "UiVerificationCodeCard", "UiAttachmentChip", "UiAssetMetaDrawer", "UiRichCardPreview", "UiFormatConverterBar", "UiToolSchemaPreview", "UiVoiceWaveBar", "UiPresenceOrb", "UiVoicePicker", "UiVoiceCallBar", "UiCanvasToolbar"],
       "example": "packages/ui/src/media/UiMediaGalleryGrid.vue",
       "note": "Multimodal media gallery, visual diff sliders, video markers, verification codes, inbox rows, AI tool schemas and voice waveforms."
     },
     {
       "id": "app-shell-and-marketing",
       "frameworks": ["vue", "react"],
-      "components": ["UiPageHeader", "UiSidebarNav", "UiMobileSheet", "UiNotificationCenter", "UiBentoGrid", "UiFeatureCompareTable", "UiTestimonialCard", "UiFaqAccordion", "UiChangelogList", "UiErrorPage", "UiShortcutHelpDialog", "UiWizardShell"],
+      "components": ["UiPageHeader", "UiSidebarNav", "UiMobileSheet", "UiNotificationCenter", "UiBentoGrid", "UiFeatureCompareTable", "UiTestimonialCard", "UiFaqAccordion", "UiChangelogList", "UiErrorPage", "UiShortcutHelpDialog", "UiWizardShell", "UiLocaleSwitcher"],
       "example": "packages/ui/src/shell/UiBentoGrid.vue",
       "note": "App headers, sidebar navs, bento grids, feature comparison tables, changelogs, error fallbacks and wizards."
     },

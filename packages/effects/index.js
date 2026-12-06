@@ -1089,5 +1089,210 @@ export function startSafeViewTransition(updateDom, options = {}) {
   return transition;
 }
 
+export function stepAnalyticSpring(state, target, config = {}, dt = 1 / 60) {
+  const goal = Number.isFinite(target) ? target : 0;
+  const val0 = Number.isFinite(state?.value) ? state.value : goal;
+  const vel0 = Number.isFinite(state?.velocity) ? state.velocity : 0;
+  const stiffness = clamp(Number(config.stiffness), 1, 5000, 380);
+  const damping = clamp(Number(config.damping), 0.1, 500, 26);
+  const mass = clamp(Number(config.mass), 0.1, 100, 1);
+  const restDelta = clamp(Number(config.restDelta), 1e-6, 0.1, 0.0005);
+  const restSpeed = clamp(Number(config.restSpeed), 1e-6, 1, 0.005);
+  const stepDt = Number.isFinite(dt) && dt > 0 ? Math.min(dt, 0.25) : 0;
+
+  const x0 = val0 - goal;
+  if (stepDt === 0) {
+    const settled = Math.abs(x0) <= restDelta && Math.abs(vel0) <= restSpeed;
+    return settled
+      ? { value: goal, velocity: 0, settled: true }
+      : { value: val0, velocity: vel0, settled: false };
+  }
+
+  const omega0 = Math.sqrt(stiffness / mass);
+  const zeta = damping / (2 * Math.sqrt(stiffness * mass));
+  let x = 0;
+  let v = 0;
+
+  if (zeta < 0.999) {
+    const omegaD = omega0 * Math.sqrt(1 - zeta * zeta);
+    const decay = Math.exp(-zeta * omega0 * stepDt);
+    const B = (vel0 + zeta * omega0 * x0) / omegaD;
+    const cos = Math.cos(omegaD * stepDt);
+    const sin = Math.sin(omegaD * stepDt);
+    x = decay * (x0 * cos + B * sin);
+    v = decay * ((B * omegaD - zeta * omega0 * x0) * cos - (x0 * omegaD + zeta * omega0 * B) * sin);
+  } else if (zeta <= 1.001) {
+    const decay = Math.exp(-omega0 * stepDt);
+    const c = vel0 + omega0 * x0;
+    x = decay * (x0 + c * stepDt);
+    v = decay * (vel0 - c * omega0 * stepDt);
+  } else {
+    const s = omega0 * Math.sqrt(zeta * zeta - 1);
+    const r1 = -omega0 * zeta + s;
+    const r2 = -omega0 * zeta - s;
+    const c2 = (vel0 - r1 * x0) / (r2 - r1);
+    const c1 = x0 - c2;
+    const e1 = Math.exp(r1 * stepDt);
+    const e2 = Math.exp(r2 * stepDt);
+    x = c1 * e1 + c2 * e2;
+    v = c1 * r1 * e1 + c2 * r2 * e2;
+  }
+
+  if (Math.abs(x) <= restDelta && Math.abs(v) <= restSpeed) {
+    return { value: goal, velocity: 0, settled: true };
+  }
+  return { value: goal + x, velocity: v, settled: false };
+}
+
+export function createAnalyticSpring(initial = 0, config = {}) {
+  const start = Number.isFinite(initial) ? initial : 0;
+  let state = { value: start, velocity: 0, settled: true };
+  let target = start;
+  return {
+    get value() {
+      return state.value;
+    },
+    get velocity() {
+      return state.velocity;
+    },
+    get target() {
+      return target;
+    },
+    setTarget(next) {
+      target = Number.isFinite(next) ? next : target;
+      state.settled = false;
+    },
+    snap(next) {
+      const v = Number.isFinite(next) ? next : target;
+      target = v;
+      state = { value: v, velocity: 0, settled: true };
+      return state;
+    },
+    step(dt = 1 / 60) {
+      state = stepAnalyticSpring(state, target, config, dt);
+      return state;
+    },
+    isSettled() {
+      return state.settled;
+    },
+  };
+}
+
+export function attachLiquidPress(host, options = {}) {
+  if (!host || typeof window === "undefined") return () => {};
+  const reduceMotion = () =>
+    Boolean(window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches);
+
+  const springCfg = {
+    stiffness: Number.isFinite(options.stiffness) ? options.stiffness : 380,
+    damping: Number.isFinite(options.damping) ? options.damping : 26,
+    mass: Number.isFinite(options.mass) ? options.mass : 1,
+    restDelta: 0.0005,
+    restSpeed: 0.004,
+  };
+  const scaleSpring = createAnalyticSpring(1, springCfg);
+  const xSpring = createAnalyticSpring(0, { ...springCfg, restDelta: 0.02, restSpeed: 0.2 });
+  const ySpring = createAnalyticSpring(0, { ...springCfg, restDelta: 0.02, restSpeed: 0.2 });
+
+  const pointerScale = clamp(Number(options.pointerPressScale), 0.85, 1.15, 0.985);
+  const touchScale = clamp(Number(options.touchPressScale), 0.85, 1.2, 1.035);
+  const pointerFollow = clamp(Number(options.pointerFollow), 0, 0.5, 0.045);
+  const touchFollow = clamp(Number(options.touchFollow), 0, 0.5, 0.14);
+  const maxOffset = clamp(Number(options.maxOffset), 0, 32, 10);
+
+  let activePointerId = null;
+  let isTouch = false;
+  let originX = 0;
+  let originY = 0;
+  let rafId = 0;
+  let lastTime = 0;
+
+  const applyVars = () => {
+    host.style.setProperty("--ui-press-scale", scaleSpring.value.toFixed(4));
+    host.style.setProperty("--ui-press-x", `${xSpring.value.toFixed(2)}px`);
+    host.style.setProperty("--ui-press-y", `${ySpring.value.toFixed(2)}px`);
+  };
+
+  const tick = (now) => {
+    rafId = 0;
+    const dt = lastTime ? Math.min(0.05, (now - lastTime) / 1000) : 1 / 60;
+    lastTime = now;
+    scaleSpring.step(dt);
+    xSpring.step(dt);
+    ySpring.step(dt);
+    applyVars();
+    if (!scaleSpring.isSettled() || !xSpring.isSettled() || !ySpring.isSettled()) {
+      rafId = requestAnimationFrame(tick);
+    } else {
+      lastTime = 0;
+    }
+  };
+
+  const schedule = () => {
+    if (!rafId) rafId = requestAnimationFrame(tick);
+  };
+
+  const release = () => {
+    activePointerId = null;
+    delete host.dataset.pressed;
+    scaleSpring.setTarget(1);
+    xSpring.setTarget(0);
+    ySpring.setTarget(0);
+    if (reduceMotion()) {
+      scaleSpring.snap(1);
+      xSpring.snap(0);
+      ySpring.snap(0);
+      applyVars();
+      return;
+    }
+    schedule();
+  };
+
+  const onPointerDown = (e) => {
+    if (e.button > 0 && e.pointerType !== "touch") return;
+    activePointerId = e.pointerId;
+    isTouch = e.pointerType === "touch";
+    originX = e.clientX;
+    originY = e.clientY;
+    host.dataset.pressed = "true";
+    if (reduceMotion()) return;
+    scaleSpring.setTarget(isTouch ? touchScale : pointerScale);
+    schedule();
+  };
+
+  const onPointerMove = (e) => {
+    if (activePointerId === null || e.pointerId !== activePointerId || reduceMotion()) return;
+    const follow = isTouch ? touchFollow : pointerFollow;
+    const limit = isTouch ? maxOffset * 1.4 : maxOffset * 0.8;
+    const dx = clamp((e.clientX - originX) * follow, -limit, limit, 0);
+    const dy = clamp((e.clientY - originY) * follow, -limit, limit, 0);
+    xSpring.setTarget(dx);
+    ySpring.setTarget(dy);
+    schedule();
+  };
+
+  host.dataset.interactive = "true";
+  host.addEventListener("pointerdown", onPointerDown, { passive: true });
+  host.addEventListener("pointermove", onPointerMove, { passive: true });
+  host.addEventListener("pointerup", release, { passive: true });
+  host.addEventListener("pointercancel", release, { passive: true });
+  host.addEventListener("pointerleave", release, { passive: true });
+
+  return () => {
+    cancelAnimationFrame(rafId);
+    rafId = 0;
+    host.removeEventListener("pointerdown", onPointerDown);
+    host.removeEventListener("pointermove", onPointerMove);
+    host.removeEventListener("pointerup", release);
+    host.removeEventListener("pointercancel", release);
+    host.removeEventListener("pointerleave", release);
+    delete host.dataset.pressed;
+    delete host.dataset.interactive;
+    host.style.removeProperty("--ui-press-scale");
+    host.style.removeProperty("--ui-press-x");
+    host.style.removeProperty("--ui-press-y");
+  };
+}
+
 export * from "./optical.js";
 export * from "./craft.js";

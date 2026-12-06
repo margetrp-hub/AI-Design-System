@@ -1,6 +1,6 @@
 # OHLao Craft UI
 
-Reusable Vue/React design workshop (433 exports: 225 Vue + 208 React · Web, Desktop WebView & Mobile H5) with 6 Tier-1 visual languages, W3C DTCG design tokens (`packages/tokens/dtcg.tokens.json`), 8 zero-duplication flagship page templates, 15 WebGL2 optical/dithering shader & precision craft primitives, UiAppearancePicker theme cards/font-size slider, navbar micro-interactions, `npm run ui -- audit` anti-AI-slop CLI gate, and browser-simulated AI examples.
+Reusable Vue/React design workshop (445 exports: 231 Vue + 214 React · Web, Desktop WebView & Mobile H5) with 6 Tier-1 visual languages, W3C DTCG design tokens (`packages/tokens/dtcg.tokens.json`), 8 zero-duplication flagship page templates, 15 WebGL2 optical/dithering shader & precision craft primitives, UiAppearancePicker theme cards/font-size slider, navbar micro-interactions, `npm run ui -- audit` anti-AI-slop CLI gate, and browser-simulated AI examples.
 
 - [Start](README.md)
 - [Changelog](CHANGELOG.md)

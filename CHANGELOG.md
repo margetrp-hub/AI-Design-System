@@ -7,6 +7,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.14.0] - 2026-12-07
+
+### Added & Enhanced
+
+- **Morandi `mineral` Palette, Day/Night System Pairing, i18n/RTL & 6 Cross-Framework Components (`packages/tokens`, `packages/ui`, `packages/react`, `packages/styles`)**:
+  - Added WCAG AA verified Morandi `mineral` palette across `tokens.json` and `dtcg.tokens.json`, `resolveSystemThemePair()` for independent light/dark preset pairing, progressive `text-autospace: normal` (with `no-autospace` exemptions), and zero-dependency `@ai-design-system/tokens/i18n` (`zh-CN`, `en-US`, `ja-JP`, `ar-SA` RTL + `useUiLocale()`).
+  - Added 6 symmetric Vue + React components bringing verified exports to **445** (**231 Vue + 214 React**): `UiLocaleSwitcher`, `UiPresenceOrb`, `UiVoicePicker`, `UiVoiceCallBar`, `UiCanvasToolbar`, and 8-state `UiTaskLifecycleBadge` (`unknown` / `manual` / `interrupted`).
+- **Glisse-Inspired Liquid Refraction Physics & Dual-Spec Optics (`packages/effects`, `packages/ui`, `packages/react`, `packages/styles`)**:
+  - Implemented `computeLiquidBevelProfile`, 24-entry LRU `buildLiquidLensDataUrl`, three-regime closed-form damped spring (`stepAnalyticSpring`, `createAnalyticSpring`), and pointer/touch differentiated `attachLiquidPress` in `@ai-design-system/effects`.
+  - Updated Vue `UiLens`/`UiSurface` and React `UiSurface` (adding SSR-safe `ReactLiquidLens` and `interactive` press physics), enhanced dual-corner specular highlights on `.ui-lens::after`, and added `.ui-scroll-fade-bar` top/bottom scroll fading.
+- **Pixel-Level Visual Grammar & Full-Spectrum Responsive Adaptation (`packages/tokens`, `packages/styles`, `scripts/lib/ui-engine.mjs`, `scripts/mcp-server.mjs`)**:
+  - Added fluid layout tokens (`container-max`, `fluid-gutter`, `fluid-gap`), 6 `breakpoints` (`xs` 360px–`2xl` 1536px), and 5 `containers` (`compact`–`max-prose`) with DTCG exports plus `BREAKPOINTS`, `CONTAINERS`, and 5-tier `resolveViewportProfile(width)`.
+  - Added pixel-grammar utility classes (`.ui-surface-block`, `.ui-display-metric`, `.ui-breath-stack`, `.ui-breath-pad`, `.ui-optical-play`, `.ui-optical-icon`, `.ui-lock-inline`), `@container ui-adaptive` primitives (`.ui-adaptive-container`, `.ui-adaptive-grid`, `.ui-adaptive-split`, `.ui-adaptive-bar`), and narrow-screen hardening for `UiVoicePicker`, `UiVoiceCallBar`, and `UiCanvasToolbar`.
+  - Extended `ui audit` / `ui optimize` (`theme-token-override-risk`, `hardcoded-ui-token-override`, `container-opacity-dimming`, and deterministic `--fix` for `linear-ui-transition`), embedded formal system-sense + 2–3 word visual grammar recipes into `ui brief` / 4-layer review prompts, and added `viewportWidth` support to MCP `design_tokens`.
+
 ## [1.13.0] - 2026-12-06
 
 ### Added & Refactored

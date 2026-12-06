@@ -3,6 +3,7 @@ export {
   themeAttributes,
   useUiThemeAttributes,
   useUiPortalThemeProps,
+  useUiLocale,
   UiButton,
   UiSurface,
   UiBadge,
@@ -13,6 +14,10 @@ export {
   UiCtaBand,
   UiSiteFooter,
   type UiThemeOptions,
+  type UiLocale,
+  type TextDirection,
+  type LocaleOption,
+  type PartialUiMessages,
   type UiButtonProps,
   type UiBadgeProps,
   type UiPanelProps,
@@ -228,9 +233,12 @@ export {
 export {
   UiUptimeCard,
   UiStatusIsland,
+  UiTaskLifecycleBadge,
   type UptimeSlice,
   type UiUptimeCardProps,
   type UiStatusIslandProps,
+  type TaskLifecycleStatus,
+  type UiTaskLifecycleBadgeProps,
 } from "./ops.js";
 
 export {
@@ -399,6 +407,7 @@ export {
   UiVideoMarkerBar,
   UiAspectRatioPicker,
   UiColorSwatchPicker,
+  UiCanvasToolbar,
   type MediaGalleryItem,
   type UiMediaGalleryGridProps,
   type UiImageCompareSliderProps,
@@ -408,6 +417,7 @@ export {
   type UiAspectRatioPickerProps,
   type SwatchOption,
   type UiColorSwatchPickerProps,
+  type UiCanvasToolbarProps,
 } from "./media.js";
 
 export {
@@ -435,6 +445,7 @@ export {
   UiNotificationCenter,
   UiBentoGrid,
   UiFeatureCompareTable,
+  UiLocaleSwitcher,
   type UiPageHeaderProps,
   type UiExpandableSearchProps,
   type FocusCardItem,
@@ -448,6 +459,7 @@ export {
   type UiBentoGridProps,
   type FeatureCompareRow,
   type UiFeatureCompareTableProps,
+  type UiLocaleSwitcherProps,
 } from "./shell.js";
 
 export {

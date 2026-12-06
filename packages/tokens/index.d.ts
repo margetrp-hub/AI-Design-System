@@ -9,7 +9,8 @@ export type Palette =
   | "black-gold"
   | "neutral-black"
   | "glacier"
-  | "vermilion";
+  | "vermilion"
+  | "mineral";
 export type CategoryColor =
   "blue" | "violet" | "teal" | "amber" | "rose" | "lime";
 export type ColorRecipe = "workbench" | "soft" | "garden";
@@ -50,8 +51,22 @@ export interface TokenOptions {
   headingFont?: FontFamily;
   motion?: MotionPreset;
 }
+export interface SystemThemePairOptions {
+  systemDark?: boolean;
+  followSystem?: boolean;
+  mode?: "light" | "dark";
+  lightPreset?: Partial<TokenOptions>;
+  darkPreset?: Partial<TokenOptions>;
+}
+export interface SystemThemePairResult {
+  mode: "light" | "dark";
+  followSystem: boolean;
+  preset: Partial<TokenOptions>;
+  tokenOptions: TokenOptions;
+}
 export function resolveTokens(options?: TokenOptions): Record<string, string>;
 export function toCssVars(options?: TokenOptions): Record<string, string>;
+export function resolveSystemThemePair(options?: SystemThemePairOptions): SystemThemePairResult;
 export function getContrastRatio(hexA: string, hexB: string): number;
 export function getNativeTokens(
   options?: TokenOptions & { scale?: number; reducedMotion?: boolean },
@@ -77,3 +92,24 @@ export interface ChartPalette {
   negative: string;
 }
 export function getChartPalette(options?: TokenOptions): ChartPalette;
+
+export type BreakpointName = "xs" | "sm" | "md" | "lg" | "xl" | "2xl";
+export type ContainerTokenName = "compact" | "narrow" | "panel" | "wide" | "max-prose";
+export type ViewportTier = "xs" | "sm" | "md" | "lg" | "xl";
+
+export const BREAKPOINTS: Readonly<Record<BreakpointName, number>>;
+export const CONTAINERS: Readonly<Record<ContainerTokenName, string>>;
+
+export interface ViewportProfile {
+  tier: ViewportTier;
+  width: number;
+  columns: 1 | 2 | 3 | 4;
+  density: "comfortable" | "compact";
+  gutter: string;
+  gap: string;
+  maxContainer: string;
+  sidebarMode: "drawer" | "collapsible" | "docked";
+  toolbarMode: "stacked" | "wrapped" | "inline";
+}
+
+export function resolveViewportProfile(width?: number): ViewportProfile;

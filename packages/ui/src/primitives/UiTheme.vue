@@ -8,6 +8,9 @@ import {
   type Mode,
   type Density,
   type Palette,
+  type UiLocale,
+  type TextDirection,
+  type PartialUiMessages,
 } from "../core/theme";
 const props = withDefaults(
   defineProps<{
@@ -25,6 +28,9 @@ const props = withDefaults(
     motion?: MotionPreset;
     transparency?: number;
     glassVariant?: 'clear' | 'regular';
+    locale?: UiLocale;
+    dir?: TextDirection;
+    messages?: PartialUiMessages;
   }>(),
   {
     skin: "console",
@@ -49,6 +55,9 @@ const theme = computed(() => ({
   motion: props.motion,
   transparency: props.transparency,
   glassVariant: props.glassVariant,
+  locale: props.locale,
+  dir: props.dir,
+  messages: props.messages,
 }));
 let mountedThemeCount = 0;
 onMounted(() => {
