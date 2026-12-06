@@ -1,6 +1,6 @@
 # MCP Server 接入与主动优化指南
 
-OHLao Craft UI 内置**零外部运行时依赖**的原生 Model Context Protocol（MCP）Server（`ohlao-craft-ui-mcp`），让 Antigravity、Claude Code、Codex、Cursor 等 AI 编程工具无需拼接命令行参数即可直接查询**已验证的 433 个 Vue / React 生产导出**、实时解析语义与 W3C DTCG 令牌、读取 `DESIGN.md` 设计契约，并在交付前后执行审美门禁（`design_audit`）与消费侧主动优化（`design_optimize`）。
+OHLao Craft UI 内置**零外部运行时依赖**的原生 Model Context Protocol（MCP）Server（`ohlao-craft-ui-mcp`），让 Antigravity、Grok Build、Claude Code、Codex、Gemini CLI、Cursor 等 AI 编程工具无需拼接命令行参数即可直接查询**已验证的 433 个 Vue / React 生产导出**、实时解析语义与 W3C DTCG 令牌、读取 `DESIGN.md` 设计契约，并在交付前后执行审美门禁（`design_audit`）与消费侧主动优化（`design_optimize`）。
 
 ## 运行前置与协议特性
 
@@ -79,6 +79,36 @@ args = ["<path-to-ai-design-system>/scripts/mcp-server.mjs"]
 ### 4. Cursor
 
 在工作区 `.cursor/mcp.json`（或全局 `~/.cursor/mcp.json`）中添加：
+
+```json
+{
+  "mcpServers": {
+    "ohlao-craft-ui": {
+      "command": "node",
+      "args": ["<path-to-ai-design-system>/scripts/mcp-server.mjs"]
+    }
+  }
+}
+```
+
+### 5. Grok Build
+
+Grok Build 支持标准 `stdio` MCP 接入（自动兼容 NDJSON 与 `Content-Length` 帧）。在 MCP 客户端配置中加入：
+
+```json
+{
+  "mcpServers": {
+    "ohlao-craft-ui": {
+      "command": "node",
+      "args": ["<path-to-ai-design-system>/scripts/mcp-server.mjs"]
+    }
+  }
+}
+```
+
+### 6. Gemini CLI
+
+在用户级 `~/.gemini/settings.json` 或项目级 `.gemini/settings.json` 的 `mcpServers` 中添加：
 
 ```json
 {

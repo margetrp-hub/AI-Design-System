@@ -19,7 +19,7 @@
 | 完整案例 | **8 套零重复旗舰母版**（`apple`、`stripe`、`vercel`、`linear`、`astryx`、`kinetic`、`claude`、`ibm`，已从核心消费包解耦至 `apps/catalog`）；真实视口预览、宽度滑杆、旋转与辅助网格 |
 | 交互资产 | 光束、星尘、流体（`fluid`）、棱纹玻璃（`fluted-glass`）、Bayer/半色调抖动（`UiDitherCanvas`）、渐进景深羽化（`UiProgressiveBlur`）、角色、轨道、流光边框、文字与滚轮跳字动效、折页札记、原创栖间场景 |
 | 页面内 AI & Agent | 建议审阅、三态 `UiAgentShell`、多步计划条 `UiAgentPlanBar`、代码块 `UiCodeBlock`、斜杠命令 `UiSlashCommandMenu`、思考链、审批卡、引用、评价追问 `UiMessageFeedback`、Mac / Windows 任务日志 |
-| AI 使用入口 | 零外部依赖原生 **MCP Server**（`npm run ui:mcp`，9 Tools / 3 Resources / 2 Prompts，直连 Antigravity / Claude Code / Codex / Cursor）、源码生成的接口清单、`doctor`（核心包体积预算门禁）/ `audit`（反 AI Slop 审美门禁）/ `optimize`（消费侧性能与主题主动优化引擎，支持 `--fix` 安全重写）/ `brief` / `prompt` / `install` / `sync` CLI、任务组合、可移植 Skill |
+| AI 使用入口 | 零外部依赖原生 **MCP Server**（`npm run ui:mcp`，9 Tools / 3 Resources / 2 Prompts，直连 Grok Build / Claude Code / Codex / Gemini CLI / Antigravity / Cursor）、源码生成的接口清单、`doctor`（核心包体积预算门禁）/ `audit`（反 AI Slop 审美门禁）/ `optimize`（消费侧性能与主题主动优化引擎，支持 `--fix` 安全重写）/ `brief` / `prompt` / `install` / `sync` CLI、任务组合、可移植 Skill |
 
 ![视觉语言与页面组合器](docs/screenshots/composer.png)
 
@@ -78,7 +78,7 @@ React 使用 `@ai-design-system/react/core`、`@ai-design-system/react/ai` 与 `
 
 ## 让 AI 直接使用
 
-将 [skills/ai-design-system](skills/ai-design-system) 目录复制到工具支持的 skills 目录调用 `$ai-design-system`，或在 Antigravity、Claude Code、Codex、Cursor 中直接挂载内置零依赖 **MCP Server**（`npm run ui:mcp` / `node scripts/mcp-server.mjs`，四端配置见 [MCP 接入指南](docs/mcp.md)）。它会先识别框架、任务与参考，查询真正存在的组件与实时 `--ui-*` 令牌，并在交付前主动运行 `audit` 与 `optimize` 收敛样式体积、主题语义和渲染性能。
+将 [skills/ai-design-system](skills/ai-design-system) 目录复制到工具支持的 skills 目录调用 `$ai-design-system`，或在 Grok Build、Claude Code、Codex、Gemini CLI、Antigravity、Cursor 中直接挂载内置零依赖 **MCP Server**（`npm run ui:mcp` / `node scripts/mcp-server.mjs`，多端配置见 [MCP 接入指南](docs/mcp.md)）。它会先识别框架、任务与参考，查询真正存在的组件与实时 `--ui-*` 令牌，并在交付前主动运行 `audit` 与 `optimize` 收敛样式体积、主题语义和渲染性能。
 
 ```sh
 npm run ui:mcp

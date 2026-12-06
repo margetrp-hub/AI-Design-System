@@ -37,7 +37,7 @@ Build tarballs into `dist/packs/` with `npm run pack:ui`, `npm run pack:react`, 
 
 ![Visual language composer](docs/screenshots/composer.png)
 
-Copy `skills/ai-design-system` into your agent's skill directory and invoke `$ai-design-system`, or connect the zero-dependency native stdio **MCP Server** (`npm run ui:mcp` / `node scripts/mcp-server.mjs` — 9 tools, 3 resources and 2 prompts for Antigravity, Claude Code, Codex and Cursor; see [MCP Guide](docs/mcp.md)). It separates layout, visual language, palette, typography and motion, queries real APIs and live `--ui-*` tokens, and proactively optimizes consumer stylesheets and templates (`ui optimize [--fix]`):
+Copy `skills/ai-design-system` into your agent's skill directory and invoke `$ai-design-system`, or connect the zero-dependency native stdio **MCP Server** (`npm run ui:mcp` / `node scripts/mcp-server.mjs` — 9 tools, 3 resources and 2 prompts for Grok Build, Claude Code, Codex, Gemini CLI, Antigravity and Cursor; see [MCP Guide](docs/mcp.md)). It separates layout, visual language, palette, typography and motion, queries real APIs and live `--ui-*` tokens, and proactively optimizes consumer stylesheets and templates (`ui optimize [--fix]`):
 
 ```sh
 npm run ui:mcp
