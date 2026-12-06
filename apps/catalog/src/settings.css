@@ -109,7 +109,7 @@
   margin-top: 6px;
 }
 .case-reading-sample small {
-  font: 10px var(--ui-font-body);
+  font: 10px var(--ui-font-body, system-ui);
   color: var(--ui-muted);
 }
 .case-reading-sample p {
