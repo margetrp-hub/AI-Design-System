@@ -553,18 +553,21 @@ export interface UiSurfaceProps extends ComponentPropsWithoutRef<"div"> {
   lensDepth?: number;
   lensBend?: number;
   lensDispersion?: number;
+  lensZoom?: number;
 }
 
 interface ReactLiquidLensProps {
   depth?: number;
   bend?: number;
   dispersion?: number;
+  zoom?: number;
 }
 
 function ReactLiquidLens({
   depth = 0.45,
   bend = 0.9,
   dispersion = 1,
+  zoom = 1,
 }: ReactLiquidLensProps) {
   const themeCtx = useContext(ThemeContext);
   const elementRef = useRef<HTMLSpanElement | null>(null);
@@ -575,11 +578,13 @@ function ReactLiquidLens({
     maps: LiquidLensMaps | null;
     width: number;
     height: number;
+    version: number;
   }>({
     enabled: false,
     maps: null,
     width: 1,
     height: 1,
+    version: 0,
   });
 
   useEffect(() => {
@@ -597,6 +602,7 @@ function ReactLiquidLens({
     let lastDark = false;
     let lastDepth = -1;
     let lastBend = -1;
+    let lastZoom = -1;
     const measure = () => {
       rafId = 0;
       const box = el.getBoundingClientRect();
@@ -611,7 +617,8 @@ function ReactLiquidLens({
         rh === lastH &&
         dark === lastDark &&
         depth === lastDepth &&
-        bend === lastBend
+        bend === lastBend &&
+        zoom === lastZoom
       ) {
         return;
       }
@@ -620,6 +627,7 @@ function ReactLiquidLens({
       lastDark = dark;
       lastDepth = depth;
       lastBend = bend;
+      lastZoom = zoom;
       const radius = parseFloat(getComputedStyle(el).borderTopLeftRadius) || 0;
       const maps = buildLiquidLensMaps({
         width: box.width,
@@ -628,8 +636,15 @@ function ReactLiquidLens({
         dark,
         depth,
         bend,
+        zoom,
       });
-      setLens({ enabled: true, maps, width: box.width, height: box.height });
+      setLens((prev) => ({
+        enabled: true,
+        maps,
+        width: box.width,
+        height: box.height,
+        version: prev.version + 1,
+      }));
     };
     const observer = new ResizeObserver(() => {
       cancelAnimationFrame(rafId);
@@ -641,14 +656,23 @@ function ReactLiquidLens({
       observer.disconnect();
       cancelAnimationFrame(rafId);
     };
-  }, [themeCtx?.mode, themeCtx?.design, depth, bend]);
+  }, [themeCtx?.mode, themeCtx?.design, depth, bend, zoom]);
+
+  useEffect(() => {
+    if (!lens.enabled || !lens.maps) return;
+    const rafId = requestAnimationFrame(() => {
+      setLens((prev) => (prev.maps ? { ...prev, version: prev.version + 1 } : prev));
+    });
+    return () => cancelAnimationFrame(rafId);
+  }, [dispersion]);
 
   const hasMap = lens.enabled && Boolean(lens.maps);
+  const filterId = `${id}-${lens.version}`;
   const reach = lens.maps?.reach ?? 0;
-  const spread = 0.05 * Math.max(0, Math.min(3, dispersion));
-  const rScale = (reach * (1 + spread * 2)).toFixed(2);
-  const gScale = (reach * (1 + spread)).toFixed(2);
-  const bScale = reach.toFixed(2);
+  const spread = 0.18 * Math.max(0, Math.min(3, dispersion));
+  const rScale = (reach * (1 + spread)).toFixed(2);
+  const gScale = reach.toFixed(2);
+  const bScale = (reach * Math.max(0, 1 - spread)).toFixed(2);
   return (
     <span
       ref={elementRef}
@@ -659,7 +683,7 @@ function ReactLiquidLens({
       style={
         hasMap && lens.maps
           ? ({
-              "--ui-refraction": `url(#${id})`,
+              "--ui-refraction": `url(#${filterId})`,
               "--ui-lens-rim": `url("${lens.maps.rimUrl}")`,
             } as CSSProperties)
           : undefined
@@ -674,7 +698,7 @@ function ReactLiquidLens({
         >
           <defs>
             <filter
-              id={id}
+              id={filterId}
               filterUnits="userSpaceOnUse"
               primitiveUnits="userSpaceOnUse"
               x="0"
@@ -812,6 +836,7 @@ export const UiSurface = forwardRef<HTMLDivElement, UiSurfaceProps>(
       lensDepth,
       lensBend,
       lensDispersion,
+      lensZoom,
       className,
       children,
       onPointerMove,
@@ -913,6 +938,7 @@ export const UiSurface = forwardRef<HTMLDivElement, UiSurfaceProps>(
               depth={lensDepth}
               bend={lensBend}
               dispersion={lensDispersion}
+              zoom={lensZoom}
             />
             <div className="ui-surface-content">{children}</div>
           </>

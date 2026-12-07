@@ -1972,13 +1972,14 @@ export function buildLiquidLensMaps(options = {}) {
   const maxDim = clamp(Number(options.maxResolution), 64, 1024, 512);
   const bend = clamp(Number(options.bend), 0.05, 1.5, 0.9);
   const depth = clamp(Number(options.depth), 0.1, 1, 0.45);
+  const zoom = clamp(Number(options.zoom), 1, 1.5, 1);
   const dark = Boolean(options.dark);
   const ratio = Math.min(targetDensity, maxDim / width, maxDim / height);
   const w = Math.max(2, Math.round(width * ratio));
   const h = Math.max(2, Math.round(height * ratio));
   const radiusRaw = clamp(Number(options.radius), 0, Math.min(width, height) / 2, 0);
   const radius = radiusRaw * ratio;
-  const cacheKey = `${w}x${h}r${Math.round(radius * 2)}b${Math.round(bend * 100)}dp${Math.round(depth * 100)}d${dark ? 1 : 0}`;
+  const cacheKey = `${w}x${h}r${Math.round(radius * 2)}b${Math.round(bend * 100)}dp${Math.round(depth * 100)}z${Math.round(zoom * 100)}d${dark ? 1 : 0}`;
 
   if (LIQUID_LENS_MAPS_CACHE.has(cacheKey)) {
     const hit = LIQUID_LENS_MAPS_CACHE.get(cacheKey);
@@ -1999,8 +2000,13 @@ export function buildLiquidLensMaps(options = {}) {
   const ctx = canvas.getContext?.("2d");
   if (!ctx) return null;
 
-  const depthPx = Math.max(4, Math.min(Math.min(width, height) * (0.1 + depth * 0.4), 40));
-  const reach = Math.round(depthPx * (0.65 + bend * 0.9) * 10) / 10;
+  const depthPx = Math.max(4, Math.min(Math.min(width, height) * (0.1 + depth * 0.44), 48));
+  const baseReach = Math.round(depthPx * (0.65 + bend * 0.9) * 10) / 10;
+  const zoomAmount = Math.max(0, zoom - 1);
+  const zoomReach = zoomAmount > 0.001 ? Math.min(Math.max(width, height) * 0.28 * zoomAmount + baseReach * 0.35, 72) : 0;
+  const reach = Math.round(Math.max(baseReach, zoomReach) * 10) / 10;
+  const bevelScale = reach > 0 ? baseReach / reach : 1;
+  const profileBend = clamp(bend / 1.5, 0.05, 1, 0.6);
   const rim = Math.max(2, depthPx * ratio);
   const rimWidth = 1.25 * ratio;
   const edgeWidth = 0.5 * ratio;
@@ -2019,9 +2025,15 @@ export function buildLiquidLensMaps(options = {}) {
       let dx = 0;
       let dy = 0;
       if (distance <= 0 && distance > -rim) {
-        const strength = computeLiquidBevelProfile(-distance / rim, clamp(bend, 0, 1, 0.9));
-        dx = nx * strength;
-        dy = ny * strength;
+        const strength = computeLiquidBevelProfile(-distance / rim, profileBend);
+        dx = nx * strength * bevelScale;
+        dy = ny * strength * bevelScale;
+      }
+      if (zoomAmount > 0.001 && distance < 0) {
+        const interiorFade = clamp(-distance / Math.max(2, rim * 0.55), 0, 1, 0);
+        const pull = clamp(zoomAmount * 1.85, 0, 1, 0) * interiorFade * 0.9;
+        dx = clamp(dx + (px / Math.max(1, w * 0.5)) * pull, -1, 1, 0);
+        dy = clamp(dy + (py / Math.max(1, h * 0.5)) * pull, -1, 1, 0);
       }
 
       const idx = (y * w + x) * 4;

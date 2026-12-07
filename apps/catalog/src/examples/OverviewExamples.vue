@@ -33,7 +33,9 @@ import {
   saveDemoSettings,
 } from "./demo-state";
 
-const emit = defineEmits<{ navigate: [view: string] }>();
+const emit = defineEmits<{
+  navigate: [target: string | { view: string; component?: string }];
+}>();
 const toast = useToast();
 const selection = ref("team");
 const segment = ref("month");

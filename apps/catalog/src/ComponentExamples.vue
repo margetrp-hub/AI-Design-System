@@ -16,16 +16,49 @@ import {
   applyDemoDraft,
 } from "./examples/demo-state";
 
-const props = defineProps<{ view: string }>();
-const emit = defineEmits<{ navigate: [view: string] }>();
+const props = defineProps<{
+  view: string;
+  focusTarget?: { component: string; seq: number } | null;
+}>();
+const emit = defineEmits<{
+  navigate: [target: string | { view: string; component?: string }];
+}>();
 const formsTab = ref<"all" | "inputs" | "choices" | "advanced">("all");
 const dataTab = ref<"all" | "table" | "focus">("all");
+const blocksTab = ref<"settings" | "header" | "cta" | "bento" | "all">("settings");
+
+function syncSubtabForComponent(name?: string) {
+  if (!name) return;
+  if (name === "UiPageHeader") blocksTab.value = "header";
+  else if (name === "UiSettingsSection") blocksTab.value = "settings";
+  else if (name === "UiCtaBand" || name === "UiSiteFooter") blocksTab.value = "cta";
+  else if (name === "UiBentoGrid") blocksTab.value = "bento";
+  else blocksTab.value = "all";
+
+  if (name === "UiFocusCards" || name === "UiFeatureCompareTable") dataTab.value = "focus";
+  else dataTab.value = "all";
+
+  formsTab.value = "all";
+}
+
 watch(
   () => props.view,
   () => {
+    if (props.focusTarget?.component) {
+      syncSubtabForComponent(props.focusTarget.component);
+      return;
+    }
     formsTab.value = "all";
     dataTab.value = "all";
+    blocksTab.value = "settings";
   },
+);
+watch(
+  () => props.focusTarget,
+  (next) => {
+    if (next?.component) syncSubtabForComponent(next.component);
+  },
+  { immediate: true },
 );
 
 const OverviewExamples = defineAsyncComponent(
@@ -73,6 +106,7 @@ const AdditionalExamples = defineAsyncComponent(
     <DataExamples v-else-if="view === 'data'" v-model:tab="dataTab" />
     <BlocksExamples
       v-else-if="view === 'blocks'"
+      v-model:tab="blocksTab"
       @navigate="emit('navigate', $event)"
     />
     <WorkbenchExamples v-else-if="view === 'workbench'" />

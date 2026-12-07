@@ -435,6 +435,7 @@ export interface LiquidLensOptions {
   radius?: number;
   depth?: number;
   bend?: number;
+  zoom?: number;
   maxResolution?: number;
   density?: number;
   dark?: boolean;

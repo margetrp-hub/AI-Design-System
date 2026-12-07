@@ -4,7 +4,7 @@ import { attachLiquidPress } from '@ai-design-system/effects'
 import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
 import { useUiTheme } from '../core/theme'
 import UiLens from '../motion/UiLens.vue'
-const props=defineProps<{decoration?:Decoration;material?:Material;glassVariant?:'clear'|'regular';interactive?:boolean;lensDepth?:number;lensBend?:number;lensDispersion?:number}>()
+const props=defineProps<{decoration?:Decoration;material?:Material;glassVariant?:'clear'|'regular';interactive?:boolean;lensDepth?:number;lensBend?:number;lensDispersion?:number;lensZoom?:number}>()
 const theme=useUiTheme()
 const activeMaterial=computed(()=>props.material??theme?.value.material??'solid')
 const activeDecoration=computed(()=>props.decoration??theme?.value.decoration??'none')
@@ -54,4 +54,4 @@ watch(
 onMounted(()=>applyLight('35%','0%'))
 onUnmounted(()=>{cleanupPress?.();cleanupPress=undefined;if(lightRaf){cancelAnimationFrame(lightRaf);lightRaf=0}})
 </script>
-<template><div ref="root" class="ui-surface" :data-decoration="activeDecoration" :data-material="activeMaterial" :data-ui-glass="activeGlass" :data-interactive="interactive ? 'true' : undefined" @pointermove="move" @pointerleave="resetLight"><UiLens v-if="activeMaterial==='liquid'" :depth="lensDepth" :bend="lensBend" :dispersion="lensDispersion"/><div class="ui-surface-content"><slot /></div></div></template>
+<template><div ref="root" class="ui-surface" :data-decoration="activeDecoration" :data-material="activeMaterial" :data-ui-glass="activeGlass" :data-interactive="interactive ? 'true' : undefined" @pointermove="move" @pointerleave="resetLight"><UiLens v-if="activeMaterial==='liquid'" :depth="lensDepth" :bend="lensBend" :dispersion="lensDispersion" :zoom="lensZoom"/><div class="ui-surface-content"><slot /></div></div></template>

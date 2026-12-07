@@ -27,7 +27,7 @@ const DESIGN_SHORT_LABELS: Record<DesignStyle, string> = {
 };
 </script>
 <template>
-  <article class="demo-card">
+  <article class="demo-card" :data-demo-names="names">
     <header class="demo-card-heading">
       <div>
         <h2>{{ title }}</h2>

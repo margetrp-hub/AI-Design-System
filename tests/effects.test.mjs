@@ -717,10 +717,14 @@ test("analytic spring three damping regimes, convex lens refraction LRU cache, a
 
   const maps1 = buildLiquidLensMaps({ width: 320, height: 46, radius: 23, density: 2, createCanvas: mockCreateCanvas });
   const maps2 = buildLiquidLensMaps({ width: 320, height: 46, radius: 23, density: 2, createCanvas: mockCreateCanvas });
+  const mapsHighBend = buildLiquidLensMaps({ width: 320, height: 46, radius: 23, density: 2, bend: 1.45, createCanvas: mockCreateCanvas });
+  const mapsZoom = buildLiquidLensMaps({ width: 320, height: 46, radius: 23, density: 2, zoom: 1.32, createCanvas: mockCreateCanvas });
   assert.ok(maps1 && typeof maps1.acrossUrl === "string" && typeof maps1.downUrl === "string" && typeof maps1.rimUrl === "string");
   assert.ok(maps1.reach > 12 && maps1.reach <= 24, `expected pill reach in (12, 24], got ${maps1.reach}`);
   assert.equal(maps2, maps1);
-  assert.equal(canvasCreates, 2);
+  assert.ok(mapsHighBend && mapsHighBend.reach > maps1.reach, "bend > 1.0 should keep increasing reach");
+  assert.ok(mapsZoom && mapsZoom.reach > maps1.reach, "zoom > 1.0 should increase reach and bypass base cache key");
+  assert.equal(canvasCreates, 4);
   assert.equal(buildLiquidLensMaps({ width: 0, height: 46, createCanvas: mockCreateCanvas }), null);
 
   // 3. attachLiquidPress pointer/touch scaling and zero-leak cleanup

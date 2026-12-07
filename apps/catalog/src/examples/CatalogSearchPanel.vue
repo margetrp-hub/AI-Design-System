@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onMounted, ref } from "vue";
+import { computed, defineAsyncComponent, onMounted, ref, watch } from "vue";
 import {
   UiPanel,
   UiBadge,
@@ -12,6 +12,11 @@ import {
   UiTabs,
 } from "@ai-design-system/ui";
 import { catalogCounts } from "../catalog-meta";
+import { resolveComponentRoute } from "./component-routes";
+
+const CatalogComponentPreview = defineAsyncComponent(
+  () => import("./CatalogComponentPreview.vue"),
+);
 
 export interface CatalogIndexItem {
   id: string;
@@ -60,7 +65,9 @@ const domainLabels: Record<string, string> = {
   "media-inbox": "媒体收件箱",
 };
 
-const emit = defineEmits<{ navigate: [view: string] }>();
+const emit = defineEmits<{
+  navigate: [target: string | { view: string; component?: string }];
+}>();
 
 const items = ref<CatalogIndexItem[]>([]);
 const loading = ref(true);
@@ -141,10 +148,21 @@ const visibleItems = computed(() =>
 const selectedItem = computed(
   () =>
     filtered.value.find((i) => i.id === selectedId.value) ??
-    items.value.find((i) => i.id === selectedId.value) ??
     filtered.value[0] ??
     null,
 );
+
+watch(filtered, (list) => {
+  if (!list.length) return;
+  if (!list.some((i) => i.id === selectedId.value)) {
+    selectedId.value = list[0].id;
+  }
+});
+
+function openComponentDemo(item: CatalogIndexItem) {
+  const { view } = resolveComponentRoute(item.name, item.domain, item.layer);
+  emit("navigate", { view, component: item.name });
+}
 
 const importSnippet = computed(() => {
   const item = selectedItem.value;
@@ -341,6 +359,10 @@ function resetFilters() {
               </UiBadge>
             </div>
             <p class="muted small">{{ selectedItem.purpose }}</p>
+            <CatalogComponentPreview
+              :item="selectedItem"
+              @open-demo="openComponentDemo(selectedItem)"
+            />
             <div class="catalog-inspector-block">
               <span class="small muted">推荐分层导入</span>
               <pre class="code-block"><code>{{ importSnippet }}</code></pre>

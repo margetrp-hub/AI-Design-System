@@ -1008,6 +1008,66 @@
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
+.catalog-preview-stage {
+  display: grid;
+  gap: 10px;
+  padding: 12px;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-radius);
+  background: var(--ui-soft);
+  min-width: 0;
+  overflow: hidden;
+}
+.catalog-preview-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.catalog-preview-body {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+}
+.catalog-preview-stack {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+}
+.catalog-preview-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.catalog-preview-header-stage {
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-radius);
+  overflow: hidden;
+  background: var(--ui-surface);
+}
+.catalog-surface-preview-bg {
+  padding: 14px;
+  border-radius: var(--ui-radius);
+  background:
+    radial-gradient(circle at 20% 25%, rgba(56, 189, 248, 0.35), transparent 60%),
+    radial-gradient(circle at 82% 75%, rgba(244, 63, 94, 0.28), transparent 58%),
+    var(--ui-canvas);
+}
+.catalog-preview-parity-note {
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.45;
+  color: var(--ui-muted);
+}
+.demo-card-flash {
+  outline: 2px solid var(--ui-accent);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 6px color-mix(in srgb, var(--ui-accent) 18%, transparent);
+  transition: box-shadow 260ms ease, outline-color 260ms ease;
+}
 .catalog-prop-tags {
   display: flex;
   flex-wrap: wrap;

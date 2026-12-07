@@ -355,7 +355,68 @@ async function switchViewFast(next: string) {
 const readHash = () => {
   void switchViewFast(initialView());
 };
+let pendingScrollFocus: string | null = null;
+let focusFlashTimer = 0;
+let focusSeq = 0;
+const focusedDemoTarget = ref<{ component: string; seq: number } | null>(null);
+
+function focusComponentCard(name: string) {
+  let attempts = 0;
+  const tryScroll = () => {
+    const cards = Array.from(
+      document.querySelectorAll<HTMLElement>(".demo-card[data-demo-names]"),
+    );
+    const target = cards.find((card) => {
+      const list = (card.getAttribute("data-demo-names") || "")
+        .split(/[·,\s]+/)
+        .filter(Boolean);
+      return list.includes(name);
+    });
+    if (target) {
+      const reduced = window.matchMedia?.(
+        "(prefers-reduced-motion: reduce)",
+      ).matches;
+      target.scrollIntoView({
+        behavior: reduced ? "auto" : "smooth",
+        block: "center",
+      });
+      target.classList.remove("demo-card-flash");
+      void target.offsetWidth;
+      target.classList.add("demo-card-flash");
+      if (focusFlashTimer) clearTimeout(focusFlashTimer);
+      focusFlashTimer = window.setTimeout(() => {
+        target.classList.remove("demo-card-flash");
+      }, 1700);
+      return;
+    }
+    if (attempts++ < 15) {
+      window.setTimeout(tryScroll, 80);
+    }
+  };
+  void nextTick(tryScroll);
+}
+
+function handleNavigate(target: string | { view: string; component?: string }) {
+  if (typeof target === "string") {
+    focusedDemoTarget.value = null;
+    void switchViewFast(target);
+    return;
+  }
+  pendingScrollFocus = target.component ?? null;
+  focusedDemoTarget.value = target.component
+    ? { component: target.component, seq: ++focusSeq }
+    : null;
+  if (target.view === view.value) {
+    if (target.component) focusComponentCard(target.component);
+    pendingScrollFocus = null;
+  } else {
+    void switchViewFast(target.view);
+    if (target.component) focusComponentCard(target.component);
+  }
+}
+
 function navigateView(next: string) {
+  focusedDemoTarget.value = null;
   void switchViewFast(next);
 }
 onMounted(() => window.addEventListener("hashchange", readHash));
@@ -501,7 +562,10 @@ watch(view, () => {
   navigationOpen.value = false;
   apiDrawerOpen.value = false;
   themesTab.value = "semantic";
-  window.scrollTo({ top: 0 });
+  if (!pendingScrollFocus) {
+    window.scrollTo({ top: 0 });
+  }
+  pendingScrollFocus = null;
 });
 </script>
 <template>
@@ -857,7 +921,12 @@ watch(view, () => {
           <InstallGuide v-else-if="view === 'install'" />
           <MotionExamples v-else-if="view === 'motion'" />
           <CraftPrimitivesExamples v-else-if="view === 'craft'" />
-          <ComponentExamples v-else :view="view" @navigate="view = $event" />
+          <ComponentExamples
+            v-else
+            :view="view"
+            :focus-target="focusedDemoTarget"
+            @navigate="handleNavigate"
+          />
         </UiTheme>
         <div v-if="view === 'overview'" class="category-grid">
           <button

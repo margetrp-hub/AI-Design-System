@@ -19,7 +19,9 @@ import DemoCard from "../DemoCard.vue";
 import SettingsExamples from "../SettingsExamples.vue";
 
 const emit = defineEmits<{ navigate: [view: string] }>();
-const tab = ref<"settings" | "header" | "cta" | "bento" | "all">("settings");
+const tab = defineModel<"settings" | "header" | "cta" | "bento" | "all">("tab", {
+  default: "settings",
+});
 
 const headerFrosted = ref(true);
 const headerCollapsible = ref(true);

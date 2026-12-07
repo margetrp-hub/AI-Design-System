@@ -25,26 +25,26 @@ const wallpapers = [
 
 const offset = ref([36])
 const tab = ref<TabName>('概览')
-const wallpaper = ref<(typeof wallpapers)[number]['id']>('ventura')
+const wallpaper = ref<(typeof wallpapers)[number]['id']>('optics')
 const puckOffset = ref({ x: -64, y: -4 })
 const sysReducedTransparency = ref(false)
 const localRespectReduce = ref(false)
 const quickSwitch = ref(true)
 
 const lensSize = ref([100])
-const lensDepth = ref([43])
-const lensBend = ref([90])
-const lensDispersion = ref([120])
-const lensZoom = ref([108])
-const lensFrost = ref([8])
+const lensDepth = ref([48])
+const lensBend = ref([95])
+const lensDispersion = ref([140])
+const lensZoom = ref([112])
+const lensFrost = ref([1])
 
 function resetOptics() {
   lensSize.value = [100]
-  lensDepth.value = [43]
-  lensBend.value = [90]
-  lensDispersion.value = [120]
-  lensZoom.value = [108]
-  lensFrost.value = [8]
+  lensDepth.value = [48]
+  lensBend.value = [95]
+  lensDispersion.value = [140]
+  lensZoom.value = [112]
+  lensFrost.value = [1]
 }
 
 const respectReduceModel = computed({
@@ -244,8 +244,9 @@ const thumbScale = computed(() => {
   const w = Math.max(1, thumbRect.value.w)
   const h = Math.max(1, thumbRect.value.h)
   const sizeRatio = lensSize.value[0] / 100
-  const sx = 1 + ((10 * sizeRatio) / w) * lift
-  const sy = 1 + ((9 * sizeRatio) / h) * lift
+  const baseRatio = 1 + (sizeRatio - 1) * 0.28
+  const sx = baseRatio + ((10 * sizeRatio) / w) * lift
+  const sy = baseRatio + ((9 * sizeRatio) / h) * lift
   return { sx, sy }
 })
 
@@ -270,7 +271,8 @@ const rowSyncStyle = computed(() => {
   const h = thumbRect.value.h
   const lift = thumbRect.value.lift
   const zoomRatio = lensZoom.value[0] / 100
-  const z = isThumbAway.value ? 1 : 1 + (zoomRatio - 1) * lift
+  const baseZoom = 1 + (zoomRatio - 1) * 0.72
+  const z = isThumbAway.value ? baseZoom : baseZoom + (zoomRatio - baseZoom) * Math.max(lift, 0.2)
   const cx = thumbRect.value.x + w / 2
   const cy = h / 2
   return {
@@ -394,7 +396,7 @@ function onPuckUp() {
       :style="{
         '--glass-position': offset[0] + '%',
         '--glass-study-frost': lensFrost[0] + 'px',
-        '--glass-study-toolbar-frost': Math.max(12, lensFrost[0] + 10) + 'px',
+        '--glass-study-toolbar-frost': Math.max(0, lensFrost[0]) + 'px',
       }"
     >
       <div class="glass-study-art" aria-hidden="true">
@@ -410,6 +412,7 @@ function onPuckUp() {
         :lens-depth="lensDepth[0] / 100"
         :lens-bend="lensBend[0] / 100"
         :lens-dispersion="lensDispersion[0] / 100"
+        :lens-zoom="lensZoom[0] / 100"
         class="glass-study-toolbar"
       >
         <div
@@ -470,6 +473,7 @@ function onPuckUp() {
           :lens-depth="lensDepth[0] / 100"
           :lens-bend="lensBend[0] / 100"
           :lens-dispersion="lensDispersion[0] / 100"
+          :lens-zoom="lensZoom[0] / 100"
           class="glass-study-puck"
         >
           <span class="glass-puck-dot" aria-hidden="true" />
@@ -484,6 +488,7 @@ function onPuckUp() {
           :lens-depth="lensDepth[0] / 100"
           :lens-bend="lensBend[0] / 100"
           :lens-dispersion="lensDispersion[0] / 100"
+          :lens-zoom="lensZoom[0] / 100"
           class="glass-study-widgets"
         >
           <UiSwitch v-model="quickSwitch" label="液态开关" />
@@ -496,6 +501,7 @@ function onPuckUp() {
           :lens-depth="lensDepth[0] / 100"
           :lens-bend="lensBend[0] / 100"
           :lens-dispersion="lensDispersion[0] / 100"
+          :lens-zoom="lensZoom[0] / 100"
           class="glass-study-caption"
         >
           <span>正在浏览</span>
@@ -517,7 +523,7 @@ function onPuckUp() {
             <span>尺寸 <em>Size</em></span>
             <output>{{ lensSize[0] }}%</output>
           </div>
-          <UiSlider v-model="lensSize" :min="80" :max="135" :step="1" label="尺寸 Size" unit="%" />
+          <UiSlider v-model="lensSize" :min="75" :max="140" :step="1" label="尺寸 Size" unit="%" />
         </div>
         <div class="glass-tuner-item">
           <div class="glass-tuner-meta">
@@ -545,7 +551,7 @@ function onPuckUp() {
             <span>放大 <em>Zoom</em></span>
             <output>{{ (lensZoom[0] / 100).toFixed(2) }}x</output>
           </div>
-          <UiSlider v-model="lensZoom" :min="100" :max="124" :step="1" label="放大 Zoom" />
+          <UiSlider v-model="lensZoom" :min="100" :max="136" :step="1" label="放大 Zoom" />
         </div>
         <div class="glass-tuner-item">
           <div class="glass-tuner-meta">
@@ -665,8 +671,8 @@ function onPuckUp() {
   border-radius: inherit;
 }
 .glass-study-scene .glass-study-toolbar.ui-surface[data-ui-glass] {
-  --ui-glass-fill: rgba(238, 240, 246, 0.66);
-  --ui-glass-blur: var(--glass-study-toolbar-frost, 18px);
+  --ui-glass-fill: rgba(238, 240, 246, 0.44);
+  --ui-glass-blur: var(--glass-study-toolbar-frost, 3px);
   --ui-glass-saturation: 1.45;
   --ui-glass-brightness: 1.0;
 }
@@ -753,8 +759,8 @@ function onPuckUp() {
     rgba(255, 255, 255, 0.72) 56%,
     rgba(255, 255, 255, 0.82) 100%
   );
-  backdrop-filter: blur(10px) saturate(1.75) brightness(1.04);
-  -webkit-backdrop-filter: blur(10px) saturate(1.75) brightness(1.04);
+  backdrop-filter: blur(var(--glass-study-frost, 3px)) saturate(1.85) brightness(1.04);
+  -webkit-backdrop-filter: blur(var(--glass-study-frost, 3px)) saturate(1.85) brightness(1.04);
   box-shadow:
     inset 0 1.5px 0 rgba(255, 255, 255, 0.98),
     inset 0 -1px 0 rgba(255, 255, 255, 0.45),
@@ -791,8 +797,8 @@ function onPuckUp() {
     rgba(255, 255, 255, 0.36) 54%,
     rgba(255, 255, 255, 0.50) 100%
   );
-  backdrop-filter: blur(var(--glass-study-frost, 8px)) saturate(2.1) brightness(1.06);
-  -webkit-backdrop-filter: blur(var(--glass-study-frost, 8px)) saturate(2.1) brightness(1.06);
+  backdrop-filter: blur(var(--glass-study-frost, 3px)) saturate(2.1) brightness(1.06);
+  -webkit-backdrop-filter: blur(var(--glass-study-frost, 3px)) saturate(2.1) brightness(1.06);
   box-shadow:
     inset 0 1.5px 0 rgba(255, 255, 255, 1),
     inset 0 -1px 0 rgba(255, 255, 255, 0.55),
@@ -886,17 +892,17 @@ function onPuckUp() {
 
 .glass-study-scene .ui-surface {
   --ui-surface: #ffffff;
-  --ui-glass-fill: color-mix(in srgb, #ffffff var(--ui-glass-tint, 18%), transparent);
-  --ui-glass-blur: var(--glass-study-frost, 8px);
+  --ui-glass-fill: color-mix(in srgb, #ffffff var(--ui-glass-tint, 16%), transparent);
+  --ui-glass-blur: var(--glass-study-frost, 3px);
 }
 .ui-theme[data-ui-mode="dark"] .glass-study-scene .ui-surface {
   color: #f8fafc;
-  --ui-glass-fill: color-mix(in srgb, #1c1c1e var(--ui-glass-tint, 48%), transparent);
-  --ui-glass-blur: var(--glass-study-frost, 8px);
+  --ui-glass-fill: color-mix(in srgb, #181a20 var(--ui-glass-tint, 22%), transparent);
+  --ui-glass-blur: var(--glass-study-frost, 3px);
 }
 .ui-theme[data-ui-mode="dark"] .glass-study-scene .glass-study-toolbar.ui-surface[data-ui-glass] {
-  --ui-glass-fill: rgba(24, 25, 30, 0.78);
-  --ui-glass-blur: var(--glass-study-toolbar-frost, 18px);
+  --ui-glass-fill: rgba(24, 26, 32, 0.48);
+  --ui-glass-blur: var(--glass-study-toolbar-frost, 3px);
   --ui-glass-saturation: 1.35;
   --ui-glass-brightness: 1.0;
 }
@@ -923,8 +929,8 @@ function onPuckUp() {
     rgba(255, 255, 255, 0.13) 56%,
     rgba(255, 255, 255, 0.19) 100%
   );
-  backdrop-filter: blur(10px) saturate(1.7) brightness(1.1);
-  -webkit-backdrop-filter: blur(10px) saturate(1.7) brightness(1.1);
+  backdrop-filter: blur(var(--glass-study-frost, 3px)) saturate(1.75) brightness(1.08);
+  -webkit-backdrop-filter: blur(var(--glass-study-frost, 3px)) saturate(1.75) brightness(1.08);
   box-shadow:
     inset 0 1.25px 0 rgba(255, 255, 255, 0.54),
     inset 0 -0.75px 0 rgba(255, 255, 255, 0.16),
@@ -947,8 +953,8 @@ function onPuckUp() {
     rgba(255, 255, 255, 0.08) 54%,
     rgba(255, 255, 255, 0.14) 100%
   );
-  backdrop-filter: blur(var(--glass-study-frost, 8px)) saturate(2) brightness(1.12);
-  -webkit-backdrop-filter: blur(var(--glass-study-frost, 8px)) saturate(2) brightness(1.12);
+  backdrop-filter: blur(var(--glass-study-frost, 3px)) saturate(2) brightness(1.12);
+  -webkit-backdrop-filter: blur(var(--glass-study-frost, 3px)) saturate(2) brightness(1.12);
   box-shadow:
     inset 0 1.5px 0 rgba(255, 255, 255, 0.72),
     inset 0 -0.75px 0 rgba(255, 255, 255, 0.22),
