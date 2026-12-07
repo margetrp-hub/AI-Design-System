@@ -452,3 +452,80 @@ export interface LiquidLensMaps {
 export function computeLiquidBevelProfile(depth: number, bend?: number): number;
 export function buildLiquidLensDataUrl(options: LiquidLensOptions): string;
 export function buildLiquidLensMaps(options: LiquidLensOptions): LiquidLensMaps | null;
+
+export type QrEccLevel = "L" | "M" | "Q" | "H";
+
+export interface QrMatrixOptions {
+  ecc?: QrEccLevel;
+}
+
+export interface QrMatrixResult {
+  size: number;
+  version: number;
+  ecc: QrEccLevel;
+  modules: Uint8Array;
+}
+
+export function encodeQrMatrix(text: string, options?: QrMatrixOptions): QrMatrixResult;
+
+export interface MagneticOffsetOptions {
+  strength?: number;
+  radius?: number;
+  maxTilt?: number;
+}
+
+export interface MagneticOffsetResult {
+  x: number;
+  y: number;
+  rx: number;
+  ry: number;
+  active: boolean;
+}
+
+export function computeMagneticOffset(
+  pointerX: number,
+  pointerY: number,
+  rect: { left: number; top: number; width: number; height: number } | null | undefined,
+  options?: MagneticOffsetOptions,
+): MagneticOffsetResult;
+
+export interface SlideProgressResult {
+  progress: number;
+  confirmed: boolean;
+}
+
+export function resolveSlideProgress(
+  deltaX: number,
+  maxTrackPx: number,
+  threshold?: number,
+): SlideProgressResult;
+
+export interface SparkSeriesPoint {
+  x: number;
+  y: number;
+  value: number;
+  index: number;
+}
+
+export interface SparkSeriesResult {
+  linePath: string;
+  areaPath: string;
+  points: SparkSeriesPoint[];
+  min: number;
+  max: number;
+}
+
+export function sampleSparkSeries(
+  values: ReadonlyArray<number>,
+  width?: number,
+  height?: number,
+  pad?: number,
+): SparkSeriesResult;
+
+export function describeArcPath(
+  cx: number,
+  cy: number,
+  radius: number,
+  startDeg: number,
+  endDeg: number,
+): string;

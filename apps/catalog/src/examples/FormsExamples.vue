@@ -14,6 +14,11 @@ import {
   UiCheckbox,
   UiRadioGroup,
   UiTabs,
+  UiLiquidActionButton,
+  UiSlideToConfirm,
+  UiActionFeedbackButton,
+  UiBookmarkToggle,
+  type ActionFeedbackState,
   useToast,
 } from "@ai-design-system/ui";
 import { Plus } from "@lucide/vue";
@@ -42,6 +47,46 @@ const compactActions = ref(false);
 const actionFeedback = ref("");
 const agreed = ref<boolean | "indeterminate">(true);
 const duration = ref<number | undefined>(1.5);
+const slideConfirmed = ref(false);
+const bookmarked = ref(false);
+const liked = ref(true);
+const downloadState = ref<ActionFeedbackState>("idle");
+const downloadPct = ref(0);
+const sendState = ref<ActionFeedbackState>("idle");
+let dlTimer: ReturnType<typeof setInterval> | null = null;
+
+function startDownload(shouldFail = false) {
+  if (dlTimer) clearInterval(dlTimer);
+  downloadState.value = "progress";
+  downloadPct.value = 18;
+  dlTimer = setInterval(() => {
+    downloadPct.value += 28;
+    if (shouldFail && downloadPct.value >= 60) {
+      clearInterval(dlTimer!);
+      dlTimer = null;
+      downloadState.value = "error";
+    } else if (downloadPct.value >= 100) {
+      clearInterval(dlTimer!);
+      dlTimer = null;
+      downloadPct.value = 100;
+      downloadState.value = "success";
+    }
+  }, 240);
+}
+
+function cancelDownload() {
+  if (dlTimer) clearInterval(dlTimer);
+  dlTimer = null;
+  downloadState.value = "idle";
+  downloadPct.value = 0;
+}
+
+function triggerSend() {
+  sendState.value = "pending";
+  setTimeout(() => {
+    sendState.value = "success";
+  }, 320);
+}
 
 const buttonTranslations: Record<string, { cancel: string; action: string }> = {
   zh: { cancel: "取消", action: "下载全部文件" },
@@ -71,7 +116,7 @@ const plans = [{ value: "personal", label: "个人", description: "独立创作"
       label="表单分组筛选"
       variant="segment"
       :items="[
-        { value: 'all', label: '全部 (10)' },
+        { value: 'all', label: '全部 (12)' },
         { value: 'inputs', label: '输入与校验' },
         { value: 'choices', label: '选择与动作' },
         { value: 'advanced', label: '滑块与上传' },
@@ -264,6 +309,67 @@ const plans = [{ value: "personal", label: "个人", description: "独立创作"
         <span v-if="actionFeedback" class="small muted" role="status">
           {{ actionFeedback }}
         </span>
+      </div>
+    </DemoCard>
+    <DemoCard
+      v-if="tab === 'all' || tab === 'choices'"
+      class="settings-demo-card"
+      title="液态按钮与四问状态机反馈"
+      names="UiLiquidActionButton · UiActionFeedbackButton · UiBookmarkToggle"
+      :recommended-designs="['ios', 'atelier', 'brutal']"
+      :code="`<UiLiquidActionButton variant=&quot;primary&quot;>部署构建</UiLiquidActionButton>\n<UiActionFeedbackButton variant=&quot;download&quot; :state=&quot;state&quot; :progress=&quot;pct&quot; @trigger=&quot;start&quot; @retry=&quot;retry&quot; @cancel=&quot;cancel&quot; />\n<UiBookmarkToggle v-model=&quot;saved&quot; icon=&quot;bookmark&quot; :count=&quot;128&quot; />`"
+    >
+      <div class="form-stack">
+        <div class="ui-actions">
+          <UiLiquidActionButton variant="primary" @click="toast.notify({ title: '已触发液态主动作', tone: 'success' })">
+            液态主操作
+          </UiLiquidActionButton>
+          <UiLiquidActionButton variant="glass">玻璃高光态</UiLiquidActionButton>
+          <UiLiquidActionButton variant="ghost">轻量边界</UiLiquidActionButton>
+        </div>
+        <UiSeparator label="四问状态机（触发 → 进度 → 完成 / 失败重试）" />
+        <div class="ui-actions">
+          <UiActionFeedbackButton
+            variant="download"
+            :state="downloadState"
+            :progress="downloadPct"
+            @trigger="startDownload(false)"
+            @retry="startDownload(false)"
+            @cancel="cancelDownload"
+          />
+          <UiButton size="sm" variant="ghost" @click="startDownload(true)">模拟中断失败</UiButton>
+          <UiActionFeedbackButton
+            variant="send"
+            :state="sendState"
+            @trigger="triggerSend"
+            @retry="triggerSend"
+          />
+          <UiButton v-if="sendState !== 'idle'" size="sm" variant="ghost" @click="sendState = 'idle'">重置发送</UiButton>
+        </div>
+        <UiSeparator label="收藏与微粒开关" />
+        <div class="ui-actions">
+          <UiBookmarkToggle v-model="bookmarked" icon="bookmark" label="收藏组件" :count="128" />
+          <UiBookmarkToggle v-model="liked" icon="heart" label="赞同" :count="64" />
+        </div>
+      </div>
+    </DemoCard>
+    <DemoCard
+      v-if="tab === 'all' || tab === 'choices'"
+      class="settings-demo-card"
+      title="防误触滑动确认轨"
+      names="UiSlideToConfirm"
+      :recommended-designs="['ios', 'nexus', 'brutal']"
+      code='<UiSlideToConfirm v-model="confirmed" label="向右滑动确认发布生产版本" confirmed-label="已确认发布" />'
+    >
+      <div class="form-stack">
+        <UiSlideToConfirm
+          v-model="slideConfirmed"
+          label="向右滑动确认变更（支持方向键）"
+          confirmed-label="已完成二次确认"
+        />
+        <p class="muted small">
+          未滑到 86% 阈值松手自动弹性归零；已确认状态支持一键重置或 Escape 重置。当前：<code>{{ slideConfirmed ? "已确认" : "待确认" }}</code>
+        </p>
       </div>
     </DemoCard>
   </div>

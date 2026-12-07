@@ -12,9 +12,10 @@ const props = withDefaults(
     service: string;
     uptimePercent: string | number;
     status?: "up" | "degraded" | "down";
+    variant?: "flat" | "stepped";
     slices: ReadonlyArray<UptimeSlice>;
   }>(),
-  { status: "up" },
+  { status: "up", variant: "flat" },
 );
 
 const activeIndex = ref<number | null>(null);
@@ -24,7 +25,7 @@ const currentSlice = computed(() =>
 </script>
 
 <template>
-  <article class="ui-uptime-card" :aria-label="service">
+  <article class="ui-uptime-card" :data-variant="variant" :aria-label="service">
     <header class="ui-uptime-head">
       <div class="ui-actions">
         <strong>{{ service }}</strong>

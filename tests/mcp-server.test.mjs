@@ -108,7 +108,7 @@ function createMcpClient(frameMode = "ndjson") {
 
 test("package.json exposes ui:mcp script without altering version or dependencies", () => {
   const pkg = JSON.parse(readFileSync(path.join(root, "package.json"), "utf8"));
-  assert.equal(pkg.version, "1.18.0");
+  assert.equal(pkg.version, "1.19.0");
   assert.equal(pkg.scripts["ui:mcp"], "node scripts/mcp-server.mjs");
 });
 
@@ -123,7 +123,7 @@ test("MCP server handles NDJSON handshake, 9 tools, 3 resources, 2 prompts, and 
     });
     assert.equal(init.result.protocolVersion, "2024-11-05");
     assert.equal(init.result.serverInfo.name, "ohlao-craft-ui-mcp");
-    assert.equal(init.result.serverInfo.version, "1.18.0");
+    assert.equal(init.result.serverInfo.version, "1.19.0");
     assert.ok(init.result.capabilities.tools);
     assert.ok(init.result.capabilities.resources);
     assert.ok(init.result.capabilities.prompts);
@@ -163,7 +163,7 @@ test("MCP server handles NDJSON handshake, 9 tools, 3 resources, 2 prompts, and 
     const doctorRes = await client.request("tools/call", { name: "design_doctor", arguments: {} });
     assert.equal(doctorRes.result.isError, false);
     assert.equal(doctorRes.result.structuredContent.state, "ready");
-    assert.equal(doctorRes.result.structuredContent.components, 445);
+    assert.equal(doctorRes.result.structuredContent.components, 477);
 
     // Tools: design_find
     const findRes = await client.request("tools/call", {
@@ -196,7 +196,7 @@ test("MCP server handles NDJSON handshake, 9 tools, 3 resources, 2 prompts, and 
       arguments: { framework: "vue", page: "admin", design: "geist", raw: true },
     });
     assert.equal(briefRes.result.isError, false);
-    assert.match(briefRes.result.content[0].text, /# DESIGN\.md · ADMIN 设计简报（vue · geist · v1\.18\.0）/);
+    assert.match(briefRes.result.content[0].text, /# DESIGN\.md · ADMIN 设计简报（vue · geist · v1\.19\.0）/);
 
     // Tools: design_prompt
     const promptRes = await client.request("tools/call", {
@@ -240,6 +240,19 @@ test("MCP server handles NDJSON handshake, 9 tools, 3 resources, 2 prompts, and 
     assert.equal(googleTokensRes.result.isError, false);
     assert.equal(googleTokensRes.result.structuredContent.tokens.accent, "#0b57d0");
 
+    for (const [palette, design] of [
+      ["ios", "ios"],
+      ["pop", "brutal"],
+      ["nexus", "nexus"],
+    ]) {
+      const pRes = await client.request("tools/call", {
+        name: "design_tokens",
+        arguments: { skin: "console", mode: "light", palette, design },
+      });
+      assert.equal(pRes.result.isError, false);
+      assert.ok(pRes.result.structuredContent.tokens.accent);
+    }
+
     const invalidTokenRes = await client.request("tools/call", {
       name: "design_tokens",
       arguments: { skin: "unknown-skin" },
@@ -279,7 +292,7 @@ test("MCP server handles NDJSON handshake, 9 tools, 3 resources, 2 prompts, and 
     // Resources
     const manifestRes = await client.request("resources/read", { uri: "design://manifest" });
     assert.equal(manifestRes.result.contents[0].mimeType, "application/json");
-    assert.ok(JSON.parse(manifestRes.result.contents[0].text).items.length >= 445);
+    assert.ok(JSON.parse(manifestRes.result.contents[0].text).items.length >= 477);
 
     const dtcgRes = await client.request("resources/read", { uri: "design://tokens/dtcg" });
     assert.equal(dtcgRes.result.contents[0].mimeType, "application/json");

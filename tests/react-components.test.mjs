@@ -17,9 +17,9 @@ import * as ReactAi from "../packages/react/dist/ai-entry.js";
 import * as ReactEffects from "../packages/react/dist/effects-entry.js";
 import * as Effects from "../packages/effects/index.js";
 
-test("React subpath exports expose all 214 components without overlap errors", () => {
+test("React subpath exports expose all 230 components without overlap errors", () => {
   const names = Object.keys(ReactAll).filter((key) => /^Ui[A-Z]/.test(key));
-  assert.equal(names.length, 214, `Expected 214 Ui* exports, got ${names.length}: ${names.join(", ")}`);
+  assert.equal(names.length, 230, `Expected 230 Ui* exports, got ${names.length}: ${names.join(", ")}`);
   assert.ok("UiLocaleSwitcher" in ReactCore);
   assert.ok("UiCanvasToolbar" in ReactCore);
   assert.ok("UiTaskLifecycleBadge" in ReactCore);
@@ -963,4 +963,56 @@ test("React i18n theme propagation, RTL dir, and multi-voice/canvas/lifecycle SS
   assert.match(liquidHtml, /data-interactive="true"/);
   assert.match(liquidHtml, /class="ui-lens"/);
   assert.match(liquidHtml, /class="ui-surface-content"/);
+
+  const absorbedHtml = renderToStaticMarkup(
+    h(
+      ReactCore.UiTheme,
+      { theme: { skin: "console", mode: "light", density: "comfortable", design: "nexus", palette: "nexus" } },
+      h(ReactCore.UiQrCode, { value: "https://ohlao.dev/qr", caption: "Offline QR" }),
+      h(ReactCore.UiSparkAreaChart, { title: "QPS", data: [12, 24, 18, 36], unit: " req/s" }),
+      h(ReactCore.UiArcGauge, { value: 14, min: -25, max: 25, safeRange: [-10, 18], label: "Pressure", unit: " Pa" }),
+      h(ReactCore.UiHeartbeatMatrix, {
+        title: "Nodes",
+        items: [{ id: "sg", label: "SG-1", status: "ok", latencyMs: 32 }],
+      }),
+      h(ReactCore.UiDualCompare, { beforeLabel: "A", afterLabel: "B" }),
+      h(ReactCore.UiUptimeCard, {
+        service: "Edge",
+        uptimePercent: 99.9,
+        variant: "stepped",
+        slices: [{ date: "12-07", status: "up" }],
+      }),
+      h(ReactEffects.UiSlideToConfirm, { label: "Slide" }),
+      h(ReactEffects.UiLiquidActionButton, null, "Deploy"),
+      h(ReactEffects.UiDynamicIsland, { status: "progress", title: "Sync", progress: 80 }),
+      h(ReactEffects.UiPaymentSeal, { status: "sealed", amount: "99.00", referenceId: "PAY-1" }),
+      h(ReactEffects.UiMagneticField, null, h("span", null, "Magnet")),
+      h(ReactEffects.UiActionFeedbackButton, { state: "success", variant: "send" }),
+      h(ReactEffects.UiBookmarkToggle, { label: "Save", count: 10 }),
+      h(ReactEffects.UiNotificationBell, { count: 4 }),
+      h(ReactEffects.UiAnimatedChecklist, {
+        title: "Checks",
+        defaultItems: [{ id: "1", label: "Check A", done: true }],
+      }),
+      h(ReactEffects.UiPaginationDots, { total: 4, defaultActive: 1 }),
+      h(ReactEffects.UiRippleSurface, { bouncy: true }, "Touch"),
+    ),
+  );
+  assert.match(absorbedHtml, /Offline QR/);
+  assert.match(absorbedHtml, /ui-spark-area-card/);
+  assert.match(absorbedHtml, /ui-arc-gauge/);
+  assert.match(absorbedHtml, /SG-1/);
+  assert.match(absorbedHtml, /ui-dual-compare/);
+  assert.match(absorbedHtml, /data-variant="stepped"/);
+  assert.match(absorbedHtml, /ui-slide-confirm/);
+  assert.match(absorbedHtml, /ui-liquid-btn/);
+  assert.match(absorbedHtml, /ui-dynamic-island/);
+  assert.match(absorbedHtml, /PAY-1/);
+  assert.match(absorbedHtml, /ui-magnetic-field/);
+  assert.match(absorbedHtml, /ui-action-feedback/);
+  assert.match(absorbedHtml, /ui-bookmark-toggle/);
+  assert.match(absorbedHtml, /ui-notify-bell/);
+  assert.match(absorbedHtml, /ui-checklist/);
+  assert.match(absorbedHtml, /ui-pagination-dots/);
+  assert.match(absorbedHtml, /ui-ripple-surface/);
 });

@@ -21,7 +21,7 @@ test("case discovery, preview state and copy recovery form one usable journey", 
   });
   await page.goto("/#cases");
   const search = page.getByRole("searchbox", { name: "搜索案例" });
-  await search.fill("  重试  ");
+  await search.fill("  失败后重试  ");
   await expect(page.getByRole("link", { name: /^体验案例/ })).toHaveCount(1);
   await search.fill("UiTextarea");
   await expect(page.getByRole("link", { name: /^体验案例/ })).toHaveCount(2);
@@ -36,7 +36,7 @@ test("case discovery, preview state and copy recovery form one usable journey", 
   await page.getByRole("button", { name: "手机390", exact: true }).click();
   await page.getByRole("button", { name: "设计与接入", exact: true }).click();
   await page
-    .getByRole("button", { name: "复制 Vue 代码", exact: true })
+    .getByRole("button", { name: "复制源码", exact: true })
     .click();
   await expect(
     page.getByRole("button", { name: "重试复制", exact: true }),
@@ -46,7 +46,7 @@ test("case discovery, preview state and copy recovery form one usable journey", 
     page.getByRole("button", { name: "已复制", exact: true }),
   ).toBeVisible();
   expect(await page.evaluate(() => (window as any).copiedCase)).toContain(
-    "参考案例：claude",
+    "案例样板：claude",
   );
   expect(await page.evaluate(() => (window as any).copiedCase)).toContain(
     "@ai-design-system/ui",
@@ -99,13 +99,13 @@ test("return restores list position; empty and missing entries have reachable re
     page.getByRole("heading", { name: "没有匹配的案例" }),
   ).toBeVisible();
   await page.getByRole("button", { name: "显示全部案例" }).click();
-  await expect(page.getByRole("link", { name: /^体验案例/ })).toHaveCount(8);
+  await expect(page.getByRole("link", { name: /^体验案例/ })).toHaveCount(12);
   await page.goto("/#cases/missing");
   await expect(
     page.getByRole("heading", { name: "没有找到这个案例" }),
   ).toBeVisible();
   await page.getByRole("link", { name: "返回案例库" }).click();
-  await expect(page.getByRole("link", { name: /^体验案例/ })).toHaveCount(8);
+  await expect(page.getByRole("link", { name: /^体验案例/ })).toHaveCount(12);
 });
 
 test("navigation retains orientation through collapse, history and short windows", async ({
@@ -115,7 +115,7 @@ test("navigation retains orientation through collapse, history and short windows
   await page.goto("/#themes");
   const navigation = page.getByRole("navigation", { name: "组件库导航" });
   const visual = navigation.getByRole("button", {
-    name: "视觉设计",
+    name: "主题与样板",
     exact: true,
   });
   const colors = navigation.getByRole("link", {
@@ -128,16 +128,17 @@ test("navigation retains orientation through collapse, history and short windows
   await visual.press("Enter");
   await expect(colors).toBeHidden();
   const current = navigation.getByRole("button", {
-    name: "视觉设计 当前",
+    name: "主题与样板 当前",
     exact: true,
   });
   await expect(current).toBeFocused();
   await expect(current).toHaveAttribute("aria-expanded", "false");
-  await navigation.getByRole("link", { name: "页面案例", exact: true }).click();
+  await navigation.getByRole("button", { name: "基础与业务控件", exact: true }).click();
+  await navigation.getByRole("link", { name: "按钮与表单", exact: true }).click();
   await page.goBack();
   await expect(colors).toBeVisible();
   await expect(colors).toHaveAttribute("aria-current", "page");
-  for (const name of ["基础控件", "区块与业务", "AI 组件", "动效与场景"])
+  for (const name of ["AI 与流式交互", "光学与动效实验室"])
     await navigation.getByRole("button", { name, exact: true }).click();
   const install = navigation.getByRole("link", {
     name: "安装与接入",
@@ -196,6 +197,7 @@ test("long translated actions keep readable labels at the largest type setting",
   page,
 }) => {
   await page.goto("/#forms");
+  await page.getByRole("button", { name: /精细微调/ }).click();
   await page
     .getByRole("combobox", { name: "字号", exact: true })
     .selectOption("1.2");
@@ -223,4 +225,19 @@ test("long translated actions keep readable labels at the largest type setting",
       }),
     ).toBe(true);
   }
+});
+
+test("cases gallery filters across all 10 styles and exports source, AI prompt, and theme contract", async ({
+  page,
+}) => {
+  await page.goto("/#cases");
+  await expect(page.getByRole("heading", { name: /案例\s*12/ })).toBeVisible();
+  await page.getByRole("group", { name: "按 10 套风格筛选" }).getByRole("button", { name: "波普 brutal" }).click();
+  await expect(page.getByRole("heading", { name: "波普 · 潮玩发售与交互沙盒" })).toBeVisible();
+
+  await page.getByRole("link", { name: /波普 · 潮玩发售与交互沙盒/ }).click();
+  await expect(page.getByRole("combobox", { name: "切换案例风格" })).toBeVisible();
+  await page.getByRole("button", { name: "设计与接入", exact: true }).click();
+  await page.getByRole("tab", { name: "主题设计契约", exact: true }).click();
+  await expect(page.locator("pre code")).toContainText("references/themes/brutal.md");
 });

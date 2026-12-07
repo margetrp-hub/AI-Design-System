@@ -337,7 +337,7 @@ details p { overflow-wrap:anywhere; }
 .studio-shell[data-ui-design="glass"][data-ui-mode="dark"] {
   background-image:
     radial-gradient(66rem 34rem at 8% -6%, color-mix(in srgb, #0ea5e9 26%, transparent), transparent 60%),
-    radial-gradient(54rem 32rem at 92% 6%, color-mix(in srgb, #8b5cf6 22%, transparent), transparent 58%),
+    radial-gradient(54rem 32rem at 92% 6%, color-mix(in srgb, var(--ui-accent) 22%, transparent), transparent 58%),
     radial-gradient(48rem 26rem at 52% 102%, color-mix(in srgb, #14b8a6 16%, transparent), transparent 64%);
 }
 .studio-shell[data-ui-design="glass"][data-ui-palette="black-gold"][data-ui-mode="dark"] {

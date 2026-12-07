@@ -12,6 +12,12 @@ import {
   UiNotificationCenter,
   UiUptimeCard,
   UiStatusIsland,
+  UiDynamicIsland,
+  UiPaymentSeal,
+  UiHeartbeatMatrix,
+  UiNotificationBell,
+  type DynamicIslandStatus,
+  type PaymentSealStatus,
   useToast,
 } from "@ai-design-system/ui";
 import { ArrowRight } from "@lucide/vue";
@@ -33,6 +39,10 @@ const notifications = ref([
   { id: "n3", title: "工坊静态资源分包优化", body: "首屏移除全量清单打包，改为按需索引", time: "1 小时前", unread: false },
 ]);
 const islandStatus = ref<"idle" | "running" | "success" | "error">("running");
+const dynamicIslandState = ref<DynamicIslandStatus>("progress");
+const sealState = ref<PaymentSealStatus>("sealed");
+const bellCount = ref(3);
+const uptimeStepped = ref(true);
 function markAllNotificationsRead() {
   notifications.value = notifications.value.map((n) => ({ ...n, unread: false }));
 }
@@ -171,15 +181,19 @@ function markNotificationRead(id: string) {
           service="Gateway Core API"
           :uptime-percent="99.94"
           status="up"
+          :variant="uptimeStepped ? 'stepped' : 'flat'"
           :slices="[
             { date: '11-28', status: 'up', note: '100% 正常' },
             { date: '11-29', status: 'up', note: '100% 正常' },
             { date: '11-30', status: 'degraded', note: '华东节点延迟升高 180ms' },
-            { date: '12-01', status: 'up', note: '100% 正常' },
+            { date: '12-01', status: 'down', note: '上游路由切换 4 分钟' },
             { date: '12-02', status: 'up', note: '100% 正常' },
             { date: '12-03', status: 'up', note: '100% 正常' },
           ]"
         />
+        <UiButton size="sm" variant="ghost" @click="uptimeStepped = !uptimeStepped">
+          {{ uptimeStepped ? "切换等高条 (flat)" : "切换高度阶梯 (stepped)" }}
+        </UiButton>
         <UiStatusIsland
           title="后台任务状态岛"
           :status="islandStatus"
@@ -191,6 +205,67 @@ function markNotificationRead(id: string) {
             <UiButton size="sm" variant="ghost" @click="islandStatus = 'running'">恢复运行</UiButton>
           </template>
         </UiStatusIsland>
+      </div>
+    </DemoCard>
+    <DemoCard
+      title="多态灵动状态岛与消息铃铛"
+      names="UiDynamicIsland · UiNotificationBell"
+      :recommended-designs="['ios', 'glass', 'material']"
+      :code="`<UiDynamicIsland status=&quot;progress&quot; title=&quot;同步镜像包&quot; :progress=&quot;76&quot; />\n<UiNotificationBell :count=&quot;count&quot; @click=&quot;count = 0&quot; />`"
+    >
+      <div class="form-stack">
+        <div class="ui-actions">
+          <UiDynamicIsland
+            :status="dynamicIslandState"
+            title="边缘构建与静态同步"
+            subtitle="华东节点 · 队列畅通"
+            :progress="76"
+          >
+            <template #detail>包含 6 个工作区包与单主题 CSS 切片校验。</template>
+            <template #actions>
+              <UiButton size="sm" @click="dynamicIslandState = 'success'">标记完成</UiButton>
+              <UiButton size="sm" variant="ghost" @click="dynamicIslandState = 'live'">实时流态</UiButton>
+            </template>
+          </UiDynamicIsland>
+          <UiNotificationBell :count="bellCount" @click="bellCount++" />
+        </div>
+        <div class="ui-actions">
+          <UiButton size="sm" variant="ghost" @click="dynamicIslandState = 'progress'">进度态</UiButton>
+          <UiButton size="sm" variant="ghost" @click="dynamicIslandState = 'error'">异常态</UiButton>
+          <UiButton size="sm" variant="ghost" @click="bellCount++">推送新提醒</UiButton>
+          <UiButton size="sm" variant="ghost" @click="bellCount = 0">清零</UiButton>
+        </div>
+      </div>
+    </DemoCard>
+    <DemoCard
+      title="核验印章卡与服务心跳矩阵"
+      names="UiPaymentSeal · UiHeartbeatMatrix"
+      :recommended-designs="['nexus', 'carbon', 'base']"
+      :code="`<UiPaymentSeal :status=&quot;seal&quot; amount=&quot;1,280.00&quot; reference-id=&quot;PAY-2026-0842&quot; />\n<UiHeartbeatMatrix :items=&quot;nodes&quot; />`"
+    >
+      <div class="form-stack">
+        <UiPaymentSeal
+          :status="sealState"
+          amount="1,280.00"
+          title="结算凭证签章"
+          subtitle="多通道自动对账与风控复核"
+          reference-id="PAY-2026-0842"
+        >
+          <template #actions>
+            <UiButton size="sm" @click="sealState = 'sealed'">落印通过</UiButton>
+            <UiButton size="sm" variant="ghost" @click="sealState = 'processing'">签名中</UiButton>
+            <UiButton size="sm" variant="ghost" @click="sealState = 'failed'">标记异常</UiButton>
+          </template>
+        </UiPaymentSeal>
+        <UiHeartbeatMatrix
+          title="边缘节点心跳"
+          :items="[
+            { id: 'sg', label: '新加坡主力', status: 'ok', latencyMs: 38, detail: '最近采样 38ms' },
+            { id: 'jp', label: '东京网关', status: 'ok', latencyMs: 52, detail: 'P95 稳定' },
+            { id: 'eu', label: '法兰克福', status: 'warn', latencyMs: 184, detail: '跨洲抖动' },
+            { id: 'us', label: '美西备线', status: 'error', latencyMs: 420, detail: '超时降级路由中' },
+          ]"
+        />
       </div>
     </DemoCard>
   </div>

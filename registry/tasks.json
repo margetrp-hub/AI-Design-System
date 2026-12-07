@@ -285,6 +285,39 @@
       ],
       "example": "apps/catalog/src/examples/CraftPrimitivesExamples.vue",
       "note": "WebGL2 Bayer/halftone dithering shader, exponential progressive depth-of-field blur, concentric morphing popover, decimal wheel slot counter, optical instrument rotary dial, and spotlight word-by-word tagline reveal."
+    },
+    {
+      "id": "cross-project-visual-and-ops",
+      "frameworks": ["vue", "react"],
+      "components": [
+        "UiQrCode",
+        "UiSparkAreaChart",
+        "UiArcGauge",
+        "UiHeartbeatMatrix",
+        "UiDualCompare",
+        "UiUptimeCard"
+      ],
+      "example": "apps/catalog/src/examples/DataExamples.vue",
+      "note": "Zero-dependency ISO QR encoder, streaming spark area chart, precision arc gauge, node latency/heartbeat matrix, split/side-by-side visual comparator, and stepped uptime bar slices."
+    },
+    {
+      "id": "microinteraction-state-machine",
+      "frameworks": ["vue", "react"],
+      "components": [
+        "UiSlideToConfirm",
+        "UiLiquidActionButton",
+        "UiDynamicIsland",
+        "UiPaymentSeal",
+        "UiMagneticField",
+        "UiActionFeedbackButton",
+        "UiBookmarkToggle",
+        "UiNotificationBell",
+        "UiAnimatedChecklist",
+        "UiPaginationDots",
+        "UiRippleSurface"
+      ],
+      "example": "apps/catalog/src/MotionExamples.vue",
+      "note": "Four-question microinteraction primitives (trigger -> in-flight -> completion -> interrupt/retry) and precision physical feedback components. Full 36-item catalog in docs/microinteractions-catalog.md."
     }
   ]
 }

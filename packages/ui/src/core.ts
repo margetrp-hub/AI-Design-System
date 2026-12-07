@@ -65,6 +65,9 @@ export { default as UiChartCard } from "./data/UiChartCard.vue";
 export type { ChartLegendItem } from "./data/UiChartCard.vue";
 export { default as UiBulkActionBar } from "./data/UiBulkActionBar.vue";
 export type { EmptyIllustration } from "./data/UiEmptyState.vue";
+export { default as UiQrCode } from "./data/UiQrCode.vue";
+export { default as UiSparkAreaChart } from "./data/UiSparkAreaChart.vue";
+export { default as UiArcGauge } from "./data/UiArcGauge.vue";
 
 export { default as UiLayout } from "./layout/UiLayout.vue";
 export { default as UiResizable } from "./layout/UiResizable.vue";
@@ -179,6 +182,8 @@ export { default as UiCronPreview } from "./ops/UiCronPreview.vue";
 export { default as UiQuotaAlertStrip } from "./ops/UiQuotaAlertStrip.vue";
 export { default as UiHealthCheckList } from "./ops/UiHealthCheckList.vue";
 export type { HealthCheckItem } from "./ops/UiHealthCheckList.vue";
+export { default as UiHeartbeatMatrix } from "./ops/UiHeartbeatMatrix.vue";
+export type { HeartbeatMatrixItem } from "./ops/UiHeartbeatMatrix.vue";
 
 export { default as UiStackedTags } from "./advanced/UiStackedTags.vue";
 export { default as UiViewSwitcher } from "./advanced/UiViewSwitcher.vue";
@@ -197,6 +202,7 @@ export { default as UiHoverDetailCard } from "./advanced/UiHoverDetailCard.vue";
 export { default as UiMediaGalleryGrid } from "./media/UiMediaGalleryGrid.vue";
 export type { MediaGalleryItem } from "./media/UiMediaGalleryGrid.vue";
 export { default as UiImageCompareSlider } from "./media/UiImageCompareSlider.vue";
+export { default as UiDualCompare } from "./media/UiDualCompare.vue";
 export { default as UiLightboxModal } from "./media/UiLightboxModal.vue";
 export { default as UiVideoMarkerBar } from "./media/UiVideoMarkerBar.vue";
 export type { VideoMarker } from "./media/UiVideoMarkerBar.vue";

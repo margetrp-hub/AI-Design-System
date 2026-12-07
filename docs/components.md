@@ -1,14 +1,36 @@
-# OHLao Craft UI 组件接口 · 1.18.0
+# OHLao Craft UI 组件接口 · 1.19.0
 
-Vue 入口 `@ai-design-system/ui`（支持 `/core`、`/ai`、`/effects`、`/studio` 子路径），React 入口 `@ai-design-system/react`（支持 `/core`、`/ai`、`/effects` 子路径），共用 `@ai-design-system/tokens`（含 W3C DTCG 标准 `dtcg.tokens.json`）与 `@ai-design-system/styles` 的分层样式（`core.css / languages.css / 10 套单语言按需 languages/<name>.css / effects.css / ai.css / studio.css` 或全量 `style.css`）。当前 **231 个 Vue、214 个 React 生产组件（共 445 导出）**；API 表和可操作示例见[在线工坊](https://margetrp-hub.github.io/AI-Design-System/)。源码按 **L1 核心基础 / L2 光学动效 / L3 业务区块** 维护在 `packages/ui/src/<domain>/` 与 `packages/react/src/`，8 套零重复旗舰母版页面归属工坊 `apps/catalog/src/cases/`。`v1.2.0`–`v1.18.0` 连续完善 **10 套去品牌化纯净中文主题体系**（静序 `base`、液态 `ios`、彩阶 `material`、霜降 `glass`、墨界 `geist`、格构 `carbon`、织光 `atelier`、素构 `astryx`、波普 `brutal`、玄枢 `nexus`）、`<UiTheme theme="..." />` 一键 7 维预设、`UiSurface` 双端 `lensDepth` / `lensBend` / `lensDispersion` 光学折射参数以及 15 个 WebGL2 光学玻璃、着色器抖动与精工微交互原语。
+Vue 入口 `@ai-design-system/ui`（支持 `/core`、`/ai`、`/effects`、`/studio` 子路径），React 入口 `@ai-design-system/react`（支持 `/core`、`/ai`、`/effects` 子路径），共用 `@ai-design-system/tokens`（含 W3C DTCG 标准 `dtcg.tokens.json`）与 `@ai-design-system/styles` 的分层样式（`core.css / languages.css / 10 套单语言按需 languages/<name>.css / effects.css / ai.css / studio.css` 或全量 `style.css`）。当前 **247 个 Vue、230 个 React 生产组件（共 477 导出）**；API 表和可操作示例见[在线工坊](https://margetrp-hub.github.io/AI-Design-System/)。源码按 **L1 核心基础 / L2 光学动效 / L3 业务区块** 维护在 `packages/ui/src/<domain>/` 与 `packages/react/src/`，12 套完整案例母版页面（100% 覆盖全部 10 套视觉语言）归属工坊 `apps/catalog/src/cases/`。`v1.2.0`–`v1.19.0` 连续完善 **10 套去品牌化纯净中文主题体系**（静序 `base`、液态 `ios`、彩阶 `material`、霜降 `glass`、墨界 `geist`、格构 `carbon`、织光 `atelier`、素构 `astryx`、波普 `brutal`、玄枢 `nexus`）、单主题按需设计契约（`skills/ai-design-system/references/themes/*.md`）、跨全站 13 个项目实战组件吸收（见 [project-absorption-ledger.md](project-absorption-ledger.md)）及 36 项微交互四问状态机图鉴（见 [microinteractions-catalog.md](microinteractions-catalog.md)）。
 
-## 组件分层与合并推荐入口（445 导出零破坏性收敛）
+## 组件分层与合并推荐入口（477 导出零破坏性收敛）
 
 | 层级 | 范围与推荐入口 |
 | --- | --- |
-| **L1 核心基础** | `UiTheme`（支持 `theme` 预设键）、`UiSurface`（支持 `lensDepth`/`lensBend`/`lensDispersion`）、`UiButton`、`UiInput`、`UiSelect`、`UiSwitch`、`UiCheckbox`、`UiRadioGroup`、`UiSlider`、`UiTabs`、`UiTable`、`UiDataTable`、`UiDialog`、`UiAlert`、`UiLayout` |
-| **L2 光学动效** | `UiLens`（内部光学层）、`UiBackdrop`、`UiLiquidGlassDock`、`UiOpticalCommandBar`、`UiMagneticVernier`、`UiOrbitalMagnifier`、`UiLiquidMorphButton`、`UiGyroResonator`、`UiDitherCanvas`、`UiProgressiveBlur`、`UiMorphPopover`、`UiSlotCounter`、`UiRotaryDial`、`UiTaglineReveal`、`UiPullCordSwitch`、`UiElasticSlider`、`UiWaveLoader`、`UiMotionSurface` |
+| **L1 核心基础** | `UiTheme`（支持 `theme` 预设键）、`UiSurface`（支持 `lensDepth`/`lensBend`/`lensDispersion`）、`UiButton`、`UiInput`、`UiSelect`、`UiSwitch`、`UiCheckbox`、`UiRadioGroup`、`UiSlider`、`UiTabs`、`UiTable`、`UiDataTable`、`UiDialog`、`UiAlert`、`UiLayout`、`UiQrCode`、`UiSparkAreaChart`、`UiArcGauge`、`UiHeartbeatMatrix`、`UiDualCompare` |
+| **L2 光学动效与微交互** | `UiLens`（内部光学层）、`UiBackdrop`、`UiLiquidGlassDock`、`UiOpticalCommandBar`、`UiMagneticVernier`、`UiOrbitalMagnifier`、`UiLiquidMorphButton`、`UiGyroResonator`、`UiDitherCanvas`、`UiProgressiveBlur`、`UiMorphPopover`、`UiSlotCounter`、`UiRotaryDial`、`UiTaglineReveal`、`UiPullCordSwitch`、`UiElasticSlider`、`UiWaveLoader`、`UiMotionSurface`、`UiSlideToConfirm`、`UiLiquidActionButton`、`UiDynamicIsland`、`UiPaymentSeal`、`UiMagneticField`、`UiActionFeedbackButton`、`UiBookmarkToggle`、`UiNotificationBell`、`UiAnimatedChecklist`、`UiPaginationDots`、`UiRippleSurface` |
 | **L3 业务区块（含薄壳收敛）** | `UiSegmentedControl`（`@deprecated` → 推荐 `<UiTabs variant="segment" />`）；`UiRangeSlider`（`@deprecated` → 推荐 `<UiSlider v-model="[start, end]" />`）；`UiIncidentBanner` / `UiQuotaAlertStrip` / `UiRuleAlertBanner`（`@deprecated` → 推荐 `<UiAlert>` 搭配 `tone` / `compact` / `live` / `#action`） |
+
+## 1.19.0 跨项目吸收与微交互四问状态机组件（Vue & React 双端齐平）
+
+| 导出 | 接口与边界 |
+| --- | --- |
+| UiSlideToConfirm | Vue `v-model / @confirm / @reset`、React `confirmed / defaultConfirmed / onConfirm / onReset`、`label / confirmedLabel / threshold(0.86) / resettable`；防误触滑动确认轨，支持拖拽与键盘方向键触发、未达阈值弹回 |
+| UiLiquidActionButton | `variant('primary' \| 'glass' \| 'ghost') / size('sm' \| 'md' \| 'lg') / loading`；指针高光坐标追踪行动按钮，自动适配 10 套主题 |
+| UiDynamicIsland | `status('idle' \| 'live' \| 'progress' \| 'success' \| 'error') / title / subtitle / progress / expandable / expanded`；胶囊与详情面板弹簧展开多态状态岛 |
+| UiPaymentSeal | `status('idle' \| 'processing' \| 'sealed' \| 'failed') / amount / currency / referenceId / sealLabel`；交易核验印章卡与落印 SVG 动效 |
+| UiMagneticField | `strength(12) / radius(140) / tilt / disabled`；基于 `computeMagneticOffset` 的有界磁吸微倾容器，触控与减弱动态自动静止 |
+| UiQrCode | `value / size(160) / ecc('L' \| 'M' \| 'Q' \| 'H') / scanline / caption`；基于 `encodeQrMatrix` 的零依赖 ISO/IEC 18004 离线真二维码矢量编码器 |
+| UiSparkAreaChart | `data / labels / title / unit / tone`；基于 `sampleSparkSeries` 的流光趋势面积图，支持悬停及左右方向键十字准星精确读数 |
+| UiArcGauge | `value / min / max / safeRange / warningAt / dangerAt / unit / label`；基于 `describeArcPath` 的精密弧形仪表盘，支持安全绿弧区间与越界变色 |
+| UiHeartbeatMatrix | `items / title / columns`；高密度服务心跳与延迟色阶矩阵，点选查看节点实时延迟与诊断备注 |
+| UiDualCompare | Vue `v-model:mode / v-model:position`、React `mode / position / onModeChange / onPositionChange`；分屏拖滑与并排对照双模式视觉对比器，支持按住看原样与 4% 键步 |
+| UiActionFeedbackButton | `state('idle' \| 'pending' \| 'progress' \| 'success' \| 'error') / variant('send' \| 'download' \| 'toggle') / progress`、emit/callback `trigger / retry / cancel`；严格落地四问状态机（触发→进度→完成→失败原地重试） |
+| UiBookmarkToggle | `active / icon('bookmark' \| 'heart' \| 'star') / count / label`；带 GPU 微粒脉冲的收藏切换按钮 |
+| UiNotificationBell | `count / max / ringing / label`；未读增量触发摇摆与 `aria-live` 读屏播报 |
+| UiAnimatedChecklist | `items / title / showProgress`；带 SVG 对勾描边、文字删除线与完成计数徽标的任务清单 |
+| UiPaginationDots | `active / total / label`；弹性胶囊分页圆点指示器，支持左右方向键切换 |
+| UiRippleSurface | `disabled / bouncy / as`；指针相对坐标扩散涟漪表面容器，遵循 `prefers-reduced-motion` |
+| UiUptimeCard (`variant="stepped"`) | 新增 `variant?: "flat" \| "stepped"`，`stepped` 模式下切片高度随健康状态编码 |
 
 ## 1.18.0 真主题 7 维预设（Vue & React 双端 `THEME_PRESETS`）
 

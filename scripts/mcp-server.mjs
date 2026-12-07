@@ -21,7 +21,7 @@ import * as tokensRuntime from "../packages/tokens/runtime.js";
 const pkgJson = JSON.parse(readFileSync(path.join(root, "package.json"), "utf8"));
 const SERVER_INFO = {
   name: "ohlao-craft-ui-mcp",
-  version: pkgJson.version ?? "1.18.0",
+  version: pkgJson.version ?? "1.19.0",
 };
 const SUPPORTED_PROTOCOL_VERSIONS = ["2025-06-18", "2025-03-26", "2024-11-05"];
 const DEFAULT_PROTOCOL_VERSION = "2024-11-05";
@@ -40,6 +40,9 @@ const TOKEN_PALETTES = [
   "vermilion",
   "mineral",
   "google",
+  "ios",
+  "pop",
+  "nexus",
 ];
 const TOKEN_FONTS = [
   "system",

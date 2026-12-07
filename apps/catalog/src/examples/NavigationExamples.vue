@@ -10,6 +10,7 @@ import {
   UiBreadcrumbs,
   UiAccordion,
   UiExpandableSearch,
+  UiPaginationDots,
 } from "@ai-design-system/ui";
 import { MoreHorizontal } from "@lucide/vue";
 import DemoCard from "../DemoCard.vue";
@@ -25,6 +26,8 @@ const navSearchSubmit = ref("");
 const elasticTabs = ref(true);
 const fadeTabs = ref(true);
 const longTab = ref("core");
+const activeDot = ref(1);
+const menuMorphed = ref(false);
 
 const accordionItems = [
   {
@@ -197,6 +200,33 @@ const accordionItems = [
             </p>
           </template>
         </UiTabs>
+      </div>
+    </DemoCard>
+    <DemoCard
+      title="滚动分页圆点与菜单变形"
+      names="UiPaginationDots · .ui-menu-morph"
+      :recommended-designs="['ios', 'material', 'atelier']"
+      :code="`<UiPaginationDots v-model=&quot;page&quot; :total=&quot;5&quot; />\n<button class=&quot;ui-menu-morph&quot; :data-open=&quot;open&quot; @click=&quot;open = !open&quot;><i /><i /><i /></button>`"
+    >
+      <div class="form-stack">
+        <div class="ui-actions">
+          <UiPaginationDots v-model="activeDot" :total="5" label="轮播分页指示" />
+          <span class="muted small">当前第 {{ activeDot + 1 }} / 5 页（支持左右方向键）</span>
+        </div>
+        <UiSeparator />
+        <div class="ui-actions">
+          <button
+            type="button"
+            class="ui-menu-morph"
+            :data-open="menuMorphed ? 'true' : undefined"
+            :aria-expanded="menuMorphed"
+            aria-label="切换菜单变形图标"
+            @click="menuMorphed = !menuMorphed"
+          >
+            <i /><i /><i />
+          </button>
+          <span class="muted small">{{ menuMorphed ? "已变形为关闭 (×)" : "菜单常态（≡），点击旋转变形" }}</span>
+        </div>
       </div>
     </DemoCard>
   </div>

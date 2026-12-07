@@ -16,6 +16,9 @@ import {
   UiModelSelector,
   UiRateLimitBadge,
   UiRangeSlider,
+  UiDualCompare,
+  UiAnimatedChecklist,
+  type ChecklistItem,
   useToast,
 } from "@ai-design-system/ui";
 import { catalogCounts } from "../catalog-meta";
@@ -24,6 +27,11 @@ const toast = useToast();
 const totalCount = catalogCounts.total;
 
 const filterSearch = ref("");
+const checklistItems = ref<ChecklistItem[]>([
+  { id: "c1", label: "梳理业务组件盘点清单", done: true, note: "覆盖 13 个在建仓库" },
+  { id: "c2", label: "对齐 Vue 与 React 导出契约", done: true, note: "477 个生产组件" },
+  { id: "c3", label: "跑通 2x 实拍 QA 与单主题 Skill", done: false, note: "发版前最终复核" },
+]);
 const activeFilters = ref([
   { id: "env", label: "环境", value: "预发" },
   { id: "lang", label: "语言", value: "astryx" },
@@ -217,6 +225,30 @@ const demoRateMax = ref(80);
             <span>Row 03 · Scrollbar corner transparent fallback & scroll-gutter: stable.</span>
           </div>
         </div>
+      </div>
+    </UiPanel>
+
+    <UiPanel
+      style="grid-column: 1 / -1; min-width: 0; max-width: 100%"
+      title="前后视觉对比器与任务核对清单"
+      description="分屏拖滑/并排双模式视觉对比（UiDualCompare）与带划线完成反馈的任务清单（UiAnimatedChecklist）"
+    >
+      <div class="two-fields" style="align-items: start">
+        <UiDualCompare before-label="重构前布局" after-label="语义重构后">
+          <template #before>
+            <div style="min-height: 190px; padding: 38px 18px 18px; background: var(--ui-soft); display: grid; align-content: start; justify-items: start; gap: 4px; text-align: left">
+              <strong>静态等宽硬框表</strong>
+              <span class="muted small">无层级区分 · 固定浅灰底</span>
+            </div>
+          </template>
+          <template #after>
+            <div style="min-height: 190px; padding: 38px 18px 18px; background: color-mix(in srgb, var(--ui-accent) 12%, var(--ui-surface)); display: grid; align-content: end; justify-items: end; gap: 4px; text-align: right">
+              <strong>60/30/10 语义高亮</strong>
+              <span class="muted small">拖动分割线或按方向键精确对比</span>
+            </div>
+          </template>
+        </UiDualCompare>
+        <UiAnimatedChecklist v-model="checklistItems" title="发布前核对清单" />
       </div>
     </UiPanel>
   </div>

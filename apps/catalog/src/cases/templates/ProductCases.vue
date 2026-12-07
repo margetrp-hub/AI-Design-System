@@ -14,6 +14,12 @@ import {
   UiPricingTierCard,
   UiFeatureCompareTable,
   UiCtaBand,
+  UiSlideToConfirm,
+  UiQrCode,
+  UiDynamicIsland,
+  UiLiquidActionButton,
+  UiPaginationDots,
+  UiBookmarkToggle,
   type FooterColumn,
   type BentoTile,
   type FeatureCompareRow,
@@ -22,7 +28,7 @@ import type { OpticalDockItem } from "@ai-design-system/effects";
 
 const props = withDefaults(
   defineProps<{
-    caseId: "apple" | "stripe";
+    caseId: "apple" | "stripe" | "brutal-drop" | "ios-spatial";
     preview?: boolean;
   }>(),
   { preview: false },
@@ -167,6 +173,11 @@ function toggleCycle(isAnnual: boolean) {
 function activateSandbox(sourceLabel: string) {
   emit("action", `已在本地生成沙盒清结算账本（来源：${sourceLabel}），未发起真实扣款。`);
 }
+
+const brutalReserved = ref(false);
+const brutalPassUrl = ref("https://drop.pop-studio.example/ticket/POP-042");
+const spatialPage = ref(1);
+const spatialLiked = ref(false);
 </script>
 
 <template>
@@ -287,7 +298,7 @@ function activateSandbox(sourceLabel: string) {
     </UiDialog>
   </article>
 
-  <article v-else class="case-stripe-root">
+  <article v-else-if="caseId === 'stripe'" class="case-stripe-root">
     <header class="case-stripe-header">
       <div class="case-brand-cluster">
         <strong>weave.pay</strong>
@@ -439,5 +450,77 @@ function activateSandbox(sourceLabel: string) {
         </template>
       </UiCtaBand>
     </div>
+  </article>
+
+  <article v-else-if="caseId === 'brutal-drop'" class="case-stripe-shell" style="padding: 28px">
+    <section class="case-stripe-hero">
+      <div class="case-stripe-hero-copy">
+        <span class="case-pill">波普 · 粗野扁平 · BATCH #042</span>
+        <h1>420 台联名机械音箱 · 线下扫码快闪发售</h1>
+        <p>
+          高对比 2px 粗黑边界与零模糊硬偏移按压感，结合防误触右滑确认与本地生成的 ISO 二维码门票凭证。
+        </p>
+        <div class="form-stack" style="max-width: 420px; margin-top: 16px">
+          <UiSlideToConfirm
+            v-model="brutalReserved"
+            label="向右滑动锁定发售名额"
+            confirmed-label="名额已锁定 ✓ POP-042"
+            @confirm="emit('action', '波普联名发售名额已锁定：POP-042')"
+            @reset="emit('action', '已重置波普预订资格')"
+          />
+        </div>
+      </div>
+
+      <aside class="case-stripe-metric-stack" style="display: grid; justify-items: center; gap: 12px">
+        <UiQrCode :value="brutalPassUrl" :size="152" :scanline="true" caption="线下快闪核验二维码（离线真解码）" />
+        <UiBadge :tone="brutalReserved ? 'success' : 'warning'">
+          {{ brutalReserved ? "核销凭据已生效" : "等待滑块锁定名额" }}
+        </UiBadge>
+      </aside>
+    </section>
+
+    <section v-if="!preview" class="case-stripe-section">
+      <UiBentoGrid
+        label="波普发售规格矩阵"
+        :columns="3"
+        :tiles="[
+          { id: 'chassis', title: 'CNC 阳极黄铝合金外壳', tag: 'POP YELLOW', summary: '2.4mm 加厚腔体配实体拨杆与物理机械滚轮。' },
+          { id: 'auth', title: '一机一码防黄牛凭证', tag: 'OFFLINE QR', summary: '前端零依赖实时生成核验矩阵，断网环境仍可扫码核销。' },
+          { id: 'warranty', title: '两年整机直接换新', tag: 'STAMP SUPPORT', summary: '顺丰上门取件直换，免排队检测等待。' },
+        ]"
+      />
+    </section>
+  </article>
+
+  <article v-else class="case-apple-shell" style="padding: 28px">
+    <section class="case-apple-hero">
+      <div class="case-apple-pill-row">
+        <span class="case-pill">液态 · 流体光学 · SPATIAL DECK</span>
+        <UiBadge tone="accent">第 {{ spatialPage + 1 }} / 4 声道</UiBadge>
+      </div>
+      <h1>沉浸声场与胶囊控制中心</h1>
+      <p class="case-apple-lead">
+        轻盈半透明悬浮胶囊承接实时运行状态，叠加高光动作按钮与弹性分页指示点。
+      </p>
+
+      <div style="display: grid; gap: 16px; justify-items: center; margin-top: 12px">
+        <UiDynamicIsland
+          status="live"
+          title="空间母带 · 无损串流中"
+          subtitle="24-bit / 96 kHz · 自适应降噪开启"
+          default-expanded
+        >
+          <template #detail>当前正在播放第 {{ spatialPage + 1 }} 章节，支持方向键或圆点切换。</template>
+          <template #actions>
+            <UiLiquidActionButton size="sm" variant="primary" @click="emit('action', '切换空间音频校准方案')">
+              应用声场校准
+            </UiLiquidActionButton>
+            <UiBookmarkToggle v-model="spatialLiked" icon="star" label="设为常用" :count="38" />
+          </template>
+        </UiDynamicIsland>
+
+        <UiPaginationDots v-model="spatialPage" :total="4" label="空间音频章节" />
+      </div>
+    </section>
   </article>
 </template>

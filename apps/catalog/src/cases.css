@@ -178,6 +178,8 @@
   pointer-events: none;
   container-type: inline-size;
   contain: strict;
+  mask-image: linear-gradient(to bottom, #000 84%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 84%, transparent 100%);
 }
 .case-library-thumbnail > .ui-design-case {
   width: 1000px;
@@ -440,4 +442,57 @@
   .case-view-switch button {
     transition: none;
   }
+}
+
+.case-design-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  width: 100%;
+  padding-top: 8px;
+  border-top: 1px solid var(--ui-border);
+}
+.case-design-strip button,
+.case-export-tabs button {
+  padding: 4px 10px;
+  border: 1px solid var(--ui-border);
+  border-radius: 999px;
+  background: var(--ui-soft);
+  color: var(--ui-muted);
+  font-size: 12px;
+  cursor: pointer;
+}
+.case-design-strip button[aria-pressed="true"],
+.case-export-tabs button[aria-selected="true"] {
+  border-color: var(--ui-accent);
+  background: color-mix(in srgb, var(--ui-accent) 12%, var(--ui-surface));
+  color: var(--ui-accent);
+  font-weight: 600;
+}
+.case-live-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.case-control-select {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  color: var(--ui-muted);
+}
+.case-control-select select {
+  padding: 4px 8px;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-radius);
+  background: var(--ui-surface);
+  color: var(--ui-text);
+  font-size: 12px;
+}
+.case-export-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
 }

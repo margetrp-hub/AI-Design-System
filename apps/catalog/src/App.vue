@@ -5,6 +5,7 @@ import {
   nextTick,
   onMounted,
   onUnmounted,
+  provide,
   ref,
   watch,
 } from "vue";
@@ -177,6 +178,10 @@ const visualLanguage = computed({
         scale: fontScale.value,
       });
   },
+});
+provide("activeVisualLanguage", visualLanguage);
+provide("applyVisualLanguage", (design: DesignStyle) => {
+  visualLanguage.value = design;
 });
 const glassTransparency = computed({
   get: () => [appearance.value.transparency ?? 72],
@@ -608,7 +613,7 @@ watch(view, () => {
           <div v-if="view === 'overview'" class="page-heading-actions">
             <span class="edition-mark">{{ vueCount }} Vue · {{ reactCount }} React</span>
             <UiButton size="sm" variant="secondary" @click="navigateView('cases')">
-              页面案例 8
+              案例 12
             </UiButton>
             <UiButton size="sm" variant="secondary" @click="navigateView('compose')">
               组合器

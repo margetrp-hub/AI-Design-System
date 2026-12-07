@@ -498,3 +498,17 @@ export {
   type AppearanceFontSizeStop,
   type UiAppearancePickerProps,
 } from "./appearance-picker.js";
+
+export {
+  UiQrCode,
+  UiSparkAreaChart,
+  UiArcGauge,
+  UiHeartbeatMatrix,
+  UiDualCompare,
+  type UiQrCodeProps,
+  type UiSparkAreaChartProps,
+  type UiArcGaugeProps,
+  type HeartbeatMatrixItem,
+  type UiHeartbeatMatrixProps,
+  type UiDualCompareProps,
+} from "./project-absorbed.js";

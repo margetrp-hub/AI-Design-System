@@ -20,7 +20,7 @@ type TabName = (typeof tabs)[number]['name']
 const wallpapers = [
   { id: 'ventura', label: 'Ventura 橙红', swatch: 'linear-gradient(135deg, #ff7a1a, #d81b60)' },
   { id: 'sonoma', label: 'Sonoma 极光', swatch: 'linear-gradient(135deg, #2dd4bf, #0284c7)' },
-  { id: 'optics', label: '折射标尺', swatch: 'linear-gradient(135deg, #f43f5e, #6366f1)' },
+  { id: 'optics', label: '折射标尺', swatch: 'linear-gradient(135deg, #f43f5e, #0ea5e9)' },
 ] as const
 
 const offset = ref([36])

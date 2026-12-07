@@ -12,6 +12,7 @@ export interface UiUptimeCardProps {
   service: string;
   uptimePercent: string | number;
   status?: "up" | "degraded" | "down";
+  variant?: "flat" | "stepped";
   slices: ReadonlyArray<UptimeSlice>;
   className?: string;
 }
@@ -20,6 +21,7 @@ export function UiUptimeCard({
   service,
   uptimePercent,
   status = "up",
+  variant = "flat",
   slices,
   className,
 }: UiUptimeCardProps) {
@@ -29,7 +31,11 @@ export function UiUptimeCard({
   const statusLabel = status === "up" ? "运行正常" : status === "degraded" ? "部分降级" : "中断";
 
   return (
-    <article className={classes("ui-uptime-card", className)} aria-label={service}>
+    <article
+      className={classes("ui-uptime-card", className)}
+      data-variant={variant}
+      aria-label={service}
+    >
       <header className="ui-uptime-head">
         <div className="ui-actions">
           <strong>{service}</strong>

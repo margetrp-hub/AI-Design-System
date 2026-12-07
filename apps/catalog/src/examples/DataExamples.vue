@@ -11,6 +11,11 @@ import {
   UiFocusCards,
   UiFeatureCompareTable,
   UiTabs,
+  UiInput,
+  UiSwitch,
+  UiQrCode,
+  UiSparkAreaChart,
+  UiArcGauge,
   useToast,
 } from "@ai-design-system/ui";
 import DemoCard from "../DemoCard.vue";
@@ -24,6 +29,10 @@ const pagingSize = ref(10);
 const tableState = ref("ready");
 const tableQuery = ref("");
 const focusedCard = ref("design-system");
+const qrText = ref("https://ohlao.dev/design-assets/v1.19");
+const qrScanline = ref(true);
+const gaugePressure = ref(12);
+const sparkSeries = ref([42, 48, 45, 58, 63, 74, 69, 86, 92]);
 
 const rows = Array.from({ length: 26 }, (_, i) => ({
   id: "WS-" + String(i + 1).padStart(3, "0"),
@@ -52,7 +61,7 @@ const columns = [
       label="数据展示筛选"
       variant="segment"
       :items="[
-        { value: 'all', label: '全部 (7)' },
+        { value: 'all', label: '全部 (9)' },
         { value: 'table', label: '数据表格与分页' },
         { value: 'focus', label: '聚焦卡片与对比' },
       ]"
@@ -253,6 +262,56 @@ const columns = [
           },
         ]"
       />
+    </DemoCard>
+    <DemoCard
+      v-if="tab === 'all' || tab === 'table'"
+      title="离线真二维码与弧形压力仪表"
+      names="UiQrCode · UiArcGauge"
+      :recommended-designs="['carbon', 'geist', 'nexus']"
+      :code="`<UiQrCode :value=&quot;url&quot; :scanline=&quot;true&quot; caption=&quot;内网离线直连码&quot; />\n<UiArcGauge :value=&quot;pressure&quot; :min=&quot;-25&quot; :max=&quot;25&quot; :safe-range=&quot;[-10, 18]&quot; unit=&quot; Pa&quot; label=&quot;手术室压差&quot; />`"
+    >
+      <div class="two-fields">
+        <div class="form-stack">
+          <UiQrCode :value="qrText" :size="148" :scanline="qrScanline" caption="零依赖 ISO/IEC 18004 矢量码" />
+          <UiInput v-model="qrText" label="编码文本" />
+          <UiSwitch v-model="qrScanline" label="启用收银台扫光线" />
+        </div>
+        <div class="form-stack">
+          <UiArcGauge
+            :value="gaugePressure"
+            :min="-25"
+            :max="25"
+            :safe-range="[-10, 18]"
+            :warning-at="15"
+            :danger-at="20"
+            unit=" Pa"
+            label="洁净区压差"
+          />
+          <label class="ui-field">
+            调节采样值（{{ gaugePressure }} Pa）
+            <input v-model.number="gaugePressure" type="range" min="-25" max="25" />
+          </label>
+        </div>
+      </div>
+    </DemoCard>
+    <DemoCard
+      v-if="tab === 'all' || tab === 'table'"
+      class="settings-demo-card"
+      title="流光趋势面积图（键盘十字准星）"
+      names="UiSparkAreaChart"
+      :recommended-designs="['nexus', 'carbon', 'atelier']"
+      :code="`<UiSparkAreaChart title=&quot;网关每分钟吞吐&quot; :data=&quot;points&quot; :labels=&quot;labels&quot; unit=&quot; req/s&quot; />`"
+    >
+      <div class="form-stack">
+        <UiSparkAreaChart
+          title="边缘集群实时请求趋势"
+          :data="sparkSeries"
+          :labels="['09:00', '09:10', '09:20', '09:30', '09:40', '09:50', '10:00', '10:10', '10:20']"
+          unit=" req/s"
+          tone="accent"
+        />
+        <p class="muted small">悬停采样节点或聚焦后按左右方向键精确读取瞬时数值。</p>
+      </div>
     </DemoCard>
   </div>
 </template>

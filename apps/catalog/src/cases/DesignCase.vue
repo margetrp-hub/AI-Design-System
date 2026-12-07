@@ -50,13 +50,13 @@ watch(
     </div>
 
     <ProductCases
-      v-if="caseId === 'apple' || caseId === 'stripe'"
+      v-if="caseId === 'apple' || caseId === 'stripe' || caseId === 'brutal-drop' || caseId === 'ios-spatial'"
       :case-id="caseId"
       :preview="preview"
       @action="onAction"
     />
     <WorkspaceCases
-      v-else-if="caseId === 'vercel' || caseId === 'linear'"
+      v-else-if="caseId === 'vercel' || caseId === 'linear' || caseId === 'nexus-command' || caseId === 'material-flow'"
       :case-id="caseId"
       :preview="preview"
       @action="onAction"

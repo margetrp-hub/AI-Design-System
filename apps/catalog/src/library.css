@@ -358,6 +358,40 @@
 .demo-card-heading > .ui-button {
   flex: none;
 }
+.demo-card-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 6px;
+  flex-shrink: 0;
+}
+.demo-design-chips {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 4px;
+}
+.demo-design-prefix {
+  font-size: 11px;
+  color: var(--ui-muted);
+  white-space: nowrap;
+}
+.demo-design-chip {
+  padding: 2px 6px;
+  border: 1px solid var(--ui-border);
+  border-radius: 999px;
+  background: var(--ui-soft);
+  color: var(--ui-muted);
+  font-size: 11px;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.demo-design-chip[data-active="true"] {
+  border-color: var(--ui-accent);
+  background: color-mix(in srgb, var(--ui-accent) 12%, var(--ui-surface));
+  color: var(--ui-accent);
+}
 .demo-card-body,
 .demo-source {
   padding: 16px;

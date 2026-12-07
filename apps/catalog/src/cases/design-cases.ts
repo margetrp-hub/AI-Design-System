@@ -8,7 +8,11 @@ export type DesignCaseId =
   | "astryx"
   | "kinetic"
   | "claude"
-  | "ibm";
+  | "ibm"
+  | "brutal-drop"
+  | "nexus-command"
+  | "ios-spatial"
+  | "material-flow";
 
 export interface DesignCaseDefinition {
   id: DesignCaseId;
@@ -258,5 +262,120 @@ export const designCases: readonly DesignCaseDefinition[] = [
       mode: "dark",
     },
     source: source("ibm"),
+  },
+  {
+    id: "brutal-drop",
+    brand: "波普粗野",
+    name: "波普 · 潮玩发售与交互沙盒",
+    category: "产品展示",
+    description:
+      "以 2px 粗黑描边、零模糊硬偏移投影与波普明黄高对比结构承载限量发售活动与离线核销凭证。",
+    signature: [
+      "2px 纯黑描边与零模糊硬偏移立体按键",
+      "防误触右滑锁定抢购 + 离线 ISO 二维码核验",
+      "Bento 规格网格与高对比转化收口区",
+    ],
+    action: "右滑确认预订资格、切换线下核销码与点击 Bento 卡片",
+    components: [
+      "UiSlideToConfirm",
+      "UiQrCode",
+      "UiBentoGrid",
+      "UiCtaBand",
+      "UiBadge",
+      "UiButton",
+    ],
+    theme: {
+      design: "brutal",
+      palette: "pop",
+      buttonFeel: "stamp",
+      mode: "light",
+    },
+    source: source("figma"),
+  },
+  {
+    id: "nexus-command",
+    brand: "玄枢中台",
+    name: "玄枢 · 商业运营与对账指挥台",
+    category: "工作空间",
+    description:
+      "冷石灰高密工程中台，将实时吞吐面积图、安全区间弧形表盘、节点心跳矩阵与结算印章收归同一工作面。",
+    signature: [
+      "冷石灰底板、玄炭主墨与顶边微亮层次",
+      "流光趋势面积图与区域压差/负荷表盘",
+      "边缘心跳 RTT 矩阵与一键对账签章回单",
+    ],
+    action: "检视节点 RTT 延迟、切换灵动任务岛并落印交易凭证",
+    components: [
+      "UiSparkAreaChart",
+      "UiArcGauge",
+      "UiHeartbeatMatrix",
+      "UiDynamicIsland",
+      "UiPaymentSeal",
+      "UiUptimeCard",
+    ],
+    theme: {
+      design: "nexus",
+      palette: "nexus",
+      density: "compact",
+      mode: "light",
+    },
+    source: source("linear.app"),
+  },
+  {
+    id: "ios-spatial",
+    brand: "液态空间",
+    name: "液态 · 流体媒体控制台",
+    category: "内容与消费",
+    description:
+      "透明通透的流体表面配合多态灵动状态岛、指针高光胶囊按钮与弹性分页圆点，演绎媒体与设备控制台。",
+    signature: [
+      "高通透晴空蓝与多层折射胶囊工具面",
+      "五态灵动状态岛实时展开播放详情",
+      "收藏微粒开关与弹性分页圆点无缝联动",
+    ],
+    action: "展开灵动岛控制面板、切换分页页码并点击收藏",
+    components: [
+      "UiDynamicIsland",
+      "UiLiquidActionButton",
+      "UiPaginationDots",
+      "UiBookmarkToggle",
+      "UiButton",
+    ],
+    theme: {
+      design: "ios",
+      palette: "ios",
+      material: "liquid",
+      glassVariant: "clear",
+      transparency: 54,
+      mode: "light",
+    },
+    source: source("apple"),
+  },
+  {
+    id: "material-flow",
+    brand: "彩阶协作",
+    name: "彩阶 · 团队发布审阅室",
+    category: "工作空间",
+    description:
+      "无生硬边框的柔和材质分层，结合消息摇摆铃铛、四问状态机同步按钮与划线核对清单组织跨端发版评审。",
+    signature: [
+      "色阶分层容器、胶囊选态与彩阶蓝视觉体系",
+      "触发→进度→完成→失败重试闭环按钮",
+      "带 SVG 描边删除线的发版核对清单与消息提醒",
+    ],
+    action: "勾选清单项更新进度、触发同步状态机与推送提醒",
+    components: [
+      "UiAnimatedChecklist",
+      "UiActionFeedbackButton",
+      "UiNotificationBell",
+      "UiTabs",
+      "UiBadge",
+    ],
+    theme: {
+      design: "material",
+      palette: "google",
+      mode: "light",
+    },
+    source: source("material"),
   },
 ];

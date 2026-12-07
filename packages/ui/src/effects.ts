@@ -31,6 +31,21 @@ export { default as UiPullCordSwitch } from "./effects/UiPullCordSwitch.vue";
 export { default as UiElasticSlider } from "./effects/UiElasticSlider.vue";
 export { default as UiWaveLoader } from "./effects/UiWaveLoader.vue";
 export type { WaveLoaderVariant } from "./effects/UiWaveLoader.vue";
+export { default as UiSlideToConfirm } from "./effects/UiSlideToConfirm.vue";
+export { default as UiLiquidActionButton } from "./effects/UiLiquidActionButton.vue";
+export { default as UiDynamicIsland } from "./effects/UiDynamicIsland.vue";
+export type { DynamicIslandStatus } from "./effects/UiDynamicIsland.vue";
+export { default as UiPaymentSeal } from "./effects/UiPaymentSeal.vue";
+export type { PaymentSealStatus } from "./effects/UiPaymentSeal.vue";
+export { default as UiMagneticField } from "./effects/UiMagneticField.vue";
+export { default as UiActionFeedbackButton } from "./effects/UiActionFeedbackButton.vue";
+export type { ActionFeedbackState } from "./effects/UiActionFeedbackButton.vue";
+export { default as UiBookmarkToggle } from "./effects/UiBookmarkToggle.vue";
+export { default as UiNotificationBell } from "./effects/UiNotificationBell.vue";
+export { default as UiAnimatedChecklist } from "./effects/UiAnimatedChecklist.vue";
+export type { ChecklistItem } from "./effects/UiAnimatedChecklist.vue";
+export { default as UiPaginationDots } from "./effects/UiPaginationDots.vue";
+export { default as UiRippleSurface } from "./effects/UiRippleSurface.vue";
 export type {
   OrbitNode,
   DockItem,
@@ -44,4 +59,5 @@ export type {
   MorphButtonPhase,
   DitherMode,
   ProgressiveBlurDirection,
+  QrEccLevel,
 } from "@ai-design-system/effects";

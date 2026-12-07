@@ -14,6 +14,18 @@ import {
   UiInput,
   UiButton,
   UiBadge,
+  UiSparkAreaChart,
+  UiArcGauge,
+  UiHeartbeatMatrix,
+  UiDynamicIsland,
+  UiPaymentSeal,
+  UiUptimeCard,
+  UiAnimatedChecklist,
+  UiActionFeedbackButton,
+  UiNotificationBell,
+  type ChecklistItem,
+  type ActionFeedbackState,
+  type PaymentSealStatus,
   type PipelineStage,
   type LogStreamLine,
   type CodeSnippetTab,
@@ -25,7 +37,7 @@ import type { MorphButtonPhase, OpticalCommandItem } from "@ai-design-system/eff
 
 const props = withDefaults(
   defineProps<{
-    caseId: "vercel" | "linear";
+    caseId: "vercel" | "linear" | "nexus-command" | "material-flow";
     preview?: boolean;
   }>(),
   { preview: false },
@@ -325,6 +337,24 @@ function submitReviewComment() {
 }
 
 onBeforeUnmount(() => clearTimeout(buildTimer));
+
+const nexusSeal = ref<PaymentSealStatus>("sealed");
+const nexusLoad = ref(72);
+const materialFeedState = ref<ActionFeedbackState>("idle");
+const materialBellCount = ref(4);
+const materialChecklist = ref<ChecklistItem[]>([
+  { id: "m1", label: "检查多端 Token 边界一致性", done: true, note: "16 套色板校对完成" },
+  { id: "m2", label: "通过 Playwright 交互与窄屏测试", done: true, note: "390px / 1440px 无溢出" },
+  { id: "m3", label: "签署发布单并推送镜像仓库", done: false, note: "等待终审确认" },
+]);
+
+function triggerMaterialPublish() {
+  materialFeedState.value = "pending";
+  setTimeout(() => {
+    materialFeedState.value = "success";
+    emit("action", "彩阶发版检查已提交完成");
+  }, 360);
+}
 </script>
 
 <template>
@@ -426,7 +456,7 @@ onBeforeUnmount(() => clearTimeout(buildTimer));
     </section>
   </article>
 
-  <article v-else class="case-linear-root">
+  <article v-else-if="caseId === 'linear'" class="case-linear-root">
     <header class="case-linear-header">
       <div class="case-brand-cluster">
         <strong>◒ ORBIT</strong>
@@ -571,5 +601,103 @@ onBeforeUnmount(() => clearTimeout(buildTimer));
         </form>
       </section>
     </section>
+  </article>
+
+  <article v-else-if="caseId === 'nexus-command'" class="case-linear-shell" style="padding: 24px">
+    <section class="case-linear-header">
+      <div class="case-linear-brand">
+        <span class="case-dot" />
+        <strong>玄枢商业中台 · OPSHUB</strong>
+        <UiBadge tone="success">多区对账稳态</UiBadge>
+      </div>
+      <div class="ui-actions">
+        <UiDynamicIsland status="progress" title="日终对账批次" subtitle="HK-EAST · 自动平账" :progress="88" :expandable="false" />
+      </div>
+    </section>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-top: 16px">
+      <UiSparkAreaChart
+        title="网关清结算吞吐曲线"
+        :data="[310, 342, 338, 396, 412, 468, 455, 518, 540]"
+        :labels="['10:00', '10:05', '10:10', '10:15', '10:20', '10:25', '10:30', '10:35', '10:40']"
+        unit=" tx/s"
+        tone="accent"
+      />
+      <UiArcGauge
+        :value="nexusLoad"
+        :min="0"
+        :max="100"
+        :safe-range="[10, 82]"
+        :warning-at="78"
+        :danger-at="90"
+        unit="%"
+        label="算力结算水位"
+      />
+      <UiPaymentSeal
+        :status="nexusSeal"
+        amount="84,920.00"
+        title="华东分账确认凭证"
+        subtitle="所有商户通道对账无差异"
+        reference-id="NX-2026-0912"
+      >
+        <template #actions>
+          <UiButton size="sm" @click="nexusSeal = 'sealed'; emit('action', '玄枢结算印章已落定')">
+            签章落定
+          </UiButton>
+          <UiButton size="sm" variant="ghost" @click="nexusSeal = 'processing'; emit('action', '已重新发起复核签名')">
+            重新核验
+          </UiButton>
+        </template>
+      </UiPaymentSeal>
+    </div>
+
+    <div v-if="!preview" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; margin-top: 16px">
+      <UiHeartbeatMatrix
+        title="清结算边缘节点矩阵"
+        :items="[
+          { id: 'hz', label: '杭州主力', status: 'ok', latencyMs: 14, detail: '专线低延迟' },
+          { id: 'sg', label: '新加坡', status: 'ok', latencyMs: 42, detail: '跨境稳定' },
+          { id: 'tyo', label: '东京节点', status: 'warn', latencyMs: 158, detail: '高峰抖动' },
+          { id: 'fra', label: '法兰克福', status: 'ok', latencyMs: 88, detail: '备用链路畅通' },
+        ]"
+      />
+      <UiUptimeCard
+        service="日终清分通道"
+        :uptime-percent="99.98"
+        status="up"
+        variant="stepped"
+        :slices="[
+          { date: '12-01', status: 'up', note: '正常' },
+          { date: '12-02', status: 'up', note: '正常' },
+          { date: '12-03', status: 'degraded', note: '峰值限流 12s' },
+          { date: '12-04', status: 'up', note: '正常' },
+          { date: '12-05', status: 'up', note: '正常' },
+          { date: '12-06', status: 'up', note: '正常' },
+        ]"
+      />
+    </div>
+  </article>
+
+  <article v-else class="case-linear-shell" style="padding: 24px">
+    <section class="case-linear-header">
+      <div class="case-linear-brand">
+        <strong>彩阶发版审阅室 · RELEASE HUB</strong>
+        <UiBadge tone="accent">3 项待确认</UiBadge>
+      </div>
+      <div class="ui-actions">
+        <UiNotificationBell :count="materialBellCount" @click="materialBellCount++; emit('action', '推送了一条新的审阅通知')" />
+        <UiActionFeedbackButton
+          variant="send"
+          :state="materialFeedState"
+          label="提交发布单"
+          @trigger="triggerMaterialPublish"
+          @retry="triggerMaterialPublish"
+        />
+      </div>
+    </section>
+
+    <div style="margin-top: 16px; display: grid; gap: 16px">
+      <UiAnimatedChecklist v-model="materialChecklist" title="发版上线清单" />
+    </div>
   </article>
 </template>

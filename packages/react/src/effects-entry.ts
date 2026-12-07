@@ -57,6 +57,38 @@ export {
   type WaveLoaderVariant,
 } from "./craft.js";
 
+export {
+  UiSlideToConfirm,
+  UiLiquidActionButton,
+  UiDynamicIsland,
+  UiPaymentSeal,
+  UiMagneticField,
+  type UiSlideToConfirmProps,
+  type UiLiquidActionButtonProps,
+  type UiDynamicIslandProps,
+  type DynamicIslandStatus,
+  type UiPaymentSealProps,
+  type PaymentSealStatus,
+  type UiMagneticFieldProps,
+} from "./interaction.js";
+
+export {
+  UiActionFeedbackButton,
+  UiBookmarkToggle,
+  UiNotificationBell,
+  UiAnimatedChecklist,
+  UiPaginationDots,
+  UiRippleSurface,
+  type ActionFeedbackState,
+  type UiActionFeedbackButtonProps,
+  type UiBookmarkToggleProps,
+  type UiNotificationBellProps,
+  type ChecklistItem,
+  type UiAnimatedChecklistProps,
+  type UiPaginationDotsProps,
+  type UiRippleSurfaceProps,
+} from "./microinteractions.js";
+
 export type {
   OrbitNode,
   DockItem,
@@ -70,4 +102,5 @@ export type {
   MorphButtonPhase,
   DitherMode,
   ProgressiveBlurDirection,
+  QrEccLevel,
 } from "@ai-design-system/effects";
