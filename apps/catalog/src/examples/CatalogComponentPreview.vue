@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref } from "vue";
+import { computed, defineAsyncComponent, ref, watchEffect } from "vue";
 import {
   UiAccordion,
   UiActionFeedbackButton,
@@ -96,7 +96,10 @@ export interface PreviewComponentItem {
 }
 
 const props = defineProps<{ item: PreviewComponentItem }>();
-const emit = defineEmits<{ openDemo: [] }>();
+const emit = defineEmits<{
+  openDemo: [];
+  coverage: [payload: { exact: number; ready: boolean }];
+}>();
 
 const routeInfo = computed(() =>
   resolveComponentRoute(props.item.name, props.item.domain, props.item.layer),
@@ -275,7 +278,65 @@ const EXACT_HANDLED = new Set([
   "UiRateLimitBadge",
 ]);
 
-const isExactPreview = computed(() => EXACT_HANDLED.has(props.item.name));
+const CoreShellPreviews = defineAsyncComponent(
+  () => import("./previews/CoreShellPreviews.vue"),
+);
+const WorkbenchMaasPreviews = defineAsyncComponent(
+  () => import("./previews/WorkbenchMaasPreviews.vue"),
+);
+const EnterpriseDomainPreviews = defineAsyncComponent(
+  () => import("./previews/EnterpriseDomainPreviews.vue"),
+);
+const AiEffectsStudioPreviews = defineAsyncComponent(
+  () => import("./previews/AiEffectsStudioPreviews.vue"),
+);
+
+type PreviewModule = { HANDLED_NAMES?: readonly string[] };
+
+const coreHandled = ref<ReadonlySet<string>>(new Set());
+const workbenchHandled = ref<ReadonlySet<string>>(new Set());
+const enterpriseHandled = ref<ReadonlySet<string>>(new Set());
+const aiEffectsHandled = ref<ReadonlySet<string>>(new Set());
+const previewsReady = ref(false);
+
+let modulesLoadPromise: Promise<void> | null = null;
+function loadPreviewRegistries() {
+  if (!modulesLoadPromise) {
+    modulesLoadPromise = Promise.all([
+      import("./previews/CoreShellPreviews.vue") as Promise<PreviewModule>,
+      import("./previews/WorkbenchMaasPreviews.vue") as Promise<PreviewModule>,
+      import("./previews/EnterpriseDomainPreviews.vue") as Promise<PreviewModule>,
+      import("./previews/AiEffectsStudioPreviews.vue") as Promise<PreviewModule>,
+    ]).then(([coreMod, workbenchMod, enterpriseMod, aiEffectsMod]) => {
+      coreHandled.value = new Set(coreMod.HANDLED_NAMES ?? []);
+      workbenchHandled.value = new Set(workbenchMod.HANDLED_NAMES ?? []);
+      enterpriseHandled.value = new Set(enterpriseMod.HANDLED_NAMES ?? []);
+      aiEffectsHandled.value = new Set(aiEffectsMod.HANDLED_NAMES ?? []);
+      previewsReady.value = true;
+    });
+  }
+  return modulesLoadPromise;
+}
+
+void loadPreviewRegistries();
+
+const allExactHandled = computed(() => {
+  const merged = new Set(EXACT_HANDLED);
+  for (const n of coreHandled.value) merged.add(n);
+  for (const n of workbenchHandled.value) merged.add(n);
+  for (const n of enterpriseHandled.value) merged.add(n);
+  for (const n of aiEffectsHandled.value) merged.add(n);
+  return merged;
+});
+
+const isExactPreview = computed(() => allExactHandled.value.has(props.item.name));
+
+watchEffect(() => {
+  emit("coverage", {
+    exact: allExactHandled.value.size,
+    ready: previewsReady.value,
+  });
+});
 </script>
 
 <template>
@@ -904,8 +965,29 @@ const isExactPreview = computed(() => EXACT_HANDLED.has(props.item.name));
         <UiRateLimitBadge metric="TPM" :remaining="12000" :limit="100000" :reset-seconds="42" />
       </div>
 
-      <!-- 5. 其余域组件代表性实时样板 -->
+      <!-- 5. 懒加载全量真机预览子模块 (Core/Shell, Workbench/MaaS, Enterprise, AI/Effects/Studio) -->
+      <CoreShellPreviews
+        v-else-if="coreHandled.has(item.name)"
+        :name="item.name"
+      />
+      <WorkbenchMaasPreviews
+        v-else-if="workbenchHandled.has(item.name)"
+        :name="item.name"
+      />
+      <EnterpriseDomainPreviews
+        v-else-if="enterpriseHandled.has(item.name)"
+        :name="item.name"
+      />
+      <AiEffectsStudioPreviews
+        v-else-if="aiEffectsHandled.has(item.name)"
+        :name="item.name"
+      />
+
+      <!-- 6. 其余域组件兜底样板 -->
       <div v-else class="catalog-preview-stack">
+        <p v-if="!previewsReady" class="small muted" role="status">
+          正在装载扩展真机预览模块...
+        </p>
         <template v-if="item.domain === 'maas'">
           <UiQuotaGauge label="MaaS 域组件样式样例" :used="6200" :limit="10000" unit="K" />
           <div class="ui-actions">

@@ -684,10 +684,41 @@ onMounted(() => {
   </section>
 </template>
 <style scoped>
+.design-composer,
+.design-composer :deep(.composer-top-bar),
+.design-composer :deep(.composer-grid),
+.design-composer :deep(.composer-preview-column),
+.design-composer :deep(.composer-preview),
+.design-composer :deep(.composer-controls),
+.design-composer :deep(.composer-code) {
+  min-width: 0;
+  max-width: 100%;
+}
 .composer-choice-example {
   margin-top: 24px;
   padding: 24px;
   border-radius: var(--ui-panel-radius);
   background: var(--ui-surface);
+}
+@media (max-width: 600px) {
+  .composer-choice-example {
+    padding: 14px;
+  }
+  .design-composer :deep(.composer-pair) {
+    grid-template-columns: 1fr;
+  }
+  .design-composer :deep(.composer-save > .ui-field) {
+    min-width: 0;
+    width: 100%;
+    max-width: 100%;
+  }
+  .design-composer :deep(.composer-actions > .ui-field) {
+    width: 100%;
+    flex-wrap: wrap;
+  }
+  .design-composer :deep(.sample-showcase-objects) {
+    padding: 12px;
+    overflow: hidden;
+  }
 }
 </style>

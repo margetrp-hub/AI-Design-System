@@ -126,7 +126,7 @@ onBeforeUnmount(() => { stop(); demo.destroy(); });
       <UiBadge tone="info">流式 UI · 浏览器模拟</UiBadge>
     </div>
     <div class="ai-demo-layout">
-      <section class="ai-document">
+      <section class="ai-document" data-demo-names="UiAiSuggestion UiTextarea">
         <header>
           <span>▤</span>
           <div>
@@ -168,7 +168,7 @@ onBeforeUnmount(() => { stop(); demo.destroy(); });
           </div>
         </div>
       </section>
-      <aside class="ai-assistant" aria-label="页面助手">
+      <aside class="ai-assistant" data-demo-names="UiAiComposer UiToolActivity" aria-label="页面助手">
         <header>
           <span class="ui-ai-mark">✳</span><strong>页面助手</strong
           ><span>当前文档</span>
@@ -238,7 +238,7 @@ onBeforeUnmount(() => { stop(); demo.destroy(); });
 <style scoped>
 .ai-demo-layout {
   display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(340px, 0.9fr);
+  grid-template-columns: minmax(0, 1.1fr) minmax(min(100%, 340px), 0.9fr);
   border: 1px solid var(--ui-border);
   border-radius: var(--ui-panel-radius);
   overflow: hidden;
@@ -248,6 +248,7 @@ onBeforeUnmount(() => { stop(); demo.destroy(); });
 .ai-assistant > header {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 12px;
   padding: 18px 22px;
   min-height: 72px;
@@ -255,6 +256,7 @@ onBeforeUnmount(() => { stop(); demo.destroy(); });
 }
 .ai-document > header > div {
   flex: 1;
+  min-width: 0;
 }
 .ai-document header strong,
 .ai-assistant header strong {

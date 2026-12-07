@@ -47,6 +47,17 @@ const slashItems = [
 ];
 const feedbackVote = ref<"up" | "down" | null>(null);
 const feedbackTip = ref("");
+
+function submitAgentPrompt() {
+  const clean = agentPrompt.value.trim();
+  if (!clean) return;
+  approvalStatus.value = "pending";
+  feedbackTip.value = `已提交指令：「${clean}」，请在下方审阅人机审批卡。`;
+}
+
+function stopAgentPrompt() {
+  feedbackTip.value = "已停止当前模拟生成，草稿输入保留。";
+}
 </script>
 
 <template>
@@ -69,20 +80,21 @@ const feedbackTip = ref("");
     </div>
 
     <UiAgentShell
+      data-demo-names="UiAgentShell"
       :mode="agentMode"
       title="二呆助手 · 发布与运维审阅"
       subtitle="只读预检完成，高危动作均经人机审批卡授权"
       :status="approvalStatus === 'pending' ? 'thinking' : 'idle'"
     >
       <template #sidebar>
-        <p class="ui-muted-label">最近会话</p>
-        <div class="ui-stack-sm">
+        <p class="muted small" style="margin: 0 0 6px">最近会话</p>
+        <div class="form-stack" style="gap: 8px">
           <UiBadge tone="info">上线前风险复核</UiBadge>
           <UiBadge>CSS 分层按需迁移</UiBadge>
         </div>
       </template>
       <template #inspector>
-        <p class="ui-muted-label">运行上下文</p>
+        <p class="muted small" style="margin: 0 0 6px">运行上下文</p>
         <p style="font-size: 12px; color: var(--ui-muted)">模式：{{ agentMode }}</p>
         <p style="font-size: 12px; color: var(--ui-muted)">审批状态：{{ approvalStatus }}</p>
       </template>
@@ -94,13 +106,14 @@ const feedbackTip = ref("");
           重置审批演示
         </UiButton>
       </template>
-      <UiAgentPlanBar title="上线排查计划" :steps="agentPlanSteps" />
-      <UiChatMessage role="user" author="研发工程师" timestamp="10:12">
+      <UiAgentPlanBar data-demo-names="UiAgentPlanBar" title="上线排查计划" :steps="agentPlanSteps" />
+      <UiChatMessage data-demo-names="UiChatMessage" role="user" author="研发工程师" timestamp="10:12">
         帮我核对这次发布为何被健康检查拦截，并准备重新上线清单。
       </UiChatMessage>
       <UiChatMessage role="assistant" author="二呆" timestamp="10:12">
         <template #thinking>
           <UiThinkingBlock
+            data-demo-names="UiThinkingBlock"
             title="已检索 2 份归档日志与运维手册"
             duration-label="1.4s"
             status="done"
@@ -110,26 +123,29 @@ const feedbackTip = ref("");
         </template>
         失败源于健康检查端口就绪窗口（1200ms）小于容器冷启动耗时。建议先将就绪延迟提高到 3000ms，再执行只读预检。
         <UiCodeBlock
+          data-demo-names="UiCodeBlock"
           style="margin-top: 10px"
           language="yaml"
           title="建议探针配置片段"
           :code="agentPatchSnippet"
         />
         <template #citations>
-          <UiCitationList :items="agentCitations" variant="cards" />
+          <UiCitationList data-demo-names="UiCitationList" :items="agentCitations" variant="cards" />
         </template>
       </UiChatMessage>
       <UiMessageFeedback
         v-model="feedbackVote"
+        data-demo-names="UiMessageFeedback"
         :follow-ups="['导出回滚演练清单', '查看历史同类故障']"
         @reason="(r) => (feedbackTip = `已记录反馈原因：${r}`)"
         @follow-up="(q) => (agentPrompt = q)"
         @regenerate="feedbackTip = '已请求服务端重新生成回答'"
       />
-      <p v-if="feedbackTip" style="font-size: 12px; color: var(--ui-muted); margin: 0">
+      <p v-if="feedbackTip" role="status" style="font-size: 12px; color: var(--ui-muted); margin: 0">
         {{ feedbackTip }}
       </p>
       <UiApprovalCard
+        data-demo-names="UiApprovalCard"
         title="更新生产探针超时参数（仅预演演示）"
         description="将 readiness timeout 从 1200ms 调整为 3000ms，等待人工确认后交由部署服务执行。"
         risk="high"
@@ -143,6 +159,7 @@ const feedbackTip = ref("");
       />
       <template #composer>
         <UiSlashCommandMenu
+          data-demo-names="UiSlashCommandMenu"
           :open="slashOpen"
           :items="slashItems"
           style="margin-bottom: 8px"
@@ -151,17 +168,19 @@ const feedbackTip = ref("");
         />
         <UiAiComposer
           v-model="agentPrompt"
+          data-demo-names="UiAiComposer"
           label="向二呆 Agent 提问"
           context="Agent 外壳演示"
           :suggestions="['补充回滚预案', '导出审批记录']"
-          @submit="() => {}"
-          @stop="() => {}"
+          @submit="submitAgentPrompt"
+          @stop="stopAgentPrompt"
         />
       </template>
     </UiAgentShell>
 
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin-top: 14px">
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 14px; margin-top: 14px">
       <UiContextMeter
+        data-demo-names="UiContextMeter"
         :used="42000"
         :limit="128000"
         :segments="[
@@ -170,11 +189,12 @@ const feedbackTip = ref("");
           { label: '当前对话', tokens: 12000, tone: 'accent' },
         ]"
       />
-      <UiEvalScoreCard suite-name="回归评测基线" :score="96" :passed-count="48" :total-count="50" delta="+2.4%" />
-      <UiVoiceWaveBar :active="true" duration-label="00:14" />
+      <UiEvalScoreCard data-demo-names="UiEvalScoreCard" suite-name="回归评测基线" :score="96" :passed-count="48" :total-count="50" delta="+2.4%" />
+      <UiVoiceWaveBar data-demo-names="UiVoiceWaveBar" :active="true" duration-label="00:14" />
     </div>
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; margin-top: 14px">
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 14px; margin-top: 14px">
       <UiAgentQueue
+        data-demo-names="UiAgentQueue"
         :items="[
           { id: 'q1', agent: 'Planner', task: '生成变更清单', status: 'done', elapsed: '1.2s' },
           { id: 'q2', agent: 'Reviewer', task: '核对安全策略', status: 'running', elapsed: '0.8s' },
@@ -182,6 +202,7 @@ const feedbackTip = ref("");
         ]"
       />
       <UiToolSchemaPreview
+        data-demo-names="UiToolSchemaPreview"
         tool-name="query_telemetry"
         description="按时间区间与节点分组检索遥测切片"
         :parameters="[

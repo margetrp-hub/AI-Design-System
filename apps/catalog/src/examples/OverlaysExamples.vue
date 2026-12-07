@@ -31,6 +31,7 @@ const drawerOpen = ref(false);
 const sheetOpen = ref(false);
 const popoverOpen = ref(false);
 const popconfirmResult = ref("");
+const tooltipTriggerCount = ref(0);
 </script>
 
 <template>
@@ -42,7 +43,7 @@ const popconfirmResult = ref("");
     >
       <div class="ui-actions">
         <UiTooltip text="键盘聚焦也能看到这条说明。">
-          <UiButton>查看提示</UiButton>
+          <UiButton @click="tooltipTriggerCount++">查看提示</UiButton>
         </UiTooltip>
         <UiPopover v-model:open="popoverOpen" label="快速设置">
           <template #trigger>
@@ -63,7 +64,13 @@ const popconfirmResult = ref("");
           </div>
         </UiPopover>
       </div>
-      <p class="muted small">交互浮层可以聚焦、关闭并回到触发点。</p>
+      <p class="muted small" role="status">
+        {{
+          tooltipTriggerCount
+            ? `已触发提示按钮（${tooltipTriggerCount} 次）；悬停或聚焦同样可见说明，浮层可随时关闭并回到触发点。`
+            : "交互浮层可以聚焦、关闭并回到触发点。"
+        }}
+      </p>
     </DemoCard>
     <DemoCard
       title="就近气泡确认"

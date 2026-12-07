@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, defineAsyncComponent, onMounted, ref, watch } from "vue";
+import { computed, defineAsyncComponent, onMounted, onUnmounted, ref, watch } from "vue";
 import {
   UiPanel,
   UiBadge,
@@ -79,6 +79,49 @@ const layerFilter = ref("all");
 const domainFilter = ref("all");
 const showAll = ref(false);
 const selectedId = ref<string>("vue:UiAppearancePicker");
+const searchFieldRef = ref<HTMLElement | null>(null);
+const exactPreviewCount = ref<number | null>(null);
+
+const previewCoveragePercent = computed(() =>
+  exactPreviewCount.value === null
+    ? 0
+    : Math.min(
+        100,
+        Math.round((exactPreviewCount.value / Math.max(1, catalogCounts.vue)) * 100),
+      ),
+);
+
+function handlePreviewCoverage(payload: { exact: number; ready: boolean }) {
+  if (payload.ready) {
+    exactPreviewCount.value = payload.exact;
+  }
+}
+
+function handleSlashShortcut(event: KeyboardEvent) {
+  if (
+    event.key !== "/" ||
+    event.ctrlKey ||
+    event.metaKey ||
+    event.altKey ||
+    event.isComposing
+  ) {
+    return;
+  }
+  const target = event.target as HTMLElement | null;
+  const tag = target?.tagName;
+  if (
+    tag === "INPUT" ||
+    tag === "TEXTAREA" ||
+    tag === "SELECT" ||
+    target?.isContentEditable
+  ) {
+    return;
+  }
+  const input = searchFieldRef.value?.querySelector<HTMLInputElement>("input");
+  if (!input) return;
+  event.preventDefault();
+  input.focus();
+}
 
 async function loadIndex() {
   loading.value = true;
@@ -94,7 +137,14 @@ async function loadIndex() {
   }
 }
 
-onMounted(loadIndex);
+onMounted(() => {
+  void loadIndex();
+  window.addEventListener("keydown", handleSlashShortcut);
+});
+
+onUnmounted(() => {
+  window.removeEventListener("keydown", handleSlashShortcut);
+});
 
 const availableDomains = computed(() => {
   const seen = new Set<string>();
@@ -213,7 +263,7 @@ function resetFilters() {
     :description="`覆盖全部 ${catalogCounts.vue} Vue + ${catalogCounts.react} React（共 ${catalogCounts.total} 导出）；按需异步索引，点击卡片查看分层导入与 Props`"
   >
     <template #actions>
-      <div class="ui-actions">
+      <div class="ui-actions" style="flex-wrap: wrap; max-width: 100%">
         <UiExpandableSearch
           v-model="quickSearch"
           label="顶栏快捷检索组件"
@@ -228,11 +278,13 @@ function resetFilters() {
 
     <div class="catalog-search-shell">
       <div class="catalog-search-controls">
-        <UiInput
-          v-model="query"
-          label="按组件名、场景或关键词搜索"
-          placeholder="例如：UiAppearancePicker、毛玻璃、kanban、quota、审批..."
-        />
+        <div ref="searchFieldRef" style="min-width: 0">
+          <UiInput
+            v-model="query"
+            label="按组件名、场景或关键词搜索"
+            placeholder="按 / 聚焦搜索：UiAppearancePicker、毛玻璃、kanban..."
+          />
+        </div>
         <UiSelect
           v-model="layerFilter"
           label="导出分层"
@@ -293,10 +345,16 @@ function resetFilters() {
       </p>
       <template v-else>
         <div class="catalog-search-meta">
-          <span class="muted small">
-            匹配到 <strong>{{ filtered.length }}</strong> 个组件导出
-            <template v-if="activeQuery">（关键词：{{ activeQuery }}）</template>
-          </span>
+          <div class="catalog-search-meta-left">
+            <span class="muted small">
+              匹配到 <strong>{{ filtered.length }}</strong> 个组件导出
+              <template v-if="activeQuery">（关键词：{{ activeQuery }}）</template>
+            </span>
+            <UiBadge v-if="exactPreviewCount !== null" tone="success">
+              真机预览 {{ exactPreviewCount }} / {{ catalogCounts.vue }} ({{ previewCoveragePercent }}%)
+            </UiBadge>
+            <UiBadge v-else tone="info">真机预览 247 组件装载中…</UiBadge>
+          </div>
           <UiButton
             v-if="
               activeQuery ||
@@ -362,6 +420,7 @@ function resetFilters() {
             <CatalogComponentPreview
               :item="selectedItem"
               @open-demo="openComponentDemo(selectedItem)"
+              @coverage="handlePreviewCoverage"
             />
             <div class="catalog-inspector-block">
               <span class="small muted">推荐分层导入</span>

@@ -44,7 +44,7 @@ onBeforeUnmount(() => { session.destroy(); demo.destroy(); });
       </div>
       <UiBadge tone="info">SSE 设计实例 · 浏览器模拟</UiBadge>
     </div>
-    <div class="asset-toolbar">
+    <div class="asset-toolbar" data-demo-names="UiCommandDock">
       <UiCommandDock
         v-model="shell"
         label="终端外观"
@@ -68,6 +68,7 @@ onBeforeUnmount(() => { session.destroy(); demo.destroy(); });
       >
     </div>
     <UiTaskLog
+      data-demo-names="UiTaskLog"
       :entries="task.entries"
       :shell="shell as 'mac' | 'windows'"
       title="design-assets / inspect"

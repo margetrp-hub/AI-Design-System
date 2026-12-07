@@ -381,37 +381,13 @@ const taglineProgress = computed(() =>
 .craft-primitives-examples {
   display: grid;
   gap: 18px;
+  min-width: 0;
 }
-
-.craft-primitives-header {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 18px 20px;
-  border: 1px solid var(--ui-border);
-  border-radius: var(--ui-panel-radius);
-  background: var(--ui-surface);
-}
-
-.craft-primitives-header h2 {
-  margin: 6px 0;
-  font-size: 20px;
-  font-weight: 600;
-}
-
-.craft-primitives-header p {
-  margin: 0;
-  max-width: 66ch;
-  font-size: 13px;
-  line-height: 1.7;
-}
-
 .craft-primitives-controls {
   display: flex;
   align-items: center;
   gap: 12px;
+  flex-wrap: wrap;
 }
 
 .craft-dither-preview {

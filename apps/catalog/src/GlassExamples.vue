@@ -31,6 +31,14 @@ const sysReducedTransparency = ref(false)
 const localRespectReduce = ref(false)
 const quickSwitch = ref(true)
 
+const opticsPresets = [
+  { id: 'crystal', label: '晶莹水滴', size: 100, depth: 48, bend: 95, dispersion: 140, zoom: 112, frost: 1 },
+  { id: 'prism', label: '霓虹棱镜', size: 120, depth: 78, bend: 145, dispersion: 285, zoom: 132, frost: 0 },
+  { id: 'soft', label: '柔和磨砂', size: 100, depth: 42, bend: 80, dispersion: 60, zoom: 104, frost: 20 },
+] as const
+
+type OpticsPreset = (typeof opticsPresets)[number]
+
 const lensSize = ref([100])
 const lensDepth = ref([48])
 const lensBend = ref([95])
@@ -38,13 +46,29 @@ const lensDispersion = ref([140])
 const lensZoom = ref([112])
 const lensFrost = ref([1])
 
+function applyOpticsPreset(preset: OpticsPreset) {
+  lensSize.value = [preset.size]
+  lensDepth.value = [preset.depth]
+  lensBend.value = [preset.bend]
+  lensDispersion.value = [preset.dispersion]
+  lensZoom.value = [preset.zoom]
+  lensFrost.value = [preset.frost]
+}
+
+const activeOpticsPreset = computed(() =>
+  opticsPresets.find(
+    (p) =>
+      lensSize.value[0] === p.size &&
+      lensDepth.value[0] === p.depth &&
+      lensBend.value[0] === p.bend &&
+      lensDispersion.value[0] === p.dispersion &&
+      lensZoom.value[0] === p.zoom &&
+      lensFrost.value[0] === p.frost,
+  )?.id ?? null,
+)
+
 function resetOptics() {
-  lensSize.value = [100]
-  lensDepth.value = [48]
-  lensBend.value = [95]
-  lensDispersion.value = [140]
-  lensZoom.value = [112]
-  lensFrost.value = [1]
+  applyOpticsPreset(opticsPresets[0])
 }
 
 const respectReduceModel = computed({
@@ -515,7 +539,19 @@ function onPuckUp() {
           <strong>光学参数实时调节</strong>
           <span>拖动滑块实时改变上方液态玻璃的轮廓大小、倒角厚度、斯涅尔折射、色散裂变、悬停放大与磨砂雾度。</span>
         </div>
-        <UiButton size="sm" variant="ghost" @click="resetOptics">恢复默认</UiButton>
+        <div class="glass-tuners-actions" role="group" aria-label="光学预设">
+          <UiButton
+            v-for="preset in opticsPresets"
+            :key="preset.id"
+            size="sm"
+            :variant="activeOpticsPreset === preset.id ? 'primary' : 'secondary'"
+            :aria-pressed="activeOpticsPreset === preset.id"
+            @click="applyOpticsPreset(preset)"
+          >
+            {{ preset.label }}
+          </UiButton>
+          <UiButton size="sm" variant="ghost" @click="resetOptics">恢复默认</UiButton>
+        </div>
       </div>
       <div class="glass-tuners-grid">
         <div class="glass-tuner-item">
@@ -836,13 +872,25 @@ function onPuckUp() {
   padding: 14px 24px;
   border-radius: 999px;
   color: #ffffff;
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.22);
+  text-shadow:
+    0 1px 2px rgba(6, 10, 20, 0.56),
+    0 2px 10px rgba(6, 10, 20, 0.42);
 }
 .glass-study .glass-study-puck .ui-surface-content {
+  position: relative;
+  z-index: 1;
   display: inline-flex;
   align-items: center;
   gap: 10px;
   white-space: nowrap;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(10, 15, 30, 0.24) 0%,
+    rgba(10, 15, 30, 0.08) 72%,
+    transparent 100%
+  );
 }
 .glass-puck-dot {
   width: 12px;
@@ -905,6 +953,19 @@ function onPuckUp() {
   --ui-glass-blur: var(--glass-study-toolbar-frost, 3px);
   --ui-glass-saturation: 1.35;
   --ui-glass-brightness: 1.0;
+}
+.ui-theme[data-ui-mode="dark"] .glass-study .glass-study-puck {
+  text-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.86),
+    0 2px 12px rgba(0, 0, 0, 0.65);
+}
+.ui-theme[data-ui-mode="dark"] .glass-study .glass-study-puck .ui-surface-content {
+  background: radial-gradient(
+    ellipse at center,
+    rgba(6, 10, 22, 0.42) 0%,
+    rgba(6, 10, 22, 0.16) 72%,
+    transparent 100%
+  );
 }
 .ui-theme[data-ui-mode="dark"] .glass-study .glass-study-widgets .ui-button[data-variant="outline"] {
   color: #ffffff;
@@ -995,10 +1056,17 @@ function onPuckUp() {
 }
 .glass-tuners-head {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 10px 12px;
   margin-bottom: 14px;
+}
+.glass-tuners-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
 }
 .glass-tuners-head strong {
   display: block;

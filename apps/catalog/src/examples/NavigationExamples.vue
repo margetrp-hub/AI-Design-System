@@ -155,7 +155,12 @@ const accordionItems = [
               placeholder="输入关键词按 Enter..."
               @submit="navSearchSubmit = $event"
             />
-            <UiButton size="sm" variant="secondary">新建</UiButton>
+            <UiButton
+              size="sm"
+              variant="secondary"
+              @click="navSearchSubmit = '已触发顶栏「新建」快捷动作'"
+              >新建</UiButton
+            >
           </div>
         </div>
         <p class="demo-result" role="status">
@@ -231,3 +236,9 @@ const accordionItems = [
     </DemoCard>
   </div>
 </template>
+
+<style scoped>
+.expandable-navbar-mock {
+  flex-wrap: wrap;
+}
+</style>

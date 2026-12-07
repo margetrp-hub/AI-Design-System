@@ -289,7 +289,14 @@ const columns = [
           />
           <label class="ui-field">
             调节采样值（{{ gaugePressure }} Pa）
-            <input v-model.number="gaugePressure" type="range" min="-25" max="25" />
+            <input
+              v-model.number="gaugePressure"
+              type="range"
+              min="-25"
+              max="25"
+              :aria-label="`调节采样值，当前 ${gaugePressure} Pa`"
+              style="width: 100%; max-width: 100%"
+            />
           </label>
         </div>
       </div>

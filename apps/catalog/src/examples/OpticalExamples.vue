@@ -149,24 +149,19 @@ const morphPhase = ref<MorphButtonPhase>("deploy");
   </section>
 </template>
 
-<style>
+<style scoped>
 .optical-examples {
   display: grid;
   gap: 16px;
+  min-width: 0;
 }
-.optical-header {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 16px;
-}
-.optical-header h2 {
-  margin: 6px 0;
+.optical-examples .demo-grid > * {
+  min-width: 0;
 }
 .optical-controls {
   display: flex;
   align-items: center;
   gap: 12px;
+  flex-wrap: wrap;
 }
 </style>

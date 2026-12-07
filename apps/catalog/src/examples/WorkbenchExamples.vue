@@ -29,7 +29,7 @@ const totalCount = catalogCounts.total;
 const filterSearch = ref("");
 const checklistItems = ref<ChecklistItem[]>([
   { id: "c1", label: "梳理业务组件盘点清单", done: true, note: "覆盖 13 个在建仓库" },
-  { id: "c2", label: "对齐 Vue 与 React 导出契约", done: true, note: "477 个生产组件" },
+  { id: "c2", label: "对齐 Vue 与 React 导出契约", done: true, note: `${totalCount} 个生产组件` },
   { id: "c3", label: "跑通 2x 实拍 QA 与单主题 Skill", done: false, note: "发版前最终复核" },
 ]);
 const activeFilters = ref([
@@ -72,7 +72,8 @@ const demoRateMax = ref(80);
   <h2 class="ui-sr-only">业务工作台套件</h2>
   <div class="overview-grid">
     <UiPanel
-      style="grid-column: 1 / -1"
+      data-demo-names="UiStatCard UiFilterBar UiDateRangePicker UiChartCard UiEmptyState UiKeyValueEditor UiBulkActionBar"
+      style="grid-column: 1 / -1; min-width: 0; max-width: 100%"
       title="业务指标、筛选、环境变量与批量操作"
       description="UiStatCard、UiFilterBar、UiDateRangePicker、UiKeyValueEditor 与 UiBulkActionBar 组合"
     >
@@ -156,6 +157,7 @@ const demoRateMax = ref(80);
     </UiPanel>
 
     <UiPanel
+      data-demo-names="UiRateLimitBadge UiModelSelector UiRangeSlider UiBottomNav"
       style="grid-column: 1 / -1; min-width: 0; max-width: 100%"
       title="MaaS 网关、移动端五态底部导航与双向滚动条"
       description="模型选择器、配额限流与安全阈值滑条、5 态 UiBottomNav 及渐隐/高对比自适应双向滚动条"
@@ -229,6 +231,7 @@ const demoRateMax = ref(80);
     </UiPanel>
 
     <UiPanel
+      data-demo-names="UiDualCompare UiAnimatedChecklist"
       style="grid-column: 1 / -1; min-width: 0; max-width: 100%"
       title="前后视觉对比器与任务核对清单"
       description="分屏拖滑/并排双模式视觉对比（UiDualCompare）与带划线完成反馈的任务清单（UiAnimatedChecklist）"

@@ -119,6 +119,7 @@ const apiDrawerOpen = ref(false);
 const fineTuneOpen = ref(false);
 const themesTab = ref<"semantic" | "palettes" | "all">("semantic");
 const showBackToTop = ref(false);
+const avoidInspectorOverlap = ref(false);
 function focusMain() {
   document.getElementById("main-content")?.focus();
 }
@@ -364,7 +365,7 @@ function focusComponentCard(name: string) {
   let attempts = 0;
   const tryScroll = () => {
     const cards = Array.from(
-      document.querySelectorAll<HTMLElement>(".demo-card[data-demo-names]"),
+      document.querySelectorAll<HTMLElement>("[data-demo-names]"),
     );
     const target = cards.find((card) => {
       const list = (card.getAttribute("data-demo-names") || "")
@@ -482,11 +483,32 @@ const themeCode = computed(
 );
 let stopAutoHideScrollbars: (() => void) | undefined;
 let scrollRaf = 0;
+function updateBackToTopOverlap() {
+  if (!showBackToTop.value) {
+    avoidInspectorOverlap.value = false;
+    return;
+  }
+  const inspector = document.querySelector<HTMLElement>(".catalog-inspector");
+  if (!inspector) {
+    avoidInspectorOverlap.value = false;
+    return;
+  }
+  const rect = inspector.getBoundingClientRect();
+  const safeTopThreshold = window.innerHeight - 76;
+  const safeLeftThreshold = window.innerWidth - 136;
+  avoidInspectorOverlap.value =
+    rect.width > 0 &&
+    rect.height > 0 &&
+    rect.bottom > safeTopThreshold &&
+    rect.top < window.innerHeight - 16 &&
+    rect.right > safeLeftThreshold;
+}
 function handleBackToTopScroll() {
   if (scrollRaf) return;
   scrollRaf = window.requestAnimationFrame(() => {
     scrollRaf = 0;
     showBackToTop.value = window.scrollY > 560;
+    updateBackToTopOverlap();
   });
 }
 function scrollToTop() {
@@ -496,6 +518,7 @@ function scrollToTop() {
 onMounted(() => {
   stopAutoHideScrollbars = enableAutoHideScrollbars({ idleMs: 800 });
   window.addEventListener("scroll", handleBackToTopScroll, { passive: true });
+  window.addEventListener("resize", handleBackToTopScroll, { passive: true });
   handleBackToTopScroll();
   try {
     const p = JSON.parse(
@@ -524,6 +547,7 @@ onMounted(() => {
 onUnmounted(() => {
   stopAutoHideScrollbars?.();
   window.removeEventListener("scroll", handleBackToTopScroll);
+  window.removeEventListener("resize", handleBackToTopScroll);
   if (scrollRaf) {
     window.cancelAnimationFrame(scrollRaf);
     scrollRaf = 0;
@@ -977,6 +1001,7 @@ watch(view, () => {
           size="sm"
           variant="secondary"
           class="back-to-top-btn"
+          :class="{ 'is-avoiding-inspector': avoidInspectorOverlap }"
           aria-label="回到顶部"
           @click="scrollToTop"
         >

@@ -234,12 +234,13 @@ onUnmounted(() => window.removeEventListener("hashchange", readRoute));
       <div class="case-detail-toolbar">
         <div class="case-view-switch" role="group" aria-label="案例视图">
           <button
+            type="button"
             :aria-pressed="panel === 'preview'"
             @click="panel = 'preview'"
           >
             交互预览
           </button>
-          <button :aria-pressed="panel === 'use'" @click="panel = 'use'">
+          <button type="button" :aria-pressed="panel === 'use'" @click="panel = 'use'">
             设计与接入
           </button>
         </div>
@@ -389,6 +390,7 @@ onUnmounted(() => window.removeEventListener("hashchange", readRoute));
         <button
           v-for="category in categories"
           :key="category"
+          type="button"
           :aria-pressed="filter === category"
           @click="filter = category"
         >
@@ -405,7 +407,7 @@ onUnmounted(() => window.removeEventListener("hashchange", readRoute));
           ? `找到 ${results.length} 个案例`
           : `${designCases.length} 个可交互案例`
       }}</span>
-      <button v-if="filtered" class="case-clear" @click="reset">
+      <button v-if="filtered" type="button" class="case-clear" @click="reset">
         <X :size="14" />清除筛选
       </button>
       <div class="case-design-strip" role="group" aria-label="按 10 套风格筛选">
@@ -452,3 +454,30 @@ onUnmounted(() => window.removeEventListener("hashchange", readRoute));
     </div>
   </section>
 </template>
+<style scoped>
+.case-library-detail,
+.case-library-gallery,
+.case-library-notes pre {
+  min-width: 0;
+  max-width: 100%;
+}
+.case-control-select select {
+  background: var(--ui-surface);
+  color: var(--ui-text);
+  border-color: var(--ui-border);
+}
+@media (max-width: 600px) {
+  .case-detail-toolbar,
+  .case-live-controls,
+  .case-control-select {
+    min-width: 0;
+    max-width: 100%;
+  }
+  .case-control-select {
+    flex: 1 1 auto;
+  }
+  .case-control-select select {
+    max-width: 100%;
+  }
+}
+</style>

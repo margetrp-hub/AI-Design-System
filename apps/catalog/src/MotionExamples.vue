@@ -30,6 +30,7 @@ const route=ref('edit'),routeDraft=ref('页面来回切换，输入仍保留'),r
 const status=ref<'idle'|'pending'|'refreshing'|'success'|'error'|'cancelled'>('idle'),loaded=ref(false),receipt=ref(0)
 const coinFlipped = ref(false);
 const tidePct = ref(68);
+const magneticClicks = ref(0);
 const microFilter = ref("全部");
 const MICRO_CATALOG: ReadonlyArray<{ id: string; name: string; group: string; rule: string; target: string }> = [
   { id: "01", name: "明暗条", group: "加载", rule: "运行态轮播明暗，结束收敛", target: "UiWaveLoader (bars)" },
@@ -90,7 +91,7 @@ onUnmounted(()=>request?.abort())
 <template>
   <section class="motion-examples" aria-label="动效演示">
     <div class="demo-grid">
-      <DemoCard title="指针倾斜与磁吸" names="UiMotionSurface" code='<UiMotionSurface effect="tilt"><UiPanel title="作品预览">你的内容</UiPanel></UiMotionSurface>'><div class="motion-surface-samples"><UiMotionSurface effect="tilt"><UiPanel title="随指针轻轻转动"><p>保持点击区域稳定，只让展示层回应指针。</p></UiPanel></UiMotionSurface><UiMotionSurface effect="magnetic"><UiButton variant="primary">轻量磁吸 ↗</UiButton></UiMotionSurface></div></DemoCard>
+      <DemoCard title="指针倾斜与磁吸" names="UiMotionSurface" code='<UiMotionSurface effect="tilt"><UiPanel title="作品预览">你的内容</UiPanel></UiMotionSurface>'><div class="motion-surface-samples"><UiMotionSurface effect="tilt"><UiPanel title="随指针轻轻转动"><p>保持点击区域稳定，只让展示层回应指针。</p></UiPanel></UiMotionSurface><UiMotionSurface effect="magnetic"><UiButton variant="primary" @click="magneticClicks++">轻量磁吸 ↗{{ magneticClicks ? ` (${magneticClicks})` : "" }}</UiButton></UiMotionSurface></div></DemoCard>
       <DemoCard title="字符解码" names="UiTextScramble" code='<UiTextScramble text="DESIGN IN MOTION" :replay="replay" />'><h2 class="motion-display"><UiTextScramble text="DESIGN IN MOTION" :replay="replay" /></h2><UiButton @click="replay++">重播字符解码</UiButton><p class="muted small">用于短标题；日志、错误和金额直接显示。减少动态时立即显示完整文字。</p></DemoCard>
       <DemoCard title="文字显现" names="UiTextReveal" code='<UiTextReveal text="让细节自然出现" effect="blur" by="character" :replay="replay" />'>
        <div class="form-stack"><UiSelect v-model="textEffect" label="文字动画" :options="[{value:'blur',label:'模糊渐显'},{value:'rise',label:'逐字上浮'},{value:'fade',label:'逐字淡入'}]"/><h2 class="motion-display"><UiTextReveal text="让细节自然出现。" :effect="textEffect" by="character" :replay="replay"/></h2><UiButton @click="replay++">重播文字动画</UiButton><p class="muted small">整段文字始终可读屏；切换、重播和减少动态不会丢字。</p></div>
@@ -200,21 +201,32 @@ onUnmounted(()=>request?.abort())
         <div class="form-stack">
           <div class="ui-actions">
             <UiMagneticField tilt>
-              <UiButton variant="primary">悬停磁吸容器</UiButton>
+              <UiButton variant="primary" @click="tidePct = tidePct >= 92 ? 24 : tidePct + 22">
+                悬停磁吸 · 调水位
+              </UiButton>
             </UiMagneticField>
             <button
               type="button"
               class="ui-coin-flip ui-button"
               data-variant="secondary"
               :data-flipped="coinFlipped ? 'true' : undefined"
+              :aria-pressed="coinFlipped"
               @click="coinFlipped = !coinFlipped"
             >
-              {{ coinFlipped ? "背面已翻转" : "3D 翻转徽章" }}
+              <span :style="coinFlipped ? { display: 'inline-block', transform: 'rotateY(180deg)' } : undefined">
+                {{ coinFlipped ? "背面已翻转" : "3D 翻转徽章" }}
+              </span>
             </button>
-            <div class="ui-tide-progress" :style="{ '--ui-tide-p': `${tidePct}%` }" aria-label="潮汐进度示例">
+            <button
+              type="button"
+              class="ui-tide-progress"
+              :style="{ '--ui-tide-p': `${tidePct}%`, cursor: 'pointer' }"
+              aria-label="点击切换潮汐进度示例"
+              @click="tidePct = tidePct >= 92 ? 24 : tidePct + 22"
+            >
               <span class="ui-tide-progress-fill" aria-hidden="true" />
               <span style="position: relative; z-index: 1" class="ui-tabular-nums">{{ tidePct }}%</span>
-            </div>
+            </button>
           </div>
           <UiRippleSurface bouncy>
             <div class="ui-breath-strip" data-tone="info" style="padding-top: 6px">
@@ -238,6 +250,7 @@ onUnmounted(()=>request?.abort())
             :key="g"
             size="sm"
             :variant="microFilter === g ? 'primary' : 'ghost'"
+            :aria-pressed="microFilter === g"
             @click="microFilter = g"
           >
             {{ g }}

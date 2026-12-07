@@ -45,7 +45,7 @@ const code = `import { UiStudioScene, UiStudioAvatar } from '@ai-design-system/u
 </script>
 <template>
   <div class="asset-stack">
-    <div class="catalog-subbar">
+    <div class="catalog-subbar" data-demo-names="UiWordSwitch">
       <div class="catalog-subbar-meta">
         <h2 class="catalog-subbar-title">栖间 Studio</h2>
         <span class="catalog-subbar-desc"
@@ -59,7 +59,7 @@ const code = `import { UiStudioScene, UiStudioAvatar } from '@ai-design-system/u
         paused ? "播放文字" : "暂停文字"
       }}</UiButton>
     </div>
-    <UiStudioWorkbench title="栖间创作室">
+    <UiStudioWorkbench data-demo-names="UiStudioWorkbench UiStudioScene UiStudioAvatar" title="栖间创作室">
       <template #header
         ><div class="studio-wordmark">
           <span>⌑</span><strong>栖间 / Studio 01</strong>
@@ -101,7 +101,7 @@ const code = `import { UiStudioScene, UiStudioAvatar } from '@ai-design-system/u
         >柔和日光、木质工作位与几何伙伴。角色、场景、详情骨架可分别使用。</template
       >
     </UiStudioWorkbench>
-    <div class="studio-notes">
+    <div class="studio-notes" data-demo-names="UiFoldedNote">
       <UiFoldedNote title="形状先于配色" label="DESIGN NOTE / 01"
         >拱窗、开放空间、柔软边缘和适量留白，共同构成气质。<template #detail
           >保留同一配色比较视觉语言：导航、文字、组件几何和材质仍应有区别。颜色只是其中一个维度。</template
@@ -127,7 +127,7 @@ const code = `import { UiStudioScene, UiStudioAvatar } from '@ai-design-system/u
 }
 .studio-wordmark > span {
   font-size: 30px;
-  color: #6d8975;
+  color: var(--ui-accent);
 }
 .studio-inspector {
   display: grid;

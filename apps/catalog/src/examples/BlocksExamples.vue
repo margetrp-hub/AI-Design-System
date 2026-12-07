@@ -28,6 +28,7 @@ const headerCollapsible = ref(true);
 const headerProgress = ref([0]);
 const headerTint = ref("#0f172a");
 const headerDrag = ref(false);
+const headerPublishNotice = ref("");
 
 const ctaLayout = ref<"split" | "centered" | "banner">("split");
 const ctaSurface = ref<"plain" | "tinted" | "contrast">("tinted");
@@ -127,16 +128,25 @@ const footerLegal = [
           >
             <template #actions>
               <UiBadge tone="info">contrast 自动校验</UiBadge>
-              <UiButton size="sm" variant="primary">发布变更</UiButton>
+              <UiButton
+                size="sm"
+                variant="primary"
+                @click="headerPublishNotice = '已模拟触发页头「发布变更」动作（演示状态）'"
+                >发布变更</UiButton
+              >
             </template>
           </UiPageHeader>
         </div>
+        <p v-if="headerPublishNotice" class="demo-result" role="status">
+          {{ headerPublishNotice }}
+        </p>
       </div>
     </DemoCard>
 
     <UiPanel
       v-if="tab === 'cta' || tab === 'all'"
-      style="grid-column: 1 / -1"
+      data-demo-names="UiCtaBand UiSiteFooter"
+      style="grid-column: 1 / -1; min-width: 0; max-width: 100%"
       title="官网全链路：高转化 CTA 与站点页脚"
       description="遵循 60/30/10 配色角色、text-wrap: balance 排版平衡与语义化多栏响应式页脚"
     >
@@ -206,7 +216,8 @@ const footerLegal = [
 
     <UiPanel
       v-if="tab === 'bento' || tab === 'all'"
-      style="grid-column: 1 / -1"
+      data-demo-names="UiBentoGrid"
+      style="grid-column: 1 / -1; min-width: 0; max-width: 100%"
       title="主次 Bento 信息网格"
       description="按业务权重分栏展示核心能力，响应式自动堆叠不截断"
     >
@@ -214,8 +225,8 @@ const footerLegal = [
         :tiles="[
           { id: 't1', title: `${catalogCounts.vue} Vue 组件`, summary: '覆盖核心工作台、MaaS 网关、数据平台与多模态收件箱', tag: 'CORE/AI' },
           { id: 't2', title: `${catalogCounts.react} React 组件`, summary: '零新增三方运行时依赖，全量 Typed Props 与 SSR 齐平', tag: 'PARITY' },
-          { id: 't3', title: '6 套主力视觉语言', summary: '静序、流璃、墨界、格构、织光、素构支持单语言按需打包', tag: 'TOKENS' },
-          { id: 't4', title: '8 套旗舰案例', summary: '独立渲染架构，支持实时多端视口调试与 AI 简报一键导出', tag: 'CASES' },
+          { id: 't3', title: '10 套视觉语言', summary: '静序、液态、霜降、彩阶、墨界、格构、织光、素构、波普、玄枢支持按需打包', tag: 'TOKENS' },
+          { id: 't4', title: '12 套旗舰案例', summary: '独立渲染架构，支持实时多端视口调试与 AI 简报一键导出', tag: 'CASES' },
         ]"
       />
     </UiPanel>

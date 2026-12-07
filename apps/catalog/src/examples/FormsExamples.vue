@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref } from "vue";
+import { computed, onUnmounted, ref } from "vue";
 import {
   UiNumberInput,
   UiInput,
@@ -87,6 +87,13 @@ function triggerSend() {
     sendState.value = "success";
   }, 320);
 }
+
+onUnmounted(() => {
+  if (dlTimer) {
+    clearInterval(dlTimer);
+    dlTimer = null;
+  }
+});
 
 const buttonTranslations: Record<string, { cancel: string; action: string }> = {
   zh: { cancel: "取消", action: "下载全部文件" },
@@ -324,8 +331,12 @@ const plans = [{ value: "personal", label: "个人", description: "独立创作"
           <UiLiquidActionButton variant="primary" @click="toast.notify({ title: '已触发液态主动作', tone: 'success' })">
             液态主操作
           </UiLiquidActionButton>
-          <UiLiquidActionButton variant="glass">玻璃高光态</UiLiquidActionButton>
-          <UiLiquidActionButton variant="ghost">轻量边界</UiLiquidActionButton>
+          <UiLiquidActionButton variant="glass" @click="toast.notify({ title: '已触发玻璃高光态动作', tone: 'info' })">
+            玻璃高光态
+          </UiLiquidActionButton>
+          <UiLiquidActionButton variant="ghost" @click="toast.notify({ title: '已触发轻量边界动作' })">
+            轻量边界
+          </UiLiquidActionButton>
         </div>
         <UiSeparator label="四问状态机（触发 → 进度 → 完成 / 失败重试）" />
         <div class="ui-actions">

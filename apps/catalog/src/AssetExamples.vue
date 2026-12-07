@@ -159,6 +159,7 @@ const dockCode = '<UiCommandDock v-model="view" :items="items" />';
     </div>
     <UiAuthLayout
       v-if="scene === 'admin'"
+      data-demo-names="UiAuthLayout UiBackdrop UiGlowBorder"
       pattern="centered"
       label="管理员登录视觉资产"
       class="ui-auth-console"
@@ -229,6 +230,7 @@ const dockCode = '<UiCommandDock v-model="view" :items="items" />';
     </UiAuthLayout>
     <section
       v-else-if="scene === 'field'"
+      data-demo-names="UiBackdrop"
       class="asset-particle-home"
       aria-label="OHLAOO 企业首页粒子背景"
     >
@@ -273,7 +275,11 @@ const dockCode = '<UiCommandDock v-model="view" :items="items" />';
         /></label>
       </div>
     </section>
-    <UiAuthLayout v-else label="代理登录视觉资产"
+    <UiAuthLayout
+      v-else
+      data-demo-names="UiAuthLayout UiBackdrop UiAuthCharacters"
+      label="代理登录视觉资产"
+    >
       ><template #visual
         ><UiBackdrop
           :key="retryKey"
@@ -323,7 +329,7 @@ const dockCode = '<UiCommandDock v-model="view" :items="items" />';
       ></UiAuthLayout
     >
     <div class="asset-showcase-grid">
-      <UiGlowBorder :paused="paused"
+      <UiGlowBorder data-demo-names="UiGlowBorder UiSignalOrbit" :paused="paused"
         ><span class="asset-kicker">SIGNAL / RELATIONSHIPS</span>
         <h2>让连接被看见。</h2>
         <p class="asset-muted">
@@ -338,8 +344,8 @@ const dockCode = '<UiCommandDock v-model="view" :items="items" />';
           @select="selectedNode = $event"
       /></UiGlowBorder>
       <div class="asset-stack">
-        <UiTerminal :lines="lines" title="真实预览状态" />
-        <div class="ui-surface">
+        <UiTerminal data-demo-names="UiTerminal" :lines="lines" title="真实预览状态" />
+        <div class="ui-surface" data-demo-names="UiTimeline">
           <h3>处理进度</h3>
           <UiTimeline :steps="steps" @action="step = !step" />
         </div>
