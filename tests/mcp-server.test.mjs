@@ -108,7 +108,7 @@ function createMcpClient(frameMode = "ndjson") {
 
 test("package.json exposes ui:mcp script without altering version or dependencies", () => {
   const pkg = JSON.parse(readFileSync(path.join(root, "package.json"), "utf8"));
-  assert.equal(pkg.version, "1.17.0");
+  assert.equal(pkg.version, "1.18.0");
   assert.equal(pkg.scripts["ui:mcp"], "node scripts/mcp-server.mjs");
 });
 
@@ -123,7 +123,7 @@ test("MCP server handles NDJSON handshake, 9 tools, 3 resources, 2 prompts, and 
     });
     assert.equal(init.result.protocolVersion, "2024-11-05");
     assert.equal(init.result.serverInfo.name, "ohlao-craft-ui-mcp");
-    assert.equal(init.result.serverInfo.version, "1.17.0");
+    assert.equal(init.result.serverInfo.version, "1.18.0");
     assert.ok(init.result.capabilities.tools);
     assert.ok(init.result.capabilities.resources);
     assert.ok(init.result.capabilities.prompts);
@@ -196,7 +196,7 @@ test("MCP server handles NDJSON handshake, 9 tools, 3 resources, 2 prompts, and 
       arguments: { framework: "vue", page: "admin", design: "geist", raw: true },
     });
     assert.equal(briefRes.result.isError, false);
-    assert.match(briefRes.result.content[0].text, /# DESIGN\.md · ADMIN 设计简报（vue · geist · v1\.17\.0）/);
+    assert.match(briefRes.result.content[0].text, /# DESIGN\.md · ADMIN 设计简报（vue · geist · v1\.18\.0）/);
 
     // Tools: design_prompt
     const promptRes = await client.request("tools/call", {

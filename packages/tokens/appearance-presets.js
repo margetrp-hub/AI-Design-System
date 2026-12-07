@@ -13,20 +13,24 @@ export const DEFAULT_DENSITIES = Object.freeze([
 ]);
 
 export const DEFAULT_DESIGNS = Object.freeze([
-  { value: "base", label: "静序 · 清晰工作台", description: "标准均衡、清晰利落的通用工作台" },
+  { value: "base", label: "静序 · 纯平工作台", description: "零阴影纯平色块分区、1px 发丝边框与高可读极简工作台" },
   { value: "ios", label: "液态 · 玻璃", description: "原生流体折射镜片、悬浮双岛与宽椭圆胶囊" },
   { value: "material", label: "彩阶 · 质感层级", description: "无硬框色调分层、胶囊指示器与柔和浮影" },
   { value: "glass", label: "霜降 · 冰川", description: "冷调霜透磨砂、1px 冰晶/黑金微光描边与克制浮层" },
-  { value: "geist", label: "墨界 · 精密工程", description: "纯黑白高反差、零阴影硬描边与 80px 等宽工程网格" },
+  { value: "geist", label: "墨界 · 简约黑白", description: "纯黑白高反差、零阴影硬描边与 80px 等宽工程网格" },
   { value: "carbon", label: "格构 · 工业蓝图", description: "绝对直角、底划线输入与深黑顶栏高密网格" },
   { value: "atelier", label: "织光 · 柔光展陈", description: "舒展字阶、漫射光晕与轻柔展陈卡片" },
   { value: "astryx", label: "素构 · 温润纸墨", description: "宣纸微纹、衬线展示大标题与朱印按压质感" },
+  { value: "brutal", label: "波普 · 粗野扁平", description: "2px 纯黑实线边框、零模糊硬偏移阴影与高饱和撞色平面" },
+  { value: "nexus", label: "玄枢 · 商业中台", description: "浅灰石面、玄炭墨主色、高密经营数据表与沉稳垂直中台" },
 ]);
 
 export const DEFAULT_PALETTES = Object.freeze([
   { value: "ios", label: "晴空蓝", swatch: "#007AFF" },
   { value: "google", label: "彩阶蓝", swatch: "#0B57D0" },
   { value: "glacier", label: "冰川蓝", swatch: "#0E63E5" },
+  { value: "pop", label: "波普撞色", swatch: "#FFD400" },
+  { value: "nexus", label: "玄枢炭墨", swatch: "#282828" },
   { value: "black-gold", label: "黑金流光", swatch: "#D4AF37" },
   { value: "vermilion", label: "和纸朱印", swatch: "#B83828" },
   { value: "mineral", label: "莫兰迪石青", swatch: "#355A66" },
@@ -122,6 +126,26 @@ export const DEFAULT_BUNDLES = Object.freeze([
     palette: "mineral",
     mode: "light",
     swatches: ["#f3f1ec", "#355a66"],
+  },
+  {
+    id: "pop-brutal",
+    label: "波普 · 粗野扁平",
+    badge: "波普扁平",
+    description: "奶油米白画布搭配 2px 黑框、明黄撞色与硬偏移阴影",
+    design: "brutal",
+    palette: "pop",
+    mode: "light",
+    swatches: ["#fffdf5", "#ffd400", "#111111"],
+  },
+  {
+    id: "nexus-console",
+    label: "玄枢 · 商业中台",
+    badge: "商业中台",
+    description: "浅灰石面与玄炭墨主色打造高密沉稳经营驾驶舱",
+    design: "nexus",
+    palette: "nexus",
+    mode: "light",
+    swatches: ["#f1f2f4", "#282828"],
   },
 ]);
 

@@ -21,17 +21,21 @@ const themePreset = ref<
   | "paper"
   | "atelier"
   | "clarity"
+  | "pop"
+  | "nexus"
 >("liquid");
 const themePresetOptions = [
   { id: "liquid", label: "液态 · 玻璃", tag: "liquid" },
   { id: "frost", label: "霜降 · 冰川", tag: "frost" },
   { id: "frost-gold", label: "霜降 · 黑金", tag: "frost-gold" },
   { id: "tonal", label: "彩阶 · 质感层级", tag: "tonal" },
-  { id: "ink", label: "墨界 · 精密工程", tag: "ink" },
+  { id: "ink", label: "墨界 · 简约黑白", tag: "ink" },
   { id: "grid", label: "格构 · 工业蓝图", tag: "grid" },
   { id: "paper", label: "素构 · 温润纸墨", tag: "paper" },
   { id: "atelier", label: "织光 · 柔光展陈", tag: "atelier" },
-  { id: "clarity", label: "静序 · 清晰工作台", tag: "clarity" },
+  { id: "clarity", label: "静序 · 纯平工作台", tag: "clarity" },
+  { id: "pop", label: "波普 · 粗野扁平", tag: "pop" },
+  { id: "nexus", label: "玄枢 · 商业中台", tag: "nexus" },
 ] as const;
 const quickThemeCode = computed(() =>
   framework.value === "vue"

@@ -18,6 +18,8 @@ export const palettes = [
   { value: "mineral", label: "莫兰迪石青" },
   { value: "google", label: "彩阶蓝" },
   { value: "ios", label: "晴空蓝" },
+  { value: "pop", label: "波普明黄" },
+  { value: "nexus", label: "玄炭石灰" },
 ];
 export const navigationSections = [
   {

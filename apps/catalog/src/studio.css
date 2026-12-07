@@ -229,6 +229,99 @@ details p { overflow-wrap:anywhere; }
 .studio-shell[data-ui-design="astryx"] .studio-sidebar { background: var(--ui-raised); }
 .studio-shell[data-ui-design="astryx"] .theme-toolbar { border-radius: 16px; }
 
+/* 3b. Base (静序 · 纯平工作台), Brutal (波普 · 粗野扁平), Nexus (玄枢 · 商业中台) Full Shells */
+.studio-shell[data-ui-design="base"] {
+  background: var(--ui-canvas);
+}
+.studio-shell[data-ui-design="base"] .studio-sidebar {
+  background: var(--ui-soft);
+  border-right: 1px solid var(--ui-border);
+}
+.studio-shell[data-ui-design="base"] .studio-topbar,
+.studio-shell[data-ui-design="base"] .theme-toolbar {
+  background: var(--ui-surface);
+  box-shadow: none;
+  border-color: var(--ui-border);
+}
+.studio-shell[data-ui-design="base"] .theme-toolbar {
+  border-radius: 10px;
+}
+.studio-shell[data-ui-design="base"] .studio-sidebar nav button {
+  border-radius: 6px;
+}
+.studio-shell[data-ui-design="base"] .studio-sidebar nav button[aria-current] {
+  background: var(--ui-surface);
+  color: var(--ui-text);
+  border: 1px solid var(--ui-border);
+  font-weight: 600;
+}
+
+.studio-shell[data-ui-design="brutal"] {
+  background: var(--ui-canvas);
+}
+.studio-shell[data-ui-design="brutal"] .studio-sidebar {
+  background: var(--ui-surface);
+  border-right: 2px solid var(--ui-border);
+}
+.studio-shell[data-ui-design="brutal"] .studio-topbar {
+  background: var(--ui-surface);
+  border-bottom: 2px solid var(--ui-border);
+}
+.studio-shell[data-ui-design="brutal"] .theme-toolbar {
+  border: 2px solid var(--ui-border);
+  border-radius: 10px;
+  background: var(--ui-surface);
+  box-shadow: 4px 4px 0 var(--ui-border);
+}
+.studio-shell[data-ui-design="brutal"][data-ui-mode="dark"] .theme-toolbar {
+  box-shadow: 4px 4px 0 #ffd400;
+}
+.studio-shell[data-ui-design="brutal"] .theme-toolbar-mode {
+  border: 2px solid var(--ui-border);
+  border-radius: 6px;
+  box-shadow: 2px 2px 0 var(--ui-border);
+}
+.studio-shell[data-ui-design="brutal"] .studio-sidebar nav button {
+  border-radius: 6px;
+  font-weight: 600;
+}
+.studio-shell[data-ui-design="brutal"] .studio-sidebar nav button[aria-current] {
+  background: #ffd400;
+  color: #111111;
+  border: 2px solid #111111;
+  box-shadow: 2px 2px 0 #111111;
+  font-weight: 700;
+}
+
+.studio-shell[data-ui-design="nexus"] {
+  background: var(--ui-canvas);
+}
+.studio-shell[data-ui-design="nexus"] .studio-sidebar {
+  background: var(--ui-soft);
+  border-right: 1px solid var(--ui-border);
+}
+.studio-shell[data-ui-design="nexus"] .studio-topbar {
+  background: var(--ui-surface);
+  border-bottom: 1px solid var(--ui-border);
+}
+.studio-shell[data-ui-design="nexus"] .theme-toolbar {
+  border-radius: 12px;
+  background: var(--ui-surface);
+  border: 1px solid var(--ui-border);
+  box-shadow: 0 1px 2px rgba(32, 35, 44, 0.04), 0 4px 16px rgba(32, 35, 44, 0.03);
+}
+.studio-shell[data-ui-design="nexus"] .studio-sidebar nav button {
+  border-radius: 8px;
+  font-size: 13px;
+}
+.studio-shell[data-ui-design="nexus"] .studio-sidebar nav button[aria-current] {
+  background: var(--ui-surface);
+  color: var(--ui-text);
+  font-weight: 600;
+  border: 1px solid color-mix(in srgb, var(--ui-border) 75%, transparent);
+  box-shadow: 0 1px 3px rgba(32, 35, 44, 0.07);
+}
+
 /* 4. Legacy Glass Shell (kept compatible) */
 .studio-shell[data-ui-design="glass"] {
   padding: 12px 14px 18px;

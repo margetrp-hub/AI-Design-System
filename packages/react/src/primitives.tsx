@@ -61,7 +61,9 @@ export type ThemePresetName =
   | "ink"
   | "grid"
   | "paper"
-  | "atelier";
+  | "atelier"
+  | "pop"
+  | "nexus";
 
 export type ThemePreset = UiThemeOptions & {
   design: NonNullable<TokenOptions["design"]>;
@@ -85,8 +87,8 @@ export const THEME_PRESETS: Readonly<Record<ThemePresetName, ThemePreset>> =
       decoration: "none",
       font: "geist",
       headingFont: "geist",
-      buttonFeel: "standard",
-      motion: "standard",
+      buttonFeel: "flat",
+      motion: "crisp",
     },
     liquid: {
       design: "ios",
@@ -179,6 +181,28 @@ export const THEME_PRESETS: Readonly<Record<ThemePresetName, ThemePreset>> =
       headingFont: "fraunces",
       buttonFeel: "tactile",
       motion: "soft",
+    },
+    pop: {
+      design: "brutal",
+      palette: "pop",
+      material: "solid",
+      glassVariant: "regular",
+      decoration: "none",
+      font: "space-grotesk",
+      headingFont: "space-grotesk",
+      buttonFeel: "stamp",
+      motion: "crisp",
+    },
+    nexus: {
+      design: "nexus",
+      palette: "nexus",
+      material: "solid",
+      glassVariant: "regular",
+      decoration: "none",
+      font: "geist",
+      headingFont: "geist",
+      buttonFeel: "standard",
+      motion: "crisp",
     },
   });
 

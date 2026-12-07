@@ -158,6 +158,8 @@ const DESIGN_TO_PRESET: Record<DesignStyle, ThemePresetName> = {
   carbon: "grid",
   atelier: "atelier",
   astryx: "paper",
+  brutal: "pop",
+  nexus: "nexus",
 };
 const visualLanguage = computed({
   get: () => appearance.value.design ?? "base",
@@ -282,6 +284,8 @@ const topbarBundles: AppearanceBundleOption[] = [
   { id: "geist-dark", label: "墨界 · 深空", design: "geist", palette: "neutral-black", mode: "dark", swatches: ["#0d1118", "#f8fafc"] },
   { id: "carbon-blueprint", label: "格构 · 蓝图", design: "carbon", palette: "cobalt", mode: "dark", swatches: ["#161616", "#0f62fe"] },
   { id: "astryx-jade", label: "素构 · 青绿", design: "astryx", palette: "jade", mode: "light", swatches: ["#f4f5f6", "#35765d"] },
+  { id: "pop-brutal", label: "波普 · 粗野扁平", design: "brutal", palette: "pop", mode: "light", swatches: ["#ffd400", "#111111"] },
+  { id: "nexus-console", label: "玄枢 · 商业中台", design: "nexus", palette: "nexus", mode: "light", swatches: ["#f1f2f4", "#282828"] },
 ];
 const pickerFont = computed<string>({
   get: () => {
@@ -629,7 +633,7 @@ watch(view, () => {
           aria-label="演示主题设置"
         >
           <div class="theme-toolbar-main">
-            <LanguagePicker v-model="visualLanguage" @studio="view = 'studio'" />
+            <LanguagePicker v-model="visualLanguage" />
             <div class="theme-toolbar-quick">
               <div class="theme-toolbar-mode" role="group" aria-label="明暗模式">
                 <UiButton
@@ -768,7 +772,6 @@ watch(view, () => {
           <DesignComposer
             v-else-if="view === 'compose'"
             @apply="applyAppearance"
-            @studio="view = 'studio'"
           />
           <StudioExamples v-else-if="view === 'studio'" />
           <AssetExamples v-else-if="view === 'assets'" />

@@ -1,6 +1,6 @@
 {
   "name": "@ai-design-system/react",
-  "version": "1.17.0",
+  "version": "1.18.0",
   "private": true,
   "type": "module",
   "description": "Owned React primitives using the same CSS and tokens as the Vue library",
@@ -38,11 +38,11 @@
     "LICENSE"
   ],
   "dependencies": {
-    "@ai-design-system/tokens": "1.17.0",
-    "@ai-design-system/styles": "1.17.0",
-    "@ai-design-system/effects": "1.17.0",
+    "@ai-design-system/tokens": "1.18.0",
+    "@ai-design-system/styles": "1.18.0",
+    "@ai-design-system/effects": "1.18.0",
     "@radix-ui/react-slot": "1.2.4",
-    "@ai-design-system/stream": "1.17.0"
+    "@ai-design-system/stream": "1.18.0"
   },
   "peerDependencies": {
     "react": "^18.3.0 || ^19.0.0"

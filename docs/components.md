@@ -1,6 +1,6 @@
-# OHLao Craft UI 组件接口 · 1.16.0
+# OHLao Craft UI 组件接口 · 1.18.0
 
-Vue 入口 `@ai-design-system/ui`（支持 `/core`、`/ai`、`/effects`、`/studio` 子路径），React 入口 `@ai-design-system/react`（支持 `/core`、`/ai`、`/effects` 子路径），共用 `@ai-design-system/tokens`（含 W3C DTCG 标准 `dtcg.tokens.json`）与 `@ai-design-system/styles` 的分层样式（`core.css / languages.css / 8 套单语言按需 languages/<name>.css / effects.css / ai.css / studio.css` 或全量 `style.css`）。当前 **231 个 Vue、214 个 React 生产组件（共 445 导出）**；API 表和可操作示例见[在线工坊](https://margetrp-hub.github.io/AI-Design-System/)。源码按 **L1 核心基础 / L2 光学动效 / L3 业务区块** 维护在 `packages/ui/src/<domain>/` 与 `packages/react/src/`，8 套零重复旗舰母版页面归属工坊 `apps/catalog/src/cases/`。`v1.2.0`–`v1.16.0` 连续完善 **8 套去品牌化纯净中文主题体系**（静序 `base`、液态 `ios`、彩阶 `material`、霜降 `glass`、墨界 `geist`、格构 `carbon`、织光 `atelier`、素构 `astryx`）、`<UiTheme theme="..." />` 一键 7 维预设、`UiSurface` 双端 `lensDepth` / `lensBend` / `lensDispersion` 光学折射参数以及 15 个 WebGL2 光学玻璃、着色器抖动与精工微交互原语。
+Vue 入口 `@ai-design-system/ui`（支持 `/core`、`/ai`、`/effects`、`/studio` 子路径），React 入口 `@ai-design-system/react`（支持 `/core`、`/ai`、`/effects` 子路径），共用 `@ai-design-system/tokens`（含 W3C DTCG 标准 `dtcg.tokens.json`）与 `@ai-design-system/styles` 的分层样式（`core.css / languages.css / 10 套单语言按需 languages/<name>.css / effects.css / ai.css / studio.css` 或全量 `style.css`）。当前 **231 个 Vue、214 个 React 生产组件（共 445 导出）**；API 表和可操作示例见[在线工坊](https://margetrp-hub.github.io/AI-Design-System/)。源码按 **L1 核心基础 / L2 光学动效 / L3 业务区块** 维护在 `packages/ui/src/<domain>/` 与 `packages/react/src/`，8 套零重复旗舰母版页面归属工坊 `apps/catalog/src/cases/`。`v1.2.0`–`v1.18.0` 连续完善 **10 套去品牌化纯净中文主题体系**（静序 `base`、液态 `ios`、彩阶 `material`、霜降 `glass`、墨界 `geist`、格构 `carbon`、织光 `atelier`、素构 `astryx`、波普 `brutal`、玄枢 `nexus`）、`<UiTheme theme="..." />` 一键 7 维预设、`UiSurface` 双端 `lensDepth` / `lensBend` / `lensDispersion` 光学折射参数以及 15 个 WebGL2 光学玻璃、着色器抖动与精工微交互原语。
 
 ## 组件分层与合并推荐入口（445 导出零破坏性收敛）
 
@@ -10,21 +10,23 @@ Vue 入口 `@ai-design-system/ui`（支持 `/core`、`/ai`、`/effects`、`/stud
 | **L2 光学动效** | `UiLens`（内部光学层）、`UiBackdrop`、`UiLiquidGlassDock`、`UiOpticalCommandBar`、`UiMagneticVernier`、`UiOrbitalMagnifier`、`UiLiquidMorphButton`、`UiGyroResonator`、`UiDitherCanvas`、`UiProgressiveBlur`、`UiMorphPopover`、`UiSlotCounter`、`UiRotaryDial`、`UiTaglineReveal`、`UiPullCordSwitch`、`UiElasticSlider`、`UiWaveLoader`、`UiMotionSurface` |
 | **L3 业务区块（含薄壳收敛）** | `UiSegmentedControl`（`@deprecated` → 推荐 `<UiTabs variant="segment" />`）；`UiRangeSlider`（`@deprecated` → 推荐 `<UiSlider v-model="[start, end]" />`）；`UiIncidentBanner` / `UiQuotaAlertStrip` / `UiRuleAlertBanner`（`@deprecated` → 推荐 `<UiAlert>` 搭配 `tone` / `compact` / `live` / `#action`） |
 
-## 1.16.0 真主题 7 维预设（Vue & React 双端 `THEME_PRESETS`）
+## 1.18.0 真主题 7 维预设（Vue & React 双端 `THEME_PRESETS`）
 
 Vue 与 React 的 `UiTheme` / `themeAttrs` / `themeAttributes` 均支持一行传入 `theme="<preset>"` 自动展开完整 7 维外观参数，同时保留显式单属性局部覆盖能力：
 
 | 预设键 `theme` | 对应视觉语言 | 核心配置摘要 |
 | --- | --- | --- |
-| `clarity` | `base`（静序 · 清晰工作台） | `cobalt` + `solid` + `geist` + `standard` |
+| `clarity` | `base`（静序 · 纯平工作台） | `cobalt` + `solid` + `geist` + `flat` + `crisp` |
 | `liquid` | `ios`（液态 · 玻璃） | `ios` + `liquid` + `clear` (`52%`) + `soft` |
 | `frost` | `glass`（霜降 · 冰川） | `glacier` + `frosted` (`76%`) + `gradient` + `manrope`/`space-grotesk` |
 | `frost-gold` | `glass`（霜降 · 黑金暗色） | `dark` + `black-gold` + `frosted` (`74%`) + `brushed` + `fraunces` |
 | `tonal` | `material`（彩阶 · 质感层级） | `google` + `solid` + `manrope` + `standard` |
-| `ink` | `geist`（墨界 · 精密工程） | `neutral-black` + `solid` + `grid` + `flat` + `crisp` |
+| `ink` | `geist`（墨界 · 简约黑白） | `neutral-black` + `solid` + `grid` + `flat` + `crisp` |
 | `grid` | `carbon`（格构 · 工业蓝图） | `cobalt` + `solid` + `space-grotesk` + `flat` + `crisp` |
 | `paper` | `astryx`（素构 · 温润纸墨） | `vermilion` + `solid` + `paper` + `noto-sans`/`noto-serif` + `stamp` |
 | `atelier` | `atelier`（织光 · 柔光展陈） | `iris` + `solid` + `gradient` + `fraunces` + `tactile` + `soft` |
+| `pop` | `brutal`（波普 · 粗野扁平） | `pop` + `solid` + `space-grotesk`/`manrope` + `stamp` + `crisp` |
+| `nexus` | `nexus`（玄枢 · 商业中台） | `nexus` + `solid` + `manrope` + `flat` + `crisp` |
 
 ## 1.8.0 KitesMotion 精工微交互与安全视图过渡
 
@@ -109,7 +111,7 @@ Vue 与 React 的 `UiTheme` / `themeAttrs` / `themeAttributes` 均支持一行�
 | UiMarquee | items: readonly string[]；label；v-model:paused（默认true）；duration；reverse | 播放/暂停、悬停/聚焦暂停；重复轨道隐藏读屏且 inert；减少动态展开静态文本 |
 | UiAsyncState | status: idle / pending / refreshing / success / error / cancelled；label；message；progress；retainContent；cancellable；@cancel / @retry；default/loading/error slots | 等待骨架和未知/已知进度，刷新保留内容，失败/取消提供重试；宿主拥有请求和回执 |
 
-`UiTheme` 在 Vue 与 React 双端均支持一键预设 `theme`（`clarity` / `liquid` / `frost` / `frost-gold` / `tonal` / `ink` / `grid` / `paper` / `atelier`），以及 `design`、`font`、`headingFont`、`material`、`glassVariant`（clear清透 / regular柔透，默认regular）、`transparency`（0–100）、`decoration`、`buttonFeel`、`motion`，全部通过注入与 portal 外壳传播。`design` 当前 8 套去品牌化视觉语言取值见 `compositionChoices.design`；可独立组合，完整初始方案由 `designRecipes` 导出，快捷预设由 `THEME_PRESETS` 导出。旧 `skin` 仅兼容，工作台不再提供项目预设选择。
+`UiTheme` 在 Vue 与 React 双端均支持一键预设 `theme`（`clarity` / `liquid` / `frost` / `frost-gold` / `tonal` / `ink` / `grid` / `paper` / `atelier` / `pop` / `nexus`），以及 `design`、`font`、`headingFont`、`material`、`glassVariant`（clear清透 / regular柔透，默认regular）、`transparency`（0–100）、`decoration`、`buttonFeel`、`motion`，全部通过注入与 portal 外壳传播。`design` 当前 10 套去品牌化视觉语言取值见 `compositionChoices.design`；可独立组合，完整初始方案由 `designRecipes` 导出，快捷预设由 `THEME_PRESETS` 导出。旧 `skin` 仅兼容，工作台不再提供项目预设选择。
 
 `DesignRecipe = {version:1,name,layout,theme,override}`；`parseDesignRecipe(objectOrJson)`验证字段、枚举、字号1–1.2、透明度0–100与名称，返回规范配置，出错抛异常，不接受任意CSS/HTML。局部使用 `<UiTheme v-bind="{...recipe.theme,...recipe.override}">`。`layoutGuides` 给出任务建议和来源。
 

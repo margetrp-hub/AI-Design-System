@@ -375,7 +375,9 @@ export function UiCombobox({
             }
           }}
         >
-          <span aria-hidden="true">⌄</span>
+          <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="m4 6 4 4 4-4" />
+          </svg>
         </button>
       </div>
       {error ? (

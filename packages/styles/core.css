@@ -589,10 +589,18 @@ select.ui-input,
   background: var(--ui-surface);
   border: 1px solid var(--ui-input-border);
   color: var(--ui-on-accent);
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1;
   cursor: pointer;
 }
 .ui-checkbox {
   border-radius: 4px;
+}
+.ui-checkbox > span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
 .ui-checkbox[data-state="checked"],
 .ui-checkbox[data-state="indeterminate"],
@@ -924,7 +932,11 @@ select.ui-input,
 .ui-combobox-trigger {
   position: absolute;
   inset: 1px 1px 1px auto;
-  padding: 0 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  padding: 0;
   border: 0;
   border-radius: var(--ui-radius);
   background: transparent;

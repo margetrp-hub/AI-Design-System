@@ -30,17 +30,21 @@ export const coreDesignIds = [
   "carbon",
   "atelier",
   "astryx",
+  "brutal",
+  "nexus",
 ] as const;
 export const compositionChoices = {
   design: [
-    ["base", "静序 · 清晰工作台"],
+    ["base", "静序 · 纯平工作台"],
     ["ios", "液态 · 玻璃"],
     ["material", "彩阶 · 质感层级"],
     ["glass", "霜降 · 冰川"],
-    ["geist", "墨界 · 精密工程"],
+    ["geist", "墨界 · 简约黑白"],
     ["carbon", "格构 · 工业蓝图"],
     ["atelier", "织光 · 柔光展陈"],
     ["astryx", "素构 · 温润纸墨"],
+    ["brutal", "波普 · 粗野扁平"],
+    ["nexus", "玄枢 · 商业中台"],
   ],
   material: [
     ["solid", "实体"],
@@ -197,9 +201,15 @@ const theme: Theme = {
 export const designRecipes: ReadonlyArray<DesignRecipe> = [
   {
     version: 1,
-    name: "静序 · 清晰工作台",
+    name: "静序 · 纯平工作台",
     layout: "sidebar",
-    theme: { ...theme },
+    theme: {
+      ...theme,
+      design: "base",
+      palette: "cobalt",
+      buttonFeel: "flat",
+      motion: "crisp",
+    },
     override: {},
   },
   {
@@ -268,7 +278,7 @@ export const designRecipes: ReadonlyArray<DesignRecipe> = [
   },
   {
     version: 1,
-    name: "墨界 · 精密工程",
+    name: "墨界 · 简约黑白",
     layout: "topbar",
     theme: {
       ...theme,
@@ -324,6 +334,36 @@ export const designRecipes: ReadonlyArray<DesignRecipe> = [
     },
     override: {},
   },
+  {
+    version: 1,
+    name: "波普 · 粗野扁平",
+    layout: "topbar",
+    theme: {
+      ...theme,
+      design: "brutal",
+      palette: "pop",
+      font: "space-grotesk",
+      headingFont: "space-grotesk",
+      buttonFeel: "stamp",
+      motion: "crisp",
+    },
+    override: {},
+  },
+  {
+    version: 1,
+    name: "玄枢 · 商业中台",
+    layout: "sidebar",
+    theme: {
+      ...theme,
+      design: "nexus",
+      palette: "nexus",
+      font: "geist",
+      headingFont: "geist",
+      buttonFeel: "standard",
+      motion: "crisp",
+    },
+    override: {},
+  },
 ];
 const options: Record<string, readonly string[]> = {
   skin: ["console", "workspace", "warm"],
@@ -342,6 +382,8 @@ const options: Record<string, readonly string[]> = {
     "mineral",
     "google",
     "ios",
+    "pop",
+    "nexus",
   ],
   mode: ["light", "dark"],
   density: ["comfortable", "compact"],

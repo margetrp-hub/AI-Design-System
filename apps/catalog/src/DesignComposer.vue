@@ -31,7 +31,7 @@ import "./composer.css";
 import LanguagePicker from "./LanguagePicker.vue";
 import GlassExamples from "./GlassExamples.vue";
 import ChoiceExamples from "./ChoiceExamples.vue";
-const emit = defineEmits<{ apply: [theme: Theme]; studio: [] }>();
+const emit = defineEmits<{ apply: [theme: Theme] }>();
 const fresh = () => parseDesignRecipe(JSON.stringify(designRecipes[0]));
 const draft = ref<DesignRecipe>(fresh()),
   saved = ref<DesignRecipe[]>([]),
@@ -234,7 +234,7 @@ onMounted(() => {
           >
         </div>
       </div>
-      <LanguagePicker v-model="language" @studio="emit('studio')" />
+      <LanguagePicker v-model="language" />
     </div>
     <div class="composer-grid" :data-focused="focused || undefined">
       <div v-show="!focused" class="composer-controls">

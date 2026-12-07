@@ -519,6 +519,64 @@ export const definitions = {
         "on-accent": "#071f3d",
         "accent-soft": "#163357"
       }
+    },
+    "pop": {
+      "label": "波普撞色",
+      "base": {
+        "canvas": "#fffdf5",
+        "surface": "#ffffff",
+        "raised": "#fff8db",
+        "soft": "#f6f0d6",
+        "text": "#111111",
+        "muted": "#444444",
+        "border": "#111111",
+        "input-border": "#111111",
+        "accent": "#111111",
+        "on-accent": "#ffd400",
+        "accent-soft": "#fff2a6"
+      },
+      "dark": {
+        "canvas": "#111115",
+        "surface": "#18181e",
+        "raised": "#282833",
+        "soft": "#22222b",
+        "text": "#f8f8fa",
+        "muted": "#c2c2cf",
+        "border": "#f5f5f5",
+        "input-border": "#f5f5f5",
+        "accent": "#ffd400",
+        "on-accent": "#111111",
+        "accent-soft": "#3a3208"
+      }
+    },
+    "nexus": {
+      "label": "玄枢炭墨",
+      "base": {
+        "canvas": "#f1f2f4",
+        "surface": "#ffffff",
+        "raised": "#fafafa",
+        "soft": "#f6f6f8",
+        "text": "#242529",
+        "muted": "#585a63",
+        "border": "#e0e2e6",
+        "input-border": "#858892",
+        "accent": "#282828",
+        "on-accent": "#ffffff",
+        "accent-soft": "#eceef1"
+      },
+      "dark": {
+        "canvas": "#17181b",
+        "surface": "#222327",
+        "raised": "#2b2d34",
+        "soft": "#26282e",
+        "text": "#f0f0f3",
+        "muted": "#b5b7c2",
+        "border": "#3d3f46",
+        "input-border": "#8a8d99",
+        "accent": "#e6e6e6",
+        "on-accent": "#1c1d21",
+        "accent-soft": "#353740"
+      }
     }
   },
   "colorRecipes": {
@@ -631,6 +689,7 @@ export const definitions = {
       "stroke": "1px",
       "frame": "var(--ui-border)",
       "heading-weight": "600",
+      "shadow": "none",
       "button-shadow": "none",
       "button-travel": "1px"
     },
@@ -709,6 +768,28 @@ export const definitions = {
       "shadow": "none",
       "overlay-shadow": "0 12px 40px #0002",
       "button-shadow": "none",
+      "button-travel": "1px"
+    },
+    "brutal": {
+      "radius": "6px",
+      "panel-radius": "10px",
+      "stroke": "2px",
+      "frame": "var(--ui-border)",
+      "heading-weight": "700",
+      "shadow": "4px 4px 0 #111111",
+      "overlay-shadow": "6px 6px 0 #111111",
+      "button-shadow": "3px 3px 0 #111111",
+      "button-travel": "2px"
+    },
+    "nexus": {
+      "radius": "6px",
+      "panel-radius": "12px",
+      "stroke": "1px",
+      "frame": "var(--ui-border)",
+      "heading-weight": "600",
+      "shadow": "0 1px 2px #20232c08, 0 4px 16px #20232c05",
+      "overlay-shadow": "0 8px 24px #00000014, 0 24px 64px #00000024",
+      "button-shadow": "inset 0 1px 0 #ffffff28",
       "button-travel": "1px"
     }
   },

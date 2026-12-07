@@ -282,7 +282,15 @@ export function UiCheckbox({
         onClick={toggle}
       >
         <span aria-hidden="true">
-          {current === "indeterminate" ? "−" : current ? "✓" : null}
+          {current === "indeterminate" ? (
+            <svg viewBox="0 0 12 12" width="13" height="13" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M2.5 6h7" />
+            </svg>
+          ) : current ? (
+            <svg viewBox="0 0 12 12" width="13" height="13" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M2.2 6.2 4.8 8.8 9.8 3.2" />
+            </svg>
+          ) : null}
         </span>
       </button>
       {name && (

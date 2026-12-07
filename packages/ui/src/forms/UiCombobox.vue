@@ -85,7 +85,7 @@ function display(value: unknown) {
         /><ComboboxTrigger
           class="ui-combobox-trigger"
           :aria-label="'展开' + label"
-          ><span aria-hidden="true">⌄</span></ComboboxTrigger
+          ><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 4 4 4-4" /></svg></ComboboxTrigger
         ></ComboboxAnchor
       ><ComboboxPortal
         ><ComboboxContent

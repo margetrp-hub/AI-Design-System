@@ -410,18 +410,20 @@ test('independent ios palette, iOS 26 design slice, and DTCG export work cleanly
   assert.match(iosCss, /34c759/)
 })
 
-test('P1 THEME_PRESETS, de-branded 8 Chinese design names, 6-theme control anatomy and languages.css <= 65536B budget pass', () => {
+test('P1 THEME_PRESETS, de-branded 10 Chinese design names, control anatomy and languages.css <= 65536B budget pass', () => {
   const expectedLabels = new Map([
-    ['base', '静序 · 清晰工作台'],
+    ['base', '静序 · 纯平工作台'],
     ['ios', '液态 · 玻璃'],
     ['material', '彩阶 · 质感层级'],
     ['glass', '霜降 · 冰川'],
-    ['geist', '墨界 · 精密工程'],
+    ['geist', '墨界 · 简约黑白'],
     ['carbon', '格构 · 工业蓝图'],
     ['atelier', '织光 · 柔光展陈'],
     ['astryx', '素构 · 温润纸墨'],
+    ['brutal', '波普 · 粗野扁平'],
+    ['nexus', '玄枢 · 商业中台'],
   ])
-  assert.equal(appearancePresets.DEFAULT_DESIGNS.length, 8)
+  assert.equal(appearancePresets.DEFAULT_DESIGNS.length, 10)
   for (const [id, label] of expectedLabels) {
     const entry = appearancePresets.DEFAULT_DESIGNS.find((item) => item.value === id)
     assert.ok(entry, `Missing ${id} in DEFAULT_DESIGNS`)
@@ -432,7 +434,7 @@ test('P1 THEME_PRESETS, de-branded 8 Chinese design names, 6-theme control anato
   const themeTs = readFileSync(new URL('../packages/ui/src/core/theme.ts', import.meta.url), 'utf8')
   const uiThemeVue = readFileSync(new URL('../packages/ui/src/primitives/UiTheme.vue', import.meta.url), 'utf8')
   const compositionTs = readFileSync(new URL('../packages/ui/src/core/composition.ts', import.meta.url), 'utf8')
-  for (const preset of ['clarity', 'liquid', 'frost', 'frost-gold', 'tonal', 'ink', 'grid', 'paper', 'atelier']) {
+  for (const preset of ['clarity', 'liquid', 'frost', 'frost-gold', 'tonal', 'ink', 'grid', 'paper', 'atelier', 'pop', 'nexus']) {
     assert.ok(themeTs.includes(`${preset}:`) || themeTs.includes(`"${preset}":`), `Missing preset ${preset} in theme.ts`)
   }
   assert.match(themeTs, /export const THEME_PRESETS/)
@@ -446,7 +448,7 @@ test('P1 THEME_PRESETS, de-branded 8 Chinese design names, 6-theme control anato
   const languagesCss = readFileSync(new URL('../packages/styles/languages.css', import.meta.url), 'utf8')
   assert.ok(Buffer.byteLength(languagesCss, 'utf8') <= 65536, `languages.css exceeds 65536B: ${Buffer.byteLength(languagesCss, 'utf8')}`)
 
-  for (const design of ['ios', 'glass', 'material', 'geist', 'carbon', 'astryx']) {
+  for (const design of ['base', 'ios', 'glass', 'material', 'geist', 'carbon', 'astryx', 'brutal', 'nexus']) {
     const slice = readFileSync(new URL(`../packages/styles/languages/${design}.css`, import.meta.url), 'utf8')
     assert.match(slice, new RegExp(`data-language="${design}"`), `${design}.css shell`)
     for (const cls of ['.ui-button', '.ui-switch-track', '.ui-slider-thumb', '.ui-input', '.ui-tab', '.ui-checkbox', '.ui-table', '.ui-dialog']) {

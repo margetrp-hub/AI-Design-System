@@ -12,7 +12,9 @@ export type Palette =
   | "vermilion"
   | "mineral"
   | "google"
-  | "ios";
+  | "ios"
+  | "pop"
+  | "nexus";
 export type CategoryColor =
   "blue" | "violet" | "teal" | "amber" | "rose" | "lime";
 export type ColorRecipe = "workbench" | "soft" | "garden";
@@ -30,7 +32,9 @@ export type DesignStyle =
   | "geist"
   | "carbon"
   | "atelier"
-  | "astryx";
+  | "astryx"
+  | "brutal"
+  | "nexus";
 export type FontFamily =
   | "system"
   | "geist"
