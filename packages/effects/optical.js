@@ -1839,9 +1839,9 @@ export function mountGyroResonator(host, initial = {}) {
 const LIQUID_LENS_CACHE = new Map();
 const MAX_LIQUID_LENS_CACHE = 24;
 
-export function computeLiquidBevelProfile(depth, bend = 0.68) {
+export function computeLiquidBevelProfile(depth, bend = 0.9) {
   const d = clamp(depth, 0, 1, 0);
-  const strength = clamp(bend, 0, 1, 0.68);
+  const strength = clamp(bend, 0, 1, 0.9);
   const arc = 1 - Math.sqrt(Math.max(0, (2 - d) * d));
   return arc * strength;
 }
@@ -1853,7 +1853,7 @@ export function buildLiquidLensDataUrl(options = {}) {
     return "";
   }
   const maxRes = clamp(Number(options.maxResolution), 32, 1024, 400);
-  const bend = clamp(Number(options.bend), 0, 1, 0.68);
+  const bend = clamp(Number(options.bend), 0, 1, 0.9);
   const ratio = Math.min(1, 640 / width, maxRes / height);
   const w = Math.max(2, Math.round(width * ratio));
   const h = Math.max(2, Math.round(height * ratio));
@@ -1880,7 +1880,8 @@ export function buildLiquidLensDataUrl(options = {}) {
   const ctx = canvas.getContext?.("2d");
   if (!ctx) return "";
 
-  const rim = Math.max(1, Math.min(14 * ratio, Math.max(radius * 0.75, 4 * ratio), w / 4, h / 4));
+  const rim = Math.max(2, Math.min(28 * ratio, Math.max(radius * 0.95, 12 * ratio), w / 2.6, h / 2.6));
+  const maxInner = Math.max(1, Math.min(w, h) * 0.5 - rim);
   const pixels = ctx.createImageData(w, h);
   for (let y = 0; y < h; y++) {
     for (let x = 0; x < w; x++) {
@@ -1892,15 +1893,25 @@ export function buildLiquidLensDataUrl(options = {}) {
       const oy = Math.max(qy, 0);
       const len = Math.hypot(ox, oy);
       const distance = len + Math.min(Math.max(qx, qy), 0) - radius;
-      let strength = 0;
+      let dx = 0;
+      let dy = 0;
       if (distance <= 0 && distance > -rim) {
-        strength = computeLiquidBevelProfile(-distance / rim, bend);
+        const strength = computeLiquidBevelProfile(-distance / rim, bend);
+        const nx = len ? ox / len : qx > qy ? 1 : 0;
+        const ny = len ? oy / len : qx > qy ? 0 : 1;
+        dx = nx * Math.sign(px) * strength;
+        dy = ny * Math.sign(py) * strength;
+      } else if (distance <= -rim) {
+        // Gentle interior convex curvature gives the center of the water drop subtle lens magnification.
+        const radial = clamp((-distance - rim) / maxInner, 0, 1, 0);
+        const centerDist = Math.hypot(px, py) || 1;
+        const dome = (1 - radial * radial) * 0.12 * bend;
+        dx = (px / centerDist) * dome;
+        dy = (py / centerDist) * dome;
       }
-      const nx = len ? ox / len : qx > qy ? 1 : 0;
-      const ny = len ? oy / len : qx > qy ? 0 : 1;
       const idx = (y * w + x) * 4;
-      pixels.data[idx] = Math.round(128 - 127 * nx * Math.sign(px) * strength);
-      pixels.data[idx + 1] = Math.round(128 - 127 * ny * Math.sign(py) * strength);
+      pixels.data[idx] = Math.round(128 - 127 * dx);
+      pixels.data[idx + 1] = Math.round(128 - 127 * dy);
       pixels.data[idx + 2] = 128;
       pixels.data[idx + 3] = 255;
     }

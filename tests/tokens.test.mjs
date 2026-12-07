@@ -360,3 +360,31 @@ test('responsive breakpoints, container tokens, viewport profile, and pixel-gram
   assert.match(coreCss, /@container\s+ui-adaptive/)
   assert.match(langCss, /\.ui-surface\[data-interactive="true"\]/)
 })
+
+test('google palette, material (Google M3) design slice, and liquid glass RGB chromatic aberration optics work cleanly', () => {
+  assert.ok(definitions.palettes.google)
+  assert.ok(definitions.designs.material)
+  assert.equal(definitions.designs.material.radius, '14px')
+  assert.ok(appearancePresets.DEFAULT_PALETTES.some((p) => p.value === 'google'))
+  assert.ok(appearancePresets.DEFAULT_DESIGNS.some((d) => d.value === 'material'))
+
+  const dtcg = JSON.parse(readFileSync(new URL('../packages/tokens/dtcg.tokens.json', import.meta.url), 'utf8'))
+  assert.equal(dtcg.palettes.google.light.accent.$value, '#0b57d0')
+  assert.equal(dtcg.palettes.google.dark.accent.$value, '#a8c7fa')
+  assert.equal(dtcg.radii.designs.material['panel-radius'].$value, '24px')
+
+  const materialCss = readFileSync(new URL('../packages/styles/languages/material.css', import.meta.url), 'utf8')
+  const glassCss = readFileSync(new URL('../packages/styles/languages/glass.css', import.meta.url), 'utf8')
+  assert.match(materialCss, /\[data-ui-design="material"\]/)
+  assert.match(materialCss, /data-language="material"/)
+  assert.match(glassCss, /\[data-ui-design="glass"\]/)
+  assert.match(glassCss, /\[data-ui-force-glass="true"\]/)
+  assert.match(glassCss, /#22d3ee4a/)
+
+  const vueLens = readFileSync(new URL('../packages/ui/src/motion/UiLens.vue', import.meta.url), 'utf8')
+  const reactPrimitives = readFileSync(new URL('../packages/react/src/primitives.tsx', import.meta.url), 'utf8')
+  for (const src of [vueLens, reactPrimitives]) {
+    assert.match(src, /scale="56"/)
+    assert.match(src, /feDisplacementMap/)
+  }
+})

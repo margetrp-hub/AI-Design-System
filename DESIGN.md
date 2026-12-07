@@ -53,11 +53,11 @@ components:
 
 # OHLao Craft UI · 设计契约
 
-版本：1.14.0，2026-12-07。设计值以 [tokens.json](packages/tokens/tokens.json) 为唯一事实源（自动同步生成符合 W3C DTCG 规范的 [dtcg.tokens.json](packages/tokens/dtcg.tokens.json) 与 `tokens.css`）；组件接口以 [components.md](docs/components.md) 与 [registry/manifest.json](registry/manifest.json)（**445 导出：231 Vue + 214 React**）为准。支持自由组合的完整视觉语言，颜色变化或几个圆角参数不等于新风格。核心样式通过 `packages/styles/src/` 模块构建为 `core / languages / languages/<tier1>.css / effects / ai / studio`，内置 `native-controls.css`（原生 `<select>`/滑块/日期/自动填充/选区/折叠统一样式）与 `scrollbars.css`（上下左右滑动条与静止自动隐身，兼容 Tailwind v4 unlayered `@property`）；字体包由宿主按需单独安装，8 套零重复旗舰母版归属工坊演示，并由 `npm run ui -- audit` 反 AI Slop 审美门禁与 `npm run ui -- doctor` 核心体积预算门禁守护。实际支持平台及验证见 [verification.md](docs/verification.md)。
+版本：1.15.0，2026-12-07。设计值以 [tokens.json](packages/tokens/tokens.json) 为唯一事实源（自动同步生成符合 W3C DTCG 规范的 [dtcg.tokens.json](packages/tokens/dtcg.tokens.json) 与 `tokens.css`）；组件接口以 [components.md](docs/components.md) 与 [registry/manifest.json](registry/manifest.json)（**445 导出：231 Vue + 214 React**）为准。支持自由组合的完整视觉语言，颜色变化或几个圆角参数不等于新风格。核心样式通过 `packages/styles/src/` 模块构建为 `core / languages / languages/<tier1>.css / effects / ai / studio`，内置 `native-controls.css`（原生 `<select>`/滑块/日期/自动填充/选区/折叠统一样式）与 `scrollbars.css`（上下左右滑动条与静止自动隐身，兼容 Tailwind v4 unlayered `@property`）；字体包由宿主按需单独安装，8 套零重复旗舰母版归属工坊演示，并由 `npm run ui -- audit` 反 AI Slop 审美门禁与 `npm run ui -- doctor` 核心体积预算门禁守护。实际支持平台及验证见 [verification.md](docs/verification.md)。
 
 ## 完整视觉语言与独立搭配
 
-视觉语言按钮选择协调的构图处理、材质、层级、字体与反馈默认值，保留当前配色、明暗、字号和密度。整套方案还带推荐页面骨架；用户可随后独立更换任一维度。`console` / `workspace` / `warm` 为底层结构外观种子，推荐始终使用 6 套核心主力视觉语言。
+视觉语言按钮选择协调的构图处理、材质、层级、字体与反馈默认值，保留当前配色、明暗、字号和密度。整套方案还带推荐页面骨架；用户可随后独立更换任一维度。`console` / `workspace` / `warm` 为底层结构外观种子，推荐始终使用 7 套核心主力视觉语言（含 `material` Google M3 与 `glass` iOS 液态玻璃）。
 
 | 语言 | 结构、组件与文字 | 适用场景 / 吸收依据 |
 | --- | --- | --- |
@@ -69,7 +69,7 @@ components:
 | 柔塑拟物 | 软圆角、凸起表面、内陷输入、柔和外影、立体按压、几何人文字体 | 个人工具与轻创作；LeiBox tactile-push-button 的按压层次，独立组合实现 |
 | 数字光场 | 点阵工作底、精密薄框、边缘光晕、紧凑几何标题、清楚的操作轴线 | AI/开发工具与功能展示；Aceternity Card Spotlight、Magic UI 展示手法，独立组合实现 |
 
-以上七种基础方向加上墨界、格构、声场、织光、彩阶和素构，共十三种语言（**v1.1.0 收敛分层：工坊默认展示 `base` / `geist` / `astryx` / `carbon` / `atelier` / `glass` 6 套核心主力生产语言并配单语言按需 CSS，其余 7 套收拢在「更多归档风格」兼容保留**），必须在相同内容、相同配色下仍能区分。颜色、材质、装饰与语言分别有接口；渐变封面是一种装饰，不单独算视觉语言。上述组合是自有实现，不声称各参考站点官方提供这些整套主题。
+以上七种基础方向加上墨界、格构、声场、织光、彩阶和素构，共十三种语言（**v1.15.0 收敛分层：工坊默认展示 `base` / `glass` / `material` / `geist` / `astryx` / `carbon` / `atelier` 7 套核心主力生产语言并配单语言按需 CSS**），必须在相同内容、相同配色下仍能区分。颜色、材质、装饰与语言分别有接口；渐变封面是一种装饰，不单独算视觉语言。上述组合是自有实现，不声称各参考站点官方提供这些整套主题。
 
 ### 素构 · Astryx 启发
 

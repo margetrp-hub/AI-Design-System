@@ -417,7 +417,7 @@ function ReactLiquidLens() {
               <feDisplacementMap
                 in="SourceGraphic"
                 in2="lens-map"
-                scale="28"
+                scale="56"
                 xChannelSelector="R"
                 yChannelSelector="G"
               />

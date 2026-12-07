@@ -433,6 +433,32 @@
   --ui-on-accent:#142328;
   --ui-accent-soft:#22343a;
 }
+.ui-theme[data-ui-palette='google'] {
+  --ui-canvas:#f0f4f9;
+  --ui-surface:#ffffff;
+  --ui-raised:#f8fafd;
+  --ui-soft:#e8eef6;
+  --ui-text:#1f1f1f;
+  --ui-muted:#444746;
+  --ui-border:#c4c7c5;
+  --ui-input-border:#747775;
+  --ui-accent:#0b57d0;
+  --ui-on-accent:#ffffff;
+  --ui-accent-soft:#d3e3fd;
+}
+.ui-theme[data-ui-palette='google'][data-ui-mode='dark'] {
+  --ui-canvas:#131314;
+  --ui-surface:#1e1f20;
+  --ui-raised:#282a2c;
+  --ui-soft:#2b2d30;
+  --ui-text:#e3e3e3;
+  --ui-muted:#c4c7c5;
+  --ui-border:#444746;
+  --ui-input-border:#8e918f;
+  --ui-accent:#a8c7fa;
+  --ui-on-accent:#062e6f;
+  --ui-accent-soft:#004a77;
+}
 .ui-theme {
   --ui-category-blue-soft:#eaf2ff;
   --ui-category-blue-ink:#1e4fab;
@@ -516,12 +542,23 @@
   --ui-radius:22px;
   --ui-panel-radius:26px;
   --ui-stroke:1px;
-  --ui-frame:color-mix(in srgb,var(--ui-input-border) 45%,var(--ui-surface));
-  --ui-heading-weight:500;
-  --ui-shadow:inset 0 1px 0 color-mix(in srgb,var(--ui-glass-edge,#ffffff80) 85%,transparent),0 12px 36px #18223c14;
-  --ui-overlay-shadow:inset 0 1px 0 color-mix(in srgb,var(--ui-glass-edge,#ffffff80) 85%,transparent),0 22px 70px #101a3433;
-  --ui-button-shadow:inset 0 1px 0 color-mix(in srgb,var(--ui-glass-edge,#ffffff80) 85%,transparent),0 3px 8px #101a3412;
+  --ui-frame:color-mix(in srgb,#ffffff 62%,transparent);
+  --ui-heading-weight:550;
+  --ui-shadow:inset 0 1.5px 0 color-mix(in srgb,var(--ui-glass-edge,#ffffff80) 85%,transparent),inset 0 -1px 0 color-mix(in srgb,var(--ui-glass-edge,#ffffff80) 45%,transparent),0 10px 32px -4px #0e1e361c;
+  --ui-overlay-shadow:inset 0 1.5px 0 color-mix(in srgb,var(--ui-glass-edge,#ffffff80) 85%,transparent),0 24px 72px -8px #0a162c38;
+  --ui-button-shadow:inset 0 1px 0 color-mix(in srgb,var(--ui-glass-edge,#ffffff80) 85%,transparent),0 4px 12px #0e1e3616;
   --ui-button-travel:1px;
+}
+.ui-theme[data-ui-design='material'] {
+  --ui-radius:14px;
+  --ui-panel-radius:24px;
+  --ui-stroke:1px;
+  --ui-frame:transparent;
+  --ui-heading-weight:500;
+  --ui-shadow:0 1px 2px #00000014,0 2px 6px 2px #0000000a;
+  --ui-overlay-shadow:0 6px 18px 4px #0000001f,0 2px 6px #00000014;
+  --ui-button-shadow:none;
+  --ui-button-travel:0px;
 }
 .ui-theme[data-ui-design='geist'] {
   --ui-radius:6px;

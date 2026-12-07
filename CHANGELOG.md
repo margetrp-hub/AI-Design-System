@@ -7,6 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.15.0] - 2026-12-07
+
+### Added & Enhanced
+
+- **Google Material 3 (`material`) Visual Language & `google` Palette (`packages/tokens`, `packages/styles`, `packages/ui`, `scripts/build-styles.mjs`)**:
+  - Added WCAG AA verified `google` palette across `tokens.json` and `dtcg.tokens.json` (`#0b57d0` Workspace light / `#a8c7fa` Gemini dark), `designs.material` tokens (`14px` control / `24px` panel radius, borderless tonal surfaces, soft Material elevation), and standalone Tier-1 stylesheet slice `packages/styles/languages/material.css`.
+  - Styled complete Material 3 Expressive grammar across `@scope (.ui-theme[data-ui-design="material"])` and `.ui-layout[data-language="material"]`: borderless tonal surface hierarchy, pill Filled/Tonal buttons (`999px`), tonal active indicator pills for navigation and segmented tabs, filled inputs, and `8px` chip badges.
+- **High-Refraction iOS 26 Liquid Glass Overhaul & Live Lens Workbench (`packages/effects`, `packages/ui`, `packages/react`, `packages/styles`, `apps/catalog`)**:
+  - Upgraded `computeLiquidBevelProfile` (`bend = 0.9`) and `buildLiquidLensDataUrl` in `@ai-design-system/effects` with thicker convex bevel rims (`up to 28px`) and subtle interior dome magnification curvature (`0.12 * bend`).
+  - Tuned Chromium-accelerated single-pass `<feDisplacementMap scale="56">` in Vue `UiLens` and React `ReactLiquidLens`, paired with CSS cyan/rose optical prism micro-dispersion inner edge highlights on `.ui-lens`, vibrant day/night backdrop gradients, `[data-ui-force-glass="true"]` preview bypass under Windows reduced-transparency accessibility mode, and pill elastic buttons while keeping `material="solid"` local overrides untouched.
+  - Upgraded `apps/catalog/src/GlassExamples.vue` into a live interactive refraction & draggable water-drop workbench triggered directly on the catalog overview when switching to `glass` / `material="liquid"`, and added `iOS 26 液态玻璃` + `Google M3` presets across `appearance-presets.js`, `App.vue`, CLI, and MCP schemas.
+
 ## [1.14.0] - 2026-12-07
 
 ### Added & Enhanced

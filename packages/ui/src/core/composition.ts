@@ -23,16 +23,18 @@ export type DesignRecipe = {
 };
 export const coreDesignIds = [
   "base",
+  "glass",
+  "material",
   "geist",
-  "astryx",
   "carbon",
   "atelier",
-  "glass",
+  "astryx",
 ] as const;
 export const compositionChoices = {
   design: [
     ["base", "静序 · 清晰工作台"],
     ["glass", "流璃 · 液态玻璃"],
+    ["material", "彩阶 · Google M3"],
     ["geist", "墨界 · Vercel 启发"],
     ["carbon", "格构 · IBM 启发"],
     ["atelier", "织光 · Stripe 启发"],
@@ -216,6 +218,23 @@ export const designRecipes: ReadonlyArray<DesignRecipe> = [
   },
   {
     version: 1,
+    name: "彩阶 · Google M3",
+    layout: "sidebar",
+    theme: {
+      ...theme,
+      design: "material",
+      material: "solid",
+      decoration: "none",
+      palette: "google",
+      font: "manrope",
+      headingFont: "manrope",
+      buttonFeel: "standard",
+      motion: "standard",
+    },
+    override: {},
+  },
+  {
+    version: 1,
     name: "渐变 · 创作空间",
     layout: "master-detail",
     theme: {
@@ -300,6 +319,7 @@ const options: Record<string, readonly string[]> = {
     "neutral-black",
     "vermilion",
     "mineral",
+    "google",
   ],
   mode: ["light", "dark"],
   density: ["comfortable", "compact"],

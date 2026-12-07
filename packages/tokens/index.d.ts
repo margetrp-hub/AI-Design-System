@@ -10,7 +10,8 @@ export type Palette =
   | "neutral-black"
   | "glacier"
   | "vermilion"
-  | "mineral";
+  | "mineral"
+  | "google";
 export type CategoryColor =
   "blue" | "violet" | "teal" | "amber" | "rose" | "lime";
 export type ColorRecipe = "workbench" | "soft" | "garden";
@@ -23,6 +24,7 @@ export const colorRecipes: Readonly<
 export type DesignStyle =
   | "base"
   | "glass"
+  | "material"
   | "geist"
   | "carbon"
   | "atelier"

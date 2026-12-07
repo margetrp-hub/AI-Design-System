@@ -13,13 +13,14 @@ const read = (file) => readFileSync(file, "utf8").replaceAll("\r\n", "\n");
 const allDesigns = [
   "base",
   "glass",
+  "material",
   "geist",
   "carbon",
   "atelier",
   "astryx",
 ];
 
-const tier1Designs = ["base", "geist", "astryx", "carbon", "atelier", "glass"];
+const tier1Designs = ["base", "geist", "astryx", "carbon", "atelier", "glass", "material"];
 
 function splitTopLevelBlocks(cssText) {
   const blocks = [];
@@ -192,5 +193,5 @@ if (checkOnly) {
   }
   console.log(`Generated styles match source layers (${expectedFiles.size} files).`);
 } else {
-  console.log(`Built ${expectedFiles.size} style outputs (core.css, ai.css, 6 Tier-1 languages/*.css).`);
+  console.log(`Built ${expectedFiles.size} style outputs (core.css, ai.css, 7 Tier-1 languages/*.css).`);
 }

@@ -1,5 +1,11 @@
 # Verification
 
+## Release · 1.15.0 · Google M3 Theme & High-Refraction iOS 26 Liquid Glass · 2026-12-07
+
+- **Google Material 3 (`material` + `google`) & iOS 26 Liquid Glass (`packages/tokens`, `packages/effects`, `packages/styles`, `packages/ui`, `packages/react`, `apps/catalog`)**:
+  - Verified WCAG AA contrast for `google` palette across all skins/modes, `designs.material` DTCG & runtime tokens, standalone `packages/styles/languages/material.css` slice, convex bevel refraction (`bend = 0.9`, thicker `rim`) + hardware-accelerated `<feDisplacementMap scale="56">` in Vue `UiLens` & React `ReactLiquidLens`, CSS cyan/rose optical prism micro-dispersion highlights, `[data-ui-force-glass="true"]` overview showcase bypass, and live interactive `GlassExamples` workbench.
+  - Verified with `node scripts/bump-version.mjs --check --include-lockfile` (`consistent` `1.15.0`), `npm run build:registry`, `npm run check` (`node --test tests/*.test.mjs`: `56/56` passed, `36.25s`), `npm run ui -- audit` (`clean`, `7` files scanned, `0` issues), `npm run ui -- optimize apps/catalog/src/cases` (`clean`, `7` files scanned, `0` suggestions), `npm run ui -- doctor` (`ready`, `445` components, `9/9` bundle budgets ok: `styles/core.css` `167,703 B` raw / `26,579 B` gzip, `styles/languages.css` `41,003 B` raw / `7,392 B` gzip, `tokens/tokens.css` `19,939 B` raw / `4,195 B` gzip, `effects/index.js` `40,887 B` raw / `10,336 B` gzip), and `npm run pack:all && npm run check:packages` (`6` `1.15.0` `.tgz` packages verified); Edge (`1440×960`) Playwright `tests/composition.spec.ts` (`7 passed`, `46.2s`) and visual screenshot inspection (`ios-liquid-glass-light`, `google-m3-light`, `google-m3-dark`, 0 horizontal overflow, 0 console errors) passed against identical pre-bump implementation sources.
+
 ## Release · 1.14.0 · i18n/Multi-Voice, Glisse Liquid Optics, Pixel Visual Grammar & Responsive Adaptation · 2026-12-07
 
 - **i18n/RTL, 6 Cross-Framework Components, Glisse Physics, 8 Visual Tokens & Container Queries (`packages/tokens`, `packages/effects`, `packages/styles`, `packages/ui`, `packages/react`, `scripts/lib/ui-engine.mjs`, `scripts/mcp-server.mjs`)**:

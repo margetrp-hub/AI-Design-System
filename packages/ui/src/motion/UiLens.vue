@@ -31,6 +31,6 @@ onUnmounted(()=>{observer?.disconnect();cancelAnimationFrame(frame)})
 </script>
 <template>
  <span ref="element" aria-hidden="true" class="ui-lens" :data-refraction="enabled&&!!map" :style="enabled&&map?{'--ui-refraction':`url(#${id})`}:undefined">
-  <svg v-if="enabled&&map" class="ui-lens-definition" width="0" height="0" focusable="false"><defs><filter :id="id" filterUnits="userSpaceOnUse" primitiveUnits="userSpaceOnUse" x="0" y="0" :width="bounds.width" :height="bounds.height" color-interpolation-filters="sRGB"><feImage :href="map" x="0" y="0" :width="bounds.width" :height="bounds.height" preserveAspectRatio="none" result="lens-map"/><feDisplacementMap in="SourceGraphic" in2="lens-map" scale="28" xChannelSelector="R" yChannelSelector="G"/></filter></defs></svg>
+  <svg v-if="enabled&&map" class="ui-lens-definition" width="0" height="0" focusable="false"><defs><filter :id="id" filterUnits="userSpaceOnUse" primitiveUnits="userSpaceOnUse" x="0" y="0" :width="bounds.width" :height="bounds.height" color-interpolation-filters="sRGB"><feImage :href="map" x="0" y="0" :width="bounds.width" :height="bounds.height" preserveAspectRatio="none" result="lens-map"/><feDisplacementMap in="SourceGraphic" in2="lens-map" scale="56" xChannelSelector="R" yChannelSelector="G"/></filter></defs></svg>
  </span>
 </template>

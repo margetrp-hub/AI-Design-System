@@ -74,6 +74,9 @@ const MotionExamples = defineAsyncComponent(
 const DesignComposer = defineAsyncComponent(
   () => import("./DesignComposer.vue"),
 );
+const GlassExamples = defineAsyncComponent(
+  () => import("./GlassExamples.vue"),
+);
 const AssetExamples = defineAsyncComponent(() => import("./AssetExamples.vue"));
 const AiExamples = defineAsyncComponent(() => import("./AiExamples.vue"));
 const AgentExamples = defineAsyncComponent(
@@ -165,26 +168,60 @@ const glassTransparency = computed({
 const topbarPickerOpen = ref(false);
 const topbarBundles: AppearanceBundleOption[] = [
   {
-    id: "liquid-glacier",
-    label: "冰川玻璃 · 液态玻璃",
-    badge: "推荐",
-    description: "高透磨砂玻璃与冰川青蓝折射高光",
+    id: "ios-liquid-glass",
+    label: "iOS 26 液态玻璃 · 冰川",
+    badge: "iOS 风",
+    description: "水滴棱镜折射、RGB 微色散与通透弹性胶囊",
     design: "glass",
     palette: "glacier",
     mode: "light",
-    swatches: ["#eef5fc", "#0e63e5"],
+    swatches: ["#e3f1ff", "#0e63e5"],
     preview: {
-      bg: "linear-gradient(135deg, #eef6ff 0%, #dcebff 100%)",
-      surface: "rgba(255, 255, 255, 0.86)",
+      bg: "linear-gradient(135deg, #d8eeff 0%, #c7d9ff 50%, #f5d8ff 100%)",
+      surface: "rgba(255, 255, 255, 0.62)",
       accent: "#0e63e5",
       text: "#1e293b",
-      border: "rgba(14, 99, 229, 0.22)",
+      border: "rgba(255, 255, 255, 0.72)",
       glass: true,
     },
   },
   {
+    id: "google-m3-light",
+    label: "Google M3 · 谷歌蓝",
+    badge: "Google 风",
+    description: "色调分层无硬框卡片、M3 胶囊高亮与柔和浮影",
+    design: "material",
+    palette: "google",
+    mode: "light",
+    swatches: ["#f0f4f9", "#0b57d0"],
+    preview: {
+      bg: "#f0f4f9",
+      surface: "#ffffff",
+      accent: "#0b57d0",
+      text: "#1f1f1f",
+      border: "transparent",
+    },
+  },
+  {
+    id: "google-m3-dark",
+    label: "Google M3 · Gemini 深空",
+    badge: "Gemini 风",
+    description: "深炭黑多级表面、天蓝胶囊与夜幕柔和投影",
+    design: "material",
+    palette: "google",
+    mode: "dark",
+    swatches: ["#131314", "#a8c7fa"],
+    preview: {
+      bg: "#131314",
+      surface: "#1e1f20",
+      accent: "#a8c7fa",
+      text: "#e3e3e3",
+      border: "transparent",
+    },
+  },
+  {
     id: "liquid-black-gold",
-    label: "黑金流光 · 液态玻璃",
+    label: "iOS 26 液态玻璃 · 黑金",
     badge: "黑金融合",
     description: "深邃曜石玻璃搭配 24K 香槟金棱线光泽",
     design: "glass",
@@ -200,27 +237,8 @@ const topbarBundles: AppearanceBundleOption[] = [
       glass: true,
     },
   },
-  {
-    id: "liquid-glacier-dark",
-    label: "深海极光 · 液态玻璃",
-    badge: "深邃护眼",
-    description: "夜幕深海磨砂层与天青微光边缘",
-    design: "glass",
-    palette: "glacier",
-    mode: "dark",
-    swatches: ["#091120", "#5cb2ff"],
-    preview: {
-      bg: "linear-gradient(135deg, #071021 0%, #0f2442 100%)",
-      surface: "rgba(148, 203, 255, 0.11)",
-      accent: "#5cb2ff",
-      text: "#e6f3ff",
-      border: "rgba(92, 178, 255, 0.28)",
-      glass: true,
-    },
-  },
   { id: "geist-dark", label: "墨界 · 深空", design: "geist", palette: "neutral-black", mode: "dark", swatches: ["#0d1118", "#f8fafc"] },
   { id: "astryx-jade", label: "素构 · 青绿", design: "astryx", palette: "jade", mode: "light", swatches: ["#f4f5f6", "#35765d"] },
-  { id: "atelier-iris", label: "织光 · 鸢尾", design: "atelier", palette: "iris", mode: "light", swatches: ["#f7f5ff", "#675bb2"] },
 ];
 const pickerFont = computed<string>({
   get: () => {
@@ -638,6 +656,13 @@ watch(view, () => {
           class="component-stage"
           :class="{ 'ui-scene': view !== 'compose' }"
         >
+          <GlassExamples
+            v-if="
+              view === 'overview' &&
+              (appearance.design === 'glass' || appearance.material === 'liquid')
+            "
+            :force-glass="true"
+          />
           <CaseExamples v-if="view === 'cases'" />
           <DesignComposer
             v-else-if="view === 'compose'"

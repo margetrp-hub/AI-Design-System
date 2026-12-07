@@ -2158,6 +2158,172 @@
           "$value": "#04060ab3"
         }
       }
+    },
+    "google": {
+      "light": {
+        "canvas": {
+          "$type": "color",
+          "$value": "#f0f4f9"
+        },
+        "surface": {
+          "$type": "color",
+          "$value": "#ffffff"
+        },
+        "raised": {
+          "$type": "color",
+          "$value": "#f8fafd"
+        },
+        "soft": {
+          "$type": "color",
+          "$value": "#e8eef6"
+        },
+        "text": {
+          "$type": "color",
+          "$value": "#1f1f1f"
+        },
+        "muted": {
+          "$type": "color",
+          "$value": "#444746"
+        },
+        "border": {
+          "$type": "color",
+          "$value": "#c4c7c5"
+        },
+        "input-border": {
+          "$type": "color",
+          "$value": "#747775"
+        },
+        "accent": {
+          "$type": "color",
+          "$value": "#0b57d0"
+        },
+        "on-accent": {
+          "$type": "color",
+          "$value": "#ffffff"
+        },
+        "accent-soft": {
+          "$type": "color",
+          "$value": "#d3e3fd"
+        },
+        "info": {
+          "$type": "color",
+          "$value": "#2458b2"
+        },
+        "info-soft": {
+          "$type": "color",
+          "$value": "#eaf2ff"
+        },
+        "success": {
+          "$type": "color",
+          "$value": "#176d43"
+        },
+        "success-soft": {
+          "$type": "color",
+          "$value": "#e6f5ed"
+        },
+        "warning": {
+          "$type": "color",
+          "$value": "#815009"
+        },
+        "warning-soft": {
+          "$type": "color",
+          "$value": "#fff2d7"
+        },
+        "danger": {
+          "$type": "color",
+          "$value": "#b32939"
+        },
+        "danger-soft": {
+          "$type": "color",
+          "$value": "#fcebed"
+        },
+        "backdrop": {
+          "$type": "color",
+          "$value": "#11131c66"
+        }
+      },
+      "dark": {
+        "canvas": {
+          "$type": "color",
+          "$value": "#131314"
+        },
+        "surface": {
+          "$type": "color",
+          "$value": "#1e1f20"
+        },
+        "raised": {
+          "$type": "color",
+          "$value": "#282a2c"
+        },
+        "soft": {
+          "$type": "color",
+          "$value": "#2b2d30"
+        },
+        "text": {
+          "$type": "color",
+          "$value": "#e3e3e3"
+        },
+        "muted": {
+          "$type": "color",
+          "$value": "#c4c7c5"
+        },
+        "border": {
+          "$type": "color",
+          "$value": "#444746"
+        },
+        "input-border": {
+          "$type": "color",
+          "$value": "#8e918f"
+        },
+        "accent": {
+          "$type": "color",
+          "$value": "#a8c7fa"
+        },
+        "on-accent": {
+          "$type": "color",
+          "$value": "#062e6f"
+        },
+        "accent-soft": {
+          "$type": "color",
+          "$value": "#004a77"
+        },
+        "info": {
+          "$type": "color",
+          "$value": "#b4cfff"
+        },
+        "info-soft": {
+          "$type": "color",
+          "$value": "#1d304c"
+        },
+        "success": {
+          "$type": "color",
+          "$value": "#83dfae"
+        },
+        "success-soft": {
+          "$type": "color",
+          "$value": "#18382a"
+        },
+        "warning": {
+          "$type": "color",
+          "$value": "#f4cc82"
+        },
+        "warning-soft": {
+          "$type": "color",
+          "$value": "#42331c"
+        },
+        "danger": {
+          "$type": "color",
+          "$value": "#ffabb6"
+        },
+        "danger-soft": {
+          "$type": "color",
+          "$value": "#48252c"
+        },
+        "backdrop": {
+          "$type": "color",
+          "$value": "#04060ab3"
+        }
+      }
     }
   },
   "categories": {
@@ -2512,6 +2678,24 @@
         "panel-radius": {
           "$type": "dimension",
           "$value": "26px"
+        },
+        "stroke": {
+          "$type": "dimension",
+          "$value": "1px"
+        },
+        "heading-weight": {
+          "$type": "fontWeight",
+          "$value": 550
+        }
+      },
+      "material": {
+        "radius": {
+          "$type": "dimension",
+          "$value": "14px"
+        },
+        "panel-radius": {
+          "$type": "dimension",
+          "$value": "24px"
         },
         "stroke": {
           "$type": "dimension",
