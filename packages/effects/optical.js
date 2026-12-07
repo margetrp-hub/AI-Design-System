@@ -1837,13 +1837,67 @@ export function mountGyroResonator(host, initial = {}) {
 }
 
 const LIQUID_LENS_CACHE = new Map();
+const LIQUID_LENS_MAPS_CACHE = new Map();
 const MAX_LIQUID_LENS_CACHE = 24;
 
-export function computeLiquidBevelProfile(depth, bend = 0.9) {
+// Normalized Snell's Law bevel profile (refractive index 1.5) over a squircle rim.
+const SNELL_BEZEL_LUT = (() => {
+  const samples = new Float32Array(256);
+  let maxVal = 0;
+  for (let i = 0; i < samples.length - 1; i++) {
+    const t = Math.max(0.004, i / (samples.length - 1));
+    const surface = Math.pow(Math.max(0, 1 - Math.pow(1 - t, 4)), 0.25);
+    const incident = Math.atan(Math.pow(1 - t, 3) / Math.max(1e-6, Math.pow(surface, 3)));
+    const refracted = Math.asin(Math.sin(incident) / 1.5);
+    const raw = Math.tan(incident - refracted) * (0.6 + surface);
+    samples[i] = raw;
+    if (raw > maxVal) maxVal = raw;
+  }
+  samples[samples.length - 1] = 0;
+  if (maxVal > 0) {
+    for (let i = 0; i < samples.length - 1; i++) {
+      samples[i] /= maxVal;
+    }
+    samples[0] = 1;
+  }
+  return samples;
+})();
+
+function sampleBevelLut(depth) {
+  if (depth >= 1) return 0;
+  if (depth <= 0) return SNELL_BEZEL_LUT[0];
+  const at = depth * (SNELL_BEZEL_LUT.length - 1);
+  const lo = Math.floor(at);
+  const hi = Math.min(lo + 1, SNELL_BEZEL_LUT.length - 1);
+  const a = SNELL_BEZEL_LUT[lo];
+  return a + (SNELL_BEZEL_LUT[hi] - a) * (at - lo);
+}
+
+export function computeLiquidBevelProfile(depth, bend = 0.85) {
   const d = clamp(depth, 0, 1, 0);
-  const strength = clamp(bend, 0, 1, 0.9);
-  const arc = 1 - Math.sqrt(Math.max(0, (2 - d) * d));
-  return arc * strength;
+  if (d >= 1) return 0;
+  const strength = clamp(bend, 0, 1, 0.85);
+  return sampleBevelLut(d) * strength;
+}
+
+function setLruEntry(cache, key, value) {
+  if (cache.size >= MAX_LIQUID_LENS_CACHE) {
+    const oldest = cache.keys().next().value;
+    if (oldest !== undefined) cache.delete(oldest);
+  }
+  cache.set(key, value);
+}
+
+function getRoundedRectSdf(px, py, w, h, radius) {
+  const qx = Math.abs(px) - w / 2 + radius;
+  const qy = Math.abs(py) - h / 2 + radius;
+  const ox = Math.max(qx, 0);
+  const oy = Math.max(qy, 0);
+  const len = Math.hypot(ox, oy);
+  const distance = len + Math.min(Math.max(qx, qy), 0) - radius;
+  const nx = (len ? ox / len : qx > qy ? 1 : 0) * Math.sign(px);
+  const ny = (len ? oy / len : qx > qy ? 0 : 1) * Math.sign(py);
+  return { distance, nx, ny };
 }
 
 export function buildLiquidLensDataUrl(options = {}) {
@@ -1880,34 +1934,19 @@ export function buildLiquidLensDataUrl(options = {}) {
   const ctx = canvas.getContext?.("2d");
   if (!ctx) return "";
 
-  const rim = Math.max(2, Math.min(28 * ratio, Math.max(radius * 0.95, 12 * ratio), w / 2.6, h / 2.6));
-  const maxInner = Math.max(1, Math.min(w, h) * 0.5 - rim);
+  const rim = Math.max(2, Math.min(Math.min(w, h) * 0.28, 24 * ratio));
   const pixels = ctx.createImageData(w, h);
   for (let y = 0; y < h; y++) {
     for (let x = 0; x < w; x++) {
       const px = x + 0.5 - w / 2;
       const py = y + 0.5 - h / 2;
-      const qx = Math.abs(px) - w / 2 + radius;
-      const qy = Math.abs(py) - h / 2 + radius;
-      const ox = Math.max(qx, 0);
-      const oy = Math.max(qy, 0);
-      const len = Math.hypot(ox, oy);
-      const distance = len + Math.min(Math.max(qx, qy), 0) - radius;
+      const { distance, nx, ny } = getRoundedRectSdf(px, py, w, h, radius);
       let dx = 0;
       let dy = 0;
       if (distance <= 0 && distance > -rim) {
         const strength = computeLiquidBevelProfile(-distance / rim, bend);
-        const nx = len ? ox / len : qx > qy ? 1 : 0;
-        const ny = len ? oy / len : qx > qy ? 0 : 1;
-        dx = nx * Math.sign(px) * strength;
-        dy = ny * Math.sign(py) * strength;
-      } else if (distance <= -rim) {
-        // Gentle interior convex curvature gives the center of the water drop subtle lens magnification.
-        const radial = clamp((-distance - rim) / maxInner, 0, 1, 0);
-        const centerDist = Math.hypot(px, py) || 1;
-        const dome = (1 - radial * radial) * 0.12 * bend;
-        dx = (px / centerDist) * dome;
-        dy = (py / centerDist) * dome;
+        dx = nx * strength;
+        dy = ny * strength;
       }
       const idx = (y * w + x) * 4;
       pixels.data[idx] = Math.round(128 - 127 * dx);
@@ -1918,10 +1957,109 @@ export function buildLiquidLensDataUrl(options = {}) {
   }
   ctx.putImageData(pixels, 0, 0);
   const dataUrl = canvas.toDataURL();
-  if (LIQUID_LENS_CACHE.size >= MAX_LIQUID_LENS_CACHE) {
-    const oldest = LIQUID_LENS_CACHE.keys().next().value;
-    if (oldest !== undefined) LIQUID_LENS_CACHE.delete(oldest);
-  }
-  LIQUID_LENS_CACHE.set(cacheKey, dataUrl);
+  setLruEntry(LIQUID_LENS_CACHE, cacheKey, dataUrl);
   return dataUrl;
+}
+
+export function buildLiquidLensMaps(options = {}) {
+  const width = Number(options.width);
+  const height = Number(options.height);
+  if (!Number.isFinite(width) || !Number.isFinite(height) || width <= 0 || height <= 0) {
+    return null;
+  }
+  const dpr = typeof window !== "undefined" && Number.isFinite(window.devicePixelRatio) ? window.devicePixelRatio : 1;
+  const targetDensity = clamp(Number(options.density), 1, 3, Math.min(dpr, 2));
+  const maxDim = clamp(Number(options.maxResolution), 64, 1024, 512);
+  const bend = clamp(Number(options.bend), 0.05, 1.5, 0.9);
+  const depth = clamp(Number(options.depth), 0.1, 1, 0.45);
+  const dark = Boolean(options.dark);
+  const ratio = Math.min(targetDensity, maxDim / width, maxDim / height);
+  const w = Math.max(2, Math.round(width * ratio));
+  const h = Math.max(2, Math.round(height * ratio));
+  const radiusRaw = clamp(Number(options.radius), 0, Math.min(width, height) / 2, 0);
+  const radius = radiusRaw * ratio;
+  const cacheKey = `${w}x${h}r${Math.round(radius * 2)}b${Math.round(bend * 100)}dp${Math.round(depth * 100)}d${dark ? 1 : 0}`;
+
+  if (LIQUID_LENS_MAPS_CACHE.has(cacheKey)) {
+    const hit = LIQUID_LENS_MAPS_CACHE.get(cacheKey);
+    LIQUID_LENS_MAPS_CACHE.delete(cacheKey);
+    LIQUID_LENS_MAPS_CACHE.set(cacheKey, hit);
+    return hit;
+  }
+
+  const canvas =
+    typeof options.createCanvas === "function"
+      ? options.createCanvas(w, h)
+      : typeof document !== "undefined"
+        ? document.createElement("canvas")
+        : null;
+  if (!canvas) return null;
+  canvas.width = w;
+  canvas.height = h;
+  const ctx = canvas.getContext?.("2d");
+  if (!ctx) return null;
+
+  const depthPx = Math.max(4, Math.min(Math.min(width, height) * (0.1 + depth * 0.4), 40));
+  const reach = Math.round(depthPx * (0.65 + bend * 0.9) * 10) / 10;
+  const rim = Math.max(2, depthPx * ratio);
+  const rimWidth = 1.25 * ratio;
+  const edgeWidth = 0.5 * ratio;
+  const shine = dark ? 0.26 : 0.48;
+  const edgeColor = dark ? [255, 255, 255, 0.1] : [15, 23, 42, 0.08];
+
+  const acrossImg = ctx.createImageData(w, h);
+  const downImg = ctx.createImageData(w, h);
+  const rimImg = ctx.createImageData(w, h);
+
+  for (let y = 0; y < h; y++) {
+    for (let x = 0; x < w; x++) {
+      const px = x + 0.5 - w / 2;
+      const py = y + 0.5 - h / 2;
+      const { distance, nx, ny } = getRoundedRectSdf(px, py, w, h, radius);
+      let dx = 0;
+      let dy = 0;
+      if (distance <= 0 && distance > -rim) {
+        const strength = computeLiquidBevelProfile(-distance / rim, clamp(bend, 0, 1, 0.9));
+        dx = nx * strength;
+        dy = ny * strength;
+      }
+
+      const idx = (y * w + x) * 4;
+      const gx = Math.round(128 - 127 * dx);
+      const gy = Math.round(128 - 127 * dy);
+      acrossImg.data[idx] = acrossImg.data[idx + 1] = acrossImg.data[idx + 2] = gx;
+      acrossImg.data[idx + 3] = 255;
+      downImg.data[idx] = downImg.data[idx + 1] = downImg.data[idx + 2] = gy;
+      downImg.data[idx + 3] = 255;
+
+      const depthIn = -distance;
+      if (depthIn >= -0.5 && depthIn <= rimWidth * 1.6) {
+        const facing = Math.abs(nx + ny);
+        const along = Math.max(0, depthIn) / (rimWidth * Math.sqrt(Math.max(1, facing)));
+        const cover = clamp(depthIn + 0.5, 0, 1, 0);
+        const lightAlpha =
+          along < 1 ? shine * Math.pow(Math.min(1, facing), 1.5) * (1 - Math.pow(along, 1.5)) * cover : 0;
+        const lined = clamp(Math.min(edgeWidth, depthIn + 0.5) - Math.max(0, depthIn - 0.5), 0, 1, 0);
+        const lineAlpha = edgeColor[3] * lined * (1 - lightAlpha);
+        const totalAlpha = lightAlpha + lineAlpha;
+        if (totalAlpha > 0) {
+          rimImg.data[idx] = Math.round((255 * lightAlpha + edgeColor[0] * lineAlpha) / totalAlpha);
+          rimImg.data[idx + 1] = Math.round((255 * lightAlpha + edgeColor[1] * lineAlpha) / totalAlpha);
+          rimImg.data[idx + 2] = Math.round((255 * lightAlpha + edgeColor[2] * lineAlpha) / totalAlpha);
+          rimImg.data[idx + 3] = Math.round(255 * Math.min(1, totalAlpha));
+        }
+      }
+    }
+  }
+
+  ctx.putImageData(acrossImg, 0, 0);
+  const acrossUrl = canvas.toDataURL();
+  ctx.putImageData(downImg, 0, 0);
+  const downUrl = canvas.toDataURL();
+  ctx.putImageData(rimImg, 0, 0);
+  const rimUrl = canvas.toDataURL();
+
+  const result = { acrossUrl, downUrl, rimUrl, reach, depth: depthPx };
+  setLruEntry(LIQUID_LENS_MAPS_CACHE, cacheKey, result);
+  return result;
 }

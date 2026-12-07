@@ -13,8 +13,9 @@ export const DEFAULT_DENSITIES = Object.freeze([
 ]);
 
 export const DEFAULT_DESIGNS = Object.freeze([
-  { value: "glass", label: "iOS 液态玻璃", description: "水滴折射、RGB 色散与弹性胶囊" },
-  { value: "material", label: "Google M3", description: "色调分层、胶囊指示器与柔和浮影" },
+  { value: "ios", label: "液态 · 玻璃", description: "原生液态玻璃、物理折射水滴与悬浮胶囊" },
+  { value: "material", label: "彩阶 · 质感层级", description: "色调分层、胶囊指示器与柔和浮影" },
+  { value: "glass", label: "霜降 · 冰川", description: "冷调冰川霜透磨砂与轻盈极光边缘" },
   { value: "base", label: "经典极简", description: "标准均衡工作台" },
   { value: "geist", label: "极简线框", description: "高反差精密网格" },
   { value: "astryx", label: "轻盈层级", description: "柔和圆角景深" },
@@ -22,7 +23,8 @@ export const DEFAULT_DESIGNS = Object.freeze([
 ]);
 
 export const DEFAULT_PALETTES = Object.freeze([
-  { value: "google", label: "谷歌蓝", swatch: "#0B57D0" },
+  { value: "ios", label: "晴空蓝", swatch: "#007AFF" },
+  { value: "google", label: "彩阶蓝", swatch: "#0B57D0" },
   { value: "glacier", label: "冰川蓝", swatch: "#0E63E5" },
   { value: "black-gold", label: "黑金流光", swatch: "#D4AF37" },
   { value: "vermilion", label: "和纸朱印", swatch: "#B83828" },
@@ -63,19 +65,29 @@ export const DEFAULT_FONTS = Object.freeze([
 export const DEFAULT_BUNDLES = Object.freeze([
   {
     id: "ios-liquid-glass",
-    label: "iOS 26 液态玻璃 · 冰川",
-    badge: "iOS 风",
-    description: "水滴棱镜折射、RGB 微色散与通透弹性胶囊",
-    design: "glass",
-    palette: "glacier",
+    label: "液态 · 玻璃 · 浅色",
+    badge: "液态玻璃",
+    description: "流体壁纸、透明折射镜片与宽椭圆控件",
+    design: "ios",
+    palette: "ios",
     mode: "light",
-    swatches: ["#e3f1ff", "#0e63e5"],
+    swatches: ["#e6eefb", "#007aff"],
+  },
+  {
+    id: "ios-liquid-dark",
+    label: "液态 · 玻璃 · 深空",
+    badge: "液态深空",
+    description: "深空夜幕极光搭配中性烟灰透明玻璃与亮晴空蓝",
+    design: "ios",
+    palette: "ios",
+    mode: "dark",
+    swatches: ["#090b10", "#0a84ff"],
   },
   {
     id: "google-m3-light",
-    label: "Google M3 · 谷歌蓝",
-    badge: "Google 风",
-    description: "色调分层无硬框卡片、M3 胶囊高亮与柔和浮影",
+    label: "彩阶 · 质感 · 浅色",
+    badge: "彩阶浅色",
+    description: "色调分层无硬框卡片、胶囊高亮与柔和浮影",
     design: "material",
     palette: "google",
     mode: "light",
@@ -83,8 +95,8 @@ export const DEFAULT_BUNDLES = Object.freeze([
   },
   {
     id: "google-m3-dark",
-    label: "Google M3 · Gemini 深空",
-    badge: "Gemini 风",
+    label: "彩阶 · 质感 · 深空",
+    badge: "彩阶深空",
     description: "深炭黑多级表面、天蓝胶囊与夜幕柔和投影",
     design: "material",
     palette: "google",
@@ -93,9 +105,9 @@ export const DEFAULT_BUNDLES = Object.freeze([
   },
   {
     id: "liquid-black-gold",
-    label: "iOS 26 液态玻璃 · 黑金",
-    badge: "黑金融合",
-    description: "深邃曜石玻璃搭配 24K 香槟金棱线折射光泽",
+    label: "霜降 · 黑金",
+    badge: "霜降黑金",
+    description: "深邃曜石霜透玻璃搭配 24K 香槟金棱线折射光泽",
     design: "glass",
     palette: "black-gold",
     mode: "dark",

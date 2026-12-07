@@ -21,7 +21,7 @@ import * as tokensRuntime from "../packages/tokens/runtime.js";
 const pkgJson = JSON.parse(readFileSync(path.join(root, "package.json"), "utf8"));
 const SERVER_INFO = {
   name: "ohlao-craft-ui-mcp",
-  version: pkgJson.version ?? "1.15.0",
+  version: pkgJson.version ?? "1.16.0",
 };
 const SUPPORTED_PROTOCOL_VERSIONS = ["2025-06-18", "2025-03-26", "2024-11-05"];
 const DEFAULT_PROTOCOL_VERSION = "2024-11-05";
@@ -238,7 +238,7 @@ export const PROMPT_DEFINITIONS = [
     arguments: [
       { name: "framework", description: "Target framework: vue or react", required: true },
       { name: "page", description: "Page skeleton: landing, admin, settings, ai, or auth", required: false },
-      { name: "design", description: "Visual language: base, glass, material, geist, carbon, atelier, or astryx", required: false },
+      { name: "design", description: "Visual language: base, ios, material, glass, geist, carbon, atelier, or astryx", required: false },
       { name: "goal", description: "Feature requirement or user goal for this page", required: false },
     ],
   },

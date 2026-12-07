@@ -34,6 +34,7 @@ import {
   attachLiquidPress,
   computeLiquidBevelProfile,
   buildLiquidLensDataUrl,
+  buildLiquidLensMaps,
 } from "../packages/effects/index.js";
 
 function createFakeDomEnv() {
@@ -713,6 +714,14 @@ test("analytic spring three damping regimes, convex lens refraction LRU cache, a
   assert.equal(url1, "data:image/png;base64,MOCK1");
   assert.equal(url2, url1);
   assert.equal(canvasCreates, 1);
+
+  const maps1 = buildLiquidLensMaps({ width: 320, height: 46, radius: 23, density: 2, createCanvas: mockCreateCanvas });
+  const maps2 = buildLiquidLensMaps({ width: 320, height: 46, radius: 23, density: 2, createCanvas: mockCreateCanvas });
+  assert.ok(maps1 && typeof maps1.acrossUrl === "string" && typeof maps1.downUrl === "string" && typeof maps1.rimUrl === "string");
+  assert.ok(maps1.reach > 12 && maps1.reach <= 24, `expected pill reach in (12, 24], got ${maps1.reach}`);
+  assert.equal(maps2, maps1);
+  assert.equal(canvasCreates, 2);
+  assert.equal(buildLiquidLensMaps({ width: 0, height: 46, createCanvas: mockCreateCanvas }), null);
 
   // 3. attachLiquidPress pointer/touch scaling and zero-leak cleanup
   const env = createFakeDomEnv();

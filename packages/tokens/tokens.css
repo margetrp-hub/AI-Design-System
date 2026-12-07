@@ -459,6 +459,32 @@
   --ui-on-accent:#062e6f;
   --ui-accent-soft:#004a77;
 }
+.ui-theme[data-ui-palette='ios'] {
+  --ui-canvas:#eef3fc;
+  --ui-surface:#ffffff;
+  --ui-raised:#f6f8fc;
+  --ui-soft:#ebeff7;
+  --ui-text:#1d1d1f;
+  --ui-muted:#50555e;
+  --ui-border:#d6deeb;
+  --ui-input-border:#7a8290;
+  --ui-accent:#0066d6;
+  --ui-on-accent:#ffffff;
+  --ui-accent-soft:#e1eeff;
+}
+.ui-theme[data-ui-palette='ios'][data-ui-mode='dark'] {
+  --ui-canvas:#090b10;
+  --ui-surface:#1c1c1e;
+  --ui-raised:#2c2c2e;
+  --ui-soft:#242426;
+  --ui-text:#f5f5f7;
+  --ui-muted:#a8aeb8;
+  --ui-border:#383c46;
+  --ui-input-border:#8b92a0;
+  --ui-accent:#7ab8ff;
+  --ui-on-accent:#071f3d;
+  --ui-accent-soft:#163357;
+}
 .ui-theme {
   --ui-category-blue-soft:#eaf2ff;
   --ui-category-blue-ink:#1e4fab;
@@ -537,6 +563,17 @@
   --ui-heading-weight:600;
   --ui-button-shadow:none;
   --ui-button-travel:1px;
+}
+.ui-theme[data-ui-design='ios'] {
+  --ui-radius:999px;
+  --ui-panel-radius:24px;
+  --ui-stroke:1px;
+  --ui-frame:rgba(255,255,255,0.68);
+  --ui-heading-weight:600;
+  --ui-shadow:inset 0 1px 0 rgba(255,255,255,0.88),0 10px 32px -8px rgba(15,23,42,0.14);
+  --ui-overlay-shadow:inset 0 1px 0 rgba(255,255,255,0.9),0 24px 68px -10px rgba(10,16,32,0.28);
+  --ui-button-shadow:inset 0 1px 0 rgba(255,255,255,0.82),0 2px 8px rgba(15,23,42,0.08);
+  --ui-button-travel:0px;
 }
 .ui-theme[data-ui-design='glass'] {
   --ui-radius:22px;

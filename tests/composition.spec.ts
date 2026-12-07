@@ -54,16 +54,17 @@ test('layouts preserve fields and all content stays reachable at small container
 test('languages change geometry and hierarchy with the same palette, and local overrides stay local',async({page})=>{
  await page.goto('/#compose');const forms=[]
  const picker = page.getByRole('group',{name:'视觉语言'})
- await expect(picker.getByRole('button',{name:'静序 · 清晰工作台',exact:true})).toBeVisible()
- await expect(picker.getByRole('button',{name:/归档风格/})).toHaveCount(0)
- for(const design of ['base','glass','geist','carbon','atelier','astryx']){
-  const labels:Record<string,string>={base:'静序 · 清晰工作台',glass:'流璃 · 液态玻璃',geist:'墨界 · Vercel 启发',carbon:'格构 · IBM 启发',atelier:'织光 · Stripe 启发',astryx:'素构 · Astryx 启发'}
-  await page.getByRole('group',{name:'视觉语言'}).getByRole('button',{name:labels[design],exact:true}).click()
-  forms.push(await page.locator(preview).evaluate(e=>{const s=getComputedStyle(e),h=getComputedStyle(e.querySelector('.ui-surface h2')!);return [s.getPropertyValue('--ui-radius'),s.getPropertyValue('--ui-panel-radius'),h.fontSize,h.fontWeight].join('/')}))
-  await expect(page.getByRole('combobox',{name:'配色方案'})).toHaveValue('cobalt')
- }
- expect(new Set(forms).size).toBeGreaterThanOrEqual(5)
- await page.getByRole('group',{name:'视觉语言'}).getByRole('button',{name:'流璃 · 液态玻璃',exact:true}).click();await page.getByRole('combobox',{name:'局部卡片造型'}).selectOption('carbon')
+  await expect(picker.getByRole('button',{name:'液态 · 玻璃',exact:true})).toBeVisible()
+  await expect(picker.getByRole('button',{name:'彩阶 · 质感层级',exact:true})).toBeVisible()
+  await expect(picker.getByRole('button',{name:/归档风格/})).toHaveCount(0)
+  for(const design of ['base','glass','geist','carbon','atelier','astryx']){
+   const labels:Record<string,string>={base:'静序 · 清晰工作台',glass:'霜降 · 冰川',geist:'墨界 · Vercel 启发',carbon:'格构 · IBM 启发',atelier:'织光 · Stripe 启发',astryx:'素构 · Astryx 启发'}
+   await page.getByRole('group',{name:'视觉语言'}).getByRole('button',{name:labels[design],exact:true}).click()
+   forms.push(await page.locator(preview).evaluate(e=>{const s=getComputedStyle(e),h=getComputedStyle(e.querySelector('.ui-surface h2')!);return [s.getPropertyValue('--ui-radius'),s.getPropertyValue('--ui-panel-radius'),h.fontSize,h.fontWeight].join('/')}))
+   await expect(page.getByRole('combobox',{name:'配色方案'})).toHaveValue('cobalt')
+  }
+  expect(new Set(forms).size).toBeGreaterThanOrEqual(5)
+  await page.getByRole('group',{name:'视觉语言'}).getByRole('button',{name:'霜降 · 冰川',exact:true}).click();await page.getByRole('combobox',{name:'局部卡片造型'}).selectOption('carbon')
  await expect(page.locator('.sample-local-override .ui-panel')).toHaveCSS('border-top-left-radius','0px')
  await expect(page.locator('.composer-preview .ui-layout-content .ui-surface')).toHaveCSS('border-top-left-radius','26px')
 })

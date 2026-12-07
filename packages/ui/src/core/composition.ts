@@ -23,8 +23,9 @@ export type DesignRecipe = {
 };
 export const coreDesignIds = [
   "base",
-  "glass",
+  "ios",
   "material",
+  "glass",
   "geist",
   "carbon",
   "atelier",
@@ -33,8 +34,9 @@ export const coreDesignIds = [
 export const compositionChoices = {
   design: [
     ["base", "静序 · 清晰工作台"],
-    ["glass", "流璃 · 液态玻璃"],
-    ["material", "彩阶 · Google M3"],
+    ["ios", "液态 · 玻璃"],
+    ["material", "彩阶 · 质感层级"],
+    ["glass", "霜降 · 冰川"],
     ["geist", "墨界 · Vercel 启发"],
     ["carbon", "格构 · IBM 启发"],
     ["atelier", "织光 · Stripe 启发"],
@@ -202,7 +204,7 @@ export const designRecipes: ReadonlyArray<DesignRecipe> = [
   },
   {
     version: 1,
-    name: "流璃 · 液态玻璃",
+    name: "霜降 · 冰川",
     layout: "topbar",
     theme: {
       ...theme,
@@ -218,7 +220,7 @@ export const designRecipes: ReadonlyArray<DesignRecipe> = [
   },
   {
     version: 1,
-    name: "彩阶 · Google M3",
+    name: "彩阶 · 质感层级",
     layout: "sidebar",
     theme: {
       ...theme,
@@ -230,6 +232,24 @@ export const designRecipes: ReadonlyArray<DesignRecipe> = [
       headingFont: "manrope",
       buttonFeel: "standard",
       motion: "standard",
+    },
+    override: {},
+  },
+  {
+    version: 1,
+    name: "液态 · 玻璃",
+    layout: "topbar",
+    theme: {
+      ...theme,
+      design: "ios",
+      material: "liquid",
+      glassVariant: "clear",
+      transparency: 52,
+      decoration: "none",
+      palette: "ios",
+      font: "system",
+      headingFont: "system",
+      motion: "soft",
     },
     override: {},
   },
@@ -295,7 +315,7 @@ export const designRecipes: ReadonlyArray<DesignRecipe> = [
     theme: {
       ...theme,
       design: "astryx",
-      palette: "neutral-black",
+      palette: "mineral",
       font: "manrope",
       headingFont: "manrope",
       buttonFeel: "flat",
@@ -320,6 +340,7 @@ const options: Record<string, readonly string[]> = {
     "vermilion",
     "mineral",
     "google",
+    "ios",
   ],
   mode: ["light", "dark"],
   density: ["comfortable", "compact"],

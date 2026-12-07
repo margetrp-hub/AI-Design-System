@@ -11,7 +11,8 @@ export type Palette =
   | "glacier"
   | "vermilion"
   | "mineral"
-  | "google";
+  | "google"
+  | "ios";
 export type CategoryColor =
   "blue" | "violet" | "teal" | "amber" | "rose" | "lime";
 export type ColorRecipe = "workbench" | "soft" | "garden";
@@ -23,6 +24,7 @@ export const colorRecipes: Readonly<
 >;
 export type DesignStyle =
   | "base"
+  | "ios"
   | "glass"
   | "material"
   | "geist"

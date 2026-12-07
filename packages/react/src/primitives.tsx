@@ -15,7 +15,8 @@ import {
 import { Slot } from "@radix-ui/react-slot";
 import {
   attachLiquidPress,
-  buildLiquidLensDataUrl,
+  buildLiquidLensMaps,
+  type LiquidLensMaps,
 } from "@ai-design-system/effects";
 import type {
   ButtonFeel,
@@ -323,12 +324,18 @@ export interface UiSurfaceProps extends ComponentPropsWithoutRef<"div"> {
 }
 
 function ReactLiquidLens() {
+  const themeCtx = useContext(ThemeContext);
   const elementRef = useRef<HTMLSpanElement | null>(null);
   const rawId = useId();
   const id = `ui-lens-${rawId.replace(/[^a-zA-Z0-9_-]/g, "")}`;
-  const [lens, setLens] = useState({
+  const [lens, setLens] = useState<{
+    enabled: boolean;
+    maps: LiquidLensMaps | null;
+    width: number;
+    height: number;
+  }>({
     enabled: false,
-    map: "",
+    maps: null,
     width: 1,
     height: 1,
   });
@@ -345,22 +352,28 @@ function ReactLiquidLens() {
     let rafId = 0;
     let lastW = 0;
     let lastH = 0;
+    let lastDark = false;
     const measure = () => {
       rafId = 0;
       const box = el.getBoundingClientRect();
       if (!box.width || !box.height) return;
       const rw = Math.round(box.width);
       const rh = Math.round(box.height);
-      if (rw === lastW && rh === lastH) return;
+      const dark =
+        themeCtx?.mode === "dark" ||
+        Boolean(el.closest('[data-ui-mode="dark"]'));
+      if (rw === lastW && rh === lastH && dark === lastDark) return;
       lastW = rw;
       lastH = rh;
+      lastDark = dark;
       const radius = parseFloat(getComputedStyle(el).borderTopLeftRadius) || 0;
-      const map = buildLiquidLensDataUrl({
+      const maps = buildLiquidLensMaps({
         width: box.width,
         height: box.height,
         radius,
+        dark,
       });
-      setLens({ enabled: true, map, width: box.width, height: box.height });
+      setLens({ enabled: true, maps, width: box.width, height: box.height });
     };
     const observer = new ResizeObserver(() => {
       cancelAnimationFrame(rafId);
@@ -372,22 +385,30 @@ function ReactLiquidLens() {
       observer.disconnect();
       cancelAnimationFrame(rafId);
     };
-  }, []);
+  }, [themeCtx?.mode, themeCtx?.design]);
 
-  const hasMap = lens.enabled && Boolean(lens.map);
+  const hasMap = lens.enabled && Boolean(lens.maps);
+  const reach = lens.maps?.reach ?? 0;
+  const rScale = (reach * 1.1).toFixed(2);
+  const gScale = (reach * 1.05).toFixed(2);
+  const bScale = reach.toFixed(2);
   return (
     <span
       ref={elementRef}
       aria-hidden="true"
       className="ui-lens"
       data-refraction={hasMap}
+      data-rim={hasMap ? "true" : undefined}
       style={
-        hasMap
-          ? ({ "--ui-refraction": `url(#${id})` } as CSSProperties)
+        hasMap && lens.maps
+          ? ({
+              "--ui-refraction": `url(#${id})`,
+              "--ui-lens-rim": `url("${lens.maps.rimUrl}")`,
+            } as CSSProperties)
           : undefined
       }
     >
-      {hasMap ? (
+      {hasMap && lens.maps ? (
         <svg
           className="ui-lens-definition"
           width="0"
@@ -406,20 +427,115 @@ function ReactLiquidLens() {
               colorInterpolationFilters="sRGB"
             >
               <feImage
-                href={lens.map}
+                href={lens.maps.acrossUrl}
                 x="0"
                 y="0"
                 width={lens.width}
                 height={lens.height}
                 preserveAspectRatio="none"
-                result="lens-map"
+                result="across-raw"
+              />
+              <feImage
+                href={lens.maps.downUrl}
+                x="0"
+                y="0"
+                width={lens.width}
+                height={lens.height}
+                preserveAspectRatio="none"
+                result="down-raw"
+              />
+              <feComponentTransfer in="across-raw" result="across">
+                <feFuncA type="linear" slope={0} intercept={0.5} />
+              </feComponentTransfer>
+              <feComponentTransfer in="down-raw" result="down">
+                <feFuncA type="linear" slope={0} intercept={0.5} />
+              </feComponentTransfer>
+              <feDisplacementMap
+                in="SourceGraphic"
+                in2="across"
+                scale={rScale}
+                xChannelSelector="R"
+                yChannelSelector="A"
+                result="r-x"
+              />
+              <feDisplacementMap
+                in="r-x"
+                in2="down"
+                scale={rScale}
+                xChannelSelector="A"
+                yChannelSelector="R"
+                result="r-xy"
+              />
+              <feColorMatrix
+                in="r-xy"
+                type="matrix"
+                values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.3333 0"
+                result="ch-r"
               />
               <feDisplacementMap
                 in="SourceGraphic"
-                in2="lens-map"
-                scale="56"
+                in2="across"
+                scale={gScale}
                 xChannelSelector="R"
-                yChannelSelector="G"
+                yChannelSelector="A"
+                result="g-x"
+              />
+              <feDisplacementMap
+                in="g-x"
+                in2="down"
+                scale={gScale}
+                xChannelSelector="A"
+                yChannelSelector="R"
+                result="g-xy"
+              />
+              <feColorMatrix
+                in="g-xy"
+                type="matrix"
+                values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 0.3333 0"
+                result="ch-g"
+              />
+              <feDisplacementMap
+                in="SourceGraphic"
+                in2="across"
+                scale={bScale}
+                xChannelSelector="R"
+                yChannelSelector="A"
+                result="b-x"
+              />
+              <feDisplacementMap
+                in="b-x"
+                in2="down"
+                scale={bScale}
+                xChannelSelector="A"
+                yChannelSelector="R"
+                result="b-xy"
+              />
+              <feColorMatrix
+                in="b-xy"
+                type="matrix"
+                values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 0.3333 0"
+                result="ch-b"
+              />
+              <feComposite
+                in="ch-r"
+                in2="ch-g"
+                operator="arithmetic"
+                k2={1}
+                k3={1}
+                result="rg"
+              />
+              <feComposite
+                in="rg"
+                in2="ch-b"
+                operator="arithmetic"
+                k2={1}
+                k3={1}
+                result="rgb"
+              />
+              <feColorMatrix
+                in="rgb"
+                type="matrix"
+                values="3 0 0 0 0  0 3 0 0 0  0 0 3 0 0  0 0 0 1 0"
               />
             </filter>
           </defs>

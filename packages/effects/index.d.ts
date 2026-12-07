@@ -433,10 +433,22 @@ export interface LiquidLensOptions {
   width: number;
   height: number;
   radius?: number;
+  depth?: number;
   bend?: number;
   maxResolution?: number;
+  density?: number;
+  dark?: boolean;
   createCanvas?: (w: number, h: number) => HTMLCanvasElement | null;
+}
+
+export interface LiquidLensMaps {
+  acrossUrl: string;
+  downUrl: string;
+  rimUrl: string;
+  reach: number;
+  depth: number;
 }
 
 export function computeLiquidBevelProfile(depth: number, bend?: number): number;
 export function buildLiquidLensDataUrl(options: LiquidLensOptions): string;
+export function buildLiquidLensMaps(options: LiquidLensOptions): LiquidLensMaps | null;

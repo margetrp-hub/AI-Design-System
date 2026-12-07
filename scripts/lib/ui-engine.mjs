@@ -7,7 +7,7 @@ import { root, manifestPath, inputHashes } from "../build-registry.mjs";
 export const VALID_FRAMEWORKS = ["vue", "react"];
 export const VALID_LAYERS = ["core", "ai", "effects", "studio"];
 export const VALID_PAGES = ["landing", "admin", "settings", "ai", "auth"];
-export const VALID_DESIGNS = ["base", "glass", "material", "geist", "carbon", "atelier", "astryx"];
+export const VALID_DESIGNS = ["base", "ios", "glass", "material", "geist", "carbon", "atelier", "astryx"];
 export const VALID_SYNC_MODES = ["tgz", "css"];
 
 export function okResult(payload, rawText = undefined, exitCode = 0) {
@@ -928,7 +928,7 @@ export function runBrief({ framework, page = "landing", design } = {}) {
     ...components.map((c) => `- \`${c.name}\` (\`${c.importPath}\`, layer: \`${c.layer}\`) — ${c.purpose}`),
     "",
     "## 3. 样式接入层",
-    `- 推荐样式层：${[...styleLayers].map((l) => `\`@ai-design-system/styles/${l}.css\``).join(" → ")}（Tailwind v4 宿主使用 \`${pkgMeta.layeredStyles}\`）；**7 套主力视觉语言**（\`base\` / \`glass\` / \`material\` / \`geist\` / \`astryx\` / \`carbon\` / \`atelier\`）均支持单语言按需引入 \`@ai-design-system/styles/languages/<name>.css\`，\`skins\` 为兼容别名层。`,
+    `- 推荐样式层：${[...styleLayers].map((l) => `\`@ai-design-system/styles/${l}.css\``).join(" → ")}（Tailwind v4 宿主使用 \`${pkgMeta.layeredStyles}\`）；**8 套主力视觉语言**（\`base\` / \`ios\` / \`material\` / \`glass\` / \`geist\` / \`astryx\` / \`carbon\` / \`atelier\`）均支持单语言按需引入 \`@ai-design-system/styles/languages/<name>.css\`，\`skins\` 为兼容别名层。`,
     "",
     "## 4. Decision Ledger（设计决策台账模板）",
     `| ${decisionLedgerColumns.join(" | ")} |`,

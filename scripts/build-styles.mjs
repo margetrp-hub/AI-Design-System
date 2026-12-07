@@ -12,6 +12,7 @@ const read = (file) => readFileSync(file, "utf8").replaceAll("\r\n", "\n");
 
 const allDesigns = [
   "base",
+  "ios",
   "glass",
   "material",
   "geist",
@@ -20,7 +21,7 @@ const allDesigns = [
   "astryx",
 ];
 
-const tier1Designs = ["base", "geist", "astryx", "carbon", "atelier", "glass", "material"];
+const tier1Designs = ["base", "ios", "geist", "astryx", "carbon", "atelier", "glass", "material"];
 
 function splitTopLevelBlocks(cssText) {
   const blocks = [];

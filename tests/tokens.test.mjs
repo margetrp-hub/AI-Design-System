@@ -379,12 +379,33 @@ test('google palette, material (Google M3) design slice, and liquid glass RGB ch
   assert.match(materialCss, /data-language="material"/)
   assert.match(glassCss, /\[data-ui-design="glass"\]/)
   assert.match(glassCss, /\[data-ui-force-glass="true"\]/)
-  assert.match(glassCss, /#22d3ee4a/)
+  assert.match(glassCss, /\[data-rim="true"\]/)
+  assert.match(glassCss, /--ui-lens-rim/)
 
   const vueLens = readFileSync(new URL('../packages/ui/src/motion/UiLens.vue', import.meta.url), 'utf8')
   const reactPrimitives = readFileSync(new URL('../packages/react/src/primitives.tsx', import.meta.url), 'utf8')
   for (const src of [vueLens, reactPrimitives]) {
-    assert.match(src, /scale="56"/)
+    assert.match(src, /buildLiquidLensMaps/)
     assert.match(src, /feDisplacementMap/)
+    assert.match(src, /feComposite/)
+    assert.match(src, /feColorMatrix/)
   }
+})
+
+test('independent ios palette, iOS 26 design slice, and DTCG export work cleanly', () => {
+  assert.ok(definitions.palettes.ios)
+  assert.ok(definitions.designs.ios)
+  assert.equal(definitions.designs.ios.radius, '999px')
+  assert.ok(appearancePresets.DEFAULT_PALETTES.some((p) => p.value === 'ios'))
+  assert.ok(appearancePresets.DEFAULT_DESIGNS.some((d) => d.value === 'ios'))
+
+  const dtcg = JSON.parse(readFileSync(new URL('../packages/tokens/dtcg.tokens.json', import.meta.url), 'utf8'))
+  assert.equal(dtcg.palettes.ios.light.accent.$value, '#0066d6')
+  assert.equal(dtcg.palettes.ios.dark.accent.$value, '#7ab8ff')
+  assert.equal(dtcg.radii.designs.ios['panel-radius'].$value, '24px')
+
+  const iosCss = readFileSync(new URL('../packages/styles/languages/ios.css', import.meta.url), 'utf8')
+  assert.match(iosCss, /\[data-ui-design="ios"\]/)
+  assert.match(iosCss, /data-language="ios"/)
+  assert.match(iosCss, /34c759/)
 })

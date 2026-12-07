@@ -16,7 +16,8 @@ export const palettes = [
   { value: "neutral-black", label: "中性黑" },
   { value: "vermilion", label: "和纸朱印" },
   { value: "mineral", label: "莫兰迪石青" },
-  { value: "google", label: "谷歌蓝 (M3)" },
+  { value: "google", label: "彩阶蓝" },
+  { value: "ios", label: "晴空蓝" },
 ];
 export const navigationSections = [
   { label: "", ids: ["overview", "cases"] },

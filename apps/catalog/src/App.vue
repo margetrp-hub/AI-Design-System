@@ -154,7 +154,7 @@ const visualLanguage = computed({
     if (recipe)
       applyAppearance({
         ...recipe.theme,
-        palette: palette.value,
+        palette: recipe.theme.palette ?? "default",
         mode: mode.value,
         density: density.value,
         scale: fontScale.value,
@@ -165,31 +165,58 @@ const glassTransparency = computed({
   get: () => [appearance.value.transparency ?? 72],
   set: (value: number[]) => (appearance.value.transparency = value[0] ?? 72),
 });
+const respectSystemReduce = ref(false);
+const forceGlassPreview = computed(
+  () =>
+    view.value !== "compose" &&
+    (appearance.value.design === "ios" ||
+      appearance.value.design === "glass" ||
+      appearance.value.material === "liquid") &&
+    !respectSystemReduce.value,
+);
 const topbarPickerOpen = ref(false);
 const topbarBundles: AppearanceBundleOption[] = [
   {
     id: "ios-liquid-glass",
-    label: "iOS 26 液态玻璃 · 冰川",
-    badge: "iOS 风",
-    description: "水滴棱镜折射、RGB 微色散与通透弹性胶囊",
-    design: "glass",
-    palette: "glacier",
+    label: "液态 · 玻璃 · 浅色",
+    badge: "液态玻璃",
+    description: "流体壁纸、透明折射镜片与宽椭圆控件",
+    design: "ios",
+    palette: "ios",
     mode: "light",
-    swatches: ["#e3f1ff", "#0e63e5"],
+    swatches: ["#e6eefb", "#007aff"],
     preview: {
-      bg: "linear-gradient(135deg, #d8eeff 0%, #c7d9ff 50%, #f5d8ff 100%)",
-      surface: "rgba(255, 255, 255, 0.62)",
-      accent: "#0e63e5",
-      text: "#1e293b",
-      border: "rgba(255, 255, 255, 0.72)",
+      bg: "linear-gradient(135deg, #60a5fa 0%, #f472b6 55%, #fb923c 100%)",
+      surface: "rgba(255, 255, 255, 0.56)",
+      accent: "#007aff",
+      text: "#1d1d1f",
+      border: "rgba(255, 255, 255, 0.78)",
+      glass: true,
+    },
+  },
+  {
+    id: "ios-liquid-dark",
+    label: "液态 · 玻璃 · 深空",
+    badge: "液态深空",
+    description: "深空夜幕极光搭配中性烟灰透明玻璃与亮晴空蓝",
+    design: "ios",
+    palette: "ios",
+    mode: "dark",
+    swatches: ["#090b10", "#0a84ff"],
+    preview: {
+      bg: "linear-gradient(135deg, #0c192c 0%, #1e1b4b 55%, #3b0764 100%)",
+      surface: "rgba(34, 35, 42, 0.62)",
+      accent: "#0a84ff",
+      text: "#f5f5f7",
+      border: "rgba(255, 255, 255, 0.22)",
       glass: true,
     },
   },
   {
     id: "google-m3-light",
-    label: "Google M3 · 谷歌蓝",
-    badge: "Google 风",
-    description: "色调分层无硬框卡片、M3 胶囊高亮与柔和浮影",
+    label: "彩阶 · 质感 · 浅色",
+    badge: "彩阶浅色",
+    description: "色调分层无硬框卡片、胶囊高亮与柔和浮影",
     design: "material",
     palette: "google",
     mode: "light",
@@ -204,8 +231,8 @@ const topbarBundles: AppearanceBundleOption[] = [
   },
   {
     id: "google-m3-dark",
-    label: "Google M3 · Gemini 深空",
-    badge: "Gemini 风",
+    label: "彩阶 · 质感 · 深空",
+    badge: "彩阶深空",
     description: "深炭黑多级表面、天蓝胶囊与夜幕柔和投影",
     design: "material",
     palette: "google",
@@ -221,9 +248,9 @@ const topbarBundles: AppearanceBundleOption[] = [
   },
   {
     id: "liquid-black-gold",
-    label: "iOS 26 液态玻璃 · 黑金",
-    badge: "黑金融合",
-    description: "深邃曜石玻璃搭配 24K 香槟金棱线光泽",
+    label: "霜降 · 黑金",
+    badge: "霜降黑金",
+    description: "深邃曜石霜透玻璃搭配 24K 香槟金棱线折射光泽",
     design: "glass",
     palette: "black-gold",
     mode: "dark",
@@ -456,6 +483,9 @@ watch(view, () => {
   <UiTheme
     :skin="skin"
     :design="visualLanguage"
+    :material="appearance.material"
+    :glass-variant="appearance.glassVariant"
+    :transparency="appearance.transparency"
     :palette="palette"
     :mode="mode"
     :density="density"
@@ -463,6 +493,7 @@ watch(view, () => {
     :heading-font="appearance.headingFont"
     :motion="appearance.motion"
     :scale="fontScale"
+    :data-ui-force-glass="forceGlassPreview ? 'true' : undefined"
     class="studio-shell"
   >
     <a href="#main-content" class="catalog-skip" @click.prevent="focusMain"
@@ -653,14 +684,18 @@ watch(view, () => {
           :mode="mode"
           :density="density"
           :scale="fontScale"
+          :data-ui-force-glass="forceGlassPreview ? 'true' : undefined"
           class="component-stage"
           :class="{ 'ui-scene': view !== 'compose' }"
         >
           <GlassExamples
             v-if="
               view === 'overview' &&
-              (appearance.design === 'glass' || appearance.material === 'liquid')
+              (appearance.design === 'ios' ||
+                appearance.design === 'glass' ||
+                appearance.material === 'liquid')
             "
+            v-model:respect-system-reduce="respectSystemReduce"
             :force-glass="true"
           />
           <CaseExamples v-if="view === 'cases'" />

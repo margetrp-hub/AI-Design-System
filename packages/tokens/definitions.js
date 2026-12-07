@@ -491,6 +491,34 @@ export const definitions = {
         "on-accent": "#062e6f",
         "accent-soft": "#004a77"
       }
+    },
+    "ios": {
+      "base": {
+        "canvas": "#eef3fc",
+        "surface": "#ffffff",
+        "raised": "#f6f8fc",
+        "soft": "#ebeff7",
+        "text": "#1d1d1f",
+        "muted": "#50555e",
+        "border": "#d6deeb",
+        "input-border": "#7a8290",
+        "accent": "#0066d6",
+        "on-accent": "#ffffff",
+        "accent-soft": "#e1eeff"
+      },
+      "dark": {
+        "canvas": "#090b10",
+        "surface": "#1c1c1e",
+        "raised": "#2c2c2e",
+        "soft": "#242426",
+        "text": "#f5f5f7",
+        "muted": "#a8aeb8",
+        "border": "#383c46",
+        "input-border": "#8b92a0",
+        "accent": "#7ab8ff",
+        "on-accent": "#071f3d",
+        "accent-soft": "#163357"
+      }
     }
   },
   "colorRecipes": {
@@ -605,6 +633,17 @@ export const definitions = {
       "heading-weight": "600",
       "button-shadow": "none",
       "button-travel": "1px"
+    },
+    "ios": {
+      "radius": "999px",
+      "panel-radius": "24px",
+      "stroke": "1px",
+      "frame": "rgba(255,255,255,0.68)",
+      "heading-weight": "600",
+      "shadow": "inset 0 1px 0 rgba(255,255,255,0.88),0 10px 32px -8px rgba(15,23,42,0.14)",
+      "overlay-shadow": "inset 0 1px 0 rgba(255,255,255,0.9),0 24px 68px -10px rgba(10,16,32,0.28)",
+      "button-shadow": "inset 0 1px 0 rgba(255,255,255,0.82),0 2px 8px rgba(15,23,42,0.08)",
+      "button-travel": "0px"
     },
     "glass": {
       "radius": "22px",
