@@ -40,6 +40,7 @@ import {
 export type { UiLocale, TextDirection, LocaleOption, PartialUiMessages };
 
 export interface UiThemeOptions extends TokenOptions {
+  theme?: ThemePresetName;
   scale?: number;
   material?: Material;
   glassVariant?: "clear" | "regular";
@@ -51,12 +52,176 @@ export interface UiThemeOptions extends TokenOptions {
   messages?: PartialUiMessages;
 }
 
+export type ThemePresetName =
+  | "clarity"
+  | "liquid"
+  | "frost"
+  | "frost-gold"
+  | "tonal"
+  | "ink"
+  | "grid"
+  | "paper"
+  | "atelier";
+
+export type ThemePreset = UiThemeOptions & {
+  design: NonNullable<TokenOptions["design"]>;
+  palette: NonNullable<TokenOptions["palette"]>;
+  material: Material;
+  glassVariant: "clear" | "regular";
+  decoration: Decoration;
+  font: NonNullable<TokenOptions["font"]>;
+  headingFont: NonNullable<TokenOptions["headingFont"]>;
+  buttonFeel: ButtonFeel;
+  motion: NonNullable<TokenOptions["motion"]>;
+};
+
+export const THEME_PRESETS: Readonly<Record<ThemePresetName, ThemePreset>> =
+  Object.freeze({
+    clarity: {
+      design: "base",
+      palette: "cobalt",
+      material: "solid",
+      glassVariant: "regular",
+      decoration: "none",
+      font: "geist",
+      headingFont: "geist",
+      buttonFeel: "standard",
+      motion: "standard",
+    },
+    liquid: {
+      design: "ios",
+      palette: "ios",
+      material: "liquid",
+      glassVariant: "clear",
+      transparency: 52,
+      decoration: "none",
+      font: "system",
+      headingFont: "system",
+      buttonFeel: "standard",
+      motion: "soft",
+    },
+    frost: {
+      design: "glass",
+      palette: "glacier",
+      material: "frosted",
+      glassVariant: "regular",
+      transparency: 76,
+      decoration: "gradient",
+      font: "manrope",
+      headingFont: "space-grotesk",
+      buttonFeel: "standard",
+      motion: "soft",
+    },
+    "frost-gold": {
+      mode: "dark",
+      design: "glass",
+      palette: "black-gold",
+      material: "frosted",
+      glassVariant: "regular",
+      transparency: 74,
+      decoration: "brushed",
+      font: "manrope",
+      headingFont: "fraunces",
+      buttonFeel: "standard",
+      motion: "soft",
+    },
+    tonal: {
+      design: "material",
+      palette: "google",
+      material: "solid",
+      glassVariant: "regular",
+      decoration: "none",
+      font: "manrope",
+      headingFont: "manrope",
+      buttonFeel: "standard",
+      motion: "standard",
+    },
+    ink: {
+      design: "geist",
+      palette: "neutral-black",
+      material: "solid",
+      glassVariant: "regular",
+      decoration: "grid",
+      font: "geist",
+      headingFont: "geist",
+      buttonFeel: "flat",
+      motion: "crisp",
+    },
+    grid: {
+      design: "carbon",
+      palette: "cobalt",
+      material: "solid",
+      glassVariant: "regular",
+      decoration: "none",
+      font: "system",
+      headingFont: "space-grotesk",
+      buttonFeel: "flat",
+      motion: "crisp",
+    },
+    paper: {
+      design: "astryx",
+      palette: "vermilion",
+      material: "solid",
+      glassVariant: "regular",
+      decoration: "paper",
+      font: "noto-sans",
+      headingFont: "noto-serif",
+      buttonFeel: "stamp",
+      motion: "crisp",
+    },
+    atelier: {
+      design: "atelier",
+      palette: "iris",
+      material: "solid",
+      glassVariant: "regular",
+      decoration: "gradient",
+      font: "manrope",
+      headingFont: "fraunces",
+      buttonFeel: "tactile",
+      motion: "soft",
+    },
+  });
+
+function pickDefined<T extends object>(obj: T): Partial<T> {
+  return Object.fromEntries(
+    Object.entries(obj).filter(([, value]) => value !== undefined),
+  ) as Partial<T>;
+}
+
+export function resolveThemePreset(
+  presetOrOptions?: ThemePresetName | UiThemeOptions,
+  overrides: Partial<UiThemeOptions> = {},
+): UiThemeOptions {
+  const baseObj =
+    typeof presetOrOptions === "string" ? undefined : presetOrOptions;
+  const presetName =
+    typeof presetOrOptions === "string"
+      ? presetOrOptions
+      : baseObj?.theme;
+  const preset = presetName ? THEME_PRESETS[presetName] : undefined;
+  const { theme: _ignoredTheme, ...cleanBase } = baseObj ?? {};
+  const { theme: _ignoredOverrideTheme, ...cleanOverrides } = overrides;
+  return {
+    skin: "console",
+    mode: "light",
+    density: "comfortable",
+    scale: 1,
+    palette: "default",
+    ...preset,
+    ...pickDefined(cleanBase),
+    ...pickDefined(cleanOverrides),
+  };
+}
+
 const ThemeContext = createContext<UiThemeOptions | null>(null);
 let mountedReactThemeCount = 0;
 export const classes = (...values: (string | undefined | false)[]) =>
   values.filter(Boolean).join(" ");
 
-export function themeAttributes(theme: UiThemeOptions = {}) {
+export function themeAttributes(
+  themeInput: ThemePresetName | UiThemeOptions = {},
+) {
+  const theme = resolveThemePreset(themeInput);
   const normalizedLocale = theme.locale ? normalizeLocale(theme.locale) : undefined;
   const resolvedDir = theme.dir ?? (normalizedLocale ? getLocaleDirection(normalizedLocale) : undefined);
   return {
@@ -115,16 +280,37 @@ export function useUiPortalThemeProps(extraClass = "ui-portal") {
   };
 }
 
+export interface UiThemeProps
+  extends Omit<ComponentPropsWithoutRef<"div">, "dir">,
+    Omit<UiThemeOptions, "theme"> {
+  theme?: ThemePresetName | UiThemeOptions;
+  children: ReactNode;
+}
+
 export function UiTheme({
   theme,
+  skin,
+  mode,
+  density,
+  scale,
+  palette,
+  design,
+  font,
+  headingFont,
+  material,
+  glassVariant,
+  transparency,
+  decoration,
+  buttonFeel,
+  motion,
+  locale,
+  dir,
+  messages,
   children,
   className,
   style,
   ...props
-}: ComponentPropsWithoutRef<"div"> & {
-  theme: UiThemeOptions;
-  children: ReactNode;
-}) {
+}: UiThemeProps) {
   useEffect(() => {
     mountedReactThemeCount += 1;
     if (mountedReactThemeCount === 1 && typeof document !== "undefined") {
@@ -137,9 +323,28 @@ export function UiTheme({
       }
     };
   }, []);
-  const attributes = themeAttributes(theme);
+  const resolvedTheme = resolveThemePreset(theme, {
+    skin,
+    mode,
+    density,
+    scale,
+    palette,
+    design,
+    font,
+    headingFont,
+    material,
+    glassVariant,
+    transparency,
+    decoration,
+    buttonFeel,
+    motion,
+    locale,
+    dir,
+    messages,
+  });
+  const attributes = themeAttributes(resolvedTheme);
   return (
-    <ThemeContext.Provider value={theme}>
+    <ThemeContext.Provider value={resolvedTheme}>
       <div
         {...props}
         {...attributes}
@@ -321,9 +526,22 @@ export interface UiSurfaceProps extends ComponentPropsWithoutRef<"div"> {
   decoration?: Decoration;
   glassVariant?: "clear" | "regular";
   interactive?: boolean;
+  lensDepth?: number;
+  lensBend?: number;
+  lensDispersion?: number;
 }
 
-function ReactLiquidLens() {
+interface ReactLiquidLensProps {
+  depth?: number;
+  bend?: number;
+  dispersion?: number;
+}
+
+function ReactLiquidLens({
+  depth = 0.45,
+  bend = 0.9,
+  dispersion = 1,
+}: ReactLiquidLensProps) {
   const themeCtx = useContext(ThemeContext);
   const elementRef = useRef<HTMLSpanElement | null>(null);
   const rawId = useId();
@@ -353,6 +571,8 @@ function ReactLiquidLens() {
     let lastW = 0;
     let lastH = 0;
     let lastDark = false;
+    let lastDepth = -1;
+    let lastBend = -1;
     const measure = () => {
       rafId = 0;
       const box = el.getBoundingClientRect();
@@ -362,16 +582,28 @@ function ReactLiquidLens() {
       const dark =
         themeCtx?.mode === "dark" ||
         Boolean(el.closest('[data-ui-mode="dark"]'));
-      if (rw === lastW && rh === lastH && dark === lastDark) return;
+      if (
+        rw === lastW &&
+        rh === lastH &&
+        dark === lastDark &&
+        depth === lastDepth &&
+        bend === lastBend
+      ) {
+        return;
+      }
       lastW = rw;
       lastH = rh;
       lastDark = dark;
+      lastDepth = depth;
+      lastBend = bend;
       const radius = parseFloat(getComputedStyle(el).borderTopLeftRadius) || 0;
       const maps = buildLiquidLensMaps({
         width: box.width,
         height: box.height,
         radius,
         dark,
+        depth,
+        bend,
       });
       setLens({ enabled: true, maps, width: box.width, height: box.height });
     };
@@ -385,12 +617,13 @@ function ReactLiquidLens() {
       observer.disconnect();
       cancelAnimationFrame(rafId);
     };
-  }, [themeCtx?.mode, themeCtx?.design]);
+  }, [themeCtx?.mode, themeCtx?.design, depth, bend]);
 
   const hasMap = lens.enabled && Boolean(lens.maps);
   const reach = lens.maps?.reach ?? 0;
-  const rScale = (reach * 1.1).toFixed(2);
-  const gScale = (reach * 1.05).toFixed(2);
+  const spread = 0.05 * Math.max(0, Math.min(3, dispersion));
+  const rScale = (reach * (1 + spread * 2)).toFixed(2);
+  const gScale = (reach * (1 + spread)).toFixed(2);
   const bScale = reach.toFixed(2);
   return (
     <span
@@ -552,6 +785,9 @@ export const UiSurface = forwardRef<HTMLDivElement, UiSurfaceProps>(
       decoration,
       glassVariant,
       interactive = false,
+      lensDepth,
+      lensBend,
+      lensDispersion,
       className,
       children,
       onPointerMove,
@@ -649,7 +885,11 @@ export const UiSurface = forwardRef<HTMLDivElement, UiSurfaceProps>(
       >
         {activeMaterial === "liquid" ? (
           <>
-            <ReactLiquidLens />
+            <ReactLiquidLens
+              depth={lensDepth}
+              bend={lensBend}
+              dispersion={lensDispersion}
+            />
             <div className="ui-surface-content">{children}</div>
           </>
         ) : (

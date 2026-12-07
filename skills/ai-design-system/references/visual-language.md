@@ -4,22 +4,17 @@ The six independent decisions are layout, language, palette, type, material and 
 
 | Direction | Distinguishing relationships | Useful contexts |
 | --- | --- | --- |
-| 静序 / base | Quiet boundaries, continuous working surfaces, concise navigation | Admin, forms, everyday tools |
-| 硬线 / brutalist | Heavy rules, offset solid shadows, assertive geometry | Independent brand, experimental products |
-| 工造 / industrial | Square segmentation, instrument labels, dense aligned readings | Technical editors, monitoring |
-| 流璃 / glass | Visible backdrop, floating controls, thin rims, edge refraction | Rich-background entry, media navigation |
-| 书页 / editorial | Reading measure, serif hierarchy, open rhythm | Wiki, publishing, long content |
-| 云塑 / soft | Rounded volumes, contact shadows, inset controls | Personal tools, light creation |
-| 光域 / kinetic | Light fields, precise frames, explicit relationships | AI tools, resource visualization |
-| 墨界 / geist | Fine grids, exact spacing, restrained developer typography | Developer tools |
-| 格构 / carbon | Squared sections, functional header, underlined fields | Dense operational systems |
-| 声场 / spectrum | Strong titles, separate panels, rounded action groups | Media and content |
-| 织光 / atelier | Large type, gentle color fields, lightweight panels | Brand/product introduction |
-| 彩阶 / material | Tonal containers, shaped groups, stateful feedback | Consumer and collaboration apps |
-| 素构 / astryx | Neutral inset canvas, solid work surfaces, strong plain type, pill actions and compact selected segments | Team configuration, checkout and readable tool interfaces |
+| 静序 · 清晰工作台 / `base` (`clarity`) | Quiet boundaries, continuous working surfaces, concise navigation | Admin, forms, everyday tools |
+| 液态 · 玻璃 / `ios` (`liquid`) | Translucent layered shells, optical edge refraction (`UiLens`), wide capsule pills | Media, spatial nav, showcase entries |
+| 彩阶 · 质感层级 / `material` (`tonal`) | Borderless tonal containers, 52×32 switches, 10px thick slider tracks, pill active nav | Consumer & collaboration apps |
+| 霜降 · 冰川 / `glass` (`frost` / `frost-gold`) | Cool frosted surfaces, 1px ice/champagne rims, crisp subtle overlays | Dashboards, frosted media headers |
+| 墨界 · 精密工程 / `geist` (`ink`) | High-contrast monochrome, 0 shadow 1px rules, 80px crosshair grids, tabular mono chips | Developer & engineering consoles |
+| 格构 · 工业蓝图 / `carbon` (`grid`) | 0px sharp corners, dark fixed topbar, 3px left accent nav rails, underlined inputs | Dense operational systems |
+| 织光 · 柔光展陈 / `atelier` (`atelier`) | Large display type, gentle color gradients, tactile press cards | Brand & product introductions |
+| 素构 · 温润纸墨 / `astryx` (`paper`) | Warm paper texture, serif display headings, low-glare neutral surfaces, stamp actions | Team configuration, reading & structured tools |
 | 栖间 / original scene | Warm space, original geometric companions, selectable stations | Playful studio/agent overview, not dense tables |
 
-The first thirteen are theme recipes. 栖间 is a separately composed scene in the Vue package, not another global CSS theme. Brand-inspired names describe independent implementations, not official kits. 素构 draws on Astryx Neutral's surface and shape relationships; its palette remains independent, and it does not install Astryx or StyleX.
+The first eight are the **de-branded Tier-1 global visual languages** (each shipping an independent `@ai-design-system/styles/languages/<name>.css` stylesheet and a `<UiTheme theme="..." />` 7-dimension preset via `THEME_PRESETS` on both Vue and React). `栖间` is a separately composed scene in the Vue package, not another global CSS theme. All 8 languages remain cleanly de-branded and do not install external vendor kits.
 
 Choose a skeleton by task: sidebar/topbar for navigation; master-detail for review; workbench/studio for resource + task + properties; editorial for reading; bento/showcase for uneven emphasis; settings for grouped decisions; split/focused for short entry flows; conversation for independent messages and composer; board for stage work; command-center for relationships. Current skeleton implementations are Vue-specific.
 
@@ -41,7 +36,7 @@ Tables compare records on a continuous surface; unequal importance does not need
 
 Available type choices include system, Geist, Noto Sans/Serif SC, IBM Plex Mono, Manrope, Space Grotesk, Fraunces and LXGW WenKai. `noto-serif` and `wenkai` automatically calibrate heading letter-spacing to avoid cramped CJK glyphs inside tight Latin languages, while `.ui-theme` progressively enables `text-autospace: normal` (explicitly disabled via `no-autospace` on `code`, `pre`, `kbd`, `samp`, `input`, `textarea`, `.ui-code`, and `.ui-tabular-nums`). Surface `decoration` offers `none`, `gradient`, `fluted`, `grid`, and three zero-repaint static textures (`paper`, `brushed`, `halftone`), `palette` includes `mineral` (Morandi slate-teal) and `vermilion` (warm paper + vermilion ink) alongside the core and extended sets, while `buttonFeel` adds `stamp` solid-offset press feedback alongside `standard`, `tactile`, and `flat`. Confirm the actual font is loaded, preserve CJK fallback, use tabular numbers for changing counts, and distinguish text scaling from density. Production imports only chosen families/weights and retains font licenses.
 
-For CSS size control and Baseline 2026 hygiene: the design system converges on **6 Tier-1 production visual languages** (`base`, `glass`, `geist`, `carbon`, `atelier`, `astryx` — each shipping a standalone `@ai-design-system/styles/languages/<name>.css` stylesheet); `skins` remain compatibility aliases only. Pair charts with `getChartPalette(theme)` from `@ai-design-system/tokens` so series/grid/tooltip colors stay theme-safe in both light and dark modes, and use `overscroll-behavior: contain` + `prefers-reduced-motion` fallbacks across interactive shells.
+For CSS size control, L1/L2/L3 component discipline, and Baseline 2026 hygiene: the design system converges on **8 de-branded production visual languages** (`base`, `ios`, `material`, `glass`, `geist`, `carbon`, `atelier`, `astryx` — each shipping a standalone `@ai-design-system/styles/languages/<name>.css` stylesheet and mapped in `THEME_PRESETS`: `clarity`, `liquid`, `tonal`, `frost`/`frost-gold`, `ink`, `grid`, `atelier`, `paper`); legacy `skins` remain compatibility aliases only. Across the **L1 Core / L2 Optical-Motion / L3 Business Blocks** hierarchy, prefer unified L1 primitives for new builds: `<UiTabs variant="segment">` (over deprecated `UiSegmentedControl`), `<UiSlider>` multi-thumb ranges (over deprecated `UiRangeSlider`), and `<UiAlert>` with `tone`/`compact`/`live` (over deprecated `UiIncidentBanner` / `UiQuotaAlertStrip` / `UiRuleAlertBanner`). Pair charts with `getChartPalette(theme)` from `@ai-design-system/tokens` so series/grid/tooltip colors stay theme-safe in both light and dark modes, and use `overscroll-behavior: contain` + `prefers-reduced-motion` fallbacks across interactive shells.
 
 Glass must reveal an actual backdrop. Test transparent center, edge highlights and readable text at different transparency settings; a white card with blur is not clear glass. Keep long reading surfaces sufficiently stable. CSS/SVG refraction is a browser-dependent approximation, not native Apple optics. Verify fallback and reduced transparency rather than claiming universal support.
 

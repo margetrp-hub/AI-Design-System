@@ -409,3 +409,48 @@ test('independent ios palette, iOS 26 design slice, and DTCG export work cleanly
   assert.match(iosCss, /data-language="ios"/)
   assert.match(iosCss, /34c759/)
 })
+
+test('P1 THEME_PRESETS, de-branded 8 Chinese design names, 6-theme control anatomy and languages.css <= 65536B budget pass', () => {
+  const expectedLabels = new Map([
+    ['base', '静序 · 清晰工作台'],
+    ['ios', '液态 · 玻璃'],
+    ['material', '彩阶 · 质感层级'],
+    ['glass', '霜降 · 冰川'],
+    ['geist', '墨界 · 精密工程'],
+    ['carbon', '格构 · 工业蓝图'],
+    ['atelier', '织光 · 柔光展陈'],
+    ['astryx', '素构 · 温润纸墨'],
+  ])
+  assert.equal(appearancePresets.DEFAULT_DESIGNS.length, 8)
+  for (const [id, label] of expectedLabels) {
+    const entry = appearancePresets.DEFAULT_DESIGNS.find((item) => item.value === id)
+    assert.ok(entry, `Missing ${id} in DEFAULT_DESIGNS`)
+    assert.equal(entry.label, label)
+    assert.doesNotMatch(entry.label, /Vercel|IBM|Stripe|Astryx/i)
+  }
+
+  const themeTs = readFileSync(new URL('../packages/ui/src/core/theme.ts', import.meta.url), 'utf8')
+  const uiThemeVue = readFileSync(new URL('../packages/ui/src/primitives/UiTheme.vue', import.meta.url), 'utf8')
+  const compositionTs = readFileSync(new URL('../packages/ui/src/core/composition.ts', import.meta.url), 'utf8')
+  for (const preset of ['clarity', 'liquid', 'frost', 'frost-gold', 'tonal', 'ink', 'grid', 'paper', 'atelier']) {
+    assert.ok(themeTs.includes(`${preset}:`) || themeTs.includes(`"${preset}":`), `Missing preset ${preset} in theme.ts`)
+  }
+  assert.match(themeTs, /export const THEME_PRESETS/)
+  assert.match(themeTs, /export function resolveThemePreset/)
+  assert.match(uiThemeVue, /theme\?:\s*ThemePresetName/)
+  assert.match(uiThemeVue, /resolveThemePreset\(props\.theme/)
+  for (const [, label] of expectedLabels) {
+    assert.ok(compositionTs.includes(label), `Missing de-branded label ${label} in composition.ts`)
+  }
+
+  const languagesCss = readFileSync(new URL('../packages/styles/languages.css', import.meta.url), 'utf8')
+  assert.ok(Buffer.byteLength(languagesCss, 'utf8') <= 65536, `languages.css exceeds 65536B: ${Buffer.byteLength(languagesCss, 'utf8')}`)
+
+  for (const design of ['ios', 'glass', 'material', 'geist', 'carbon', 'astryx']) {
+    const slice = readFileSync(new URL(`../packages/styles/languages/${design}.css`, import.meta.url), 'utf8')
+    assert.match(slice, new RegExp(`data-language="${design}"`), `${design}.css shell`)
+    for (const cls of ['.ui-button', '.ui-switch-track', '.ui-slider-thumb', '.ui-input', '.ui-tab', '.ui-checkbox', '.ui-table', '.ui-dialog']) {
+      assert.ok(slice.includes(cls), `${design}.css missing ${cls}`)
+    }
+  }
+})

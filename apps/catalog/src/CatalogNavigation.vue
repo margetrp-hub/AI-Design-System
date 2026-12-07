@@ -13,7 +13,7 @@ const navId = useId();
 const expanded = ref(
   new Set([
     navigationSections.find((section) => section.ids.includes(props.active))
-      ?.label || "通用组件",
+      ?.label || navigationSections[0].label,
   ]),
 );
 watch(
@@ -56,6 +56,11 @@ function toggle(label: string) {
                 section.ids.includes(active) && !expanded.has(section.label)
               "
               >当前</small
+            ><span
+              v-else
+              class="catalog-group-count"
+              aria-hidden="true"
+              >{{ section.ids.length }}</span
             >
             <ChevronDown aria-hidden="true" />
           </button>

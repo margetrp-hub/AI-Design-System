@@ -57,9 +57,18 @@ test('languages change geometry and hierarchy with the same palette, and local o
   await expect(picker.getByRole('button',{name:'液态 · 玻璃',exact:true})).toBeVisible()
   await expect(picker.getByRole('button',{name:'彩阶 · 质感层级',exact:true})).toBeVisible()
   await expect(picker.getByRole('button',{name:/归档风格/})).toHaveCount(0)
-  for(const design of ['base','glass','geist','carbon','atelier','astryx']){
-   const labels:Record<string,string>={base:'静序 · 清晰工作台',glass:'霜降 · 冰川',geist:'墨界 · Vercel 启发',carbon:'格构 · IBM 启发',atelier:'织光 · Stripe 启发',astryx:'素构 · Astryx 启发'}
-   await page.getByRole('group',{name:'视觉语言'}).getByRole('button',{name:labels[design],exact:true}).click()
+  const labels:Record<string,string>={
+   base:'静序 · 清晰工作台',
+   ios:'液态 · 玻璃',
+   material:'彩阶 · 质感层级',
+   glass:'霜降 · 冰川',
+   geist:'墨界 · 精密工程',
+   carbon:'格构 · 工业蓝图',
+   atelier:'织光 · 柔光展陈',
+   astryx:'素构 · 温润纸墨',
+  }
+  for(const design of ['base','ios','material','glass','geist','carbon','atelier','astryx']){
+   await picker.getByRole('button',{name:labels[design],exact:true}).click()
    forms.push(await page.locator(preview).evaluate(e=>{const s=getComputedStyle(e),h=getComputedStyle(e.querySelector('.ui-surface h2')!);return [s.getPropertyValue('--ui-radius'),s.getPropertyValue('--ui-panel-radius'),h.fontSize,h.fontWeight].join('/')}))
    await expect(page.getByRole('combobox',{name:'配色方案'})).toHaveValue('cobalt')
   }

@@ -14,8 +14,9 @@ const props = withDefaults(
     elastic?: boolean;
     edgeFade?: boolean;
     fadeSize?: string;
+    hidePanels?: boolean;
   }>(),
-  { variant: "line", activationMode: "automatic", elastic: true, edgeFade: true },
+  { variant: "line", activationMode: "automatic", elastic: true, edgeFade: true, hidePanels: false },
 );
 
 const listRef = ref<HTMLElement | { $el?: HTMLElement } | null>(null);
@@ -74,12 +75,14 @@ onBeforeUnmount(() => {
         class="ui-tabs-indicator"
         aria-hidden="true"
     /></TabsList
-    ><TabsContent
-      v-for="item in items"
-      :key="item.value"
-      :value="item.value"
-      class="ui-tab-content"
-      ><slot :name="item.value" :value="item.value"
-        ><slot :value="item.value" /></slot></TabsContent
+    ><template v-if="!hidePanels"
+      ><TabsContent
+        v-for="item in items"
+        :key="item.value"
+        :value="item.value"
+        class="ui-tab-content"
+        ><slot :name="item.value" :value="item.value"
+          ><slot :value="item.value" /></slot></TabsContent
+    ></template
   ></TabsRoot>
 </template>

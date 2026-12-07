@@ -11,6 +11,34 @@ import { catalogCounts } from "./catalog-meta";
 const vueCount = catalogCounts.vue;
 const reactCount = catalogCounts.react;
 const framework = ref<"vue" | "react">("vue");
+const themePreset = ref<
+  | "liquid"
+  | "frost"
+  | "frost-gold"
+  | "tonal"
+  | "ink"
+  | "grid"
+  | "paper"
+  | "atelier"
+  | "clarity"
+>("liquid");
+const themePresetOptions = [
+  { id: "liquid", label: "液态 · 玻璃", tag: "liquid" },
+  { id: "frost", label: "霜降 · 冰川", tag: "frost" },
+  { id: "frost-gold", label: "霜降 · 黑金", tag: "frost-gold" },
+  { id: "tonal", label: "彩阶 · 质感层级", tag: "tonal" },
+  { id: "ink", label: "墨界 · 精密工程", tag: "ink" },
+  { id: "grid", label: "格构 · 工业蓝图", tag: "grid" },
+  { id: "paper", label: "素构 · 温润纸墨", tag: "paper" },
+  { id: "atelier", label: "织光 · 柔光展陈", tag: "atelier" },
+  { id: "clarity", label: "静序 · 清晰工作台", tag: "clarity" },
+] as const;
+const quickThemeCode = computed(() =>
+  framework.value === "vue"
+    ? `<script setup lang="ts">\nimport { UiTheme, UiButton } from '@ai-design-system/ui/core'\nimport '@ai-design-system/ui/tokens.css'\nimport '@ai-design-system/ui/core.css'\nimport '@ai-design-system/ui/languages.css'\n<` +
+      `/script>\n\n<template>\n  <!-- 一行启用完整 7 维主题，可局部传 mode / palette 覆盖 -->\n  <UiTheme theme="${themePreset.value}">\n    <UiButton variant="primary">立即体验</UiButton>\n  </UiTheme>\n</template>`
+    : `import { UiTheme, UiButton } from '@ai-design-system/react/core'\nimport '@ai-design-system/react/tokens.css'\nimport '@ai-design-system/react/core.css'\nimport '@ai-design-system/react/languages.css'\n\nexport default function App() {\n  return (\n    <UiTheme theme="${themePreset.value}">\n      <UiButton variant="primary">立即体验</UiButton>\n    </UiTheme>\n  )\n}`,
+);
 const repo = "https://github.com/margetrp-hub/AI-Design-System";
 const install = computed(
   () =>
@@ -63,6 +91,30 @@ const pnpmOverrides = computed(() => {
         React <span>{{ reactCount }} 个组件</span>
       </button>
     </div>
+    <section class="install-theme-quickstart" aria-label="一行代码启用完整 7 维主题">
+      <div class="install-section-heading">
+        <div>
+          <h2>一行代码启用完整 7 维主题</h2>
+          <p>
+            通过 <code>&lt;UiTheme theme="{{ themePreset }}" /&gt;</code> 自动展开视觉语言、配色、材质、装饰、字体、手感与动效 7 维参数，显式传入独立 prop 可局部覆盖。
+          </p>
+        </div>
+        <UiCopyButton :text="quickThemeCode" label="复制一键主题代码" />
+      </div>
+      <div class="install-preset-pills" role="group" aria-label="选择 7 维真主题预设">
+        <button
+          v-for="item in themePresetOptions"
+          :key="item.id"
+          type="button"
+          :aria-pressed="themePreset === item.id"
+          @click="themePreset = item.id"
+        >
+          <span>{{ item.label }}</span>
+          <code>{{ item.tag }}</code>
+        </button>
+      </div>
+      <pre class="install-quick-code"><code>{{ quickThemeCode }}</code></pre>
+    </section>
     <div class="install-columns">
       <div>
         <section>
@@ -249,5 +301,66 @@ npm run ui -- find --framework {{ framework }} 旋钮</code></pre>
     grid-template-columns: minmax(0, 1fr);
     gap: 20px;
   }
+}
+.install-theme-quickstart {
+  margin-bottom: 28px;
+  padding: 18px 20px;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-panel-radius, 12px);
+  background: var(--ui-surface);
+  display: grid;
+  gap: 14px;
+}
+.install-theme-quickstart h2 {
+  font-size: 16px;
+  margin: 0 0 6px;
+}
+.install-theme-quickstart p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--ui-muted);
+}
+.install-preset-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.install-preset-pills button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 11px;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-radius, 8px);
+  background: var(--ui-canvas);
+  color: var(--ui-muted);
+  font-size: 12px;
+  cursor: pointer;
+}
+.install-preset-pills button:hover {
+  color: var(--ui-text);
+  background: var(--ui-soft);
+}
+.install-preset-pills button[aria-pressed="true"] {
+  color: var(--ui-accent);
+  border-color: var(--ui-accent);
+  background: var(--ui-accent-soft);
+  font-weight: 600;
+}
+.install-preset-pills code {
+  font-size: 11px;
+  opacity: 0.8;
+}
+.install-quick-code {
+  margin: 0;
+  padding: 16px;
+  overflow: auto;
+  background: var(--ui-canvas);
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-radius, 8px);
+  font: 12px/1.85 var(--ui-font-mono);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }
 </style>

@@ -35,6 +35,154 @@ export type Theme = {
   dir?: TextDirection;
   messages?: PartialUiMessages;
 };
+
+export type ThemePresetName =
+  | "clarity"
+  | "liquid"
+  | "frost"
+  | "frost-gold"
+  | "tonal"
+  | "ink"
+  | "grid"
+  | "paper"
+  | "atelier";
+
+export type ThemePreset = Partial<Theme> & {
+  design: DesignStyle;
+  palette: Palette;
+  material: Material;
+  glassVariant: "clear" | "regular";
+  decoration: Decoration;
+  font: FontFamily;
+  headingFont: FontFamily;
+  buttonFeel: ButtonFeel;
+  motion: MotionPreset;
+};
+
+export const THEME_PRESETS: Readonly<Record<ThemePresetName, ThemePreset>> = Object.freeze({
+  clarity: {
+    design: "base",
+    palette: "cobalt",
+    material: "solid",
+    glassVariant: "regular",
+    decoration: "none",
+    font: "geist",
+    headingFont: "geist",
+    buttonFeel: "standard",
+    motion: "standard",
+  },
+  liquid: {
+    design: "ios",
+    palette: "ios",
+    material: "liquid",
+    glassVariant: "clear",
+    transparency: 52,
+    decoration: "none",
+    font: "system",
+    headingFont: "system",
+    buttonFeel: "standard",
+    motion: "soft",
+  },
+  frost: {
+    design: "glass",
+    palette: "glacier",
+    material: "frosted",
+    glassVariant: "regular",
+    transparency: 76,
+    decoration: "gradient",
+    font: "manrope",
+    headingFont: "space-grotesk",
+    buttonFeel: "standard",
+    motion: "soft",
+  },
+  "frost-gold": {
+    mode: "dark",
+    design: "glass",
+    palette: "black-gold",
+    material: "frosted",
+    glassVariant: "regular",
+    transparency: 74,
+    decoration: "brushed",
+    font: "manrope",
+    headingFont: "fraunces",
+    buttonFeel: "standard",
+    motion: "soft",
+  },
+  tonal: {
+    design: "material",
+    palette: "google",
+    material: "solid",
+    glassVariant: "regular",
+    decoration: "none",
+    font: "manrope",
+    headingFont: "manrope",
+    buttonFeel: "standard",
+    motion: "standard",
+  },
+  ink: {
+    design: "geist",
+    palette: "neutral-black",
+    material: "solid",
+    glassVariant: "regular",
+    decoration: "grid",
+    font: "geist",
+    headingFont: "geist",
+    buttonFeel: "flat",
+    motion: "crisp",
+  },
+  grid: {
+    design: "carbon",
+    palette: "cobalt",
+    material: "solid",
+    glassVariant: "regular",
+    decoration: "none",
+    font: "system",
+    headingFont: "space-grotesk",
+    buttonFeel: "flat",
+    motion: "crisp",
+  },
+  paper: {
+    design: "astryx",
+    palette: "vermilion",
+    material: "solid",
+    glassVariant: "regular",
+    decoration: "paper",
+    font: "noto-sans",
+    headingFont: "noto-serif",
+    buttonFeel: "stamp",
+    motion: "crisp",
+  },
+  atelier: {
+    design: "atelier",
+    palette: "iris",
+    material: "solid",
+    glassVariant: "regular",
+    decoration: "gradient",
+    font: "manrope",
+    headingFont: "fraunces",
+    buttonFeel: "tactile",
+    motion: "soft",
+  },
+});
+
+export function resolveThemePreset(
+  presetName?: ThemePresetName,
+  overrides: Partial<Theme> = {},
+): Theme {
+  const preset = presetName ? THEME_PRESETS[presetName] : undefined;
+  const cleanOverrides = Object.fromEntries(
+    Object.entries(overrides).filter(([, value]) => value !== undefined),
+  ) as Partial<Theme>;
+  return {
+    skin: "console",
+    mode: "light",
+    density: "comfortable",
+    scale: 1,
+    palette: "default",
+    ...preset,
+    ...cleanOverrides,
+  };
+}
 export const themeKey: InjectionKey<ComputedRef<Theme>> =
   Symbol("wiki-ui-theme");
 export function useUiTheme() {

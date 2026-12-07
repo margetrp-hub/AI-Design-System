@@ -20,18 +20,30 @@ export const palettes = [
   { value: "ios", label: "晴空蓝" },
 ];
 export const navigationSections = [
-  { label: "", ids: ["overview", "cases"] },
   {
-    label: "基础控件",
-    ids: ["forms", "navigation", "data", "overlays", "feedback"],
+    label: "主题与样板",
+    ids: ["overview", "cases", "compose", "themes"],
   },
   {
-    label: "区块与业务",
-    ids: ["blocks", "workbench"],
+    label: "基础与业务控件",
+    ids: [
+      "forms",
+      "navigation",
+      "data",
+      "overlays",
+      "feedback",
+      "blocks",
+      "workbench",
+    ],
   },
-  { label: "AI 组件", ids: ["ai", "agent", "logs"] },
-  { label: "视觉设计", ids: ["compose", "themes"] },
-  { label: "动效与场景", ids: ["motion", "craft", "assets", "optical", "studio"] },
+  {
+    label: "AI 与流式交互",
+    ids: ["ai", "agent", "logs"],
+  },
+  {
+    label: "光学与动效实验室",
+    ids: ["optical", "motion", "craft", "assets", "studio"],
+  },
 ];
 export const groups = [
   {

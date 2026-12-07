@@ -6,7 +6,7 @@ const theme=useUiTheme()
 withDefaults(defineProps<{pattern?:LayoutPattern;label?:string}>(),{pattern:'sidebar',label:'应用布局'})
 </script>
 <template>
- <div class="ui-layout-frame"><section class="ui-layout" :data-layout="pattern" :data-language="theme?.design" :data-navigation="!!$slots.navigation" :aria-label="label">
+ <div class="ui-layout-frame"><section class="ui-layout" :data-layout="pattern" :data-language="theme?.design" :data-ui-mode="theme?.mode" :data-ui-palette="theme?.palette" :data-navigation="!!$slots.navigation" :aria-label="label">
   <header class="ui-layout-header"><UiLens v-if="theme?.material==='liquid'"/><slot name="header" /></header>
   <nav v-if="$slots.navigation" class="ui-layout-navigation" :aria-label="label+'导航'"><UiLens v-if="theme?.material==='liquid'"/><slot name="navigation" /></nav>
   <div class="ui-layout-content" :tabindex="pattern==='conversation'?0:undefined" :aria-label="pattern==='conversation'?label+'内容':undefined"><slot /></div>

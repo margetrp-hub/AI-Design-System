@@ -1,6 +1,30 @@
-# OHLao Craft UI 组件接口 · 1.15.0
+# OHLao Craft UI 组件接口 · 1.16.0
 
-Vue 入口 `@ai-design-system/ui`（支持 `/core`、`/ai`、`/effects`、`/studio` 子路径），React 入口 `@ai-design-system/react`（支持 `/core`、`/ai`、`/effects` 子路径），共用 `@ai-design-system/tokens`（含 W3C DTCG 标准 `dtcg.tokens.json`）与 `@ai-design-system/styles` 的分层样式（`core.css / languages.css / 7 套主力单语言 languages/<name>.css / effects.css / ai.css / studio.css` 或全量 `style.css`）。当前 **231 个 Vue、214 个 React 生产组件（共 445 导出）**；API 表和可操作示例见[在线工坊](https://margetrp-hub.github.io/AI-Design-System/)。源码维护在 `packages/ui/src/<domain>/` 与 `packages/react/src/`，8 套零重复旗舰母版页面归属工坊 `apps/catalog/src/cases/`。`v1.2.0`–`v1.15.0` 连续补充通用双端组件、顶栏微交互与 15 个 WebGL2 光学玻璃、着色器抖动及精工微交互原语（`UiLiquidGlassDock`、`UiOpticalCommandBar`、`UiMagneticVernier`、`UiOrbitalMagnifier`、`UiLiquidMorphButton`、`UiGyroResonator`、`UiDitherCanvas`、`UiProgressiveBlur`、`UiMorphPopover`、`UiSlotCounter`、`UiRotaryDial`、`UiTaglineReveal`、`UiPullCordSwitch`、`UiElasticSlider`、`UiWaveLoader`、`UiAppearancePicker`、双弹簧弹性下划线 `UiTabs`、边缘渐隐、吸顶/毛玻璃/智能收缩显隐/取色反色 `UiPageHeader`、`UiExpandableSearch`、`UiFocusCards`），内置桌面端无边框窗口与移动端 `100dvh`/安全区/粗指针热区原语、全量原生控件与伪元素统一层（`native-controls.css`）及双向静止自动隐藏滚动条（`scrollbars.css`）。
+Vue 入口 `@ai-design-system/ui`（支持 `/core`、`/ai`、`/effects`、`/studio` 子路径），React 入口 `@ai-design-system/react`（支持 `/core`、`/ai`、`/effects` 子路径），共用 `@ai-design-system/tokens`（含 W3C DTCG 标准 `dtcg.tokens.json`）与 `@ai-design-system/styles` 的分层样式（`core.css / languages.css / 8 套单语言按需 languages/<name>.css / effects.css / ai.css / studio.css` 或全量 `style.css`）。当前 **231 个 Vue、214 个 React 生产组件（共 445 导出）**；API 表和可操作示例见[在线工坊](https://margetrp-hub.github.io/AI-Design-System/)。源码按 **L1 核心基础 / L2 光学动效 / L3 业务区块** 维护在 `packages/ui/src/<domain>/` 与 `packages/react/src/`，8 套零重复旗舰母版页面归属工坊 `apps/catalog/src/cases/`。`v1.2.0`–`v1.16.0` 连续完善 **8 套去品牌化纯净中文主题体系**（静序 `base`、液态 `ios`、彩阶 `material`、霜降 `glass`、墨界 `geist`、格构 `carbon`、织光 `atelier`、素构 `astryx`）、`<UiTheme theme="..." />` 一键 7 维预设、`UiSurface` 双端 `lensDepth` / `lensBend` / `lensDispersion` 光学折射参数以及 15 个 WebGL2 光学玻璃、着色器抖动与精工微交互原语。
+
+## 组件分层与合并推荐入口（445 导出零破坏性收敛）
+
+| 层级 | 范围与推荐入口 |
+| --- | --- |
+| **L1 核心基础** | `UiTheme`（支持 `theme` 预设键）、`UiSurface`（支持 `lensDepth`/`lensBend`/`lensDispersion`）、`UiButton`、`UiInput`、`UiSelect`、`UiSwitch`、`UiCheckbox`、`UiRadioGroup`、`UiSlider`、`UiTabs`、`UiTable`、`UiDataTable`、`UiDialog`、`UiAlert`、`UiLayout` |
+| **L2 光学动效** | `UiLens`（内部光学层）、`UiBackdrop`、`UiLiquidGlassDock`、`UiOpticalCommandBar`、`UiMagneticVernier`、`UiOrbitalMagnifier`、`UiLiquidMorphButton`、`UiGyroResonator`、`UiDitherCanvas`、`UiProgressiveBlur`、`UiMorphPopover`、`UiSlotCounter`、`UiRotaryDial`、`UiTaglineReveal`、`UiPullCordSwitch`、`UiElasticSlider`、`UiWaveLoader`、`UiMotionSurface` |
+| **L3 业务区块（含薄壳收敛）** | `UiSegmentedControl`（`@deprecated` → 推荐 `<UiTabs variant="segment" />`）；`UiRangeSlider`（`@deprecated` → 推荐 `<UiSlider v-model="[start, end]" />`）；`UiIncidentBanner` / `UiQuotaAlertStrip` / `UiRuleAlertBanner`（`@deprecated` → 推荐 `<UiAlert>` 搭配 `tone` / `compact` / `live` / `#action`） |
+
+## 1.16.0 真主题 7 维预设（Vue & React 双端 `THEME_PRESETS`）
+
+Vue 与 React 的 `UiTheme` / `themeAttrs` / `themeAttributes` 均支持一行传入 `theme="<preset>"` 自动展开完整 7 维外观参数，同时保留显式单属性局部覆盖能力：
+
+| 预设键 `theme` | 对应视觉语言 | 核心配置摘要 |
+| --- | --- | --- |
+| `clarity` | `base`（静序 · 清晰工作台） | `cobalt` + `solid` + `geist` + `standard` |
+| `liquid` | `ios`（液态 · 玻璃） | `ios` + `liquid` + `clear` (`52%`) + `soft` |
+| `frost` | `glass`（霜降 · 冰川） | `glacier` + `frosted` (`76%`) + `gradient` + `manrope`/`space-grotesk` |
+| `frost-gold` | `glass`（霜降 · 黑金暗色） | `dark` + `black-gold` + `frosted` (`74%`) + `brushed` + `fraunces` |
+| `tonal` | `material`（彩阶 · 质感层级） | `google` + `solid` + `manrope` + `standard` |
+| `ink` | `geist`（墨界 · 精密工程） | `neutral-black` + `solid` + `grid` + `flat` + `crisp` |
+| `grid` | `carbon`（格构 · 工业蓝图） | `cobalt` + `solid` + `space-grotesk` + `flat` + `crisp` |
+| `paper` | `astryx`（素构 · 温润纸墨） | `vermilion` + `solid` + `paper` + `noto-sans`/`noto-serif` + `stamp` |
+| `atelier` | `atelier`（织光 · 柔光展陈） | `iris` + `solid` + `gradient` + `fraunces` + `tactile` + `soft` |
 
 ## 1.8.0 KitesMotion 精工微交互与安全视图过渡
 
@@ -78,14 +102,14 @@ Vue 入口 `@ai-design-system/ui`（支持 `/core`、`/ai`、`/effects`、`/stud
 | 导出 / 契约 | 关键接口 | 已实现行为 |
 | --- | --- | --- |
 | UiLayout | pattern: sidebar / topbar / master-detail / workbench / editorial / bento / settings / split / focused / conversation；label；header/navigation/default/aside/footer slots | 容器响应布局；插槽内容保持挂载，aside 不隐藏；conversation 独立滚动、底部输入slot；不提供路由或业务数据 |
-| UiSurface | decoration: none / gradient / fluted / grid；material: solid / frosted / glass / liquid；glassVariant: clear / regular | 参考装饰表面；未传值时跟随主题；液态层只折射背景，不移动文字 |
+| UiSurface | decoration: none / gradient / fluted / grid / paper / brushed / halftone；material: solid / frosted / glass / liquid；glassVariant: clear / regular；interactive；lensDepth(0.45) / lensBend(0.9) / lensDispersion(1) | Vue & React 双端装饰与光学表面；未传值时跟随主题；液态层只折射背景，不移动文字 |
 | UiTextReveal | text；effect: fade / rise / blur；by: word / character / line；replay；duration | 字词行错峰；重播/替换文本不留下旧内容；完整文字只读屏一次 |
 | UiNumberTicker | value；duration；decimals；locale；label | 有限数字更新可中断衔接；非有限值显示横线；读屏获取准确终值 |
 | UiSpotlight | label；disabled；default slot | 指针光斑和 focus-within 反馈；减少动态禁用移动光斑；内容保留交互 |
 | UiMarquee | items: readonly string[]；label；v-model:paused（默认true）；duration；reverse | 播放/暂停、悬停/聚焦暂停；重复轨道隐藏读屏且 inert；减少动态展开静态文本 |
 | UiAsyncState | status: idle / pending / refreshing / success / error / cancelled；label；message；progress；retainContent；cancellable；@cancel / @retry；default/loading/error slots | 等待骨架和未知/已知进度，刷新保留内容，失败/取消提供重试；宿主拥有请求和回执 |
 
-UiTheme 新增 `design`、`font`、`headingFont`、`material`、`glassVariant`（clear清透 / regular柔透，默认regular）、`transparency`（0–100）、`decoration`、`buttonFeel`、`motion`，全部通过注入与 portal 外壳传播。`design` 当前六套主力视觉语言取值见 `compositionChoices`；可独立组合，完整初始方案由 `designRecipes` 导出。旧 `skin` 仅兼容，工作台不再提供项目预设选择。
+`UiTheme` 在 Vue 与 React 双端均支持一键预设 `theme`（`clarity` / `liquid` / `frost` / `frost-gold` / `tonal` / `ink` / `grid` / `paper` / `atelier`），以及 `design`、`font`、`headingFont`、`material`、`glassVariant`（clear清透 / regular柔透，默认regular）、`transparency`（0–100）、`decoration`、`buttonFeel`、`motion`，全部通过注入与 portal 外壳传播。`design` 当前 8 套去品牌化视觉语言取值见 `compositionChoices.design`；可独立组合，完整初始方案由 `designRecipes` 导出，快捷预设由 `THEME_PRESETS` 导出。旧 `skin` 仅兼容，工作台不再提供项目预设选择。
 
 `DesignRecipe = {version:1,name,layout,theme,override}`；`parseDesignRecipe(objectOrJson)`验证字段、枚举、字号1–1.2、透明度0–100与名称，返回规范配置，出错抛异常，不接受任意CSS/HTML。局部使用 `<UiTheme v-bind="{...recipe.theme,...recipe.override}">`。`layoutGuides` 给出任务建议和来源。
 
@@ -113,7 +137,7 @@ conversation 的默认桌面高度为680px，可在布局元素覆盖 `--ui-layo
 | --- | --- | --- |
 | UiCombobox | v-model: string；label；options；loading；error；remote；@search；@retry | 本地按 label/description 筛选；remote 时仅展示宿主结果；搜索不直接保存业务 |
 | UiDropdownMenu | items: UiMenuItem[]；label；@select(id)；默认 slot 为触发器 | 禁用、分隔、危险项、键盘与焦点返回；shortcut 仅展示，不注册全局快捷键 |
-| UiTabs | v-model: string；items: UiTab[]；label；variant: line / segment；activationMode | 具名 slot 对应 value；默认 slot 收到 {value}；隐藏面板退出焦点顺序 |
+| UiTabs | v-model: string；items: UiTab[]；label；variant: line / segment；activationMode；elastic；edgeFade；hidePanels | 具名 slot 对应 value；默认 slot 收到 {value}；隐藏面板退出焦点顺序；`variant="segment"` 为分段切换统一入口（替代 `UiSegmentedControl`） |
 | UiAccordion | v-model: string[]；items: UiAccordionItem[] | 多项展开，具名 slot 对应 value；展开高度与减少动态 |
 | UiBreadcrumbs | items: {label,href?}[]；label | 前级原生链接，末级 aria-current；路由拦截由宿主维护 |
 | UiSeparator | label? | 普通分隔或带文字分隔 |
@@ -130,7 +154,7 @@ conversation 的默认桌面高度为680px，可在布局元素覆盖 `--ui-layo
 | UiDialog | v-model:open；title；description；preventClose；returnFocus；@closeRequest | 草稿保护，焦点约束与返回；trigger / footer slots |
 | UiDrawer | 同 Dialog；side: right / bottom | 复用 Dialog 生命周期；不是拖拽手势式移动端 sheet |
 | UiBadge | tone: neutral / accent / info / success / warning / danger；color?: CategoryColor | color 用于分类；非 neutral 的 tone 优先，必须提供文字 |
-| UiAlert | title；description；tone: neutral / info / success / warning / danger；live；action slot | 持续消息；live 时宣读，危险错误用 alert |
+| UiAlert | title；description；tone: neutral / info / success / warning / danger；live；compact；as；title / description / action slots | 持续消息（L1 统一入口，替代 `UiIncidentBanner` / `UiQuotaAlertStrip` / `UiRuleAlertBanner`）；live 时宣读，危险错误用 alert |
 | UiToastProvider | duration；label；scoped slot / useToast | 隔离通知队列；暂停、滑动、关闭与清空 |
 | UiSkeleton | lines；avatar | 仅装饰占位，加载所属区域自行设置 aria-busy |
 | UiProgress | label；value: number / null；max；color?: CategoryColor | 数值夹在 0..max；null/非有限数值、总量≤0 表示未知，无伪造百分比 |
@@ -151,7 +175,7 @@ conversation 的默认桌面高度为680px，可在布局元素覆盖 `--ui-layo
 
 | 导出 | 接口 | 已实现边界 |
 | --- | --- | --- |
-| UiSlider | v-model: number[]；label；min / max / step；unit；@commit | 单值或区间，键盘、指针与提交事件；支持数组中的多个滑块 |
+| UiSlider | v-model: number[]；label；min / max / step；unit；@commit | 单值或区间统一入口（替代 `UiRangeSlider`），键盘、指针与提交事件；支持数组中的多个滑块 |
 | UiPinInput | v-model: string[]；label；length；mask；disabled；name；error；@complete(string) | 数字分格、粘贴、前导零与中间空位；填满只发 complete，验证请求归宿主 |
 | UiTagsInput | v-model: string[]；label；max；disabled；name | Enter/逗号添加，粘贴、去重、删除与数量限制；重复/超量显示错误 |
 | UiCommand | v-model:open；items: UiMenuItem[]；title；description；@select(id) | 搜索、空结果、键盘与焦点返回；宿主绑定快捷键与执行动作 |
@@ -176,7 +200,7 @@ conversation 的默认桌面高度为680px，可在布局元素覆盖 `--ui-layo
 | UiPagination | v-model: number；v-model:pageSize；total；pageSizes；disabled | 页码从 1 开始；总量变化时夹取有效页；每页变化回第一页 |
 | UiDataTable | rows；columns；rowKey；caption；searchable；selectable；loading；error；@retry | 本地搜索、排序、分页、稳定 ID 跨页选择、错误恢复 |
 | UiPanel | title；description；color?: CategoryColor；actions / default slots | 连续工作面、统一内边距；可选分类色顶线与标题底色 |
-| UiTheme | skin；palette；mode；density；scale | 局部主题及浮层继承；不污染宿主全局 reset |
+| UiTheme | theme；design；palette；mode；density；scale；material；glassVariant；decoration；font；headingFont；buttonFeel；motion | 双端一键 7 维预设与局部单属性覆盖及浮层继承；不污染宿主全局 reset |
 
 ### DataTable 接入
 

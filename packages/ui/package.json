@@ -1,6 +1,6 @@
 {
   "name": "@ai-design-system/ui",
-  "version": "1.16.0",
+  "version": "1.17.0",
   "private": true,
   "description": "Local shared Vue controls and scoped multi-style CSS",
   "type": "module",
@@ -48,10 +48,10 @@
     "**/*.css"
   ],
   "dependencies": {
-    "@ai-design-system/effects": "1.16.0",
-    "@ai-design-system/tokens": "1.16.0",
-    "@ai-design-system/styles": "1.16.0",
-    "@ai-design-system/stream": "1.16.0"
+    "@ai-design-system/effects": "1.17.0",
+    "@ai-design-system/tokens": "1.17.0",
+    "@ai-design-system/styles": "1.17.0",
+    "@ai-design-system/stream": "1.17.0"
   },
   "peerDependencies": {
     "reka-ui": "^2.11.0",

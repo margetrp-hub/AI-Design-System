@@ -1,7 +1,12 @@
 <script setup lang="ts">
+/**
+ * @deprecated 规则告警横幅薄壳；新场景推荐直接使用 `<UiAlert>` 搭配 `#action` 插槽。
+ */
+import { computed } from "vue";
+import UiAlert from "../data/UiAlert.vue";
 import UiButton from "../primitives/UiButton.vue";
 
-withDefaults(
+const props = withDefaults(
   defineProps<{
     ruleName: string;
     message: string;
@@ -15,14 +20,25 @@ withDefaults(
 );
 
 const emit = defineEmits<{ acknowledge: [] }>();
+const alertTone = computed(() =>
+  props.severity === "critical" ? "danger" : props.severity,
+);
 </script>
 
 <template>
-  <div class="ui-rule-alert" :data-severity="severity" role="alert">
-    <div style="display: grid; gap: 2px">
-      <strong>{{ ruleName }}</strong>
-      <span style="font-size: var(--ui-font-caption)">{{ message }}</span>
-    </div>
-    <UiButton size="sm" variant="secondary" @click="emit('acknowledge')">{{ ackText }}</UiButton>
-  </div>
+  <!-- @deprecated 推荐直接使用 <UiAlert> -->
+  <UiAlert
+    :title="ruleName"
+    :description="message"
+    :tone="alertTone"
+    :data-severity="severity"
+    role="alert"
+  >
+    <slot />
+    <template #action>
+      <slot name="action">
+        <UiButton size="sm" variant="secondary" @click="emit('acknowledge')">{{ ackText }}</UiButton>
+      </slot>
+    </template>
+  </UiAlert>
 </template>

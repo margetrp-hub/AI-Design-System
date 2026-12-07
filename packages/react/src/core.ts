@@ -1,5 +1,7 @@
 export {
   UiTheme,
+  THEME_PRESETS,
+  resolveThemePreset,
   themeAttributes,
   useUiThemeAttributes,
   useUiPortalThemeProps,
@@ -13,6 +15,9 @@ export {
   UiMetadataList,
   UiCtaBand,
   UiSiteFooter,
+  type ThemePresetName,
+  type ThemePreset,
+  type UiThemeProps,
   type UiThemeOptions,
   type UiLocale,
   type TextDirection,

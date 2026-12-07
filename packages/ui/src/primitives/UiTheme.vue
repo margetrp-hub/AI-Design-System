@@ -4,6 +4,8 @@ import type { DesignStyle, FontFamily, Material, Decoration, ButtonFeel, MotionP
 import {
   themeKey,
   themeAttrs,
+  resolveThemePreset,
+  type ThemePresetName,
   type Skin,
   type Mode,
   type Density,
@@ -12,53 +14,47 @@ import {
   type TextDirection,
   type PartialUiMessages,
 } from "../core/theme";
-const props = withDefaults(
-  defineProps<{
-    skin?: Skin;
-    mode?: Mode;
-    density?: Density;
-    scale?: number;
-    palette?: Palette;
-    design?: DesignStyle;
-    font?: FontFamily;
-    headingFont?: FontFamily;
-    material?: Material;
-    decoration?: Decoration;
-    buttonFeel?: ButtonFeel;
-    motion?: MotionPreset;
-    transparency?: number;
-    glassVariant?: 'clear' | 'regular';
-    locale?: UiLocale;
-    dir?: TextDirection;
-    messages?: PartialUiMessages;
-  }>(),
-  {
-    skin: "console",
-    mode: "light",
-    density: "comfortable",
-    scale: 1,
-    palette: "default",
-  },
+const props = defineProps<{
+  theme?: ThemePresetName;
+  skin?: Skin;
+  mode?: Mode;
+  density?: Density;
+  scale?: number;
+  palette?: Palette;
+  design?: DesignStyle;
+  font?: FontFamily;
+  headingFont?: FontFamily;
+  material?: Material;
+  decoration?: Decoration;
+  buttonFeel?: ButtonFeel;
+  motion?: MotionPreset;
+  transparency?: number;
+  glassVariant?: 'clear' | 'regular';
+  locale?: UiLocale;
+  dir?: TextDirection;
+  messages?: PartialUiMessages;
+}>();
+const theme = computed(() =>
+  resolveThemePreset(props.theme, {
+    skin: props.skin,
+    mode: props.mode,
+    density: props.density,
+    scale: props.scale,
+    palette: props.palette,
+    design: props.design,
+    font: props.font,
+    headingFont: props.headingFont,
+    material: props.material,
+    decoration: props.decoration,
+    buttonFeel: props.buttonFeel,
+    motion: props.motion,
+    transparency: props.transparency,
+    glassVariant: props.glassVariant,
+    locale: props.locale,
+    dir: props.dir,
+    messages: props.messages,
+  }),
 );
-const theme = computed(() => ({
-  skin: props.skin,
-  mode: props.mode,
-  density: props.density,
-  scale: props.scale,
-  palette: props.palette,
-  design: props.design,
-  font: props.font,
-  headingFont: props.headingFont,
-  material: props.material,
-  decoration: props.decoration,
-  buttonFeel: props.buttonFeel,
-  motion: props.motion,
-  transparency: props.transparency,
-  glassVariant: props.glassVariant,
-  locale: props.locale,
-  dir: props.dir,
-  messages: props.messages,
-}));
 let mountedThemeCount = 0;
 onMounted(() => {
   mountedThemeCount += 1;

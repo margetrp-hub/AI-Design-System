@@ -13,7 +13,7 @@
 | 资产 | 内容 |
 | --- | --- |
 | 基础组件 | **231 个 Vue、214 个 React 生产组件（共 445 导出）**；除表单/导航/弹层/图表外，全面覆盖 **10 大通用业务域**、全套顶栏微交互（`UiAppearancePicker` 可视化主题卡片与字号滑块、`UiTabs` 双弹簧弹性下划线与边缘渐隐、`UiPageHeader` 吸顶/毛玻璃/滚动收缩/智能显隐/取色反色、`UiExpandableSearch`、`UiFocusCards`）以及 **15 个 WebGL2 光学玻璃、着色器抖动与精工微交互原语**（`UiLiquidGlassDock`、`UiDitherCanvas`、`UiProgressiveBlur`、`UiMorphPopover`、`UiSlotCounter`、`UiRotaryDial`、`UiTaglineReveal`、`UiPullCordSwitch`、`UiElasticSlider`、`UiWaveLoader` 等）；内置全站 **WebKit/Firefox 双向精细滚动条**、静止自动隐藏与桌面/移动端跨端原语 |
-| 完整视觉语言 | **6 套主力视觉语言**（静序 `base`、流璃 `glass`、墨界 `geist`、格构 `carbon`、织光 `atelier`、素构 `astryx`，均配单语言按需 CSS） |
+| 完整视觉语言 | **8 套去品牌化纯净中文视觉语言**（静序 `base`、液态 `ios`、彩阶 `material`、霜降 `glass`、墨界 `geist`、格构 `carbon`、织光 `atelier`、素构 `astryx`，均配单语言按需 `languages/<name>.css` 与全站应用外壳，支持 `<UiTheme theme="..." />` 一键 7 维预设展开） |
 | 自由组合与标准 Token | 配色、字体、布局、材质、透明度、字号、密度、装饰与动效分别可选；导出组合 JSON，并自动生成符合 **W3C DTCG** 规范的 `@ai-design-system/tokens/dtcg.tokens.json` |
 | 页面骨架 | 14 种 Vue 布局：后台、主从、工作台、阅读、分屏、设置、会话、看板、创作空间等 |
 | 完整案例 | **8 套零重复旗舰母版**（`apple`、`stripe`、`vercel`、`linear`、`astryx`、`kinetic`、`claude`、`ibm`，已从核心消费包解耦至 `apps/catalog`）；真实视口预览、宽度滑杆、旋转与辅助网格 |
@@ -23,7 +23,7 @@
 
 ![视觉语言与页面组合器](docs/screenshots/composer.png)
 
-「素构」吸收 [Astryx](https://astryx.atmeta.com/themes) 的平实层级、内嵌底面与圆润操作，以自己的代码实现。新增数值步进输入、信息摘要，扩展卡片式/分段式单选；在[按钮与表单](https://margetrp-hub.github.io/AI-Design-System/#forms)可直接试用、切换视觉语言和复制代码。控件支持空值、边界、键盘与本地化格式，配色仍独立可选。
+「素构 · 温润纸墨（`astryx`）」以暖宣纸底面、微纤维纸纹、衬线展示大标题与印章式按压交互为主轴（不依赖任何外部品牌主题包）。在[按钮与表单](https://margetrp-hub.github.io/AI-Design-System/#forms)可直接试用、切换 8 套视觉语言和复制代码。控件支持空值、边界、键盘与本地化格式，配色仍独立可选。
 
 ![素构：方案选择、数值输入与信息摘要](docs/screenshots/astryx.jpg)
 
@@ -40,7 +40,7 @@
 ![深网：四面扫描隧道与居中管理员入口](docs/screenshots/admin-login.png)
 ![星序：企业首页五形态粒子背景](docs/screenshots/particle-home.png)
 
-视觉语言改变导航、几何、文字层级、材质和交互。配色是独立选择，不把换一个主色当作新风格。流璃提供可调透明度、清透/柔透材质与 Web 边缘折射；具体浏览器能力见 [平台边界](docs/platforms.md)。
+视觉语言同时统筹全站应用外壳与 Button/Switch/Slider/Input/Tabs/Checkbox/Table/Dialog 的控件解剖结构、文字层级、材质和交互。配色是独立选择，不把换一个主色当作新风格。「液态 · 玻璃（`ios`）」与「霜降 · 冰川（`glass`）」提供可调透明度、清透/柔透材质与 Web 边缘折射（`UiSurface` / `UiLens` 支持 `lensDepth` / `lensBend` / `lensDispersion` 双端参数）；具体浏览器能力见 [平台边界](docs/platforms.md)。
 
 ## 运行工坊
 
@@ -58,23 +58,23 @@ npm run dev
 
 ## 在自己的项目中使用
 
-运行 `npm run pack:ui`、`npm run pack:react` 或 `npm run pack:all`（产物统一输出至 `dist/packs/`；打 `v*` Tag 时由 GitHub Actions [release.yml](.github/workflows/release.yml) 自动校验打包发布），在消费方可通过 `npm run ui -- sync --target <dir> [--mode tgz|css] [--framework <vue|react>]` 一键同步生成的 tokens、styles、effects、stream 和框架包五个 `1.15.0` tgz（或纯静态 CSS）。推荐按分层导入组件与 CSS（`core` / `ai` / `effects` / `studio` 及 `languages/<name>.css` 单语言按需样式），图表可配合 `@ai-design-system/tokens` 的 `getChartPalette()` 自动适配明暗模式，字体包按需由消费方自行安装。详见 [接入指南](docs/integration.md)。
+运行 `npm run pack:ui`、`npm run pack:react` 或 `npm run pack:all`（产物统一输出至 `dist/packs/`；打 `v*` Tag 时由 GitHub Actions [release.yml](.github/workflows/release.yml) 自动校验打包发布），在消费方可通过 `npm run ui -- sync --target <dir> [--mode tgz|css] [--framework <vue|react>]` 一键同步生成的 tokens、styles、effects、stream 和框架包五个 `1.16.0` tgz（或纯静态 CSS）。推荐按 **L1 核心基础 / L2 光学动效 / L3 业务区块** 分层按需导入组件与 CSS（`core` / `ai` / `effects` / `studio` 及 `languages/<name>.css` 单语言按需样式），并用 `<UiTheme theme="liquid">` 等 9 种预设键（`clarity` / `liquid` / `frost` / `frost-gold` / `tonal` / `ink` / `grid` / `paper` / `atelier`）一行展开完整 7 维主题；图表可配合 `@ai-design-system/tokens` 的 `getChartPalette()` 自动适配明暗模式，字体包按需由消费方自行安装。详见 [接入指南](docs/integration.md)。
 
 ```vue
 <script setup lang="ts">
 import { UiTheme, UiButton } from '@ai-design-system/ui/core'
 import '@ai-design-system/ui/tokens.css'
 import '@ai-design-system/ui/core.css'
-import '@ai-design-system/styles/languages/astryx.css'
+import '@ai-design-system/styles/languages/ios.css'
 </script>
 <template>
-  <UiTheme design="astryx" palette="jade" mode="light">
+  <UiTheme theme="liquid">
     <UiButton variant="primary">开始创作</UiButton>
   </UiTheme>
 </template>
 ```
 
-React 使用 `@ai-design-system/react/core`、`@ai-design-system/react/ai` 与 `@ai-design-system/react/effects`（`v1.15.0` 已导出 **214 个生产组件**，在保持仅 `@radix-ui/react-slot` 单一外部运行时依赖前提下，与 Vue 核心原语、Agent UI 套件、10 大通用业务域、WebGL2 光学/着色器微交互原语、顶栏微交互与桌面/移动端跨端能力全面齐平；设计令牌同时提供 W3C DTCG 标准文件 `@ai-design-system/tokens/dtcg.tokens.json`）。包可自行构建或从 [Releases](https://github.com/margetrp-hub/AI-Design-System/releases) 下载；目前未发布到 npm registry。类型和 API 以 [组件清单](registry/manifest.json) 为准，同名 Vue / React 组件仅保留各自必要框架差异。
+React 使用 `@ai-design-system/react/core`、`@ai-design-system/react/ai` 与 `@ai-design-system/react/effects`（`v1.16.0` 已导出 **214 个生产组件**，在保持仅 `@radix-ui/react-slot` 单一外部运行时依赖前提下，与 Vue 在核心原语、`<UiTheme theme="..." />` 真主题预设、`UiSurface` 光学折射参数（`lensDepth` / `lensBend` / `lensDispersion`）、Agent UI 套件、10 大通用业务域、WebGL2 光学/着色器微交互原语、顶栏微交互与桌面/移动端跨端能力全面齐平；设计令牌同时提供 W3C DTCG 标准文件 `@ai-design-system/tokens/dtcg.tokens.json`）。包可自行构建或从 [Releases](https://github.com/margetrp-hub/AI-Design-System/releases) 下载；目前未发布到 npm registry。类型和 API 以 [组件清单](registry/manifest.json) 为准，同名 Vue / React 组件仅保留各自必要框架差异。
 
 ## 让 AI 直接使用
 

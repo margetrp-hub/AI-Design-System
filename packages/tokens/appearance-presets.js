@@ -13,13 +13,14 @@ export const DEFAULT_DENSITIES = Object.freeze([
 ]);
 
 export const DEFAULT_DESIGNS = Object.freeze([
-  { value: "ios", label: "液态 · 玻璃", description: "原生液态玻璃、物理折射水滴与悬浮胶囊" },
-  { value: "material", label: "彩阶 · 质感层级", description: "色调分层、胶囊指示器与柔和浮影" },
-  { value: "glass", label: "霜降 · 冰川", description: "冷调冰川霜透磨砂与轻盈极光边缘" },
-  { value: "base", label: "经典极简", description: "标准均衡工作台" },
-  { value: "geist", label: "极简线框", description: "高反差精密网格" },
-  { value: "astryx", label: "轻盈层级", description: "柔和圆角景深" },
-  { value: "atelier", label: "织光展陈", description: "舒展字阶与轻柔渐变" },
+  { value: "base", label: "静序 · 清晰工作台", description: "标准均衡、清晰利落的通用工作台" },
+  { value: "ios", label: "液态 · 玻璃", description: "原生流体折射镜片、悬浮双岛与宽椭圆胶囊" },
+  { value: "material", label: "彩阶 · 质感层级", description: "无硬框色调分层、胶囊指示器与柔和浮影" },
+  { value: "glass", label: "霜降 · 冰川", description: "冷调霜透磨砂、1px 冰晶/黑金微光描边与克制浮层" },
+  { value: "geist", label: "墨界 · 精密工程", description: "纯黑白高反差、零阴影硬描边与 80px 等宽工程网格" },
+  { value: "carbon", label: "格构 · 工业蓝图", description: "绝对直角、底划线输入与深黑顶栏高密网格" },
+  { value: "atelier", label: "织光 · 柔光展陈", description: "舒展字阶、漫射光晕与轻柔展陈卡片" },
+  { value: "astryx", label: "素构 · 温润纸墨", description: "宣纸微纹、衬线展示大标题与朱印按压质感" },
 ]);
 
 export const DEFAULT_PALETTES = Object.freeze([
@@ -115,7 +116,7 @@ export const DEFAULT_BUNDLES = Object.freeze([
   },
   {
     id: "astryx-mineral",
-    label: "烟岚石青 · 轻盈层级",
+    label: "素构 · 烟岚石青",
     description: "暖宣纸底色配烟岚石青矿物感",
     design: "astryx",
     palette: "mineral",

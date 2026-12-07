@@ -37,6 +37,7 @@ import {
   designRecipes,
   parseDesignRecipe,
 } from "@ai-design-system/ui";
+import { THEME_PRESETS, type ThemePresetName } from "../../../packages/ui/src/core/theme";
 import {
   ArrowUpRight,
   Moon,
@@ -114,6 +115,7 @@ const initialView = () => {
 };
 const navigationOpen = ref(false);
 const apiDrawerOpen = ref(false);
+const fineTuneOpen = ref(false);
 const themesTab = ref<"semantic" | "palettes" | "all">("semantic");
 const showBackToTop = ref(false);
 function focusMain() {
@@ -147,14 +149,27 @@ const appearance = ref<Partial<Theme>>({
   headingFont: "geist",
   glassVariant: "regular",
 });
+const DESIGN_TO_PRESET: Record<DesignStyle, ThemePresetName> = {
+  base: "clarity",
+  ios: "liquid",
+  glass: "frost",
+  material: "tonal",
+  geist: "ink",
+  carbon: "grid",
+  atelier: "atelier",
+  astryx: "paper",
+};
 const visualLanguage = computed({
   get: () => appearance.value.design ?? "base",
   set: (value: DesignStyle) => {
+    const preset = THEME_PRESETS[DESIGN_TO_PRESET[value]];
     const recipe = designRecipes.find((r) => r.theme.design === value);
-    if (recipe)
+    const resolved = preset ?? recipe?.theme;
+    if (resolved)
       applyAppearance({
-        ...recipe.theme,
-        palette: recipe.theme.palette ?? "default",
+        skin: skin.value,
+        ...resolved,
+        palette: resolved.palette ?? "default",
         mode: mode.value,
         density: density.value,
         scale: fontScale.value,
@@ -265,6 +280,7 @@ const topbarBundles: AppearanceBundleOption[] = [
     },
   },
   { id: "geist-dark", label: "墨界 · 深空", design: "geist", palette: "neutral-black", mode: "dark", swatches: ["#0d1118", "#f8fafc"] },
+  { id: "carbon-blueprint", label: "格构 · 蓝图", design: "carbon", palette: "cobalt", mode: "dark", swatches: ["#161616", "#0f62fe"] },
   { id: "astryx-jade", label: "素构 · 青绿", design: "astryx", palette: "jade", mode: "light", swatches: ["#f4f5f6", "#35765d"] },
 ];
 const pickerFont = computed<string>({
@@ -486,6 +502,8 @@ watch(view, () => {
     :material="appearance.material"
     :glass-variant="appearance.glassVariant"
     :transparency="appearance.transparency"
+    :decoration="appearance.decoration"
+    :button-feel="appearance.buttonFeel"
     :palette="palette"
     :mode="mode"
     :density="density"
@@ -610,72 +628,121 @@ watch(view, () => {
           class="theme-toolbar"
           aria-label="演示主题设置"
         >
-          <LanguagePicker v-model="visualLanguage" @studio="view = 'studio'" />
-          <UiSelect
-            v-model="palette"
-            label="配色"
-            :options="palettes"
-          /><UiSelect
-            v-model="density"
-            label="密度"
-            :options="[
-              { value: 'comfortable', label: '舒适' },
-              { value: 'compact', label: '紧凑' },
-            ]"
-          /><UiSelect
-            v-model="scale"
-            label="字号"
-            :options="[
-              { value: '0.8125', label: '13px (81%)' },
-              { value: '0.875', label: '14px (88%)' },
-              { value: '0.9375', label: '15px (94%)' },
-              { value: '1', label: '100% (16px)' },
-              { value: '1.0625', label: '17px (106%)' },
-              { value: '1.1', label: '110% (18px)' },
-              { value: '1.2', label: '120% (19px)' },
-            ]"
-          /><UiSelect
-            v-model="appearance.font"
-            label="正文"
-            :options="
-              compositionChoices.font.map(([value, label]) => ({
-                value,
-                label,
-              }))
-            "
-          /><UiSelect
-            v-model="appearance.headingFont"
-            label="标题"
-            :options="
-              compositionChoices.font.map(([value, label]) => ({
-                value,
-                label,
-              }))
-            "
-          /><UiSelect
-            v-if="
-              appearance.material === 'liquid' ||
-              appearance.material === 'glass'
-            "
-            v-model="appearance.glassVariant"
-            label="玻璃质感"
-            :options="
-              compositionChoices.glassVariant.map(([value, label]) => ({
-                value,
-                label,
-              }))
-            "
-          /><UiSlider
-            v-if="
-              appearance.material === 'liquid' ||
-              appearance.material === 'glass'
-            "
-            v-model="glassTransparency"
-            label="玻璃透明度"
-            unit="%"
-          /><span class="theme-toolbar-note"
-            ><span class="live-dot" /> 正在使用组件包</span
+          <div class="theme-toolbar-main">
+            <LanguagePicker v-model="visualLanguage" @studio="view = 'studio'" />
+            <div class="theme-toolbar-quick">
+              <div class="theme-toolbar-mode" role="group" aria-label="明暗模式">
+                <UiButton
+                  size="sm"
+                  :variant="mode === 'light' ? 'primary' : 'ghost'"
+                  :aria-pressed="mode === 'light'"
+                  @click="mode = 'light'"
+                >
+                  <Sun :size="13" /> 浅色
+                </UiButton>
+                <UiButton
+                  size="sm"
+                  :variant="mode === 'dark' ? 'primary' : 'ghost'"
+                  :aria-pressed="mode === 'dark'"
+                  @click="mode = 'dark'"
+                >
+                  <Moon :size="13" /> 深色
+                </UiButton>
+              </div>
+              <UiSelect
+                v-model="palette"
+                label="配色"
+                :options="palettes"
+              />
+              <UiButton
+                size="sm"
+                :variant="fineTuneOpen ? 'primary' : 'secondary'"
+                :aria-expanded="fineTuneOpen"
+                aria-controls="theme-fine-tune-drawer"
+                @click="fineTuneOpen = !fineTuneOpen"
+              >
+                <SlidersHorizontal :size="13" /> 精细微调
+              </UiButton>
+              <span class="theme-toolbar-note"
+                ><span class="live-dot" /> 实时生效</span
+              >
+            </div>
+          </div>
+          <div
+            v-if="fineTuneOpen"
+            id="theme-fine-tune-drawer"
+            class="theme-toolbar-drawer"
+            role="region"
+            aria-label="精细微调选项"
           >
+            <UiSelect
+              v-model="density"
+              label="密度"
+              :options="[
+                { value: 'comfortable', label: '舒适' },
+                { value: 'compact', label: '紧凑' },
+              ]"
+            />
+            <UiSelect
+              v-model="scale"
+              label="字号"
+              :options="[
+                { value: '0.8125', label: '13px (81%)' },
+                { value: '0.875', label: '14px (88%)' },
+                { value: '0.9375', label: '15px (94%)' },
+                { value: '1', label: '100% (16px)' },
+                { value: '1.0625', label: '17px (106%)' },
+                { value: '1.1', label: '110% (18px)' },
+                { value: '1.2', label: '120% (19px)' },
+              ]"
+            />
+            <UiSelect
+              v-model="appearance.font"
+              label="正文"
+              :options="
+                compositionChoices.font.map(([value, label]) => ({
+                  value,
+                  label,
+                }))
+              "
+            />
+            <UiSelect
+              v-model="appearance.headingFont"
+              label="标题"
+              :options="
+                compositionChoices.font.map(([value, label]) => ({
+                  value,
+                  label,
+                }))
+              "
+            />
+            <UiSelect
+              v-if="
+                appearance.material === 'liquid' ||
+                appearance.material === 'glass'
+              "
+              v-model="appearance.glassVariant"
+              label="玻璃质感"
+              :options="
+                compositionChoices.glassVariant.map(([value, label]) => ({
+                  value,
+                  label,
+                }))
+              "
+            />
+            <UiSlider
+              v-if="
+                appearance.material === 'liquid' ||
+                appearance.material === 'glass'
+              "
+              v-model="glassTransparency"
+              label="玻璃透明度"
+              unit="%"
+            />
+            <UiButton size="sm" variant="ghost" @click="resetWorkshopAppearance">
+              重置外观
+            </UiButton>
+          </div>
         </div>
         <UiTheme
           v-bind="appearance"
@@ -692,7 +759,6 @@ watch(view, () => {
             v-if="
               view === 'overview' &&
               (appearance.design === 'ios' ||
-                appearance.design === 'glass' ||
                 appearance.material === 'liquid')
             "
             v-model:respect-system-reduce="respectSystemReduce"

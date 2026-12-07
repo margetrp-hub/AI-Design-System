@@ -1,4 +1,5 @@
 <script setup lang="ts">
+// 统一滑块基础控件：支持单值 [v] 与多端点区间 [start, end]（替代 UiRangeSlider）
 import { SliderRoot, SliderTrack, SliderRange, SliderThumb } from "reka-ui";
 const model = defineModel<number[]>({ default: () => [50] });
 withDefaults(

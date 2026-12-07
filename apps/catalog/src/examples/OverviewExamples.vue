@@ -6,6 +6,8 @@ import {
   UiCombobox,
   UiSelect,
   UiSwitch,
+  UiCheckbox,
+  UiSlider,
   UiSeparator,
   UiButton,
   UiAvatar,
@@ -13,6 +15,7 @@ import {
   UiBadge,
   UiProgress,
   UiTabs,
+  UiTable,
   useToast,
 } from "@ai-design-system/ui";
 import { ArrowRight, ArrowUpRight, MoreHorizontal } from "@lucide/vue";
@@ -36,7 +39,15 @@ const selection = ref("team");
 const segment = ref("month");
 const holdResult = ref("");
 const deLang = ref(false);
+const autoSync = ref(true);
+const matrixThreshold = ref([68]);
 const vueCount = catalogCounts.vue;
+
+const matrixRows = [
+  { module: "Button / Switch", spec: "胶囊 / 阻尼", state: "已对齐", tone: "success" as const, ratio: "98%" },
+  { module: "Input / Select", spec: "填充 / 描边", state: "实时跟随", tone: "accent" as const, ratio: "100%" },
+  { module: "Tabs / Table", spec: "等宽 / 吸顶", state: "零溢出", tone: "warning" as const, ratio: "96%" },
+];
 </script>
 
 <template>
@@ -44,8 +55,8 @@ const vueCount = catalogCounts.vue;
   <div class="overview-grid">
     <UiPanel
       color="blue"
-      title="每个细节，都能带走"
-      description="表单、导航和反馈，来自同一个组件包。"
+      title="交互控件变脸矩阵"
+      description="Button、Input、Select、Switch、Checkbox 与 Slider 实时联动当前主题。"
     >
       <div class="form-stack">
         <UiInput v-model="demoName" label="工作空间名称" :error="demoFieldError" />
@@ -64,13 +75,24 @@ const vueCount = catalogCounts.vue;
             ]"
           />
         </div>
-        <UiSwitch v-model="demoEnabled" label="启用活动提醒" />
+        <UiSlider
+          v-model="matrixThreshold"
+          label="采样精度阈值"
+          :min="0"
+          :max="100"
+          unit="%"
+        />
+        <div class="overview-toggle-row">
+          <UiSwitch v-model="demoEnabled" label="启用活动提醒" />
+          <UiCheckbox v-model="autoSync" label="同步主题令牌" />
+        </div>
         <UiSeparator />
         <div class="ui-actions">
           <UiButton variant="primary" @click="saveDemoSettings">
             保存设置 <ArrowRight />
           </UiButton>
-          <UiButton @click="emit('navigate', 'forms')">查看表单组件</UiButton>
+          <UiButton variant="secondary" @click="emit('navigate', 'forms')">查看表单</UiButton>
+          <UiButton variant="ghost" @click="emit('navigate', 'compose')">设计组合器</UiButton>
         </div>
         <p v-if="demoSavedMessage" class="demo-result" role="status">
           {{ demoSavedMessage }}
@@ -81,8 +103,8 @@ const vueCount = catalogCounts.vue;
       <div class="profile-row">
         <UiAvatar name="OHLAO" fallback="OHLAO" size="lg" color="violet" />
         <div>
-          <strong>设计工作空间</strong>
-          <p class="muted small">让界面跟随任务，而不是模板。</p>
+          <strong>全景主题剧场</strong>
+          <p class="muted small">卡片、徽标、页签与迷你数据表同屏换血。</p>
         </div>
         <UiDropdownMenu
           :items="demoMenus"
@@ -96,13 +118,12 @@ const vueCount = catalogCounts.vue;
       </div>
       <div class="metric-row">
         <span class="metric-number">{{ vueCount }}<span>个</span></span>
-        <div>
-          <UiBadge tone="success">Vue 导出</UiBadge>
-          <p class="muted small">包含主题与通知提供器</p>
+        <div class="overview-badges">
+          <UiBadge tone="accent">7 维主题</UiBadge>
+          <UiBadge tone="success">双端同步</UiBadge>
+          <UiBadge tone="warning">对比度校核</UiBadge>
         </div>
       </div>
-      <UiProgress label="演示用量" :value="demoProgress" color="blue" />
-      <UiSeparator />
       <UiTabs
         v-model="segment"
         label="用量时段"
@@ -114,27 +135,52 @@ const vueCount = catalogCounts.vue;
         ]"
       >
         <template #default="{ value }">
-          <p class="muted small">
-            {{ value === "week" ? "本周" : value === "month" ? "本月" : "本年" }}视图 · 组件交互示例
-          </p>
+          <div class="ui-concentric">
+            <div class="ui-panel-inset overview-mini-card">
+              <div class="overview-mini-card-head">
+                <span class="muted small">
+                  {{ value === "week" ? "本周" : value === "month" ? "本月" : "本年" }}主题采纳与令牌覆盖
+                </span>
+                <div class="ui-actions">
+                  <UiButton
+                    size="sm"
+                    variant="secondary"
+                    @click="
+                      toast.notify({
+                        title: '通知示例',
+                        description: '主题变量已同步至浮层与卡片。',
+                        tone: 'success',
+                      })
+                    "
+                  >
+                    通知示例
+                  </UiButton>
+                  <UiButton size="sm" variant="ghost" @click="emit('navigate', 'overlays')">
+                    弹层 <ArrowUpRight />
+                  </UiButton>
+                </div>
+              </div>
+              <UiProgress label="演示用量" :value="value === 'week' ? 48 : value === 'month' ? demoProgress : 88" color="blue" />
+            </div>
+          </div>
         </template>
       </UiTabs>
-      <div class="ui-actions">
-        <UiButton
-          @click="
-            toast.notify({
-              title: '通知示例',
-              description: '重要结果仍应保留在页面中。',
-              tone: 'success',
-            })
-          "
-        >
-          显示通知
-        </UiButton>
-        <UiButton variant="ghost" @click="emit('navigate', 'overlays')">
-          试试弹层 <ArrowUpRight />
-        </UiButton>
-      </div>
+      <UiTable caption="主题控件状态矩阵" class="overview-mini-table">
+        <template #head>
+          <tr>
+            <th scope="col">控件簇</th>
+            <th scope="col">造型特征</th>
+            <th scope="col">状态</th>
+            <th scope="col">覆盖率</th>
+          </tr>
+        </template>
+        <tr v-for="row in matrixRows" :key="row.module">
+          <td><strong>{{ row.module }}</strong></td>
+          <td class="muted">{{ row.spec }}</td>
+          <td><UiBadge :tone="row.tone">{{ row.state }}</UiBadge></td>
+          <td class="overview-num-cell">{{ row.ratio }}</td>
+        </tr>
+      </UiTable>
     </UiPanel>
     <UiPanel
       style="grid-column: 1 / -1"

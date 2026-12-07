@@ -29,8 +29,8 @@ const source = (slug: string) =>
 export const designCases: readonly DesignCaseDefinition[] = [
   {
     id: "apple",
-    brand: "Apple",
-    name: "流璃 · 光学产品画廊",
+    brand: "液态光学",
+    name: "霜降 · 光学产品画廊",
     category: "产品展示",
     description:
       "以居中光学产品舞台与渐进景深层叠留白，将镜组细节、配色选配与悬浮导览收束在同一条视线。",
@@ -59,7 +59,7 @@ export const designCases: readonly DesignCaseDefinition[] = [
   },
   {
     id: "stripe",
-    brand: "Stripe",
+    brand: "光感商业",
     name: "织光 · 商业转化母版",
     category: "产品展示",
     description:
@@ -89,7 +89,7 @@ export const designCases: readonly DesignCaseDefinition[] = [
   },
   {
     id: "vercel",
-    brand: "Vercel",
+    brand: "精密工程",
     name: "墨界 · 部署与网关中枢",
     category: "工作空间",
     description:
@@ -118,7 +118,7 @@ export const designCases: readonly DesignCaseDefinition[] = [
   },
   {
     id: "linear",
-    brand: "Linear",
+    brand: "静序协作",
     name: "静序 · 敏捷协作工作台",
     category: "工作空间",
     description:
@@ -146,7 +146,7 @@ export const designCases: readonly DesignCaseDefinition[] = [
   },
   {
     id: "astryx",
-    brand: "Astryx",
+    brand: "温润纸墨",
     name: "素构 · 精密光学选配台",
     category: "内容与消费",
     description:
@@ -175,7 +175,7 @@ export const designCases: readonly DesignCaseDefinition[] = [
   },
   {
     id: "kinetic",
-    brand: "Kinetic",
+    brand: "先锋着色器",
     name: "光域 · 着色器先锋画报",
     category: "内容与消费",
     description:
@@ -203,7 +203,7 @@ export const designCases: readonly DesignCaseDefinition[] = [
   },
   {
     id: "claude",
-    brand: "Claude",
+    brand: "纸感研究",
     name: "纸语 · Agent 思考伙伴",
     category: "AI 与数据",
     description:
@@ -233,7 +233,7 @@ export const designCases: readonly DesignCaseDefinition[] = [
   },
   {
     id: "ibm",
-    brand: "IBM / Carbon",
+    brand: "工业蓝图",
     name: "格构 · 算力与数据总控",
     category: "AI 与数据",
     description:

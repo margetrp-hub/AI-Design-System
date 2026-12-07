@@ -37,10 +37,10 @@ export const compositionChoices = {
     ["ios", "液态 · 玻璃"],
     ["material", "彩阶 · 质感层级"],
     ["glass", "霜降 · 冰川"],
-    ["geist", "墨界 · Vercel 启发"],
-    ["carbon", "格构 · IBM 启发"],
-    ["atelier", "织光 · Stripe 启发"],
-    ["astryx", "素构 · Astryx 启发"],
+    ["geist", "墨界 · 精密工程"],
+    ["carbon", "格构 · 工业蓝图"],
+    ["atelier", "织光 · 柔光展陈"],
+    ["astryx", "素构 · 温润纸墨"],
   ],
   material: [
     ["solid", "实体"],
@@ -268,7 +268,7 @@ export const designRecipes: ReadonlyArray<DesignRecipe> = [
   },
   {
     version: 1,
-    name: "墨界 · Vercel 启发",
+    name: "墨界 · 精密工程",
     layout: "topbar",
     theme: {
       ...theme,
@@ -282,7 +282,7 @@ export const designRecipes: ReadonlyArray<DesignRecipe> = [
   },
   {
     version: 1,
-    name: "格构 · IBM 启发",
+    name: "格构 · 工业蓝图",
     layout: "workbench",
     theme: {
       ...theme,
@@ -295,7 +295,7 @@ export const designRecipes: ReadonlyArray<DesignRecipe> = [
   },
   {
     version: 1,
-    name: "织光 · Stripe 启发",
+    name: "织光 · 柔光展陈",
     layout: "showcase",
     theme: {
       ...theme,
@@ -310,15 +310,16 @@ export const designRecipes: ReadonlyArray<DesignRecipe> = [
   },
   {
     version: 1,
-    name: "素构 · Astryx 启发",
+    name: "素构 · 温润纸墨",
     layout: "topbar",
     theme: {
       ...theme,
       design: "astryx",
-      palette: "mineral",
-      font: "manrope",
-      headingFont: "manrope",
-      buttonFeel: "flat",
+      palette: "vermilion",
+      decoration: "paper",
+      font: "noto-sans",
+      headingFont: "noto-serif",
+      buttonFeel: "stamp",
       motion: "crisp",
     },
     override: {},
