@@ -1,5 +1,9 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useRef, useState, type FocusEvent, type KeyboardEvent } from "react";
+import {
+  createHoverIntent,
+  type HoverIntentController,
+} from "@ai-design-system/effects";
 import { classes, UiButton } from "./primitives.js";
 
 export interface UiRatingInputProps {
@@ -148,6 +152,8 @@ export interface UiHoverDetailCardProps {
   title: string;
   description: string;
   meta?: string;
+  openDelay?: number;
+  closeDelay?: number;
   className?: string;
 }
 
@@ -156,24 +162,81 @@ export function UiHoverDetailCard({
   title,
   description,
   meta,
+  openDelay = 140,
+  closeDelay = 180,
   className,
 }: UiHoverDetailCardProps) {
   const [open, setOpen] = useState(false);
+  const wrapRef = useRef<HTMLDivElement | null>(null);
+  const cardRef = useRef<HTMLElement | null>(null);
+  const controllerRef = useRef<HoverIntentController | null>(null);
+
+  useEffect(() => {
+    const ctrl = createHoverIntent({
+      openDelay,
+      closeDelay,
+      getTargetRect: () => cardRef.current?.getBoundingClientRect() ?? null,
+      onOpenChange: setOpen,
+    });
+    controllerRef.current = ctrl;
+    const onDocDown = (e: PointerEvent) => {
+      if (wrapRef.current && !wrapRef.current.contains(e.target as Node)) {
+        ctrl.closeNow();
+      }
+    };
+    document.addEventListener("pointerdown", onDocDown, { passive: true });
+    return () => {
+      document.removeEventListener("pointerdown", onDocDown);
+      ctrl.destroy();
+      controllerRef.current = null;
+    };
+  }, [openDelay, closeDelay]);
+
+  const handleKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
+    if (event.key === "Escape" && open) {
+      event.stopPropagation();
+      controllerRef.current?.closeNow();
+      wrapRef.current?.querySelector<HTMLElement>("button")?.focus();
+    }
+  };
+
+  const handleBlur = (event: FocusEvent<HTMLDivElement>) => {
+    const next = event.relatedTarget as Node | null;
+    if (next && wrapRef.current?.contains(next)) return;
+    if (open) controllerRef.current?.closeNow();
+  };
 
   return (
-    <div className={classes("ui-hover-card-wrap", className)}>
+    <div
+      ref={wrapRef}
+      className={classes("ui-hover-card-wrap", className)}
+      onKeyDown={handleKeyDown}
+      onBlur={handleBlur}
+    >
       <UiButton
         size="sm"
         variant="ghost"
         aria-expanded={open}
-        onMouseEnter={() => setOpen(true)}
-        onMouseLeave={() => setOpen(false)}
-        onClick={() => setOpen((v) => !v)}
+        onPointerEnter={() => controllerRef.current?.onEnterTrigger()}
+        onPointerLeave={(e) => controllerRef.current?.onLeaveTrigger(e.nativeEvent)}
+        onFocus={() => controllerRef.current?.openNow()}
+        onClick={() =>
+          open
+            ? controllerRef.current?.closeNow()
+            : controllerRef.current?.openNow()
+        }
       >
         {triggerLabel}
       </UiButton>
       {open ? (
-        <aside className="ui-hover-card-pop" role="region" aria-label={title}>
+        <aside
+          ref={cardRef}
+          className="ui-hover-card-pop"
+          role="region"
+          aria-label={title}
+          onPointerEnter={() => controllerRef.current?.onEnterContent()}
+          onPointerLeave={() => controllerRef.current?.onLeaveContent()}
+        >
           <strong style={{ fontSize: "var(--ui-font-caption)" }}>{title}</strong>
           <p style={{ margin: "4px 0 0", fontSize: 12, color: "var(--ui-muted)" }}>
             {description}

@@ -20,7 +20,6 @@ export {
 <script setup lang="ts">
 import { computed, nextTick, ref, useId, watch } from "vue";
 import {
-  APPEARANCE_MODE_CARDS,
   APPEARANCE_TAB_ORDER,
   DEFAULT_DENSITIES,
   DEFAULT_DESIGNS,
@@ -224,45 +223,37 @@ function setFontSize(next: number) {
     >
       <template v-if="activeTab === 'theme'">
         <div class="ui-ap-section">
-          <div class="ui-ap-section-head">
+          <div class="ui-ap-mode-row">
             <span class="ui-ap-section-label">明暗外观</span>
-            <span class="ui-ap-section-meta">{{ mode === "dark" ? "深色" : "浅色" }}</span>
-          </div>
-          <div class="ui-ap-mode-grid">
-            <button
-              v-for="item in APPEARANCE_MODE_CARDS"
-              :key="item.value"
-              type="button"
-              class="ui-ap-card"
-              :data-active="mode === item.value ? 'true' : undefined"
-              :aria-pressed="mode === item.value"
-              @click="emit('update:mode', item.value)"
-            >
-              <span v-if="mode === item.value" class="ui-ap-check" aria-hidden="true">
-                <svg width="10" height="10" viewBox="0 0 12 12" fill="none">
-                  <path :d="CHECK_PATH" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+            <div class="ui-ap-mode-icons" role="group" aria-label="切换明暗外观">
+              <button
+                type="button"
+                class="ui-ap-mode-icon-btn ui-hit-expand"
+                :data-active="mode === 'light' ? 'true' : undefined"
+                :aria-pressed="mode === 'light'"
+                aria-label="浅色模式"
+                title="浅色模式"
+                @click="emit('update:mode', 'light')"
+              >
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="4" />
+                  <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
                 </svg>
-              </span>
-              <div class="ui-ap-mini-win" :style="{ background: item.bg }">
-                <div class="ui-ap-mini-bar">
-                  <span class="ui-ap-mini-dot" style="background: #f87171" />
-                  <span class="ui-ap-mini-dot" style="background: #fbbf24" />
-                  <span class="ui-ap-mini-dot" style="background: #34d399" />
-                  <span class="ui-ap-mini-pill" :style="{ background: item.accent }" />
-                </div>
-                <div class="ui-ap-mini-cols">
-                  <div class="ui-ap-mini-rail" :style="{ background: item.rail }" />
-                  <div class="ui-ap-mini-main" :style="{ background: item.surface }">
-                    <span class="ui-ap-mini-line" :style="{ background: item.line }" />
-                    <span class="ui-ap-mini-line-short" :style="{ background: item.line }" />
-                  </div>
-                </div>
-              </div>
-              <div class="ui-ap-card-caption">
-                <span class="ui-ap-card-name">{{ item.label }}</span>
-                <span class="ui-ap-card-sub">{{ item.sub }}</span>
-              </div>
-            </button>
+              </button>
+              <button
+                type="button"
+                class="ui-ap-mode-icon-btn ui-hit-expand"
+                :data-active="mode === 'dark' ? 'true' : undefined"
+                :aria-pressed="mode === 'dark'"
+                aria-label="深色模式"
+                title="深色模式"
+                @click="emit('update:mode', 'dark')"
+              >
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+                </svg>
+              </button>
+            </div>
           </div>
         </div>
         <div v-if="resolvedBundles.length" class="ui-ap-section">

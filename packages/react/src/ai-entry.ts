@@ -1,9 +1,11 @@
 export {
   UiAiComposer,
   UiAiSuggestion,
+  UiGhostInput,
   UiToolActivity,
   type UiAiComposerProps,
   type UiAiSuggestionProps,
+  type UiGhostInputProps,
   type UiToolActivityProps,
 } from "./ai.js";
 

@@ -9,6 +9,8 @@
 }
 :where(.ui-theme) {
   text-autospace: normal;
+  font-kerning: normal;
+  font-optical-sizing: auto;
 }
 :where(.ui-theme) :where(code, pre, kbd, samp, input, textarea, .ui-code, .ui-tabular-nums) {
   text-autospace: no-autospace;
@@ -23,9 +25,11 @@
 }
 :where(.ui-theme) :where(h1, h2, h3) {
   text-wrap: balance;
+  hanging-punctuation: first last;
 }
-:where(.ui-theme) :where(p) {
+:where(.ui-theme) :where(p, blockquote) {
   text-wrap: pretty;
+  hanging-punctuation: first last;
 }
 .ui-button,
 .ui-tab,
@@ -2848,6 +2852,55 @@ select.ui-input,
 @container ui-adaptive (max-width: 420px) {
   .ui-adaptive-container {
     padding-inline: 12px;
+  }
+}
+
+/* 高阶微手感、热区扩展、滚动吸附与锚定原语 */
+.ui-hit-expand {
+  position: relative;
+}
+.ui-hit-expand::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  min-width: 44px;
+  min-height: 44px;
+  width: 100%;
+  height: 100%;
+  transform: translate(-50%, -50%);
+}
+.ui-icon-optical-play {
+  display: inline-flex;
+  transform: translateX(0.08em);
+}
+.ui-scroll-anchor {
+  overflow-anchor: auto;
+}
+.ui-snap-row {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+}
+.ui-snap-item {
+  scroll-snap-align: start;
+  flex-shrink: 0;
+}
+.ui-input[data-validation="valid"] {
+  border-color: var(--ui-success);
+}
+.ui-input[data-validation="valid"]:focus-visible {
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ui-success) 16%, transparent);
+}
+@supports (color: color-mix(in oklab, white, black)) {
+  .ui-button:hover:not(:disabled) {
+    border-color: color-mix(in oklab, var(--ui-input-border) 74%, var(--ui-border));
+  }
+  .ui-input[data-validation="valid"]:focus-visible {
+    box-shadow: 0 0 0 3px color-mix(in oklab, var(--ui-success) 18%, transparent);
   }
 }
 
@@ -5737,6 +5790,7 @@ html[data-ui-scrollbar-autohide="true"]::-webkit-scrollbar-corner,
   display: inline-block;
 }
 .ui-hover-card-pop {
+  position: relative;
   margin-top: 6px;
   padding: 10px 12px;
   border: 1px solid var(--ui-border);
@@ -5744,6 +5798,28 @@ html[data-ui-scrollbar-autohide="true"]::-webkit-scrollbar-corner,
   background: var(--ui-raised);
   box-shadow: var(--ui-overlay-shadow);
   min-width: 220px;
+  transform-origin: top left;
+}
+.ui-hover-card-pop::before {
+  content: "";
+  position: absolute;
+  inset: -10px 0 auto 0;
+  height: 12px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ui-hover-card-pop {
+    animation: ui-hover-card-in 160ms var(--ui-ease-out, cubic-bezier(0.22, 1, 0.36, 1)) both;
+  }
+}
+@keyframes ui-hover-card-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
 }
 
 /* Batch 4 · Domain 08 (12 Multimodal, Assets & Inbox Components) */
@@ -6462,6 +6538,46 @@ html[data-ui-scrollbar-autohide="true"]::-webkit-scrollbar-corner,
   font-size: 11px;
   color: var(--ui-muted, #61636c);
   font-variant-numeric: tabular-nums;
+}
+
+/* Compact icon-only Light / Dark segmented toggle */
+.ui-ap-mode-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.ui-ap-mode-icons {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  border-radius: var(--ui-radius, 8px);
+  border: 1px solid color-mix(in srgb, var(--ui-border, #dedfe4) 86%, transparent);
+  background: color-mix(in srgb, var(--ui-soft, #f4f5f7) 72%, transparent);
+}
+.ui-ap-mode-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 26px;
+  padding: 0;
+  border: 0;
+  border-radius: max(4px, calc(var(--ui-radius, 8px) - 2px));
+  background: transparent;
+  color: var(--ui-muted, #61636c);
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background-color 140ms ease, color 140ms ease, box-shadow 140ms ease;
+}
+.ui-ap-mode-icon-btn:hover {
+  color: var(--ui-text, currentColor);
+}
+.ui-ap-mode-icon-btn[data-active="true"] {
+  background: var(--ui-surface, #ffffff);
+  color: var(--ui-text, currentColor);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.12);
 }
 
 /* Mode, design, density & font two-column miniature card grids */

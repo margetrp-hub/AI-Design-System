@@ -34,9 +34,11 @@ import {
   demoEnabled,
   demoScope,
   demoFieldError,
+  demoNameStatus,
   demoSavedMessage,
   demoFailNext,
   demoOptions,
+  blurDemoName,
   saveDemoSettings,
   openDemoDialog,
 } from "./demo-state";
@@ -184,8 +186,17 @@ const plans = [{ value: "personal", label: "个人", description: "独立创作"
           v-model="demoName"
           label="空间名称"
           :error="demoFieldError"
-          hint="清空后保存，可查看校验状态。"
+          :data-validation="demoNameStatus === 'valid' ? 'valid' : undefined"
+          hint="遵循「早奖励晚惩罚」：失焦时校验并自动清洗多余空格，改对瞬间立即确认。"
+          @blur="blurDemoName"
         />
+        <span
+          v-if="demoNameStatus === 'valid' && !demoFieldError"
+          class="form-valid-hint"
+          role="status"
+        >
+          ✓ 名称格式有效
+        </span>
         <UiTextarea
           v-model="demoBio"
           label="说明"

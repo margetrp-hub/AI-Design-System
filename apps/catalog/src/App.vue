@@ -10,8 +10,10 @@ import {
   watch,
 } from "vue";
 import {
+  createScrollRestoration,
   enableAutoHideScrollbars,
 } from "@ai-design-system/effects";
+import { prefetchCatalogIndex } from "./GlobalCommandPalette.vue";
 import {
   UiTheme,
   UiButton,
@@ -734,13 +736,25 @@ watch(
   },
   { deep: true },
 );
-watch(view, () => {
-  if (initialView() !== view.value) location.hash = view.value;
+const scrollRestore = createScrollRestoration({
+  storageKey: "ohlao-catalog-scroll-v1",
+});
+function prefetchCommandIndex() {
+  void prefetchCatalogIndex();
+}
+watch(view, (next, prev) => {
+  if (prev && prev !== next) {
+    scrollRestore.save(prev);
+  }
+  if (initialView() !== next) location.hash = next;
   navigationOpen.value = false;
   apiDrawerOpen.value = false;
   themesTab.value = "semantic";
   if (!pendingScrollFocus) {
-    window.scrollTo({ top: 0 });
+    const restored = scrollRestore.restore(next);
+    if (!restored) {
+      window.scrollTo({ top: 0 });
+    }
   }
   pendingScrollFocus = null;
 });
@@ -818,6 +832,8 @@ watch(view, () => {
             type="button"
             class="topbar-cmd-trigger"
             aria-label="打开全局命令面板"
+            @pointerenter="prefetchCommandIndex"
+            @focus="prefetchCommandIndex"
             @click="commandOpen = true"
           >
             <Search :size="13" aria-hidden="true" />
@@ -844,13 +860,16 @@ watch(view, () => {
             @update:density="density = $event"
             @select-bundle="handlePickerBundle"
             @reset="resetWorkshopAppearance"
-          /><UiTooltip text="独立切换深浅色 (Alt+D)"
-            ><UiButton
-              variant="ghost"
+          /><UiTooltip :text="mode === 'light' ? '切换深色 (Alt+D)' : '切换浅色 (Alt+D)'"
+            ><button
+              type="button"
+              class="topbar-mode-btn ui-hit-expand"
               :aria-label="mode === 'light' ? '切换深色' : '切换浅色'"
               @click="toggleModeQuick(false)"
-              ><Moon v-if="mode === 'light'" /><Sun
-                v-else /></UiButton></UiTooltip
+              ><Moon v-if="mode === 'light'" :size="15" aria-hidden="true" /><Sun
+                v-else
+                :size="15"
+                aria-hidden="true" /></button></UiTooltip
           ><UiButton @click="view = 'install'"
             >接入项目 <ArrowUpRight
           /></UiButton>

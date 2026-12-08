@@ -3,6 +3,7 @@ import { computed, nextTick, onBeforeUnmount, ref } from "vue";
 import {
   UiAiComposer,
   UiAiSuggestion,
+  UiGhostInput,
   UiToolActivity,
   UiButton,
   UiTextarea,
@@ -28,6 +29,8 @@ const prompt = ref("帮我改善这段介绍的表达"),
   suggestion = ref(false),
   applied = ref(false);
 const documentText = ref("这是我们的组件库。可以选择组件和换颜色。"),
+  ghostCommand = ref("请帮我润色"),
+  ghostAcceptedNote = ref(""),
   previous = ref(""),
   proposal =
     "一套共享的基础，多种完整的视觉语言。自由组合布局、字体、材质和动态，把好的设计带到每一个项目。";
@@ -165,6 +168,19 @@ onBeforeUnmount(() => { stop(); demo.destroy(); });
             <p>
               助手知道正在处理哪一段内容。修改前后并排展示，由你决定是否采用。
             </p>
+          </div>
+          <div class="ai-ghost-demo" data-demo-names="UiGhostInput">
+            <UiGhostInput
+              v-model="ghostCommand"
+              label="02 / 幽灵文本行内补全（UiGhostInput）"
+              :suggestions="[
+                '请帮我润色这段产品发布说明并保持克制语气',
+                '请帮我检查当前页面的无障碍焦点顺序与对比度',
+                'deploy staging with dry-run verification',
+              ]"
+              @accept="(text, mode) => { ghostAcceptedNote = mode === 'full' ? '已按 Tab 接纳整句补全' : '已按 → 逐词接纳'; }"
+            />
+            <small v-if="ghostAcceptedNote" class="integration-muted">{{ ghostAcceptedNote }}</small>
           </div>
         </div>
       </section>
@@ -368,6 +384,15 @@ onBeforeUnmount(() => { stop(); demo.destroy(); });
 .ai-latest {
   align-self: center;
   margin: -10px 0 8px;
+}
+.ai-ghost-demo {
+  display: grid;
+  gap: 6px;
+  margin-top: 14px;
+  padding: 12px 14px;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-panel-radius, 12px);
+  background: color-mix(in srgb, var(--ui-soft) 45%, var(--ui-surface));
 }
 @media (max-width: 1000px) {
   .ai-demo-layout {

@@ -1,4 +1,9 @@
 import { ref, watch } from "vue";
+import {
+  createFieldValidationFlow,
+  normalizeForgivingInput,
+  type FieldValidationState,
+} from "@ai-design-system/effects";
 import type { RowId } from "@ai-design-system/ui";
 
 export const demoName = ref("同源工作空间");
@@ -9,13 +14,33 @@ export const demoChoice = ref("team");
 export const demoProgress = ref(64);
 
 export const demoFieldError = ref("");
+export const demoNameStatus = ref<FieldValidationState["status"]>("idle");
 export const demoSavedMessage = ref("");
 export const demoFailNext = ref(false);
-watch(demoName, (val) => {
-  if (demoFieldError.value && val.trim()) {
-    demoFieldError.value = "";
-  }
+
+const nameFlow = createFieldValidationFlow((raw) => {
+  const cleaned = normalizeForgivingInput(raw, "text");
+  if (!cleaned) return "请输入工作空间名称";
+  if (cleaned.length < 2) return "名称至少需要 2 个字符";
+  return null;
 });
+
+function syncNameState(next: FieldValidationState) {
+  demoNameStatus.value = next.status;
+  demoFieldError.value = next.error ?? "";
+}
+
+watch(demoName, (val) => {
+  syncNameState(nameFlow.onInput(val));
+});
+
+export function blurDemoName() {
+  const normalized = normalizeForgivingInput(demoName.value, "text");
+  if (normalized !== demoName.value) {
+    demoName.value = normalized;
+  }
+  syncNameState(nameFlow.onBlur(demoName.value));
+}
 
 export const demoDialogOpen = ref(false);
 export const demoDraft = ref("新的工作空间");
@@ -44,10 +69,14 @@ export const demoMenus = [
 ];
 
 export function saveDemoSettings() {
-  demoFieldError.value = "";
   demoSavedMessage.value = "";
-  if (!demoName.value.trim()) {
-    demoFieldError.value = "请输入工作空间名称";
+  const cleaned = normalizeForgivingInput(demoName.value, "text");
+  if (cleaned !== demoName.value) {
+    demoName.value = cleaned;
+  }
+  const checked = nameFlow.onSubmit(demoName.value);
+  syncNameState(checked);
+  if (checked.status === "invalid") {
     if (typeof window !== "undefined") {
       window.requestAnimationFrame(() => {
         document

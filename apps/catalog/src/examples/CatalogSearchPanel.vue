@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, defineAsyncComponent, nextTick, onMounted, onUnmounted, ref, watch } from "vue";
+import { findZeroResultSuggestions } from "@ai-design-system/effects";
 import { X } from "@lucide/vue";
 import {
   UiPanel,
@@ -195,6 +196,29 @@ const filtered = computed(() => {
 const visibleItems = computed(() =>
   showAll.value ? filtered.value : filtered.value.slice(0, 12),
 );
+
+const rescueSuggestions = computed(() => {
+  if (filtered.value.length || !activeQuery.value || !items.value.length) {
+    return [] as CatalogIndexItem[];
+  }
+  const seen = new Set<string>();
+  const unique: CatalogIndexItem[] = [];
+  for (const item of items.value) {
+    if (seen.has(item.name)) continue;
+    seen.add(item.name);
+    unique.push(item);
+  }
+  return findZeroResultSuggestions(activeQuery.value, unique, {
+    limit: 5,
+    minScore: 0.34,
+    getText: (item) => [
+      item.name,
+      item.purpose,
+      domainLabels[item.domain] || item.domain,
+      ...item.keywords,
+    ],
+  });
+});
 
 const selectedItem = computed(
   () =>
@@ -400,7 +424,7 @@ function onSearchInputKeyDown(event: KeyboardEvent) {
             <UiBadge v-if="exactPreviewCount !== null" tone="success">
               真机预览 {{ exactPreviewCount }} / {{ catalogCounts.vue }} ({{ previewCoveragePercent }}%)
             </UiBadge>
-            <UiBadge v-else tone="info">真机预览 247 组件装载中…</UiBadge>
+            <UiBadge v-else tone="info">真机预览 {{ catalogCounts.vue }} 组件装载中…</UiBadge>
             <span v-if="filtered.length" class="catalog-kbd-tip">↑↓ 切换预览 · ↵ 跳转演示</span>
           </div>
           <UiButton
@@ -421,9 +445,24 @@ function onSearchInputKeyDown(event: KeyboardEvent) {
         <UiEmptyState
           v-if="!filtered.length"
           illustration="search"
-          title="没有匹配的组件"
-          description="尝试使用英文组件名（如 UiQuotaGauge）或中文场景词（如 审批、看板、对账）。"
+          title="没有精确匹配的组件"
+          :description="
+            rescueSuggestions.length
+              ? `未找到「${activeQuery}」的精确匹配，已为你匹配最接近的候选组件：`
+              : '尝试使用英文组件名（如 UiGhostInput、UiQrCode）或中文场景词（如 审批、看板、幽灵补全）。'
+          "
         >
+          <div v-if="rescueSuggestions.length" class="zero-rescue-row">
+            <UiButton
+              v-for="cand in rescueSuggestions"
+              :key="cand.id"
+              size="sm"
+              variant="ghost"
+              @click="applyQuickTag(cand.name)"
+            >
+              {{ cand.name }}
+            </UiButton>
+          </div>
           <UiButton size="sm" variant="primary" @click="resetFilters">
             显示全部 {{ catalogCounts.total }} 个组件
           </UiButton>

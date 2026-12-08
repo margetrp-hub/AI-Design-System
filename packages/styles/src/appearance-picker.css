@@ -184,6 +184,46 @@
   font-variant-numeric: tabular-nums;
 }
 
+/* Compact icon-only Light / Dark segmented toggle */
+.ui-ap-mode-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.ui-ap-mode-icons {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  border-radius: var(--ui-radius, 8px);
+  border: 1px solid color-mix(in srgb, var(--ui-border, #dedfe4) 86%, transparent);
+  background: color-mix(in srgb, var(--ui-soft, #f4f5f7) 72%, transparent);
+}
+.ui-ap-mode-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 26px;
+  padding: 0;
+  border: 0;
+  border-radius: max(4px, calc(var(--ui-radius, 8px) - 2px));
+  background: transparent;
+  color: var(--ui-muted, #61636c);
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background-color 140ms ease, color 140ms ease, box-shadow 140ms ease;
+}
+.ui-ap-mode-icon-btn:hover {
+  color: var(--ui-text, currentColor);
+}
+.ui-ap-mode-icon-btn[data-active="true"] {
+  background: var(--ui-surface, #ffffff);
+  color: var(--ui-text, currentColor);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.12);
+}
+
 /* Mode, design, density & font two-column miniature card grids */
 .ui-ap-mode-grid,
 .ui-ap-design-grid,

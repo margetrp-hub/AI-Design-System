@@ -1,4 +1,5 @@
 export { default as UiAiComposer } from "./ai/UiAiComposer.vue";
+export { default as UiGhostInput } from "./ai/UiGhostInput.vue";
 export { default as UiAiSuggestion } from "./ai/UiAiSuggestion.vue";
 export { default as UiToolActivity } from "./ai/UiToolActivity.vue";
 export { default as UiTaskLog } from "./ai/UiTaskLog.vue";

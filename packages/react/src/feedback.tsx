@@ -12,6 +12,10 @@ import {
   type ReactNode,
 } from "react";
 import { createPortal } from "react-dom";
+import {
+  createDelayedLoading,
+  type DelayedLoadingController,
+} from "@ai-design-system/effects";
 import type { CategoryColor } from "@ai-design-system/tokens";
 import { classes, UiButton, useUiPortalThemeProps } from "./primitives.js";
 
@@ -334,14 +338,56 @@ export function UiCopyButton({
 export interface UiSkeletonProps extends ComponentPropsWithoutRef<"div"> {
   lines?: number;
   avatar?: boolean;
+  loading?: boolean;
+  delayMs?: number;
+  minDurationMs?: number;
 }
 
 export function UiSkeleton({
   lines = 3,
   avatar = false,
+  loading = true,
+  delayMs = 0,
+  minDurationMs = 320,
+  children,
   className,
   ...props
 }: UiSkeletonProps) {
+  const [visible, setVisible] = useState(delayMs <= 0 ? loading : false);
+  const ctrlRef = useRef<DelayedLoadingController | null>(null);
+
+  useEffect(() => {
+    if (delayMs <= 0) {
+      ctrlRef.current?.destroy();
+      ctrlRef.current = null;
+      setVisible(loading);
+      return;
+    }
+    const ctrl = createDelayedLoading({
+      delayMs,
+      minDurationMs,
+      onChange: setVisible,
+    });
+    ctrlRef.current = ctrl;
+    ctrl.setLoading(loading);
+    return () => {
+      ctrl.destroy();
+      ctrlRef.current = null;
+    };
+  }, [delayMs, minDurationMs]);
+
+  useEffect(() => {
+    if (delayMs <= 0) {
+      setVisible(loading);
+    } else {
+      ctrlRef.current?.setLoading(loading);
+    }
+  }, [loading, delayMs]);
+
+  if (!visible) {
+    return <>{children}</>;
+  }
+
   const count = Math.max(0, Math.floor(lines));
   return (
     <div

@@ -1,5 +1,5 @@
 "use client";
-import { useId, useRef, type ReactNode } from "react";
+import { useId, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { classes } from "./primitives.js";
 export interface UiAiComposerProps {
   value: string;
@@ -300,5 +300,168 @@ export function UiToolActivity({
         </div>
       </div>
     </section>
+  );
+}
+
+export interface UiGhostInputProps {
+  value?: string;
+  defaultValue?: string;
+  onValueChange?: (value: string) => void;
+  onAccept?: (text: string, mode: "full" | "word") => void;
+  onSubmit?: (text: string) => void;
+  label?: string;
+  placeholder?: string;
+  completion?: string;
+  suggestions?: ReadonlyArray<string>;
+  disabled?: boolean;
+  hint?: string;
+  className?: string;
+}
+
+function takeGhostChunk(suffix: string): string {
+  const match = suffix.match(/^(\s*[A-Za-z0-9_-]+|\s*[\u4e00-\u9fa5]{1,2}|\s*\S+)/);
+  return match ? match[0] : suffix;
+}
+
+export function UiGhostInput({
+  value,
+  defaultValue = "",
+  onValueChange,
+  onAccept,
+  onSubmit,
+  label = "",
+  placeholder = "输入指令或关键词，支持行内幽灵补全…",
+  completion = "",
+  suggestions = [],
+  disabled = false,
+  hint = "",
+  className,
+}: UiGhostInputProps) {
+  const id = useId();
+  const helpId = `${id}-help`;
+  const inputRef = useRef<HTMLInputElement | null>(null);
+  const [internal, setInternal] = useState(defaultValue);
+  const [composing, setComposing] = useState(false);
+  const [dismissed, setDismissed] = useState(false);
+
+  const current = value !== undefined ? value : internal;
+
+  const updateValue = (next: string) => {
+    setDismissed(false);
+    if (value === undefined) setInternal(next);
+    onValueChange?.(next);
+  };
+
+  const ghostSuffix = useMemo(() => {
+    if (!current || composing || dismissed || disabled) return "";
+    const lower = current.toLowerCase();
+    if (completion) {
+      if (completion.toLowerCase().startsWith(lower) && completion.length > current.length) {
+        return completion.slice(current.length);
+      }
+      return "";
+    }
+    for (const item of suggestions) {
+      if (item && item.length > current.length && item.toLowerCase().startsWith(lower)) {
+        return item.slice(current.length);
+      }
+    }
+    return "";
+  }, [current, composing, dismissed, disabled, completion, suggestions]);
+
+  const acceptFull = () => {
+    if (!ghostSuffix) return;
+    const next = current + ghostSuffix;
+    updateValue(next);
+    onAccept?.(next, "full");
+    inputRef.current?.focus();
+  };
+
+  const acceptWord = () => {
+    if (!ghostSuffix) return;
+    const next = current + takeGhostChunk(ghostSuffix);
+    updateValue(next);
+    onAccept?.(next, "word");
+  };
+
+  const onKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
+    if (event.nativeEvent.isComposing || composing || event.keyCode === 229) return;
+    if (event.key === "Tab" && ghostSuffix) {
+      event.preventDefault();
+      acceptFull();
+      return;
+    }
+    if (event.key === "ArrowRight" && ghostSuffix) {
+      const el = inputRef.current;
+      if (el && el.selectionStart === current.length && el.selectionEnd === current.length) {
+        event.preventDefault();
+        acceptWord();
+      }
+      return;
+    }
+    if (event.key === "Escape" && ghostSuffix) {
+      event.preventDefault();
+      setDismissed(true);
+      return;
+    }
+    if (event.key === "Enter" && current.trim()) {
+      onSubmit?.(current.trim());
+    }
+  };
+
+  const activeHint =
+    hint || (ghostSuffix ? "按 Tab 接纳全部补全，→ 逐词接纳，Esc 忽略" : "");
+
+  return (
+    <div className={classes("ui-ghost-input-wrap", className)}>
+      {label ? (
+        <label htmlFor={id} className="ui-ghost-input-label">
+          {label}
+        </label>
+      ) : null}
+      <div className="ui-ghost-input-box" data-has-ghost={ghostSuffix ? "true" : undefined}>
+        <div className="ui-ghost-input-stage">
+          <div className="ui-ghost-input-mirror" aria-hidden="true">
+            <span className="ui-ghost-input-typed">{current}</span>
+            {ghostSuffix ? <span className="ui-ghost-input-suffix">{ghostSuffix}</span> : null}
+          </div>
+          <input
+            id={id}
+            ref={inputRef}
+            type="text"
+            className="ui-ghost-input-field"
+            value={current}
+            placeholder={placeholder}
+            disabled={disabled}
+            aria-describedby={activeHint ? helpId : undefined}
+            autoComplete="off"
+            spellCheck={false}
+            onChange={(e) => updateValue(e.target.value)}
+            onCompositionStart={() => setComposing(true)}
+            onCompositionEnd={() => setComposing(false)}
+            onKeyDown={onKeyDown}
+          />
+        </div>
+        {ghostSuffix ? (
+          <div className="ui-ghost-input-hints">
+            <button
+              type="button"
+              className="ui-ghost-input-accept ui-hit-expand"
+              aria-label="接纳整句补全"
+              onMouseDown={(e) => e.preventDefault()}
+              onClick={acceptFull}
+            >
+              <span className="ui-ghost-input-kbd-only">Tab</span>
+              <span>接纳</span>
+            </button>
+          </div>
+        ) : null}
+      </div>
+      {activeHint ? (
+        <span id={helpId} className="ui-ghost-input-help" aria-live="polite">
+          {activeHint}
+        </span>
+      ) : null}
+    </div>
   );
 }

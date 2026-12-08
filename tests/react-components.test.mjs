@@ -17,9 +17,10 @@ import * as ReactAi from "../packages/react/dist/ai-entry.js";
 import * as ReactEffects from "../packages/react/dist/effects-entry.js";
 import * as Effects from "../packages/effects/index.js";
 
-test("React subpath exports expose all 230 components without overlap errors", () => {
+test("React subpath exports expose all 231 components without overlap errors", () => {
   const names = Object.keys(ReactAll).filter((key) => /^Ui[A-Z]/.test(key));
-  assert.equal(names.length, 230, `Expected 230 Ui* exports, got ${names.length}: ${names.join(", ")}`);
+  assert.equal(names.length, 231, `Expected 231 Ui* exports, got ${names.length}: ${names.join(", ")}`);
+  assert.ok("UiGhostInput" in ReactAi);
   assert.ok("UiLocaleSwitcher" in ReactCore);
   assert.ok("UiCanvasToolbar" in ReactCore);
   assert.ok("UiTaskLifecycleBadge" in ReactCore);
@@ -1015,4 +1016,15 @@ test("React i18n theme propagation, RTL dir, and multi-voice/canvas/lifecycle SS
   assert.match(absorbedHtml, /ui-checklist/);
   assert.match(absorbedHtml, /ui-pagination-dots/);
   assert.match(absorbedHtml, /ui-ripple-surface/);
+
+  const ghostHtml = renderToStaticMarkup(
+    h(ReactAi.UiGhostInput, {
+      label: "幽灵补全",
+      value: "请帮我",
+      suggestions: ["请帮我生成检查清单"],
+    }),
+  );
+  assert.match(ghostHtml, /ui-ghost-input-wrap/);
+  assert.match(ghostHtml, /生成检查清单/);
+  assert.match(ghostHtml, /接纳/);
 });

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, nextTick, onMounted, onUnmounted, ref, watch } from "vue";
-import { ArrowLeft, ArrowUpRight, Search, X } from "@lucide/vue";
+import { ArrowLeft, ArrowUpRight, Moon, Search, Sun, X } from "@lucide/vue";
 import {
   UiViewportFrame,
   UiButton,
@@ -265,14 +265,30 @@ onUnmounted(() => window.removeEventListener("hashchange", readRoute));
               </option>
             </select>
           </label>
-          <label class="case-control-select">
-            <span>明暗</span>
-            <select v-model="previewMode" aria-label="切换案例明暗">
-              <option value="default">默认 ({{ current.theme.mode === "dark" ? "深色" : "浅色" }})</option>
-              <option value="light">浅色</option>
-              <option value="dark">深色</option>
-            </select>
-          </label>
+          <div class="case-mode-icons" role="group" aria-label="切换案例明暗">
+            <button
+              type="button"
+              class="case-mode-icon-btn ui-hit-expand"
+              :data-active="(previewMode === 'light' || (previewMode === 'default' && current.theme.mode !== 'dark')) ? 'true' : undefined"
+              :aria-pressed="previewMode === 'light' || (previewMode === 'default' && current.theme.mode !== 'dark')"
+              aria-label="浅色预览"
+              title="浅色预览"
+              @click="previewMode = 'light'"
+            >
+              <Sun :size="14" aria-hidden="true" />
+            </button>
+            <button
+              type="button"
+              class="case-mode-icon-btn ui-hit-expand"
+              :data-active="(previewMode === 'dark' || (previewMode === 'default' && current.theme.mode === 'dark')) ? 'true' : undefined"
+              :aria-pressed="previewMode === 'dark' || (previewMode === 'default' && current.theme.mode === 'dark')"
+              aria-label="深色预览"
+              title="深色预览"
+              @click="previewMode = 'dark'"
+            >
+              <Moon :size="14" aria-hidden="true" />
+            </button>
+          </div>
           <label class="case-control-select">
             <span>密度</span>
             <select v-model="previewDensity" aria-label="切换案例密度">

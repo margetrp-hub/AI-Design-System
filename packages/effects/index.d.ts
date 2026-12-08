@@ -530,3 +530,162 @@ export function describeArcPath(
   startDeg: number,
   endDeg: number,
 ): string;
+
+export interface Point2D {
+  x: number;
+  y: number;
+}
+
+export interface RectBounds {
+  left: number;
+  right: number;
+  top: number;
+  bottom: number;
+}
+
+export function isPointInSafeTriangle(
+  point: Point2D,
+  apex: Point2D,
+  targetRect: RectBounds,
+  padding?: number,
+): boolean;
+
+export interface HoverIntentOptions {
+  openDelay?: number;
+  closeDelay?: number;
+  safePadding?: number;
+  getTargetRect?: () => RectBounds | null | undefined;
+  onOpenChange?: (open: boolean) => void;
+}
+
+export interface HoverIntentController {
+  isOpen(): boolean;
+  onEnterTrigger(): void;
+  onLeaveTrigger(event?: { clientX: number; clientY: number }): void;
+  onEnterContent(): void;
+  onLeaveContent(): void;
+  openNow(): void;
+  closeNow(): void;
+  destroy(): void;
+}
+
+export function createHoverIntent(
+  options?: HoverIntentOptions,
+): HoverIntentController;
+
+export interface GestureDisambiguatorState {
+  phase: "idle" | "pending" | "dragging";
+  axis: "none" | "x" | "y";
+  dx?: number;
+  dy?: number;
+  distance?: number;
+}
+
+export function createGestureDisambiguator(options?: {
+  slopPx?: number;
+  lockRatio?: number;
+  hysteresisPx?: number;
+}): {
+  start(x: number, y: number): GestureDisambiguatorState;
+  move(x: number, y: number): GestureDisambiguatorState;
+  reset(): void;
+  getState(): { phase: "idle" | "pending" | "dragging"; axis: "none" | "x" | "y" };
+};
+
+export interface MagneticDetentResult {
+  value: number;
+  snapped: boolean;
+  detent: number | null;
+}
+
+export function snapToMagneticDetent(
+  value: number,
+  detents: ReadonlyArray<number>,
+  radius?: number,
+  options?: { releaseRadius?: number; activeDetent?: number | null },
+): MagneticDetentResult;
+
+export interface DelayedLoadingController {
+  isVisible(): boolean;
+  setLoading(active: boolean): void;
+  destroy(): void;
+}
+
+export function createDelayedLoading(options?: {
+  delayMs?: number;
+  minDurationMs?: number;
+  now?: () => number;
+  onChange?: (visible: boolean) => void;
+}): DelayedLoadingController;
+
+export interface RovingTabindexController {
+  sync(preferredIndex?: number): number | void;
+  focusIndex(index: number): void;
+  destroy(): void;
+}
+
+export function createRovingTabindex(
+  container: HTMLElement | null | undefined,
+  options?: {
+    itemSelector?: string;
+    orientation?: "horizontal" | "vertical" | "both";
+    loop?: boolean;
+    onFocusChange?: (index: number, element: HTMLElement) => void;
+  },
+): RovingTabindexController;
+
+export interface ScrollRestorationController {
+  save(key: string, target?: Window | HTMLElement | null): void;
+  get(key: string): { x: number; y: number } | null;
+  restore(key: string, target?: Window | HTMLElement | null): boolean;
+  clear(key?: string): void;
+}
+
+export function createScrollRestoration(options?: {
+  storageKey?: string;
+}): ScrollRestorationController;
+
+export function normalizeForgivingInput(
+  raw: string,
+  kind?: "text" | "email" | "phone" | "slug",
+): string;
+
+export interface FieldValidationState {
+  status: "idle" | "editing" | "valid" | "invalid";
+  touched: boolean;
+  error: string | null;
+}
+
+export interface FieldValidationFlow {
+  getState(): FieldValidationState;
+  onInput(value: string): FieldValidationState;
+  onBlur(value: string): FieldValidationState;
+  onSubmit(value: string): FieldValidationState;
+  reset(): FieldValidationState;
+}
+
+export function createFieldValidationFlow(
+  validate: (value: string) => string | null | undefined,
+): FieldValidationFlow;
+
+export function scoreFuzzyMatch(query: string, candidate: string): number;
+
+export function findZeroResultSuggestions<T>(
+  query: string,
+  items: ReadonlyArray<T>,
+  options?: {
+    limit?: number;
+    minScore?: number;
+    getText?: (item: T) => string | ReadonlyArray<string>;
+  },
+): T[];
+
+export function captureFlipSnapshot(
+  elements: Iterable<Element>,
+): Map<Element, DOMRect>;
+
+export function playFlipTransition(
+  elements: Iterable<Element>,
+  snapshot: Map<Element, DOMRect>,
+  options?: { duration?: number; easing?: string },
+): void;

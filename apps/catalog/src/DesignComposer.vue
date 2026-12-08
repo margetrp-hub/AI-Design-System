@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, nextTick, onMounted, ref } from "vue";
+import { Moon, Sun } from "@lucide/vue";
 import {
   UiTheme,
   UiLayout,
@@ -312,14 +313,18 @@ onMounted(() => {
             <div class="composer-seg-group" role="group" aria-label="预览明暗">
               <button
                 type="button"
+                aria-label="浅色模式"
+                title="浅色模式"
                 :aria-pressed="draft.theme.mode === 'light'"
                 @click="draft.theme.mode = 'light'"
-              >浅色</button>
+              ><Sun :size="14" aria-hidden="true" /></button>
               <button
                 type="button"
+                aria-label="深色模式"
+                title="深色模式"
                 :aria-pressed="draft.theme.mode === 'dark'"
                 @click="draft.theme.mode = 'dark'"
-              >深色</button>
+              ><Moon :size="14" aria-hidden="true" /></button>
             </div>
           </div>
           <div class="composer-segmented-row">

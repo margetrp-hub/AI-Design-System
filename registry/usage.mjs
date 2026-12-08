@@ -163,6 +163,11 @@ export const usage = Object.fromEntries(
       "ai composer AI 助手 输入 SSE 对话",
     ],
     [
+      "UiGhostInput",
+      "低打扰行内幽灵文本补全输入框，支持 Tab 全句接纳与右箭头逐词接纳",
+      "ai ghost text autocomplete 幽灵文本 行内补全 自动补全 Tab 接纳 输入",
+    ],
+    [
       "UiAiSuggestion",
       "修改前后对比与建议应用、放弃和重试",
       "ai suggestion AI 建议 diff 修改 审阅",

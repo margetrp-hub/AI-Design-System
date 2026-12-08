@@ -749,6 +749,12 @@ export const components = [
     detail: "支持上下文胶囊、快捷指令建议与流式中断控制的 AI 输入框",
   },
   {
+    name: "UiGhostInput",
+    group: "ai",
+    api: "v-model / completion / suggestions / @accept / @submit",
+    detail: "低打扰行内灰字幽灵补全输入框，支持 Tab 全接纳、右箭头逐词接纳与中文输入法保护",
+  },
+  {
     name: "UiAiSuggestion",
     group: "ai",
     api: "before / after / title / @apply / @dismiss",

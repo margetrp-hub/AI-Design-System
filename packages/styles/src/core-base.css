@@ -8,6 +8,8 @@
 }
 :where(.ui-theme) {
   text-autospace: normal;
+  font-kerning: normal;
+  font-optical-sizing: auto;
 }
 :where(.ui-theme) :where(code, pre, kbd, samp, input, textarea, .ui-code, .ui-tabular-nums) {
   text-autospace: no-autospace;
@@ -22,9 +24,11 @@
 }
 :where(.ui-theme) :where(h1, h2, h3) {
   text-wrap: balance;
+  hanging-punctuation: first last;
 }
-:where(.ui-theme) :where(p) {
+:where(.ui-theme) :where(p, blockquote) {
   text-wrap: pretty;
+  hanging-punctuation: first last;
 }
 .ui-button,
 .ui-tab,
@@ -2847,6 +2851,55 @@ select.ui-input,
 @container ui-adaptive (max-width: 420px) {
   .ui-adaptive-container {
     padding-inline: 12px;
+  }
+}
+
+/* 高阶微手感、热区扩展、滚动吸附与锚定原语 */
+.ui-hit-expand {
+  position: relative;
+}
+.ui-hit-expand::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  min-width: 44px;
+  min-height: 44px;
+  width: 100%;
+  height: 100%;
+  transform: translate(-50%, -50%);
+}
+.ui-icon-optical-play {
+  display: inline-flex;
+  transform: translateX(0.08em);
+}
+.ui-scroll-anchor {
+  overflow-anchor: auto;
+}
+.ui-snap-row {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+}
+.ui-snap-item {
+  scroll-snap-align: start;
+  flex-shrink: 0;
+}
+.ui-input[data-validation="valid"] {
+  border-color: var(--ui-success);
+}
+.ui-input[data-validation="valid"]:focus-visible {
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ui-success) 16%, transparent);
+}
+@supports (color: color-mix(in oklab, white, black)) {
+  .ui-button:hover:not(:disabled) {
+    border-color: color-mix(in oklab, var(--ui-input-border) 74%, var(--ui-border));
+  }
+  .ui-input[data-validation="valid"]:focus-visible {
+    box-shadow: 0 0 0 3px color-mix(in oklab, var(--ui-success) 18%, transparent);
   }
 }
 

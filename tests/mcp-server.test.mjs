@@ -163,7 +163,7 @@ test("MCP server handles NDJSON handshake, 9 tools, 3 resources, 2 prompts, and 
     const doctorRes = await client.request("tools/call", { name: "design_doctor", arguments: {} });
     assert.equal(doctorRes.result.isError, false);
     assert.equal(doctorRes.result.structuredContent.state, "ready");
-    assert.equal(doctorRes.result.structuredContent.components, 477);
+    assert.equal(doctorRes.result.structuredContent.components, 479);
 
     // Tools: design_find
     const findRes = await client.request("tools/call", {
@@ -292,7 +292,7 @@ test("MCP server handles NDJSON handshake, 9 tools, 3 resources, 2 prompts, and 
     // Resources
     const manifestRes = await client.request("resources/read", { uri: "design://manifest" });
     assert.equal(manifestRes.result.contents[0].mimeType, "application/json");
-    assert.ok(JSON.parse(manifestRes.result.contents[0].text).items.length >= 477);
+    assert.ok(JSON.parse(manifestRes.result.contents[0].text).items.length >= 479);
 
     const dtcgRes = await client.request("resources/read", { uri: "design://tokens/dtcg" });
     assert.equal(dtcgRes.result.contents[0].mimeType, "application/json");

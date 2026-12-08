@@ -13,7 +13,6 @@ import { createPortal } from "react-dom";
 import { classes, useUiPortalThemeProps } from "./primitives.js";
 import { focusTriggerTarget } from "./overlays.js";
 import {
-  APPEARANCE_MODE_CARDS,
   APPEARANCE_TAB_ORDER,
   DEFAULT_BUNDLES,
   DEFAULT_DENSITIES,
@@ -410,45 +409,37 @@ export function UiAppearancePicker({
         {activeTab === "theme" ? (
           <>
             <div className="ui-ap-section">
-              <div className="ui-ap-section-head">
+              <div className="ui-ap-mode-row">
                 <span className="ui-ap-section-label">明暗外观</span>
-                <span className="ui-ap-section-meta">{mode === "dark" ? "深色" : "浅色"}</span>
-              </div>
-              <div className="ui-ap-mode-grid">
-                {APPEARANCE_MODE_CARDS.map((item) => {
-                  const active = mode === item.value;
-                  return (
-                    <button
-                      key={item.value}
-                      type="button"
-                      className="ui-ap-card"
-                      data-active={active ? "true" : undefined}
-                      aria-pressed={active}
-                      onClick={() => onModeChange?.(item.value)}
-                    >
-                      {active ? <CheckMark /> : null}
-                      <div className="ui-ap-mini-win" style={{ background: item.bg }}>
-                        <div className="ui-ap-mini-bar">
-                          <span className="ui-ap-mini-dot" style={{ background: "#f87171" }} />
-                          <span className="ui-ap-mini-dot" style={{ background: "#fbbf24" }} />
-                          <span className="ui-ap-mini-dot" style={{ background: "#34d399" }} />
-                          <span className="ui-ap-mini-pill" style={{ background: item.accent }} />
-                        </div>
-                        <div className="ui-ap-mini-cols">
-                          <div className="ui-ap-mini-rail" style={{ background: item.rail }} />
-                          <div className="ui-ap-mini-main" style={{ background: item.surface }}>
-                            <span className="ui-ap-mini-line" style={{ background: item.line }} />
-                            <span className="ui-ap-mini-line-short" style={{ background: item.line }} />
-                          </div>
-                        </div>
-                      </div>
-                      <div className="ui-ap-card-caption">
-                        <span className="ui-ap-card-name">{item.label}</span>
-                        <span className="ui-ap-card-sub">{item.sub}</span>
-                      </div>
-                    </button>
-                  );
-                })}
+                <div className="ui-ap-mode-icons" role="group" aria-label="切换明暗外观">
+                  <button
+                    type="button"
+                    className="ui-ap-mode-icon-btn ui-hit-expand"
+                    data-active={mode === "light" ? "true" : undefined}
+                    aria-pressed={mode === "light"}
+                    aria-label="浅色模式"
+                    title="浅色模式"
+                    onClick={() => onModeChange?.("light")}
+                  >
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                      <circle cx="12" cy="12" r="4" />
+                      <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+                    </svg>
+                  </button>
+                  <button
+                    type="button"
+                    className="ui-ap-mode-icon-btn ui-hit-expand"
+                    data-active={mode === "dark" ? "true" : undefined}
+                    aria-pressed={mode === "dark"}
+                    aria-label="深色模式"
+                    title="深色模式"
+                    onClick={() => onModeChange?.("dark")}
+                  >
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                      <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+                    </svg>
+                  </button>
+                </div>
               </div>
             </div>
 

@@ -85,6 +85,7 @@ export const vueSourceMap: Record<string, string> = {
   "UiFocusCards": "packages/ui/src/shell/UiFocusCards.vue",
   "UiFoldedNote": "packages/ui/src/primitives/UiFoldedNote.vue",
   "UiFormatConverterBar": "packages/ui/src/media/UiFormatConverterBar.vue",
+  "UiGhostInput": "packages/ui/src/ai/UiGhostInput.vue",
   "UiGlowBorder": "packages/ui/src/effects/UiGlowBorder.vue",
   "UiGyroResonator": "packages/ui/src/effects/UiGyroResonator.vue",
   "UiHealthCheckList": "packages/ui/src/ops/UiHealthCheckList.vue",

@@ -26,6 +26,7 @@ const COMPONENT_VIEW_OVERRIDES: Record<string, string> = {
   UiTaskLog: "logs",
   UiTerminal: "assets",
   UiAiComposer: "ai",
+  UiGhostInput: "ai",
   UiAiSuggestion: "ai",
   UiToolActivity: "ai",
   UiLiquidGlassDock: "optical",

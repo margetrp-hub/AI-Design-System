@@ -1,5 +1,34 @@
+<script lang="ts">
+interface ComponentEntry {
+  id: string;
+  name: string;
+  framework: "vue" | "react";
+  layer: string;
+  domain: string;
+  purpose: string;
+  keywords: string[];
+}
+
+let sharedCatalogCache: ComponentEntry[] | null = null;
+let sharedCatalogPromise: Promise<ComponentEntry[]> | null = null;
+
+export function prefetchCatalogIndex(): Promise<ComponentEntry[]> {
+  if (sharedCatalogCache) return Promise.resolve(sharedCatalogCache);
+  if (!sharedCatalogPromise) {
+    sharedCatalogPromise = import("./catalog-index.json")
+      .then((mod) => {
+        sharedCatalogCache = (mod.default ?? mod) as ComponentEntry[];
+        return sharedCatalogCache;
+      })
+      .catch(() => []);
+  }
+  return sharedCatalogPromise;
+}
+</script>
+
 <script setup lang="ts">
 import { computed, nextTick, ref, watch, type Component } from "vue";
+import { findZeroResultSuggestions } from "@ai-design-system/effects";
 import {
   UiBadge,
   UiDialog,
@@ -20,20 +49,10 @@ import {
 import { groups } from "./library";
 import { resolveComponentRoute } from "./examples/component-routes";
 
-interface ComponentEntry {
-  id: string;
-  name: string;
-  framework: "vue" | "react";
-  layer: string;
-  domain: string;
-  purpose: string;
-  keywords: string[];
-}
-
 type CommandItem =
   | {
       key: string;
-      group: "actions" | "pages" | "components";
+      group: "actions" | "pages" | "components" | "rescue";
       title: string;
       subtitle: string;
       badge?: string;
@@ -63,26 +82,13 @@ const query = ref("");
 const activeIndex = ref(0);
 const inputEl = ref<HTMLInputElement | null>(null);
 const listEl = ref<HTMLElement | null>(null);
-const indexItems = ref<ComponentEntry[]>([]);
-const indexLoaded = ref(false);
-let cachedItems: ComponentEntry[] | null = null;
+const indexItems = ref<ComponentEntry[]>(sharedCatalogCache ?? []);
+const indexLoaded = ref(Boolean(sharedCatalogCache));
 
 async function ensureIndexLoaded() {
   if (indexLoaded.value) return;
-  if (cachedItems) {
-    indexItems.value = cachedItems;
-    indexLoaded.value = true;
-    return;
-  }
-  try {
-    const mod = await import("./catalog-index.json");
-    cachedItems = (mod.default ?? mod) as ComponentEntry[];
-    indexItems.value = cachedItems;
-  } catch {
-    indexItems.value = [];
-  } finally {
-    indexLoaded.value = true;
-  }
+  indexItems.value = await prefetchCatalogIndex();
+  indexLoaded.value = true;
 }
 
 const quickActions = computed<CommandItem[]>(() => {
@@ -175,6 +181,54 @@ const componentItems = computed<CommandItem[]>(() => {
   return matches;
 });
 
+const rescueItems = computed<CommandItem[]>(() => {
+  const q = query.value.trim();
+  if (
+    !q ||
+    quickActions.value.length > 0 ||
+    pageItems.value.length > 0 ||
+    componentItems.value.length > 0
+  ) {
+    return [];
+  }
+  const uniqueComponents: ComponentEntry[] = [];
+  const seen = new Set<string>();
+  for (const item of indexItems.value) {
+    if (seen.has(item.name)) continue;
+    seen.add(item.name);
+    uniqueComponents.push(item);
+  }
+  const matchedComps = findZeroResultSuggestions(q, uniqueComponents, {
+    limit: 5,
+    minScore: 0.34,
+    getText: (item) => [item.name, item.purpose, ...item.keywords],
+  }).map<CommandItem>((item) => {
+    const { view } = resolveComponentRoute(item.name, item.domain, item.layer);
+    return {
+      key: `rescue:comp:${item.name}`,
+      group: "rescue",
+      title: item.name,
+      subtitle: item.purpose,
+      badge: "近似推荐",
+      run: () => emit("navigate", { view, component: item.name }),
+    };
+  });
+  if (matchedComps.length) return matchedComps;
+  return findZeroResultSuggestions(q, groups, {
+    limit: 4,
+    minScore: 0.3,
+    getText: (g) => [g.label, g.title, g.id, g.short || ""],
+  }).map<CommandItem>((g) => ({
+    key: `rescue:page:${g.id}`,
+    group: "rescue",
+    title: g.label,
+    subtitle: g.short || g.description,
+    badge: "页面推荐",
+    icon: props.icons[g.id],
+    run: () => emit("navigate", g.id),
+  }));
+});
+
 const sections = computed(() => {
   const list: Array<{ id: string; label: string; items: CommandItem[] }> = [];
   if (quickActions.value.length) {
@@ -188,6 +242,13 @@ const sections = computed(() => {
       id: "components",
       label: "直达组件演示",
       items: componentItems.value,
+    });
+  }
+  if (rescueItems.value.length) {
+    list.push({
+      id: "rescue",
+      label: "未精确命中 · 你可能想找",
+      items: rescueItems.value,
     });
   }
   return list;
@@ -294,18 +355,32 @@ watch(open, (next) => {
         aria-label="命令结果"
       >
         <div v-if="!flatItems.length" class="cmd-palette-empty" role="status">
-          <p>没有匹配的页面、组件或快捷命令。</p>
-          <button
-            v-if="query"
-            type="button"
-            class="cmd-palette-reset-btn"
-            @click="
-              query = '';
-              inputEl?.focus();
-            "
-          >
-            清空关键词
-          </button>
+          <p>没有匹配的页面、组件或快捷命令，试试以下热门入口：</p>
+          <div class="cmd-palette-rescue-chips">
+            <button
+              v-for="tag in ['UiGhostInput', 'UiQrCode', 'UiDataTable', 'UiApprovalCard']"
+              :key="tag"
+              type="button"
+              class="cmd-palette-reset-btn"
+              @click="
+                query = tag;
+                inputEl?.focus();
+              "
+            >
+              {{ tag }}
+            </button>
+            <button
+              v-if="query"
+              type="button"
+              class="cmd-palette-reset-btn"
+              @click="
+                query = '';
+                inputEl?.focus();
+              "
+            >
+              清空关键词
+            </button>
+          </div>
         </div>
         <div
           v-for="section in sections"

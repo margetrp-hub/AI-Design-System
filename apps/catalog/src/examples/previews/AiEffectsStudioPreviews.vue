@@ -8,6 +8,7 @@ export const HANDLED_NAMES = [
   "UiChatMessage",
   "UiCitationList",
   "UiCodeBlock",
+  "UiGhostInput",
   "UiKnowledgeChunkCard",
   "UiMemoryItemCard",
   "UiMessageFeedback",
@@ -71,6 +72,7 @@ import {
   UiCodeBlock,
   UiCommandDock,
   UiDitherCanvas,
+  UiGhostInput,
   UiGlowBorder,
   UiGyroResonator,
   UiInput,
@@ -133,6 +135,8 @@ const queueSelected = ref("q1");
 const agentShellMode = ref<"qa" | "embedded" | "standalone">("qa");
 const agentShellInput = ref("");
 const suggestionStatus = ref<"idle" | "applied" | "dismissed">("idle");
+const ghostPreviewVal = ref("帮我生成");
+const ghostAcceptedCount = ref(0);
 const memoryPinned = ref(false);
 const memoryForgotten = ref(false);
 const feedbackVote = ref<"up" | "down" | null>(null);
@@ -300,6 +304,20 @@ const studioSelectedId = ref("fern");
         </template>
       </UiAgentShell>
     </div>
+  </div>
+
+  <div v-else-if="name === 'UiGhostInput'" class="catalog-preview-stack">
+    <UiGhostInput
+      v-model="ghostPreviewVal"
+      label="AI 幽灵补全指令框"
+      :suggestions="[
+        '帮我生成一份上线前的无障碍检查清单',
+        '帮我总结本季度核心指标环比变化',
+        'review design tokens contrast for dark mode',
+      ]"
+      @accept="ghostAcceptedCount++"
+    />
+    <span class="small muted">已接纳次数：{{ ghostAcceptedCount }}（试着按 Tab 或 →）</span>
   </div>
 
   <div v-else-if="name === 'UiAiSuggestion'" class="catalog-preview-stack">
