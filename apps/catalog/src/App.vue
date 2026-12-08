@@ -26,6 +26,7 @@ import {
   UiDrawer,
   UiTabs,
   UiAppearancePicker,
+  UiToastProvider,
   type AppearanceBundleOption,
   type Skin,
   type Palette,
@@ -65,6 +66,7 @@ import {
   Wand2,
   Aperture,
   ArrowUp,
+  Search,
 } from "@lucide/vue";
 const ComponentExamples = defineAsyncComponent(
   () => import("./ComponentExamples.vue"),
@@ -101,6 +103,7 @@ const StudioExamples = defineAsyncComponent(
 import LanguagePicker from "./LanguagePicker.vue";
 import DemoCard from "./DemoCard.vue";
 import CatalogNavigation from "./CatalogNavigation.vue";
+import GlobalCommandPalette from "./GlobalCommandPalette.vue";
 const InstallGuide = defineAsyncComponent(() => import("./InstallGuide.vue"));
 const AppearanceExamples = defineAsyncComponent(
   () => import("./examples/AppearanceExamples.vue"),
@@ -114,11 +117,21 @@ const initialView = () => {
   const path = location.hash.slice(1).split(/[/?]/)[0];
   return groups.some((g) => g.id === path) ? path : "overview";
 };
+const initialDemoTarget = () => {
+  const qs = location.hash.split("?")[1] || "";
+  return new URLSearchParams(qs).get("demo") || "";
+};
+const isMac =
+  typeof navigator !== "undefined" &&
+  /Mac|iPhone|iPad|iPod/i.test(navigator.platform || navigator.userAgent);
+const globalToast = ref<InstanceType<typeof UiToastProvider> | null>(null);
+const commandOpen = ref(false);
 const navigationOpen = ref(false);
 const apiDrawerOpen = ref(false);
 const fineTuneOpen = ref(false);
 const themesTab = ref<"semantic" | "palettes" | "all">("semantic");
 const showBackToTop = ref(false);
+const readProgress = ref(0);
 const avoidInspectorOverlap = ref(false);
 function focusMain() {
   document.getElementById("main-content")?.focus();
@@ -335,13 +348,88 @@ function handlePickerBundle(bundle: AppearanceBundleOption) {
 function handlePickerPalette(val: string) {
   if (palettes.some((p) => p.value === val)) palette.value = val as Palette;
 }
+interface AppearanceSnapshot {
+  skin: Skin;
+  palette: Palette;
+  mode: Mode;
+  density: Density;
+  fontSize: number;
+  appearance: Partial<Theme>;
+}
+function captureAppearanceSnapshot(): AppearanceSnapshot {
+  return {
+    skin: skin.value,
+    palette: palette.value,
+    mode: mode.value,
+    density: density.value,
+    fontSize: fontSize.value,
+    appearance: { ...appearance.value },
+  };
+}
+function restoreAppearanceSnapshot(snap: AppearanceSnapshot) {
+  skin.value = snap.skin;
+  palette.value = snap.palette;
+  mode.value = snap.mode;
+  density.value = snap.density;
+  fontSize.value = snap.fontSize;
+  appearance.value = { ...snap.appearance };
+}
 function resetWorkshopAppearance() {
+  const prev = captureAppearanceSnapshot();
   skin.value = "console";
   palette.value = "default";
   mode.value = "light";
   density.value = "comfortable";
   fontSize.value = 16;
   appearance.value = { design: "base", font: "geist", headingFont: "geist", glassVariant: "regular" };
+  globalToast.value?.notify({
+    title: "已恢复默认外观",
+    tone: "neutral",
+    action: {
+      label: "撤销",
+      onClick: () => restoreAppearanceSnapshot(prev),
+    },
+  });
+}
+function toggleModeQuick(announce = false) {
+  mode.value = mode.value === "light" ? "dark" : "light";
+  if (announce) {
+    globalToast.value?.notify({
+      title: mode.value === "dark" ? "已切换为深色模式" : "已切换为浅色模式",
+      tone: "neutral",
+      duration: 2200,
+    });
+  }
+}
+async function copyCurrentPageLink() {
+  const url = location.href;
+  try {
+    if (navigator.clipboard?.writeText) {
+      await navigator.clipboard.writeText(url);
+    } else {
+      const ta = document.createElement("textarea");
+      ta.value = url;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+    }
+    globalToast.value?.notify({
+      title: "已复制当前页面链接",
+      description: currentGroup.value?.label,
+      tone: "success",
+      duration: 2400,
+    });
+  } catch {
+    globalToast.value?.notify({
+      title: "复制链接失败",
+      description: "请手动复制浏览器地址栏链接。",
+      tone: "warning",
+    });
+  }
 }
 async function switchViewFast(next: string) {
   if (next === view.value) return;
@@ -354,7 +442,13 @@ async function switchViewFast(next: string) {
   el.focus({ preventScroll: true });
 }
 const readHash = () => {
-  void switchViewFast(initialView());
+  const nextView = initialView();
+  const demo = initialDemoTarget();
+  if (demo) {
+    handleNavigate({ view: nextView, component: demo });
+  } else {
+    void switchViewFast(nextView);
+  }
 };
 let pendingScrollFocus: string | null = null;
 let focusFlashTimer = 0;
@@ -407,6 +501,12 @@ function handleNavigate(target: string | { view: string; component?: string }) {
   focusedDemoTarget.value = target.component
     ? { component: target.component, seq: ++focusSeq }
     : null;
+  if (target.component) {
+    const nextHash = `#${target.view}?demo=${encodeURIComponent(target.component)}`;
+    if (location.hash !== nextHash) {
+      history.replaceState(history.state, "", nextHash);
+    }
+  }
   if (target.view === view.value) {
     if (target.component) focusComponentCard(target.component);
     pendingScrollFocus = null;
@@ -420,9 +520,34 @@ function navigateView(next: string) {
   focusedDemoTarget.value = null;
   void switchViewFast(next);
 }
-onMounted(() => window.addEventListener("hashchange", readHash));
-onUnmounted(() => window.removeEventListener("hashchange", readHash));
+function handleGlobalShortcuts(event: KeyboardEvent) {
+  if (event.isComposing) return;
+  const key = event.key.toLowerCase();
+  if ((event.metaKey || event.ctrlKey) && !event.altKey && key === "k") {
+    event.preventDefault();
+    commandOpen.value = !commandOpen.value;
+    return;
+  }
+  if (event.altKey && !event.ctrlKey && !event.metaKey && key === "d") {
+    const t = event.target as HTMLElement | null;
+    const tag = t?.tagName;
+    if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || t?.isContentEditable) {
+      return;
+    }
+    event.preventDefault();
+    toggleModeQuick(true);
+  }
+}
+onMounted(() => {
+  window.addEventListener("hashchange", readHash);
+  window.addEventListener("keydown", handleGlobalShortcuts);
+});
+onUnmounted(() => {
+  window.removeEventListener("hashchange", readHash);
+  window.removeEventListener("keydown", handleGlobalShortcuts);
+});
 function applyAppearance(next: Theme) {
+  const prev = captureAppearanceSnapshot();
   skin.value = next.skin;
   palette.value = next.palette ?? "default";
   mode.value = next.mode;
@@ -437,6 +562,14 @@ function applyAppearance(next: Theme) {
     ...visual
   } = next;
   appearance.value = visual;
+  globalToast.value?.notify({
+    title: "已将搭配应用到全部组件",
+    tone: "success",
+    action: {
+      label: "撤销",
+      onClick: () => restoreAppearanceSnapshot(prev),
+    },
+  });
 }
 const icons = {
   cases: Layers,
@@ -474,6 +607,16 @@ const groupColors: Record<string, string> = {
   optical: "blue",
 };
 const currentGroup = computed(() => groups.find((g) => g.id === view.value)!);
+provide("activeCatalogView", view);
+watch(
+  currentGroup,
+  (group) => {
+    if (group && view.value !== "cases") {
+      document.title = `${group.label} · OHLao Craft UI`;
+    }
+  },
+  { immediate: true },
+);
 const currentComponents = computed(() =>
   components.filter((c) => c.group === view.value),
 );
@@ -508,6 +651,11 @@ function handleBackToTopScroll() {
   scrollRaf = window.requestAnimationFrame(() => {
     scrollRaf = 0;
     showBackToTop.value = window.scrollY > 560;
+    const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+    readProgress.value =
+      maxScroll > 240 && window.scrollY > 40
+        ? Math.min(1, Math.max(0, window.scrollY / maxScroll))
+        : 0;
     updateBackToTopOverlap();
   });
 }
@@ -543,6 +691,11 @@ onMounted(() => {
         override: {},
       }).theme;
   } catch {}
+  const initialDemo = initialDemoTarget();
+  if (initialDemo) {
+    focusedDemoTarget.value = { component: initialDemo, seq: ++focusSeq };
+    focusComponentCard(initialDemo);
+  }
 });
 onUnmounted(() => {
   stopAutoHideScrollbars?.();
@@ -611,9 +764,10 @@ watch(view, () => {
     :data-ui-force-glass="forceGlassPreview ? 'true' : undefined"
     class="studio-shell"
   >
-    <a href="#main-content" class="catalog-skip" @click.prevent="focusMain"
-      >跳至内容</a
-    >
+    <UiToastProvider ref="globalToast">
+      <a href="#main-content" class="catalog-skip" @click.prevent="focusMain"
+        >跳至内容</a
+      >
     <aside class="studio-sidebar">
       <a class="studio-brand" href="#" @click.prevent="view = 'overview'"
         ><span class="brand-mark">OC</span
@@ -660,6 +814,16 @@ watch(view, () => {
           ]"
         />
         <div class="ui-actions">
+          <button
+            type="button"
+            class="topbar-cmd-trigger"
+            aria-label="打开全局命令面板"
+            @click="commandOpen = true"
+          >
+            <Search :size="13" aria-hidden="true" />
+            <span>快速跳转…</span>
+            <kbd class="topbar-kbd">{{ isMac ? "⌘K" : "Ctrl K" }}</kbd>
+          </button>
           <span class="topbar-version">UI · v{{ release.version }}</span
           ><UiAppearancePicker
             v-model:open="topbarPickerOpen"
@@ -680,17 +844,23 @@ watch(view, () => {
             @update:density="density = $event"
             @select-bundle="handlePickerBundle"
             @reset="resetWorkshopAppearance"
-          /><UiTooltip text="独立切换深浅色"
+          /><UiTooltip text="独立切换深浅色 (Alt+D)"
             ><UiButton
               variant="ghost"
               :aria-label="mode === 'light' ? '切换深色' : '切换浅色'"
-              @click="mode = mode === 'light' ? 'dark' : 'light'"
+              @click="toggleModeQuick(false)"
               ><Moon v-if="mode === 'light'" /><Sun
                 v-else /></UiButton></UiTooltip
           ><UiButton @click="view = 'install'"
             >接入项目 <ArrowUpRight
           /></UiButton>
         </div>
+        <span
+          class="topbar-progress"
+          :data-visible="readProgress > 0 ? 'true' : undefined"
+          :style="{ transform: `scaleX(${readProgress})` }"
+          aria-hidden="true"
+        />
       </header>
       <main id="main-content" tabindex="-1">
         <div v-if="view !== 'cases'" class="page-heading">
@@ -932,11 +1102,12 @@ watch(view, () => {
           />
         </UiTheme>
         <div v-if="view === 'overview'" class="category-grid">
-          <button
+          <a
             v-for="group in groups.filter((g) => g.count)"
             :key="group.id"
+            :href="'#' + group.id"
             class="category-card"
-            @click="view = group.id"
+            @click.exact.prevent="navigateView(group.id)"
           >
             <span class="ui-color-icon" aria-hidden="true"
               ><component :is="icons[group.id as keyof typeof icons]"
@@ -946,7 +1117,7 @@ watch(view, () => {
               <p>{{ group.short }}</p>
             </div>
             <span>{{ group.count }} <ArrowUpRight :size="14" /></span>
-          </button>
+          </a>
         </div>
         <UiDrawer
           v-model:open="apiDrawerOpen"
@@ -989,5 +1160,18 @@ watch(view, () => {
         </footer>
       </main>
     </div>
+    <GlobalCommandPalette
+      v-model:open="commandOpen"
+      :active-view="view"
+      :mode="mode"
+      :visual-language="visualLanguage"
+      :icons="icons"
+      @navigate="handleNavigate"
+      @toggle-mode="toggleModeQuick(true)"
+      @select-design="visualLanguage = $event"
+      @reset-appearance="resetWorkshopAppearance"
+      @copy-current-url="copyCurrentPageLink"
+    />
+    </UiToastProvider>
   </UiTheme>
 </template>

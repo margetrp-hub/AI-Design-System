@@ -1,8 +1,9 @@
 <script setup lang="ts">
-import { inject, ref, type Ref } from "vue";
-import { UiButton, UiCopyButton, type DesignStyle } from "@ai-design-system/ui";
+import { inject, onBeforeUnmount, ref, type Ref } from "vue";
+import { UiButton, UiCopyButton, useToast, type DesignStyle } from "@ai-design-system/ui";
+import { Check, Link2 } from "@lucide/vue";
 
-defineProps<{
+const props = defineProps<{
   title: string;
   names: string;
   code: string;
@@ -10,8 +11,50 @@ defineProps<{
 }>();
 
 const source = ref(false);
+const linkCopied = ref(false);
+let linkTimer: ReturnType<typeof setTimeout> | undefined;
+const toast = useToast();
+const activeView = inject<Ref<string> | undefined>("activeCatalogView", undefined);
 const activeDesign = inject<Ref<DesignStyle> | undefined>("activeVisualLanguage", undefined);
 const applyDesign = inject<((design: DesignStyle) => void) | undefined>("applyVisualLanguage", undefined);
+
+onBeforeUnmount(() => clearTimeout(linkTimer));
+
+async function copyCardLink() {
+  const firstComp = props.names.split(/[·,\s]+/).find(Boolean);
+  const currentView = activeView?.value || location.hash.slice(1).split(/[/?]/)[0] || "forms";
+  const hash = firstComp ? `#${currentView}?demo=${encodeURIComponent(firstComp)}` : `#${currentView}`;
+  const url = `${location.origin}${location.pathname}${hash}`;
+  history.replaceState(history.state, "", hash);
+  try {
+    if (navigator.clipboard?.writeText) {
+      await navigator.clipboard.writeText(url);
+    } else {
+      const ta = document.createElement("textarea");
+      ta.value = url;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+    }
+    linkCopied.value = true;
+    clearTimeout(linkTimer);
+    linkTimer = setTimeout(() => {
+      linkCopied.value = false;
+    }, 1600);
+    toast.notify({
+      title: "已复制直达链接",
+      description: firstComp || props.title,
+      tone: "success",
+      duration: 2200,
+    });
+  } catch {
+    toast.notify({ title: "链接复制失败", tone: "warning" });
+  }
+}
 
 const DESIGN_SHORT_LABELS: Record<DesignStyle, string> = {
   base: "静序",
@@ -52,6 +95,17 @@ const DESIGN_SHORT_LABELS: Record<DesignStyle, string> = {
             {{ DESIGN_SHORT_LABELS[design] || design }}
           </button>
         </div>
+        <UiButton
+          size="sm"
+          variant="ghost"
+          class="demo-link-btn"
+          :aria-label="'复制直达链接：' + title"
+          :title="linkCopied ? '已复制直达链接' : '复制此卡片直达链接'"
+          @click="copyCardLink"
+        >
+          <Check v-if="linkCopied" :size="14" />
+          <Link2 v-else :size="14" />
+        </UiButton>
         <UiButton
           size="sm"
           variant="ghost"

@@ -15,11 +15,17 @@ import { createPortal } from "react-dom";
 import type { CategoryColor } from "@ai-design-system/tokens";
 import { classes, UiButton, useUiPortalThemeProps } from "./primitives.js";
 
+export interface ToastAction {
+  label: string;
+  onClick: () => void;
+}
+
 export interface ToastOptions {
   title: string;
   description?: string;
   tone?: "neutral" | "info" | "success" | "warning" | "danger";
   duration?: number;
+  action?: ToastAction;
 }
 
 export interface ToastApi {
@@ -116,20 +122,34 @@ export function UiToastProvider({
                   data-state="open"
                   role={item.tone === "danger" ? "alert" : "status"}
                 >
-                  <div>
+                  <div className="ui-toast-body">
                     <div className="ui-toast-title">{item.title}</div>
                     {item.description ? (
                       <div className="ui-toast-description">{item.description}</div>
                     ) : null}
                   </div>
-                  <button
-                    type="button"
-                    className="ui-toast-close"
-                    aria-label="关闭通知"
-                    onClick={() => dismiss(item.id)}
-                  >
-                    ×
-                  </button>
+                  <div className="ui-toast-controls">
+                    {item.action ? (
+                      <button
+                        type="button"
+                        className="ui-toast-action"
+                        onClick={() => {
+                          item.action?.onClick();
+                          dismiss(item.id);
+                        }}
+                      >
+                        {item.action.label}
+                      </button>
+                    ) : null}
+                    <button
+                      type="button"
+                      className="ui-toast-close"
+                      aria-label="关闭通知"
+                      onClick={() => dismiss(item.id)}
+                    >
+                      ×
+                    </button>
+                  </div>
                 </li>
               ))}
             </ol>
@@ -242,7 +262,22 @@ export function UiCopyButton({
     clearTimeout(timerRef.current);
     setState("copying");
     try {
-      await navigator.clipboard.writeText(text);
+      if (typeof navigator !== "undefined" && navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(text);
+      } else if (typeof document !== "undefined" && typeof document.execCommand === "function") {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        const ok = document.execCommand("copy");
+        document.body.removeChild(ta);
+        if (!ok) throw new Error("Fallback copy command failed");
+      } else {
+        throw new Error("Clipboard unavailable");
+      }
       if (!mountedRef.current || rev !== revRef.current) return;
       setState("copied");
       onCopied?.();
@@ -258,8 +293,31 @@ export function UiCopyButton({
   }
 
   return (
-    <span className={classes("ui-copy", className)}>
+    <span className={classes("ui-copy", className)} data-state={state}>
       <UiButton loading={state === "copying"} onClick={copy}>
+        {state !== "copying" ? (
+          <svg
+            className="ui-copy-icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+          >
+            {state === "copied" ? (
+              <polyline points="20 6 9 17 4 12" />
+            ) : state === "error" ? (
+              <path d="M21 12a9 9 0 1 1-2.64-6.36M21 3v6h-6" />
+            ) : (
+              <>
+                <rect x="9" y="9" width="13" height="13" rx="2" />
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+              </>
+            )}
+          </svg>
+        ) : null}
         {state === "copied" ? "已复制" : state === "error" ? "重试复制" : label}
       </UiButton>
       <span className="ui-sr-only" role="status">

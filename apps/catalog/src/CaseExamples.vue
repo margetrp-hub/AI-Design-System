@@ -88,6 +88,17 @@ const current = computed(() =>
 const filtered = computed(
   () => filter.value !== "全部" || designFilter.value !== "全部" || !!query.value.trim(),
 );
+watch(
+  [selected, current],
+  ([sel, cur]) => {
+    if (sel && cur) {
+      document.title = `${cur.name} · 案例 · OHLao Craft UI`;
+    } else {
+      document.title = "案例库 · OHLao Craft UI";
+    }
+  },
+  { immediate: true },
+);
 
 function caseHref(id = "") {
   const params = new URLSearchParams();
@@ -383,7 +394,21 @@ onUnmounted(() => window.removeEventListener("hashchange", readRoute));
           type="search"
           placeholder="搜索场景、风格或组件"
           aria-label="搜索案例"
-      /></label>
+          autocorrect="off"
+          autocapitalize="none"
+          spellcheck="false"
+          enterkeyhint="search"
+          @keydown.escape="query && (query = '')"
+        /><button
+          v-if="query"
+          type="button"
+          class="search-clear-btn"
+          aria-label="清空案例搜索"
+          @click.stop.prevent="query = ''"
+        >
+          <X :size="13" />
+        </button></label
+      >
       <div class="case-categories" role="group" aria-label="案例类型">
         <button
           v-for="category in categories"

@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { defineAsyncComponent, ref, watch } from "vue";
 import {
-  UiToastProvider,
   UiDialog,
   UiInput,
   UiPopover,
@@ -91,7 +90,7 @@ const AdditionalExamples = defineAsyncComponent(
 </script>
 
 <template>
-  <UiToastProvider>
+  <div class="component-examples-root">
     <OverviewExamples
       v-if="view === 'overview'"
       @navigate="emit('navigate', $event)"
@@ -173,5 +172,5 @@ const AdditionalExamples = defineAsyncComponent(
       :view="view"
       :tab="view === 'forms' ? formsTab : view === 'data' ? dataTab : undefined"
     />
-  </UiToastProvider>
+  </div>
 </template>

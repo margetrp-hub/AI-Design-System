@@ -1,9 +1,14 @@
 import { inject, type InjectionKey } from "vue";
+export interface ToastAction {
+  label: string;
+  onClick: () => void;
+}
 export interface ToastOptions {
   title: string;
   description?: string;
   tone?: "neutral" | "info" | "success" | "warning" | "danger";
   duration?: number;
+  action?: ToastAction;
 }
 export interface ToastApi {
   notify: (options: ToastOptions) => string;

@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { computed, defineAsyncComponent, onMounted, onUnmounted, ref, watch } from "vue";
+import { computed, defineAsyncComponent, nextTick, onMounted, onUnmounted, ref, watch } from "vue";
+import { X } from "@lucide/vue";
 import {
   UiPanel,
   UiBadge,
@@ -254,6 +255,37 @@ function resetFilters() {
   domainFilter.value = "all";
   showAll.value = false;
 }
+function clearSearchQuery() {
+  query.value = "";
+  quickSearch.value = "";
+  void nextTick(() => searchFieldRef.value?.querySelector<HTMLInputElement>("input")?.focus());
+}
+function onSearchInputKeyDown(event: KeyboardEvent) {
+  if (event.isComposing) return;
+  if (event.key === "Escape" && (query.value || quickSearch.value)) {
+    event.preventDefault();
+    query.value = "";
+    quickSearch.value = "";
+    return;
+  }
+  const list = visibleItems.value;
+  if (!list.length) return;
+  if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+    event.preventDefault();
+    const cur = list.findIndex((i) => i.id === selectedId.value);
+    const delta = event.key === "ArrowDown" ? 1 : -1;
+    const next = cur < 0 ? 0 : (cur + delta + list.length) % list.length;
+    selectedId.value = list[next].id;
+    void nextTick(() => {
+      document
+        .querySelector<HTMLElement>('.catalog-result-card[data-active="true"]')
+        ?.scrollIntoView({ block: "nearest" });
+    });
+  } else if (event.key === "Enter" && selectedItem.value) {
+    event.preventDefault();
+    openComponentDemo(selectedItem.value);
+  }
+}
 </script>
 
 <template>
@@ -277,13 +309,28 @@ function resetFilters() {
     </template>
 
     <div class="catalog-search-shell">
-      <div class="catalog-search-controls">
-        <div ref="searchFieldRef" style="min-width: 0">
+      <search aria-label="组件索引检索" class="catalog-search-controls">
+        <div ref="searchFieldRef" class="catalog-search-input-wrap" style="min-width: 0">
           <UiInput
             v-model="query"
+            type="search"
             label="按组件名、场景或关键词搜索"
             placeholder="按 / 聚焦搜索：UiAppearancePicker、毛玻璃、kanban..."
+            autocorrect="off"
+            autocapitalize="none"
+            spellcheck="false"
+            enterkeyhint="search"
+            @keydown="onSearchInputKeyDown"
           />
+          <button
+            v-if="query"
+            type="button"
+            class="search-clear-btn"
+            aria-label="清空组件搜索"
+            @click="clearSearchQuery"
+          >
+            <X :size="13" />
+          </button>
         </div>
         <UiSelect
           v-model="layerFilter"
@@ -301,7 +348,7 @@ function resetFilters() {
           label="业务域"
           :options="availableDomains"
         />
-      </div>
+      </search>
 
       <div class="catalog-search-bar-row">
         <UiTabs
@@ -354,6 +401,7 @@ function resetFilters() {
               真机预览 {{ exactPreviewCount }} / {{ catalogCounts.vue }} ({{ previewCoveragePercent }}%)
             </UiBadge>
             <UiBadge v-else tone="info">真机预览 247 组件装载中…</UiBadge>
+            <span v-if="filtered.length" class="catalog-kbd-tip">↑↓ 切换预览 · ↵ 跳转演示</span>
           </div>
           <UiButton
             v-if="

@@ -52,7 +52,7 @@ defineExpose(api);
               if (!open) api.dismiss(item.id);
             }
           "
-          ><div>
+          ><div className="ui-toast-body">
             <ToastTitle class="ui-toast-title">{{ item.title }}</ToastTitle
             ><ToastDescription
               v-if="item.description"
@@ -60,9 +60,22 @@ defineExpose(api);
               >{{ item.description }}</ToastDescription
             >
           </div>
-          <ToastClose class="ui-toast-close" aria-label="关闭通知"
-            >×</ToastClose
-          ></ToastRoot
+          <div class="ui-toast-controls">
+            <button
+              v-if="item.action"
+              type="button"
+              class="ui-toast-action"
+              @click="
+                item.action.onClick();
+                api.dismiss(item.id);
+              "
+            >
+              {{ item.action.label }}
+            </button>
+            <ToastClose class="ui-toast-close" aria-label="关闭通知"
+              >×</ToastClose
+            >
+          </div></ToastRoot
         ><ToastViewport
           class="ui-toast-viewport"
           :label="label + ' ({hotkey})'"

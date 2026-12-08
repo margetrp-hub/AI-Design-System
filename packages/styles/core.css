@@ -27,6 +27,20 @@
 :where(.ui-theme) :where(p) {
   text-wrap: pretty;
 }
+.ui-button,
+.ui-tab,
+.ui-switch,
+.ui-checkbox,
+.ui-radio,
+.ui-menu-item {
+  touch-action: manipulation;
+}
+.ui-dialog,
+.ui-drawer-panel,
+.ui-popover,
+.ui-menu {
+  overscroll-behavior: contain;
+}
 .ui-button {
   position: relative;
   display: inline-flex;
@@ -520,6 +534,7 @@ select.ui-input,
 }
 .ui-table td {
   background: var(--ui-surface);
+  transition: background-color var(--ui-fast) var(--ui-ease-out, var(--ui-ease));
 }
 .ui-table :where(th, td)[data-pinned="left"] {
   position: sticky;
@@ -547,7 +562,7 @@ select.ui-input,
   border-bottom: 0;
 }
 .ui-table tbody tr:hover td {
-  background: var(--ui-soft);
+  background: color-mix(in srgb, var(--ui-soft) 55%, transparent);
 }
 .ui-table .ui-number {
   text-align: right;
@@ -1234,6 +1249,19 @@ select.ui-input,
   display: inline-flex;
   position: relative;
 }
+.ui-copy-icon {
+  width: 14px;
+  height: 14px;
+  flex: none;
+}
+.ui-copy[data-state="copied"] .ui-button {
+  border-color: color-mix(in srgb, var(--ui-success) 48%, var(--ui-border));
+  color: var(--ui-success);
+}
+.ui-copy[data-state="error"] .ui-button {
+  border-color: color-mix(in srgb, var(--ui-danger) 48%, var(--ui-border));
+  color: var(--ui-danger);
+}
 .ui-toast-viewport {
   position: fixed;
   z-index: calc(var(--ui-overlay-z) + 20);
@@ -1272,6 +1300,10 @@ select.ui-input,
 .ui-toast[data-tone="danger"] {
   border-left: 3px solid var(--ui-danger);
 }
+.ui-toast-body {
+  min-width: 0;
+  flex: 1;
+}
 .ui-toast-title {
   font-weight: 600;
 }
@@ -1279,6 +1311,26 @@ select.ui-input,
   color: var(--ui-muted);
   font-size: 0.9em;
   margin-top: 3px;
+}
+.ui-toast-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+}
+.ui-toast-action {
+  border: 1px solid var(--ui-border);
+  background: var(--ui-soft);
+  color: var(--ui-text);
+  border-radius: var(--ui-radius);
+  padding: 4px 10px;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color var(--ui-fast) var(--ui-ease-out, var(--ui-ease));
+}
+.ui-toast-action:hover {
+  background: var(--ui-surface);
 }
 .ui-toast-close {
   background: none;

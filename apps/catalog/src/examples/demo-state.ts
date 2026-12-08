@@ -1,4 +1,4 @@
-import { ref } from "vue";
+import { ref, watch } from "vue";
 import type { RowId } from "@ai-design-system/ui";
 
 export const demoName = ref("同源工作空间");
@@ -11,6 +11,11 @@ export const demoProgress = ref(64);
 export const demoFieldError = ref("");
 export const demoSavedMessage = ref("");
 export const demoFailNext = ref(false);
+watch(demoName, (val) => {
+  if (demoFieldError.value && val.trim()) {
+    demoFieldError.value = "";
+  }
+});
 
 export const demoDialogOpen = ref(false);
 export const demoDraft = ref("新的工作空间");
@@ -43,6 +48,13 @@ export function saveDemoSettings() {
   demoSavedMessage.value = "";
   if (!demoName.value.trim()) {
     demoFieldError.value = "请输入工作空间名称";
+    if (typeof window !== "undefined") {
+      window.requestAnimationFrame(() => {
+        document
+          .querySelector<HTMLElement>('.ui-input[aria-invalid="true"]')
+          ?.focus();
+      });
+    }
     return;
   }
   if (demoFailNext.value) {
