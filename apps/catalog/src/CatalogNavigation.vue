@@ -81,7 +81,6 @@ function toggle(label: string) {
           >
             <component
               :is="icons[group.id]"
-              :data-ui-color="colors[group.id]"
               aria-hidden="true"
             /><span>{{ group.label }}</span>
           </a>

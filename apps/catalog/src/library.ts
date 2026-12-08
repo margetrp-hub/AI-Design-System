@@ -53,7 +53,7 @@ export const groups = [
     label: "案例",
     title: "案例",
     description:
-      "覆盖全 10 套视觉语言的整页样板、双维筛选与实时外观对比，附源码、AI 提示词与设计契约导出。",
+      "按场景和视觉语言浏览 12 套整页样板，支持源码与设计契约导出。",
     short: "12 套样板（覆盖全 10 套风格）",
     count: 12,
   },
@@ -80,7 +80,7 @@ export const groups = [
     label: "三态 Agent 工作台",
     title: "三态 Agent 工作台",
     description:
-      "覆盖 standalone 独立工作台、embedded 侧栏与 qa 问答的三态外壳及多 Agent 监控编排套件。",
+      "覆盖独立工作台、内嵌侧栏与轻量问答三态及审批、队列编排套件。",
     short: "三态外壳、计划审批与队列评测",
     count: 14,
   },
@@ -98,7 +98,7 @@ export const groups = [
     label: "光学玻璃与 WebGL2",
     title: "光学玻璃与 WebGL2",
     description:
-      "单次 HiDPI 纹理上传与零分配 WebGL2 凸透镜色散、扫光命令栏、磁吸游标与 3D 陀螺仪。",
+      "实时调节液态玻璃凸透镜折射、色散、扫光命令栏与 3D 陀螺仪。",
     short: "液态玻璃 Dock、扫光命令与陀螺仪",
     count: 6,
   },
@@ -156,7 +156,8 @@ export const groups = [
     id: "workbench",
     label: "业务工作台套件",
     title: "业务工作台套件",
-    description: "统计指标、筛选栏、环境变量、批量操作、前后视觉对比、任务清单、MaaS 网关与双向滚动条。",
+    description:
+      "统计指标、筛选条、环境变量、图表与批量操作等工作台标准组件。",
     short: "指标、清单、视觉对比与工作台",
     count: 12,
   },

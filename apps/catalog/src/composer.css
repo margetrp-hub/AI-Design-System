@@ -53,15 +53,86 @@
 .composer-controls {
   display: grid;
   gap: 14px;
-  padding: 18px;
+  padding: 16px;
   background: var(--ui-surface);
-  border: 1px solid var(--ui-border);
+  border: 1px solid color-mix(in srgb, var(--ui-border) 80%, transparent);
   border-radius: 12px;
 }
 .composer-control-heading {
   display: flex;
   justify-content: space-between;
   align-items: center;
+}
+.composer-control-group {
+  display: grid;
+  gap: 10px;
+  padding-top: 12px;
+  border-top: 1px solid color-mix(in srgb, var(--ui-border) 65%, transparent);
+}
+.composer-group-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--ui-muted);
+}
+.composer-swatch-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.composer-swatch-btn {
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1.5px solid color-mix(in srgb, var(--ui-border) 90%, transparent);
+  background: var(--ui-text);
+  cursor: pointer;
+  transition: transform var(--ui-fast) var(--ui-ease), box-shadow var(--ui-fast) var(--ui-ease);
+}
+.composer-swatch-btn[data-palette-dot="default"] { background: #242529; }
+.composer-swatch-btn[data-palette-dot="cobalt"] { background: #355ae8; }
+.composer-swatch-btn[data-palette-dot="jade"] { background: #266b51; }
+.composer-swatch-btn[data-palette-dot="vermilion"] { background: #b83b28; }
+.composer-swatch-btn[data-palette-dot="black-gold"] { background: #9c7932; }
+.composer-swatch-btn[aria-pressed="true"] {
+  transform: scale(1.12);
+  box-shadow: 0 0 0 2px var(--ui-surface), 0 0 0 4px var(--ui-accent);
+}
+.composer-segmented-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.composer-seg-label {
+  font-size: 12px;
+  color: var(--ui-muted);
+  white-space: nowrap;
+}
+.composer-seg-group {
+  display: inline-flex;
+  padding: 2px;
+  gap: 2px;
+  border-radius: 7px;
+  border: 1px solid color-mix(in srgb, var(--ui-border) 75%, transparent);
+  background: var(--ui-soft);
+}
+.composer-seg-group button {
+  padding: 3px 8px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--ui-muted);
+  font-size: 11.5px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.composer-seg-group button[aria-pressed="true"] {
+  background: var(--ui-surface);
+  color: var(--ui-text);
+  font-weight: 600;
+  box-shadow: 0 1px 2px color-mix(in srgb, var(--ui-text) 8%, transparent);
 }
 .composer-pair {
   display: grid;
@@ -81,11 +152,11 @@
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 6px 12px;
-  padding: 7px 12px;
+  padding: 0 2px 10px;
   margin-bottom: 10px;
-  border: 1px solid var(--ui-border);
-  border-radius: min(var(--ui-radius, 8px), 10px);
-  background: var(--ui-surface);
+  border: 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--ui-border) 65%, transparent);
+  background: transparent;
 }
 .composer-scenario-meta {
   display: flex;
@@ -109,9 +180,13 @@
   flex: none;
 }
 .composer-preview {
-  padding: 12px;
-  background: var(--ui-canvas);
-  border-radius: var(--ui-panel-radius);
+  padding: 18px;
+  background-color: var(--ui-soft);
+  background-image: radial-gradient(color-mix(in srgb, var(--ui-text) 10%, transparent) 1px, transparent 1px);
+  background-size: 16px 16px;
+  border: 1px solid color-mix(in srgb, var(--ui-border) 80%, transparent);
+  border-radius: calc(var(--ui-panel-radius) + 4px);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--ui-surface) 60%, transparent);
   min-width: 0;
 }
 .sample-wordmark {
@@ -152,11 +227,16 @@
   font-weight: 600;
 }
 .sample-nav-dot {
-  width: 8px;
-  height: 8px;
-  background: var(--ui-category-solid);
+  width: 6px;
+  height: 6px;
+  background: var(--ui-muted);
+  opacity: 0.55;
   border-radius: 50%;
   flex: none;
+}
+.sample-navigation button[aria-current] .sample-nav-dot {
+  background: var(--ui-accent);
+  opacity: 1;
 }
 .sample-content {
   display: grid;

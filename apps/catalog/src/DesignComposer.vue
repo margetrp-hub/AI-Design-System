@@ -41,11 +41,18 @@ const draft = ref<DesignRecipe>(fresh()),
   failureKind = ref(""),
   importText = ref(""),
   focused = ref(false);
-const project = ref("春日设计工作室"),
-  notes = ref("让每个参考都成为可以选择的细节。"),
+const project = ref("设计系统 v2.0 改版"),
+  notes = ref("整理组件规范、排版阶梯与多端主题令牌。"),
   reminder = ref(true),
   dialog = ref(false),
   selectedRecord = ref("品牌更新");
+const quickPalettes = [
+  { id: "default", label: "默认中性" },
+  { id: "cobalt", label: "钴蓝" },
+  { id: "jade", label: "青绿" },
+  { id: "vermilion", label: "朱印" },
+  { id: "black-gold", label: "黑金" },
+] as const;
 const conversations = ref<
     Record<string, { draft: string; messages: string[] }>
   >(
@@ -239,104 +246,147 @@ onMounted(() => {
     <div class="composer-grid" :data-focused="focused || undefined">
       <div v-show="!focused" class="composer-controls">
         <div class="composer-control-heading">
-          <strong>自由搭配</strong
-          ><UiButton size="sm" variant="ghost" @click="reset">重置</UiButton>
+          <strong>搭配配置</strong>
+          <UiButton size="sm" variant="ghost" @click="reset">重置</UiButton>
         </div>
-        <UiSelect
-          v-model="draft.layout"
-          label="页面骨架"
-          :options="options('layout')"
-        />
-        <UiSelect
-          v-model="draft.theme.palette"
-          label="配色方案"
-          :options="palettes"
-        />
-        <div class="composer-pair">
+        <div class="composer-control-group">
+          <span class="composer-group-label">架构与表面</span>
           <UiSelect
-            v-model="draft.theme.material"
-            label="表面材质"
-            :options="options('material')"
-          /><UiSelect
-            v-model="draft.theme.decoration"
-            label="封面装饰"
-            :options="options('decoration')"
+            v-model="draft.layout"
+            label="页面骨架"
+            :options="options('layout')"
+          />
+          <div class="composer-pair">
+            <UiSelect
+              v-model="draft.theme.material"
+              label="表面材质"
+              :options="options('material')"
+            /><UiSelect
+              v-model="draft.theme.decoration"
+              label="封面装饰"
+              :options="options('decoration')"
+            />
+          </div>
+          <div
+            v-if="
+              draft.theme.material === 'liquid' ||
+              draft.theme.material === 'glass'
+            "
+            class="composer-glass-control"
+          >
+            <UiSelect
+              v-model="draft.theme.glassVariant"
+              label="玻璃质感"
+              :options="options('glassVariant')"
+            /><UiSlider
+              v-model="transparency"
+              label="玻璃透明度"
+              :min="0"
+              :max="100"
+              unit="%"
+            /><span class="composer-note">0 不透明 / 100 全透明底</span>
+          </div>
+        </div>
+        <div class="composer-control-group">
+          <span class="composer-group-label">色彩与模式</span>
+          <div class="composer-swatch-row" role="group" aria-label="快捷配色">
+            <button
+              v-for="sw in quickPalettes"
+              :key="sw.id"
+              type="button"
+              class="composer-swatch-btn"
+              :data-palette-dot="sw.id"
+              :aria-label="sw.label"
+              :title="sw.label"
+              :aria-pressed="draft.theme.palette === sw.id"
+              @click="draft.theme.palette = sw.id"
+            />
+          </div>
+          <UiSelect
+            v-model="draft.theme.palette"
+            label="全部配色"
+            :options="palettes"
+          />
+          <div class="composer-segmented-row">
+            <span class="composer-seg-label">明暗</span>
+            <div class="composer-seg-group" role="group" aria-label="预览明暗">
+              <button
+                type="button"
+                :aria-pressed="draft.theme.mode === 'light'"
+                @click="draft.theme.mode = 'light'"
+              >浅色</button>
+              <button
+                type="button"
+                :aria-pressed="draft.theme.mode === 'dark'"
+                @click="draft.theme.mode = 'dark'"
+              >深色</button>
+            </div>
+          </div>
+          <div class="composer-segmented-row">
+            <span class="composer-seg-label">密度</span>
+            <div class="composer-seg-group" role="group" aria-label="预览密度">
+              <button
+                type="button"
+                :aria-pressed="draft.theme.density === 'comfortable'"
+                @click="draft.theme.density = 'comfortable'"
+              >舒适</button>
+              <button
+                type="button"
+                :aria-pressed="draft.theme.density === 'compact'"
+                @click="draft.theme.density = 'compact'"
+              >紧凑</button>
+            </div>
+          </div>
+        </div>
+        <div class="composer-control-group">
+          <span class="composer-group-label">排版与手感</span>
+          <div class="composer-segmented-row">
+            <span class="composer-seg-label">字号</span>
+            <div class="composer-seg-group" role="group" aria-label="预览字号">
+              <button
+                type="button"
+                :aria-pressed="fontScale === '1'"
+                @click="fontScale = '1'"
+              >100%</button>
+              <button
+                type="button"
+                :aria-pressed="fontScale === '1.1'"
+                @click="fontScale = '1.1'"
+              >110%</button>
+              <button
+                type="button"
+                :aria-pressed="fontScale === '1.2'"
+                @click="fontScale = '1.2'"
+              >120%</button>
+            </div>
+          </div>
+          <UiSelect
+            v-model="draft.theme.font"
+            label="正文字体"
+            :options="options('font')"
+          />
+          <UiSelect
+            v-model="draft.theme.headingFont"
+            label="标题字体"
+            :options="options('font')"
+          />
+          <div class="composer-pair">
+            <UiSelect
+              v-model="draft.theme.buttonFeel"
+              label="按钮手感"
+              :options="options('buttonFeel')"
+            /><UiSelect
+              v-model="draft.theme.motion"
+              label="动效节奏"
+              :options="options('motion')"
+            />
+          </div>
+          <UiSelect
+            v-model="localStyle"
+            label="局部卡片造型"
+            :options="[{ value: '', label: '跟随整体' }, ...options('design')]"
           />
         </div>
-        <div
-          v-if="
-            draft.theme.material === 'liquid' ||
-            draft.theme.material === 'glass'
-          "
-          class="composer-glass-control"
-        >
-          <UiSelect
-            v-model="draft.theme.glassVariant"
-            label="玻璃质感"
-            :options="options('glassVariant')"
-          /><UiSlider
-            v-model="transparency"
-            label="玻璃透明度"
-            :min="0"
-            :max="100"
-            unit="%"
-          /><span class="composer-note">0 不透明 / 100 全透明底</span>
-        </div>
-        <UiSelect
-          v-model="draft.theme.font"
-          label="正文字体"
-          :options="options('font')"
-        />
-        <UiSelect
-          v-model="draft.theme.headingFont"
-          label="标题字体"
-          :options="options('font')"
-        />
-        <UiSelect
-          v-model="fontScale"
-          label="预览字号"
-          :options="[
-            { value: '1', label: '100%' },
-            { value: '1.1', label: '110%' },
-            { value: '1.2', label: '120%' },
-          ]"
-        />
-        <div class="composer-pair">
-          <UiSelect
-            v-model="draft.theme.buttonFeel"
-            label="按钮手感"
-            :options="options('buttonFeel')"
-          /><UiSelect
-            v-model="draft.theme.motion"
-            label="动效节奏"
-            :options="options('motion')"
-          />
-        </div>
-        <div class="composer-pair">
-          <UiSelect
-            v-model="draft.theme.mode"
-            label="预览明暗"
-            :options="[
-              { value: 'light', label: '浅色' },
-              { value: 'dark', label: '深色' },
-            ]"
-          /><UiSelect
-            v-model="draft.theme.density"
-            label="预览密度"
-            :options="[
-              { value: 'comfortable', label: '舒适' },
-              { value: 'compact', label: '紧凑' },
-            ]"
-          />
-        </div>
-        <UiSelect
-          v-model="localStyle"
-          label="局部卡片造型"
-          :options="[{ value: '', label: '跟随整体' }, ...options('design')]"
-        />
-        <p class="composer-note">
-          局部卡片可独立选造型，其他部分保留当前搭配。
-        </p>
       </div>
       <div class="composer-preview-column">
         <div class="composer-scenario">
@@ -364,15 +414,12 @@ onMounted(() => {
               ><div class="sample-navigation">
                 <button
                   class="ui-nav-link"
-                  v-for="(item, index) in ['品牌更新', '组件研究', '素材整理']"
+                  v-for="item in ['品牌更新', '组件研究', '素材整理']"
                   :key="item"
                   :aria-current="selectedRecord === item ? 'page' : undefined"
                   @click="selectedRecord = item"
                 >
-                  <span
-                    class="sample-nav-dot"
-                    :data-ui-color="['blue', 'violet', 'teal'][index]"
-                  />{{ item }}
+                  <span class="sample-nav-dot" />{{ item }}
                 </button>
               </div></template
             >
@@ -460,10 +507,10 @@ onMounted(() => {
               v-else-if="draft.layout === 'showcase'"
               class="sample-showcase"
             >
-              <span class="sample-kicker">BUILT TO EXPRESS.</span>
-              <h2>想象的界面。<br /><em>实现的细节。</em></h2>
+              <span class="sample-kicker">SYSTEM ARCHITECTURE</span>
+              <h2>统一底层规范，<br /><em>适配多端产品</em></h2>
               <p>
-                从一套可靠的基础开始，把文字、形状、色彩和动态，组合成自己的表达。
+                从同一套设计令牌与基础组件出发，自由组合排版、色彩和表面材质。
               </p>
               <div class="ui-actions">
                 <UiButton variant="primary" @click="dialog = true"
@@ -496,9 +543,9 @@ onMounted(() => {
                 <p>为你的工作室设置名称与介绍。</p>
               </div>
               <UiSurface v-if="!entryLayout && draft.layout !== 'settings'"
-                ><p class="sample-kicker">设计中的项目</p>
+                ><p class="sample-kicker">当前专题</p>
                 <h2>{{ selectedRecord }}</h2>
-                <p>把想法做成可以使用的界面。</p>
+                <p>统一字距、圆角层级与组件交互状态，降低多团队协作的维护成本。</p>
                 <div class="ui-actions">
                   <UiButton variant="primary" @click="dialog = true"
                     >继续编辑</UiButton
@@ -578,7 +625,7 @@ onMounted(() => {
               </p>
               <div v-else class="sample-aside">
                 <h3>当前项目</h3>
-                <UiBadge color="violet">设计协作</UiBadge
+                <UiBadge>设计协作</UiBadge
                 ><UiProgress label="示例进度" :value="72" />
                 <div class="sample-reading">
                   <strong>本周安排</strong>

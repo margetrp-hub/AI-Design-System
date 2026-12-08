@@ -87,16 +87,31 @@ function stopAgentPrompt() {
       :status="approvalStatus === 'pending' ? 'thinking' : 'idle'"
     >
       <template #sidebar>
-        <p class="muted small" style="margin: 0 0 6px">最近会话</p>
-        <div class="form-stack" style="gap: 8px">
-          <UiBadge tone="info">上线前风险复核</UiBadge>
-          <UiBadge>CSS 分层按需迁移</UiBadge>
-        </div>
+        <p class="agent-side-heading">最近会话</p>
+        <ul class="agent-session-list">
+          <li class="is-active">
+            <strong>发布与运维审阅</strong>
+            <span>10:12 · 待审批</span>
+          </li>
+          <li>
+            <strong>CSS 分层按需迁移</strong>
+            <span>昨天 · 已完成</span>
+          </li>
+          <li>
+            <strong>慢查询索引对比核验</strong>
+            <span>周二 · 已归档</span>
+          </li>
+        </ul>
       </template>
       <template #inspector>
-        <p class="muted small" style="margin: 0 0 6px">运行上下文</p>
-        <p style="font-size: 12px; color: var(--ui-muted)">模式：{{ agentMode }}</p>
-        <p style="font-size: 12px; color: var(--ui-muted)">审批状态：{{ approvalStatus }}</p>
+        <p class="agent-side-heading">运行上下文</p>
+        <dl class="agent-inspector-meta">
+          <div><dt>外壳模式</dt><dd>{{ agentMode }}</dd></div>
+          <div><dt>审批状态</dt><dd>{{ approvalStatus }}</dd></div>
+          <div><dt>目标集群</dt><dd>cn-east-prod</dd></div>
+          <div><dt>推理模型</dt><dd>Gateway Core</dd></div>
+          <div><dt>关联变更</dt><dd>#CHG-2048</dd></div>
+        </dl>
       </template>
       <template #header>
         <UiButton size="sm" variant="ghost" @click="slashOpen = !slashOpen">

@@ -98,7 +98,7 @@ function reset() {
       <aside class="choice-example-summary" aria-label="当前配置">
         <div class="choice-example-summary-heading">
           <h3>配置摘要</h3>
-          <UiBadge>演示估算</UiBadge>
+          <UiBadge>{{ period === "month" ? "按月计费" : "按年 · 8 折" }}</UiBadge>
         </div>
         <UiMetadataList :items="summary" label="配置费用" empty-text="待填写" />
         <div class="ui-actions">
@@ -106,7 +106,7 @@ function reset() {
             variant="primary"
             :disabled="seats === undefined"
             @click="preview = true"
-            >预览配置</UiButton
+            >确认配置</UiButton
           ><UiButton variant="ghost" @click="reset">重置</UiButton>
         </div>
       </aside>
@@ -148,9 +148,10 @@ function reset() {
 }
 .choice-example-summary {
   min-width: 0;
-  background: var(--ui-soft);
+  background: color-mix(in srgb, var(--ui-soft) 72%, var(--ui-surface));
+  border: 1px solid color-mix(in srgb, var(--ui-border) 75%, transparent);
   border-radius: var(--ui-panel-radius);
-  padding: 24px;
+  padding: 22px;
 }
 .choice-example-summary-heading {
   display: flex;

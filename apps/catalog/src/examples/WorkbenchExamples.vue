@@ -66,95 +66,123 @@ const bulkSelected = ref(3);
 const demoModel = ref("gpt-4o");
 const demoRateMin = ref(20);
 const demoRateMax = ref(80);
+const chartSeries = [
+  { day: "Mon", req: 54, hit: 41 },
+  { day: "Tue", req: 78, hit: 60 },
+  { day: "Wed", req: 66, hit: 52 },
+  { day: "Thu", req: 89, hit: 74 },
+  { day: "Fri", req: 94, hit: 81 },
+  { day: "Sat", req: 72, hit: 58 },
+];
 </script>
 
 <template>
   <h2 class="ui-sr-only">业务工作台套件</h2>
-  <div class="overview-grid">
-    <UiPanel
-      data-demo-names="UiStatCard UiFilterBar UiDateRangePicker UiChartCard UiEmptyState UiKeyValueEditor UiBulkActionBar"
-      style="grid-column: 1 / -1; min-width: 0; max-width: 100%"
-      title="业务指标、筛选、环境变量与批量操作"
-      description="UiStatCard、UiFilterBar、UiDateRangePicker、UiKeyValueEditor 与 UiBulkActionBar 组合"
+  <div class="workbench-flow" data-demo-names="UiStatCard UiFilterBar UiDateRangePicker UiChartCard UiEmptyState UiKeyValueEditor UiBulkActionBar">
+    <div class="workbench-kpi-row">
+      <UiStatCard
+        label="周活跃工作区"
+        value="1,284"
+        unit="个"
+        period="近 7 天"
+        delta="+18.4%"
+        delta-tone="success"
+        emphasis="primary"
+        hint="包含 Vue 与 React 同步接入站点"
+      />
+      <UiStatCard
+        label="平均样式构建耗时"
+        value="3.2"
+        unit="秒"
+        period="当前基线"
+        delta="-14%"
+        delta-tone="success"
+        hint="按需引入单语言样式表后的平均耗时"
+      />
+    </div>
+    <UiFilterBar
+      v-model:search="filterSearch"
+      :active-filters="activeFilters"
+      @remove-filter="removeDemoFilter"
+      @clear-filters="activeFilters = []"
     >
-      <div class="form-stack">
-        <div class="two-fields">
-          <UiStatCard
-            label="周活跃工作区"
-            value="1,284"
-            unit="个"
-            period="近 7 天"
-            delta="+18.4%"
-            delta-tone="success"
-            emphasis="primary"
-            hint="已包含 Vue 与 React 同步接入站点"
-          />
-          <UiStatCard
-            label="平均构建拦截耗时"
-            value="3.2"
-            unit="秒"
-            period="v1.11.1"
-            delta="-14%"
-            delta-tone="success"
-            hint="开启 Tier-1 单语言按需 CSS 后继续降低"
-          />
-        </div>
-        <UiFilterBar
-          v-model:search="filterSearch"
-          :active-filters="activeFilters"
-          @remove-filter="removeDemoFilter"
-          @clear-filters="activeFilters = []"
-        >
-          <template #more>
-            <UiDateRangePicker
-              v-model:start="rangeStart"
-              v-model:end="rangeEnd"
-              label="统计日期范围"
-              :presets="rangePresets"
+      <template #more>
+        <UiDateRangePicker
+          v-model:start="rangeStart"
+          v-model:end="rangeEnd"
+          label="统计日期范围"
+          :presets="rangePresets"
+        />
+      </template>
+    </UiFilterBar>
+    <div class="workbench-chart-row">
+      <UiChartCard
+        title="周吞吐与缓存命中率"
+        subtitle="每日请求量与缓存命中占比（千次 / 日）"
+        :legend="[
+          { label: '请求量', color: 'var(--ui-accent)' },
+          { label: '缓存命中', color: 'color-mix(in srgb, var(--ui-muted) 45%, var(--ui-border))' },
+        ]"
+      >
+        <svg viewBox="0 0 360 136" class="workbench-chart-svg" role="img" aria-label="本周请求与缓存命中柱状图">
+          <g class="workbench-chart-grid">
+            <line x1="30" y1="16" x2="352" y2="16" stroke="var(--ui-border)" stroke-dasharray="3 3" />
+            <line x1="30" y1="56" x2="352" y2="56" stroke="var(--ui-border)" stroke-dasharray="3 3" />
+            <line x1="30" y1="96" x2="352" y2="96" stroke="var(--ui-border)" />
+            <text x="24" y="19" fill="var(--ui-muted)" font-size="10" text-anchor="end">100</text>
+            <text x="24" y="59" fill="var(--ui-muted)" font-size="10" text-anchor="end">50</text>
+            <text x="24" y="99" fill="var(--ui-muted)" font-size="10" text-anchor="end">0</text>
+          </g>
+          <g v-for="(item, idx) in chartSeries" :key="item.day" :transform="`translate(${46 + idx * 52}, 0)`">
+            <rect
+              x="0"
+              :y="96 - item.req * 0.8"
+              width="12"
+              :height="item.req * 0.8"
+              rx="3"
+              fill="var(--ui-accent)"
             />
-          </template>
-        </UiFilterBar>
-        <div class="two-fields">
-          <UiChartCard
-            title="主题自适配图表外壳"
-            subtitle="配套 tokens.getChartPalette() 自动适配明暗模式"
-            :legend="[
-              { label: '成功请求', color: 'var(--ui-category-blue-solid)' },
-              { label: '缓存命中', color: 'var(--ui-category-teal-solid)' },
-            ]"
-          >
-            <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; align-items: end; height: 110px; padding-top: 8px">
-              <div style="height: 55%; background: var(--ui-category-blue-solid); border-radius: 6px" />
-              <div style="height: 82%; background: var(--ui-category-blue-solid); border-radius: 6px" />
-              <div style="height: 68%; background: var(--ui-category-teal-solid); border-radius: 6px" />
-              <div style="height: 92%; background: var(--ui-category-teal-solid); border-radius: 6px" />
-            </div>
-          </UiChartCard>
-          <UiEmptyState
-            illustration="agent"
-            title="尚未选择知识库上下文"
-            description="支持 empty / search / offline / locked / agent 五套随主题变色的几何线性插画。"
-          >
-            <UiButton size="sm" variant="secondary" @click="bulkSelected = 3">
-              恢复批量勾选演示
-            </UiButton>
-          </UiEmptyState>
-        </div>
-        <UiKeyValueEditor v-model="kvEntries" label="运行时环境变量配置" />
-        <UiBulkActionBar
-          :selected-count="bulkSelected"
-          @clear="bulkSelected = 0"
+            <rect
+              x="16"
+              :y="96 - item.hit * 0.8"
+              width="12"
+              :height="item.hit * 0.8"
+              rx="3"
+              fill="color-mix(in srgb, var(--ui-muted) 45%, var(--ui-border))"
+            />
+            <text x="14" y="116" fill="var(--ui-muted)" font-size="10.5" text-anchor="middle">
+              {{ item.day }}
+            </text>
+          </g>
+        </svg>
+      </UiChartCard>
+      <div class="workbench-empty-card">
+        <UiEmptyState
+          illustration="agent"
+          title="尚未关联知识库"
+          description="选择文档来源或接入索引后，这里将展示命中率与调用明细。"
         >
-          <UiButton
-            size="sm"
-            variant="primary"
-            @click="toast.notify({ title: `已对 ${bulkSelected} 项执行批量校验`, tone: 'success' })"
-          >
-            批量测活
+          <UiButton size="sm" variant="secondary" @click="bulkSelected = 3">
+            恢复演示勾选
           </UiButton>
-        </UiBulkActionBar>
+        </UiEmptyState>
       </div>
-    </UiPanel>
+    </div>
+    <UiKeyValueEditor v-model="kvEntries" label="运行时环境变量配置" />
+    <UiBulkActionBar
+      :selected-count="bulkSelected"
+      @clear="bulkSelected = 0"
+    >
+      <UiButton
+        size="sm"
+        variant="primary"
+        @click="toast.notify({ title: `已对 ${bulkSelected} 项执行批量校验`, tone: 'success' })"
+      >
+        批量测活
+      </UiButton>
+    </UiBulkActionBar>
+  </div>
+  <div class="overview-grid" style="margin-top: 16px">
 
     <UiPanel
       data-demo-names="UiRateLimitBadge UiModelSelector UiRangeSlider UiBottomNav"

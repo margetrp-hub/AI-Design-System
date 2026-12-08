@@ -21,6 +21,12 @@
   color: var(--ui-accent);
   text-underline-offset: 3px;
 }
+:where(.ui-theme) :where(h1, h2, h3) {
+  text-wrap: balance;
+}
+:where(.ui-theme) :where(p) {
+  text-wrap: pretty;
+}
 .ui-button {
   position: relative;
   display: inline-flex;
@@ -42,14 +48,15 @@
   transition:
     background-color var(--ui-fast) var(--ui-ease-out, var(--ui-ease)),
     border-color var(--ui-fast) var(--ui-ease-out, var(--ui-ease)),
+    box-shadow var(--ui-fast) var(--ui-ease-out, var(--ui-ease)),
     transform var(--ui-fast) var(--ui-ease-out, var(--ui-ease));
 }
 .ui-button:hover:not(:disabled) {
   background: var(--ui-soft);
-  border-color: var(--ui-input-border);
+  border-color: color-mix(in srgb, var(--ui-input-border) 72%, var(--ui-border));
 }
 .ui-button:active:not(:disabled) {
-  transform: translateY(1px);
+  transform: scale(0.985);
 }
 .ui-button:disabled {
   opacity: 0.5;
@@ -82,6 +89,9 @@
   background: var(--ui-accent);
   color: var(--ui-on-accent);
   border-color: var(--ui-accent);
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--ui-on-accent) 18%, transparent),
+    0 1px 2px color-mix(in srgb, var(--ui-accent) 20%, transparent);
 }
 .ui-button[data-variant="primary"]:hover:not(:disabled) {
   background: color-mix(in srgb, var(--ui-accent) 88%, var(--ui-on-accent));
@@ -107,7 +117,11 @@
 .ui-button[data-variant="outline"] { background:transparent; }
 .ui-button[data-variant="link"] { background:transparent;border-color:transparent;box-shadow:none;color:var(--ui-accent);text-underline-offset:4px; }
 .ui-button[data-variant="link"]:hover { text-decoration:underline; }
-.ui-button[data-variant="secondary"] { background:var(--ui-soft); }
+.ui-button[data-variant="secondary"] {
+  background: var(--ui-surface);
+  border-color: var(--ui-border);
+  box-shadow: 0 1px 2px color-mix(in srgb, var(--ui-text) 4%, transparent);
+}
 .ui-button svg {
   width: 16px;
   height: 16px;
@@ -136,11 +150,25 @@
   width: 100%;
   min-width: 0;
   padding: 7px 10px;
-  border: 1px solid var(--ui-input-border);
+  border: 1px solid color-mix(in srgb, var(--ui-input-border) 68%, var(--ui-border));
   border-radius: var(--ui-radius);
   color: var(--ui-text);
   background-color: var(--ui-surface);
   line-height: 1.4;
+  transition:
+    border-color var(--ui-fast) var(--ui-ease-out, var(--ui-ease)),
+    box-shadow var(--ui-fast) var(--ui-ease-out, var(--ui-ease));
+}
+.ui-input:hover:not(:disabled):not(:focus-visible),
+.ui-select:hover:not(:disabled):not(:focus-visible) {
+  border-color: var(--ui-input-border);
+}
+.ui-input:focus-visible,
+.ui-select:focus-visible {
+  border-color: var(--ui-accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ui-accent) 14%, transparent);
+  outline: 2px solid transparent;
+  outline-offset: 2px;
 }
 select.ui-select {
   width: auto;
@@ -362,7 +390,7 @@ select.ui-input,
   width: 34px;
   height: 20px;
   border-radius: 20px;
-  background: var(--ui-muted);
+  background: color-mix(in srgb, var(--ui-muted) 42%, var(--ui-border));
   display: flex;
   align-items: center;
   padding: 3px;
@@ -374,6 +402,7 @@ select.ui-input,
   height: 14px;
   border-radius: 50%;
   background: var(--ui-surface);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.22);
   transition: transform var(--ui-fast) var(--ui-ease-spring, var(--ui-ease));
 }
 .ui-switch input:checked + .ui-switch-track {
@@ -1378,9 +1407,9 @@ select.ui-input,
 .ui-slider-track {
   position: relative;
   flex: 1;
-  height: 6px;
-  border-radius: 6px;
-  background: var(--ui-border);
+  height: 4px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--ui-border) 90%, var(--ui-soft));
 }
 .ui-slider-range {
   position: absolute;
@@ -1390,12 +1419,19 @@ select.ui-input,
 }
 .ui-slider-thumb {
   display: block;
-  width: 19px;
-  height: 19px;
+  width: 16px;
+  height: 16px;
   border-radius: 50%;
-  border: 2px solid var(--ui-accent);
+  border: 1.5px solid color-mix(in srgb, var(--ui-accent) 70%, var(--ui-border));
   background: var(--ui-surface);
-  box-shadow: var(--ui-shadow);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.16), 0 0 0 1px rgba(0, 0, 0, 0.04);
+  transition:
+    transform var(--ui-fast) var(--ui-ease-out, var(--ui-ease)),
+    box-shadow var(--ui-fast) var(--ui-ease-out, var(--ui-ease));
+}
+.ui-slider-thumb:hover,
+.ui-slider-thumb:active {
+  transform: scale(1.1);
 }
 .ui-slider[data-disabled] {
   opacity: 0.5;
@@ -1743,17 +1779,21 @@ select.ui-input,
 
 /* Numeric, choice and metadata primitives work with every visual language. */
 .ui-number-input {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  min-width: 0;
-  max-width: 100%;
-  border: var(--ui-stroke) solid var(--ui-input-border);
+  width: fit-content;
+  min-width: 156px;
+  max-width: min(100%, 224px);
+  border: var(--ui-stroke) solid var(--ui-border);
   border-radius: var(--ui-radius);
   background: var(--ui-input-fill);
   color: var(--ui-text);
+  box-shadow: 0 1px 2px color-mix(in srgb, var(--ui-text) 3%, transparent);
 }
 .ui-number-input:focus-within {
-  outline: 2px solid var(--ui-accent);
+  border-color: var(--ui-accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ui-accent) 14%, transparent);
+  outline: 2px solid transparent;
   outline-offset: 2px;
 }
 .ui-number-input[data-invalid] {
@@ -1805,21 +1845,24 @@ select.ui-input,
 }
 .ui-fieldset[data-choice="cards"] .ui-radio-option {
   position: relative;
-  border: 1px solid var(--ui-input-border);
+  border: 1px solid var(--ui-border);
   border-radius: var(--ui-panel-radius);
-  background: var(--ui-input-fill);
+  background: var(--ui-surface);
   padding: 16px;
   transition:
     background-color var(--ui-fast),
-    border-color var(--ui-fast);
+    border-color var(--ui-fast),
+    box-shadow var(--ui-fast);
 }
 .ui-fieldset[data-choice="cards"] .ui-radio-option:hover:not([data-disabled]) {
-  border-color: var(--ui-accent);
+  border-color: color-mix(in srgb, var(--ui-accent) 45%, var(--ui-border));
 }
 .ui-fieldset[data-choice="cards"] .ui-radio-option[data-selected] {
   border-color: var(--ui-accent);
-  box-shadow: inset 0 0 0 1px var(--ui-accent);
-  background: var(--ui-accent-soft);
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--ui-accent) 35%, transparent),
+    0 2px 10px -2px color-mix(in srgb, var(--ui-accent) 12%, transparent);
+  background: color-mix(in srgb, var(--ui-accent-soft) 50%, var(--ui-surface));
 }
 .ui-fieldset[data-choice="cards"] label::after {
   content: "";
@@ -1832,17 +1875,20 @@ select.ui-input,
   outline-offset: 3px;
 }
 .ui-fieldset[data-choice="segment"] .ui-radio-group {
-  display: flex;
+  display: inline-flex;
   flex-wrap: wrap;
+  width: fit-content;
+  max-width: 100%;
   gap: 4px;
   padding: 4px;
+  border: 1px solid color-mix(in srgb, var(--ui-border) 75%, transparent);
   border-radius: var(--ui-panel-radius);
   background: var(--ui-soft);
 }
 .ui-fieldset[data-choice="segment"] .ui-radio-option {
   position: relative;
   min-width: 0;
-  flex: 1 1 100px;
+  flex: 0 1 auto;
 }
 .ui-fieldset[data-choice="segment"] .ui-radio {
   position: absolute;
@@ -3590,12 +3636,16 @@ html[data-ui-scrollbar-autohide="true"]::-webkit-scrollbar-corner,
   border: var(--ui-stroke, 1px) solid var(--ui-border);
   border-radius: var(--ui-panel-radius);
   background: var(--ui-surface);
+  box-shadow: var(--ui-shadow);
   color: var(--ui-text);
   min-width: 0;
 }
 .ui-stat-card[data-emphasis="primary"] {
-  border-color: color-mix(in srgb, var(--ui-accent) 45%, var(--ui-border));
-  background: color-mix(in srgb, var(--ui-accent-soft) 45%, var(--ui-surface));
+  border-color: var(--ui-border);
+  background: var(--ui-raised);
+  box-shadow:
+    inset 0 2px 0 color-mix(in srgb, var(--ui-accent) 45%, transparent),
+    var(--ui-shadow);
 }
 .ui-stat-head {
   display: flex;
@@ -4064,7 +4114,7 @@ html[data-ui-scrollbar-autohide="true"]::-webkit-scrollbar-corner,
   width: 72px;
   height: 56px;
   margin-bottom: var(--ui-space-2);
-  color: var(--ui-accent);
+  color: var(--ui-muted);
   display: block;
   margin-inline: auto;
 }

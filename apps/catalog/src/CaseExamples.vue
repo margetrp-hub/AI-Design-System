@@ -17,16 +17,16 @@ import { vueSourceMap } from "./catalog-sources";
 
 const DESIGN_FILTERS: ReadonlyArray<{ id: "全部" | DesignStyle; label: string }> = [
   { id: "全部", label: "全部风格" },
-  { id: "base", label: "静序 base" },
-  { id: "ios", label: "液态 ios" },
-  { id: "glass", label: "霜降 glass" },
-  { id: "material", label: "彩阶 material" },
-  { id: "geist", label: "墨界 geist" },
-  { id: "carbon", label: "格构 carbon" },
-  { id: "atelier", label: "织光 atelier" },
-  { id: "astryx", label: "素构 astryx" },
-  { id: "brutal", label: "波普 brutal" },
-  { id: "nexus", label: "玄枢 nexus" },
+  { id: "base", label: "静序" },
+  { id: "ios", label: "液态" },
+  { id: "glass", label: "霜降" },
+  { id: "material", label: "彩阶" },
+  { id: "geist", label: "墨界" },
+  { id: "carbon", label: "格构" },
+  { id: "atelier", label: "织光" },
+  { id: "astryx", label: "素构" },
+  { id: "brutal", label: "波普" },
+  { id: "nexus", label: "玄枢" },
 ];
 
 const DESIGN_LABELS: Record<DesignStyle, string> = {
@@ -369,12 +369,10 @@ onUnmounted(() => window.removeEventListener("hashchange", readRoute));
   <section v-else ref="gallery" class="case-library-gallery">
     <header class="case-gallery-heading">
       <div>
-        <h1>
-          案例 <span>{{ designCases.length }}</span>
-        </h1>
-        <p>覆盖全部 10 套视觉语言的整页样板与实时外观对比，按场景与风格筛选。</p>
+        <h1>案例库</h1>
+        <p>覆盖 10 套视觉语言的整页样板与对比，支持源码与设计契约导出。</p>
       </div>
-      <a href="#compose">自由搭配视觉语言 <ArrowUpRight :size="16" /></a>
+      <a href="#compose">进入组合器 <ArrowUpRight :size="16" /></a>
     </header>
     <div class="case-library-toolbar">
       <label class="case-search"
@@ -383,7 +381,7 @@ onUnmounted(() => window.removeEventListener("hashchange", readRoute));
         ><input
           v-model="query"
           type="search"
-          placeholder="搜索场景、风格、交互或组件"
+          placeholder="搜索场景、风格或组件"
           aria-label="搜索案例"
       /></label>
       <div class="case-categories" role="group" aria-label="案例类型">
@@ -395,17 +393,13 @@ onUnmounted(() => window.removeEventListener("hashchange", readRoute));
           @click="filter = category"
         >
           {{ category
-          }}<span>{{
-            category === "全部"
-              ? designCases.length
-              : designCases.filter((item) => item.category === category).length
+          }}<span v-if="category !== '全部'">{{
+            designCases.filter((item) => item.category === category).length
           }}</span>
         </button>
       </div>
-      <span class="case-result-count" role="status">{{
-        filtered
-          ? `找到 ${results.length} 个案例`
-          : `${designCases.length} 个可交互案例`
+      <span v-if="filtered" class="case-result-count" role="status">{{
+        `筛选出 ${results.length} 个案例`
       }}</span>
       <button v-if="filtered" type="button" class="case-clear" @click="reset">
         <X :size="14" />清除筛选

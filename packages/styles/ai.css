@@ -1019,18 +1019,24 @@
   justify-items: center;
 }
 .ui-chat-avatar {
-  width: 32px;
-  height: 32px;
+  width: 30px;
+  height: 30px;
   border-radius: 50%;
   display: grid;
   place-items: center;
   background: var(--ui-soft);
-  border: 1px solid var(--ui-border);
+  border: 1px solid color-mix(in srgb, var(--ui-border) 60%, transparent);
   color: var(--ui-text);
-  font-size: var(--ui-font-caption);
+  font-size: 11px;
   font-weight: 600;
+  letter-spacing: 0.02em;
   overflow: hidden;
   flex: none;
+}
+.ui-chat-message[data-role="assistant"] .ui-chat-avatar {
+  background: var(--ui-text);
+  color: var(--ui-surface);
+  border-color: transparent;
 }
 .ui-chat-avatar img {
   width: 100%;
@@ -1056,20 +1062,23 @@
   color: var(--ui-text);
 }
 .ui-chat-bubble {
-  padding: 10px 14px;
-  border-radius: var(--ui-panel-radius);
-  border: 1px solid var(--ui-border);
+  padding: 9px 14px;
+  border-radius: 14px;
+  border: 1px solid color-mix(in srgb, var(--ui-border) 55%, transparent);
   background: var(--ui-soft);
   color: var(--ui-text);
   overflow-wrap: anywhere;
   min-width: 0;
 }
 .ui-chat-message[data-role="user"] .ui-chat-bubble {
-  background: var(--ui-accent-soft);
-  border-color: color-mix(in srgb, var(--ui-accent) 26%, var(--ui-border));
+  background: var(--ui-soft);
+  border-color: color-mix(in srgb, var(--ui-border) 70%, transparent);
 }
 .ui-chat-message[data-role="assistant"] .ui-chat-bubble {
-  background: var(--ui-surface);
+  border: 0;
+  background: transparent;
+  padding: 2px 0;
+  border-radius: 0;
 }
 .ui-chat-message[data-role="system"] .ui-chat-bubble {
   font-size: var(--ui-font-caption);
@@ -1116,10 +1125,10 @@
 }
 
 .ui-thinking-block {
-  border: 1px solid var(--ui-border);
+  border: 1px solid color-mix(in srgb, var(--ui-border) 65%, transparent);
   border-radius: var(--ui-radius);
-  background: var(--ui-soft);
-  padding: 8px 12px;
+  background: color-mix(in srgb, var(--ui-soft) 50%, transparent);
+  padding: 7px 12px;
   font-size: 0.9em;
 }
 .ui-thinking-block summary {
@@ -1301,9 +1310,9 @@ a.ui-citation-link:hover {
 /* v1.1.0 Agent UI 进阶：代码块、/ 斜杠命令、计划条与回答反馈 */
 .ui-code-block {
   display: grid;
-  border: 1px solid var(--ui-border);
+  border: 1px solid color-mix(in srgb, var(--ui-border) 75%, transparent);
   border-radius: var(--ui-panel-radius);
-  background: var(--ui-surface);
+  background: var(--ui-soft);
   overflow: hidden;
 }
 .ui-code-block-head {
@@ -1312,7 +1321,7 @@ a.ui-citation-link:hover {
   justify-content: space-between;
   gap: var(--ui-space-2);
   padding: 8px 12px;
-  border-bottom: 1px solid var(--ui-border);
+  border-bottom: 1px solid color-mix(in srgb, var(--ui-border) 70%, transparent);
   background: var(--ui-soft);
 }
 .ui-code-block-meta {
@@ -1458,9 +1467,10 @@ a.ui-citation-link:hover {
   display: grid;
   gap: 8px;
   padding: 10px 14px;
-  border: 1px solid var(--ui-border);
-  border-radius: var(--ui-panel-radius);
-  background: var(--ui-soft);
+  border: 0;
+  border-left: 2px solid var(--ui-border);
+  border-radius: 0 var(--ui-radius) var(--ui-radius) 0;
+  background: color-mix(in srgb, var(--ui-soft) 65%, transparent);
 }
 .ui-agent-plan-head {
   display: flex;

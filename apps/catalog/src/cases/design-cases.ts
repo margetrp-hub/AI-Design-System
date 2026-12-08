@@ -37,7 +37,7 @@ export const designCases: readonly DesignCaseDefinition[] = [
     name: "霜降 · 光学产品画廊",
     category: "产品展示",
     description:
-      "以居中光学产品舞台与渐进景深层叠留白，将镜组细节、配色选配与悬浮导览收束在同一条视线。",
+      "居中产品展示舞台与渐进景深遮罩，集成镜组选色、规格切换与悬浮液态 Dock。",
     signature: [
       "轨道光学放大舞台与材质选色",
       "渐进景深羽化遮罩消除硬边",
@@ -67,7 +67,7 @@ export const designCases: readonly DesignCaseDefinition[] = [
     name: "织光 · 商业转化母版",
     category: "产品展示",
     description:
-      "遵循单一核心价值与单一主行动原则，串联滚轮槽实时结算读数、便当盒能力矩阵与阶梯定价对比。",
+      "结合实时清结算滚轮读数、能力对比矩阵与周期阶梯定价的高转化产品页。",
     signature: [
       "斜切暖光色场与单一主行动收口",
       "十进制滚轮槽非整数清结算指标",
@@ -84,7 +84,7 @@ export const designCases: readonly DesignCaseDefinition[] = [
     ],
     theme: {
       design: "atelier",
-      palette: "iris",
+      palette: "jade",
       font: "manrope",
       headingFont: "manrope",
       mode: "light",
@@ -97,7 +97,7 @@ export const designCases: readonly DesignCaseDefinition[] = [
     name: "墨界 · 部署与网关中枢",
     category: "工作空间",
     description:
-      "融合边缘构建流水线与只读数据网关面板，在单色坐标网格内统合光学命令栏、构建日志与接口示例。",
+      "在单色坐标网格中集成光学命令栏、构建流水线进度条、日志流与接口示例。",
     signature: [
       "十字坐标与 1px 单色工程网格",
       "光学扫光命令栏与液态变形触发器",
@@ -126,7 +126,7 @@ export const designCases: readonly DesignCaseDefinition[] = [
     name: "静序 · 敏捷协作工作台",
     category: "工作空间",
     description:
-      "提纯暗色低噪协作空间，把双弹簧视图切换、状态分列看板、同心速记弹层与行内评审草稿融为一体。",
+      "低噪暗色研发协作工作台，集成看板、双弹簧标签页、速记弹层与行内评审。",
     signature: [
       "暗色低对比边界与高密度信息流",
       "双弹簧指示线视图与状态看板联动",

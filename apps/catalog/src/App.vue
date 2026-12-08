@@ -616,10 +616,10 @@ watch(view, () => {
     >
     <aside class="studio-sidebar">
       <a class="studio-brand" href="#" @click.prevent="view = 'overview'"
-        ><span class="brand-mark">oc</span
+        ><span class="brand-mark">OC</span
         ><span
           ><strong>OHLao Craft UI</strong
-          ><small>YOUR DESIGN WORKSHOP</small></span
+          ><small>设计资产工坊</small></span
         ></a
       >
       <button
@@ -632,7 +632,7 @@ watch(view, () => {
       </button>
       <CatalogNavigation :active="view" :icons="icons" :colors="groupColors" />
       <div class="sidebar-bottom">
-        <span class="local-indicator" /><span
+        <span
           >开源设计工坊<small>v{{ release.version }}</small></span
         ><Code2 :size="18" />
       </div>
@@ -721,48 +721,22 @@ watch(view, () => {
           </div>
         </div>
         <div
-          v-if="!['compose', 'studio', 'cases', 'install'].includes(view)"
+          v-if="view === 'overview'"
           class="theme-toolbar"
           aria-label="演示主题设置"
         >
           <div class="theme-toolbar-main">
             <LanguagePicker v-model="visualLanguage" />
             <div class="theme-toolbar-quick">
-              <div class="theme-toolbar-mode" role="group" aria-label="明暗模式">
-                <UiButton
-                  size="sm"
-                  :variant="mode === 'light' ? 'primary' : 'ghost'"
-                  :aria-pressed="mode === 'light'"
-                  @click="mode = 'light'"
-                >
-                  <Sun :size="13" /> 浅色
-                </UiButton>
-                <UiButton
-                  size="sm"
-                  :variant="mode === 'dark' ? 'primary' : 'ghost'"
-                  :aria-pressed="mode === 'dark'"
-                  @click="mode = 'dark'"
-                >
-                  <Moon :size="13" /> 深色
-                </UiButton>
-              </div>
-              <UiSelect
-                v-model="palette"
-                label="配色"
-                :options="palettes"
-              />
               <UiButton
                 size="sm"
-                :variant="fineTuneOpen ? 'primary' : 'secondary'"
+                :variant="fineTuneOpen ? 'primary' : 'ghost'"
                 :aria-expanded="fineTuneOpen"
                 aria-controls="theme-fine-tune-drawer"
                 @click="fineTuneOpen = !fineTuneOpen"
               >
-                <SlidersHorizontal :size="13" /> 精细微调
+                <SlidersHorizontal :size="13" /> 微调
               </UiButton>
-              <span class="theme-toolbar-note"
-                ><span class="live-dot" /> 实时生效</span
-              >
             </div>
           </div>
           <div
@@ -772,6 +746,11 @@ watch(view, () => {
             role="region"
             aria-label="精细微调选项"
           >
+            <UiSelect
+              v-model="palette"
+              label="配色"
+              :options="palettes"
+            />
             <UiSelect
               v-model="density"
               label="密度"
@@ -959,10 +938,7 @@ watch(view, () => {
             class="category-card"
             @click="view = group.id"
           >
-            <span
-              class="ui-color-icon"
-              :data-ui-color="groupColors[group.id]"
-              aria-hidden="true"
+            <span class="ui-color-icon" aria-hidden="true"
               ><component :is="icons[group.id as keyof typeof icons]"
             /></span>
             <div>
@@ -1008,8 +984,8 @@ watch(view, () => {
           <ArrowUp :size="14" /> 回到顶部
         </UiButton>
         <footer class="studio-footer">
-          <span>OHLao Craft UI / BUILT TO BE USED</span
-          ><span>一套代码，多种表达。</span>
+          <span>OHLao Craft UI · v{{ release.version }}</span
+          ><span>一套源码，多维表达</span>
         </footer>
       </main>
     </div>

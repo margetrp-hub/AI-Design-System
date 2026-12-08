@@ -48,7 +48,8 @@ withDefaults(
       </template>
       <template v-else-if="illustration === 'agent'">
         <rect x="14" y="12" width="44" height="32" rx="8" stroke="var(--ui-border)" stroke-width="1.5" />
-        <path d="M36 20l2.2 5.8L44 28l-5.8 2.2L36 36l-2.2-5.8L28 28l5.8-2.2L36 20z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" />
+        <path d="M26 24h20M26 32h12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+        <circle cx="44" cy="32" r="2.2" fill="currentColor" />
       </template>
     </svg>
     <strong>{{ title }}</strong>

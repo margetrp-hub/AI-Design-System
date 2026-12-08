@@ -4,7 +4,7 @@
     "light": {
       "canvas": {
         "$type": "color",
-        "$value": "#f1f2f4"
+        "$value": "#f7f8fa"
       },
       "surface": {
         "$type": "color",
@@ -12,31 +12,31 @@
       },
       "raised": {
         "$type": "color",
-        "$value": "#fdfdfe"
+        "$value": "#ffffff"
       },
       "soft": {
         "$type": "color",
-        "$value": "#f7f7f8"
+        "$value": "#f2f3f6"
       },
       "text": {
         "$type": "color",
-        "$value": "#242529"
+        "$value": "#1c1d21"
       },
       "muted": {
         "$type": "color",
-        "$value": "#61636c"
+        "$value": "#5c5f6a"
       },
       "border": {
         "$type": "color",
-        "$value": "#dedfe4"
+        "$value": "#e5e6eb"
       },
       "input-border": {
         "$type": "color",
-        "$value": "#858892"
+        "$value": "#8a8e99"
       },
       "accent": {
         "$type": "color",
-        "$value": "#282828"
+        "$value": "#18191c"
       },
       "on-accent": {
         "$type": "color",
@@ -44,7 +44,7 @@
       },
       "accent-soft": {
         "$type": "color",
-        "$value": "#ececef"
+        "$value": "#eef0f3"
       },
       "info": {
         "$type": "color",
@@ -86,47 +86,47 @@
     "dark": {
       "canvas": {
         "$type": "color",
-        "$value": "#17181b"
+        "$value": "#0d0e11"
       },
       "surface": {
         "$type": "color",
-        "$value": "#222327"
+        "$value": "#15161a"
       },
       "raised": {
         "$type": "color",
-        "$value": "#2b2c31"
+        "$value": "#1c1e24"
       },
       "soft": {
         "$type": "color",
-        "$value": "#2b2d33"
+        "$value": "#1b1d23"
       },
       "text": {
         "$type": "color",
-        "$value": "#f0f0f3"
+        "$value": "#f2f3f6"
       },
       "muted": {
         "$type": "color",
-        "$value": "#b7b8c1"
+        "$value": "#a1a5b2"
       },
       "border": {
         "$type": "color",
-        "$value": "#3d3f46"
+        "$value": "#2a2d36"
       },
       "input-border": {
         "$type": "color",
-        "$value": "#7e808c"
+        "$value": "#6e7382"
       },
       "accent": {
         "$type": "color",
-        "$value": "#e6e6e6"
+        "$value": "#f2f3f6"
       },
       "on-accent": {
         "$type": "color",
-        "$value": "#242424"
+        "$value": "#141518"
       },
       "accent-soft": {
         "$type": "color",
-        "$value": "#353535"
+        "$value": "#252730"
       },
       "info": {
         "$type": "color",
@@ -171,7 +171,7 @@
       "light": {
         "canvas": {
           "$type": "color",
-          "$value": "#f1f2f4"
+          "$value": "#f7f8fa"
         },
         "surface": {
           "$type": "color",
@@ -179,31 +179,31 @@
         },
         "raised": {
           "$type": "color",
-          "$value": "#fdfdfe"
+          "$value": "#ffffff"
         },
         "soft": {
           "$type": "color",
-          "$value": "#f7f7f8"
+          "$value": "#f2f3f6"
         },
         "text": {
           "$type": "color",
-          "$value": "#242529"
+          "$value": "#1c1d21"
         },
         "muted": {
           "$type": "color",
-          "$value": "#61636c"
+          "$value": "#5c5f6a"
         },
         "border": {
           "$type": "color",
-          "$value": "#dedfe4"
+          "$value": "#e5e6eb"
         },
         "input-border": {
           "$type": "color",
-          "$value": "#858892"
+          "$value": "#8a8e99"
         },
         "accent": {
           "$type": "color",
-          "$value": "#282828"
+          "$value": "#18191c"
         },
         "on-accent": {
           "$type": "color",
@@ -211,7 +211,7 @@
         },
         "accent-soft": {
           "$type": "color",
-          "$value": "#ececef"
+          "$value": "#eef0f3"
         },
         "info": {
           "$type": "color",
@@ -253,47 +253,47 @@
       "dark": {
         "canvas": {
           "$type": "color",
-          "$value": "#17181b"
+          "$value": "#0d0e11"
         },
         "surface": {
           "$type": "color",
-          "$value": "#222327"
+          "$value": "#15161a"
         },
         "raised": {
           "$type": "color",
-          "$value": "#2b2c31"
+          "$value": "#1c1e24"
         },
         "soft": {
           "$type": "color",
-          "$value": "#2b2d33"
+          "$value": "#1b1d23"
         },
         "text": {
           "$type": "color",
-          "$value": "#f0f0f3"
+          "$value": "#f2f3f6"
         },
         "muted": {
           "$type": "color",
-          "$value": "#b7b8c1"
+          "$value": "#a1a5b2"
         },
         "border": {
           "$type": "color",
-          "$value": "#3d3f46"
+          "$value": "#2a2d36"
         },
         "input-border": {
           "$type": "color",
-          "$value": "#7e808c"
+          "$value": "#6e7382"
         },
         "accent": {
           "$type": "color",
-          "$value": "#e6e6e6"
+          "$value": "#f2f3f6"
         },
         "on-accent": {
           "$type": "color",
-          "$value": "#242424"
+          "$value": "#141518"
         },
         "accent-soft": {
           "$type": "color",
-          "$value": "#353535"
+          "$value": "#252730"
         },
         "info": {
           "$type": "color",
@@ -337,7 +337,7 @@
       "light": {
         "canvas": {
           "$type": "color",
-          "$value": "#f1f2f4"
+          "$value": "#f7f8fa"
         },
         "surface": {
           "$type": "color",
@@ -345,27 +345,27 @@
         },
         "raised": {
           "$type": "color",
-          "$value": "#fdfdfe"
+          "$value": "#ffffff"
         },
         "soft": {
           "$type": "color",
-          "$value": "#f7f7f8"
+          "$value": "#f2f3f6"
         },
         "text": {
           "$type": "color",
-          "$value": "#242529"
+          "$value": "#1c1d21"
         },
         "muted": {
           "$type": "color",
-          "$value": "#61636c"
+          "$value": "#5c5f6a"
         },
         "border": {
           "$type": "color",
-          "$value": "#dedfe4"
+          "$value": "#e5e6eb"
         },
         "input-border": {
           "$type": "color",
-          "$value": "#858892"
+          "$value": "#8a8e99"
         },
         "accent": {
           "$type": "color",
@@ -419,35 +419,35 @@
       "dark": {
         "canvas": {
           "$type": "color",
-          "$value": "#17181b"
+          "$value": "#0d0e11"
         },
         "surface": {
           "$type": "color",
-          "$value": "#222327"
+          "$value": "#15161a"
         },
         "raised": {
           "$type": "color",
-          "$value": "#2b2c31"
+          "$value": "#1c1e24"
         },
         "soft": {
           "$type": "color",
-          "$value": "#2b2d33"
+          "$value": "#1b1d23"
         },
         "text": {
           "$type": "color",
-          "$value": "#f0f0f3"
+          "$value": "#f2f3f6"
         },
         "muted": {
           "$type": "color",
-          "$value": "#b7b8c1"
+          "$value": "#a1a5b2"
         },
         "border": {
           "$type": "color",
-          "$value": "#3d3f46"
+          "$value": "#2a2d36"
         },
         "input-border": {
           "$type": "color",
-          "$value": "#7e808c"
+          "$value": "#6e7382"
         },
         "accent": {
           "$type": "color",

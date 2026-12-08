@@ -383,18 +383,8 @@ function onPuckUp() {
   >
     <div class="glass-study-heading">
       <div>
-        <strong>液态 · 玻璃交互实验台</strong>
-        <p>点击或按住拖动顶部 TabBar：静置浮起悬浮胶囊，按住呈凸透镜微放大水滴并支持下方光学滑块实时调节。</p>
-        <p v-if="forceGlass && sysReducedTransparency" class="glass-study-hint">
-          检测到系统开启了「减少透明效果」，当前已为整站玻璃主题启用预览穿透；
-          <button
-            type="button"
-            class="glass-study-toggle"
-            @click="respectReduceModel = !respectReduceModel"
-          >
-            {{ respectReduceModel ? '开启预览穿透' : '切换为遵循系统无障碍实色降级' }}
-          </button>
-        </p>
+        <strong>液态玻璃光学实验室</strong>
+        <p>点击或拖动顶部 TabBar，按住拖动悬浮水滴并在下方实时调整折射与磨砂参数。</p>
       </div>
       <div class="glass-study-controls">
         <div class="glass-wallpapers" role="group" aria-label="壁纸氛围">
@@ -410,6 +400,15 @@ function onPuckUp() {
             @click="wallpaper = wp.id"
           />
         </div>
+        <UiButton
+          v-if="forceGlass && sysReducedTransparency"
+          size="sm"
+          variant="ghost"
+          title="检测到系统开启了「减少透明效果」，可切换预览穿透或遵循实色降级"
+          @click="respectReduceModel = !respectReduceModel"
+        >
+          {{ respectReduceModel ? '开启透明预览' : '遵循实色降级' }}
+        </UiButton>
         <UiButton size="sm" variant="secondary" @click="puckOffset = { x: -64, y: -4 }">水滴归位</UiButton>
         <UiSlider v-model="offset" label="背景位置" unit="%" />
       </div>
@@ -427,7 +426,6 @@ function onPuckUp() {
         <span class="glass-art-stripe" />
         <span class="glass-art-ring" />
         <span class="glass-art-orb" />
-        <span class="glass-art-caption">LIQUID<br />GLASS</span>
       </div>
       <UiSurface
         material="liquid"
@@ -537,7 +535,7 @@ function onPuckUp() {
       <div class="glass-tuners-head">
         <div>
           <strong>光学参数实时调节</strong>
-          <span>拖动滑块实时改变上方液态玻璃的轮廓大小、倒角厚度、斯涅尔折射、色散裂变、悬停放大与磨砂雾度。</span>
+          <span>实时调节上方液态玻璃的尺寸、倒角、折射、色散、缩放与磨砂雾度。</span>
         </div>
         <div class="glass-tuners-actions" role="group" aria-label="光学预设">
           <UiButton
@@ -644,54 +642,43 @@ function onPuckUp() {
 }
 .glass-study-scene[data-wallpaper="optics"] .glass-study-art {
   background:
-    radial-gradient(circle at 24% 28%, #fef3c7 0%, transparent 40%),
-    radial-gradient(circle at 76% 68%, #f472b6 0%, transparent 44%),
-    linear-gradient(125deg, #38bdf8 0%, #818cf8 34%, #1e3a8a 34.4%, #0f172a 48%, #fb923c 48.4%, #fde047 68%, #2dd4bf 68.4%, #0284c7 100%);
+    radial-gradient(ellipse 56% 64% at 24% 26%, rgba(186, 230, 253, 0.36) 0%, transparent 56%),
+    radial-gradient(ellipse 52% 62% at 78% 72%, rgba(56, 189, 248, 0.28) 0%, transparent 58%),
+    linear-gradient(135deg, #0f172a 0%, #1e293b 48%, #0c4a6e 100%);
 }
 .glass-art-stripe,
 .glass-art-ring,
-.glass-art-orb,
-.glass-art-caption {
+.glass-art-orb {
   opacity: 0;
   pointer-events: none;
 }
-.glass-study-scene[data-wallpaper="optics"] :is(.glass-art-stripe, .glass-art-ring, .glass-art-orb, .glass-art-caption) {
+.glass-study-scene[data-wallpaper="optics"] :is(.glass-art-stripe, .glass-art-ring, .glass-art-orb) {
   opacity: 1;
 }
 .glass-art-stripe {
   position: absolute;
   inset: 0;
-  background: repeating-linear-gradient(90deg, #ffffff44 0px, #ffffff44 2px, transparent 2px, transparent 26px);
+  background: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.08) 0px, rgba(255, 255, 255, 0.08) 1px, transparent 1px, transparent 28px);
 }
 .glass-art-ring {
   position: absolute;
-  left: 36%;
-  top: 6%;
-  width: 340px;
-  height: 340px;
-  border: 42px solid #f43f5e;
+  left: 38%;
+  top: 8%;
+  width: 320px;
+  height: 320px;
+  border: 24px solid rgba(125, 211, 252, 0.28);
   border-radius: 50%;
-  box-shadow: inset 0 4px 10px #ffffff99, 0 24px 48px #0f172a45;
+  box-shadow: inset 0 2px 10px rgba(255, 255, 255, 0.24), 0 24px 48px rgba(15, 23, 42, 0.35);
 }
 .glass-art-orb {
   position: absolute;
   left: 56%;
   top: 42%;
-  width: 200px;
-  height: 200px;
+  width: 190px;
+  height: 190px;
   border-radius: 50%;
-  background: radial-gradient(circle at 32% 30%, #fef08a, #22d3ee 62%, #4f46e5 100%);
-  box-shadow: 0 20px 44px #0f172a40;
-}
-.glass-study-scene[data-wallpaper="optics"] .glass-art-caption {
-  position: absolute;
-  left: 24%;
-  top: 52%;
-  font: 800 68px/.94 Georgia, serif;
-  letter-spacing: -.05em;
-  color: rgba(255, 255, 255, 0.34);
-  text-shadow: 0 6px 24px #0f172a28;
-  user-select: none;
+  background: radial-gradient(circle at 32% 30%, rgba(224, 242, 254, 0.85), rgba(56, 189, 248, 0.65) 58%, rgba(14, 116, 144, 0.8) 100%);
+  box-shadow: 0 20px 44px rgba(15, 23, 42, 0.35);
 }
 
 /* Genuine Glisse TabBar: neutral silver-white / deep charcoal capsule + synced blue clip-row + lifted magnifying lens */
@@ -932,15 +919,16 @@ function onPuckUp() {
   width: 300px;
   min-height: 0;
   color: #ffffff;
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+  --ui-glass-fill: rgba(15, 23, 42, 0.44);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
 }
-.glass-study-caption span { font-size: 11px; display: block; margin-bottom: 4px; opacity: .82; }
+.glass-study-caption span { font-size: 11px; display: block; margin-bottom: 4px; opacity: .88; }
 .glass-study-caption strong { font-size: 18px; }
-.glass-study-caption small { font-size: 12px; font-weight: 400; opacity: .86; }
+.glass-study-caption small { font-size: 12px; font-weight: 400; opacity: .9; }
 
 .glass-study-scene .ui-surface {
   --ui-surface: #ffffff;
-  --ui-glass-fill: color-mix(in srgb, #ffffff var(--ui-glass-tint, 16%), transparent);
+  --ui-glass-fill: rgba(15, 23, 42, 0.36);
   --ui-glass-blur: var(--glass-study-frost, 3px);
 }
 .ui-theme[data-ui-mode="dark"] .glass-study-scene .ui-surface {
