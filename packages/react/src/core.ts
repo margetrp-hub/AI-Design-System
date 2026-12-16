@@ -36,7 +36,7 @@ export {
   type FooterColumn,
   type UiSiteFooterProps,
   type UiSurfaceProps,
-} from "./primitives.js";
+} from "./primitives/primitives.js";
 
 export {
   UiToastProvider,
@@ -57,7 +57,7 @@ export {
   type UiProgressProps,
   type AsyncStateStatus,
   type UiAsyncStateProps,
-} from "./feedback.js";
+} from "./primitives/feedback.js";
 
 export {
   UiDropdownMenu,
@@ -77,7 +77,7 @@ export {
   type BreadcrumbItem,
   type UiBreadcrumbsProps,
   type UiCommandProps,
-} from "./navigation.js";
+} from "./navigation/navigation.js";
 
 export {
   UiStatCard,
@@ -96,14 +96,14 @@ export {
   type KeyValueEntry,
   type UiKeyValueEditorProps,
   type UiBulkActionBarProps,
-} from "./business.js";
+} from "./core/business.js";
 
 export {
   UiTagsInput,
   UiFilePicker,
   type UiTagsInputProps,
   type UiFilePickerProps,
-} from "./inputs-extra.js";
+} from "./core/inputs-extra.js";
 
 export {
   UiField,
@@ -127,7 +127,7 @@ export {
   type UiSwitchProps,
   type UiRadioGroupProps,
   type UiSettingsSectionProps,
-} from "./forms.js";
+} from "./forms/forms.js";
 
 export {
   UiTabs,
@@ -143,7 +143,7 @@ export {
   type UiTooltipProps,
   type UiPopoverProps,
   type UiPopconfirmProps,
-} from "./overlays.js";
+} from "./overlay/overlays.js";
 
 export {
   UiTable,
@@ -152,13 +152,13 @@ export {
   type UiTableProps,
   type UiPaginationProps,
   type UiDataTableProps,
-} from "./data.js";
+} from "./data/data.js";
 
 export type {
   ReactRowId,
   ReactDataColumn,
   ReactSortState,
-} from "./table-model.js";
+} from "./core/table-model.js";
 
 export {
   UiTreeView,
@@ -180,7 +180,7 @@ export {
   type UiStepperProps,
   type AvatarStackItem,
   type UiAvatarStackProps,
-} from "./workbench.js";
+} from "./workbench/workbench.js";
 
 export {
   UiToolbar,
@@ -199,7 +199,7 @@ export {
   type UiSectionNavProps,
   type WorkspaceTabItem,
   type UiWorkspaceTabsProps,
-} from "./workbench-extra.js";
+} from "./workbench/workbench-extra.js";
 
 export {
   UiModelSelector,
@@ -217,7 +217,7 @@ export {
   type RoutingTarget,
   type UiRoutingRuleCardProps,
   type UiQuotaGaugeProps,
-} from "./maas.js";
+} from "./maas/maas.js";
 
 export {
   UiRateLimitBadge,
@@ -233,7 +233,7 @@ export {
   type UiProviderBadgeProps,
   type CodeSnippetTab,
   type UiCurlPreviewProps,
-} from "./maas-gateway.js";
+} from "./maas/maas-gateway.js";
 
 export {
   UiUptimeCard,
@@ -244,7 +244,7 @@ export {
   type UiStatusIslandProps,
   type TaskLifecycleStatus,
   type UiTaskLifecycleBadgeProps,
-} from "./ops.js";
+} from "./ops/ops.js";
 
 export {
   UiEntityBanner,
@@ -262,7 +262,7 @@ export {
   type LineageNode,
   type UiDataLineagePathProps,
   type UiSchemaFieldRowProps,
-} from "./platform.js";
+} from "./platform/platform.js";
 
 export {
   UiResourceSlotTile,
@@ -279,7 +279,7 @@ export {
   type UiAuditStampProps,
   type MilestoneNode,
   type UiMilestoneTrackProps,
-} from "./platform-screen.js";
+} from "./platform/platform-screen.js";
 
 export {
   UiPermissionMatrix,
@@ -297,7 +297,7 @@ export {
   type UiSessionDeviceRowProps,
   type UiShareInvitePanelProps,
   type UiRoleBadgeProps,
-} from "./governance.js";
+} from "./governance/governance.js";
 
 export {
   UiAuditDiffRow,
@@ -312,7 +312,7 @@ export {
   type UiAccessPolicyRowProps,
   type UiMemberListRowProps,
   type UiConsentBannerProps,
-} from "./governance-security.js";
+} from "./governance/governance-security.js";
 
 export {
   UiReconcileDiff,
@@ -328,7 +328,7 @@ export {
   type UiLedgerRowProps,
   type UiCouponBatchCardProps,
   type UiPricingTierCardProps,
-} from "./billing.js";
+} from "./billing/billing.js";
 
 export {
   UiPaymentMethodTile,
@@ -345,7 +345,7 @@ export {
   type UiOrderStatusTrackProps,
   type UiReceiptCardProps,
   type UiThresholdRuleRowProps,
-} from "./billing-extra.js";
+} from "./billing/billing-extra.js";
 
 export {
   UiLogStreamPanel,
@@ -372,7 +372,7 @@ export {
   type UiQuotaAlertStripProps,
   type HealthCheckItem,
   type UiHealthCheckListProps,
-} from "./ops-monitoring.js";
+} from "./ops/ops-monitoring.js";
 
 export {
   UiStackedTags,
@@ -392,7 +392,7 @@ export {
   type UiTimePickerProps,
   type UiJsonEditorFieldProps,
   type UiSegmentedControlProps,
-} from "./advanced-inputs.js";
+} from "./forms/advanced-inputs.js";
 
 export {
   UiRatingInput,
@@ -403,7 +403,7 @@ export {
   type UiInlineEditableTextProps,
   type UiShortcutKeyProps,
   type UiHoverDetailCardProps,
-} from "./advanced-extra.js";
+} from "./advanced/advanced-extra.js";
 
 export {
   UiMediaGalleryGrid,
@@ -423,7 +423,7 @@ export {
   type SwatchOption,
   type UiColorSwatchPickerProps,
   type UiCanvasToolbarProps,
-} from "./media.js";
+} from "./media/media.js";
 
 export {
   UiInboxMessageRow,
@@ -439,7 +439,7 @@ export {
   type UiAssetMetaDrawerProps,
   type UiRichCardPreviewProps,
   type UiFormatConverterBarProps,
-} from "./media-inbox.js";
+} from "./media/media-inbox.js";
 
 export {
   UiPageHeader,
@@ -465,7 +465,7 @@ export {
   type FeatureCompareRow,
   type UiFeatureCompareTableProps,
   type UiLocaleSwitcherProps,
-} from "./shell.js";
+} from "./shell/shell.js";
 
 export {
   UiTestimonialCard,
@@ -484,7 +484,7 @@ export {
   type UiShortcutHelpDialogProps,
   type WizardStep,
   type UiWizardShellProps,
-} from "./marketing.js";
+} from "./shell/marketing.js";
 
 export {
   UiAppearancePicker,
@@ -497,7 +497,7 @@ export {
   type AppearanceDensityOption,
   type AppearanceFontSizeStop,
   type UiAppearancePickerProps,
-} from "./appearance-picker.js";
+} from "./shell/appearance-picker.js";
 
 export {
   UiQrCode,
@@ -511,4 +511,4 @@ export {
   type HeartbeatMatrixItem,
   type UiHeartbeatMatrixProps,
   type UiDualCompareProps,
-} from "./project-absorbed.js";
+} from "./core/project-absorbed.js";

@@ -58,7 +58,7 @@ npm run dev
 
 ## 在自己的项目中使用
 
-运行 `npm run pack:ui`、`npm run pack:react` 或 `npm run pack:all`（产物统一输出至 `dist/packs/`；打 `v*` Tag 时由 GitHub Actions [release.yml](.github/workflows/release.yml) 自动校验打包发布），在消费方可通过 `npm run ui -- sync --target <dir> [--mode tgz|css] [--framework <vue|react>]` 一键同步生成的 tokens、styles、effects、stream 和框架包五个 `1.16.0` tgz（或纯静态 CSS）。推荐按 **L1 核心基础 / L2 光学动效 / L3 业务区块** 分层按需导入组件与 CSS（`core` / `ai` / `effects` / `studio` 及 `languages/<name>.css` 单语言按需样式），并用 `<UiTheme theme="liquid">` 等 9 种预设键（`clarity` / `liquid` / `frost` / `frost-gold` / `tonal` / `ink` / `grid` / `paper` / `atelier`）一行展开完整 7 维主题；图表可配合 `@ai-design-system/tokens` 的 `getChartPalette()` 自动适配明暗模式，字体包按需由消费方自行安装。详见 [接入指南](docs/integration.md)。
+运行 `npm run pack:ui`、`npm run pack:react` 或 `npm run pack:all`（产物统一输出至 `dist/packs/`；打 `v*` Tag 时由 GitHub Actions [release.yml](.github/workflows/release.yml) 自动校验打包发布），在消费方可通过 `npm run ui -- sync --target <dir> [--mode tgz|css] [--framework <vue|react>]` 一键同步生成的 tokens、styles、effects、stream 和框架包五个 `1.20.0` tgz（或纯静态 CSS）。推荐按 **L1 核心基础 / L2 光学动效 / L3 业务区块** 分层按需导入组件与 CSS（`core` / `ai` / `effects` / `studio` 及 `languages/<name>.css` 单语言按需样式），并用 `<UiTheme theme="liquid">` 等 9 种预设键（`clarity` / `liquid` / `frost` / `frost-gold` / `tonal` / `ink` / `grid` / `paper` / `atelier`）一行展开完整 7 维主题；图表可配合 `@ai-design-system/tokens` 的 `getChartPalette()` 自动适配明暗模式，字体包按需由消费方自行安装。详见 [接入指南](docs/integration.md)。
 
 ```vue
 <script setup lang="ts">

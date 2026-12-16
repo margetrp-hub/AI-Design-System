@@ -1,3 +1,6 @@
+<script lang="ts">
+let mountedThemeCount = 0;
+</script>
 <script setup lang="ts">
 import { computed, onMounted, onUnmounted, provide } from "vue";
 import type { DesignStyle, FontFamily, Material, Decoration, ButtonFeel, MotionPreset } from "@ai-design-system/tokens";
@@ -55,7 +58,6 @@ const theme = computed(() =>
     messages: props.messages,
   }),
 );
-let mountedThemeCount = 0;
 onMounted(() => {
   mountedThemeCount += 1;
   if (mountedThemeCount === 1 && typeof document !== "undefined") {

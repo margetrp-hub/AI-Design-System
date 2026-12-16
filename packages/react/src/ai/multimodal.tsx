@@ -1,6 +1,6 @@
 "use client";
 import { useState, type CSSProperties } from "react";
-import { classes, useUiLocale } from "../primitives.js";
+import { classes, useUiLocale } from "../primitives/primitives.js";
 
 export interface ToolParam {
   name: string;

@@ -7,9 +7,9 @@ export {
   type UiAiSuggestionProps,
   type UiGhostInputProps,
   type UiToolActivityProps,
-} from "./ai.js";
+} from "./ai/ai.js";
 
-export { UiTaskLog, type UiTaskLogProps } from "./task-log.js";
+export { UiTaskLog, type UiTaskLogProps } from "./ai/task-log.js";
 
 export {
   UiAgentShell,

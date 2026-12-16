@@ -12,15 +12,11 @@ let css =
 css += rule(
   ".ui-theme",
   data.base,
-  "  --ui-inner-radius:max(0px,calc(var(--ui-panel-radius) - var(--ui-inset))); --ui-font-scale:1; color-scheme:light; color:var(--ui-text); font-family:var(--ui-font-sans); line-height:1.6; font-variant-numeric:tabular-nums; -webkit-font-smoothing:antialiased;\n",
+  "  --ui-inner-radius:max(0px,calc(var(--ui-panel-radius) - var(--ui-inset))); --ui-font-scale:1; --ui-font-body:var(--ui-font-sans); color-scheme:light; color:var(--ui-text); font-family:var(--ui-font-sans); line-height:1.6; font-variant-numeric:tabular-nums; -webkit-font-smoothing:antialiased;\n",
 );
 css +=
   ".ui-theme:not(:root), :where(:root.ui-theme) body { font-size:calc(var(--ui-font-base)*var(--ui-font-scale)); }\n";
-css += rule(
-  ".ui-theme[data-ui-mode='dark']",
-  data.dark,
-  "  color-scheme:dark;\n",
-);
+
 for (const [skin, values] of Object.entries(data.skins)) {
   if (Object.keys(values.base).length)
     css += rule(`.ui-theme[data-ui-skin='${skin}']`, values.base);
@@ -49,10 +45,15 @@ for (const mode of ["light", "dark"]) {
       ]),
     ),
   );
-  css += rule(
-    mode === "light" ? ".ui-theme" : ".ui-theme[data-ui-mode='dark']",
-    values,
-  );
+  if (mode === "light") {
+    css += rule(".ui-theme", values);
+  } else {
+    css += rule(
+      ".ui-theme[data-ui-mode='dark']",
+      { ...data.dark, ...values },
+      "  color-scheme:dark;\n",
+    );
+  }
 }
 for (const name of Object.keys(data.categories)) {
   css += rule(

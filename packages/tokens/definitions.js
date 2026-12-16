@@ -174,42 +174,58 @@ export const definitions = {
     },
     "cobalt": {
       "base": {
+        "canvas": "#f4f6fc",
+        "surface": "#ffffff",
+        "raised": "#ffffff",
+        "soft": "#ebf0fa",
+        "text": "#161d2e",
+        "muted": "#55627a",
+        "border": "#d5def0",
+        "input-border": "#8992a4",
         "accent": "#355ae8",
         "on-accent": "#ffffff",
-        "accent-soft": "#eef2fe"
+        "accent-soft": "#e9eefe"
       },
       "dark": {
+        "canvas": "#0c101b",
+        "surface": "#131929",
+        "raised": "#131929",
+        "soft": "#1b2338",
+        "text": "#eef2fc",
+        "muted": "#98a6c4",
+        "border": "#2a3654",
+        "input-border": "#5b6785",
         "accent": "#91adff",
-        "on-accent": "#182345",
-        "accent-soft": "#242d42"
+        "on-accent": "#101d45",
+        "accent-soft": "#212e54"
       }
     },
     "iris": {
       "base": {
         "canvas": "#f6f5f9",
         "surface": "#ffffff",
-        "raised": "#fdfcfe",
+        "raised": "#ffffff",
         "soft": "#efecf5",
-        "text": "#2b2933",
-        "muted": "#665f73",
-        "border": "#e5e1ec",
-        "input-border": "#83778d",
+        "text": "#272430",
+        "muted": "#625b70",
+        "border": "#e0dce9",
+        "input-border": "#94909d",
         "accent": "#675bb2",
         "on-accent": "#ffffff",
-        "accent-soft": "#f2eff9"
+        "accent-soft": "#efeafd"
       },
       "dark": {
-        "canvas": "#1d1b24",
-        "surface": "#292631",
-        "raised": "#332e3f",
-        "soft": "#342e3e",
+        "canvas": "#14121c",
+        "surface": "#1e1b29",
+        "raised": "#1e1b29",
+        "soft": "#282436",
         "text": "#f1eef7",
-        "muted": "#bdb3cd",
-        "border": "#494052",
-        "input-border": "#91849e",
+        "muted": "#b0a6c4",
+        "border": "#3d3752",
+        "input-border": "#6d6782",
         "accent": "#c4b9ee",
-        "on-accent": "#2e2546",
-        "accent-soft": "#3b344a"
+        "on-accent": "#251d42",
+        "accent-soft": "#352e4f"
       }
     },
     "dream-pink": {
@@ -326,58 +342,58 @@ export const definitions = {
     },
     "black-gold": {
       "base": {
-        "canvas": "#f5f3ed",
-        "surface": "#fffefb",
-        "raised": "#fffefa",
-        "soft": "#eeebe2",
-        "text": "#29271f",
-        "muted": "#6c6253",
-        "border": "#ded6c7",
-        "input-border": "#93836a",
-        "accent": "#826023",
-        "on-accent": "#ffffff",
-        "accent-soft": "#f2e9d5"
+        "canvas": "#f6f2e9",
+        "surface": "#fffdf9",
+        "raised": "#fffdf9",
+        "soft": "#eee7d8",
+        "text": "#272017",
+        "muted": "#706350",
+        "border": "#ddd3bf",
+        "input-border": "#9a907c",
+        "accent": "#8b651c",
+        "on-accent": "#fffdf8",
+        "accent-soft": "#f3e8cf"
       },
       "dark": {
-        "canvas": "#181714",
-        "surface": "#23211d",
-        "raised": "#2c2923",
-        "soft": "#302c25",
-        "text": "#f3f0e7",
-        "muted": "#bcb4a4",
-        "border": "#454036",
-        "input-border": "#91836c",
-        "accent": "#d6b879",
-        "on-accent": "#211c12",
-        "accent-soft": "#3e3526"
+        "canvas": "#080705",
+        "surface": "#13100c",
+        "raised": "#13100c",
+        "soft": "#1d1913",
+        "text": "#f4edde",
+        "muted": "#c2b49a",
+        "border": "#3c3324",
+        "input-border": "#6a6152",
+        "accent": "#dcc080",
+        "on-accent": "#141008",
+        "accent-soft": "#3a2f1c"
       }
     },
     "neutral-black": {
       "base": {
-        "canvas": "#f3f3f3",
+        "canvas": "#f9f9fb",
         "surface": "#ffffff",
-        "raised": "#fdfdfd",
-        "soft": "#eeeeee",
-        "text": "#242424",
-        "muted": "#606060",
-        "border": "#dddddd",
-        "input-border": "#888888",
-        "accent": "#414141",
+        "raised": "#ffffff",
+        "soft": "#f2f2f5",
+        "text": "#0a0a0c",
+        "muted": "#60606b",
+        "border": "#e4e4ea",
+        "input-border": "#919197",
+        "accent": "#111115",
         "on-accent": "#ffffff",
-        "accent-soft": "#e6e6e6"
+        "accent-soft": "#ebebf0"
       },
       "dark": {
-        "canvas": "#171717",
-        "surface": "#242424",
-        "raised": "#2d2d2d",
-        "soft": "#303030",
-        "text": "#f1f1f1",
-        "muted": "#b8b8b8",
-        "border": "#454545",
-        "input-border": "#909090",
-        "accent": "#dedede",
-        "on-accent": "#252525",
-        "accent-soft": "#3c3c3c"
+        "canvas": "#050506",
+        "surface": "#0c0c10",
+        "raised": "#0c0c10",
+        "soft": "#15151a",
+        "text": "#f5f5f7",
+        "muted": "#92929d",
+        "border": "#25252c",
+        "input-border": "#606067",
+        "accent": "#f4f4f6",
+        "on-accent": "#09090b",
+        "accent-soft": "#222228"
       }
     },
     "glacier": {
@@ -412,25 +428,25 @@ export const definitions = {
       "base": {
         "canvas": "#f4efe4",
         "surface": "#faf6ed",
-        "raised": "#fdfaf2",
+        "raised": "#faf6ed",
         "soft": "#ede6d6",
         "text": "#271f1a",
         "muted": "#5f5247",
         "border": "#dcd2bf",
-        "input-border": "#8b7b68",
+        "input-border": "#958b78",
         "accent": "#b83828",
         "on-accent": "#ffffff",
         "accent-soft": "#f7e6e1"
       },
       "dark": {
-        "canvas": "#191512",
-        "surface": "#231d18",
-        "raised": "#2c241e",
-        "soft": "#2e2620",
-        "text": "#f0e8da",
-        "muted": "#bdb09d",
-        "border": "#4a3e34",
-        "input-border": "#968572",
+        "canvas": "#16120f",
+        "surface": "#211b17",
+        "raised": "#211b17",
+        "soft": "#2c241e",
+        "text": "#f2eadc",
+        "muted": "#bfb19d",
+        "border": "#473b31",
+        "input-border": "#73675d",
         "accent": "#e37e6b",
         "on-accent": "#23120e",
         "accent-soft": "#3f241f"
@@ -440,28 +456,28 @@ export const definitions = {
       "base": {
         "canvas": "#f3f1ec",
         "surface": "#faf9f5",
-        "raised": "#fdfcf9",
+        "raised": "#faf9f5",
         "soft": "#e9e6de",
         "text": "#1f2a2d",
         "muted": "#4f5c60",
         "border": "#d4d0c5",
-        "input-border": "#758285",
+        "input-border": "#928e83",
         "accent": "#355a66",
         "on-accent": "#ffffff",
-        "accent-soft": "#e5eff2"
+        "accent-soft": "#e3eff2"
       },
       "dark": {
-        "canvas": "#151819",
-        "surface": "#1e2224",
-        "raised": "#272c2f",
-        "soft": "#282d30",
-        "text": "#eceae3",
-        "muted": "#b4b9b5",
-        "border": "#3c4447",
-        "input-border": "#7f8d91",
-        "accent": "#8bb8c4",
-        "on-accent": "#142328",
-        "accent-soft": "#22343a"
+        "canvas": "#111618",
+        "surface": "#192124",
+        "raised": "#192124",
+        "soft": "#222d31",
+        "text": "#e6eff1",
+        "muted": "#9eb3b8",
+        "border": "#334349",
+        "input-border": "#5f6f75",
+        "accent": "#7fb3c2",
+        "on-accent": "#0d1d22",
+        "accent-soft": "#21373f"
       }
     },
     "google": {
@@ -576,6 +592,174 @@ export const definitions = {
         "accent": "#e6e6e6",
         "on-accent": "#1c1d21",
         "accent-soft": "#353740"
+      }
+    },
+    "liquid-glass": {
+      "base": {
+        "canvas": "#eef3fa",
+        "surface": "#ffffff",
+        "raised": "#ffffff",
+        "soft": "#f0f5fc",
+        "text": "#131b26",
+        "muted": "#5c6b7e",
+        "border": "#d8e3f0",
+        "input-border": "#8893a0",
+        "accent": "#0b66e4",
+        "on-accent": "#ffffff",
+        "accent-soft": "#e6f0ff"
+      },
+      "dark": {
+        "canvas": "#080c14",
+        "surface": "#121826",
+        "raised": "#121826",
+        "soft": "#1a2234",
+        "text": "#f2f6fc",
+        "muted": "#97a6bc",
+        "border": "#28344b",
+        "input-border": "#5b677e",
+        "accent": "#38a3ff",
+        "on-accent": "#061326",
+        "accent-soft": "#132a4a"
+      }
+    },
+    "wasteland-industrial": {
+      "base": {
+        "canvas": "#eceff2",
+        "surface": "#f9fafb",
+        "raised": "#f9fafb",
+        "soft": "#e3e7ec",
+        "text": "#15181c",
+        "muted": "#525b66",
+        "border": "#c8d0da",
+        "input-border": "#878f99",
+        "accent": "#c45109",
+        "on-accent": "#ffffff",
+        "accent-soft": "#fbe6d5"
+      },
+      "dark": {
+        "canvas": "#0b0e12",
+        "surface": "#13181e",
+        "raised": "#13181e",
+        "soft": "#1b222a",
+        "text": "#eef1f4",
+        "muted": "#8e98a4",
+        "border": "#2a333f",
+        "input-border": "#5e6773",
+        "accent": "#f59e0b",
+        "on-accent": "#140f05",
+        "accent-soft": "#36270e"
+      }
+    },
+    "workspace": {
+      "base": {
+        "canvas": "#f5f7fa",
+        "surface": "#ffffff",
+        "raised": "#fbfcfe",
+        "soft": "#f0f4fa",
+        "text": "#303133",
+        "muted": "#606266",
+        "border": "#d7dde8",
+        "input-border": "#7c879a",
+        "accent": "#2b5aed",
+        "on-accent": "#ffffff",
+        "accent-soft": "#e9effe"
+      },
+      "dark": {
+        "canvas": "#0d1117",
+        "surface": "#161b22",
+        "raised": "#1f2632",
+        "soft": "#1c232d",
+        "text": "#edf2fa",
+        "muted": "#b7c2d2",
+        "border": "#364152",
+        "input-border": "#73849d",
+        "accent": "#a5baff",
+        "on-accent": "#122350",
+        "accent-soft": "#23345c"
+      }
+    },
+    "warm": {
+      "base": {
+        "canvas": "#f5f3ed",
+        "surface": "#fffefb",
+        "raised": "#fffefa",
+        "soft": "#eeebe2",
+        "text": "#29271f",
+        "muted": "#6c6253",
+        "border": "#ded6c7",
+        "input-border": "#93836a",
+        "accent": "#826023",
+        "on-accent": "#ffffff",
+        "accent-soft": "#f2e9d5"
+      },
+      "dark": {
+        "canvas": "#181714",
+        "surface": "#23211d",
+        "raised": "#2c2923",
+        "soft": "#302c25",
+        "text": "#f3f0e7",
+        "muted": "#bcb4a4",
+        "border": "#454036",
+        "input-border": "#91836c",
+        "accent": "#d6b879",
+        "on-accent": "#211c12",
+        "accent-soft": "#3e3526"
+      }
+    },
+    "bento": {
+      "base": {
+        "canvas": "#faf7f2",
+        "surface": "#ffffff",
+        "raised": "#ffffff",
+        "soft": "#f3eee6",
+        "text": "#1c1917",
+        "muted": "#665e55",
+        "border": "#e5dfd5",
+        "input-border": "#90877c",
+        "accent": "#4f46e5",
+        "on-accent": "#ffffff",
+        "accent-soft": "#eef2ff"
+      },
+      "dark": {
+        "canvas": "#141210",
+        "surface": "#1c1917",
+        "raised": "#231f1c",
+        "soft": "#282320",
+        "text": "#f5f2ed",
+        "muted": "#a89f96",
+        "border": "#332d28",
+        "input-border": "#6d655d",
+        "accent": "#818cf8",
+        "on-accent": "#13112b",
+        "accent-soft": "#232042"
+      }
+    },
+    "obsidian": {
+      "base": {
+        "canvas": "#f3f5f9",
+        "surface": "#ffffff",
+        "raised": "#ffffff",
+        "soft": "#e9edf5",
+        "text": "#0f172a",
+        "muted": "#475569",
+        "border": "#cfd7e6",
+        "input-border": "#828da0",
+        "accent": "#6d28d9",
+        "on-accent": "#ffffff",
+        "accent-soft": "#ede9fe"
+      },
+      "dark": {
+        "canvas": "#000000",
+        "surface": "#090b10",
+        "raised": "#0f131c",
+        "soft": "#131824",
+        "text": "#f8fafc",
+        "muted": "#94a3b8",
+        "border": "#21293d",
+        "input-border": "#5b6782",
+        "accent": "#a78bfa",
+        "on-accent": "#0b0618",
+        "accent-soft": "#1e1638"
       }
     }
   },
@@ -790,6 +974,28 @@ export const definitions = {
       "shadow": "0 1px 2px #20232c08, 0 4px 16px #20232c05",
       "overlay-shadow": "0 8px 24px #00000014, 0 24px 64px #00000024",
       "button-shadow": "inset 0 1px 0 #ffffff28",
+      "button-travel": "1px"
+    },
+    "bento": {
+      "radius": "12px",
+      "panel-radius": "22px",
+      "stroke": "1px",
+      "frame": "var(--ui-border)",
+      "heading-weight": "600",
+      "shadow": "0 2px 6px rgba(28, 25, 23, 0.04), 0 12px 28px -6px rgba(28, 25, 23, 0.08)",
+      "overlay-shadow": "0 16px 48px -8px rgba(28, 25, 23, 0.18)",
+      "button-shadow": "0 1px 2px rgba(28, 25, 23, 0.06)",
+      "button-travel": "1px"
+    },
+    "obsidian": {
+      "radius": "10px",
+      "panel-radius": "16px",
+      "stroke": "1px",
+      "frame": "color-mix(in srgb, var(--ui-accent) 28%, var(--ui-border))",
+      "heading-weight": "600",
+      "shadow": "inset 0 1px 0 color-mix(in srgb, var(--ui-accent) 18%, transparent), 0 8px 28px -6px rgba(0, 0, 0, 0.28)",
+      "overlay-shadow": "inset 0 1px 0 color-mix(in srgb, var(--ui-accent) 24%, transparent), 0 24px 64px -8px rgba(0, 0, 0, 0.52)",
+      "button-shadow": "0 0 0 1px color-mix(in srgb, var(--ui-accent) 20%, transparent)",
       "button-travel": "1px"
     }
   },

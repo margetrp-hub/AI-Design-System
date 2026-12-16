@@ -7,6 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.20.0] - 2026-12-16
+
+### Added & Changed
+
+- **Unified 10 `THEME_PACKS` & 2 New Visual Languages (`packages/tokens`, `packages/styles`, `packages/ui`, `packages/react`, `apps/catalog`)**:
+  - Consolidated 10 canonical `THEME_PACKS` (`liquid`, `ink`, `wasteland`, `tonal`, `paper`, `atelier`, `pop`, `nexus`, `bento`, `obsidian`) in `@ai-design-system/tokens/appearance-presets`, driving both Vue and React `THEME_PRESETS` from a single source of truth while retaining legacy preset aliases (`clarity`, `frost`, `frost-gold`, `grid`).
+  - Added `bento` and `obsidian` Tier-1 visual languages (`packages/styles/languages/bento.css`, `packages/styles/languages/obsidian.css`) plus 6 palettes (`liquid-glass`, `wasteland-industrial`, `workspace`, `warm`, `bento`, `obsidian`).
+  - Unified `UiLayout.vue` and all 12 language slices on `data-ui-design` (replacing legacy `data-language`) and expanded `packages/styles/layered.css` cascade layers (`@layer base, components, languages, effects`).
+- **React Domain Modularization & Parity Fixes (`packages/react`, `packages/ui`, `packages/styles`)**:
+  - Reorganized `packages/react/src/` into domain subdirectories (`primitives/`, `core/`, `forms/`, `navigation/`, `overlay/`, `data/`, `workbench/`, `maas/`, `ops/`, `platform/`, `governance/`, `billing/`, `media/`, `shell/`, `advanced/`, `ai/`, `effects/`).
+  - Aligned React `UiButton` default `variant` to `"secondary"` (matching Vue), forwarded `holdDuration` handlers and merged ref on `<Slot>` (`asChild`), replaced stale `--ui-ink` references with `--ui-text`, and hoisted `mountedThemeCount` to module scope in `UiTheme.vue`.
+
 ## [1.15.0] - 2026-12-07
 
 ### Added & Enhanced

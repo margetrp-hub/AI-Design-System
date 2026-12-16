@@ -9,7 +9,7 @@ import {
   filterRows,
   sortRows,
   toggleSelection,
-} from "../packages/react/dist/table-model.js";
+} from "../packages/react/dist/core/table-model.js";
 import { computeVirtualWindow as computeVueVirtualWindow } from "../packages/ui/src/core/table-model.ts";
 import * as ReactAll from "../packages/react/dist/index.js";
 import * as ReactCore from "../packages/react/dist/core.js";
@@ -800,7 +800,7 @@ test("React UiAppearancePicker SSR renders visual theme cards and font-size rang
   assert.doesNotMatch(hiddenResetHtml, /恢复默认/);
   assert.match(hiddenResetHtml, /16px/);
 
-  const reactApMod = await import("../packages/react/dist/appearance-picker.js");
+  const reactApMod = await import("../packages/react/dist/shell/appearance-picker.js");
   const tokenApMod = await import("@ai-design-system/tokens/appearance-presets");
   assert.equal(reactApMod.DEFAULT_BUNDLES, tokenApMod.DEFAULT_BUNDLES);
   assert.equal(reactApMod.DEFAULT_FONT_STOPS, tokenApMod.DEFAULT_FONT_STOPS);

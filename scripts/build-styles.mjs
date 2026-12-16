@@ -21,9 +21,11 @@ const allDesigns = [
   "astryx",
   "brutal",
   "nexus",
+  "bento",
+  "obsidian",
 ];
 
-const tier1Designs = ["base", "ios", "geist", "astryx", "carbon", "atelier", "glass", "material", "brutal", "nexus"];
+const tier1Designs = ["base", "ios", "geist", "astryx", "carbon", "atelier", "glass", "material", "brutal", "nexus", "bento", "obsidian"];
 
 function splitTopLevelBlocks(cssText) {
   const blocks = [];
@@ -87,7 +89,7 @@ function splitTopLevelBlocks(cssText) {
 
 function mentionedDesigns(text) {
   const found = new Set();
-  for (const match of text.matchAll(/data-(?:ui-design|language)="([a-z-]+)"/g)) {
+  for (const match of text.matchAll(/data-ui-design="([a-z-]+)"/g)) {
     found.add(match[1]);
   }
   return found;

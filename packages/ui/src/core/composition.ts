@@ -45,6 +45,8 @@ export const compositionChoices = {
     ["astryx", "素构 · 温润纸墨"],
     ["brutal", "波普 · 粗野扁平"],
     ["nexus", "玄枢 · 商业中台"],
+    ["bento", "便当 · 柔影卡片"],
+    ["obsidian", "曜石 · 极光终端"],
   ],
   material: [
     ["solid", "实体"],

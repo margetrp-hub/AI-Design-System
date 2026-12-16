@@ -237,7 +237,7 @@
 .ui-spark-area-card[data-tone="success"] { color: var(--ui-success); }
 .ui-spark-area-card[data-tone="warning"] { color: var(--ui-warning); }
 .ui-spark-area-card[data-tone="danger"] { color: var(--ui-danger); }
-.ui-spark-area-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; color: var(--ui-ink); }
+.ui-spark-area-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; color: var(--ui-text); }
 .ui-spark-area-title { font-size: 13px; color: var(--ui-muted); }
 .ui-spark-area-value { font-size: 1.05rem; }
 .ui-spark-area-value small { font-weight: 400; color: var(--ui-muted); }
@@ -251,13 +251,13 @@
 .ui-arc-gauge-track { stroke: var(--ui-soft); }
 .ui-arc-gauge-safe { stroke: color-mix(in srgb, var(--ui-success) 38%, transparent); }
 .ui-arc-gauge-fill { stroke: currentColor; transition: stroke-dashoffset 220ms var(--ui-ease); }
-.ui-arc-gauge-val { font-size: 18px; font-weight: 700; fill: var(--ui-ink); }
+.ui-arc-gauge-val { font-size: 18px; font-weight: 700; fill: var(--ui-text); }
 .ui-arc-gauge-lbl { font-size: 11px; fill: var(--ui-muted); }
 
 .ui-heartbeat-matrix { display: grid; gap: 10px; padding: var(--ui-inset, 14px); border: 1px solid var(--ui-border); border-radius: var(--ui-panel-radius); background: var(--ui-surface); }
 .ui-heartbeat-matrix-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
 .ui-heartbeat-matrix-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(156px, 1fr)); gap: 8px; }
-.ui-heartbeat-cell { display: flex; align-items: center; gap: 6px; padding: 7px 9px; border: 1px solid var(--ui-border); border-radius: var(--ui-radius); background: var(--ui-soft); color: var(--ui-ink); font-size: 12px; cursor: pointer; text-align: left; transition: border-color 150ms var(--ui-ease), background-color 150ms var(--ui-ease); }
+.ui-heartbeat-cell { display: flex; align-items: center; gap: 6px; padding: 7px 9px; border: 1px solid var(--ui-border); border-radius: var(--ui-radius); background: var(--ui-soft); color: var(--ui-text); font-size: 12px; cursor: pointer; text-align: left; transition: border-color 150ms var(--ui-ease), background-color 150ms var(--ui-ease); }
 .ui-heartbeat-cell[aria-pressed="true"] { border-color: var(--ui-accent); background: color-mix(in srgb, var(--ui-accent) 10%, var(--ui-surface)); }
 .ui-heartbeat-cell-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; background: var(--ui-muted); }
 .ui-heartbeat-cell[data-status="ok"] .ui-heartbeat-cell-dot { background: var(--ui-success); }
@@ -274,7 +274,7 @@
 .ui-dual-compare-layer { position: relative; width: 100%; height: 100%; min-height: 190px; }
 .ui-dual-compare-overlay { position: absolute; inset: 0; }
 .ui-dual-compare-layer img, .ui-dual-compare-pane img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.ui-dual-compare-placeholder { display: grid; place-items: center; min-height: 190px; padding: 24px; background: var(--ui-soft); color: var(--ui-ink); font-weight: 600; }
+.ui-dual-compare-placeholder { display: grid; place-items: center; min-height: 190px; padding: 24px; background: var(--ui-soft); color: var(--ui-text); font-weight: 600; }
 .ui-dual-compare-tag { position: absolute; top: 8px; left: 8px; z-index: 2; padding: 2px 8px; border-radius: 999px; background: color-mix(in srgb, var(--ui-surface) 88%, transparent); border: 1px solid var(--ui-border); font-size: 11px; font-weight: 600; }
 .ui-dual-compare-tag[data-side="after"] { left: auto; right: 8px; }
 .ui-dual-compare-handle { position: absolute; top: 0; bottom: 0; z-index: 3; width: 2px; padding: 0; border: 0; background: var(--ui-accent); transform: translateX(-50%); cursor: ew-resize; }

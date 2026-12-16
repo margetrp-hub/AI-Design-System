@@ -67,6 +67,8 @@ const DESIGN_SHORT_LABELS: Record<DesignStyle, string> = {
   astryx: "素构",
   brutal: "波普",
   nexus: "玄枢",
+  bento: "便当",
+  obsidian: "曜石",
 };
 </script>
 <template>

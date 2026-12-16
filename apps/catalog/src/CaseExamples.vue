@@ -27,6 +27,8 @@ const DESIGN_FILTERS: ReadonlyArray<{ id: "全部" | DesignStyle; label: string 
   { id: "astryx", label: "素构" },
   { id: "brutal", label: "波普" },
   { id: "nexus", label: "玄枢" },
+  { id: "bento", label: "便当" },
+  { id: "obsidian", label: "曜石" },
 ];
 
 const DESIGN_LABELS: Record<DesignStyle, string> = {
@@ -40,6 +42,8 @@ const DESIGN_LABELS: Record<DesignStyle, string> = {
   astryx: "素构",
   brutal: "波普",
   nexus: "玄枢",
+  bento: "便当",
+  obsidian: "曜石",
 };
 
 const categories = [

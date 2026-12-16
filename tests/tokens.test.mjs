@@ -376,14 +376,14 @@ test('google palette, material (Google M3) design slice, and liquid glass RGB ch
   const materialCss = readFileSync(new URL('../packages/styles/languages/material.css', import.meta.url), 'utf8')
   const glassCss = readFileSync(new URL('../packages/styles/languages/glass.css', import.meta.url), 'utf8')
   assert.match(materialCss, /\[data-ui-design="material"\]/)
-  assert.match(materialCss, /data-language="material"/)
+  assert.match(materialCss, /data-ui-design="material"/)
   assert.match(glassCss, /\[data-ui-design="glass"\]/)
   assert.match(glassCss, /\[data-ui-force-glass="true"\]/)
   assert.match(glassCss, /\[data-rim="true"\]/)
   assert.match(glassCss, /--ui-lens-rim/)
 
   const vueLens = readFileSync(new URL('../packages/ui/src/motion/UiLens.vue', import.meta.url), 'utf8')
-  const reactPrimitives = readFileSync(new URL('../packages/react/src/primitives.tsx', import.meta.url), 'utf8')
+  const reactPrimitives = readFileSync(new URL('../packages/react/src/primitives/primitives.tsx', import.meta.url), 'utf8')
   for (const src of [vueLens, reactPrimitives]) {
     assert.match(src, /buildLiquidLensMaps/)
     assert.match(src, /feDisplacementMap/)
@@ -406,7 +406,7 @@ test('independent ios palette, iOS 26 design slice, and DTCG export work cleanly
 
   const iosCss = readFileSync(new URL('../packages/styles/languages/ios.css', import.meta.url), 'utf8')
   assert.match(iosCss, /\[data-ui-design="ios"\]/)
-  assert.match(iosCss, /data-language="ios"/)
+  assert.match(iosCss, /data-ui-design="ios"/)
   assert.match(iosCss, /34c759/)
 })
 
@@ -422,8 +422,10 @@ test('P1 THEME_PRESETS, de-branded 10 Chinese design names, control anatomy and 
     ['astryx', '素构 · 温润纸墨'],
     ['brutal', '波普 · 粗野扁平'],
     ['nexus', '玄枢 · 商业中台'],
+    ['bento', '便当 · 柔影卡片'],
+    ['obsidian', '曜石 · 极光终端'],
   ])
-  assert.equal(appearancePresets.DEFAULT_DESIGNS.length, 10)
+  assert.equal(appearancePresets.DEFAULT_DESIGNS.length, 12)
   for (const [id, label] of expectedLabels) {
     const entry = appearancePresets.DEFAULT_DESIGNS.find((item) => item.value === id)
     assert.ok(entry, `Missing ${id} in DEFAULT_DESIGNS`)
@@ -448,9 +450,9 @@ test('P1 THEME_PRESETS, de-branded 10 Chinese design names, control anatomy and 
   const languagesCss = readFileSync(new URL('../packages/styles/languages.css', import.meta.url), 'utf8')
   assert.ok(Buffer.byteLength(languagesCss, 'utf8') <= 65536, `languages.css exceeds 65536B: ${Buffer.byteLength(languagesCss, 'utf8')}`)
 
-  for (const design of ['base', 'ios', 'glass', 'material', 'geist', 'carbon', 'astryx', 'brutal', 'nexus']) {
+  for (const design of ['base', 'ios', 'glass', 'material', 'geist', 'carbon', 'astryx', 'brutal', 'nexus', 'bento', 'obsidian']) {
     const slice = readFileSync(new URL(`../packages/styles/languages/${design}.css`, import.meta.url), 'utf8')
-    assert.match(slice, new RegExp(`data-language="${design}"`), `${design}.css shell`)
+    assert.match(slice, new RegExp(`data-ui-design="${design}"`), `${design}.css shell`)
     for (const cls of ['.ui-button', '.ui-switch-track', '.ui-slider-thumb', '.ui-input', '.ui-tab', '.ui-checkbox', '.ui-table', '.ui-dialog']) {
       assert.ok(slice.includes(cls), `${design}.css missing ${cls}`)
     }

@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
-import { classes, UiButton } from "../primitives.js";
-import { UiProgress } from "../feedback.js";
+import { classes, UiButton } from "../primitives/primitives.js";
+import { UiProgress } from "../primitives/feedback.js";
 
 export interface UiVariableChipProps {
   name: string;

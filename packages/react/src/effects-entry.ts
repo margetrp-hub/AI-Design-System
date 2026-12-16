@@ -7,7 +7,7 @@ export {
   type UiAuthCharactersProps,
   type UiGlowBorderProps,
   type UiAuthLayoutProps,
-} from "./effects.js";
+} from "./effects/effects.js";
 
 export {
   UiSignalOrbit,
@@ -18,7 +18,7 @@ export {
   type UiCommandDockProps,
   type UiTerminalProps,
   type UiTimelineProps,
-} from "./showcase.js";
+} from "./effects/showcase.js";
 
 export {
   UiLiquidGlassDock,
@@ -33,7 +33,7 @@ export {
   type UiOrbitalMagnifierProps,
   type UiLiquidMorphButtonProps,
   type UiGyroResonatorProps,
-} from "./optical.js";
+} from "./effects/optical.js";
 
 export {
   UiDitherCanvas,
@@ -55,7 +55,7 @@ export {
   type UiElasticSliderProps,
   type UiWaveLoaderProps,
   type WaveLoaderVariant,
-} from "./craft.js";
+} from "./effects/craft.js";
 
 export {
   UiSlideToConfirm,
@@ -70,7 +70,7 @@ export {
   type UiPaymentSealProps,
   type PaymentSealStatus,
   type UiMagneticFieldProps,
-} from "./interaction.js";
+} from "./effects/interaction.js";
 
 export {
   UiActionFeedbackButton,
@@ -87,7 +87,7 @@ export {
   type UiAnimatedChecklistProps,
   type UiPaginationDotsProps,
   type UiRippleSurfaceProps,
-} from "./microinteractions.js";
+} from "./effects/microinteractions.js";
 
 export type {
   OrbitNode,

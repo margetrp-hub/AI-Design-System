@@ -5,6 +5,7 @@ export type Density = "comfortable" | "compact";
 export type { Palette } from "@ai-design-system/tokens";
 import type { Palette } from "@ai-design-system/tokens";
 import type { DesignStyle, FontFamily, Material, Decoration, ButtonFeel, MotionPreset } from "@ai-design-system/tokens";
+import { THEME_PACKS } from "@ai-design-system/tokens/appearance-presets";
 import {
   DEFAULT_LOCALE,
   getLocaleDirection,
@@ -17,7 +18,7 @@ import {
 } from "@ai-design-system/tokens/i18n";
 export type { UiLocale, TextDirection, LocaleOption, PartialUiMessages } from "@ai-design-system/tokens/i18n";
 export type Theme = {
-  skin: Skin;
+  skin?: Skin;
   mode: Mode;
   density: Density;
   scale: number;
@@ -37,17 +38,20 @@ export type Theme = {
 };
 
 export type ThemePresetName =
-  | "clarity"
   | "liquid"
-  | "frost"
-  | "frost-gold"
-  | "tonal"
   | "ink"
-  | "grid"
+  | "wasteland"
+  | "tonal"
   | "paper"
   | "atelier"
   | "pop"
-  | "nexus";
+  | "nexus"
+  | "bento"
+  | "obsidian"
+  | "clarity"
+  | "frost"
+  | "frost-gold"
+  | "grid";
 
 export type ThemePreset = Partial<Theme> & {
   design: DesignStyle;
@@ -61,132 +65,37 @@ export type ThemePreset = Partial<Theme> & {
   motion: MotionPreset;
 };
 
+function packToPreset(pack: (typeof THEME_PACKS)[keyof typeof THEME_PACKS]): ThemePreset {
+  return {
+    ...(pack.mode === "dark" ? { mode: "dark" } : {}),
+    design: pack.design as DesignStyle,
+    palette: pack.palette as Palette,
+    material: pack.material,
+    glassVariant: pack.glassVariant,
+    ...(pack.transparency !== undefined ? { transparency: pack.transparency } : {}),
+    decoration: pack.decoration as Decoration,
+    font: pack.font as FontFamily,
+    headingFont: pack.headingFont as FontFamily,
+    buttonFeel: pack.buttonFeel as ButtonFeel,
+    motion: pack.motion as MotionPreset,
+  };
+}
+
 export const THEME_PRESETS: Readonly<Record<ThemePresetName, ThemePreset>> = Object.freeze({
-  clarity: {
-    design: "base",
-    palette: "cobalt",
-    material: "solid",
-    glassVariant: "regular",
-    decoration: "none",
-    font: "geist",
-    headingFont: "geist",
-    buttonFeel: "flat",
-    motion: "crisp",
-  },
-  liquid: {
-    design: "ios",
-    palette: "ios",
-    material: "liquid",
-    glassVariant: "clear",
-    transparency: 52,
-    decoration: "none",
-    font: "system",
-    headingFont: "system",
-    buttonFeel: "standard",
-    motion: "soft",
-  },
-  frost: {
-    design: "glass",
-    palette: "glacier",
-    material: "frosted",
-    glassVariant: "regular",
-    transparency: 76,
-    decoration: "gradient",
-    font: "manrope",
-    headingFont: "space-grotesk",
-    buttonFeel: "standard",
-    motion: "soft",
-  },
-  "frost-gold": {
-    mode: "dark",
-    design: "glass",
-    palette: "black-gold",
-    material: "frosted",
-    glassVariant: "regular",
-    transparency: 74,
-    decoration: "brushed",
-    font: "manrope",
-    headingFont: "fraunces",
-    buttonFeel: "standard",
-    motion: "soft",
-  },
-  tonal: {
-    design: "material",
-    palette: "google",
-    material: "solid",
-    glassVariant: "regular",
-    decoration: "none",
-    font: "manrope",
-    headingFont: "manrope",
-    buttonFeel: "standard",
-    motion: "standard",
-  },
-  ink: {
-    design: "geist",
-    palette: "neutral-black",
-    material: "solid",
-    glassVariant: "regular",
-    decoration: "grid",
-    font: "geist",
-    headingFont: "geist",
-    buttonFeel: "flat",
-    motion: "crisp",
-  },
-  grid: {
-    design: "carbon",
-    palette: "cobalt",
-    material: "solid",
-    glassVariant: "regular",
-    decoration: "none",
-    font: "system",
-    headingFont: "space-grotesk",
-    buttonFeel: "flat",
-    motion: "crisp",
-  },
-  paper: {
-    design: "astryx",
-    palette: "vermilion",
-    material: "solid",
-    glassVariant: "regular",
-    decoration: "paper",
-    font: "noto-sans",
-    headingFont: "noto-serif",
-    buttonFeel: "stamp",
-    motion: "crisp",
-  },
-  atelier: {
-    design: "atelier",
-    palette: "iris",
-    material: "solid",
-    glassVariant: "regular",
-    decoration: "gradient",
-    font: "manrope",
-    headingFont: "fraunces",
-    buttonFeel: "tactile",
-    motion: "soft",
-  },
-  pop: {
-    design: "brutal",
-    palette: "pop",
-    material: "solid",
-    glassVariant: "regular",
-    decoration: "none",
-    font: "space-grotesk",
-    headingFont: "space-grotesk",
-    buttonFeel: "stamp",
-    motion: "crisp",
-  },
-  nexus: {
-    design: "nexus",
-    palette: "nexus",
-    material: "solid",
-    glassVariant: "regular",
-    decoration: "none",
-    font: "geist",
-    headingFont: "geist",
-    buttonFeel: "standard",
-    motion: "crisp",
-  },
+  liquid: packToPreset(THEME_PACKS.liquid),
+  ink: packToPreset(THEME_PACKS.ink),
+  wasteland: packToPreset(THEME_PACKS.wasteland),
+  tonal: packToPreset(THEME_PACKS.tonal),
+  paper: packToPreset(THEME_PACKS.paper),
+  atelier: packToPreset(THEME_PACKS.atelier),
+  pop: packToPreset(THEME_PACKS.pop),
+  nexus: packToPreset(THEME_PACKS.nexus),
+  bento: packToPreset(THEME_PACKS.bento),
+  obsidian: packToPreset(THEME_PACKS.obsidian),
+  clarity: packToPreset(THEME_PACKS.ink),
+  frost: packToPreset(THEME_PACKS.liquid),
+  "frost-gold": packToPreset(THEME_PACKS.obsidian),
+  grid: packToPreset(THEME_PACKS.wasteland),
 });
 
 export function resolveThemePreset(
@@ -198,7 +107,6 @@ export function resolveThemePreset(
     Object.entries(overrides).filter(([, value]) => value !== undefined),
   ) as Partial<Theme>;
   return {
-    skin: "console",
     mode: "light",
     density: "comfortable",
     scale: 1,
@@ -225,7 +133,7 @@ export function themeAttrs(theme?: Theme) {
   const normalizedLocale = theme?.locale ? normalizeLocale(theme.locale) : undefined;
   const resolvedDir = theme?.dir ?? (normalizedLocale ? getLocaleDirection(normalizedLocale) : undefined);
   return {
-    "data-ui-skin": theme?.skin ?? "console",
+    "data-ui-skin": theme?.skin,
     "data-ui-mode": theme?.mode ?? "light",
     "data-ui-density": theme?.density ?? "comfortable",
     "data-ui-palette": theme?.palette ?? "default",

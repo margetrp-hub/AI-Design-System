@@ -9,8 +9,8 @@ import {
   type KeyboardEvent as ReactKeyboardEvent,
   type ReactNode,
 } from "react";
-import { classes, UiButton } from "../primitives.js";
-import { UiCopyButton } from "../feedback.js";
+import { classes, UiButton } from "../primitives/primitives.js";
+import { UiCopyButton } from "../primitives/feedback.js";
 
 export interface UiAgentShellProps extends ComponentPropsWithoutRef<"section"> {
   mode?: "standalone" | "embedded" | "qa";

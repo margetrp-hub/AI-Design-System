@@ -1,7 +1,11 @@
 /* Tailwind CSS v4 / CSS Cascade Layers friendly entry: keeps utilities higher priority. */
+@layer base, components, languages, effects;
+
 @import "@ai-design-system/tokens/tokens.css" layer(base);
 @import "./core.css" layer(components);
-@import "./languages.css" layer(components);
+@import "./ai.css" layer(components);
+@import "./languages.css" layer(languages);
+@import "./effects.css" layer(effects);
 
 /* @property at-rules must remain unlayered top-level per CSS Cascade Layers spec */
 @property --ui-fade-start {

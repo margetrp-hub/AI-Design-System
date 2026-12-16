@@ -14,7 +14,13 @@ export type Palette =
   | "google"
   | "ios"
   | "pop"
-  | "nexus";
+  | "nexus"
+  | "bento"
+  | "obsidian"
+  | "liquid-glass"
+  | "wasteland-industrial"
+  | "workspace"
+  | "warm";
 export type CategoryColor =
   "blue" | "violet" | "teal" | "amber" | "rose" | "lime";
 export type ColorRecipe = "workbench" | "soft" | "garden";
@@ -34,7 +40,9 @@ export type DesignStyle =
   | "atelier"
   | "astryx"
   | "brutal"
-  | "nexus";
+  | "nexus"
+  | "bento"
+  | "obsidian";
 export type FontFamily =
   | "system"
   | "geist"

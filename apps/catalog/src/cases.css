@@ -88,7 +88,7 @@
   border-radius: 0;
   background: transparent;
   color: var(--ui-text);
-  font: 12.5px var(--ui-font);
+  font: 12.5px var(--ui-font-sans, system-ui);
 }
 .case-result-count {
   margin-inline-start: auto;
@@ -104,7 +104,7 @@
   background: none;
   color: var(--ui-text);
   cursor: pointer;
-  font: 12px var(--ui-font);
+  font: 12px var(--ui-font-sans, system-ui);
   padding: 4px 0;
 }
 .case-categories {
@@ -125,7 +125,7 @@
   background: transparent;
   padding: 5px 10px;
   color: var(--ui-muted);
-  font: 12.5px/1.4 var(--ui-font);
+  font: 12.5px/1.4 var(--ui-font-sans, system-ui);
   cursor: pointer;
   transition:
     background-color 140ms,
@@ -338,7 +338,7 @@
 .case-library-notes .case-ai-brief {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
-  font-family: var(--ui-font);
+  font-family: var(--ui-font-sans, system-ui);
 }
 .case-library-notes > div {
   min-width: 0;

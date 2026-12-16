@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { classes, UiButton } from "../primitives.js";
+import { classes, UiButton } from "../primitives/primitives.js";
 
 export interface ContextSegment {
   label: string;

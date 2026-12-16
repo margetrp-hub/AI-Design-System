@@ -177,6 +177,8 @@ const DESIGN_TO_PRESET: Record<DesignStyle, ThemePresetName> = {
   astryx: "paper",
   brutal: "pop",
   nexus: "nexus",
+  bento: "bento",
+  obsidian: "obsidian",
 };
 const visualLanguage = computed({
   get: () => appearance.value.design ?? "base",
@@ -307,29 +309,31 @@ const topbarBundles: AppearanceBundleOption[] = [
   { id: "astryx-jade", label: "素构 · 青绿", design: "astryx", palette: "jade", mode: "light", swatches: ["#f4f5f6", "#35765d"] },
   { id: "pop-brutal", label: "波普 · 粗野扁平", design: "brutal", palette: "pop", mode: "light", swatches: ["#ffd400", "#111111"] },
   { id: "nexus-console", label: "玄枢 · 商业中台", design: "nexus", palette: "nexus", mode: "light", swatches: ["#f1f2f4", "#282828"] },
+  { id: "wasteland-industrial", label: "废土 · 工业重工", design: "carbon", palette: "wasteland-industrial", mode: "dark", swatches: ["#0b0e12", "#f59e0b"] },
+  { id: "bento-saas", label: "便当 · 柔影卡片", design: "bento", palette: "bento", mode: "light", swatches: ["#faf7f2", "#4f46e5"] },
+  { id: "obsidian-oled", label: "曜石 · 极光终端", design: "obsidian", palette: "obsidian", mode: "dark", swatches: ["#000000", "#a78bfa"] },
 ];
 const pickerFont = computed<string>({
   get: () => {
     const f = appearance.value.font ?? "geist";
-    if (f === "fraunces" || f === "noto-serif") return "editorial";
-    if (f === "plex-mono") return "mono";
+    if (f === "fraunces" || f === "noto-serif") return "noto-serif";
+    if (f === "plex-mono") return "plex-mono";
     if (f === "system") return "system";
     return "geist";
   },
   set: (val: string) => {
-    const mapped: FontFamily =
-      val === "editorial" ? "fraunces" : val === "mono" ? "plex-mono" : (val as FontFamily);
+    const mapped: FontFamily = (val === "editorial" ? "noto-serif" : val === "mono" ? "plex-mono" : val) as FontFamily;
     appearance.value.font = mapped;
     appearance.value.headingFont = mapped;
   },
 });
 function applyAppearancePatch(next: Partial<Theme> & { fontSize?: number }) {
+  if (next.design) visualLanguage.value = next.design;
   if (next.mode) mode.value = next.mode;
   if (next.palette && palettes.some((p) => p.value === next.palette)) {
     palette.value = next.palette;
   }
   if (next.density) density.value = next.density;
-  if (next.design) visualLanguage.value = next.design;
   if (next.font) {
     appearance.value.font = next.font;
     appearance.value.headingFont = next.headingFont ?? next.font;
@@ -550,7 +554,7 @@ onUnmounted(() => {
 });
 function applyAppearance(next: Theme) {
   const prev = captureAppearanceSnapshot();
-  skin.value = next.skin;
+  skin.value = next.skin ?? skin.value;
   palette.value = next.palette ?? "default";
   mode.value = next.mode;
   density.value = next.density;
