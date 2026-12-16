@@ -7,8 +7,21 @@ import { root, manifestPath, inputHashes } from "../build-registry.mjs";
 export const VALID_FRAMEWORKS = ["vue", "react"];
 export const VALID_LAYERS = ["core", "ai", "effects", "studio"];
 export const VALID_PAGES = ["landing", "admin", "settings", "ai", "auth"];
-export const VALID_DESIGNS = ["base", "ios", "glass", "material", "geist", "carbon", "atelier", "astryx"];
-export const VALID_SYNC_MODES = ["tgz", "css"];
+export const VALID_DESIGNS = [
+  "base",
+  "ios",
+  "material",
+  "glass",
+  "geist",
+  "carbon",
+  "atelier",
+  "astryx",
+  "brutal",
+  "nexus",
+  "bento",
+  "obsidian",
+];
+export const VALID_SYNC_MODES = ["tgz", "css", "workspace"];
 
 export function okResult(payload, rawText = undefined, exitCode = 0) {
   return rawText !== undefined
@@ -582,7 +595,7 @@ export function runSync({ target, mode = "tgz", framework, dryRun = false } = {}
   if (error) return error;
 
   if (!VALID_SYNC_MODES.includes(mode)) {
-    return failResult("invalid", "Sync --mode must be tgz or css.");
+    return failResult("invalid", "Sync --mode must be tgz, css, or workspace.");
   }
   if (!target || String(target).startsWith("--")) {
     return failResult("invalid", "sync requires --target <dir>");
@@ -601,6 +614,11 @@ export function runSync({ target, mode = "tgz", framework, dryRun = false } = {}
         from: path.join(root, "packages", "tokens", "tokens.css"),
         to: path.join(resolvedTarget, "tokens.css"),
         name: "tokens.css",
+      },
+      {
+        from: path.join(root, "packages", "tokens", "appearance-presets.js"),
+        to: path.join(resolvedTarget, "appearance-presets.js"),
+        name: "appearance-presets.js",
       },
       ...["core.css", "languages.css", "effects.css", "ai.css"].map((name) => ({
         from: path.join(root, "packages", "styles", name),
@@ -637,7 +655,7 @@ export function runSync({ target, mode = "tgz", framework, dryRun = false } = {}
       `@ai-design-system/styles ${stylesVersion}`,
       "License: MIT",
       `Source: https://github.com/margetrp-hub/AI-Design-System (${commitShort})`,
-      "Files: tokens.css, core.css, languages.css, effects.css, ai.css",
+      "Files: tokens.css, appearance-presets.js, core.css, languages.css, effects.css, ai.css",
       "",
     ].join("\n");
     if (!dryRun) {
@@ -652,6 +670,80 @@ export function runSync({ target, mode = "tgz", framework, dryRun = false } = {}
       target: resolvedTarget,
       files: copies.map((c) => c.name),
       versionFile: "VERSION.txt",
+    });
+  }
+
+  if (mode === "workspace") {
+    if (framework !== undefined) {
+      const fwError = validateFramework(manifest, framework, "sync --mode workspace accepts --framework vue or --framework react");
+      if (fwError) return fwError;
+    }
+    const pkgNames = [
+      "tokens",
+      "styles",
+      "effects",
+      "stream",
+      ...(framework === "vue" ? ["ui"] : framework === "react" ? ["react"] : ["ui", "react"]),
+    ];
+    const rootVersion = JSON.parse(readFileSync(path.join(root, "package.json"), "utf8")).version;
+    const syncedPackages = [];
+    const missingEntries = [];
+    for (const pkgName of pkgNames) {
+      const srcDir = path.join(root, "packages", pkgName);
+      const pkgJsonPath = path.join(srcDir, "package.json");
+      if (!existsSync(pkgJsonPath)) {
+        missingEntries.push(`packages/${pkgName}/package.json`);
+        continue;
+      }
+      const pkgJson = JSON.parse(readFileSync(pkgJsonPath, "utf8"));
+      const fileEntries = Array.isArray(pkgJson.files) ? pkgJson.files : [];
+      const resolvedEntries = ["package.json", ...fileEntries];
+      for (const entry of resolvedEntries) {
+        const cleanEntry = entry.replace(/\/+$/, "");
+        const absEntry = path.join(srcDir, cleanEntry);
+        if (!existsSync(absEntry)) {
+          missingEntries.push(`packages/${pkgName}/${cleanEntry}`);
+        }
+      }
+      syncedPackages.push({
+        name: pkgJson.name,
+        dir: pkgName,
+        version: pkgJson.version,
+        entries: resolvedEntries,
+        srcDir,
+      });
+    }
+    if (!dryRun && missingEntries.length) {
+      return failResult(
+        "stale",
+        "Missing built package artifacts for workspace sync. Run npm run build:styles, build:ui, and build:react first.",
+        { missing: missingEntries },
+        4,
+      );
+    }
+    if (!dryRun) {
+      mkdirSync(resolvedTarget, { recursive: true });
+      for (const pkg of syncedPackages) {
+        const destDir = path.join(resolvedTarget, pkg.dir);
+        rmSync(destDir, { recursive: true, force: true });
+        mkdirSync(destDir, { recursive: true });
+        for (const entry of pkg.entries) {
+          const cleanEntry = entry.replace(/\/+$/, "");
+          const from = path.join(pkg.srcDir, cleanEntry);
+          const to = path.join(destDir, cleanEntry);
+          if (!existsSync(from)) continue;
+          mkdirSync(path.dirname(to), { recursive: true });
+          cpSync(from, to, { recursive: true });
+        }
+      }
+    }
+    return okResult({
+      state: dryRun ? "dry-run" : "synced",
+      mode: "workspace",
+      framework: framework ?? "all",
+      version: rootVersion,
+      target: resolvedTarget,
+      packages: syncedPackages.map(({ name, dir, version }) => ({ name, dir, version })),
     });
   }
 
@@ -928,7 +1020,7 @@ export function runBrief({ framework, page = "landing", design } = {}) {
     ...components.map((c) => `- \`${c.name}\` (\`${c.importPath}\`, layer: \`${c.layer}\`) — ${c.purpose}`),
     "",
     "## 3. 样式接入层",
-    `- 推荐样式层：${[...styleLayers].map((l) => `\`@ai-design-system/styles/${l}.css\``).join(" → ")}（Tailwind v4 宿主使用 \`${pkgMeta.layeredStyles}\`）；**10 套主力视觉语言**（\`base\` / \`ios\` / \`material\` / \`glass\` / \`geist\` / \`astryx\` / \`carbon\` / \`atelier\` / \`brutal\` / \`nexus\`）均支持单语言按需引入 \`@ai-design-system/styles/languages/<name>.css\`，\`skins\` 为兼容别名层。`,
+    `- 推荐样式层：${[...styleLayers].map((l) => `\`@ai-design-system/styles/${l}.css\``).join(" → ")}（Tailwind v4 宿主使用 \`${pkgMeta.layeredStyles}\`）；**12 套主力视觉语言**（\`base\` / \`ios\` / \`material\` / \`glass\` / \`geist\` / \`astryx\` / \`carbon\` / \`atelier\` / \`brutal\` / \`nexus\` / \`bento\` / \`obsidian\`）均支持单语言按需引入 \`@ai-design-system/styles/languages/<name>.css\`，\`skins\` 为兼容别名层。`,
     "",
     "## 4. Decision Ledger（设计决策台账模板）",
     `| ${decisionLedgerColumns.join(" | ")} |`,

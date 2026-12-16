@@ -32,6 +32,8 @@ export const coreDesignIds = [
   "astryx",
   "brutal",
   "nexus",
+  "bento",
+  "obsidian",
 ] as const;
 export const compositionChoices = {
   design: [
@@ -386,6 +388,12 @@ const options: Record<string, readonly string[]> = {
     "ios",
     "pop",
     "nexus",
+    "bento",
+    "obsidian",
+    "liquid-glass",
+    "wasteland-industrial",
+    "workspace",
+    "warm",
   ],
   mode: ["light", "dark"],
   density: ["comfortable", "compact"],

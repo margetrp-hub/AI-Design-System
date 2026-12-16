@@ -11,14 +11,23 @@ export interface AppearanceBundlePreview {
 
 export interface AppearanceBundleOption {
   id: string;
+  packId?: ThemePackName;
   label: string;
   description?: string;
   badge?: string;
   design: string;
   palette: string;
   mode: "light" | "dark";
+  material?: "solid" | "frosted" | "glass" | "liquid";
+  glassVariant?: "clear" | "regular";
+  transparency?: number;
+  decoration?: string;
+  font?: string;
+  headingFont?: string;
+  buttonFeel?: string;
+  motion?: string;
   preview?: AppearanceBundlePreview;
-  swatches?: readonly [string, string];
+  swatches?: readonly string[];
 }
 
 export interface AppearanceDesignOption {
@@ -39,6 +48,12 @@ export interface AppearanceFontOption {
   label: string;
   sample?: string;
   family: string;
+  description?: string;
+}
+
+export interface AppearanceDecorationOption {
+  value: string;
+  label: string;
   description?: string;
 }
 
@@ -75,14 +90,43 @@ export interface AppearanceFontMetrics {
   tickCount: number;
 }
 
+export interface AppearanceRootState {
+  mode?: "light" | "dark" | "system";
+  design?: string;
+  palette?: string;
+  density?: "comfortable" | "compact";
+  font?: string;
+  headingFont?: string | null;
+  material?: "solid" | "frosted" | "glass" | "liquid";
+  glassVariant?: "clear" | "regular";
+  transparency?: number;
+  decoration?: string;
+  buttonFeel?: string;
+  motion?: string;
+  pack?: string | null;
+  fontSize?: number;
+}
+
+export interface ApplyAppearanceOptions {
+  syncThemeColor?: boolean;
+  themeColor?: string;
+  transition?: boolean;
+}
+
 export const DEFAULT_FONT_STOPS: ReadonlyArray<AppearanceFontSizeStop>;
 export const DEFAULT_FONT_SIZE_STOPS: ReadonlyArray<AppearanceFontSizeStop>;
 export const DEFAULT_DENSITIES: ReadonlyArray<AppearanceDensityOption>;
 export const DEFAULT_DESIGNS: ReadonlyArray<AppearanceDesignOption>;
 export const DEFAULT_PALETTES: ReadonlyArray<AppearancePaletteOption>;
+export const ALL_PALETTES: ReadonlyArray<AppearancePaletteOption>;
 export const DEFAULT_FONTS: ReadonlyArray<AppearanceFontOption>;
+export const ALL_FONTS: ReadonlyArray<AppearanceFontOption>;
+export const DEFAULT_DECORATIONS: ReadonlyArray<AppearanceDecorationOption>;
+
 export type ThemePackName =
   | "liquid"
+  | "frost"
+  | "frost-gold"
   | "ink"
   | "wasteland"
   | "tonal"
@@ -113,14 +157,27 @@ export interface ThemePackOption {
 }
 
 export const THEME_PACKS: Readonly<Record<ThemePackName, ThemePackOption>>;
+export const THEME_PACK_LIST: ReadonlyArray<ThemePackOption>;
+export const LEGACY_THEME_PACK_ALIASES: Readonly<Record<string, ThemePackName>>;
 export const THEME_PRESETS: Readonly<Record<ThemePackName, Partial<ThemePackOption>>>;
 export const DEFAULT_BUNDLES: ReadonlyArray<AppearanceBundleOption>;
 export const APPEARANCE_TAB_ORDER: ReadonlyArray<{ id: AppearanceTab; label: string }>;
 export const APPEARANCE_MODE_CARDS: ReadonlyArray<AppearanceModeCard>;
 
+export function resolveThemePack(idOrAlias?: string | null): ThemePackOption | undefined;
+
 export function resolveAppearanceBundlePreview(
   bundle: AppearanceBundleOption,
+  previewMode?: "light" | "dark",
 ): AppearanceBundlePreview;
+
+export function withThemeTransition(applyTheme: () => void): void;
+
+export function applyAppearanceToRoot<T extends HTMLElement = HTMLElement>(
+  state?: AppearanceRootState,
+  root?: T | null,
+  options?: ApplyAppearanceOptions,
+): T | null;
 
 export function formatAppearanceFontSizeTag(
   value: number,

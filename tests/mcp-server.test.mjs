@@ -8,6 +8,7 @@ import { fileURLToPath } from "node:url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const mcpScript = path.join(root, "scripts", "mcp-server.mjs");
+const rootPkgVersion = JSON.parse(readFileSync(path.join(root, "package.json"), "utf8")).version;
 
 function createMcpClient(frameMode = "ndjson") {
   const child = spawn(process.execPath, [mcpScript], {
@@ -108,7 +109,7 @@ function createMcpClient(frameMode = "ndjson") {
 
 test("package.json exposes ui:mcp script without altering version or dependencies", () => {
   const pkg = JSON.parse(readFileSync(path.join(root, "package.json"), "utf8"));
-  assert.equal(pkg.version, "1.20.0");
+  assert.equal(pkg.version, rootPkgVersion);
   assert.equal(pkg.scripts["ui:mcp"], "node scripts/mcp-server.mjs");
 });
 
@@ -123,7 +124,7 @@ test("MCP server handles NDJSON handshake, 9 tools, 3 resources, 2 prompts, and 
     });
     assert.equal(init.result.protocolVersion, "2024-11-05");
     assert.equal(init.result.serverInfo.name, "ohlao-craft-ui-mcp");
-    assert.equal(init.result.serverInfo.version, "1.20.0");
+    assert.equal(init.result.serverInfo.version, rootPkgVersion);
     assert.ok(init.result.capabilities.tools);
     assert.ok(init.result.capabilities.resources);
     assert.ok(init.result.capabilities.prompts);
@@ -196,7 +197,7 @@ test("MCP server handles NDJSON handshake, 9 tools, 3 resources, 2 prompts, and 
       arguments: { framework: "vue", page: "admin", design: "geist", raw: true },
     });
     assert.equal(briefRes.result.isError, false);
-    assert.match(briefRes.result.content[0].text, /# DESIGN\.md · ADMIN 设计简报（vue · geist · v1\.20\.0）/);
+    assert.ok(briefRes.result.content[0].text.includes(`# DESIGN.md · ADMIN 设计简报（vue · geist · v${rootPkgVersion}）`));
 
     // Tools: design_prompt
     const promptRes = await client.request("tools/call", {
@@ -244,6 +245,10 @@ test("MCP server handles NDJSON handshake, 9 tools, 3 resources, 2 prompts, and 
       ["ios", "ios"],
       ["pop", "brutal"],
       ["nexus", "nexus"],
+      ["bento", "bento"],
+      ["obsidian", "obsidian"],
+      ["liquid-glass", "glass"],
+      ["wasteland-industrial", "carbon"],
     ]) {
       const pRes = await client.request("tools/call", {
         name: "design_tokens",

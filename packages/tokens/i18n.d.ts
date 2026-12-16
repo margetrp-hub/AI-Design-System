@@ -74,6 +74,40 @@ export interface UiMessageBundle {
     readonly rateLabel: string;
     readonly endCall: string;
   };
+  readonly appearance: {
+    readonly title: string;
+    readonly triggerLabel: string;
+    readonly tabsAriaLabel: string;
+    readonly tabTheme: string;
+    readonly tabStyle: string;
+    readonly tabTypography: string;
+    readonly modeLabel: string;
+    readonly modeGroupLabel: string;
+    readonly modeLight: string;
+    readonly modeDark: string;
+    readonly modeSystem: string;
+    readonly modeLockedDefault: string;
+    readonly bundlesLabel: string;
+    readonly bundlesMeta: string;
+    readonly palettesLabel: string;
+    readonly designsLabel: string;
+    readonly decorationsLabel: string;
+    readonly densitiesLabel: string;
+    readonly densityCompactFallback: string;
+    readonly densityComfortableFallback: string;
+    readonly fontSizeLabel: string;
+    readonly fontSizeReset: string;
+    readonly fontSizeDecrease: string;
+    readonly fontSizeIncrease: string;
+    readonly fontSizeSliderLabel: string;
+    readonly fontSizePreviewTitle: string;
+    readonly fontsLabel: string;
+    readonly fontDemoText: string;
+    readonly resetLabel: string;
+    readonly shortLight: string;
+    readonly shortDark: string;
+    readonly shortSystem: string;
+  };
 }
 
 export type PartialUiMessages = {

@@ -17,7 +17,7 @@ import {
 } from "./lib/ui-engine.mjs";
 
 const USAGE =
-  "Usage: npm run ui -- <find|show|list|prompt|install|brief> --framework <vue|react> [--layer <core|ai|effects|studio>] [--dir vendor] [--page <landing|admin|settings|ai|auth>] [--design <name>] [--raw] [query]; npm run ui -- sync --target <dir> [--mode <tgz|css>] [--framework <vue|react>] [--dry-run]; npm run ui -- audit [targetPath] [--raw]; npm run ui -- optimize [targetPath] [--fix] [--raw]; npm run ui -- doctor";
+  "Usage: npm run ui -- <find|show|list|prompt|install|brief> --framework <vue|react> [--layer <core|ai|effects|studio>] [--dir vendor] [--page <landing|admin|settings|ai|auth>] [--design <name>] [--raw] [query]; npm run ui -- sync --target <dir> [--mode <tgz|css|workspace>] [--framework <vue|react>] [--dry-run]; npm run ui -- audit [targetPath] [--raw]; npm run ui -- optimize [targetPath] [--fix] [--raw]; npm run ui -- doctor";
 
 const args = process.argv.slice(2);
 const command = args.shift();
@@ -91,7 +91,7 @@ if (hasMode && command !== "sync") {
   emitAndExit(failResult("invalid", "--mode is only supported with sync"));
 }
 if (!VALID_SYNC_MODES.includes(modeArg)) {
-  emitAndExit(failResult("invalid", "Sync --mode must be tgz or css."));
+  emitAndExit(failResult("invalid", "Sync --mode must be tgz, css, or workspace."));
 }
 
 const dryRun = takeFlag("--dry-run");

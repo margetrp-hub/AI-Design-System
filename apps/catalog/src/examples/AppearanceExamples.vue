@@ -11,6 +11,8 @@ import {
   UiSwitch,
   UiTabs,
   UiTheme,
+  DEFAULT_BUNDLES,
+  DEFAULT_DECORATIONS,
   type AppearanceBundleOption,
   type DesignStyle,
   type FontFamily,
@@ -22,8 +24,9 @@ import DemoCard from "../DemoCard.vue";
 const emit = defineEmits<{ applyTheme: [theme: Partial<Theme> & { fontSize?: number }] }>();
 
 const mode = ref<"light" | "dark">("light");
-const design = ref<DesignStyle>("glass");
-const palette = ref<string>("glacier");
+const design = ref<DesignStyle>("ios");
+const palette = ref<string>("ios");
+const decoration = ref<string>("none");
 const font = ref<string>("geist");
 const density = ref<"comfortable" | "compact">("comfortable");
 const fontSize = ref<number>(16);
@@ -32,89 +35,7 @@ const codeTab = ref<"vue" | "react">("vue");
 const sampleNote = ref("主题对比草稿保留");
 const sampleToggle = ref(true);
 
-const bundles: AppearanceBundleOption[] = [
-  {
-    id: "liquid-glacier",
-    label: "冰川玻璃 · 液态玻璃",
-    badge: "默认",
-    description: "高透磨砂玻璃与冰川青蓝折射高光",
-    design: "glass",
-    palette: "glacier",
-    mode: "light",
-    swatches: ["#eef5fc", "#0e63e5"],
-    preview: {
-      bg: "linear-gradient(135deg, #eef6ff 0%, #dcebff 100%)",
-      surface: "rgba(255, 255, 255, 0.86)",
-      accent: "#0e63e5",
-      text: "#1e293b",
-      border: "rgba(14, 99, 229, 0.22)",
-      glass: true,
-    },
-  },
-  {
-    id: "liquid-black-gold",
-    label: "黑金流光 · 液态玻璃",
-    badge: "黑金融合",
-    description: "深邃曜石玻璃搭配 24K 香槟金棱线光泽",
-    design: "glass",
-    palette: "black-gold",
-    mode: "dark",
-    swatches: ["#0b0a08", "#e2be68"],
-    preview: {
-      bg: "linear-gradient(135deg, #110f0b 0%, #241d11 100%)",
-      surface: "rgba(255, 240, 200, 0.09)",
-      accent: "#e2be68",
-      text: "#f8f0dc",
-      border: "rgba(226, 190, 104, 0.32)",
-      glass: true,
-    },
-  },
-  {
-    id: "liquid-glacier-dark",
-    label: "深海极光 · 液态玻璃",
-    badge: "深邃护眼",
-    description: "夜幕深海磨砂层与天青微光边缘",
-    design: "glass",
-    palette: "glacier",
-    mode: "dark",
-    swatches: ["#091120", "#5cb2ff"],
-    preview: {
-      bg: "linear-gradient(135deg, #071021 0%, #0f2442 100%)",
-      surface: "rgba(148, 203, 255, 0.11)",
-      accent: "#5cb2ff",
-      text: "#e6f3ff",
-      border: "rgba(92, 178, 255, 0.28)",
-      glass: true,
-    },
-  },
-  {
-    id: "geist-dark",
-    label: "墨界 · 深空",
-    description: "高对比精密开发者暗色网格",
-    design: "geist",
-    palette: "neutral-black",
-    mode: "dark",
-    swatches: ["#0d1118", "#f8fafc"],
-  },
-  {
-    id: "astryx-jade",
-    label: "素构 · 青绿",
-    description: "灰色内嵌底面与圆润胶囊操作",
-    design: "astryx",
-    palette: "jade",
-    mode: "light",
-    swatches: ["#f4f5f6", "#35765d"],
-  },
-  {
-    id: "atelier-iris",
-    label: "织光 · 鸢尾",
-    description: "大标题轻盈彩域展示",
-    design: "atelier",
-    palette: "iris",
-    mode: "light",
-    swatches: ["#f7f5ff", "#675bb2"],
-  },
-];
+const bundles = DEFAULT_BUNDLES;
 
 const mappedPalette = computed<Palette>(() => palette.value as Palette);
 const mappedFont = computed<FontFamily>(() =>
@@ -132,12 +53,15 @@ function selectBundle(bundle: AppearanceBundleOption) {
   mode.value = bundle.mode;
   design.value = bundle.design as DesignStyle;
   palette.value = bundle.palette;
+  if (bundle.decoration) decoration.value = bundle.decoration;
+  if (bundle.font) font.value = bundle.font;
 }
 
 function resetAppearance() {
   mode.value = "light";
-  design.value = "glass";
-  palette.value = "glacier";
+  design.value = "ios";
+  palette.value = "ios";
+  decoration.value = "none";
   font.value = "geist";
   density.value = "comfortable";
   fontSize.value = 16;
@@ -231,10 +155,12 @@ export function AppearanceControl() {
                 v-model:mode="mode"
                 v-model:design="design"
                 v-model:palette="palette"
+                v-model:decoration="decoration"
                 v-model:font="font"
                 v-model:font-size="fontSize"
                 v-model:density="density"
                 :bundles="bundles"
+                :decorations="DEFAULT_DECORATIONS"
                 align="start"
                 label="顶栏外观弹层示例"
                 show-reset
@@ -262,10 +188,12 @@ export function AppearanceControl() {
             v-model:mode="mode"
             v-model:design="design"
             v-model:palette="palette"
+            v-model:decoration="decoration"
             v-model:font="font"
             v-model:font-size="fontSize"
             v-model:density="density"
             :bundles="bundles"
+            :decorations="DEFAULT_DECORATIONS"
             show-reset
             @select-bundle="selectBundle"
             @reset="resetAppearance"

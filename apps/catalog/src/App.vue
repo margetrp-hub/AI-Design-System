@@ -29,7 +29,12 @@ import {
   UiTabs,
   UiAppearancePicker,
   UiToastProvider,
+  DEFAULT_BUNDLES,
   type AppearanceBundleOption,
+  type ButtonFeel,
+  type Decoration,
+  type Material,
+  type MotionPreset,
   type Skin,
   type Palette,
   type Mode,
@@ -215,112 +220,9 @@ const forceGlassPreview = computed(
     !respectSystemReduce.value,
 );
 const topbarPickerOpen = ref(false);
-const topbarBundles: AppearanceBundleOption[] = [
-  {
-    id: "ios-liquid-glass",
-    label: "液态 · 玻璃 · 浅色",
-    badge: "液态玻璃",
-    description: "流体壁纸、透明折射镜片与宽椭圆控件",
-    design: "ios",
-    palette: "ios",
-    mode: "light",
-    swatches: ["#e6eefb", "#007aff"],
-    preview: {
-      bg: "linear-gradient(135deg, #60a5fa 0%, #f472b6 55%, #fb923c 100%)",
-      surface: "rgba(255, 255, 255, 0.56)",
-      accent: "#007aff",
-      text: "#1d1d1f",
-      border: "rgba(255, 255, 255, 0.78)",
-      glass: true,
-    },
-  },
-  {
-    id: "ios-liquid-dark",
-    label: "液态 · 玻璃 · 深空",
-    badge: "液态深空",
-    description: "深空夜幕极光搭配中性烟灰透明玻璃与亮晴空蓝",
-    design: "ios",
-    palette: "ios",
-    mode: "dark",
-    swatches: ["#090b10", "#0a84ff"],
-    preview: {
-      bg: "linear-gradient(135deg, #0c192c 0%, #1e1b4b 55%, #3b0764 100%)",
-      surface: "rgba(34, 35, 42, 0.62)",
-      accent: "#0a84ff",
-      text: "#f5f5f7",
-      border: "rgba(255, 255, 255, 0.22)",
-      glass: true,
-    },
-  },
-  {
-    id: "google-m3-light",
-    label: "彩阶 · 质感 · 浅色",
-    badge: "彩阶浅色",
-    description: "色调分层无硬框卡片、胶囊高亮与柔和浮影",
-    design: "material",
-    palette: "google",
-    mode: "light",
-    swatches: ["#f0f4f9", "#0b57d0"],
-    preview: {
-      bg: "#f0f4f9",
-      surface: "#ffffff",
-      accent: "#0b57d0",
-      text: "#1f1f1f",
-      border: "transparent",
-    },
-  },
-  {
-    id: "google-m3-dark",
-    label: "彩阶 · 质感 · 深空",
-    badge: "彩阶深空",
-    description: "深炭黑多级表面、天蓝胶囊与夜幕柔和投影",
-    design: "material",
-    palette: "google",
-    mode: "dark",
-    swatches: ["#131314", "#a8c7fa"],
-    preview: {
-      bg: "#131314",
-      surface: "#1e1f20",
-      accent: "#a8c7fa",
-      text: "#e3e3e3",
-      border: "transparent",
-    },
-  },
-  {
-    id: "liquid-black-gold",
-    label: "霜降 · 黑金",
-    badge: "霜降黑金",
-    description: "深邃曜石霜透玻璃搭配 24K 香槟金棱线折射光泽",
-    design: "glass",
-    palette: "black-gold",
-    mode: "dark",
-    swatches: ["#0b0a08", "#e2be68"],
-    preview: {
-      bg: "linear-gradient(135deg, #110f0b 0%, #241d11 100%)",
-      surface: "rgba(255, 240, 200, 0.09)",
-      accent: "#e2be68",
-      text: "#f8f0dc",
-      border: "rgba(226, 190, 104, 0.32)",
-      glass: true,
-    },
-  },
-  { id: "geist-dark", label: "墨界 · 深空", design: "geist", palette: "neutral-black", mode: "dark", swatches: ["#0d1118", "#f8fafc"] },
-  { id: "carbon-blueprint", label: "格构 · 蓝图", design: "carbon", palette: "cobalt", mode: "dark", swatches: ["#161616", "#0f62fe"] },
-  { id: "astryx-jade", label: "素构 · 青绿", design: "astryx", palette: "jade", mode: "light", swatches: ["#f4f5f6", "#35765d"] },
-  { id: "pop-brutal", label: "波普 · 粗野扁平", design: "brutal", palette: "pop", mode: "light", swatches: ["#ffd400", "#111111"] },
-  { id: "nexus-console", label: "玄枢 · 商业中台", design: "nexus", palette: "nexus", mode: "light", swatches: ["#f1f2f4", "#282828"] },
-  { id: "wasteland-industrial", label: "废土 · 工业重工", design: "carbon", palette: "wasteland-industrial", mode: "dark", swatches: ["#0b0e12", "#f59e0b"] },
-  { id: "bento-saas", label: "便当 · 柔影卡片", design: "bento", palette: "bento", mode: "light", swatches: ["#faf7f2", "#4f46e5"] },
-  { id: "obsidian-oled", label: "曜石 · 极光终端", design: "obsidian", palette: "obsidian", mode: "dark", swatches: ["#000000", "#a78bfa"] },
-];
+const topbarBundles = DEFAULT_BUNDLES;
 const pickerFont = computed<string>({
-  get: () => {
-    const f = appearance.value.font ?? "geist";
-    if (f === "fraunces" || f === "noto-serif") return "noto-serif";
-    if (f === "plex-mono") return "plex-mono";
-    if (f === "system") return "system";
-    return "geist";
-  },
+  get: () => appearance.value.font ?? "geist",
   set: (val: string) => {
     const mapped: FontFamily = (val === "editorial" ? "noto-serif" : val === "mono" ? "plex-mono" : val) as FontFamily;
     appearance.value.font = mapped;
@@ -334,6 +236,14 @@ function applyAppearancePatch(next: Partial<Theme> & { fontSize?: number }) {
     palette.value = next.palette;
   }
   if (next.density) density.value = next.density;
+  if (next.material) appearance.value.material = next.material;
+  if (next.glassVariant) appearance.value.glassVariant = next.glassVariant;
+  if (next.transparency !== undefined && Number.isFinite(next.transparency)) {
+    appearance.value.transparency = next.transparency;
+  }
+  if (next.decoration) appearance.value.decoration = next.decoration;
+  if (next.buttonFeel) appearance.value.buttonFeel = next.buttonFeel;
+  if (next.motion) appearance.value.motion = next.motion;
   if (next.font) {
     appearance.value.font = next.font;
     appearance.value.headingFont = next.headingFont ?? next.font;
@@ -349,6 +259,14 @@ function handlePickerBundle(bundle: AppearanceBundleOption) {
     design: bundle.design as DesignStyle,
     palette: bundle.palette as Palette,
     mode: bundle.mode,
+    material: bundle.material as Material | undefined,
+    glassVariant: bundle.glassVariant,
+    transparency: bundle.transparency,
+    decoration: bundle.decoration as Decoration | undefined,
+    font: bundle.font as FontFamily | undefined,
+    headingFont: bundle.headingFont as FontFamily | undefined,
+    buttonFeel: bundle.buttonFeel as ButtonFeel | undefined,
+    motion: bundle.motion as MotionPreset | undefined,
   });
 }
 function handlePickerPalette(val: string) {

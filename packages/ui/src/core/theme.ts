@@ -93,8 +93,8 @@ export const THEME_PRESETS: Readonly<Record<ThemePresetName, ThemePreset>> = Obj
   bento: packToPreset(THEME_PACKS.bento),
   obsidian: packToPreset(THEME_PACKS.obsidian),
   clarity: packToPreset(THEME_PACKS.ink),
-  frost: packToPreset(THEME_PACKS.liquid),
-  "frost-gold": packToPreset(THEME_PACKS.obsidian),
+  frost: packToPreset(THEME_PACKS.frost),
+  "frost-gold": packToPreset(THEME_PACKS["frost-gold"]),
   grid: packToPreset(THEME_PACKS.wasteland),
 });
 

@@ -1,6 +1,6 @@
 # MCP Server 接入与主动优化指南
 
-OHLao Craft UI 内置**零外部运行时依赖**的原生 Model Context Protocol（MCP）Server（`ohlao-craft-ui-mcp`），让 Antigravity、Grok Build、Claude Code、Codex、Gemini CLI、Cursor 等 AI 编程工具无需拼接命令行参数即可直接查询**已验证的 445 个 Vue / React 生产导出**、实时解析语义与 W3C DTCG 令牌、读取 `DESIGN.md` 设计契约，并在交付前后执行审美门禁（`design_audit`）与消费侧主动优化（`design_optimize`）。
+OHLao Craft UI 内置**零外部运行时依赖**的原生 Model Context Protocol（MCP）Server（`ohlao-craft-ui-mcp`），让 Antigravity、Grok Build、Claude Code、Codex、Gemini CLI、Cursor 等 AI 编程工具无需拼接命令行参数即可直接查询**已验证的 479 个 Vue / React 生产导出**、实时解析语义与 W3C DTCG 令牌、读取 `DESIGN.md` 设计契约，并在交付前后执行审美门禁（`design_audit`）与消费侧主动优化（`design_optimize`）。
 
 ## 运行前置与协议特性
 
@@ -129,11 +129,11 @@ Grok Build 支持标准 `stdio` MCP 接入（自动兼容 NDJSON 与 `Content-Le
 
 | Tool 名称 | 参数签名 | 功能与返回要点 |
 | --- | --- | --- |
-| `design_doctor` | `{}` | 检查 `registry/manifest.json` 新鲜度、已验证组件计数（Vue `231` / React `214`，共 `445`）、6 个工作区包版本一致性及核心构建产物体积预算（`bundleBudgets`）。 |
+| `design_doctor` | `{}` | 检查 `registry/manifest.json` 新鲜度、已验证组件计数（Vue `248` / React `231`，共 `479`）、6 个工作区包版本一致性及核心构建产物体积预算（`bundleBudgets`）。 |
 | `design_find` | `{ framework: "vue" \| "react", query: string, layer?: "core" \| "ai" \| "effects" \| "studio" }` | 按空格分词关键词（AND 匹配）与可选分层检索真实导出的组件，返回匹配的 `id`、`importPath`、用途摘要与关键词。 |
 | `design_show` | `{ framework: "vue" \| "react", query: string, layer?: "core" \| "ai" \| "effects" \| "studio" }` | 查询单个组件（如 `"UiDataTable"` 或 `"react:UiDataTable"`）的完整类型化 API：`props`、`models`、`events`、`slots`、`limits`、`examples` 与关联组件 `related`。 |
 | `design_list` | `{ framework: "vue" \| "react", layer?: "core" \| "ai" \| "effects" \| "studio" }` | 列出目标框架（及可选子包分层）下的全部已导出组件清单。 |
-| `design_brief` | `{ framework: "vue" \| "react", page?: "landing" \| "admin" \| "settings" \| "ai" \| "auth", design?: "base" \| "glass" \| "geist" \| "carbon" \| "atelier" \| "astryx", raw?: boolean }` | 生成对齐 `DESIGN.md` 的页面设计简报，包含 `Reference Lock`、推荐组件集、按需样式层导入建议、`Decision Ledger` 与 `Anti-AI-Slop` 检查项（`page` 默认 `"landing"`）。 |
+| `design_brief` | `{ framework: "vue" \| "react", page?: "landing" \| "admin" \| "settings" \| "ai" \| "auth", design?: "base" \| "ios" \| "material" \| "glass" \| "geist" \| "carbon" \| "atelier" \| "astryx" \| "brutal" \| "nexus" \| "bento" \| "obsidian", raw?: boolean }` | 生成对齐 `DESIGN.md` 的页面设计简报，包含 `Reference Lock`、推荐组件集、按需样式层导入建议、`Decision Ledger` 与 `Anti-AI-Slop` 检查项（`page` 默认 `"landing"`）。 |
 | `design_prompt` | `{ framework: "vue" \| "react", query: string, layer?: "core" \| "ai" \| "effects" \| "studio", raw?: boolean }` | 为指定组件生成即拷即用的接入与迁移提示词配方，内含真实分层导入语句、配套 CSS 层、API 约束及空态/加载/错误/恢复四态要求。 |
 | `design_audit` | `{ targetPath?: string, raw?: boolean }` | 对目标文件或目录（`.vue`/`.tsx`/`.ts`/`.css`，默认 `"apps/catalog/src/cases"`）运行反 AI Slop 审美门禁，拦截硬编码紫蓝、行内 `#fff`/`#000`、`.ui-* !important` 覆盖、营销套话、`font-weight: 900`、`window.alert`、`transition: all`、`blur(>=30px)` 与未节流 `scroll` 监听，并给出替换建议。 |
 | `design_optimize` | `{ targetPath?: string, fix?: boolean, raw?: boolean }` | 扫描消费侧代码的性能、主题语义与审美优化点，按 `high` → `medium` → `low` 优先级排序输出 `suggestions` 与 `expectedBenefits`；传入 `fix: true` 时安全执行确定性自动重写。 |
@@ -144,8 +144,8 @@ Grok Build 支持标准 `stdio` MCP 接入（自动兼容 NDJSON 与 `Content-Le
 - `skin`：`"console"`（默认）| `"workspace"` | `"warm"`
 - `mode`：`"light"`（默认）| `"dark"`
 - `density`：`"comfortable"`（默认）| `"compact"`
-- `palette`：`"default"`（默认）| `"cobalt"` | `"iris"` | `"dream-pink"` | `"powder-blue"` | `"yellow-violet"` | `"jade"` | `"black-gold"` | `"neutral-black"` | `"glacier"` | `"vermilion"`
-- `design`：`"base"` | `"glass"` | `"geist"` | `"carbon"` | `"atelier"` | `"astryx"`
+- `palette`：动态同步 `packages/tokens/definitions.js` 全量 22 套调色板（含 `"default"`、`"ios"`、`"google"`、`"glacier"`、`"liquid-glass"`、`"cobalt"`、`"bento"`、`"obsidian"`、`"black-gold"`、`"wasteland-industrial"`、`"neutral-black"`、`"nexus"`、`"pop"`、`"vermilion"`、`"mineral"`、`"jade"`、`"iris"`、`"dream-pink"`、`"powder-blue"`、`"yellow-violet"`、`"workspace"`、`"warm"`）
+- `design`：`"base"` | `"ios"` | `"material"` | `"glass"` | `"geist"` | `"carbon"` | `"atelier"` | `"astryx"` | `"brutal"` | `"nexus"` | `"bento"` | `"obsidian"`
 - `font` / `headingFont`：`"system"` | `"geist"` | `"noto-sans"` | `"noto-serif"` | `"plex-mono"` | `"manrope"` | `"space-grotesk"` | `"fraunces"` | `"wenkai"`
 - `motion`：`"standard"` | `"crisp"` | `"soft"` | `"none"`
 - `scale`：`number`（字号缩放系数，自动钳制在 `[0.8, 1.25]`）

@@ -17,45 +17,19 @@ import {
   runShow,
 } from "./lib/ui-engine.mjs";
 import * as tokensRuntime from "../packages/tokens/runtime.js";
+import { definitions as tokenDefinitions } from "../packages/tokens/definitions.js";
 
 const pkgJson = JSON.parse(readFileSync(path.join(root, "package.json"), "utf8"));
 const SERVER_INFO = {
   name: "ohlao-craft-ui-mcp",
-  version: pkgJson.version ?? "1.20.0",
+  version: pkgJson.version ?? "1.21.0",
 };
 const SUPPORTED_PROTOCOL_VERSIONS = ["2025-06-18", "2025-03-26", "2024-11-05"];
 const DEFAULT_PROTOCOL_VERSION = "2024-11-05";
 
-const TOKEN_PALETTES = [
-  "default",
-  "cobalt",
-  "iris",
-  "dream-pink",
-  "powder-blue",
-  "yellow-violet",
-  "jade",
-  "black-gold",
-  "neutral-black",
-  "glacier",
-  "vermilion",
-  "mineral",
-  "google",
-  "ios",
-  "pop",
-  "nexus",
-];
-const TOKEN_FONTS = [
-  "system",
-  "geist",
-  "noto-sans",
-  "noto-serif",
-  "plex-mono",
-  "manrope",
-  "space-grotesk",
-  "fraunces",
-  "wenkai",
-];
-const TOKEN_MOTIONS = ["standard", "crisp", "soft", "none"];
+const TOKEN_PALETTES = Object.keys(tokenDefinitions.palettes ?? {});
+const TOKEN_FONTS = Object.keys(tokenDefinitions.fonts ?? {});
+const TOKEN_MOTIONS = Object.keys(tokenDefinitions.motions ?? {});
 
 export const TOOL_DEFINITIONS = [
   {
@@ -241,7 +215,7 @@ export const PROMPT_DEFINITIONS = [
     arguments: [
       { name: "framework", description: "Target framework: vue or react", required: true },
       { name: "page", description: "Page skeleton: landing, admin, settings, ai, or auth", required: false },
-      { name: "design", description: "Visual language: base, ios, material, glass, geist, carbon, atelier, or astryx", required: false },
+      { name: "design", description: `Visual language: ${VALID_DESIGNS.join(", ")}`, required: false },
       { name: "goal", description: "Feature requirement or user goal for this page", required: false },
     ],
   },

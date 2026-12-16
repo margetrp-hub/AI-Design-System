@@ -1,8 +1,8 @@
-# OHLao Craft UI 组件接口 · 1.19.0
+# OHLao Craft UI 组件接口 · 1.21.0
 
-Vue 入口 `@ai-design-system/ui`（支持 `/core`、`/ai`、`/effects`、`/studio` 子路径），React 入口 `@ai-design-system/react`（支持 `/core`、`/ai`、`/effects` 子路径），共用 `@ai-design-system/tokens`（含 W3C DTCG 标准 `dtcg.tokens.json`）与 `@ai-design-system/styles` 的分层样式（`core.css / languages.css / 10 套单语言按需 languages/<name>.css / effects.css / ai.css / studio.css` 或全量 `style.css`）。当前 **247 个 Vue、230 个 React 生产组件（共 477 导出）**；API 表和可操作示例见[在线工坊](https://margetrp-hub.github.io/AI-Design-System/)。源码按 **L1 核心基础 / L2 光学动效 / L3 业务区块** 维护在 `packages/ui/src/<domain>/` 与 `packages/react/src/`，12 套完整案例母版页面（100% 覆盖全部 10 套视觉语言）归属工坊 `apps/catalog/src/cases/`。`v1.2.0`–`v1.19.0` 连续完善 **10 套去品牌化纯净中文主题体系**（静序 `base`、液态 `ios`、彩阶 `material`、霜降 `glass`、墨界 `geist`、格构 `carbon`、织光 `atelier`、素构 `astryx`、波普 `brutal`、玄枢 `nexus`）、单主题按需设计契约（`skills/ai-design-system/references/themes/*.md`）、跨全站 13 个项目实战组件吸收（见 [project-absorption-ledger.md](project-absorption-ledger.md)）及 36 项微交互四问状态机图鉴（见 [microinteractions-catalog.md](microinteractions-catalog.md)）。
+Vue 入口 `@ai-design-system/ui`（支持 `/core`、`/ai`、`/effects`、`/studio` 子路径），React 入口 `@ai-design-system/react`（支持 `/core`、`/ai`、`/effects` 子路径），共用 `@ai-design-system/tokens`（含 W3C DTCG 标准 `dtcg.tokens.json`）与 `@ai-design-system/styles` 的分层样式（`core.css / languages.css / 12 套单语言按需 languages/<name>.css / effects.css / ai.css / studio.css` 或全量 `style.css`）。当前 **248 个 Vue、231 个 React 生产组件（共 479 导出）**；API 表和可操作示例见[在线工坊](https://margetrp-hub.github.io/AI-Design-System/)。源码按 **L1 核心基础 / L2 光学动效 / L3 业务区块** 维护在 `packages/ui/src/<domain>/` 与 `packages/react/src/`，12 套完整案例母版页面（100% 覆盖主力视觉语言）归属工坊 `apps/catalog/src/cases/`。`v1.2.0`–`v1.21.0` 连续完善 **12 套去品牌化纯净中文主题体系**（静序 `base`、液态 `ios`、彩阶 `material`、霜降 `glass`、墨界 `geist`、格构 `carbon`、织光 `atelier`、素构 `astryx`、波普 `brutal`、玄枢 `nexus`、便当 `bento`、曜石 `obsidian`）、12 套规范 `THEME_PACKS`、单主题按需设计契约（`skills/ai-design-system/references/themes/*.md`）、跨全站项目实战组件吸收（见 [project-absorption-ledger.md](project-absorption-ledger.md)）及微交互四问状态机图鉴（见 [microinteractions-catalog.md](microinteractions-catalog.md)）。
 
-## 组件分层与合并推荐入口（477 导出零破坏性收敛）
+## 组件分层与合并推荐入口（479 导出零破坏性收敛）
 
 | 层级 | 范围与推荐入口 |
 | --- | --- |

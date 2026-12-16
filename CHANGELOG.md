@@ -7,6 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.21.0] - 2026-12-16
+
+### Added & Changed
+
+- **Unified 12 `THEME_PACKS`, Curated Palettes/Fonts & Consumer Absorptions (`packages/tokens`, `packages/ui`, `packages/react`, `packages/styles`)**:
+  - Promoted `frost` (`霜降 · 冰川`) and `frost-gold` (`霜降 · 黑金`) into canonical `THEME_PACKS` (**12 packs** = perfect `4×3` grid matching all 12 Tier-1 visual languages), derived `DEFAULT_BUNDLES` directly from `THEME_PACK_LIST` with full pack dimensions, and exported `LEGACY_THEME_PACK_ALIASES`, `resolveThemePack()`, `ALL_PALETTES` (22), curated `DEFAULT_PALETTES` (18, `6×3`), `ALL_FONTS` (9), curated `DEFAULT_FONTS` (8, `4×2`), `DEFAULT_DECORATIONS` (7), `applyAppearanceToRoot()` (with optional `meta[name="theme-color"]` sync), and zero-dependency `withThemeTransition()`.
+  - Upgraded Vue & React `UiAppearancePicker` to default to canonical `DEFAULT_BUNDLES` (`design="ios"`, `palette="ios"`), smart active-bundle matching across Light/Dark toggles, `showReset` parity, optional 3-state `allowSystemMode` (`light` / `dark` / `system`), `modeLocked` / `modeLockedHint`, optional `decorations` slot in the Style tab, adaptive light/dark bundle previews, and built-in 4-locale i18n (`zh-CN` / `en-US` / `ja-JP` / `ar-SA`) via `@ai-design-system/tokens/i18n`.
+  - Expanded `packages/styles/src/appearance-picker.css` frosted panel rules (`ios`/`glass`/`obsidian`/`data-ui-material`) and miniature `[data-ap-style]` previews for all 12 canonical languages; added `bento` and `obsidian` to `coreDesignIds` and `options.palette` in `packages/ui/src/core/composition.ts`.
+- **CLI, Native MCP, Workshop & Docs Parity (`scripts/`, `apps/catalog`, `skills/`, `docs/`, `tests/`)**:
+  - Expanded `VALID_DESIGNS` to all 12 languages across `scripts/lib/ui-engine.mjs`, `scripts/ui.mjs`, and `scripts/mcp-server.mjs`; derived MCP `TOKEN_PALETTES` / `TOKEN_FONTS` / `TOKEN_MOTIONS` dynamically from `definitions.js`.
+  - Added `ui sync --mode workspace` (unpacked monorepo package sync) and included `appearance-presets.js` in `ui sync --mode css`.
+  - Replaced hardcoded Catalog bundles (`App.vue`, `AppearanceExamples.vue`) with `DEFAULT_BUNDLES`, added `bento.md` & `obsidian.md` skill theme contracts, synchronized docs/README/SKILL to `1.21.0` (`479` exports: `248 Vue + 231 React`), and made CLI/MCP test version assertions read `package.json` dynamically.
+
 ## [1.20.0] - 2026-12-16
 
 ### Added & Changed

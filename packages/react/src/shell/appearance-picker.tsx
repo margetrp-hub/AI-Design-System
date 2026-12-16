@@ -10,58 +10,95 @@ import {
   type ReactNode,
 } from "react";
 import { createPortal } from "react-dom";
-import { classes, useUiPortalThemeProps } from "../primitives/primitives.js";
+import { classes, useUiLocale, useUiPortalThemeProps } from "../primitives/primitives.js";
 import { focusTriggerTarget } from "../overlay/overlays.js";
 import {
+  ALL_FONTS,
+  ALL_PALETTES,
   APPEARANCE_TAB_ORDER,
   DEFAULT_BUNDLES,
+  DEFAULT_DECORATIONS,
   DEFAULT_DENSITIES,
   DEFAULT_DESIGNS,
   DEFAULT_FONTS,
   DEFAULT_FONT_SIZE_STOPS,
   DEFAULT_FONT_STOPS,
   DEFAULT_PALETTES,
+  LEGACY_THEME_PACK_ALIASES,
+  THEME_PACKS,
+  THEME_PACK_LIST,
+  applyAppearanceToRoot,
   formatAppearanceFontSizeTag,
   normalizeAppearanceFontMetrics,
   resolveAppearanceBundlePreview,
+  resolveThemePack,
+  withThemeTransition,
   type AppearanceBundleOption,
   type AppearanceBundlePreview,
+  type AppearanceDecorationOption,
   type AppearanceDensityOption,
   type AppearanceDesignOption,
   type AppearanceFontOption,
   type AppearanceFontSizeStop,
   type AppearancePaletteOption,
+  type AppearanceRootState,
   type AppearanceTab,
+  type ApplyAppearanceOptions,
+  type ThemePackName,
+  type ThemePackOption,
 } from "@ai-design-system/tokens/appearance-presets";
+import { getUiMessages, type UiLocale } from "@ai-design-system/tokens/i18n";
 
 export {
+  ALL_FONTS,
+  ALL_PALETTES,
   DEFAULT_BUNDLES,
+  DEFAULT_DECORATIONS,
   DEFAULT_FONT_STOPS,
   DEFAULT_FONT_SIZE_STOPS,
   DEFAULT_DENSITIES,
   DEFAULT_DESIGNS,
   DEFAULT_PALETTES,
   DEFAULT_FONTS,
+  LEGACY_THEME_PACK_ALIASES,
+  THEME_PACKS,
+  THEME_PACK_LIST,
+  applyAppearanceToRoot,
+  resolveThemePack,
+  withThemeTransition,
   type AppearanceTab,
   type AppearanceBundlePreview,
   type AppearanceBundleOption,
+  type AppearanceDecorationOption,
   type AppearanceDesignOption,
   type AppearancePaletteOption,
   type AppearanceFontOption,
   type AppearanceDensityOption,
   type AppearanceFontSizeStop,
+  type AppearanceRootState,
+  type ApplyAppearanceOptions,
+  type ThemePackName,
+  type ThemePackOption,
 };
 
 export interface UiAppearancePickerProps {
   mode?: "light" | "dark";
+  modePreference?: "light" | "dark" | "system";
+  allowSystemMode?: boolean;
+  systemMode?: "light" | "dark";
+  modeLocked?: boolean;
+  modeLockedHint?: string;
   design?: string;
   palette?: string;
+  pack?: string;
+  decoration?: string;
   font?: string;
   fontSize?: number;
   density?: "comfortable" | "compact";
   bundles?: ReadonlyArray<AppearanceBundleOption>;
   designs?: ReadonlyArray<AppearanceDesignOption>;
   palettes?: ReadonlyArray<AppearancePaletteOption>;
+  decorations?: ReadonlyArray<AppearanceDecorationOption>;
   fonts?: ReadonlyArray<AppearanceFontOption>;
   densities?: ReadonlyArray<AppearanceDensityOption>;
   fontSizeStops?: ReadonlyArray<AppearanceFontSizeStop>;
@@ -70,6 +107,8 @@ export interface UiAppearancePickerProps {
   fontSizeStep?: number;
   defaultFontSize?: number;
   defaultTab?: AppearanceTab;
+  locale?: UiLocale;
+  adaptivePreview?: boolean;
   title?: string;
   label?: string;
   align?: "start" | "center" | "end";
@@ -81,9 +120,11 @@ export interface UiAppearancePickerProps {
   className?: string;
   onOpenChange?: (open: boolean) => void;
   onModeChange?: (mode: "light" | "dark") => void;
+  onModePreferenceChange?: (pref: "light" | "dark" | "system") => void;
   onBundleSelect?: (bundle: AppearanceBundleOption) => void;
   onDesignChange?: (design: string) => void;
   onPaletteChange?: (palette: string) => void;
+  onDecorationChange?: (decoration: string) => void;
   onFontChange?: (font: string) => void;
   onFontSizeChange?: (fontSize: number) => void;
   onDensityChange?: (density: "comfortable" | "compact") => void;
@@ -140,14 +181,22 @@ function computePopoverPosition(
 
 export function UiAppearancePicker({
   mode = "light",
-  design = "glass",
-  palette = "glacier",
+  modePreference,
+  allowSystemMode = false,
+  systemMode,
+  modeLocked = false,
+  modeLockedHint,
+  design = "ios",
+  palette = "ios",
+  pack,
+  decoration,
   font = "geist",
   fontSize = 16,
   density = "comfortable",
-  bundles = [],
+  bundles = DEFAULT_BUNDLES,
   designs = DEFAULT_DESIGNS,
   palettes = DEFAULT_PALETTES,
+  decorations,
   fonts = DEFAULT_FONTS,
   densities = DEFAULT_DENSITIES,
   fontSizeStops = DEFAULT_FONT_SIZE_STOPS,
@@ -156,8 +205,10 @@ export function UiAppearancePicker({
   fontSizeStep = 1,
   defaultFontSize = 16,
   defaultTab = "theme",
-  title = "外观设置",
-  label = "外观与主题",
+  locale,
+  adaptivePreview = false,
+  title,
+  label,
   align = "end",
   open,
   defaultOpen = false,
@@ -167,9 +218,11 @@ export function UiAppearancePicker({
   className,
   onOpenChange,
   onModeChange,
+  onModePreferenceChange,
   onBundleSelect,
   onDesignChange,
   onPaletteChange,
+  onDecorationChange,
   onFontChange,
   onFontSizeChange,
   onDensityChange,
@@ -185,6 +238,48 @@ export function UiAppearancePicker({
   const tabRefs = useRef<Partial<Record<AppearanceTab, HTMLButtonElement | null>>>({});
   const [posStyle, setPosStyle] = useState<CSSProperties>({ position: "fixed", top: 52, right: 12 });
   const portalProps = useUiPortalThemeProps();
+  const themeLocale = useUiLocale();
+  const msg = locale ? getUiMessages(locale).appearance : themeLocale.messages.appearance;
+  const resolvedTitle = title ?? msg.title;
+  const resolvedLabel = label ?? msg.triggerLabel;
+  const tabItems: ReadonlyArray<{ id: AppearanceTab; label: string }> = [
+    { id: "theme", label: msg.tabTheme },
+    { id: "style", label: msg.tabStyle },
+    { id: "typography", label: msg.tabTypography },
+  ];
+  const showSystemMode = allowSystemMode || modePreference !== undefined;
+  const activeModePref: "light" | "dark" | "system" = modePreference ?? mode;
+  const effectiveMode: "light" | "dark" =
+    activeModePref === "system"
+      ? (systemMode ??
+        (typeof window !== "undefined" &&
+        typeof window.matchMedia === "function" &&
+        window.matchMedia("(prefers-color-scheme: dark)").matches
+          ? "dark"
+          : mode))
+      : activeModePref;
+  const modeFooterLabel =
+    activeModePref === "system"
+      ? msg.shortSystem
+      : effectiveMode === "dark"
+        ? msg.shortDark
+        : msg.shortLight;
+  const selectModePref = (next: "light" | "dark" | "system") => {
+    if (modeLocked) return;
+    onModePreferenceChange?.(next);
+    if (next === "light" || next === "dark") {
+      onModeChange?.(next);
+    } else {
+      const resolved =
+        systemMode ??
+        (typeof window !== "undefined" &&
+        typeof window.matchMedia === "function" &&
+        window.matchMedia("(prefers-color-scheme: dark)").matches
+          ? "dark"
+          : "light");
+      onModeChange?.(resolved);
+    }
+  };
 
   useEffect(() => {
     setActiveTab(defaultTab);
@@ -205,7 +300,24 @@ export function UiAppearancePicker({
     maxFontSize,
     fontSizeStep,
   });
-  const activeFontFamily = fonts.find((item) => item.value === font)?.family ?? fonts[0]?.family;
+  const activeFontFamily =
+    fonts.find((item) => item.value === font)?.family ??
+    ALL_FONTS.find((item) => item.value === font)?.family ??
+    fonts[0]?.family;
+  const activePaletteLabel =
+    (
+      palettes.find((p) => p.value === palette) ??
+      ALL_PALETTES.find((p) => p.value === palette)
+    )?.label.replace("（默认）", "") ?? palette;
+  const activeFontLabel =
+    fonts.find((f) => f.value === font)?.label ??
+    ALL_FONTS.find((f) => f.value === font)?.label ??
+    font;
+  const bundlePairCounts = new Map<string, number>();
+  for (const b of bundles) {
+    const k = `${b.design}::${b.palette}`;
+    bundlePairCounts.set(k, (bundlePairCounts.get(k) ?? 0) + 1);
+  }
   const sizeBadgeLabel = formatAppearanceFontSizeTag(safeSize, fontSizeStops);
   const shouldShowReset = showReset ?? Boolean(onReset);
 
@@ -283,7 +395,7 @@ export function UiAppearancePicker({
   const renderSlider = (compact: boolean) => (
     <div className="ui-ap-slider-box" data-compact={compact ? "true" : undefined}>
       <div className="ui-ap-slider-top">
-        <span className="ui-ap-section-label">字体大小</span>
+        <span className="ui-ap-section-label">{msg.fontSizeLabel}</span>
         <div style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
           <span className="ui-ap-size-pill">
             {safeSize}px · {sizeBadgeLabel}
@@ -294,7 +406,7 @@ export function UiAppearancePicker({
               className="ui-ap-reset-btn"
               onClick={() => emitFontSize(safeDefaultSize)}
             >
-              默认
+              {msg.fontSizeReset}
             </button>
           ) : null}
         </div>
@@ -303,7 +415,7 @@ export function UiAppearancePicker({
         <button
           type="button"
           className="ui-ap-step-btn"
-          aria-label="减小字号"
+          aria-label={msg.fontSizeDecrease}
           disabled={safeSize <= safeMin}
           onClick={() => emitFontSize(safeSize - safeStep)}
           style={{ fontSize: 11 }}
@@ -322,7 +434,7 @@ export function UiAppearancePicker({
           <input
             type="range"
             className="ui-ap-range-input"
-            aria-label="调整全站字体大小"
+            aria-label={msg.fontSizeSliderLabel}
             aria-valuetext={`${safeSize}px (${sizeBadgeLabel})`}
             min={safeMin}
             max={safeMax}
@@ -334,7 +446,7 @@ export function UiAppearancePicker({
         <button
           type="button"
           className="ui-ap-step-btn"
-          aria-label="增大字号"
+          aria-label={msg.fontSizeIncrease}
           disabled={safeSize >= safeMax}
           onClick={() => emitFontSize(safeSize + safeStep)}
           style={{ fontSize: 13 }}
@@ -374,10 +486,10 @@ export function UiAppearancePicker({
     >
       <div className="ui-ap-head">
         <span id={titleId} className="ui-ap-title">
-          {title}
+          {resolvedTitle}
         </span>
-        <div className="ui-ap-tabs" role="tablist" aria-label="外观设置分组">
-          {APPEARANCE_TAB_ORDER.map((tab, tabIdx) => (
+        <div className="ui-ap-tabs" role="tablist" aria-label={msg.tabsAriaLabel}>
+          {tabItems.map((tab, tabIdx) => (
             <button
               key={tab.id}
               id={`${baseId}-tab-${tab.id}`}
@@ -410,16 +522,17 @@ export function UiAppearancePicker({
           <>
             <div className="ui-ap-section">
               <div className="ui-ap-mode-row">
-                <span className="ui-ap-section-label">明暗外观</span>
-                <div className="ui-ap-mode-icons" role="group" aria-label="切换明暗外观">
+                <span className="ui-ap-section-label">{msg.modeLabel}</span>
+                <div className="ui-ap-mode-icons" role="group" aria-label={msg.modeGroupLabel}>
                   <button
                     type="button"
                     className="ui-ap-mode-icon-btn ui-hit-expand"
-                    data-active={mode === "light" ? "true" : undefined}
-                    aria-pressed={mode === "light"}
-                    aria-label="浅色模式"
-                    title="浅色模式"
-                    onClick={() => onModeChange?.("light")}
+                    data-active={activeModePref === "light" ? "true" : undefined}
+                    aria-pressed={activeModePref === "light"}
+                    aria-label={msg.modeLight}
+                    title={msg.modeLight}
+                    disabled={modeLocked}
+                    onClick={() => selectModePref("light")}
                   >
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                       <circle cx="12" cy="12" r="4" />
@@ -429,37 +542,66 @@ export function UiAppearancePicker({
                   <button
                     type="button"
                     className="ui-ap-mode-icon-btn ui-hit-expand"
-                    data-active={mode === "dark" ? "true" : undefined}
-                    aria-pressed={mode === "dark"}
-                    aria-label="深色模式"
-                    title="深色模式"
-                    onClick={() => onModeChange?.("dark")}
+                    data-active={activeModePref === "dark" ? "true" : undefined}
+                    aria-pressed={activeModePref === "dark"}
+                    aria-label={msg.modeDark}
+                    title={msg.modeDark}
+                    disabled={modeLocked}
+                    onClick={() => selectModePref("dark")}
                   >
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                       <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
                     </svg>
                   </button>
+                  {showSystemMode ? (
+                    <button
+                      type="button"
+                      className="ui-ap-mode-icon-btn ui-hit-expand"
+                      data-active={activeModePref === "system" ? "true" : undefined}
+                      aria-pressed={activeModePref === "system"}
+                      aria-label={msg.modeSystem}
+                      title={msg.modeSystem}
+                      disabled={modeLocked}
+                      onClick={() => selectModePref("system")}
+                    >
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                        <rect x="2" y="3" width="20" height="14" rx="2" />
+                        <path d="M8 21h8M12 17v4" />
+                      </svg>
+                    </button>
+                  ) : null}
                 </div>
               </div>
+              {modeLocked ? (
+                <p className="ui-ap-mode-lock-hint" role="note">
+                  {modeLockedHint || msg.modeLockedDefault}
+                </p>
+              ) : null}
             </div>
 
             {bundles.length > 0 ? (
               <div className="ui-ap-section">
                 <div className="ui-ap-section-head">
-                  <span className="ui-ap-section-label">精选主题</span>
-                  <span className="ui-ap-section-meta">点击直切</span>
+                  <span className="ui-ap-section-label">{msg.bundlesLabel}</span>
+                  <span className="ui-ap-section-meta">{msg.bundlesMeta}</span>
                 </div>
                 <div
                   className="ui-ap-bundle-grid"
                   data-cols={bundles.length === 4 || bundles.length <= 2 ? "2" : "3"}
                 >
                   {bundles.map((bundle) => {
-                    const active =
-                      design === bundle.design &&
-                      palette === bundle.palette &&
-                      mode === bundle.mode;
-                    const pv = resolveAppearanceBundlePreview(bundle);
-                    const shortLabel = bundle.label.split("·")[0].trim();
+                    const hasDuplicatePair =
+                      (bundlePairCounts.get(`${bundle.design}::${bundle.palette}`) ?? 0) > 1;
+                    const active = pack
+                      ? pack === (bundle.packId ?? bundle.id)
+                      : design === bundle.design &&
+                        palette === bundle.palette &&
+                        (!hasDuplicatePair || effectiveMode === bundle.mode);
+                    const pv = resolveAppearanceBundlePreview(
+                      bundle,
+                      adaptivePreview ? effectiveMode : undefined,
+                    );
+                    const shortLabel = bundle.badge || bundle.label.split("·")[0].trim();
                     return (
                       <button
                         key={bundle.id}
@@ -501,9 +643,9 @@ export function UiAppearancePicker({
             {palettes.length > 0 ? (
               <div className="ui-ap-section">
                 <div className="ui-ap-section-head">
-                  <span className="ui-ap-section-label">主题配色</span>
+                  <span className="ui-ap-section-label">{msg.palettesLabel}</span>
                   <span className="ui-ap-section-meta">
-                    {palettes.find((p) => p.value === palette)?.label.replace("（默认）", "") ?? palette}
+                    {activePaletteLabel}
                   </span>
                 </div>
                 <div className="ui-ap-palette-grid">
@@ -553,7 +695,7 @@ export function UiAppearancePicker({
             {designs.length > 0 ? (
               <div className="ui-ap-section">
                 <div className="ui-ap-section-head">
-                  <span className="ui-ap-section-label">视觉语言</span>
+                  <span className="ui-ap-section-label">{msg.designsLabel}</span>
                   <span className="ui-ap-section-meta">
                     {designs.find((d) => d.value === design)?.label ?? design}
                   </span>
@@ -594,10 +736,42 @@ export function UiAppearancePicker({
               </div>
             ) : null}
 
+            {decorations && decorations.length > 0 ? (
+              <div className="ui-ap-section">
+                <div className="ui-ap-section-head">
+                  <span className="ui-ap-section-label">{msg.decorationsLabel}</span>
+                  <span className="ui-ap-section-meta">
+                    {decorations.find((d) => d.value === decoration)?.label ?? decoration ?? ""}
+                  </span>
+                </div>
+                <div className="ui-ap-decoration-grid">
+                  {decorations.map((item) => {
+                    const active = decoration === item.value;
+                    return (
+                      <button
+                        key={item.value}
+                        type="button"
+                        title={item.description || item.label}
+                        className="ui-ap-decoration-chip"
+                        data-active={active ? "true" : undefined}
+                        aria-pressed={active}
+                        onClick={() => onDecorationChange?.(item.value)}
+                      >
+                        <span className="ui-ap-card-name">{item.label}</span>
+                        {item.description ? (
+                          <span className="ui-ap-card-sub">{item.description}</span>
+                        ) : null}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            ) : null}
+
             {densities.length > 0 ? (
               <div className="ui-ap-section">
                 <div className="ui-ap-section-head">
-                  <span className="ui-ap-section-label">信息密度</span>
+                  <span className="ui-ap-section-label">{msg.densitiesLabel}</span>
                   <span className="ui-ap-section-meta">
                     {densities.find((d) => d.value === density)?.label.split("（")[0] ?? density}
                   </span>
@@ -624,7 +798,10 @@ export function UiAppearancePicker({
                         <div className="ui-ap-card-caption">
                           <span className="ui-ap-card-name">{item.label.split("（")[0]}</span>
                           <span className="ui-ap-card-sub">
-                            {item.description ?? (item.value === "compact" ? "高密度" : "标准间距")}
+                            {item.description ??
+                              (item.value === "compact"
+                                ? msg.densityCompactFallback
+                                : msg.densityComfortableFallback)}
                           </span>
                         </div>
                       </button>
@@ -641,7 +818,7 @@ export function UiAppearancePicker({
             {renderSlider(false)}
             <div className="ui-ap-live-sample" style={{ fontFamily: activeFontFamily }}>
               <span style={{ fontSize: `${safeSize}px`, fontWeight: 600, lineHeight: 1.35 }}>
-                实时字号预览 · {safeSize}px
+                {msg.fontSizePreviewTitle} · {safeSize}px
               </span>
               <span style={{ fontSize: `${Math.max(11, safeSize - 3)}px`, opacity: 0.72 }}>
                 Requests 1,280 · P90 245ms · 99.8%
@@ -651,9 +828,9 @@ export function UiAppearancePicker({
             {fonts.length > 0 ? (
               <div className="ui-ap-section">
                 <div className="ui-ap-section-head">
-                  <span className="ui-ap-section-label">字体风格</span>
+                  <span className="ui-ap-section-label">{msg.fontsLabel}</span>
                   <span className="ui-ap-section-meta">
-                    {fonts.find((f) => f.value === font)?.label ?? font}
+                    {activeFontLabel}
                   </span>
                 </div>
                 <div className="ui-ap-font-grid">
@@ -671,7 +848,7 @@ export function UiAppearancePicker({
                         {active ? <CheckMark /> : null}
                         <div className="ui-ap-font-specimen" style={{ fontFamily: item.family }}>
                           <span className="ui-ap-font-glyph">{item.sample || "Aa"}</span>
-                          <span className="ui-ap-font-demo">中英 0123</span>
+                          <span className="ui-ap-font-demo">{msg.fontDemoText}</span>
                         </div>
                         <div className="ui-ap-card-caption">
                           <span className="ui-ap-card-name" style={{ fontFamily: item.family }}>
@@ -690,12 +867,12 @@ export function UiAppearancePicker({
 
       <div className="ui-ap-foot">
         <span>
-          {mode === "dark" ? "深色" : "浅色"} ·{" "}
+          {modeFooterLabel} ·{" "}
           {designs.find((d) => d.value === design)?.label ?? design} · {safeSize}px
         </span>
         {shouldShowReset ? (
           <button type="button" className="ui-ap-reset-btn" onClick={() => onReset?.()}>
-            恢复默认
+            {msg.resetLabel}
           </button>
         ) : null}
       </div>
@@ -720,7 +897,7 @@ export function UiAppearancePicker({
           <button
             type="button"
             className="ui-ap-trigger"
-            aria-label={label}
+            aria-label={resolvedLabel}
             aria-expanded={currentOpen}
             aria-haspopup="dialog"
           >

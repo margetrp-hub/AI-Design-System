@@ -99,7 +99,7 @@ test('v1.1.0 style modularity, Tier-1 per-language stylesheets, chart palette, v
   assert.match(aiCss, /\.ui-slash-menu\s*\{/)
   assert.match(aiCss, /\.ui-agent-plan\s*\{/)
   assert.match(aiCss, /\.ui-msg-feedback\s*\{/)
-  for (const lang of ['base', 'geist', 'astryx', 'carbon', 'atelier', 'glass']) {
+  for (const lang of ['base', 'ios', 'material', 'glass', 'geist', 'carbon', 'atelier', 'astryx', 'brutal', 'nexus', 'bento', 'obsidian']) {
     const langCss = readFileSync(new URL(`../packages/styles/languages/${lang}.css`, import.meta.url), 'utf8')
     assert.ok(langCss.length > 100, `Expected non-empty languages/${lang}.css`)
   }
@@ -457,4 +457,90 @@ test('P1 THEME_PRESETS, de-branded 10 Chinese design names, control anatomy and 
       assert.ok(slice.includes(cls), `${design}.css missing ${cls}`)
     }
   }
+})
+
+test('v1.21.0 unified THEME_PACK_LIST, DEFAULT_BUNDLES, curated palettes/fonts, adaptive preview, applyAppearanceToRoot, withThemeTransition and appearance i18n', () => {
+  assert.equal(appearancePresets.THEME_PACK_LIST.length, 12)
+  assert.equal(appearancePresets.DEFAULT_BUNDLES.length, 12)
+  assert.equal(appearancePresets.DEFAULT_PALETTES.length, 18)
+  assert.equal(appearancePresets.ALL_PALETTES.length, 22)
+  assert.equal(appearancePresets.DEFAULT_FONTS.length, 8)
+  assert.equal(appearancePresets.ALL_FONTS.length, 9)
+  assert.equal(appearancePresets.DEFAULT_DECORATIONS.length, 7)
+
+  for (const pack of appearancePresets.THEME_PACK_LIST) {
+    const bundle = appearancePresets.DEFAULT_BUNDLES.find((b) => b.id === pack.id)
+    assert.ok(bundle, `DEFAULT_BUNDLES missing pack ${pack.id}`)
+    assert.equal(bundle.packId, pack.id)
+    assert.equal(bundle.design, pack.design)
+    assert.equal(bundle.palette, pack.palette)
+    assert.equal(bundle.material, pack.material)
+    assert.equal(bundle.decoration, pack.decoration)
+    assert.equal(bundle.font, pack.font)
+  }
+
+  assert.equal(appearancePresets.resolveThemePack('liquid-black-gold')?.id, 'frost-gold')
+  assert.equal(appearancePresets.resolveThemePack('bundle-liquid-glass')?.id, 'frost')
+  assert.equal(appearancePresets.resolveThemePack('ios-liquid-dark')?.id, 'liquid')
+  assert.equal(appearancePresets.resolveThemePack('obsidian')?.id, 'obsidian')
+
+  const obsidianBundle = appearancePresets.DEFAULT_BUNDLES.find((b) => b.id === 'obsidian')
+  const obsidianDarkPreview = appearancePresets.resolveAppearanceBundlePreview(obsidianBundle)
+  const obsidianLightPreview = appearancePresets.resolveAppearanceBundlePreview(obsidianBundle, 'light')
+  assert.equal(obsidianDarkPreview.bg, '#000000')
+  assert.equal(obsidianDarkPreview.accent, '#a78bfa')
+  assert.equal(obsidianLightPreview.bg, '#f3f5f9')
+  assert.equal(obsidianLightPreview.accent, '#6d28d9')
+
+  const attrs = new Map()
+  const classes = new Set()
+  const styles = new Map()
+  const mockRoot = {
+    setAttribute: (k, v) => attrs.set(k, v),
+    removeAttribute: (k) => attrs.delete(k),
+    classList: { toggle: (cls, force) => (force ? classes.add(cls) : classes.delete(cls)) },
+    style: {
+      colorScheme: '',
+      fontSize: '',
+      setProperty: (k, v) => styles.set(k, v),
+    },
+  }
+  appearancePresets.applyAppearanceToRoot(
+    {
+      mode: 'dark',
+      design: 'obsidian',
+      palette: 'obsidian',
+      density: 'compact',
+      font: 'plex-mono',
+      headingFont: 'space-grotesk',
+      material: 'frosted',
+      glassVariant: 'regular',
+      transparency: 76,
+      decoration: 'gradient',
+      buttonFeel: 'flat',
+      motion: 'crisp',
+      pack: 'obsidian',
+      fontSize: 17,
+    },
+    mockRoot,
+    { syncThemeColor: false },
+  )
+  assert.equal(attrs.get('data-ui-mode'), 'dark')
+  assert.equal(attrs.get('data-ui-design'), 'obsidian')
+  assert.equal(attrs.get('data-palette'), 'obsidian')
+  assert.equal(attrs.get('data-ui-palette'), 'obsidian')
+  assert.equal(attrs.get('data-ui-pack'), 'obsidian')
+  assert.equal(classes.has('dark'), true)
+  assert.equal(mockRoot.style.fontSize, '17px')
+  assert.equal(styles.get('--ui-root-font-size'), '17px')
+  assert.equal(styles.get('--ui-glass-tint'), '24%')
+
+  let ran = false
+  appearancePresets.withThemeTransition(() => { ran = true })
+  assert.equal(ran, true)
+
+  assert.equal(i18n.t('zh-CN', 'appearance.title'), '外观设置')
+  assert.equal(i18n.t('en-US', 'appearance.title'), 'Appearance')
+  assert.equal(i18n.t('ja-JP', 'appearance.tabTheme'), 'テーマ')
+  assert.equal(i18n.t('ar-SA', 'appearance.resetLabel'), 'استعادة الافتراضي')
 })

@@ -243,15 +243,38 @@ export { default as UiWizardShell } from "./shell/UiWizardShell.vue";
 export type { WizardStep } from "./shell/UiWizardShell.vue";
 export { default as UiAppearancePicker } from "./shell/UiAppearancePicker.vue";
 export { default as UiLocaleSwitcher } from "./shell/UiLocaleSwitcher.vue";
+export {
+  ALL_FONTS,
+  ALL_PALETTES,
+  DEFAULT_BUNDLES,
+  DEFAULT_DECORATIONS,
+  DEFAULT_DENSITIES,
+  DEFAULT_DESIGNS,
+  DEFAULT_FONTS,
+  DEFAULT_FONT_SIZE_STOPS,
+  DEFAULT_FONT_STOPS,
+  DEFAULT_PALETTES,
+  LEGACY_THEME_PACK_ALIASES,
+  THEME_PACKS,
+  THEME_PACK_LIST,
+  applyAppearanceToRoot,
+  resolveThemePack,
+  withThemeTransition,
+} from "./shell/UiAppearancePicker.vue";
 export type {
   AppearanceTab,
   AppearanceBundlePreview,
   AppearanceBundleOption,
+  AppearanceDecorationOption,
   AppearanceDesignOption,
   AppearancePaletteOption,
   AppearanceFontOption,
   AppearanceDensityOption,
   AppearanceFontSizeStop,
+  AppearanceRootState,
+  ApplyAppearanceOptions,
+  ThemePackName,
+  ThemePackOption,
 } from "./shell/UiAppearancePicker.vue";
 
 export {

@@ -8,6 +8,7 @@ import { fileURLToPath } from "node:url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const uiScript = path.join(root, "scripts", "ui.mjs");
+const rootPkgVersion = JSON.parse(readFileSync(path.join(root, "package.json"), "utf8")).version;
 
 function runUi(args) {
   return spawnSync(process.execPath, [uiScript, ...args], {
@@ -55,8 +56,8 @@ test("ui doctor reports 479 components, bundle size budgets, and keywords cover 
   const doctorData = JSON.parse(doc.stdout);
   assert.equal(doctorData.state, "ready");
   assert.equal(doctorData.components, 479);
-  assert.equal(doctorData.packages.vue.version, "1.20.0");
-  assert.equal(doctorData.packages.react.version, "1.20.0");
+  assert.equal(doctorData.packages.vue.version, rootPkgVersion);
+  assert.equal(doctorData.packages.react.version, rootPkgVersion);
   assert.equal(doctorData.bundleBudgets.status, "ok");
   assert.ok(Array.isArray(doctorData.bundleBudgets.items) && doctorData.bundleBudgets.items.length >= 9);
 
@@ -153,7 +154,14 @@ test("ui doctor reports 479 components, bundle size budgets, and keywords cover 
 
   const briefRaw = runUi(["brief", "--framework", "vue", "--page", "admin", "--design", "geist", "--raw"]);
   assert.equal(briefRaw.status, 0, briefRaw.stderr);
-  assert.match(briefRaw.stdout, /# DESIGN\.md · ADMIN 设计简报（vue · geist · v1\.20\.0）/);
+  assert.ok(briefRaw.stdout.includes(`# DESIGN.md · ADMIN 设计简报（vue · geist · v${rootPkgVersion}）`));
+  assert.match(briefRaw.stdout, /12 套主力视觉语言/);
+
+  for (const extraDesign of ["brutal", "nexus", "bento", "obsidian"]) {
+    const res = runUi(["brief", "--framework", "react", "--page", "admin", "--design", extraDesign]);
+    assert.equal(res.status, 0, `${extraDesign}: ${res.stderr}`);
+    assert.equal(JSON.parse(res.stdout).design, extraDesign);
+  }
   assert.match(briefRaw.stdout, /Reference Lock/);
   assert.match(briefRaw.stdout, /Decision Ledger/);
   assert.match(briefRaw.stdout, /正式系统感与交互契约/);
@@ -172,11 +180,11 @@ test("ui doctor reports 479 components, bundle size budgets, and keywords cover 
   assert.equal(installReact.status, 0, installReact.stderr);
   const reactInstallData = JSON.parse(installReact.stdout);
   assert.equal(reactInstallData.state, "matched");
-  assert.equal(reactInstallData.pnpmOverrides["@ai-design-system/react"], "file:vendor/ai-design-system-react-1.20.0.tgz");
-  assert.equal(reactInstallData.pnpmOverrides["@ai-design-system/tokens"], "file:vendor/ai-design-system-tokens-1.20.0.tgz");
-  assert.equal(reactInstallData.pnpmOverrides["@ai-design-system/styles"], "file:vendor/ai-design-system-styles-1.20.0.tgz");
-  assert.equal(reactInstallData.pnpmOverrides["@ai-design-system/effects"], "file:vendor/ai-design-system-effects-1.20.0.tgz");
-  assert.equal(reactInstallData.pnpmOverrides["@ai-design-system/stream"], "file:vendor/ai-design-system-stream-1.20.0.tgz");
+  assert.equal(reactInstallData.pnpmOverrides["@ai-design-system/react"], `file:vendor/ai-design-system-react-${rootPkgVersion}.tgz`);
+  assert.equal(reactInstallData.pnpmOverrides["@ai-design-system/tokens"], `file:vendor/ai-design-system-tokens-${rootPkgVersion}.tgz`);
+  assert.equal(reactInstallData.pnpmOverrides["@ai-design-system/styles"], `file:vendor/ai-design-system-styles-${rootPkgVersion}.tgz`);
+  assert.equal(reactInstallData.pnpmOverrides["@ai-design-system/effects"], `file:vendor/ai-design-system-effects-${rootPkgVersion}.tgz`);
+  assert.equal(reactInstallData.pnpmOverrides["@ai-design-system/stream"], `file:vendor/ai-design-system-stream-${rootPkgVersion}.tgz`);
   assert.equal(reactInstallData.styleImports.layered, "@ai-design-system/react/layered.css");
 
   const installVue = runUi(["install", "--framework", "vue", "--dir", "vendor", "--raw"]);
@@ -189,7 +197,7 @@ test("ui doctor reports 479 components, bundle size budgets, and keywords cover 
   const syncTgzData = JSON.parse(syncTgz.stdout);
   assert.equal(syncTgzData.state, "dry-run");
   assert.equal(syncTgzData.mode, "tgz");
-  assert.equal(syncTgzData.version, "1.20.0");
+  assert.equal(syncTgzData.version, rootPkgVersion);
   assert.equal(syncTgzData.copied.length, 5);
 
   const syncCss = runUi(["sync", "--mode", "css", "--target", "./tmp-sync-css", "--dry-run"]);
@@ -197,13 +205,25 @@ test("ui doctor reports 479 components, bundle size budgets, and keywords cover 
   const syncCssData = JSON.parse(syncCss.stdout);
   assert.equal(syncCssData.state, "dry-run");
   assert.equal(syncCssData.mode, "css");
-  assert.equal(syncCssData.version, "1.20.0");
+  assert.equal(syncCssData.version, rootPkgVersion);
+  assert.ok(syncCssData.files.includes("appearance-presets.js"));
   assert.ok(syncCssData.files.includes("ai.css"));
   assert.ok(syncCssData.files.includes("languages/astryx.css"));
   assert.ok(syncCssData.files.includes("languages/brutal.css"));
   assert.ok(syncCssData.files.includes("languages/nexus.css"));
   assert.ok(syncCssData.files.includes("languages/ios.css"));
   assert.ok(syncCssData.files.includes("languages/material.css"));
+  assert.ok(syncCssData.files.includes("languages/bento.css"));
+  assert.ok(syncCssData.files.includes("languages/obsidian.css"));
+
+  const syncWs = runUi(["sync", "--mode", "workspace", "--framework", "react", "--target", "./tmp-sync-ws", "--dry-run"]);
+  assert.equal(syncWs.status, 0, syncWs.stderr);
+  const syncWsData = JSON.parse(syncWs.stdout);
+  assert.equal(syncWsData.state, "dry-run");
+  assert.equal(syncWsData.mode, "workspace");
+  assert.equal(syncWsData.version, rootPkgVersion);
+  assert.equal(syncWsData.packages.length, 5);
+  assert.ok(syncWsData.packages.some((p) => p.dir === "react"));
 });
 
 test("ui audit exits 0 on clean files and exits 1 with structured issues on AI-slop violations", () => {
@@ -298,7 +318,7 @@ test("bump-version.mjs --check verifies root and all 6 workspace packages are al
   assert.equal(res.status, 0, res.stderr);
   const data = JSON.parse(res.stdout);
   assert.equal(data.state, "consistent");
-  assert.equal(data.version, "1.20.0");
+  assert.equal(data.version, rootPkgVersion);
   assert.equal(data.packages.length, 6);
   assert.ok(data.internalDependenciesChecked >= 9);
 });
