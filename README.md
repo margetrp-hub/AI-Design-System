@@ -12,7 +12,7 @@
 
 | 资产 | 内容 |
 | --- | --- |
-| 基础组件 | **248 个 Vue、231 个 React 生产组件（共 479 导出）**；除表单/导航/弹层/图表外，全面覆盖 **10 大通用业务域**、全套顶栏微交互（`UiAppearancePicker` 内置 12 套 `THEME_PACKS` / 18 色板 / 8 字体 / 三态明暗 / 4 语 i18n 与字号滑块、`UiTabs` 双弹簧弹性下划线与边缘渐隐、`UiPageHeader` 吸顶/毛玻璃/滚动收缩/智能显隐/取色反色、`UiExpandableSearch`、`UiFocusCards`）以及 **15 个 WebGL2 光学玻璃、着色器抖动与精工微交互原语**（`UiLiquidGlassDock`、`UiDitherCanvas`、`UiProgressiveBlur`、`UiMorphPopover`、`UiSlotCounter`、`UiRotaryDial`、`UiTaglineReveal`、`UiPullCordSwitch`、`UiElasticSlider`、`UiWaveLoader` 等）；内置全站 **WebKit/Firefox 双向精细滚动条**、静止自动隐藏与桌面/移动端跨端原语 |
+| 基础组件 | **248 个 Vue、231 个 React 生产组件（共 479 导出）**；除表单/导航/弹层/图表外，全面覆盖 **10 大通用业务域**、全套顶栏微交互（`UiAppearancePicker` 默认零标签单屏精选 4 套结构主题含差异化微缩预览 / 6 颗点缀色 / 3 字体 / 4 字号 / 2 密度 / 三态明暗 / 4 语 i18n，完整保留 12 套 `THEME_PACKS` 与 `ALL_*` 兼容导出、`UiTabs` 双弹簧弹性下划线与边缘渐隐、`UiPageHeader` 吸顶/毛玻璃/滚动收缩/智能显隐/取色反色、`UiExpandableSearch`、`UiFocusCards`）以及 **15 个 WebGL2 光学玻璃、着色器抖动与精工微交互原语**（`UiLiquidGlassDock`、`UiDitherCanvas`、`UiProgressiveBlur`、`UiMorphPopover`、`UiSlotCounter`、`UiRotaryDial`、`UiTaglineReveal`、`UiPullCordSwitch`、`UiElasticSlider`、`UiWaveLoader` 等）；内置全站 **WebKit/Firefox 双向精细滚动条**、静止自动隐藏与桌面/移动端跨端原语 |
 | 完整视觉语言 | **12 套去品牌化纯净中文视觉语言**（静序 `base`、液态 `ios`、彩阶 `material`、霜降 `glass`、墨界 `geist`、格构 `carbon`、织光 `atelier`、素构 `astryx`、波普 `brutal`、玄枢 `nexus`、便当 `bento`、曜石 `obsidian`，均配单语言按需 `languages/<name>.css` 与 12 套规范 `THEME_PACKS`，支持 `<UiTheme theme="..." />` 一键展开） |
 | 自由组合与标准 Token | 配色、字体、布局、材质、透明度、字号、密度、装饰与动效分别可选；导出组合 JSON，并自动生成符合 **W3C DTCG** 规范的 `@ai-design-system/tokens/dtcg.tokens.json` |
 | 页面骨架 | 14 种 Vue 布局：后台、主从、工作台、阅读、分屏、设置、会话、看板、创作空间等 |

@@ -7,6 +7,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.23.0] - 2026-12-17
+
+### Added & Changed
+
+- **Bespoke Structural Miniature Previews & Obsidian-Gold Dark Lock (`packages/tokens`, `packages/styles`, `packages/ui`, `packages/react`)**:
+  - Added `previewDarkLock: true` to `frost-gold` (`黑金奢曜`) so `resolveAppearanceBundlePreview()` always renders deep obsidian `#0b0a08` + 24K brushed gold `#e2be68` even when `adaptivePreview` is enabled in light mode; renamed `ink` badge to `极简工程` (`Minimal Grid`) and enriched `liquid` swatches/decoration.
+  - Upgraded Vue `UiAppearancePicker.vue` and React `appearance-picker.tsx` miniature previews (`data-pack`, `data-design`, `data-dark-lock`) with distinct structural artwork per theme (`paper` rice-paper weave + seal, `liquid` aurora mesh + frosted squircle glass, `frost-gold` obsidian diagonal brushed sheen + 24K gold pill, `ink` coordinate grid + sharp `1–3px` zero-shadow wireframe) plus localized craft sub-tags (`宣纸衬线` / `磨砂悬浮` / `曜石鎏金` / `锐角网格`).
+  - Relabeled the 6 accent swatches section from `主题配色` / `Color palette` to `点缀色` / `Accent` (with `ja-JP` and `ar-SA` parity) to clearly separate accent overrides from the 4 structural themes.
+
+## [1.22.0] - 2026-12-17
+
+### Added & Changed
+
+- **Zero-Tab Single-Screen `UiAppearancePicker` & Curated Defaults (`packages/tokens`, `packages/styles`, `packages/ui`, `packages/react`)**:
+  - Slimmed default picker surface to a single zero-tab screen: **4 curated structural themes** (`CURATED_THEME_PACK_IDS = ['paper', 'liquid', 'frost-gold', 'ink']`), **6 accent dots**, **3 font families** (`现代` / `衬线` / `等宽`), **4 font size stops** (`小` / `标准` / `大` / `特大`), and **2 densities** (`舒适` / `紧凑`), while keeping full `ALL_BUNDLES` (12), `ALL_PALETTES` (22), `ALL_FONTS` (9), and `THEME_PACKS` (12) exports backward-compatible.
+
 ## [1.21.0] - 2026-12-16
 
 ### Added & Changed
