@@ -156,7 +156,7 @@ const EN_BUNDLE_LABELS: Record<string, string> = {
   paper: "Paper Ink",
   liquid: "Liquid Glass",
   "frost-gold": "Obsidian Gold",
-  ink: "Ink Minimal",
+  ink: "Minimal Grid",
   frost: "Glacier",
   tonal: "Tonal",
   atelier: "Gallery",
@@ -165,6 +165,13 @@ const EN_BUNDLE_LABELS: Record<string, string> = {
   nexus: "Nexus",
   wasteland: "Industrial",
   pop: "Pop Brutal",
+};
+
+const BUNDLE_CRAFT_TAGS: Record<string, [string, string]> = {
+  paper: ["宣纸衬线", "Paper Serif"],
+  liquid: ["磨砂悬浮", "Frosted Glass"],
+  "frost-gold": ["曜石鎏金", "Obsidian 24K"],
+  ink: ["锐角网格", "Sharp Grid"],
 };
 
 const EN_PALETTE_LABELS: Record<string, string> = {
@@ -262,6 +269,12 @@ function labelForBundle(bundle: AppearanceBundleOption): string {
   return bundle.badge || bundle.label.split("·")[0].trim();
 }
 
+function craftTagForBundle(bundle: AppearanceBundleOption): string {
+  const pair = BUNDLE_CRAFT_TAGS[bundle.packId ?? bundle.id];
+  if (!pair) return "";
+  return isEn.value ? pair[1] : pair[0];
+}
+
 function labelForPalette(item: AppearancePaletteOption): string {
   if (isEn.value && EN_PALETTE_LABELS[item.value]) return EN_PALETTE_LABELS[item.value];
   return item.label.replace("（默认）", "");
@@ -317,6 +330,8 @@ const resolvedBundles = computed(() => {
         props.adaptivePreview ? effectiveMode.value : undefined,
       ),
       shortLabel: labelForBundle(bundle),
+      craftTag: craftTagForBundle(bundle),
+      packKey: bundle.packId ?? bundle.id,
       active,
     };
   });
@@ -425,20 +440,28 @@ function setFontSize(next: number) {
             </span>
             <div
               class="ui-ap-mini-win"
+              :data-pack="entry.packKey"
+              :data-design="entry.bundle.design"
               :data-glass="entry.preview.glass ? 'true' : undefined"
+              :data-dark-lock="entry.bundle.previewDarkLock ? 'true' : undefined"
               :style="{ background: entry.preview.bg, borderColor: entry.preview.border }"
             >
               <div class="ui-ap-mini-bar">
                 <span class="ui-ap-mini-dot" :style="{ background: entry.preview.accent }" />
+                <span class="ui-ap-mini-dot-muted" :style="{ background: entry.preview.text || entry.preview.accent }" />
                 <span class="ui-ap-mini-pill" :style="{ background: entry.preview.accent }" />
               </div>
-              <div class="ui-ap-mini-main" :style="{ background: entry.preview.surface, flex: 1 }">
-                <span class="ui-ap-mini-line" :style="{ background: entry.preview.text || entry.preview.accent }" />
-                <span class="ui-ap-mini-line-short" :style="{ background: entry.preview.accent }" />
+              <div class="ui-ap-mini-cols">
+                <span class="ui-ap-mini-rail" :style="{ background: entry.preview.surface }" />
+                <div class="ui-ap-mini-main" :style="{ background: entry.preview.surface }">
+                  <span class="ui-ap-mini-line" :style="{ background: entry.preview.text || entry.preview.accent }" />
+                  <span class="ui-ap-mini-line-short" :style="{ background: entry.preview.accent }" />
+                </div>
               </div>
             </div>
             <div class="ui-ap-card-caption">
               <span class="ui-ap-card-name">{{ entry.shortLabel }}</span>
+              <span v-if="entry.craftTag" class="ui-ap-card-sub">{{ entry.craftTag }}</span>
             </div>
           </button>
         </div>

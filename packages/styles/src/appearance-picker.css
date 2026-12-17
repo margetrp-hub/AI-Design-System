@@ -406,6 +406,13 @@
   opacity: 0.75;
 }
 
+.ui-ap-mini-dot-muted {
+  width: 4px;
+  height: 4px;
+  border-radius: 999px;
+  opacity: 0.25;
+}
+
 .ui-ap-mini-pill {
   margin-left: auto;
   width: 18px;
@@ -415,35 +422,202 @@
 
 .ui-ap-mini-cols {
   flex: 1;
+  min-height: 0;
   display: grid;
-  grid-template-columns: 16px 1fr;
+  grid-template-columns: 15px 1fr;
   gap: 4px;
 }
 
 .ui-ap-mini-rail {
   border-radius: 4px;
-  opacity: 0.7;
+  opacity: 0.78;
 }
 
 .ui-ap-mini-main {
   border-radius: 4px;
-  padding: 4px;
+  padding: 4px 5px;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  justify-content: center;
+  gap: 4px;
 }
 
 .ui-ap-mini-line {
   height: 3.5px;
   border-radius: 999px;
-  opacity: 0.65;
+  opacity: 0.72;
 }
 
 .ui-ap-mini-line-short {
-  width: 58%;
+  width: 56%;
   height: 3px;
   border-radius: 999px;
-  opacity: 0.35;
+  opacity: 0.48;
+}
+
+/* Bespoke structural miniature previews per theme pack (v1.23.0) */
+.ui-ap-bundle-grid .ui-ap-mini-win {
+  height: 52px;
+  padding: 6px;
+  gap: 5px;
+}
+
+.ui-ap-bundle-grid .ui-ap-card-caption {
+  align-items: baseline;
+}
+
+.ui-ap-bundle-grid .ui-ap-card-sub {
+  font-size: 10px;
+  opacity: 0.78;
+}
+
+/* 1. Paper Ink (温润纸墨) — tactile rice paper + serif seal */
+.ui-ap-mini-win[data-pack="paper"] {
+  border-radius: 8px;
+  background-image:
+    radial-gradient(circle at 86% 18%, rgba(184, 56, 40, 0.14), transparent 56%),
+    repeating-linear-gradient(45deg, rgba(89, 74, 62, 0.03) 0 1px, transparent 1px 5px);
+  border-color: rgba(168, 150, 126, 0.55) !important;
+}
+
+.ui-ap-mini-win[data-pack="paper"] .ui-ap-mini-rail {
+  border-radius: 4px;
+  border: 1px solid rgba(168, 150, 126, 0.34);
+}
+
+.ui-ap-mini-win[data-pack="paper"] .ui-ap-mini-main {
+  border-radius: 5px;
+  border: 1px solid rgba(168, 150, 126, 0.36);
+  box-shadow: 0 2px 5px rgba(82, 48, 30, 0.08);
+}
+
+.ui-ap-mini-win[data-pack="paper"] .ui-ap-mini-pill {
+  width: 14px;
+  height: 5px;
+  border-radius: 2px;
+}
+
+/* 2. Liquid Glass (液态玻璃) — luminous aurora mesh + frosted squircle glass */
+.ui-ap-mini-win[data-pack="liquid"] {
+  border-radius: 11px;
+  background:
+    radial-gradient(circle at 18% 18%, rgba(56, 189, 248, 0.52), transparent 56%),
+    radial-gradient(circle at 86% 84%, rgba(99, 102, 241, 0.42), transparent 58%),
+    linear-gradient(135deg, #dceeff 0%, #eef5ff 52%, #e0e8ff 100%) !important;
+  border-color: rgba(59, 130, 246, 0.34) !important;
+}
+
+[data-ui-mode="dark"] .ui-ap-mini-win[data-pack="liquid"] {
+  background:
+    radial-gradient(circle at 18% 18%, rgba(56, 189, 248, 0.44), transparent 58%),
+    radial-gradient(circle at 86% 84%, rgba(129, 140, 248, 0.38), transparent 58%),
+    linear-gradient(135deg, #0b162c 0%, #12213d 100%) !important;
+  border-color: rgba(125, 211, 252, 0.32) !important;
+}
+
+.ui-ap-mini-win[data-pack="liquid"] .ui-ap-mini-rail,
+.ui-ap-mini-win[data-pack="liquid"] .ui-ap-mini-main {
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.62) !important;
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 4px 10px rgba(15, 34, 66, 0.12);
+}
+
+[data-ui-mode="dark"] .ui-ap-mini-win[data-pack="liquid"] .ui-ap-mini-rail,
+[data-ui-mode="dark"] .ui-ap-mini-win[data-pack="liquid"] .ui-ap-mini-main {
+  background: rgba(255, 255, 255, 0.13) !important;
+  border-color: rgba(255, 255, 255, 0.28);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.34), 0 4px 12px rgba(0, 0, 0, 0.35);
+}
+
+.ui-ap-mini-win[data-pack="liquid"] .ui-ap-mini-pill {
+  width: 22px;
+  height: 5px;
+  border-radius: 999px;
+  box-shadow: 0 2px 6px rgba(0, 122, 255, 0.45);
+}
+
+/* 3. Obsidian Gold (黑金奢曜) — ALWAYS deep obsidian + 24K brushed gold rim */
+.ui-ap-mini-win[data-pack="frost-gold"] {
+  border-radius: 8px;
+  background:
+    radial-gradient(circle at 84% 16%, rgba(226, 190, 104, 0.36), transparent 54%),
+    repeating-linear-gradient(135deg, rgba(226, 190, 104, 0.05) 0 1px, transparent 1px 4px),
+    linear-gradient(160deg, #12100c 0%, #090806 100%) !important;
+  border-color: rgba(226, 190, 104, 0.52) !important;
+  box-shadow: inset 0 1px 0 rgba(246, 224, 174, 0.24);
+}
+
+.ui-ap-mini-win[data-pack="frost-gold"] .ui-ap-mini-rail {
+  background: rgba(226, 190, 104, 0.14) !important;
+  border: 1px solid rgba(226, 190, 104, 0.28);
+}
+
+.ui-ap-mini-win[data-pack="frost-gold"] .ui-ap-mini-main {
+  background: rgba(26, 22, 15, 0.92) !important;
+  border: 1px solid rgba(226, 190, 104, 0.38);
+  box-shadow: inset 0 1px 0 rgba(246, 224, 174, 0.18);
+}
+
+.ui-ap-mini-win[data-pack="frost-gold"] .ui-ap-mini-pill {
+  background: linear-gradient(135deg, #f5dc95, #c79a38) !important;
+  width: 20px;
+  height: 4.5px;
+  box-shadow: 0 0 8px rgba(226, 190, 104, 0.55);
+}
+
+.ui-ap-mini-win[data-pack="frost-gold"] .ui-ap-mini-line {
+  background: #f5ebd4 !important;
+  opacity: 0.85;
+}
+
+.ui-ap-mini-win[data-pack="frost-gold"] .ui-ap-mini-line-short {
+  background: #e2be68 !important;
+  opacity: 0.82;
+}
+
+/* 4. Minimal Grid (极简工程) — stark coordinate grid + sharp 2px geometry + zero shadow */
+.ui-ap-mini-win[data-pack="ink"] {
+  border-radius: 3px;
+  background-image:
+    linear-gradient(to right, rgba(15, 23, 42, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 23, 42, 0.08) 1px, transparent 1px);
+  background-size: 9px 9px;
+  border: 1.5px solid rgba(15, 23, 42, 0.48) !important;
+  box-shadow: none;
+}
+
+[data-ui-mode="dark"] .ui-ap-mini-win[data-pack="ink"] {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.09) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.09) 1px, transparent 1px);
+  border-color: rgba(244, 244, 246, 0.45) !important;
+}
+
+.ui-ap-mini-win[data-pack="ink"] .ui-ap-mini-rail {
+  border-radius: 1px;
+  background: #111115 !important;
+  opacity: 0.92;
+}
+
+[data-ui-mode="dark"] .ui-ap-mini-win[data-pack="ink"] .ui-ap-mini-rail {
+  background: #f4f4f6 !important;
+}
+
+.ui-ap-mini-win[data-pack="ink"] .ui-ap-mini-main {
+  border-radius: 1px;
+  border: 1px solid rgba(15, 23, 42, 0.34);
+  box-shadow: none;
+}
+
+[data-ui-mode="dark"] .ui-ap-mini-win[data-pack="ink"] .ui-ap-mini-main {
+  border-color: rgba(244, 244, 246, 0.32);
+}
+
+.ui-ap-mini-win[data-pack="ink"] .ui-ap-mini-pill,
+.ui-ap-mini-win[data-pack="ink"] .ui-ap-mini-line,
+.ui-ap-mini-win[data-pack="ink"] .ui-ap-mini-line-short {
+  border-radius: 1px;
 }
 
 /* Bundles 3-column visual cards (2-column when count is 2 or 4 to avoid orphan row) */
@@ -455,10 +629,6 @@
 
 .ui-ap-bundle-grid[data-cols="2"] {
   grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-
-.ui-ap-bundle-grid .ui-ap-mini-win {
-  height: 44px;
 }
 
 /* Palette swatch cards */

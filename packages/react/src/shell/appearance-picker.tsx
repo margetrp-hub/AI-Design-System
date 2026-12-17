@@ -137,7 +137,7 @@ const EN_BUNDLE_LABELS: Record<string, string> = {
   paper: "Paper Ink",
   liquid: "Liquid Glass",
   "frost-gold": "Obsidian Gold",
-  ink: "Ink Minimal",
+  ink: "Minimal Grid",
   frost: "Glacier",
   tonal: "Tonal",
   atelier: "Gallery",
@@ -146,6 +146,13 @@ const EN_BUNDLE_LABELS: Record<string, string> = {
   nexus: "Nexus",
   wasteland: "Industrial",
   pop: "Pop Brutal",
+};
+
+const BUNDLE_CRAFT_TAGS: Record<string, [string, string]> = {
+  paper: ["宣纸衬线", "Paper Serif"],
+  liquid: ["磨砂悬浮", "Frosted Glass"],
+  "frost-gold": ["曜石鎏金", "Obsidian 24K"],
+  ink: ["锐角网格", "Sharp Grid"],
 };
 
 const EN_PALETTE_LABELS: Record<string, string> = {
@@ -319,6 +326,12 @@ export function UiAppearancePicker({
     return bundle.badge || bundle.label.split("·")[0].trim();
   };
 
+  const craftTagForBundle = (bundle: AppearanceBundleOption): string => {
+    const pair = BUNDLE_CRAFT_TAGS[bundle.packId ?? bundle.id];
+    if (!pair) return "";
+    return isEn ? pair[1] : pair[0];
+  };
+
   const labelForPalette = (item: AppearancePaletteOption): string => {
     if (isEn && EN_PALETTE_LABELS[item.value]) return EN_PALETTE_LABELS[item.value];
     return item.label.replace("（默认）", "");
@@ -374,6 +387,8 @@ export function UiAppearancePicker({
         adaptivePreview ? effectiveMode : undefined,
       ),
       shortLabel: labelForBundle(bundle),
+      craftTag: craftTagForBundle(bundle),
+      packKey: bundle.packId ?? bundle.id,
       active,
     };
   });
@@ -519,7 +534,7 @@ export function UiAppearancePicker({
               className="ui-ap-bundle-grid"
               data-cols={resolvedBundles.length === 4 || resolvedBundles.length <= 2 ? "2" : "3"}
             >
-              {resolvedBundles.map(({ bundle, preview: pv, shortLabel, active }) => (
+              {resolvedBundles.map(({ bundle, preview: pv, shortLabel, craftTag, packKey, active }) => (
                 <button
                   key={bundle.id}
                   type="button"
@@ -532,23 +547,28 @@ export function UiAppearancePicker({
                   {active ? <CheckMark /> : null}
                   <div
                     className="ui-ap-mini-win"
+                    data-pack={packKey}
+                    data-design={bundle.design}
                     data-glass={pv.glass ? "true" : undefined}
+                    data-dark-lock={bundle.previewDarkLock ? "true" : undefined}
                     style={{ background: pv.bg, borderColor: pv.border }}
                   >
                     <div className="ui-ap-mini-bar">
                       <span className="ui-ap-mini-dot" style={{ background: pv.accent }} />
+                      <span className="ui-ap-mini-dot-muted" style={{ background: pv.text || pv.accent }} />
                       <span className="ui-ap-mini-pill" style={{ background: pv.accent }} />
                     </div>
-                    <div
-                      className="ui-ap-mini-main"
-                      style={{ background: pv.surface, flex: 1 }}
-                    >
-                      <span className="ui-ap-mini-line" style={{ background: pv.text || pv.accent }} />
-                      <span className="ui-ap-mini-line-short" style={{ background: pv.accent }} />
+                    <div className="ui-ap-mini-cols">
+                      <span className="ui-ap-mini-rail" style={{ background: pv.surface }} />
+                      <div className="ui-ap-mini-main" style={{ background: pv.surface }}>
+                        <span className="ui-ap-mini-line" style={{ background: pv.text || pv.accent }} />
+                        <span className="ui-ap-mini-line-short" style={{ background: pv.accent }} />
+                      </div>
                     </div>
                   </div>
                   <div className="ui-ap-card-caption">
                     <span className="ui-ap-card-name">{shortLabel}</span>
+                    {craftTag ? <span className="ui-ap-card-sub">{craftTag}</span> : null}
                   </div>
                 </button>
               ))}

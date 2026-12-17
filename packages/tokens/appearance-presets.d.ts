@@ -18,6 +18,7 @@ export interface AppearanceBundleOption {
   design: string;
   palette: string;
   mode: "light" | "dark";
+  previewDarkLock?: boolean;
   material?: "solid" | "frosted" | "glass" | "liquid";
   glassVariant?: "clear" | "regular";
   transparency?: number;
@@ -145,6 +146,7 @@ export interface ThemePackOption {
   readonly design: string;
   readonly palette: string;
   readonly mode: "light" | "dark";
+  readonly previewDarkLock?: boolean;
   readonly material: "solid" | "frosted" | "glass" | "liquid";
   readonly glassVariant: "clear" | "regular";
   readonly transparency?: number;

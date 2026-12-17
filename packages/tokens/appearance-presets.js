@@ -139,12 +139,12 @@ export const THEME_PACKS = Object.freeze({
     material: "liquid",
     glassVariant: "clear",
     transparency: 56,
-    decoration: "none",
+    decoration: "gradient",
     font: "system",
     headingFont: "system",
     buttonFeel: "standard",
     motion: "soft",
-    swatches: ["#e6eefb", "#007aff", "#090b10", "#0a84ff"],
+    swatches: ["#e3f0ff", "#007aff", "#081224", "#38a3ff"],
   }),
   frost: Object.freeze({
     id: "frost",
@@ -172,6 +172,7 @@ export const THEME_PACKS = Object.freeze({
     design: "glass",
     palette: "black-gold",
     mode: "dark",
+    previewDarkLock: true,
     material: "glass",
     glassVariant: "regular",
     transparency: 68,
@@ -184,9 +185,9 @@ export const THEME_PACKS = Object.freeze({
   }),
   ink: Object.freeze({
     id: "ink",
-    label: "墨界 · 极简黑白",
-    badge: "墨界黑白",
-    description: "高反差纯黑白与零阴影发丝边框的极简工作台",
+    label: "墨界 · 极简工程",
+    badge: "极简工程",
+    description: "纯白工程网格、锐角发丝边框与零阴影极简工作台",
     design: "geist",
     palette: "neutral-black",
     mode: "light",
@@ -421,6 +422,7 @@ function packToBundle(pack) {
     design: pack.design,
     palette: pack.palette,
     mode: pack.mode,
+    ...(pack.previewDarkLock ? { previewDarkLock: true } : {}),
     material: pack.material,
     glassVariant: pack.glassVariant,
     ...(pack.transparency !== undefined ? { transparency: pack.transparency } : {}),
@@ -470,7 +472,12 @@ export const APPEARANCE_MODE_CARDS = Object.freeze([
 
 export function resolveAppearanceBundlePreview(bundle, previewMode) {
   if (bundle.preview) return bundle.preview;
-  const effectiveMode = previewMode === "light" || previewMode === "dark" ? previewMode : bundle.mode;
+  const darkLocked = Boolean(bundle.previewDarkLock || bundle.id === "frost-gold" || bundle.packId === "frost-gold");
+  const effectiveMode = darkLocked
+    ? "dark"
+    : previewMode === "light" || previewMode === "dark"
+      ? previewMode
+      : bundle.mode;
   const isDark = effectiveMode === "dark";
   const hasDualSwatches = Array.isArray(bundle.swatches) && bundle.swatches.length >= 4;
   const bg =
