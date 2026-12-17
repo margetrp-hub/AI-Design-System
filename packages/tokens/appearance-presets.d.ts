@@ -158,8 +158,10 @@ export interface ThemePackOption {
 
 export const THEME_PACKS: Readonly<Record<ThemePackName, ThemePackOption>>;
 export const THEME_PACK_LIST: ReadonlyArray<ThemePackOption>;
+export const CURATED_THEME_PACK_IDS: ReadonlyArray<ThemePackName>;
 export const LEGACY_THEME_PACK_ALIASES: Readonly<Record<string, ThemePackName>>;
 export const THEME_PRESETS: Readonly<Record<ThemePackName, Partial<ThemePackOption>>>;
+export const ALL_BUNDLES: ReadonlyArray<AppearanceBundleOption>;
 export const DEFAULT_BUNDLES: ReadonlyArray<AppearanceBundleOption>;
 export const APPEARANCE_TAB_ORDER: ReadonlyArray<{ id: AppearanceTab; label: string }>;
 export const APPEARANCE_MODE_CARDS: ReadonlyArray<AppearanceModeCard>;

@@ -754,7 +754,7 @@ test("React table-model retains numeric sorting, filtering, selection and pagina
   });
 });
 
-test("React UiAppearancePicker SSR renders visual theme cards and font-size range slider", async () => {
+test("React UiAppearancePicker SSR renders single-screen curated themes, swatch row and segmented controls", async () => {
   const html = renderToStaticMarkup(
     h(ReactCore.UiAppearancePicker, {
       inline: true,
@@ -778,18 +778,17 @@ test("React UiAppearancePicker SSR renders visual theme cards and font-size rang
   assert.match(html, /data-slot="appearance-picker"/);
   assert.match(html, /ui-ap-mini-win/);
   assert.match(html, /黑金流光/);
-  assert.match(html, /type="range"/);
+  assert.match(html, /ui-ap-swatch-row/);
+  assert.match(html, /ui-ap-seg-group/);
   assert.match(html, /17px/);
-  assert.match(html, /aria-valuetext="17px \(偏大\)"/);
-  assert.match(html, /role="tablist"/);
-  assert.match(html, /role="tabpanel"/);
-  assert.match(html, /aria-controls="[^"]+-panel-theme"/);
+  assert.doesNotMatch(html, /role="tablist"/);
   assert.match(html, /data-cols="2"/);
   assert.match(html, /恢复默认/);
 
   const hiddenResetHtml = renderToStaticMarkup(
     h(ReactCore.UiAppearancePicker, {
       inline: true,
+      hideMode: true,
       showReset: false,
       onReset: () => {},
       fontSize: Number.NaN,
@@ -798,11 +797,13 @@ test("React UiAppearancePicker SSR renders visual theme cards and font-size rang
     }),
   );
   assert.doesNotMatch(hiddenResetHtml, /恢复默认/);
-  assert.match(hiddenResetHtml, /16px/);
+  assert.doesNotMatch(hiddenResetHtml, /ui-ap-mode-icons/);
+  assert.match(hiddenResetHtml, /15px/);
 
   const reactApMod = await import("../packages/react/dist/shell/appearance-picker.js");
   const tokenApMod = await import("@ai-design-system/tokens/appearance-presets");
   assert.equal(reactApMod.DEFAULT_BUNDLES, tokenApMod.DEFAULT_BUNDLES);
+  assert.equal(reactApMod.ALL_BUNDLES, tokenApMod.ALL_BUNDLES);
   assert.equal(reactApMod.DEFAULT_FONT_STOPS, tokenApMod.DEFAULT_FONT_STOPS);
   assert.equal(reactApMod.DEFAULT_DESIGNS, tokenApMod.DEFAULT_DESIGNS);
   assert.equal(reactApMod.DEFAULT_PALETTES, tokenApMod.DEFAULT_PALETTES);

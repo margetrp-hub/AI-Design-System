@@ -244,8 +244,10 @@ export type { WizardStep } from "./shell/UiWizardShell.vue";
 export { default as UiAppearancePicker } from "./shell/UiAppearancePicker.vue";
 export { default as UiLocaleSwitcher } from "./shell/UiLocaleSwitcher.vue";
 export {
+  ALL_BUNDLES,
   ALL_FONTS,
   ALL_PALETTES,
+  CURATED_THEME_PACK_IDS,
   DEFAULT_BUNDLES,
   DEFAULT_DECORATIONS,
   DEFAULT_DENSITIES,

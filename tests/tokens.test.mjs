@@ -254,7 +254,7 @@ test('semantic focus/z-index/line-height tokens, adaptive glass edge highlight, 
 
 test('mineral palette, system day/night theme pairing, text-autospace, and i18n submodule work cleanly', () => {
   assert.ok(definitions.palettes.mineral)
-  assert.ok(appearancePresets.DEFAULT_PALETTES.some((p) => p.value === 'mineral'))
+  assert.ok(appearancePresets.ALL_PALETTES.some((p) => p.value === 'mineral'))
   const dtcg = JSON.parse(readFileSync(new URL('../packages/tokens/dtcg.tokens.json', import.meta.url), 'utf8'))
   assert.equal(dtcg.palettes.mineral.light.accent.$value, definitions.palettes.mineral.base.accent)
   assert.equal(dtcg.palettes.mineral.dark.accent.$value, definitions.palettes.mineral.dark.accent)
@@ -365,7 +365,7 @@ test('google palette, material (Google M3) design slice, and liquid glass RGB ch
   assert.ok(definitions.palettes.google)
   assert.ok(definitions.designs.material)
   assert.equal(definitions.designs.material.radius, '14px')
-  assert.ok(appearancePresets.DEFAULT_PALETTES.some((p) => p.value === 'google'))
+  assert.ok(appearancePresets.ALL_PALETTES.some((p) => p.value === 'google'))
   assert.ok(appearancePresets.DEFAULT_DESIGNS.some((d) => d.value === 'material'))
 
   const dtcg = JSON.parse(readFileSync(new URL('../packages/tokens/dtcg.tokens.json', import.meta.url), 'utf8'))
@@ -459,18 +459,23 @@ test('P1 THEME_PRESETS, de-branded 10 Chinese design names, control anatomy and 
   }
 })
 
-test('v1.21.0 unified THEME_PACK_LIST, DEFAULT_BUNDLES, curated palettes/fonts, adaptive preview, applyAppearanceToRoot, withThemeTransition and appearance i18n', () => {
+test('v1.22.0 slimmed curated DEFAULT_BUNDLES/PALETTES/FONTS while preserving full ALL_* backward compatibility', () => {
   assert.equal(appearancePresets.THEME_PACK_LIST.length, 12)
-  assert.equal(appearancePresets.DEFAULT_BUNDLES.length, 12)
-  assert.equal(appearancePresets.DEFAULT_PALETTES.length, 18)
+  assert.equal(appearancePresets.ALL_BUNDLES.length, 12)
+  assert.equal(appearancePresets.DEFAULT_BUNDLES.length, 4)
+  assert.deepEqual(
+    appearancePresets.DEFAULT_BUNDLES.map((b) => b.id),
+    ['paper', 'liquid', 'frost-gold', 'ink'],
+  )
+  assert.equal(appearancePresets.DEFAULT_PALETTES.length, 6)
   assert.equal(appearancePresets.ALL_PALETTES.length, 22)
-  assert.equal(appearancePresets.DEFAULT_FONTS.length, 8)
+  assert.equal(appearancePresets.DEFAULT_FONTS.length, 3)
   assert.equal(appearancePresets.ALL_FONTS.length, 9)
   assert.equal(appearancePresets.DEFAULT_DECORATIONS.length, 7)
 
   for (const pack of appearancePresets.THEME_PACK_LIST) {
-    const bundle = appearancePresets.DEFAULT_BUNDLES.find((b) => b.id === pack.id)
-    assert.ok(bundle, `DEFAULT_BUNDLES missing pack ${pack.id}`)
+    const bundle = appearancePresets.ALL_BUNDLES.find((b) => b.id === pack.id)
+    assert.ok(bundle, `ALL_BUNDLES missing pack ${pack.id}`)
     assert.equal(bundle.packId, pack.id)
     assert.equal(bundle.design, pack.design)
     assert.equal(bundle.palette, pack.palette)
@@ -484,7 +489,7 @@ test('v1.21.0 unified THEME_PACK_LIST, DEFAULT_BUNDLES, curated palettes/fonts, 
   assert.equal(appearancePresets.resolveThemePack('ios-liquid-dark')?.id, 'liquid')
   assert.equal(appearancePresets.resolveThemePack('obsidian')?.id, 'obsidian')
 
-  const obsidianBundle = appearancePresets.DEFAULT_BUNDLES.find((b) => b.id === 'obsidian')
+  const obsidianBundle = appearancePresets.ALL_BUNDLES.find((b) => b.id === 'obsidian')
   const obsidianDarkPreview = appearancePresets.resolveAppearanceBundlePreview(obsidianBundle)
   const obsidianLightPreview = appearancePresets.resolveAppearanceBundlePreview(obsidianBundle, 'light')
   assert.equal(obsidianDarkPreview.bg, '#000000')
