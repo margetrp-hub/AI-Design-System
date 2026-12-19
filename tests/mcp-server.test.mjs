@@ -165,6 +165,11 @@ test("MCP server handles NDJSON handshake, 9 tools, 3 resources, 2 prompts, and 
     assert.equal(doctorRes.result.isError, false);
     assert.equal(doctorRes.result.structuredContent.state, "ready");
     assert.equal(doctorRes.result.structuredContent.components, 479);
+    assert.deepEqual(
+      doctorRes.result.structuredContent.priorityHierarchy.curatedMainThemes.map((t) => t.pack),
+      ["paper", "liquid", "frost-gold", "ink"],
+    );
+    assert.equal(doctorRes.result.structuredContent.priorityHierarchy.tiers[0].components.length, 30);
 
     // Tools: design_find
     const findRes = await client.request("tools/call", {
@@ -173,6 +178,13 @@ test("MCP server handles NDJSON handshake, 9 tools, 3 resources, 2 prompts, and 
     });
     assert.equal(findRes.result.isError, false);
     assert.ok(findRes.result.structuredContent.items.some((i) => i.name === "UiDataTable"));
+
+    const motionFindRes = await client.request("tools/call", {
+      name: "design_find",
+      arguments: { framework: "react", query: "libraries.dev thinking-orbs" },
+    });
+    assert.equal(motionFindRes.result.isError, false);
+    assert.ok(motionFindRes.result.structuredContent.items.some((i) => i.name === "UiPresenceOrb"));
 
     // Tools: design_show
     const showRes = await client.request("tools/call", {
@@ -189,7 +201,9 @@ test("MCP server handles NDJSON handshake, 9 tools, 3 resources, 2 prompts, and 
     });
     assert.equal(listRes.result.isError, false);
     assert.ok(listRes.result.structuredContent.items.length > 0);
-    assert.ok(listRes.result.structuredContent.items.every((i) => i.layer === "ai"));
+    assert.ok(listRes.result.structuredContent.items.every((i) => i.layer === "ai" && i.tier === "tier2"));
+    assert.ok(listRes.result.structuredContent.recommendedSummary);
+    assert.equal(listRes.result.structuredContent.recommendedSummary.curatedMainThemes.length, 4);
 
     // Tools: design_brief
     const briefRes = await client.request("tools/call", {

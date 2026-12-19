@@ -24,13 +24,16 @@ import {
   DEFAULT_FONT_SIZE_STOPS,
   DEFAULT_FONT_STOPS,
   DEFAULT_PALETTES,
+  EXTENDED_BUNDLES,
   LEGACY_THEME_PACK_ALIASES,
   THEME_PACKS,
   THEME_PACK_LIST,
+  THEME_PRESETS,
   applyAppearanceToRoot,
   normalizeAppearanceFontMetrics,
   resolveAppearanceBundlePreview,
   resolveThemePack,
+  suppressThemeSwitchTransitions,
   withThemeTransition,
   type AppearanceBundleOption,
   type AppearanceBundlePreview,
@@ -61,11 +64,14 @@ export {
   DEFAULT_DESIGNS,
   DEFAULT_PALETTES,
   DEFAULT_FONTS,
+  EXTENDED_BUNDLES,
   LEGACY_THEME_PACK_ALIASES,
   THEME_PACKS,
   THEME_PACK_LIST,
+  THEME_PRESETS,
   applyAppearanceToRoot,
   resolveThemePack,
+  suppressThemeSwitchTransitions,
   withThemeTransition,
   type AppearanceTab,
   type AppearanceBundlePreview,
@@ -98,6 +104,11 @@ export interface UiAppearancePickerProps {
   fontSize?: number;
   density?: "comfortable" | "compact";
   bundles?: ReadonlyArray<AppearanceBundleOption>;
+  moreBundles?: ReadonlyArray<AppearanceBundleOption>;
+  showMoreBundles?: boolean;
+  defaultMoreOpen?: boolean;
+  moreSlot?: ReactNode;
+  transition?: boolean;
   designs?: ReadonlyArray<AppearanceDesignOption>;
   palettes?: ReadonlyArray<AppearancePaletteOption>;
   decorations?: ReadonlyArray<AppearanceDecorationOption>;
@@ -153,6 +164,14 @@ const BUNDLE_CRAFT_TAGS: Record<string, [string, string]> = {
   liquid: ["磨砂悬浮", "Frosted Glass"],
   "frost-gold": ["曜石鎏金", "Obsidian 24K"],
   ink: ["锐角网格", "Sharp Grid"],
+  frost: ["冰晶磨砂", "Glacier Glass"],
+  tonal: ["色调分层", "Tonal M3"],
+  atelier: ["柔光展陈", "Soft Gallery"],
+  wasteland: ["重工蓝图", "Blueprint"],
+  pop: ["硬线撞色", "Hard Pop"],
+  nexus: ["高密中台", "Dense Ops"],
+  bento: ["暖白柔影", "Warm Bento"],
+  obsidian: ["极光终端", "OLED Aurora"],
 };
 
 const EN_PALETTE_LABELS: Record<string, string> = {
@@ -246,6 +265,11 @@ export function UiAppearancePicker({
   fontSize = 15,
   density = "comfortable",
   bundles = DEFAULT_BUNDLES,
+  moreBundles,
+  showMoreBundles = false,
+  defaultMoreOpen = false,
+  moreSlot,
+  transition = true,
   palettes = DEFAULT_PALETTES,
   fonts = DEFAULT_FONTS,
   densities = DEFAULT_DENSITIES,
@@ -277,7 +301,9 @@ export function UiAppearancePicker({
 }: UiAppearancePickerProps) {
   const baseId = useId();
   const titleId = `${baseId}-title`;
+  const moreDrawerId = `${baseId}-more`;
   const [internalOpen, setInternalOpen] = useState(defaultOpen);
+  const [moreOpen, setMoreOpen] = useState(defaultMoreOpen);
   const currentOpen = open !== undefined ? open : internalOpen;
   const anchorRef = useRef<HTMLSpanElement | null>(null);
   const panelRef = useRef<HTMLDivElement | null>(null);
@@ -301,8 +327,13 @@ export function UiAppearancePicker({
           : mode))
       : activeModePref;
 
+  const guardThemeSwitch = () => {
+    if (transition !== false) suppressThemeSwitchTransitions();
+  };
+
   const selectModePref = (next: "light" | "dark" | "system") => {
     if (modeLocked) return;
+    guardThemeSwitch();
     onModePreferenceChange?.(next);
     if (next === "light" || next === "dark") {
       onModeChange?.(next);
@@ -316,6 +347,21 @@ export function UiAppearancePicker({
           : "light");
       onModeChange?.(resolved);
     }
+  };
+
+  const selectBundle = (bundle: AppearanceBundleOption) => {
+    guardThemeSwitch();
+    onBundleSelect?.(bundle);
+  };
+
+  const selectPalette = (nextPalette: string) => {
+    guardThemeSwitch();
+    onPaletteChange?.(nextPalette);
+  };
+
+  const handleReset = () => {
+    guardThemeSwitch();
+    onReset?.();
   };
 
   const labelForBundle = (bundle: AppearanceBundleOption): string => {
@@ -368,32 +414,53 @@ export function UiAppearancePicker({
     fonts.find((f) => f.value === font) ?? ALL_FONTS.find((f) => f.value === font);
   const activeFontLabel = foundFont ? labelForFont(foundFont) : font;
 
-  const bundlePairCounts = new Map<string, number>();
-  for (const b of bundles) {
-    const k = `${b.design}::${b.palette}`;
-    bundlePairCounts.set(k, (bundlePairCounts.get(k) ?? 0) + 1);
-  }
-  const resolvedBundles = bundles.map((bundle) => {
-    const hasDuplicatePair = (bundlePairCounts.get(`${bundle.design}::${bundle.palette}`) ?? 0) > 1;
-    const active = pack
-      ? pack === (bundle.packId ?? bundle.id)
-      : design === bundle.design &&
-        palette === bundle.palette &&
-        (!hasDuplicatePair || effectiveMode === bundle.mode);
-    return {
-      bundle,
-      preview: resolveAppearanceBundlePreview(
+  const mapBundleEntries = (list: ReadonlyArray<AppearanceBundleOption>) => {
+    const pairCounts = new Map<string, number>();
+    for (const b of list) {
+      const k = `${b.design}::${b.palette}`;
+      pairCounts.set(k, (pairCounts.get(k) ?? 0) + 1);
+    }
+    return list.map((bundle) => {
+      const hasDuplicatePair = (pairCounts.get(`${bundle.design}::${bundle.palette}`) ?? 0) > 1;
+      const active = pack
+        ? pack === (bundle.packId ?? bundle.id)
+        : design === bundle.design &&
+          palette === bundle.palette &&
+          (!hasDuplicatePair || effectiveMode === bundle.mode);
+      return {
         bundle,
-        adaptivePreview ? effectiveMode : undefined,
-      ),
-      shortLabel: labelForBundle(bundle),
-      craftTag: craftTagForBundle(bundle),
-      packKey: bundle.packId ?? bundle.id,
-      active,
-    };
-  });
-  const activeThemeShortLabel =
-    resolvedBundles.find((entry) => entry.active)?.shortLabel ?? activePaletteLabel;
+        preview: resolveAppearanceBundlePreview(
+          bundle,
+          adaptivePreview ? effectiveMode : undefined,
+        ),
+        shortLabel: labelForBundle(bundle),
+        craftTag: craftTagForBundle(bundle),
+        packKey: bundle.packId ?? bundle.id,
+        active,
+      };
+    });
+  };
+
+  const resolvedBundles = mapBundleEntries(bundles);
+  const moreSource =
+    moreBundles ??
+    (showMoreBundles
+      ? ALL_BUNDLES.filter(
+          (item) => !bundles.some((b) => (b.packId ?? b.id) === (item.packId ?? item.id)),
+        )
+      : []);
+  const resolvedMoreBundles = mapBundleEntries(moreSource);
+  const hasMoreSection = resolvedMoreBundles.length > 0 || Boolean(moreSlot);
+
+  const activeEntry =
+    resolvedBundles.find((entry) => entry.active) ??
+    resolvedMoreBundles.find((entry) => entry.active);
+  const fallbackPack = pack ? ALL_BUNDLES.find((b) => (b.packId ?? b.id) === pack) : undefined;
+  const activeThemeShortLabel = activeEntry
+    ? activeEntry.shortLabel
+    : fallbackPack
+      ? labelForBundle(fallbackPack)
+      : activePaletteLabel;
   const shouldShowReset = showReset ?? Boolean(onReset);
 
   const setOpenState = useCallback(
@@ -431,16 +498,26 @@ export function UiAppearancePicker({
         setOpenState(false, false);
       }
     };
+    let posRaf = 0;
+    const scheduleSync = () => {
+      if (!posRaf) {
+        posRaf = requestAnimationFrame(() => {
+          posRaf = 0;
+          syncPosition();
+        });
+      }
+    };
     document.addEventListener("keydown", onKeyDown);
     document.addEventListener("pointerdown", onPointerDown);
-    window.addEventListener("resize", syncPosition);
-    window.addEventListener("scroll", syncPosition, true);
+    window.addEventListener("resize", scheduleSync, { passive: true });
+    window.addEventListener("scroll", scheduleSync, { capture: true, passive: true });
     return () => {
       cancelAnimationFrame(raf);
+      cancelAnimationFrame(posRaf);
       document.removeEventListener("keydown", onKeyDown);
       document.removeEventListener("pointerdown", onPointerDown);
-      window.removeEventListener("resize", syncPosition);
-      window.removeEventListener("scroll", syncPosition, true);
+      window.removeEventListener("resize", scheduleSync);
+      window.removeEventListener("scroll", scheduleSync, true);
     };
   }, [inline, currentOpen, syncPosition, setOpenState]);
 
@@ -542,7 +619,7 @@ export function UiAppearancePicker({
                   className="ui-ap-card"
                   data-active={active ? "true" : undefined}
                   aria-pressed={active}
-                  onClick={() => onBundleSelect?.(bundle)}
+                  onClick={() => selectBundle(bundle)}
                 >
                   {active ? <CheckMark /> : null}
                   <div
@@ -551,18 +628,26 @@ export function UiAppearancePicker({
                     data-design={bundle.design}
                     data-glass={pv.glass ? "true" : undefined}
                     data-dark-lock={bundle.previewDarkLock ? "true" : undefined}
-                    style={{ background: pv.bg, borderColor: pv.border }}
+                    style={
+                      {
+                        "--ap-bg": pv.bg,
+                        "--ap-border": pv.border,
+                        "--ap-surface": pv.surface,
+                        "--ap-accent": pv.accent,
+                        "--ap-text": pv.text || pv.accent,
+                      } as CSSProperties
+                    }
                   >
                     <div className="ui-ap-mini-bar">
-                      <span className="ui-ap-mini-dot" style={{ background: pv.accent }} />
-                      <span className="ui-ap-mini-dot-muted" style={{ background: pv.text || pv.accent }} />
-                      <span className="ui-ap-mini-pill" style={{ background: pv.accent }} />
+                      <span className="ui-ap-mini-dot" />
+                      <span className="ui-ap-mini-dot-muted" />
+                      <span className="ui-ap-mini-pill" />
                     </div>
                     <div className="ui-ap-mini-cols">
-                      <span className="ui-ap-mini-rail" style={{ background: pv.surface }} />
-                      <div className="ui-ap-mini-main" style={{ background: pv.surface }}>
-                        <span className="ui-ap-mini-line" style={{ background: pv.text || pv.accent }} />
-                        <span className="ui-ap-mini-line-short" style={{ background: pv.accent }} />
+                      <span className="ui-ap-mini-rail" />
+                      <div className="ui-ap-mini-main">
+                        <span className="ui-ap-mini-line" />
+                        <span className="ui-ap-mini-line-short" />
                       </div>
                     </div>
                   </div>
@@ -573,6 +658,80 @@ export function UiAppearancePicker({
                 </button>
               ))}
             </div>
+            {hasMoreSection ? (
+              <>
+                <button
+                  type="button"
+                  className="ui-ap-more-toggle"
+                  aria-expanded={moreOpen}
+                  aria-controls={moreDrawerId}
+                  onClick={() => setMoreOpen((prev) => !prev)}
+                >
+                  <span>{moreOpen ? msg.lessBundlesLabel : msg.moreBundlesLabel}</span>
+                  <svg className="ui-ap-more-chevron" width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <path d="m4 6 4 4 4-4" />
+                  </svg>
+                </button>
+                <div id={moreDrawerId} className="ui-ap-more-drawer" data-open={moreOpen ? "true" : undefined}>
+                  <div className="ui-ap-more-inner">
+                    {moreSlot ?? (
+                      <div
+                        className="ui-ap-bundle-grid"
+                        data-cols={resolvedMoreBundles.length % 2 === 0 ? "2" : "3"}
+                      >
+                        {resolvedMoreBundles.map(({ bundle, preview: pv, shortLabel, craftTag, packKey, active }) => (
+                          <button
+                            key={bundle.id}
+                            type="button"
+                            title={bundle.description || bundle.label}
+                            className="ui-ap-card"
+                            data-active={active ? "true" : undefined}
+                            aria-pressed={active}
+                            tabIndex={moreOpen ? 0 : -1}
+                            onClick={() => selectBundle(bundle)}
+                          >
+                            {active ? <CheckMark /> : null}
+                            <div
+                              className="ui-ap-mini-win"
+                              data-pack={packKey}
+                              data-design={bundle.design}
+                              data-glass={pv.glass ? "true" : undefined}
+                              data-dark-lock={bundle.previewDarkLock ? "true" : undefined}
+                              style={
+                                {
+                                  "--ap-bg": pv.bg,
+                                  "--ap-border": pv.border,
+                                  "--ap-surface": pv.surface,
+                                  "--ap-accent": pv.accent,
+                                  "--ap-text": pv.text || pv.accent,
+                                } as CSSProperties
+                              }
+                            >
+                              <div className="ui-ap-mini-bar">
+                                <span className="ui-ap-mini-dot" />
+                                <span className="ui-ap-mini-dot-muted" />
+                                <span className="ui-ap-mini-pill" />
+                              </div>
+                              <div className="ui-ap-mini-cols">
+                                <span className="ui-ap-mini-rail" />
+                                <div className="ui-ap-mini-main">
+                                  <span className="ui-ap-mini-line" />
+                                  <span className="ui-ap-mini-line-short" />
+                                </div>
+                              </div>
+                            </div>
+                            <div className="ui-ap-card-caption">
+                              <span className="ui-ap-card-name">{shortLabel}</span>
+                              {craftTag ? <span className="ui-ap-card-sub">{craftTag}</span> : null}
+                            </div>
+                          </button>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                </div>
+              </>
+            ) : null}
           </div>
         ) : null}
 
@@ -600,7 +759,7 @@ export function UiAppearancePicker({
                         ? `linear-gradient(135deg, ${item.swatch}, ${item.accent})`
                         : item.swatch,
                     }}
-                    onClick={() => onPaletteChange?.(item.value)}
+                    onClick={() => selectPalette(item.value)}
                   >
                     {active ? (
                       <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
@@ -684,7 +843,7 @@ export function UiAppearancePicker({
           {activeThemeShortLabel} · {activeFontLabel} · {safeSize}px
         </span>
         {shouldShowReset ? (
-          <button type="button" className="ui-ap-reset-btn" onClick={() => onReset?.()}>
+          <button type="button" className="ui-ap-reset-btn" onClick={handleReset}>
             {msg.resetLabel}
           </button>
         ) : null}

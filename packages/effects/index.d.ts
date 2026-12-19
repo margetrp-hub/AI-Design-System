@@ -81,6 +81,9 @@ export interface AutoHideScrollbarsOptions {
 export function enableAutoHideScrollbars(
   options?: AutoHideScrollbarsOptions,
 ): () => void;
+export function suppressThemeSwitchTransitions(
+  targetRoot?: HTMLElement | null,
+): () => void;
 export function withThemeTransition(applyTheme: () => void): void;
 export interface SmartHeaderOptions {
   scrollContainer?: HTMLElement | Window | null;

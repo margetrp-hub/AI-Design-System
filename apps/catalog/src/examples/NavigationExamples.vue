@@ -141,7 +141,7 @@ const accordionItems = [
       <UiAccordion v-model="expanded" :items="accordionItems" />
     </DemoCard>
     <DemoCard
-      title="v1.6.0 顶栏可展开搜索"
+      title="顶栏可展开搜索"
       names="UiExpandableSearch"
       :code="`<UiExpandableSearch\n  v-model=&quot;query&quot;\n  placeholder=&quot;输入组件或命令关键词...&quot;\n  @submit=&quot;onSearch&quot;\n/>`"
     >
@@ -175,7 +175,7 @@ const accordionItems = [
       </div>
     </DemoCard>
     <DemoCard
-      title="v1.6.0 双弹簧弹性下划线与边缘渐隐"
+      title="双弹簧弹性下划线与边缘渐隐"
       names="UiTabs (elastic · edgeFade)"
       :code="`<UiTabs\n  v-model=&quot;tab&quot;\n  label=&quot;产品工作域&quot;\n  :items=&quot;items&quot;\n  :elastic=&quot;${elasticTabs}&quot;\n  :edge-fade=&quot;${fadeTabs}&quot;\n/>`"
     >
@@ -208,6 +208,7 @@ const accordionItems = [
       </div>
     </DemoCard>
     <DemoCard
+      class="settings-demo-card"
       title="滚动分页圆点与菜单变形"
       names="UiPaginationDots · .ui-menu-morph"
       :recommended-designs="['ios', 'material', 'atelier']"

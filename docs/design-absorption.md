@@ -1,6 +1,6 @@
 # 设计吸收与来源
 
-本库将机制和经验变成自己的可复用实现。最近核对日期为2026-12-02，品牌启发不代表品牌授权或官方合作。
+本库将机制和经验变成自己的可复用实现。最近核对日期为 2026-12-20，品牌启发不代表品牌授权或官方合作。
 
 ## 自有实现
 
@@ -20,7 +20,7 @@ UiWordSwitch 和 UiFoldedNote 分别吸收文字切换、纸张折角与渐进�
 | [Geist](https://vercel.com/geist/introduction)、[Carbon](https://carbondesignsystem.com/)、[Material](https://m3.material.io/) | 墨界、格构、彩阶的层级与形态启发，独立 CSS |
 | [Apple Materials](https://developer.apple.com/design/human-interface-guidelines/materials) | 悬浮控件透明度、边缘和阅读分层；Web 近似，不是原生光学 |
 | [Shadcn Admin](https://github.com/satnaing/shadcn-admin)、[Tailark](https://github.com/tailark/blocks)、[assistant-ui](https://github.com/assistant-ui/assistant-ui) | 设置、分屏、会话布局关系；独立实现，不复制应用后端或品牌 |
-| [ReactBits](https://github.com/DavidHDev/react-bits)、[Aceternity](https://ui.aceternity.com/) | 效果方向参考；不得以“免费演示”推断可作为组件库再分发 |
+| [React Bits](https://reactbits.dev/)、[Animate UI](https://animate-ui.com/)、[Motion Primitives](https://motion-primitives.com/)、[Cult UI](https://cult-ui.com/)、[Aceternity UI](https://ui.aceternity.com/)、[Libraries.dev](https://libraries.dev/) | 动效物理机制与微交互阻尼参考；其中 `React Bits` 与 `Animate UI` 为 `MIT + Commons Clause`（严禁作为组件库再分发），`Aceternity` / `Cult` / `React Bits` 另含商业 Pro 层，本库 100% 自有源码实现，零外部源码搬运 |
 
 ## 视频经验与技巧吸收（2026-11-15）
 
@@ -123,9 +123,9 @@ UiWordSwitch 和 UiFoldedNote 分别吸收文字切换、纸张折角与渐进�
 | [google-labs-code/design.md](https://github.com/google-labs-code/design.md) & [stitch-skills](https://github.com/google-labs-code/stitch-skills)，Apache-2.0 | 升级仓根 `DESIGN.md` 增加标准 YAML frontmatter 令牌头；在 [stitch-and-design-md.md](../skills/ai-design-system/references/stitch-and-design-md.md) 吸收 `/extract-design-md` 5 维反向抽离、`/enhance-prompt` 4 步扩写及 Atmospheric Glass 双层 `blur(20px)/blur(40px)` 规则 | 规范格式与方法论沉淀，不引入 Stitch 外部构建依赖 |
 | [google-gemini/demolab · gemini-frontend-design](https://github.com/google-gemini/demolab/tree/main/skills/gemini-frontend-design) & [GoogleChrome/modern-web-guidance](https://github.com/GoogleChrome/modern-web-guidance) & [a11y-debugging](https://github.com/ChromeDevTools/chrome-devtools-mcp) | 消除工坊冗余 `eyebrow` / 大白页头 / 两侧空灰边（全宽工作台密度），在 `scripts/ui.mjs` 加入 `css-transition-all` 拦截规则；新增 `startSafeViewTransition`（含无障碍焦点路由）、`.ui-scroll-reveal`（`@supports` 原生滚动驱动动画），以及 Playwright 自动化 `tests/a11y-audit.spec.ts` | 纯 Web 平台标准与轻量门禁，遵守 `prefers-reduced-motion` 与渐进增强边界 |
 
-## 完整页面案例（8 套零重复旗舰母版）
+## 完整页面案例（12 套整页工坊样板：8 套旗舰母版 + 4 套扩展样板）
 
-完整案例是独立于核心消费包的工坊展示资产：`UiDesignCase` 根据 awesome-design-md 固定修订中的品牌设计关系分析，将早期的 16 个演示页面去重提纯压缩为 **8 套零重复旗舰母版**（`apple` 流璃光学画廊、`stripe` 织光商业转化、`vercel` 墨界部署与网关中枢、`linear` 静序敏捷协作工作台、`astryx` 素构精密光学选配台、`kinetic` 光域着色器先锋画报、`claude` 纸语 Agent 思考伙伴、`ibm` 格构算力与数据总控——4 大分类每类精确 2 套，覆盖 8 种不重复视觉语言）。营销与产品关系被转译到对应任务，不宣称还原品牌真实产品，每项均保留参考链接、视口仿真与接入代码。
+完整案例是独立于核心消费包的工坊展示资产（维护于 `apps/catalog/src/cases/design-cases.ts`）：`v1.7.0` 先根据 `awesome-design-md` 固定修订中的品牌设计关系分析，将早期的 16 个演示页面去重提纯为 **8 套零重复经典旗舰母版**（`apple` 霜降光学画廊、`stripe` 织光商业转化、`vercel` 墨界部署与网关中枢、`linear` 静序敏捷协作工作台、`astryx` 素构精密光学选配台、`kinetic` 光域着色器先锋画报、`claude` 纸语 Agent 思考伙伴、`ibm` 格构算力与数据总控）；后续随 12 套视觉语言补齐又新增 **4 套扩展行业样板**（`brutal-drop` 波普潮玩发售与交互沙盒、`nexus-command` 玄枢商业运营与对账指挥台、`ios-spatial` 液态流体媒体控制台、`material-flow` 彩阶团队发布审阅室），合计 **12 套可交互整页工坊样板**，横跨「产品展示 / 工作空间 / 内容与消费 / AI 与数据」四大场景。营销与产品关系被转译到对应任务，不宣称还原品牌真实产品，每项均保留参考链接、视口仿真与接入代码。
 
 ## 2026-12-07（v1.14.0）Glisse 液态光学物理、8 像素级视觉词与全尺寸自适应
 
@@ -134,6 +134,36 @@ UiWordSwitch 和 UiFoldedNote 分别吸收文字切换、纸张折角与渐进�
 | [0kzh/glisse](https://github.com/0kzh/glisse)，MIT | 学习其圆弧凸面折射公式、二阶阻尼弹簧解析解与双档按压橡皮筋交互思路，在 `@ai-design-system/effects` 自有实现 `computeLiquidBevelProfile` / `buildLiquidLensDataUrl`（24 项 LRU 缓存）、`stepAnalyticSpring` / `createAnalyticSpring`（欠阻尼/临界/过阻尼三态）与 `attachLiquidPress`（鼠标/触控分层阻尼）；升级 Vue `UiLens`/`UiSurface` 与 React `UiSurface`（新增 SSR-safe `.ui-lens` + `interactive`），增强 `.ui-lens::after` 双角反射高光，并在 `core-base.css` 新增 `.ui-scroll-fade-bar` | 纯自有 ES/TS/CSS 实现，不安装任何第三方运行包、不拷贝源仓库文件；严守 4 条液态玻璃纪律（仅限浮动控制面，不覆盖大面积正文、长表格或低对比背景） |
 | 抖音 `@小小欧`（《换成这8个词》像素级视觉表达） | 提取 8 个可执行视觉约束：字阶比 `3.8x`（`.ui-display-metric`）、负空间（`.ui-breath-stack` / `.ui-breath-pad`）、用块不用框（`.ui-surface-block` 零描边明度分区）、克制色域（92% 中性 + 单强调色）、等宽数字（`tabular-nums`）、光学对齐（`.ui-optical-play` `+2px` / `.ui-optical-icon` `-1.5px`）、状态完整零挤偏（`.ui-lock-inline` 锁宽）及缓动曲线（`<=200ms var(--ui-ease-out)`）；在 `ui optimize` 落地 `linear-ui-transition` 检测与 `--fix` 确定性重写，在 `ui brief` 内嵌分场景视觉词搭配矩阵 | 只将真实结构排版约束抽象为工具类与门禁规则，跳过进度条/跑马灯/旋转加载器连续动画避免误伤 |
 | 多终端全尺寸响应式体系 | 在 `tokens.json` 新增 `container-max` / `fluid-gutter` / `fluid-gap` 及顶级 `breakpoints`（`xs` 360px ~ `2xl` 1536px）与 `containers`（`compact` ~ `max-prose`）并导出至 DTCG；在 `runtime.js` 导出 `BREAKPOINTS`、`CONTAINERS` 与 5 档视口分级 `resolveViewportProfile(width)`；在 `core-base.css` 新增 `@container ui-adaptive`（`.ui-adaptive-container` / `.ui-adaptive-grid` / `.ui-adaptive-split` / `.ui-adaptive-bar`）并加固 `UiVoicePicker`/`UiVoiceCallBar`/`UiCanvasToolbar` 窄屏表现；MCP `design_tokens` 新增 `viewportWidth` 入参 | CSS 原语与 `resolveViewportProfile` 为纯布局数据与容器规则，不强行覆盖消费者既定顶层栅格体系 |
+
+## 2026-12-20（v1.24.0）6 大外部动效/微交互参考核查与现成组件直用映射台账
+
+围绕“把微交互丝滑度与高级感沉入既有核心原语，绝不盲目堆砌平行新频道或低复用玩具组件”的工程纪律，本轮完整核查 6 大外部动效与微交互参考源，建立许可红线与原生组件直用映射表：
+
+### 1. 6 大动效参考源定位、技术栈与许可红线
+
+| 参考源 | 官网与源码仓库 | 技术栈 | 许可与免费/付费分层 | 本库吸收与合规边界 |
+| --- | --- | --- | --- | --- |
+| **Aceternity UI** | [ui.aceternity.com](https://ui.aceternity.com/) | React + Tailwind + Motion | 免费公开组件片段 + **Aceternity Pro** 商业订阅/买断（非无限制开源组件库许可） | 只吸收 Spotlight 光斑、Focus Cards 景深主次聚焦与 3D 微倾机制，自有 Vue/React/CSS 独立实现，严禁搬运 Pro 模板 |
+| **Motion Primitives** | [motion-primitives.com](https://motion-primitives.com/) · [ibelick/motion-primitives](https://github.com/ibelick/motion-primitives) | React + Tailwind + Motion | 核心仓库 **MIT** + 付费 **Motion Primitives Pro** 区块 | 吸收文字揭示、变形浮层（Morphing Popover/Dialog）、滑动指示器与数值滚动的阻尼节奏，零 Motion 运行时依赖自研 |
+| **React Bits** | [reactbits.dev](https://reactbits.dev/) · [DavidHDev/react-bits](https://github.com/DavidHDev/react-bits) | React + Tailwind / CSS / WebGL | 免费层为 **MIT + Commons Clause**（允许商业/个人应用使用，**严禁作为组件库/模板再分发**）+ 付费 **React Bits Pro** | **严禁拷贝任何源码进入 `@ai-design-system/*`**；仅对照轻量 GPU 文本解码/揭示、光标表面微光与有序抖动画布交互体验 |
+| **Cult UI** | [cult-ui.com](https://cult-ui.com/) · [nolly-studio/cult-ui](https://github.com/nolly-studio/cult-ui) | React + Tailwind + Motion（shadcn registry） | 免费组件 **MIT** + 付费 **Cult Pro** 模板 | 吸收 Dynamic Island 多态胶囊展开、折角便签与悬浮 Dock 的弹性形变关系，独立实现双端 `UiDynamicIsland` / `UiFoldedNote` |
+| **Animate UI** | [animate-ui.com](https://animate-ui.com/) · [imskyleen/animate-ui](https://github.com/imskyleen/animate-ui) | React + Tailwind + Motion + shadcn CLI | **MIT + Commons Clause**（允许应用集成，**严禁将组件或组件库本身作为竞品出售或再分发**） | **严禁拷贝任何源码进入 `@ai-design-system/*`**；仅借鉴滑动共享高亮背景（sliding highlight）与状态图标微变形（复制打勾/展开箭头/明暗切换）阻尼手感，注入既有 `core` 原语 |
+| **Libraries.dev** | [libraries.dev](https://libraries.dev/)（短链 `t.co/Hvfx5GRBHx` 实跳目标）· [Jakubantalik/Libraries.dev](https://github.com/Jakubantalik/Libraries.dev) | React / SwiftUI / React Native 动效库与端侧 ML 模型策展索引（Copy-prompt for Agents） | 索引目录仓本身为 **MIT**；所收录的各独立动效库/模型遵循各自上游协议（MIT / Apache-2.0 / 商业） | 对照流光描边、AI 思考指示、语音声波可视化、液态折射与独立 CSS `translate` 磁吸追踪合成手法；自有项目直接调用下方本库现成组件，无需外装零散依赖 |
+
+### 2. 6 大外部动效参考 ↔ `OHLao Craft UI` 现成组件直用映射表
+
+需要实现以下动效或微交互时，**直接调用本库已验证的 Vue / React 现成导出与运行时工具**，无需新建平行组件或安装外部 Motion 依赖：
+
+| 目标动效 / 微交互诉求 | 外部常见叫法（对应参考源） | 本库直用 `Ui*` 组件 / 工具函数（Vue & React） | 场景克制边界（后台高频区 vs 官网/封面区） |
+| --- | --- | --- | --- |
+| **滑动共享高亮页签 / 分段胶囊** | Sliding Highlight / Animated Tabs（`Animate UI`、`Motion Primitives`） | `UiTabs`（默认开启 `elastic` 双弹簧 `trackDualSpringIndicator` + `variant="segment"`）、`UiBottomNav` | **后台高频区可用**：纯 GPU `transform: scaleX/translateX` 驱动，零布局重排，适合导航切换与视图筛选 |
+| **状态图标微变形与四问闭环按钮** | Copy Check / Stateful Morph Icon Button（`Animate UI`、`Aceternity`） | `UiCopyButton`、`UiActionFeedbackButton`（`send`/`download`/`toggle`）、`UiBookmarkToggle`、`UiNotificationBell`、`withThemeTransition()` | **后台高频区推荐**：微反馈控制在 `120–200ms`，成功态必须由真实业务回执驱动 |
+| **同心圆角变形浮层与灵动胶囊** | Morphing Popover / Dynamic Island / Floating Dock（`Motion Primitives`、`Cult UI`） | `UiMorphPopover`、`UiDynamicIsland`（五态弹簧展开）、`UiLiquidGlassDock` | `UiMorphPopover` 可用于工作台快捷创建；`UiDynamicIsland` / `UiLiquidGlassDock` 限媒体控制、伴侣状态条或产品展厅 |
+| **指针聚光卡片、流光描边与 3D 磁吸微倾** | Card Spotlight / Animated Border / Magnet Tracking（`Aceternity`、`React Bits`、`Libraries.dev`） | `UiSpotlight`、`UiGlowBorder`、`UiMotionSurface`（`tilt`/`magnetic`/`reveal`）、`UiMagneticField`、`UiFocusCards` | **仅限登录入口、重点套餐卡或品牌首屏**：常规 CRUD 表格、长表单与密集设置页严禁叠加流光边框或卡片倾斜 |
+| **文本逐词聚光、模糊揭示与字符解码** | Text Generate / Blur Reveal / Decrypted Text / Word Switch（`React Bits`、`Motion Primitives`、`Aceternity`） | `UiTaglineReveal`、`UiTextReveal`（`fade`/`rise`/`blur`）、`UiTextScramble`、`UiWordSwitch` | **仅限官网 Hero 标语与章节导语**：严禁用于金额、告警错误、医疗指标或实时日志正文 |
+| **十进制滚轮跳字与可中断数值插值** | Sliding Number / Counter / Elastic Slider（`Motion Primitives`、`React Bits`） | `UiSlotCounter`、`UiNumberTicker`（配 `tabular-nums`）、`UiElasticSlider`、`UiPullCordSwitch` | 滚轮/插值适合大屏核心 KPI 摘要（高频刷新账表直接用静态 `tabular-nums`）；弹性滑条与拉绳限独立创作工具或沙盒 |
+| **AI 思考脉冲、实时语音声波球与流式轨道** | Thinking Indicator / Voice Visualizer / Signal Orbit（`Libraries.dev`、`Cult UI`） | `UiThinkingBlock`、`UiPresenceOrb`、`UiVoiceWaveBar`、`UiVoiceCallBar`、`UiWaveLoader`、`UiSignalOrbit` | **AI 会话与实时语音专属**：离屏、后台标签页与 `prefers-reduced-motion: reduce` 下自动零空转静止 |
+| **液态玻璃凸弧折射、景深羽化与有序抖动着色器** | Liquid Glass / Metal / Progressive Blur / Dither Shader（`Libraries.dev`、`React Bits`） | `UiSurface`（`material="liquid"` + `lensDepth`/`lensBend`/`lensDispersion`）、`UiProgressiveBlur`、`UiDitherCanvas`、`UiBackdrop` | **第三级实验室按需点选**：液态折射仅用于悬浮导航/短胶囊控件，全屏着色器仅用于独立品牌封面页 |
 
 ## 分发边界
 

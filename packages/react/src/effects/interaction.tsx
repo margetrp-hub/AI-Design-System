@@ -1,5 +1,6 @@
 "use client";
 import {
+  useEffect,
   useRef,
   useState,
   type CSSProperties,
@@ -178,6 +179,7 @@ export function UiLiquidActionButton({
   className,
   style,
   children,
+  onPointerEnter,
   onPointerMove,
   onPointerDown,
   onPointerUp,
@@ -185,11 +187,22 @@ export function UiLiquidActionButton({
   onPointerLeave,
   ...rest
 }: UiLiquidActionButtonProps) {
-  const [spot, setSpot] = useState({ x: "50%", y: "50%" });
+  const btnRef = useRef<HTMLButtonElement | null>(null);
+  const rectRef = useRef<DOMRect | null>(null);
+  const rafRef = useRef(0);
+  const coordsRef = useRef({ x: 0, y: 0 });
   const [pressed, setPressed] = useState(false);
+
+  useEffect(
+    () => () => {
+      if (rafRef.current) cancelAnimationFrame(rafRef.current);
+    },
+    [],
+  );
 
   return (
     <button
+      ref={btnRef}
       type={type}
       className={cx("ui-liquid-btn", className)}
       data-variant={variant}
@@ -197,14 +210,33 @@ export function UiLiquidActionButton({
       data-loading={loading ? "true" : undefined}
       data-pressed={pressed ? "true" : undefined}
       disabled={disabled || loading}
-      style={{ ...style, "--ui-spot-x": spot.x, "--ui-spot-y": spot.y } as CSSProperties}
+      style={{ "--ui-spot-x": "50%", "--ui-spot-y": "50%", ...style } as CSSProperties}
+      onPointerEnter={(e) => {
+        rectRef.current = e.currentTarget.getBoundingClientRect();
+        onPointerEnter?.(e);
+      }}
       onPointerMove={(e) => {
-        const rect = e.currentTarget.getBoundingClientRect();
-        if (rect.width > 0 && rect.height > 0) {
-          setSpot({
-            x: `${(((e.clientX - rect.left) / rect.width) * 100).toFixed(1)}%`,
-            y: `${(((e.clientY - rect.top) / rect.height) * 100).toFixed(1)}%`,
-          });
+        if (e.pointerType !== "touch") {
+          coordsRef.current.x = e.clientX;
+          coordsRef.current.y = e.clientY;
+          if (!rafRef.current) {
+            rafRef.current = requestAnimationFrame(() => {
+              rafRef.current = 0;
+              const el = btnRef.current;
+              if (!el) return;
+              const rect = rectRef.current ?? (rectRef.current = el.getBoundingClientRect());
+              if (rect.width > 0 && rect.height > 0) {
+                el.style.setProperty(
+                  "--ui-spot-x",
+                  `${(((coordsRef.current.x - rect.left) / rect.width) * 100).toFixed(1)}%`,
+                );
+                el.style.setProperty(
+                  "--ui-spot-y",
+                  `${(((coordsRef.current.y - rect.top) / rect.height) * 100).toFixed(1)}%`,
+                );
+              }
+            });
+          }
         }
         onPointerMove?.(e);
       }}
@@ -218,10 +250,12 @@ export function UiLiquidActionButton({
       }}
       onPointerCancel={(e) => {
         setPressed(false);
+        rectRef.current = null;
         onPointerCancel?.(e);
       }}
       onPointerLeave={(e) => {
         setPressed(false);
+        rectRef.current = null;
         onPointerLeave?.(e);
       }}
       {...rest}
@@ -455,27 +489,58 @@ export function UiMagneticField({
   className,
   style,
   children,
+  onPointerEnter,
   onPointerMove,
   onPointerLeave,
   onPointerCancel,
   ...rest
 }: UiMagneticFieldProps) {
-  const [offset, setOffset] = useState({ x: 0, y: 0, rx: 0, ry: 0, active: false });
+  const hostRef = useRef<HTMLDivElement | null>(null);
+  const rectRef = useRef<DOMRect | null>(null);
+  const rafRef = useRef(0);
+  const coordsRef = useRef({ x: 0, y: 0 });
+  const [active, setActive] = useState(false);
 
-  const reset = () => setOffset({ x: 0, y: 0, rx: 0, ry: 0, active: false });
+  const reset = () => {
+    if (rafRef.current) {
+      cancelAnimationFrame(rafRef.current);
+      rafRef.current = 0;
+    }
+    rectRef.current = null;
+    const el = hostRef.current;
+    if (el) {
+      el.style.setProperty("--ui-mag-x", "0px");
+      el.style.setProperty("--ui-mag-y", "0px");
+      el.style.setProperty("--ui-mag-rx", "0deg");
+      el.style.setProperty("--ui-mag-ry", "0deg");
+    }
+    setActive(false);
+  };
+
+  useEffect(
+    () => () => {
+      if (rafRef.current) cancelAnimationFrame(rafRef.current);
+    },
+    [],
+  );
 
   return (
     <div
+      ref={hostRef}
       className={cx("ui-magnetic-field", className)}
-      data-active={offset.active ? "true" : "false"}
+      data-active={active ? "true" : "false"}
       data-disabled={disabled ? "true" : undefined}
       style={{
+        "--ui-mag-x": "0px",
+        "--ui-mag-y": "0px",
+        "--ui-mag-rx": "0deg",
+        "--ui-mag-ry": "0deg",
         ...style,
-        "--ui-mag-x": `${offset.x}px`,
-        "--ui-mag-y": `${offset.y}px`,
-        "--ui-mag-rx": `${offset.rx}deg`,
-        "--ui-mag-ry": `${offset.ry}deg`,
       } as CSSProperties}
+      onPointerEnter={(e) => {
+        rectRef.current = e.currentTarget.getBoundingClientRect();
+        onPointerEnter?.(e);
+      }}
       onPointerMove={(e) => {
         onPointerMove?.(e);
         if (disabled || e.pointerType === "touch") return;
@@ -485,19 +550,25 @@ export function UiMagneticField({
         ) {
           return;
         }
-        const next = computeMagneticOffset(
-          e.clientX,
-          e.clientY,
-          e.currentTarget.getBoundingClientRect(),
-          { strength, radius },
-        );
-        setOffset({
-          x: next.x,
-          y: next.y,
-          rx: tilt ? next.rx : 0,
-          ry: tilt ? next.ry : 0,
-          active: next.active,
-        });
+        coordsRef.current.x = e.clientX;
+        coordsRef.current.y = e.clientY;
+        if (!rafRef.current) {
+          rafRef.current = requestAnimationFrame(() => {
+            rafRef.current = 0;
+            const el = hostRef.current;
+            if (!el || disabled) return;
+            const rect = rectRef.current ?? (rectRef.current = el.getBoundingClientRect());
+            const next = computeMagneticOffset(coordsRef.current.x, coordsRef.current.y, rect, {
+              strength,
+              radius,
+            });
+            el.style.setProperty("--ui-mag-x", `${next.x}px`);
+            el.style.setProperty("--ui-mag-y", `${next.y}px`);
+            el.style.setProperty("--ui-mag-rx", `${tilt ? next.rx : 0}deg`);
+            el.style.setProperty("--ui-mag-ry", `${tilt ? next.ry : 0}deg`);
+            setActive((prev) => (prev === next.active ? prev : next.active));
+          });
+        }
       }}
       onPointerLeave={(e) => {
         reset();

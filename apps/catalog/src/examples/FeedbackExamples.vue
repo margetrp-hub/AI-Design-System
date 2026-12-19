@@ -35,7 +35,7 @@ const badgeTones = [
   "danger",
 ] as const;
 const notifications = ref([
-  { id: "n1", title: "UiAppearancePicker v1.6.1 已上线", body: "支持可视化主题卡片与连续字号滑块", time: "2 分钟前", unread: true },
+  { id: "n1", title: "UiAppearancePicker 精选四态已上线", body: "默认收敛 4 套旗舰主风格、6 颗点缀色与 3 套字体", time: "2 分钟前", unread: true },
   { id: "n2", title: "registry/manifest.json 校验通过", body: `${catalogCounts.total} 个双端组件导出与声明完整对齐`, time: "18 分钟前", unread: true },
   { id: "n3", title: "工坊静态资源分包优化", body: "首屏移除全量清单打包，改为按需索引", time: "1 小时前", unread: false },
 ]);

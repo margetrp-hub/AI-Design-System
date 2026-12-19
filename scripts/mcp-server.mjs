@@ -22,7 +22,7 @@ import { definitions as tokenDefinitions } from "../packages/tokens/definitions.
 const pkgJson = JSON.parse(readFileSync(path.join(root, "package.json"), "utf8"));
 const SERVER_INFO = {
   name: "ohlao-craft-ui-mcp",
-  version: pkgJson.version ?? "1.21.0",
+  version: pkgJson.version ?? "1.24.0",
 };
 const SUPPORTED_PROTOCOL_VERSIONS = ["2025-06-18", "2025-03-26", "2024-11-05"];
 const DEFAULT_PROTOCOL_VERSION = "2024-11-05";
@@ -35,7 +35,7 @@ export const TOOL_DEFINITIONS = [
   {
     name: "design_doctor",
     description:
-      "Check registry freshness, verified component count (Vue/React), package metadata, and bundle size budgets.",
+      "Check registry freshness, verified component count (Vue/React), 3-tier theme & component priority summary, package metadata, and bundle size budgets.",
     inputSchema: {
       type: "object",
       properties: {},
@@ -44,7 +44,8 @@ export const TOOL_DEFINITIONS = [
   },
   {
     name: "design_find",
-    description: "Search verified Vue 3 or React components by keywords and optional package layer.",
+    description:
+      "Search verified Vue 3 or React components by keywords and optional package layer (ranked by Tier 1 Core 30 mainline -> Tier 2 AI/Workbench -> Tier 3 specialty/optical lab).",
     inputSchema: {
       type: "object",
       properties: {
@@ -58,7 +59,7 @@ export const TOOL_DEFINITIONS = [
   },
   {
     name: "design_show",
-    description: "Inspect full exported API metadata (props, models, events, slots, limits, examples) of a component.",
+    description: "Inspect full exported API metadata (props, models, events, slots, limits, examples, priority tier) of a component.",
     inputSchema: {
       type: "object",
       properties: {
@@ -72,7 +73,8 @@ export const TOOL_DEFINITIONS = [
   },
   {
     name: "design_list",
-    description: "List all exported components for a framework, optionally filtered by layer.",
+    description:
+      "List exported components for a framework with recommendedSummary (4 curated main themes + Tier 1 Core 30 mainline -> Tier 2 AI/Workbench -> Tier 3 domain/optical lab).",
     inputSchema: {
       type: "object",
       properties: {
@@ -86,7 +88,7 @@ export const TOOL_DEFINITIONS = [
   {
     name: "design_brief",
     description:
-      "Generate a DESIGN.md page brief with Reference Lock, recommended components, style layers, Decision Ledger, and Anti-AI-Slop checklist.",
+      "Generate a DESIGN.md page brief with Reference Lock, 3-tier component & theme priority (4 curated main styles: paper/liquid/frost-gold/ink + Core 30 mainline), style layers, Decision Ledger, and Anti-AI-Slop checklist.",
     inputSchema: {
       type: "object",
       properties: {
@@ -367,10 +369,11 @@ function getPromptPayload(name, args = {}) {
       "",
       "Required workflow:",
       `1. Call \`design_brief\` (framework="${framework}", page="${page}"${design ? `, design="${design}"` : ""}) and lock the Reference Lock + Decision Ledger.`,
-      "2. Call `design_show` / `design_prompt` for every component before writing code — never invent unexported props or slots.",
-      "3. Call `design_tokens` to inspect semantic tokens / CSS vars if custom styling is needed; prefer `--ui-*` variables over hardcoded hex values.",
-      "4. Import layered styles (`@ai-design-system/<ui|react>/layered.css` for Tailwind v4 or `core.css` + `languages/<design>.css`).",
-      "5. Run `design_audit` and `design_optimize` on the finished files before delivering.",
+      "2. Follow the 3-tier selection hierarchy: start from the 4 curated main styles (`paper` / `liquid` / `frost-gold` / `ink`) + Tier 1 Core 30 everyday components; add Tier 2 for AI/streaming/workbench workflows; query Tier 3 domain blocks or optical/WebGL shaders only when explicitly requested (never stuff rotary dials, pull-cords, or heavy WebGL shaders into routine admin/settings pages).",
+      "3. Call `design_show` / `design_prompt` for every component before writing code — never invent unexported props or slots.",
+      "4. Call `design_tokens` to inspect semantic tokens / CSS vars if custom styling is needed; prefer `--ui-*` variables over hardcoded hex values.",
+      "5. Import layered styles (`@ai-design-system/<ui|react>/layered.css` for Tailwind v4 or `core.css` + `languages/<design>.css`).",
+      "6. Run `design_audit` and `design_optimize` on the finished files before delivering.",
     ].join("\n") + briefSnippet;
     return {
       description: `Build workflow for ${framework} ${page} page`,
@@ -452,7 +455,7 @@ export function handleJsonRpcMessage(msg) {
         },
         serverInfo: SERVER_INFO,
         instructions:
-          "OHLao Craft UI native MCP server. Use design_brief / design_find / design_show / design_prompt / design_tokens to design with verified components, and run design_audit + design_optimize before completing UI tasks.",
+          "OHLao Craft UI native MCP server. Default to the 3-tier hierarchy: Tier 1 (4 curated main styles paper/liquid/frost-gold/ink + Core 30 everyday components) -> Tier 2 (AI & workbench suite) -> Tier 3 (domain blocks & optical/WebGL lab only when explicitly requested; never place rotary dials, pull-cords, or heavy shaders in routine admin pages). Call design_brief / design_find / design_show / design_prompt / design_tokens before coding, and run design_audit + design_optimize before delivery.",
       });
     }
     case "notifications/initialized":

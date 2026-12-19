@@ -1,6 +1,8 @@
-# MCP Server 接入与主动优化指南
+# MCP Server 接入与主动优化指南（`OHLao Craft UI` · `v1.24.0`）
 
-OHLao Craft UI 内置**零外部运行时依赖**的原生 Model Context Protocol（MCP）Server（`ohlao-craft-ui-mcp`），让 Antigravity、Grok Build、Claude Code、Codex、Gemini CLI、Cursor 等 AI 编程工具无需拼接命令行参数即可直接查询**已验证的 479 个 Vue / React 生产导出**、实时解析语义与 W3C DTCG 令牌、读取 `DESIGN.md` 设计契约，并在交付前后执行审美门禁（`design_audit`）与消费侧主动优化（`design_optimize`）。
+**`OHLao Craft UI`**（GitHub `AI-Design-System` · npm `@ai-design-system/*`）内置**零外部运行时依赖**的原生 Model Context Protocol（MCP）Server（标准配置名 `ohlao-craft-ui`），让 Antigravity、Codex、Claude Code、Gemini CLI、Cursor、Grok Build 等 AI 编程工具无需拼接命令行参数即可直接查询**已验证的 479 个 Vue / React 生产导出（248 Vue + 231 React）**、实时解析语义与 W3C DTCG 令牌、读取 `DESIGN.md` 设计契约，并在交付前后执行审美门禁（`design_audit`）与消费侧主动优化（`design_optimize`）。
+
+> **职责与技能分工**：在自有项目或涉及 `@ai-design-system/*` 的任务中，`ohlao-craft-ui` MCP 与 `ai-design-system` Skill 为唯一默认设计工具链，优先引导 AI 使用 **4 套精选主风格（`paper` / `liquid` / `frost-gold` / `ink`）+ Core 主力基础组件**；云端站点 `craft.ohlao.cfd`（联合创意工坊）则独立承担在线皮肤包发布与订阅分发。
 
 ## 运行前置与协议特性
 
@@ -160,7 +162,7 @@ Grok Build 支持标准 `stdio` MCP 接入（自动兼容 NDJSON 与 `Content-Le
 | --- | --- | --- | --- |
 | `design://manifest` | `application/json` | `registry/manifest.json` | 全量已验证 Vue / React 组件与工具函数的机器可读注册表。 |
 | `design://tokens/dtcg` | `application/json` | `packages/tokens/dtcg.tokens.json` | 符合 W3C DTCG 标准的 `$type` / `$value` 跨平台设计令牌源。 |
-| `design://contract` | `text/markdown` | `DESIGN.md` | OHLao Craft UI 架构级设计契约、60/30/10 色彩角色纪律、同心内圆角与排版规范。 |
+| `design://contract` | `text/markdown` | `DESIGN.md` | OHLao Craft UI 架构级设计契约、两层主题对照表、三级组件选用指南、四类颜色分工、同心内圆角与排版规范。 |
 
 ---
 
@@ -168,7 +170,7 @@ Grok Build 支持标准 `stdio` MCP 接入（自动兼容 NDJSON 与 `Content-Le
 
 | Prompt 名称 | 参数列表 | 生成的工作流编排 |
 | --- | --- | --- |
-| `design_build_page` | `framework`（必填：`"vue"` \| `"react"`）、`page?`（`"landing"` \| `"admin"` \| `"settings"` \| `"ai"` \| `"auth"`）、`design?`（6 套视觉语言）、`goal?`（页面业务目标） | 自动附带实时生成的 `DESIGN.md` 页面简报快照，引导 Agent 依次执行：① `design_brief` 锁定视觉语言与决策账本 → ② `design_show` / `design_prompt` 核实真实导出签名 → ③ `design_tokens` 读取 `--ui-*` 语义令牌 → ④ 按需引入 `layered.css` 或单语言切片 → ⑤ 交付前运行 `design_audit` + `design_optimize`。 |
+| `design_build_page` | `framework`（必填：`"vue"` \| `"react"`）、`page?`（`"landing"` \| `"admin"` \| `"settings"` \| `"ai"` \| `"auth"`）、`design?`（12 套视觉语言，默认优先 4 套精选主风格对应的 `astryx` / `ios` / `glass` / `geist`）、`goal?`（页面业务目标） | 自动附带实时生成的 `DESIGN.md` 页面简报快照，引导 Agent 依次执行：① `design_brief` 锁定视觉语言与决策账本 → ② `design_show` / `design_prompt` 核实真实导出签名（优先 Core 第一级主力原语） → ③ `design_tokens` 读取 `--ui-*` 语义令牌 → ④ 按需引入 `layered.css` 或单语言切片 → ⑤ 交付前运行 `design_audit` + `design_optimize`。 |
 | `design_review_page` | `targetPath`（必填：待审查文件或目录）、`framework?`（`"vue"` \| `"react"`）、`autoFix?`（`"true"` \| `"false"`） | 引导 Agent 对既有消费侧页面执行闭环体检：① `design_audit` 排查审美反模式 → ② `design_optimize`（按 `autoFix` 决定是否自动修复确定性问题）按优先级收敛包体与合成器性能 → ③ 对照 `design://contract` 核查色彩角色、图标步进与同心圆角 → ④ 汇报剩余需结合业务上下文手工重构的项。 |
 
 ---

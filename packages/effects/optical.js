@@ -232,6 +232,7 @@ function createStaticTexWebGL(canvas, fragmentSource) {
       gl.deleteTexture(texture);
       gl.deleteBuffer(buffer);
       gl.deleteProgram(program);
+      gl.getExtension?.("WEBGL_lose_context")?.loseContext?.();
     },
   };
 }
@@ -239,6 +240,7 @@ function createStaticTexWebGL(canvas, fragmentSource) {
 function createHostLoop(host, initial, callbacks) {
   let options = { paused: false, ...initial };
   let frame = 0;
+  let wakeRaf = 0;
   let last = 0;
   let elapsed = 0;
   let active = true;
@@ -249,13 +251,25 @@ function createHostLoop(host, initial, callbacks) {
   let width = 320;
   let height = 160;
   let dpr = 1;
+  let hostRect = { left: 0, top: 0, width: 320, height: 160 };
 
   const canvas = document.createElement("canvas");
   canvas.className = "ui-optical-canvas";
   host.replaceChildren(canvas);
 
+  const refreshRect = () => {
+    const rect = host.getBoundingClientRect?.() ?? { left: 0, top: 0, width: 320, height: 160 };
+    hostRect = {
+      left: Number(rect.left) || 0,
+      top: Number(rect.top) || 0,
+      width: Number(rect.width) || width,
+      height: Number(rect.height) || height,
+    };
+    return hostRect;
+  };
+
   const measure = () => {
-    const rect = host.getBoundingClientRect?.() ?? { width: 320, height: 160 };
+    const rect = refreshRect();
     const nextW = Math.max(120, Math.round(rect.width || 320));
     const nextH = Math.max(96, Math.round(rect.height || 160));
     const nextDpr = Math.min(2, window.devicePixelRatio || 1);
@@ -276,7 +290,9 @@ function createHostLoop(host, initial, callbacks) {
 
   const stop = () => {
     cancelAnimationFrame(frame);
+    cancelAnimationFrame(wakeRaf);
     frame = 0;
+    wakeRaf = 0;
     last = 0;
   };
 
@@ -322,21 +338,36 @@ function createHostLoop(host, initial, callbacks) {
     const keepRunning =
       !disposed &&
       host.isConnected &&
-      (active && !options.paused || callbacks.needsTick?.());
+      ((active && !options.paused && !isReducedMotion()) || callbacks.needsTick?.());
     if (keepRunning) frame = requestAnimationFrame(step);
   };
 
   const wake = () => {
     if (disposed || !host.isConnected) return;
+    if (wakeRaf) {
+      cancelAnimationFrame(wakeRaf);
+      wakeRaf = 0;
+    }
     renderNow(0);
     const shouldAnimate =
-      (active && !options.paused) || callbacks.needsTick?.();
+      (active && !options.paused && !isReducedMotion()) || callbacks.needsTick?.();
     if (shouldAnimate && !frame) frame = requestAnimationFrame(step);
+  };
+
+  const scheduleWake = () => {
+    if (disposed || !host.isConnected || frame || wakeRaf) return;
+    wakeRaf = requestAnimationFrame(() => {
+      wakeRaf = 0;
+      wake();
+    });
   };
 
   measure();
   callbacks.onInit?.(canvas, {
     wake,
+    scheduleWake,
+    refreshRect,
+    getRect: () => hostRect,
     markStaticDirty,
     isReducedMotion,
     getSize: () => ({ width, height, dpr }),
@@ -347,7 +378,7 @@ function createHostLoop(host, initial, callbacks) {
       ? new ResizeObserver(() => {
           needsMeasure = true;
           dirtyStatic = true;
-          wake();
+          scheduleWake();
         })
       : null;
   ro?.observe(host);
@@ -368,6 +399,9 @@ function createHostLoop(host, initial, callbacks) {
   return {
     canvas,
     wake,
+    scheduleWake,
+    refreshRect,
+    getRect: () => hostRect,
     markStaticDirty,
     isReducedMotion,
     getState: () => ({ width, height, dpr, active, elapsed, options }),
@@ -930,8 +964,8 @@ export function mountMagneticVernier(host, initial = {}) {
   const tickCount = 49;
   const readMm = (norm) => minMm + clamp01(norm) * (maxMm - minMm);
 
-  const clientXToNorm = (clientX) => {
-    const rect = ctrl.canvas.getBoundingClientRect();
+  const clientXToNorm = (clientX, refresh = false) => {
+    const rect = refresh ? ctrl.refreshRect() : ctrl.getRect();
     const pad = 28;
     const span = Math.max(40, rect.width - pad * 2);
     return clamp01((clientX - rect.left - pad) / span);
@@ -941,7 +975,7 @@ export function mountMagneticVernier(host, initial = {}) {
   const onPointerDown = (event) => {
     dragging = true;
     ctrl.canvas.setPointerCapture?.(event.pointerId);
-    targetNorm = clientXToNorm(event.clientX);
+    targetNorm = clientXToNorm(event.clientX, true);
     currentNorm = targetNorm;
     velocity = 0;
     ctrl.getState().options.onChange?.(Number(readMm(currentNorm).toFixed(1)));
@@ -951,11 +985,11 @@ export function mountMagneticVernier(host, initial = {}) {
   const onPointerMove = (event) => {
     if (!dragging) return;
     const prev = currentNorm;
-    targetNorm = clientXToNorm(event.clientX);
+    targetNorm = clientXToNorm(event.clientX, false);
     velocity = (targetNorm - prev) * 18;
     currentNorm = targetNorm;
     ctrl.getState().options.onChange?.(Number(readMm(currentNorm).toFixed(1)));
-    ctrl.wake();
+    ctrl.scheduleWake();
   };
 
   const onPointerUp = (event) => {
@@ -1234,24 +1268,28 @@ export function mountOrbitalMagnifier(host, initial = {}) {
   };
 
   let ctrl;
+  const onPointerEnter = () => {
+    ctrl.refreshRect();
+  };
   const onPointerMove = (event) => {
     hovering = true;
-    const rect = ctrl.canvas.getBoundingClientRect();
+    const rect = ctrl.getRect();
     pointerPos.x = clamp((event.clientX - rect.left) / Math.max(1, rect.width), 0.15, 0.85, 0.5);
     pointerPos.y = clamp((event.clientY - rect.top) / Math.max(1, rect.height), 0.18, 0.82, 0.5);
-    ctrl.wake();
+    ctrl.scheduleWake();
   };
   const onPointerLeave = () => {
     hovering = false;
-    ctrl.wake();
+    ctrl.scheduleWake();
   };
 
   ctrl = createHostLoop(host, initial, {
     onInit(canvas) {
       host.dataset.optical = "orbital-magnifier";
       webgl = createStaticTexWebGL(canvas, ORBITAL_MAGNIFIER_FRAG);
-      canvas.addEventListener("pointermove", onPointerMove);
-      canvas.addEventListener("pointerleave", onPointerLeave);
+      canvas.addEventListener("pointerenter", onPointerEnter, { passive: true });
+      canvas.addEventListener("pointermove", onPointerMove, { passive: true });
+      canvas.addEventListener("pointerleave", onPointerLeave, { passive: true });
     },
     onResize(w, h, dpr) {
       rebuildStaticBase(w, h, dpr);
@@ -1309,6 +1347,7 @@ export function mountOrbitalMagnifier(host, initial = {}) {
     },
     onDestroy() {
       const c = ctrl.canvas;
+      c.removeEventListener("pointerenter", onPointerEnter);
       c.removeEventListener("pointermove", onPointerMove);
       c.removeEventListener("pointerleave", onPointerLeave);
       webgl?.destroy();
@@ -1674,25 +1713,29 @@ export function mountGyroResonator(host, initial = {}) {
   let spin = 0;
 
   let ctrl;
+  const onPointerEnter = () => {
+    ctrl.refreshRect();
+  };
   const onPointerMove = (event) => {
-    const rect = ctrl.canvas.getBoundingClientRect();
+    const rect = ctrl.getRect();
     const nx = ((event.clientX - rect.left) / Math.max(1, rect.width) - 0.5) * 2;
     const ny = ((event.clientY - rect.top) / Math.max(1, rect.height) - 0.5) * 2;
     targetTiltY = clamp(nx * 0.65, -0.75, 0.75, 0);
     targetTiltX = clamp(-ny * 0.55 + 0.2, -0.65, 0.75, 0.28);
-    ctrl.wake();
+    ctrl.scheduleWake();
   };
   const onPointerLeave = () => {
     targetTiltX = 0.28;
     targetTiltY = -0.22;
-    ctrl.wake();
+    ctrl.scheduleWake();
   };
 
   ctrl = createHostLoop(host, initial, {
     onInit(canvas) {
       host.dataset.optical = "gyro-resonator";
-      canvas.addEventListener("pointermove", onPointerMove);
-      canvas.addEventListener("pointerleave", onPointerLeave);
+      canvas.addEventListener("pointerenter", onPointerEnter, { passive: true });
+      canvas.addEventListener("pointermove", onPointerMove, { passive: true });
+      canvas.addEventListener("pointerleave", onPointerLeave, { passive: true });
     },
     onFrame({ width, height, dpr, dt, active, options, canvas, isReducedMotion }) {
       const ctx = canvas.getContext("2d");
@@ -1825,6 +1868,7 @@ export function mountGyroResonator(host, initial = {}) {
     },
     onDestroy() {
       const c = ctrl.canvas;
+      c.removeEventListener("pointerenter", onPointerEnter);
       c.removeEventListener("pointermove", onPointerMove);
       c.removeEventListener("pointerleave", onPointerLeave);
     },
@@ -1900,6 +1944,25 @@ function getRoundedRectSdf(px, py, w, h, radius) {
   return { distance, nx, ny };
 }
 
+function fillRgbaBuffer(data, r, g, b, a) {
+  if (!data || data.length < 4) return;
+  data[0] = r;
+  data[1] = g;
+  data[2] = b;
+  data[3] = a;
+  if (data.buffer && (data.byteOffset & 3) === 0) {
+    const u32 = new Uint32Array(data.buffer, data.byteOffset, data.byteLength >>> 2);
+    u32.fill(u32[0]);
+  } else {
+    for (let i = 4; i < data.length; i += 4) {
+      data[i] = r;
+      data[i + 1] = g;
+      data[i + 2] = b;
+      data[i + 3] = a;
+    }
+  }
+}
+
 export function buildLiquidLensDataUrl(options = {}) {
   const width = Number(options.width);
   const height = Number(options.height);
@@ -1936,23 +1999,30 @@ export function buildLiquidLensDataUrl(options = {}) {
 
   const rim = Math.max(2, Math.min(Math.min(w, h) * 0.28, 24 * ratio));
   const pixels = ctx.createImageData(w, h);
+  const pData = pixels.data;
+  fillRgbaBuffer(pData, 128, 128, 128, 255);
+  const halfW = w * 0.5;
+  const halfH = h * 0.5;
   for (let y = 0; y < h; y++) {
+    const py = y + 0.5 - halfH;
+    const qy = Math.abs(py) - halfH + radius;
+    const signY = py < 0 ? -1 : py > 0 ? 1 : 0;
     for (let x = 0; x < w; x++) {
-      const px = x + 0.5 - w / 2;
-      const py = y + 0.5 - h / 2;
-      const { distance, nx, ny } = getRoundedRectSdf(px, py, w, h, radius);
-      let dx = 0;
-      let dy = 0;
-      if (distance <= 0 && distance > -rim) {
-        const strength = computeLiquidBevelProfile(-distance / rim, bend);
-        dx = nx * strength;
-        dy = ny * strength;
-      }
+      const px = x + 0.5 - halfW;
+      const qx = Math.abs(px) - halfW + radius;
+      if (qx <= 0 && qy <= 0 && (qx > qy ? qx : qy) - radius <= -rim) continue;
+      const ox = qx > 0 ? qx : 0;
+      const oy = qy > 0 ? qy : 0;
+      const len = ox === 0 && oy === 0 ? 0 : Math.hypot(ox, oy);
+      const distance = len + (qx > qy ? (qx < 0 ? qx : 0) : (qy < 0 ? qy : 0)) - radius;
+      if (distance > 0 || distance <= -rim) continue;
+      const signX = px < 0 ? -1 : px > 0 ? 1 : 0;
+      const nx = (len ? ox / len : qx > qy ? 1 : 0) * signX;
+      const ny = (len ? oy / len : qx > qy ? 0 : 1) * signY;
+      const strength = computeLiquidBevelProfile(-distance / rim, bend);
       const idx = (y * w + x) * 4;
-      pixels.data[idx] = Math.round(128 - 127 * dx);
-      pixels.data[idx + 1] = Math.round(128 - 127 * dy);
-      pixels.data[idx + 2] = 128;
-      pixels.data[idx + 3] = 255;
+      pData[idx] = Math.round(128 - 127 * nx * strength);
+      pData[idx + 1] = Math.round(128 - 127 * ny * strength);
     }
   }
   ctx.putImageData(pixels, 0, 0);
@@ -2003,7 +2073,8 @@ export function buildLiquidLensMaps(options = {}) {
   const depthPx = Math.max(4, Math.min(Math.min(width, height) * (0.1 + depth * 0.44), 48));
   const baseReach = Math.round(depthPx * (0.65 + bend * 0.9) * 10) / 10;
   const zoomAmount = Math.max(0, zoom - 1);
-  const zoomReach = zoomAmount > 0.001 ? Math.min(Math.max(width, height) * 0.28 * zoomAmount + baseReach * 0.35, 72) : 0;
+  const hasZoom = zoomAmount > 0.001;
+  const zoomReach = hasZoom ? Math.min(Math.max(width, height) * 0.28 * zoomAmount + baseReach * 0.35, 72) : 0;
   const reach = Math.round(Math.max(baseReach, zoomReach) * 10) / 10;
   const bevelScale = reach > 0 ? baseReach / reach : 1;
   const profileBend = clamp(bend / 1.5, 0.05, 1, 0.6);
@@ -2016,12 +2087,39 @@ export function buildLiquidLensMaps(options = {}) {
   const acrossImg = ctx.createImageData(w, h);
   const downImg = ctx.createImageData(w, h);
   const rimImg = ctx.createImageData(w, h);
+  const aData = acrossImg.data;
+  const dData = downImg.data;
+  const rData = rimImg.data;
+  fillRgbaBuffer(aData, 128, 128, 128, 255);
+  fillRgbaBuffer(dData, 128, 128, 128, 255);
+
+  const halfW = w * 0.5;
+  const halfH = h * 0.5;
+  const invHalfW = 1 / Math.max(1, halfW);
+  const invHalfH = 1 / Math.max(1, halfH);
+  const zoomFadeDenom = Math.max(2, rim * 0.55);
+  const zoomPullBase = clamp(zoomAmount * 1.85, 0, 1, 0) * 0.9;
+  const maxActiveInward = Math.max(rim, rimWidth * 1.6);
 
   for (let y = 0; y < h; y++) {
+    const py = y + 0.5 - halfH;
+    const qy = Math.abs(py) - halfH + radius;
+    const signY = py < 0 ? -1 : py > 0 ? 1 : 0;
     for (let x = 0; x < w; x++) {
-      const px = x + 0.5 - w / 2;
-      const py = y + 0.5 - h / 2;
-      const { distance, nx, ny } = getRoundedRectSdf(px, py, w, h, radius);
+      const px = x + 0.5 - halfW;
+      const qx = Math.abs(px) - halfW + radius;
+      if (!hasZoom && qx <= 0 && qy <= 0 && (qx > qy ? qx : qy) - radius < -maxActiveInward) {
+        continue;
+      }
+      const ox = qx > 0 ? qx : 0;
+      const oy = qy > 0 ? qy : 0;
+      const len = ox === 0 && oy === 0 ? 0 : Math.hypot(ox, oy);
+      const distance = len + (qx > qy ? (qx < 0 ? qx : 0) : (qy < 0 ? qy : 0)) - radius;
+      if (distance > 0.5) continue;
+
+      const signX = px < 0 ? -1 : px > 0 ? 1 : 0;
+      const nx = (len ? ox / len : qx > qy ? 1 : 0) * signX;
+      const ny = (len ? oy / len : qx > qy ? 0 : 1) * signY;
       let dx = 0;
       let dy = 0;
       if (distance <= 0 && distance > -rim) {
@@ -2029,20 +2127,22 @@ export function buildLiquidLensMaps(options = {}) {
         dx = nx * strength * bevelScale;
         dy = ny * strength * bevelScale;
       }
-      if (zoomAmount > 0.001 && distance < 0) {
-        const interiorFade = clamp(-distance / Math.max(2, rim * 0.55), 0, 1, 0);
-        const pull = clamp(zoomAmount * 1.85, 0, 1, 0) * interiorFade * 0.9;
-        dx = clamp(dx + (px / Math.max(1, w * 0.5)) * pull, -1, 1, 0);
-        dy = clamp(dy + (py / Math.max(1, h * 0.5)) * pull, -1, 1, 0);
+      if (hasZoom && distance < 0) {
+        const interiorFade = clamp(-distance / zoomFadeDenom, 0, 1, 0);
+        const pull = zoomPullBase * interiorFade;
+        dx = clamp(dx + px * invHalfW * pull, -1, 1, 0);
+        dy = clamp(dy + py * invHalfH * pull, -1, 1, 0);
       }
 
       const idx = (y * w + x) * 4;
-      const gx = Math.round(128 - 127 * dx);
-      const gy = Math.round(128 - 127 * dy);
-      acrossImg.data[idx] = acrossImg.data[idx + 1] = acrossImg.data[idx + 2] = gx;
-      acrossImg.data[idx + 3] = 255;
-      downImg.data[idx] = downImg.data[idx + 1] = downImg.data[idx + 2] = gy;
-      downImg.data[idx + 3] = 255;
+      if (dx !== 0) {
+        const gx = Math.round(128 - 127 * dx);
+        aData[idx] = aData[idx + 1] = aData[idx + 2] = gx;
+      }
+      if (dy !== 0) {
+        const gy = Math.round(128 - 127 * dy);
+        dData[idx] = dData[idx + 1] = dData[idx + 2] = gy;
+      }
 
       const depthIn = -distance;
       if (depthIn >= -0.5 && depthIn <= rimWidth * 1.6) {
@@ -2055,10 +2155,10 @@ export function buildLiquidLensMaps(options = {}) {
         const lineAlpha = edgeColor[3] * lined * (1 - lightAlpha);
         const totalAlpha = lightAlpha + lineAlpha;
         if (totalAlpha > 0) {
-          rimImg.data[idx] = Math.round((255 * lightAlpha + edgeColor[0] * lineAlpha) / totalAlpha);
-          rimImg.data[idx + 1] = Math.round((255 * lightAlpha + edgeColor[1] * lineAlpha) / totalAlpha);
-          rimImg.data[idx + 2] = Math.round((255 * lightAlpha + edgeColor[2] * lineAlpha) / totalAlpha);
-          rimImg.data[idx + 3] = Math.round(255 * Math.min(1, totalAlpha));
+          rData[idx] = Math.round((255 * lightAlpha + edgeColor[0] * lineAlpha) / totalAlpha);
+          rData[idx + 1] = Math.round((255 * lightAlpha + edgeColor[1] * lineAlpha) / totalAlpha);
+          rData[idx + 2] = Math.round((255 * lightAlpha + edgeColor[2] * lineAlpha) / totalAlpha);
+          rData[idx + 3] = Math.round(255 * Math.min(1, totalAlpha));
         }
       }
     }

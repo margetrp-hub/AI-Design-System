@@ -25,7 +25,7 @@ test("quantity boundaries, empty recovery, locale and readonly preserve meaning"
   expect(await seats.evaluate((el: HTMLInputElement) => el.validity.valueMissing)).toBe(true);
   await expect(summary).toContainText("待填写");
   await expect(
-    page.getByRole("button", { name: "预览配置", exact: true }),
+    page.getByRole("button", { name: "确认配置", exact: true }),
   ).toBeDisabled();
   await seats.fill("3");
   await seats.press("Tab");
@@ -60,9 +60,9 @@ test("choice cards, segments and preview share keyboard selection and retain dra
   page,
 }) => {
   await page.goto("/#forms");
-  await page
-    .getByRole("button", { name: "素构 · Astryx 启发", exact: true })
-    .click();
+  await page.getByRole("button", { name: "快捷外观设置" }).click();
+  await page.getByRole("button", { name: /^温润纸墨/ }).click();
+  await page.keyboard.press("Escape");
   const plan = page.getByRole("group", { name: "协作方案" });
   const team = plan.getByRole("radio", { name: /^团队/ });
   await team.press("ArrowRight");
@@ -74,7 +74,7 @@ test("choice cards, segments and preview share keyboard selection and retain dra
   await expect(
     page.getByRole("radio", { name: "按年 · 8 折", exact: true }),
   ).toBeChecked();
-  const open = page.getByRole("button", { name: "预览配置", exact: true });
+  const open = page.getByRole("button", { name: "确认配置", exact: true });
   await open.click();
   const dialog = page.getByRole("dialog", { name: "配置预览", exact: true });
   await expect(dialog).toContainText("¥1,094.40");
@@ -99,7 +99,8 @@ test("astryx is independently composed and controls reflow with dark enlarged ty
 }) => {
   await page.goto("/#compose");
   await page
-    .getByRole("button", { name: "素构 · Astryx 启发", exact: true })
+    .getByRole("group", { name: "视觉语言" })
+    .getByRole("button", { name: "素构 · 温润纸墨", exact: true })
     .click();
   await expect(
     page.getByRole("combobox", { name: "配色方案", exact: true }),
@@ -111,16 +112,18 @@ test("astryx is independently composed and controls reflow with dark enlarged ty
     page.locator(".sample-local-override .ui-panel-header"),
   ).toHaveCSS("border-bottom-width", "1px");
   await page.goto("/#forms");
+  await page.getByRole("button", { name: "快捷外观设置" }).click();
+  await page.getByRole("button", { name: /^温润纸墨/ }).click();
   await page
-    .getByRole("button", { name: "素构 · Astryx 启发", exact: true })
+    .getByRole("group", { name: "点缀色" })
+    .getByRole("button", { name: "翡翠绿", exact: true })
     .click();
   await page
-    .getByRole("combobox", { name: "配色", exact: true })
-    .selectOption("jade");
+    .getByRole("group", { name: "字体大小" })
+    .getByRole("button", { name: "特大", exact: true })
+    .click();
+  await page.keyboard.press("Escape");
   await page.getByRole("button", { name: "切换深色", exact: true }).click();
-  await page
-    .getByRole("combobox", { name: "字号", exact: true })
-    .selectOption("1.2");
   await page.emulateMedia({ reducedMotion: "reduce" });
   for (const width of [1280, 768, 390, 320]) {
     await page.setViewportSize({ width, height: 950 });
@@ -138,7 +141,7 @@ test("astryx is independently composed and controls reflow with dark enlarged ty
         .evaluate((e) => e.scrollWidth <= e.clientWidth),
       `controls ${width}`,
     ).toBe(true);
-    await page.getByRole("button", { name: "预览配置", exact: true }).click();
+    await page.getByRole("button", { name: "确认配置", exact: true }).click();
     const dialog = page.getByRole("dialog", { name: "配置预览", exact: true });
     await expect(dialog).toBeVisible();
     const box = await dialog.boundingBox();

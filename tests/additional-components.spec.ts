@@ -1,23 +1,42 @@
 import { test, expect, type Page } from "@playwright/test";
+const HUB_ROUTES: Record<string, { hub: string; sub?: string }> = {
+  按钮与表单: { hub: "按钮与表单" },
+  选择与导航: { hub: "导航与浮层" },
+  数据与摘要: { hub: "数据与工作台" },
+  浮层与面板: { hub: "导航与浮层", sub: "浮层与面板" },
+  资产总览: { hub: "总览与精选" },
+};
 const nav = async (page: Page, name: string) => {
+  const route = HUB_ROUTES[name] ?? { hub: name };
   const navigation = page.getByRole("navigation", { name: "组件库导航" });
   await expect(navigation).toBeVisible();
-  const destination = navigation.getByRole("link", { name: new RegExp(name) });
+  const destination = navigation.getByRole("link", {
+    name: new RegExp("^" + route.hub),
+  });
   if (!(await destination.isVisible()))
     await navigation
       .getByRole("group")
       .filter({
         has: page.getByRole("link", {
-          name: new RegExp(name),
+          name: new RegExp("^" + route.hub),
           includeHidden: true,
         }),
       })
       .getByRole("button")
       .click();
   await destination.click();
+  if (route.sub) {
+    await page
+      .getByRole("navigation", { name: `${route.hub}子频道切换` })
+      .getByRole("link", { name: new RegExp("^" + route.sub) })
+      .click();
+  }
 };
 test.beforeEach(async ({ page }) => {
   await page.goto("/");
+  await expect(
+    page.getByRole("heading", { name: "总览与精选", exact: true }),
+  ).toBeVisible({ timeout: 15000 });
 });
 test("slider keyboard updates values and range endpoints", async ({ page }) => {
   await nav(page, "按钮与表单");

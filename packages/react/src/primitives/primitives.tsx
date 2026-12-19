@@ -18,7 +18,10 @@ import {
   buildLiquidLensMaps,
   type LiquidLensMaps,
 } from "@ai-design-system/effects";
-import { THEME_PACKS } from "@ai-design-system/tokens/appearance-presets";
+import {
+  THEME_PACKS,
+  suppressThemeSwitchTransitions,
+} from "@ai-design-system/tokens/appearance-presets";
 import type {
   ButtonFeel,
   CategoryColor,
@@ -245,6 +248,8 @@ export function UiTheme({
   style,
   ...props
 }: UiThemeProps) {
+  const themeRootRef = useRef<HTMLDivElement | null>(null);
+  const prevSigRef = useRef<string | null>(null);
   useEffect(() => {
     mountedReactThemeCount += 1;
     if (mountedReactThemeCount === 1 && typeof document !== "undefined") {
@@ -276,10 +281,18 @@ export function UiTheme({
     dir,
     messages,
   });
+  const themeSig = `${resolvedTheme.mode ?? ""}::${resolvedTheme.design ?? ""}::${resolvedTheme.palette ?? ""}`;
+  useEffect(() => {
+    if (prevSigRef.current !== null && prevSigRef.current !== themeSig && themeRootRef.current) {
+      suppressThemeSwitchTransitions(themeRootRef.current);
+    }
+    prevSigRef.current = themeSig;
+  }, [themeSig]);
   const attributes = themeAttributes(resolvedTheme);
   return (
     <ThemeContext.Provider value={resolvedTheme}>
       <div
+        ref={themeRootRef}
         {...props}
         {...attributes}
         className={classes("ui-theme", className)}
@@ -550,6 +563,10 @@ function ReactLiquidLens({
     }
     const el = elementRef.current;
     if (!el || typeof ResizeObserver === "undefined") return;
+    const reduceTrans =
+      typeof window !== "undefined" && typeof window.matchMedia === "function"
+        ? window.matchMedia("(prefers-reduced-transparency: reduce)")
+        : null;
     let rafId = 0;
     let lastW = 0;
     let lastH = 0;
@@ -559,6 +576,12 @@ function ReactLiquidLens({
     let lastZoom = -1;
     const measure = () => {
       rafId = 0;
+      if (reduceTrans?.matches && !el.closest('[data-ui-force-glass="true"]')) {
+        lastW = 0;
+        lastH = 0;
+        setLens((prev) => (prev.maps ? { ...prev, enabled: false, maps: null } : prev));
+        return;
+      }
       const box = el.getBoundingClientRect();
       if (!box.width || !box.height) return;
       const rw = Math.round(box.width);
@@ -600,14 +623,17 @@ function ReactLiquidLens({
         version: prev.version + 1,
       }));
     };
-    const observer = new ResizeObserver(() => {
+    const schedule = () => {
       cancelAnimationFrame(rafId);
       rafId = requestAnimationFrame(measure);
-    });
+    };
+    const observer = new ResizeObserver(schedule);
     observer.observe(el);
+    reduceTrans?.addEventListener?.("change", schedule);
     rafId = requestAnimationFrame(measure);
     return () => {
       observer.disconnect();
+      reduceTrans?.removeEventListener?.("change", schedule);
       cancelAnimationFrame(rafId);
     };
   }, [themeCtx?.mode, themeCtx?.design, depth, bend, zoom]);

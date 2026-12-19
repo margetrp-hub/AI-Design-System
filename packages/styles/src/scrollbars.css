@@ -22,7 +22,8 @@
   --ui-scrollbar-track: transparent;
 }
 
-:root[data-ui-mode="dark"] {
+:root[data-ui-mode="dark"],
+.ui-theme[data-ui-mode="dark"] {
   --ui-scrollbar-thumb: color-mix(in srgb, var(--ui-text, #f1f3f8) 22%, transparent);
   --ui-scrollbar-thumb-hover: color-mix(in srgb, var(--ui-text, #f1f3f8) 38%, transparent);
   --ui-scrollbar-thumb-active: color-mix(in srgb, var(--ui-text, #f1f3f8) 52%, transparent);

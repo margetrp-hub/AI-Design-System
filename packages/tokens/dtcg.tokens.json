@@ -427,7 +427,7 @@
         },
         "raised": {
           "$type": "color",
-          "$value": "#131929"
+          "$value": "#182034"
         },
         "soft": {
           "$type": "color",
@@ -593,7 +593,7 @@
         },
         "raised": {
           "$type": "color",
-          "$value": "#1e1b29"
+          "$value": "#252133"
         },
         "soft": {
           "$type": "color",
@@ -1341,7 +1341,7 @@
         },
         "raised": {
           "$type": "color",
-          "$value": "#fffdf9"
+          "$value": "#fffefa"
         },
         "soft": {
           "$type": "color",
@@ -1419,15 +1419,15 @@
         },
         "surface": {
           "$type": "color",
-          "$value": "#13100c"
+          "$value": "#12100c"
         },
         "raised": {
           "$type": "color",
-          "$value": "#13100c"
+          "$value": "#1a1611"
         },
         "soft": {
           "$type": "color",
-          "$value": "#1d1913"
+          "$value": "#1f1a13"
         },
         "text": {
           "$type": "color",
@@ -1499,7 +1499,7 @@
       "light": {
         "canvas": {
           "$type": "color",
-          "$value": "#f9f9fb"
+          "$value": "#f8f8fa"
         },
         "surface": {
           "$type": "color",
@@ -1507,7 +1507,7 @@
         },
         "raised": {
           "$type": "color",
-          "$value": "#ffffff"
+          "$value": "#fcfcfd"
         },
         "soft": {
           "$type": "color",
@@ -1581,19 +1581,19 @@
       "dark": {
         "canvas": {
           "$type": "color",
-          "$value": "#050506"
+          "$value": "#060608"
         },
         "surface": {
           "$type": "color",
-          "$value": "#0c0c10"
+          "$value": "#0d0d11"
         },
         "raised": {
           "$type": "color",
-          "$value": "#0c0c10"
+          "$value": "#15151b"
         },
         "soft": {
           "$type": "color",
-          "$value": "#15151a"
+          "$value": "#17171e"
         },
         "text": {
           "$type": "color",
@@ -1605,11 +1605,11 @@
         },
         "border": {
           "$type": "color",
-          "$value": "#25252c"
+          "$value": "#26262e"
         },
         "input-border": {
           "$type": "color",
-          "$value": "#606067"
+          "$value": "#64646d"
         },
         "accent": {
           "$type": "color",
@@ -1839,7 +1839,7 @@
         },
         "raised": {
           "$type": "color",
-          "$value": "#faf6ed"
+          "$value": "#fdfaf3"
         },
         "soft": {
           "$type": "color",
@@ -1917,15 +1917,15 @@
         },
         "surface": {
           "$type": "color",
-          "$value": "#211b17"
+          "$value": "#201a16"
         },
         "raised": {
           "$type": "color",
-          "$value": "#211b17"
+          "$value": "#28211c"
         },
         "soft": {
           "$type": "color",
-          "$value": "#2c241e"
+          "$value": "#2d251f"
         },
         "text": {
           "$type": "color",
@@ -1941,7 +1941,7 @@
         },
         "input-border": {
           "$type": "color",
-          "$value": "#73675d"
+          "$value": "#766a60"
         },
         "accent": {
           "$type": "color",
@@ -2005,7 +2005,7 @@
         },
         "raised": {
           "$type": "color",
-          "$value": "#faf9f5"
+          "$value": "#fcfbf8"
         },
         "soft": {
           "$type": "color",
@@ -2087,7 +2087,7 @@
         },
         "raised": {
           "$type": "color",
-          "$value": "#192124"
+          "$value": "#202a2e"
         },
         "soft": {
           "$type": "color",
@@ -2337,7 +2337,7 @@
         },
         "raised": {
           "$type": "color",
-          "$value": "#f6f8fc"
+          "$value": "#fafcff"
         },
         "soft": {
           "$type": "color",
@@ -2415,15 +2415,15 @@
         },
         "surface": {
           "$type": "color",
-          "$value": "#1c1c1e"
+          "$value": "#16181f"
         },
         "raised": {
           "$type": "color",
-          "$value": "#2c2c2e"
+          "$value": "#20232d"
         },
         "soft": {
           "$type": "color",
-          "$value": "#242426"
+          "$value": "#1c1f28"
         },
         "text": {
           "$type": "color",
@@ -2435,7 +2435,7 @@
         },
         "border": {
           "$type": "color",
-          "$value": "#383c46"
+          "$value": "#363b47"
         },
         "input-border": {
           "$type": "color",
@@ -2917,7 +2917,7 @@
         },
         "raised": {
           "$type": "color",
-          "$value": "#121826"
+          "$value": "#182032"
         },
         "soft": {
           "$type": "color",
@@ -3083,7 +3083,7 @@
         },
         "raised": {
           "$type": "color",
-          "$value": "#13181e"
+          "$value": "#192028"
         },
         "soft": {
           "$type": "color",
@@ -4554,9 +4554,9 @@
       "ease-spring": {
         "$type": "cubicBezier",
         "$value": [
-          0.34,
-          1.35,
-          0.64,
+          0.22,
+          1.28,
+          0.36,
           1
         ]
       }
@@ -4613,9 +4613,9 @@
       "ease-spring": {
         "$type": "cubicBezier",
         "$value": [
-          0.25,
-          1.2,
-          0.5,
+          0.22,
+          1.18,
+          0.38,
           1
         ]
       }
@@ -4672,9 +4672,9 @@
       "ease-spring": {
         "$type": "cubicBezier",
         "$value": [
-          0.34,
-          1.42,
-          0.64,
+          0.22,
+          1.34,
+          0.36,
           1
         ]
       }

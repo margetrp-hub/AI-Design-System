@@ -445,3 +445,87 @@ test("ui optimize prioritizes consumer performance/theme/aesthetic suggestions a
     rmSync(tmpRoot, { recursive: true, force: true });
   }
 });
+
+test("ui doctor, list, find, brief, and prompt enforce the 3-tier theme & component priority and 6 motion reference mappings", async () => {
+  const engine = await import("../scripts/lib/ui-engine.mjs");
+
+  const docRes = runUi(["doctor"]);
+  assert.equal(docRes.status, 0, docRes.stderr);
+  const docData = JSON.parse(docRes.stdout);
+  assert.ok(docData.priorityHierarchy);
+  assert.deepEqual(
+    docData.priorityHierarchy.curatedMainThemes.map((t) => t.pack),
+    ["paper", "liquid", "frost-gold", "ink"],
+  );
+  assert.equal(docData.priorityHierarchy.tiers.length, 3);
+  assert.equal(docData.priorityHierarchy.tiers[0].tier, "tier1");
+  assert.equal(docData.priorityHierarchy.tiers[0].components.length, 30);
+  assert.equal(docData.priorityHierarchy.tiers[0].count, 60);
+  assert.match(docData.priorityHierarchy.tiers[2].guardrail, /UiRotaryDial/);
+
+  const listRes = engine.runList({ framework: "react", layer: "core" });
+  assert.equal(listRes.exitCode, 0);
+  const listData = listRes.payload;
+  assert.equal(listData.state, "matched");
+  assert.ok(listData.recommendedSummary);
+  assert.equal(listData.recommendedSummary.tierCounts.tier1, 30);
+  assert.ok(listData.recommendedSummary.tier1Mainline.includes("UiButton"));
+  assert.ok(listData.recommendedSummary.tier1Mainline.includes("UiDataTable"));
+  assert.ok(listData.recommendedSummary.tier1Mainline.includes("UiAppearancePicker"));
+  assert.equal(listData.items[0].tier, "tier1");
+  const lastTier1Idx = listData.items.map((x) => x.tier).lastIndexOf("tier1");
+  const firstTier3Idx = listData.items.map((x) => x.tier).indexOf("tier3");
+  assert.ok(lastTier1Idx < firstTier3Idx, "tier1 mainline components must precede tier3 domain components");
+
+  const findBtn = engine.runFind({ framework: "react", query: "button" });
+  assert.equal(findBtn.exitCode, 0);
+  const findBtnItems = findBtn.payload.items;
+  const uiBtnIdx = findBtnItems.findIndex((x) => x.name === "UiButton");
+  const morphBtnIdx = findBtnItems.findIndex((x) => x.name === "UiLiquidMorphButton");
+  assert.ok(uiBtnIdx >= 0);
+  if (morphBtnIdx >= 0) {
+    assert.ok(uiBtnIdx < morphBtnIdx, "Tier 1 UiButton should rank ahead of Tier 3 shader button");
+  }
+
+  const briefAdmin = engine.runBrief({ framework: "vue", page: "admin" });
+  assert.equal(briefAdmin.exitCode, 0);
+  const briefAdminData = briefAdmin.payload;
+  assert.ok(briefAdminData.priorityHierarchy);
+  assert.ok(briefAdminData.components.some((c) => c.name === "UiAppearancePicker" && c.tier === "tier1"));
+  assert.ok(briefAdminData.components.some((c) => c.name === "UiFilterBar" && c.tier === "tier2"));
+  assert.match(briefAdminData.prompt, /默认第一层（4 套精选主风格 \+ Core 30 日常主力组件）/);
+
+  const tier3Prompt = engine.runPrompt({ framework: "vue", query: "UiRotaryDial" });
+  assert.equal(tier3Prompt.exitCode, 0);
+  const tier3Data = tier3Prompt.payload;
+  assert.equal(tier3Data.tier, "tier3");
+  assert.match(tier3Data.prompt, /第三层选型克制纪律/);
+
+  // 6 external motion reference libraries map directly to existing OHLao Craft UI components
+  const cliMotionCheck = runUi(["find", "--framework", "react", "animate-ui sliding-highlight"]);
+  assert.equal(cliMotionCheck.status, 0, cliMotionCheck.stderr);
+  assert.ok(JSON.parse(cliMotionCheck.stdout).items.some((x) => x.name === "UiTabs"));
+
+  const motionQueries = [
+    ["react", "animate-ui 复制打勾", "UiCopyButton"],
+    ["vue", "reactbits decrypted-text", "UiTextScramble"],
+    ["react", "reactbits scroll-reveal-text", "UiTaglineReveal"],
+    ["vue", "motion-primitives morphing-popover", "UiMorphPopover"],
+    ["react", "cult-ui dynamic-island", "UiDynamicIsland"],
+    ["react", "aceternity focus-cards", "UiFocusCards"],
+    ["react", "libraries.dev thinking-orbs", "UiPresenceOrb"],
+    ["react", "libraries.dev liquid-metal", "UiLiquidMorphButton"],
+    ["react", "libraries.dev magnet-tracking", "UiMagneticField"],
+  ];
+  for (const [fw, q, expectedName] of motionQueries) {
+    const res = engine.runFind({ framework: fw, query: q });
+    assert.equal(res.exitCode, 0, `${fw} "${q}": ${JSON.stringify(res.payload)}`);
+    assert.ok(
+      res.payload.items.some((x) => x.name === expectedName),
+      `Expected ${expectedName} in find results for "${q}", got: ${res.payload.items.map((x) => x.name).join(", ")}`,
+    );
+  }
+  assert.ok(briefAdminData.externalMotionGuidance);
+  assert.equal(briefAdminData.externalMotionGuidance.sources.length, 6);
+  assert.match(briefAdminData.prompt, /6 大外部动效参考直用映射/);
+});

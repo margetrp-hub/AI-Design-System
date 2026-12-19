@@ -67,8 +67,8 @@
   padding: 3px;
   opacity: 0.65;
   transition:
-    opacity var(--ui-fast, 140ms) var(--ui-ease, ease),
-    background-color var(--ui-fast, 140ms) var(--ui-ease, ease);
+    opacity var(--ui-fast, 140ms) var(--ui-ease-out, var(--ui-ease, ease)),
+    background-color var(--ui-fast, 140ms) var(--ui-ease-out, var(--ui-ease, ease));
 }
 
 :where(.ui-theme) :where(input[type="date"], input[type="time"], input[type="datetime-local"], input[type="month"], input[type="week"])::-webkit-calendar-picker-indicator:hover {
@@ -147,8 +147,8 @@
     -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none'%3E%3Cpath d='M4 6l4 4 4-4' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 14px 14px no-repeat;
     mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none'%3E%3Cpath d='M4 6l4 4 4-4' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 14px 14px no-repeat;
     transition:
-      transform var(--ui-fast, 140ms) var(--ui-ease, ease),
-      background-color var(--ui-fast, 140ms) var(--ui-ease, ease);
+      transform var(--ui-fast, 140ms) var(--ui-ease-out, var(--ui-ease, ease)),
+      background-color var(--ui-fast, 140ms) var(--ui-ease-out, var(--ui-ease, ease));
   }
 
   :where(.ui-theme) .ui-task-toolbar select::picker-icon {
@@ -193,7 +193,7 @@
     gap: 8px;
     line-height: 1.4;
     white-space: nowrap;
-    transition: background-color var(--ui-fast, 120ms) var(--ui-ease, ease);
+    transition: background-color var(--ui-fast, 120ms) var(--ui-ease-out, var(--ui-ease, ease));
   }
 
   :where(.ui-theme) :where(select.ui-input, select.ui-select, .ui-select) option:where(:hover, :focus-visible) {

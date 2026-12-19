@@ -25,7 +25,7 @@ let stopIndicator: (() => void) | undefined;
 const syncIndicator = () => {
   stopIndicator?.();
   stopIndicator = undefined;
-  if (!props.elastic || props.variant !== "line") return;
+  if (!props.elastic) return;
   const raw = listRef.value as { $el?: HTMLElement } | HTMLElement | null;
   const host = raw && "$el" in raw ? raw.$el : raw;
   if (host instanceof HTMLElement) {
@@ -71,7 +71,7 @@ onBeforeUnmount(() => {
         :disabled="item.disabled"
         >{{ item.label }}</TabsTrigger
       ><span
-        v-if="elastic && variant === 'line'"
+        v-if="elastic"
         class="ui-tabs-indicator"
         aria-hidden="true"
     /></TabsList

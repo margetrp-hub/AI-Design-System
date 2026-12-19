@@ -1,4 +1,4 @@
 interface:
-  display_name: "AI Design System"
-  short_description: "Build interfaces with visual languages and real APIs"
-  default_prompt: "Use $ai-design-system to build this interface with the right layout, visual language, components and interaction states."
+  display_name: "OHLao Craft UI (AI Design System)"
+  short_description: "Build Vue/React UIs with 4 main styles, Core 30 components & real APIs"
+  default_prompt: "Use $ai-design-system (and ohlao-craft-ui MCP if available) with the 3-tier theme & component priority to build and verify this interface."

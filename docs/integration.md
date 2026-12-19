@@ -1,24 +1,27 @@
-# 安装与接入
+# 安装与接入（`OHLao Craft UI` · `v1.24.0`）
 
-运行 `npm ci` 和 `npm run build:registry`。Vue 打包用 `npm run pack:ui`；React 用 `npm run pack:react`；全量打包用 `npm run pack:all`，生成的 tgz 统一输出在 `dist/packs/` 目录，可放进消费项目的 vendor 目录随锁文件固定版本。
+运行 `npm ci` 和 `npm run build:registry`。Vue 打包用 `npm run pack:ui`；React 用 `npm run pack:react`；全量打包用 `npm run pack:all`，生成的 `.tgz` 统一输出在 `dist/packs/` 目录，可放进消费项目的 `vendor/` 目录随锁文件固定版本。
 
-更新本地 tgz 后，若已经运行的 Vite 仍展示旧接口，用 `vite --force` 重启消费方以刷新依赖预构建；单纯刷新浏览器不会保证清掉旧依赖缓存。打包应在构建完成后执行，避免读取正在生成的声明文件。
+> **命名与职责提醒**：`@ai-design-system/*` 是 **`OHLao Craft UI`**（GitHub `AI-Design-System`）的 npm 包作用域；若需客户端在线皮肤/装扮包订阅源，请对接独立的云端站点 **`craft.ohlao.cfd`（联合创意工坊）**。
 
-1.21.0 全仓锁步同一版本号：Vue 需要 `tokens`、`styles`、`effects`、`stream`、`ui` 五个 `1.21.0` 包；React 将 `ui` 换为 `react` 1.21.0。在放有这些包的目录执行（或直接用 `npm run ui -- sync --target <dir> --mode <tgz|css|workspace> --framework <vue|react>` 自动清理旧包并同步新版 `.tgz` / 解包工作区包 / 纯静态 CSS 与 `appearance-presets.js`）：
+更新本地 `.tgz` 后，若已经运行的 Vite 仍展示旧接口，用 `vite --force` 重启消费方以刷新依赖预构建；单纯刷新浏览器不会保证清掉旧依赖缓存。打包应在构建完成后执行，避免读取正在生成的声明文件。
+
+`1.24.0` 全仓锁步同一版本号：Vue 需要 `tokens`、`styles`、`effects`、`stream`、`ui` 五个 `1.24.0` 包；React 将 `ui` 换为 `react` `1.24.0`。在放有这些包的目录执行（或直接用 `npm run ui -- sync --target <dir> --mode <tgz|css|workspace> --framework <vue|react|all>` 自动清理旧包并同步新版 `.tgz` / 解包工作区包 / 纯静态 CSS 与 `appearance-presets.js`）：
 
 ```sh
-npm install ./ai-design-system-tokens-1.21.0.tgz ./ai-design-system-styles-1.21.0.tgz ./ai-design-system-effects-1.21.0.tgz ./ai-design-system-stream-1.21.0.tgz ./ai-design-system-ui-1.21.0.tgz
+npm install ./ai-design-system-tokens-1.24.0.tgz ./ai-design-system-styles-1.24.0.tgz ./ai-design-system-effects-1.24.0.tgz ./ai-design-system-stream-1.24.0.tgz ./ai-design-system-ui-1.24.0.tgz
 ```
 
-> **pnpm 离线防坑**：由于包内相互引用锁定了版本 `"1.21.0"`，使用 `pnpm` 安装本地 `.tgz`（如置于 `vendor/`）时，必须在消费项目 `package.json` 的 `dependencies` 与 `pnpm.overrides` 中**同时**覆盖全部 5 个包的 `file:` 路径，避免 pnpm 回源公共 npm registry 报 404；可直接执行 `npm run ui -- install --framework <vue|react> --dir vendor --raw` 生成配置片段，或使用 `npm run ui -- sync` 自动同步更新。
+> **pnpm 离线防坑**：由于包内相互引用锁定了版本 `"1.24.0"`，使用 `pnpm` 安装本地 `.tgz`（如置于 `vendor/`）时，必须在消费项目 `package.json` 的 `dependencies` 与 `pnpm.overrides` 中**同时**覆盖全部 5 个包的 `file:` 路径，避免 pnpm 回源公共 npm registry 报 404；可直接执行 `npm run ui -- install --framework <vue|react> --dir vendor --raw` 生成配置片段，或使用 `npm run ui -- sync` 自动同步更新。
 
-### 按分层导入（推荐）
+### 按分层导入与主风格预设（推荐）
 
-两套框架及 `@ai-design-system/styles` 均提供全量入口与按需分层入口，避免业务后台背上用不到的案例、特效或空间样式：
+两套框架及 `@ai-design-system/styles` 均提供全量入口与按需分层入口，避免常规后台背上用不到的案例、特效或空间样式：
 
-- **JS 子路径**：`@ai-design-system/ui/core`（基础控件/表单/导航/弹层/数据表/布局）、`/ai`、`/effects`、`/studio`；React 对应 `@ai-design-system/react/core`、`/ai`、`/effects`（根入口 `.` 继续聚合全量导出）。
+- **JS 子路径（遵循三级组件选用优先级）**：日常 90% 页面优先仅引入 `@ai-design-system/ui/core`（或 `@ai-design-system/react/core`）；需要智能体或高阶光学特效时再按需加 `/ai`、`/effects`、`/studio`（根入口 `.` 继续聚合全量导出）。
+- **一键主题包预设（`<UiTheme theme="...">`）**：优先从 **4 套默认精选主风格**中选择——`paper`（素构·温润纸墨，配 `languages/astryx.css`）、`liquid`（液态·玻璃，配 `languages/ios.css`）、`frost-gold`（霜降·黑金，配 `languages/glass.css`）、`ink`（墨界·极简工程，配 `languages/geist.css`）；完整 12 套 `THEME_PACKS` 与底层 `design` 切片对照表见 [DESIGN.md](../DESIGN.md)（历史别名如 `clarity` / `grid` / `liquid-glass` 自动兼容）。
 - **W3C DTCG 标准令牌**：`@ai-design-system/tokens/dtcg.tokens.json` 提供由 `tokens.json` 自动同步生成的 `$type` / `$value` 标准令牌结构，可直接导入 Figma / Tokens Studio 或跨平台设计工具链。
-- **CSS 分层**：分层导入时须先引入 `tokens.css`（`@ai-design-system/ui/tokens.css` 或 `@ai-design-system/react/tokens.css`），再按需引入 `core.css`、`languages.css`、`effects.css`、`ai.css`、`studio.css`（或全量 `style.css`）。
+- **CSS 分层**：分层导入时须先引入 `tokens.css`（`@ai-design-system/ui/tokens.css` 或 `@ai-design-system/react/tokens.css`），再按需引入 `core.css`、单语言 `@ai-design-system/styles/languages/<design>.css`（或全量 `languages.css`）、`effects.css`、`ai.css`、`studio.css`（全量一体化入口为 `style.css`）。
 - **Tailwind CSS v4 开箱入口**：在 `globals.css` / 入口样式 `@import "tailwindcss";` 之后直接导入 `@ai-design-system/react/layered.css`（或 `@ai-design-system/ui/layered.css`），内部已将 `tokens.css` 置于 `layer(base)`、将 `core.css` + `languages.css` 置于 `layer(components)`，防止组件规则压过 `@layer utilities`。
 
 ```vue
@@ -26,10 +29,10 @@ npm install ./ai-design-system-tokens-1.21.0.tgz ./ai-design-system-styles-1.21.
 import { UiTheme, UiButton, UiLayout } from '@ai-design-system/ui/core'
 import '@ai-design-system/ui/tokens.css'
 import '@ai-design-system/ui/core.css'
-import '@ai-design-system/ui/languages.css'
+import '@ai-design-system/styles/languages/ios.css'
 </script>
 <template>
-  <UiTheme design="glass" material="liquid" :transparency="88" font="geist">
+  <UiTheme theme="liquid">
     <UiLayout pattern="sidebar">
       <template #navigation>项目导航</template>
       <UiButton variant="primary">开始</UiButton>
@@ -38,11 +41,11 @@ import '@ai-design-system/ui/languages.css'
 </template>
 ```
 
-`UiTheme` 是作用域，不为所有嵌套容器强铺背景；页面根设置 `background:var(--ui-canvas)` 和 `color:var(--ui-text)`。当宿主选择直接将 `.ui-theme` 挂在 `<html>`（即 `html.ui-theme`）进行全站主题切换时：`tokens.css` 不会覆盖根元素 `1rem`（字号仅作用于 `.ui-theme:not(:root)` 与 `:where(:root.ui-theme) body`）；且无祖先 `<UiTheme>` 包裹时，Vue 与 React 的内置弹层（`UiDialog`、`UiDrawer`、`UiPopover`、`UiPopconfirm`、`UiTooltip` 等）挂载到 `body` 的 Portal 会自动继承 `<html>` 上的暗色、配色与视觉语言，不会被重置回浅色默认。不要同时导入两套全局 reset。
+`UiTheme` 是作用域，不为所有嵌套容器强铺背景；页面根设置 `background:var(--ui-canvas)` 和 `color:var(--ui-text)`。当宿主选择直接将 `.ui-theme` 挂在 `<html>`（即 `html.ui-theme`，可配合 `@ai-design-system/tokens/appearance-presets` 的 `applyAppearanceToRoot()` 与 `withThemeTransition()`）进行全站主题切换时：`tokens.css` 不会覆盖根元素 `1rem`（字号仅作用于 `.ui-theme:not(:root)` 与 `:where(:root.ui-theme) body`）；且无祖先 `<UiTheme>` 包裹时，Vue 与 React 的内置弹层（`UiDialog`、`UiDrawer`、`UiPopover`、`UiPopconfirm`、`UiTooltip` 等）挂载到 `body` 的 Portal 会自动继承 `<html>` 上的暗色、配色与视觉语言，不会被重置回浅色默认。不要同时导入两套全局 reset。
 
-React 标准接入可按顺序导入 `tokens.css` + `core.css` + `languages.css`（或 Tailwind v4 使用 `@ai-design-system/react/layered.css`，全量则导入 `style.css`），用 `<UiTheme theme={...}>` 或 `themeAttributes` 设置作用域；`UiDialog`、`UiDrawer`、`UiTooltip`、`UiPopover` 与 `UiPopconfirm` 会自动继承 `<UiTheme>` 或全局 `html.ui-theme`，自定义原生 Portal 可调用 `useUiPortalThemeProps()`（推荐）或 `useUiThemeAttributes()`。
+React 标准接入可按顺序导入 `tokens.css` + `core.css` + 单语言 `languages/<design>.css`（或 Tailwind v4 使用 `@ai-design-system/react/layered.css`），用 `<UiTheme theme="ink">` 或 `themeAttributes` 设置作用域；自定义原生 Portal 可调用 `useUiPortalThemeProps()`（推荐）或 `useUiThemeAttributes()`。
 
-字体解耦：`@ai-design-system/ui` 不再强绑 `@fontsource/*` 二进制依赖。消费方按需单独安装所需的 `@fontsource/*` 包并在入口导入，保留对应 OFL 许可；不安装时回退系统字体栈。标题和正文用 `headingFont`/`font` 分别选择。
+字体解耦：`@ai-design-system/ui` 与 `@ai-design-system/react` 不强绑 `@fontsource/*` 二进制依赖。消费方按需单独安装所需的 `@fontsource/*` 包并在入口导入，保留对应 OFL 许可；不安装时自动回退系统字体栈。标题和正文用 `headingFont`/`font` 分别选择。
 
 迁移时保留消费项目原入口，在其内部逐项转用本库；先验证一个真实页面的成功/失败、焦点、窄屏和主题。业务鉴权、支付、路由和任务取消仍归宿主。
 
@@ -82,7 +85,7 @@ const identifier = ref(''), password = ref(''), revealed = ref(false)
 
 React 同样支持 `pattern="centered"`，背景放在 `visual={<UiBackdrop kind="grid" />}`，相同样式类通过 `className` 使用。`UiInput`、`UiTextarea` 支持可选 `label/hint/error` 与 `onValueChange`，同时兼容原生受控 `value/onChange`；完整管理端消费见 `examples/react/App.tsx`。
 
-旧企业首页使用 `UiBackdrop kind="particle-field" color="#ffffff"`。宿主保持 `position: relative`、明确高度，前景内容用 `position: relative`。`progress` 的 0、.25、.5、.75、1 分别对应流带、球体、螺旋、环阵、星系，也接受中间值；宿主可绑定滚动/章节进度。`paused` 控制暂停，减少动态时直接到目标形态，WebGL 失败保留静态背景；Vue expose `retry()`，React 改变 `retryKey` 重载。
+旧企业首页使用 `UiBackdrop kind="particle-field" color="#ffffff"`。宿主保持 `position: relative`、明确高度，前景内容用 `position: relative`。`progress` 的 `0`、`0.25`、`0.5`、`0.75`、`1` 分别对应流带、球体、螺旋、环阵、星系，也接受中间值；宿主可绑定滚动/章节进度。`paused` 控制暂停，减少动态时直接到目标形态，WebGL 失败保留静态背景；Vue expose `retry()`，React 改变 `retryKey` 重载。
 
 ```sh
 npm run dev:examples
@@ -91,4 +94,4 @@ npm run dev:examples
 npm run check:packages
 ```
 
-所有演示可静态部署，包括模拟 AI/SSE。stream 包支持 fetcher 注入，默认调用真实 fetch；生产项目不导入 demo-stream。
+所有演示可静态部署，包括模拟 AI/SSE。`stream` 包支持 `fetcher` 注入，默认调用真实 `fetch`；生产项目不导入 `demo-stream`。

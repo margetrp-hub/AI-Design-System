@@ -41,7 +41,7 @@ const selectedId = ref("fern"),
 const selected = computed(() =>
   members.find((m) => m.id === selectedId.value)!,
 );
-const code = `import { UiStudioScene, UiStudioAvatar } from '@ai-design-system/ui'\nimport '@ai-design-system/ui/style.css'\n\n<UiStudioScene :members="members" :selected-id="selectedId"\n  @select="selectedId = $event.id" />`;
+const code = `import { UiStudioScene, UiStudioAvatar } from '@ai-design-system/ui/studio'\nimport '@ai-design-system/ui/tokens.css'\nimport '@ai-design-system/ui/core.css'\nimport '@ai-design-system/ui/studio.css'\n\n<UiStudioScene :members="members" :selected-id="selectedId"\n  @select="selectedId = $event.id" />`;
 </script>
 <template>
   <div class="asset-stack">

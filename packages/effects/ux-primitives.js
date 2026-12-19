@@ -58,9 +58,12 @@ export function createHoverIntent(options = {}) {
   let openTimer = null;
   let closeTimer = null;
   let leaveApex = null;
+  let cachedTargetRect = null;
   let insideTrigger = false;
   let insideContent = false;
   let trackingMove = false;
+  let moveRaf = 0;
+  let latestPt = null;
 
   const clearTimers = () => {
     if (openTimer !== null) {
@@ -78,17 +81,18 @@ export function createHoverIntent(options = {}) {
     open = next;
     if (!next) {
       leaveApex = null;
+      cachedTargetRect = null;
       stopPointerTracking();
     }
     onOpenChange?.(open);
   };
 
-  const onDocPointerMove = (event) => {
-    if (!open || insideTrigger || insideContent || !leaveApex) return;
-    const rect = getTargetRect?.();
+  const evaluatePointer = () => {
+    moveRaf = 0;
+    if (!open || insideTrigger || insideContent || !leaveApex || !latestPt) return;
+    const rect = cachedTargetRect ?? (cachedTargetRect = getTargetRect?.() ?? null);
     if (!rect) return;
-    const pt = { x: event.clientX, y: event.clientY };
-    if (isPointInSafeTriangle(pt, leaveApex, rect, safePadding)) {
+    if (isPointInSafeTriangle(latestPt, leaveApex, rect, safePadding)) {
       if (closeTimer !== null) {
         clearTimeout(closeTimer);
         closeTimer = null;
@@ -103,13 +107,30 @@ export function createHoverIntent(options = {}) {
     }
   };
 
+  const onDocPointerMove = (event) => {
+    if (!open || insideTrigger || insideContent || !leaveApex) return;
+    latestPt = { x: event.clientX, y: event.clientY };
+    if (typeof requestAnimationFrame === "function") {
+      if (!moveRaf) moveRaf = requestAnimationFrame(evaluatePointer);
+    } else {
+      evaluatePointer();
+    }
+  };
+
   const startPointerTracking = () => {
+    cachedTargetRect = getTargetRect?.() ?? null;
     if (trackingMove || typeof document === "undefined") return;
     trackingMove = true;
     document.addEventListener("pointermove", onDocPointerMove, { passive: true });
   };
 
   const stopPointerTracking = () => {
+    if (moveRaf && typeof cancelAnimationFrame === "function") {
+      cancelAnimationFrame(moveRaf);
+    }
+    moveRaf = 0;
+    latestPt = null;
+    cachedTargetRect = null;
     if (!trackingMove || typeof document === "undefined") return;
     trackingMove = false;
     document.removeEventListener("pointermove", onDocPointerMove);

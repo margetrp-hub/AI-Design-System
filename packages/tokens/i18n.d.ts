@@ -89,6 +89,8 @@ export interface UiMessageBundle {
     readonly modeLockedDefault: string;
     readonly bundlesLabel: string;
     readonly bundlesMeta: string;
+    readonly moreBundlesLabel: string;
+    readonly lessBundlesLabel: string;
     readonly palettesLabel: string;
     readonly designsLabel: string;
     readonly decorationsLabel: string;

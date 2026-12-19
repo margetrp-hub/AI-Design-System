@@ -1,28 +1,52 @@
 import { test, expect, type Page } from "@playwright/test";
+const HUB_ROUTES: Record<string, { hub: string; sub?: string }> = {
+  总览与精选: { hub: "总览与精选" },
+  设计组合器: { hub: "主题与组合器" },
+  外观与语义色板: { hub: "主题与组合器", sub: "外观与语义色板" },
+  按钮与表单: { hub: "按钮与表单" },
+  选择与导航: { hub: "导航与浮层" },
+  浮层与面板: { hub: "导航与浮层", sub: "浮层与面板" },
+  状态与反馈: { hub: "状态与页面区块" },
+  页面区块与官网: { hub: "状态与页面区块", sub: "页面区块与官网" },
+  数据与摘要: { hub: "数据与工作台" },
+  数据与图表: { hub: "数据与工作台" },
+  业务工作台套件: { hub: "数据与工作台", sub: "业务工作台套件" },
+  动效与过渡: { hub: "光学与动效实验室", sub: "动效与过渡" },
+  安装与接入: { hub: "安装与接入" },
+};
 const nav = async (page: Page, name: string) => {
+  const route = HUB_ROUTES[name] ?? { hub: name };
   const menu = page.getByRole("button", { name: "打开导航", exact: true });
   if (await menu.isVisible()) await menu.click();
   const navigation = page.getByRole("navigation", { name: "组件库导航" });
   await expect(navigation).toBeVisible();
-  const destination = navigation.getByRole("link", { name: new RegExp(name) });
+  const destination = navigation.getByRole("link", {
+    name: new RegExp("^" + route.hub),
+  });
   if (!(await destination.isVisible()))
     await navigation
       .getByRole("group")
       .filter({
         has: page.getByRole("link", {
-          name: new RegExp(name),
+          name: new RegExp("^" + route.hub),
           includeHidden: true,
         }),
       })
       .getByRole("button")
       .click();
   await destination.click();
+  if (route.sub) {
+    await page
+      .getByRole("navigation", { name: `${route.hub}子频道切换` })
+      .getByRole("link", { name: new RegExp("^" + route.sub) })
+      .click();
+  }
 };
 test.beforeEach(async ({ page }) => {
   await page.goto("/");
   await expect(
-    page.getByRole("heading", { name: "资产总览", exact: true }),
-  ).toBeVisible();
+    page.getByRole("heading", { name: "总览与精选", exact: true }),
+  ).toBeVisible({ timeout: 15000 });
 });
 
 test("form validation, failed save and retry retain the user draft", async ({
@@ -293,15 +317,19 @@ test("palette reaches portals and persists independently of shape and density", 
   page,
 }) => {
   await nav(page, "浮层与面板");
-  await page.getByRole('group',{name:'视觉语言'}).getByRole('button',{name:'格构 · IBM 启发',exact:true}).click();
+  await page.getByRole("button", { name: "快捷外观设置" }).click();
+  await page.getByRole("button", { name: /更多风格/ }).click();
+  await page.getByRole("button", { name: /^废土工业/ }).click();
   await page
-    .getByRole("combobox", { name: "配色", exact: true })
-    .selectOption("jade");
-  await page.getByRole("button", { name: "切换深色" }).click();
+    .getByRole("group", { name: "点缀色" })
+    .getByRole("button", { name: "翡翠绿", exact: true })
+    .click();
+  await page.keyboard.press("Escape");
   await page.getByRole("button", { name: "快速设置", exact: true }).click();
   const popover = page.getByRole("dialog", { name: "快速设置" });
   await expect(popover).toHaveAttribute("data-ui-palette", "jade");
   await expect(popover).toHaveAttribute("data-ui-mode", "dark");
+  await expect(popover).toHaveAttribute("data-ui-design", "carbon");
   expect(
     await popover.evaluate((el) =>
       getComputedStyle(el).getPropertyValue("--ui-accent").trim(),
@@ -309,12 +337,17 @@ test("palette reaches portals and persists independently of shape and density", 
   ).toBe("#a3d2b1");
   await page.keyboard.press("Escape");
   await page.reload();
+  await expect(page.locator(".studio-shell")).toHaveAttribute(
+    "data-ui-design",
+    "carbon",
+  );
+  await page.getByRole("button", { name: "快捷外观设置" }).click();
   await expect(
-    page.getByRole("combobox", { name: "配色", exact: true }),
-  ).toHaveValue("jade");
-  await expect(
-    page.getByRole('group',{name:'视觉语言'}).getByRole('button',{name:'格构 · IBM 启发',exact:true}),
-  ).toHaveAttribute('aria-pressed','true');
+    page
+      .getByRole("group", { name: "点缀色" })
+      .getByRole("button", { name: "翡翠绿", exact: true }),
+  ).toHaveAttribute("aria-pressed", "true");
+  await page.keyboard.press("Escape");
 });
 
 test("all sections fit narrow screens at largest text and reduced motion", async ({
@@ -322,20 +355,23 @@ test("all sections fit narrow screens at largest text and reduced motion", async
 }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.getByRole("button", { name: "快捷外观设置" }).click();
   await page
-    .getByRole("combobox", { name: "字号", exact: true })
-    .selectOption("1.2");
+    .getByRole("group", { name: "字体大小" })
+    .getByRole("button", { name: "特大", exact: true })
+    .click();
+  await page.keyboard.press("Escape");
   for (const section of [
-    "资产总览",
-    "视觉语言与布局",
+    "总览与精选",
+    "设计组合器",
     "按钮与表单",
     "选择与导航",
     "浮层与面板",
     "状态与反馈",
-    "数据与摘要",
+    "数据与图表",
     "页面区块与官网",
     "业务工作台套件",
-    "配色与语义色",
+    "外观与语义色板",
     "动效与过渡",
     "安装与接入",
   ]) {

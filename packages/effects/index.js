@@ -157,7 +157,9 @@ export function mountBackdrop(host, initial = {}) {
     size;
   let morphFrom = clamp(options.progress, 0, 1, 0),
     morphTo = morphFrom,
-    morphStarted = 0;
+    morphStarted = 0,
+    resizeRaf = 0,
+    hostRect = { left: 0, top: 0, width: 0, height: 0 };
   const progressAt = (t) => {
     const portion = clamp((t - morphStarted) / 0.86, 0, 1, 1);
     return (
@@ -175,14 +177,17 @@ export function mountBackdrop(host, initial = {}) {
   };
   const stop = () => {
     cancelAnimationFrame(frame);
+    cancelAnimationFrame(resizeRaf);
     frame = 0;
+    resizeRaf = 0;
     last = 0;
   };
-  const cleanGPU = () => {
+  const cleanGPU = (loseCtx = false) => {
     if (gl) {
       shaders.splice(0).forEach((shader) => gl.deleteShader(shader));
       if (buffer) gl.deleteBuffer(buffer);
       if (program) gl.deleteProgram(program);
+      if (loseCtx) gl.getExtension?.("WEBGL_lose_context")?.loseContext?.();
     }
     buffer = program = undefined;
     gl = undefined;
@@ -216,12 +221,22 @@ export function mountBackdrop(host, initial = {}) {
       hasRendered = true;
     }
   }
+  const refreshRect = () => {
+    if (disposed || !host.isConnected) return;
+    const box = host.getBoundingClientRect();
+    hostRect = {
+      left: box.left,
+      top: box.top,
+      width: box.width,
+      height: box.height,
+    };
+  };
   const move = (event) => {
     if (!active || options.paused || event.pointerType === "touch") return;
-    const box = host.getBoundingClientRect();
-    if (box.width <= 0 || box.height <= 0) return;
-    pointer.x = clamp((event.clientX - box.left) / box.width, 0, 1, 0.5);
-    pointer.y = clamp((event.clientY - box.top) / box.height, 0, 1, 0.5);
+    if (hostRect.width <= 0 || hostRect.height <= 0) refreshRect();
+    if (hostRect.width <= 0 || hostRect.height <= 0) return;
+    pointer.x = clamp((event.clientX - hostRect.left) / hostRect.width, 0, 1, 0.5);
+    pointer.y = clamp((event.clientY - hostRect.top) / hostRect.height, 0, 1, 0.5);
   };
   const lost = (event) => {
     event.preventDefault();
@@ -240,14 +255,25 @@ export function mountBackdrop(host, initial = {}) {
     canvas = undefined;
   }
   function resize() {
-    if (!canvas) return;
+    resizeRaf = 0;
+    if (disposed || !canvas) return;
     const box = host.getBoundingClientRect(),
       dpr = Math.min(window.devicePixelRatio || 1, 2);
+    hostRect = {
+      left: box.left,
+      top: box.top,
+      width: box.width,
+      height: box.height,
+    };
     canvas.width = Math.max(1, Math.round(box.width * dpr));
     canvas.height = Math.max(1, Math.round(box.height * dpr));
     gl?.viewport(0, 0, canvas.width, canvas.height);
     sync(true);
   }
+  const scheduleResize = () => {
+    if (disposed || resizeRaf) return;
+    resizeRaf = requestAnimationFrame(resize);
+  };
   function init() {
     stop();
     cleanGPU();
@@ -436,8 +462,9 @@ export function mountBackdrop(host, initial = {}) {
       state("fallback");
     }
   }
-  size = new ResizeObserver(resize);
+  size = new ResizeObserver(scheduleResize);
   size.observe(host);
+  pointerRoot.addEventListener("pointerenter", refreshRect, { passive: true });
   pointerRoot.addEventListener("pointermove", move, { passive: true });
   init();
   stopActivity = observeActivity(host, (value) => {
@@ -476,8 +503,9 @@ export function mountBackdrop(host, initial = {}) {
       stop();
       stopActivity();
       size.disconnect();
+      pointerRoot.removeEventListener("pointerenter", refreshRect);
       pointerRoot.removeEventListener("pointermove", move);
-      cleanGPU();
+      cleanGPU(true);
       removeCanvas();
       state("disposed");
     },
@@ -560,7 +588,10 @@ export function mountCharacters(host, initial = {}) {
   };
 }
 export function trackIndicator(host) {
+  let rafId = 0;
   const update = () => {
+    rafId = 0;
+    if (!host.isConnected) return;
     const selected = host.querySelector('[aria-current="page"]');
     if (!selected) return;
     const r = selected.getBoundingClientRect(),
@@ -576,10 +607,13 @@ export function trackIndicator(host) {
     host.style.setProperty("--indicator-width", `${r.width}px`);
     host.style.setProperty("--indicator-height", `${r.height}px`);
   };
-  const resize = new ResizeObserver(update),
+  const schedule = () => {
+    if (!rafId) rafId = requestAnimationFrame(update);
+  };
+  const resize = new ResizeObserver(schedule),
     mutation = new MutationObserver(() => {
       host.querySelectorAll("button").forEach((el) => resize.observe(el));
-      update();
+      schedule();
     });
   resize.observe(host);
   host.querySelectorAll("button").forEach((el) => resize.observe(el));
@@ -591,6 +625,8 @@ export function trackIndicator(host) {
   });
   update();
   return () => {
+    cancelAnimationFrame(rafId);
+    rafId = 0;
     resize.disconnect();
     mutation.disconnect();
   };
@@ -622,13 +658,18 @@ export function trackDualSpringIndicator(host, options = {}) {
   let initialized = false;
   let movingRight = true;
   let rafId = 0;
+  let measureRaf = 0;
   let lastStamp = 0;
   let frames = 0;
 
-  const paint = (x, w, visible) => {
+  const paint = (x, w, y, h, visible) => {
     const safeW = Math.max(0, w);
     host.style.setProperty("--ui-tab-indicator-x", `${x.toFixed(2)}px`);
     host.style.setProperty("--ui-tab-indicator-w", `${safeW.toFixed(2)}px`);
+    if (y !== undefined && h !== undefined) {
+      host.style.setProperty("--ui-tab-indicator-y", `${y.toFixed(2)}px`);
+      host.style.setProperty("--ui-tab-indicator-h", `${Math.max(0, h).toFixed(2)}px`);
+    }
     host.style.setProperty(
       "--ui-tab-indicator-scale",
       (safeW / 100).toFixed(4),
@@ -637,6 +678,9 @@ export function trackDualSpringIndicator(host, options = {}) {
     if (visible) host.dataset.indicatorReady = "true";
     else delete host.dataset.indicatorReady;
   };
+
+  let targetTop = 0;
+  let targetHeight = 0;
 
   const snap = (l, r, visible = true) => {
     cancelAnimationFrame(rafId);
@@ -647,7 +691,7 @@ export function trackDualSpringIndicator(host, options = {}) {
     right = targetRight = r;
     vLeft = 0;
     vRight = 0;
-    paint(left, right - left, visible);
+    paint(left, right - left, targetTop, targetHeight, visible);
   };
 
   const tick = (stamp) => {
@@ -682,7 +726,7 @@ export function trackDualSpringIndicator(host, options = {}) {
       snap(targetLeft, targetRight, true);
       return;
     }
-    paint(Math.min(left, right), Math.abs(right - left), true);
+    paint(Math.min(left, right), Math.abs(right - left), targetTop, targetHeight, true);
     rafId = requestAnimationFrame(tick);
   };
 
@@ -698,6 +742,12 @@ export function trackDualSpringIndicator(host, options = {}) {
       selected.offsetParent === host
         ? selected.offsetLeft
         : rect.left - box.left + host.scrollLeft;
+    const nextTop =
+      selected.offsetParent === host && typeof selected.offsetTop === "number"
+        ? selected.offsetTop
+        : (rect.top ?? 0) - (box.top ?? 0) + (host.scrollTop || 0);
+    targetTop = nextTop;
+    targetHeight = rect.height ?? 0;
     const nextRight = nextLeft + rect.width;
     if (rect.width <= 0) {
       snap(nextLeft, nextRight, false);
@@ -714,18 +764,33 @@ export function trackDualSpringIndicator(host, options = {}) {
     ) {
       return;
     }
-    movingRight = nextLeft + nextRight >= targetLeft + targetRight;
+    movingRight = nextLeft + nextRight >= left + right;
     targetLeft = nextLeft;
     targetRight = nextRight;
+    frames = 0;
     if (!rafId) {
       lastStamp = 0;
-      frames = 0;
       rafId = requestAnimationFrame(tick);
     }
   };
 
+  const scheduleMeasure = () => {
+    if (!measureRaf) {
+      measureRaf = requestAnimationFrame(() => {
+        measureRaf = 0;
+        measure();
+      });
+    }
+  };
+
   const onVisibility = () => {
-    if (document.hidden && rafId) snap(targetLeft, targetRight, true);
+    if (document.hidden) {
+      if (measureRaf) {
+        cancelAnimationFrame(measureRaf);
+        measureRaf = 0;
+      }
+      if (rafId) snap(targetLeft, targetRight, true);
+    }
   };
 
   const observeTargets = () => {
@@ -736,7 +801,7 @@ export function trackDualSpringIndicator(host, options = {}) {
     );
   };
 
-  const resize = new ResizeObserver(measure);
+  const resize = new ResizeObserver(scheduleMeasure);
   const mutation = new MutationObserver((records) => {
     if (
       !Array.isArray(records) ||
@@ -754,17 +819,19 @@ export function trackDualSpringIndicator(host, options = {}) {
     attributeFilter: ["data-state", "aria-selected", "aria-current"],
     childList: true,
   });
-  host.addEventListener("scroll", measure, { passive: true });
+  host.addEventListener("scroll", scheduleMeasure, { passive: true });
   reduce?.addEventListener?.("change", measure);
   document.addEventListener("visibilitychange", onVisibility);
   measure();
 
   return () => {
     cancelAnimationFrame(rafId);
+    cancelAnimationFrame(measureRaf);
     rafId = 0;
+    measureRaf = 0;
     resize.disconnect();
     mutation.disconnect();
-    host.removeEventListener("scroll", measure);
+    host.removeEventListener("scroll", scheduleMeasure);
     reduce?.removeEventListener?.("change", measure);
     document.removeEventListener("visibilitychange", onVisibility);
     delete host.dataset.indicatorReady;
@@ -976,30 +1043,78 @@ export function enableAutoHideScrollbars(options = {}) {
   };
 }
 
+let effectThemeSwitchToken = 0;
+let effectInThemeCallback = false;
+
+export function suppressThemeSwitchTransitions(targetRoot) {
+  if (typeof document === "undefined") return () => {};
+  const root = targetRoot ?? document.documentElement;
+  if (!root?.dataset) return () => {};
+  const token = ++effectThemeSwitchToken;
+  root.dataset.uiThemeSwitching = "true";
+  const clear = () => {
+    if (effectThemeSwitchToken === token && root?.dataset) {
+      delete root.dataset.uiThemeSwitching;
+    }
+  };
+  if (typeof requestAnimationFrame === "function") {
+    requestAnimationFrame(() => {
+      requestAnimationFrame(clear);
+    });
+  } else {
+    setTimeout(clear, 32);
+  }
+  return clear;
+}
+
 export function withThemeTransition(applyTheme) {
   if (typeof applyTheme !== "function") return;
-  if (typeof document === "undefined") {
+  if (typeof document === "undefined" || effectInThemeCallback) {
     applyTheme();
     return;
   }
   const root = document.documentElement;
-  const reduce = window.matchMedia?.("(prefers-reduced-motion: reduce)");
-  if (typeof document.startViewTransition === "function" && !reduce?.matches) {
-    document.startViewTransition(() => applyTheme());
-    return;
-  }
-  root.dataset.uiThemeSwitching = "true";
-  try {
-    applyTheme();
-    void root.offsetHeight;
-  } finally {
+  const token = ++effectThemeSwitchToken;
+  const clearSwitching = () => {
     if (typeof requestAnimationFrame === "function") {
       requestAnimationFrame(() => {
-        delete root.dataset.uiThemeSwitching;
+        requestAnimationFrame(() => {
+          if (effectThemeSwitchToken === token && root?.dataset) {
+            delete root.dataset.uiThemeSwitching;
+          }
+        });
       });
-    } else {
+    } else if (effectThemeSwitchToken === token && root?.dataset) {
       delete root.dataset.uiThemeSwitching;
     }
+  };
+  const runApply = () => {
+    effectInThemeCallback = true;
+    try {
+      applyTheme();
+    } finally {
+      effectInThemeCallback = false;
+    }
+  };
+  const reduce = window.matchMedia?.("(prefers-reduced-motion: reduce)");
+  if (root?.dataset) root.dataset.uiThemeSwitching = "true";
+  if (typeof document.startViewTransition === "function" && !reduce?.matches) {
+    try {
+      const transition = document.startViewTransition(runApply);
+      transition?.ready?.catch?.(() => {});
+      Promise.resolve(transition?.finished)
+        .catch(() => {})
+        .finally(clearSwitching);
+      return;
+    } catch {
+      // Fall through to synchronous fallback if ViewTransition cannot start
+    }
+  }
+  try {
+    runApply();
+    if (root) void root.offsetHeight;
+  } finally {
+    clearSwitching();
   }
 }
 
@@ -1232,13 +1347,21 @@ export function attachLiquidPress(host, options = {}) {
     if (!rafId) rafId = requestAnimationFrame(tick);
   };
 
+  const detachPressGuards = () => {
+    window.removeEventListener("blur", release);
+    if (typeof document !== "undefined") {
+      document.removeEventListener("visibilitychange", onDocHide);
+    }
+  };
+
   const release = () => {
+    detachPressGuards();
     activePointerId = null;
     delete host.dataset.pressed;
     scaleSpring.setTarget(1);
     xSpring.setTarget(0);
     ySpring.setTarget(0);
-    if (reduceMotion()) {
+    if (reduceMotion() || (typeof document !== "undefined" && document.hidden)) {
       scaleSpring.snap(1);
       xSpring.snap(0);
       ySpring.snap(0);
@@ -1248,6 +1371,10 @@ export function attachLiquidPress(host, options = {}) {
     schedule();
   };
 
+  function onDocHide() {
+    if (typeof document !== "undefined" && document.hidden) release();
+  }
+
   const onPointerDown = (e) => {
     if (e.button > 0 && e.pointerType !== "touch") return;
     activePointerId = e.pointerId;
@@ -1255,6 +1382,10 @@ export function attachLiquidPress(host, options = {}) {
     originX = e.clientX;
     originY = e.clientY;
     host.dataset.pressed = "true";
+    window.addEventListener("blur", release);
+    if (typeof document !== "undefined") {
+      document.addEventListener("visibilitychange", onDocHide);
+    }
     if (reduceMotion()) return;
     scaleSpring.setTarget(isTouch ? touchScale : pointerScale);
     schedule();
@@ -1279,6 +1410,7 @@ export function attachLiquidPress(host, options = {}) {
   host.addEventListener("pointerleave", release, { passive: true });
 
   return () => {
+    detachPressGuards();
     cancelAnimationFrame(rafId);
     rafId = 0;
     host.removeEventListener("pointerdown", onPointerDown);

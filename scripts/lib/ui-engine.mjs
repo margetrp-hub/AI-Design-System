@@ -23,6 +23,206 @@ export const VALID_DESIGNS = [
 ];
 export const VALID_SYNC_MODES = ["tgz", "css", "workspace"];
 
+export const CURATED_MAIN_THEMES = Object.freeze([
+  Object.freeze({
+    pack: "paper",
+    design: "astryx",
+    palette: "vermilion",
+    mode: "light",
+    label: "素构 · 温润纸墨",
+    summary: "宣纸微纹、衬线展示大标题与温润低眩阅读/配置工作台",
+  }),
+  Object.freeze({
+    pack: "liquid",
+    design: "ios",
+    palette: "ios",
+    mode: "light",
+    label: "液态 · 玻璃",
+    summary: "原生流体折射镜片、悬浮胶囊与通透现代应用界面",
+  }),
+  Object.freeze({
+    pack: "frost-gold",
+    design: "glass",
+    palette: "black-gold",
+    mode: "dark",
+    label: "霜降 · 黑金",
+    summary: "深邃曜石霜透玻璃配香槟金棱线，适合旗舰暗色看板与高阶展陈",
+  }),
+  Object.freeze({
+    pack: "ink",
+    design: "geist",
+    palette: "neutral-black",
+    mode: "light",
+    label: "墨界 · 极简工程",
+    summary: "纯白工程网格、1px 发丝硬边框与高对比开发者控制台",
+  }),
+]);
+
+export const TIER1_CORE_COMPONENTS = Object.freeze([
+  "UiTheme",
+  "UiAppearancePicker",
+  "UiLocaleSwitcher",
+  "UiPageHeader",
+  "UiPanel",
+  "UiButton",
+  "UiInput",
+  "UiTextarea",
+  "UiSelect",
+  "UiCheckbox",
+  "UiSwitch",
+  "UiRadioGroup",
+  "UiNumberInput",
+  "UiField",
+  "UiDialog",
+  "UiDrawer",
+  "UiPopover",
+  "UiDropdownMenu",
+  "UiPopconfirm",
+  "UiTooltip",
+  "UiTabs",
+  "UiBreadcrumbs",
+  "UiPagination",
+  "UiCommand",
+  "UiDataTable",
+  "UiBadge",
+  "UiAlert",
+  "UiToastProvider",
+  "UiEmptyState",
+  "UiSkeleton",
+]);
+
+export const TIER2_WORKBENCH_COMPONENTS = Object.freeze([
+  "UiAgentShell",
+  "UiAgentPlanBar",
+  "UiChatMessage",
+  "UiThinkingBlock",
+  "UiApprovalCard",
+  "UiTaskLog",
+  "UiAiComposer",
+  "UiCitationList",
+  "UiToolActivity",
+  "UiCodeBlock",
+  "UiPresenceOrb",
+  "UiFilterBar",
+  "UiStatCard",
+  "UiDateRangePicker",
+  "UiSettingsSection",
+  "UiMetadataList",
+  "UiTaskLifecycleBadge",
+  "UiSearchCommandBar",
+  "UiBulkActionBar",
+  "UiSplitInspector",
+]);
+
+const TIER1_CORE_SET = new Set(TIER1_CORE_COMPONENTS);
+const TIER2_WORKBENCH_SET = new Set(TIER2_WORKBENCH_COMPONENTS);
+const TIER_RANK = { tier1: 1, tier2: 2, tier3: 3 };
+
+export const EXTERNAL_MOTION_ALIASES = Object.freeze({
+  UiTabs: ["animate-ui", "animateui", "motion-primitives", "sliding-tabs", "sliding-highlight", "animated-tabs", "滑动高亮", "弹性页签", "共享高亮背景"],
+  UiRadioGroup: ["animate-ui", "animateui", "sliding-segment", "animated-segmented", "分段滑块"],
+  UiBottomNav: ["animate-ui", "motion-primitives", "sliding-nav", "floating-dock-nav", "底部滑动导航"],
+  UiCopyButton: ["animate-ui", "animateui", "copy-button", "check-morph", "icon-morph", "复制打勾", "状态图标微动效"],
+  UiActionFeedbackButton: ["animate-ui", "cult-ui", "aceternity", "stateful-button", "morph-button", "提交变形按钮", "状态微反馈按钮"],
+  UiBookmarkToggle: ["animate-ui", "icon-burst", "heart-burst", "点赞微交互", "星标脉冲"],
+  UiNotificationBell: ["animate-ui", "bell-shake", "提醒铃铛摆动"],
+  UiAppearancePicker: ["animate-ui", "theme-toggler", "sun-moon-morph", "明暗切换动效"],
+  UiAccordion: ["animate-ui", "motion-primitives", "animated-accordion", "disclosure", "平滑折叠面板"],
+  UiTextScramble: ["reactbits", "react-bits", "motion-primitives", "decrypted-text", "scramble-text", "hyper-text", "文字解码", "乱码揭示"],
+  UiTextReveal: ["reactbits", "react-bits", "motion-primitives", "aceternity", "split-text", "blur-text", "shiny-text", "text-shimmer", "text-generate-effect", "文本揭示", "逐字显现", "流光文字"],
+  UiTaglineReveal: ["reactbits", "react-bits", "motion-primitives", "scroll-reveal-text", "text-gradient-scroll", "split-text", "blur-text", "shiny-text", "decrypted-text", "滚动逐词点亮", "聚光标语", "文本揭示"],
+  UiWordSwitch: ["reactbits", "react-bits", "motion-primitives", "aceternity", "flip-words", "rotating-text", "text-loop", "切词轮换", "翻转文字"],
+  UiNumberTicker: ["reactbits", "react-bits", "motion-primitives", "count-up", "animated-number", "数字滚动", "数值跳动"],
+  UiSlotCounter: ["motion-primitives", "cult-ui", "reactbits", "react-bits", "sliding-number", "count-up", "animated-number", "odometer", "滚轮跳字", "老虎机数字"],
+  UiSpotlight: ["reactbits", "react-bits", "aceternity", "motion-primitives", "spotlight-card", "card-spotlight", "cursor-glow", "指针光斑", "卡片追光"],
+  UiMotionSurface: ["reactbits", "react-bits", "aceternity", "motion-primitives", "tilted-card", "3d-card", "glare-card", "in-view", "3d倾斜卡片", "视差悬浮表面"],
+  UiMagneticField: ["reactbits", "react-bits", "motion-primitives", "aceternity", "libraries.dev", "libraries-dev", "magnetic", "magnet-tracking", "magnetic-ui", "tilted-card", "spotlight-card", "指针磁吸追踪", "磁吸容器"],
+  UiRippleSurface: ["animate-ui", "reactbits", "click-spark", "ripple-effect", "点击涟漪"],
+  UiBackdrop: ["reactbits", "react-bits", "aceternity", "libraries.dev", "libraries-dev", "aurora-background", "background-beams", "distortion-waves", "silk-shader", "fluid-shader", "极光背景", "光束背景", "扭曲波浪", "流体背景"],
+  UiDitherCanvas: ["reactbits", "react-bits", "libraries.dev", "libraries-dev", "dither-shader", "bayer-dither", "image-generation-loader", "噪点抖动", "半色调着色器"],
+  UiProgressiveBlur: ["motion-primitives", "cult-ui", "progressive-blur", "gradual-blur", "渐进景深模糊"],
+  UiMorphPopover: ["motion-primitives", "cult-ui", "libraries.dev", "libraries-dev", "morphing-popover", "morphing-dialog", "gooey-popover", "弹簧变形浮层", "胶囊变形弹窗"],
+  UiDynamicIsland: ["cult-ui", "motion-primitives", "libraries.dev", "libraries-dev", "dynamic-island", "gooey-island", "灵动岛", "多态胶囊展开"],
+  UiFoldedNote: ["cult-ui", "folded-note", "折角便签"],
+  UiExpandableSearch: ["motion-primitives", "cult-ui", "animated-toolbar", "expandable-search", "伸缩搜索栏"],
+  UiBentoGrid: ["aceternity", "cult-ui", "bento-grid", "便当盒网格"],
+  UiFocusCards: ["aceternity", "focus-cards", "景深聚焦卡片", "聚焦虚化"],
+  UiGlowBorder: ["aceternity", "libraries.dev", "libraries-dev", "reactbits", "border-beam", "animated-borders", "moving-border", "shine-border", "star-border", "流光描边", "动画边框"],
+  UiOpticalCommandBar: ["libraries.dev", "libraries-dev", "aceternity", "border-beam", "tracing-beam", "光学扫光命令栏"],
+  UiLiquidGlassDock: ["aceternity", "cult-ui", "reactbits", "floating-dock", "macbook-dock", "dock-magnification", "悬浮Dock", "液态程序坞"],
+  UiCommandDock: ["motion-primitives", "animate-ui", "animated-dock", "浮动导航底座"],
+  UiLiquidMorphButton: ["libraries.dev", "libraries-dev", "cult-ui", "liquid-metal", "gooey-button", "液态金属按钮", "液态变形胶囊"],
+  UiLiquidActionButton: ["libraries.dev", "libraries-dev", "reactbits", "liquid-metal", "shiny-button", "液态追光按钮"],
+  UiSurface: ["libraries.dev", "libraries-dev", "cult-ui", "liquid-glass", "liquid-metal", "液态折射表面"],
+  UiPresenceOrb: ["libraries.dev", "libraries-dev", "thinking-orbs", "thinking-indicator", "voice-ring", "bot-avatars", "AI思考指示器", "语音光环", "在场光球"],
+  UiThinkingBlock: ["libraries.dev", "libraries-dev", "motion-primitives", "thinking-orbs", "thinking-indicator", "shimmer-thinking", "AI思考链", "推理状态块"],
+  UiVoiceWaveBar: ["libraries.dev", "libraries-dev", "voice-visualizer", "voice-ring", "audio-waves", "语音声波可视化"],
+  UiWaveLoader: ["libraries.dev", "libraries-dev", "distortion-waves", "wave-loader", "波形加载器"],
+  UiMarquee: ["aceternity", "reactbits", "infinite-moving-cards", "无限跑马灯"],
+  UiElasticSlider: ["cult-ui", "reactbits", "elastic-slider", "越界弹性滑块"],
+  UiDualCompare: ["aceternity", "cult-ui", "compare-slider", "前后对比滑块"],
+});
+
+export const EXTERNAL_MOTION_GUIDANCE = Object.freeze({
+  rule: "禁止因动效需求额外安装 framer-motion/motion、gsap、three、border-beam、thinking-orbs 或搬运 Commons Clause / Pro 商业模板源码；直接通过 design_find / ui find 检索映射至本库既有 Vue/React 原生组件，并严守「后台高频区 <=200ms 轻量微反馈 vs 官网/封面区单焦点展示动效」边界。",
+  sources: Object.freeze([
+    { source: "Animate UI (animate-ui.com)", mapsTo: ["UiTabs", "UiCopyButton", "UiActionFeedbackButton", "UiBookmarkToggle", "UiNotificationBell", "UiAppearancePicker", "UiAccordion"] },
+    { source: "React Bits (reactbits.dev)", mapsTo: ["UiTextScramble", "UiTextReveal", "UiTaglineReveal", "UiWordSwitch", "UiNumberTicker", "UiSpotlight", "UiMotionSurface", "UiBackdrop", "UiDitherCanvas"] },
+    { source: "Motion Primitives (motion-primitives.com)", mapsTo: ["UiMorphPopover", "UiProgressiveBlur", "UiExpandableSearch", "UiMotionSurface", "UiTransition"] },
+    { source: "Cult UI (cult-ui.com)", mapsTo: ["UiDynamicIsland", "UiLiquidGlassDock", "UiElasticSlider", "UiSlideToConfirm", "UiDualCompare"] },
+    { source: "Aceternity UI (ui.aceternity.com)", mapsTo: ["UiBentoGrid", "UiFocusCards", "UiGlowBorder", "UiSpotlight", "UiBackdrop", "UiMarquee"] },
+    { source: "Libraries.dev (libraries.dev)", mapsTo: ["UiGlowBorder", "UiPresenceOrb", "UiThinkingBlock", "UiVoiceWaveBar", "UiLiquidMorphButton", "UiMagneticField", "UiSurface", "UiDitherCanvas"] },
+  ]),
+});
+
+export function classifyComponentTier(name, layer) {
+  if (TIER1_CORE_SET.has(name)) return "tier1";
+  if (TIER2_WORKBENCH_SET.has(name) || layer === "ai") return "tier2";
+  return "tier3";
+}
+
+function buildPriorityHierarchy(manifest, framework = undefined) {
+  const scoped = manifest.items.filter(
+    (x) => x.kind === "component" && (!framework || x.framework === framework),
+  );
+  const counts = { tier1: 0, tier2: 0, tier3: 0 };
+  for (const item of scoped) {
+    counts[classifyComponentTier(item.name, item.layer)] += 1;
+  }
+  return {
+    curatedMainThemes: CURATED_MAIN_THEMES,
+    extendedThemeCount: VALID_DESIGNS.length,
+    selectionRule:
+      "默认优先从第一层（4 套精选主风格 paper/liquid/frost-gold/ink + Core 30 日常主力组件）选型；涉及 AI 对话、思考链、审批卡、任务日志或指标筛选条时组合第二层；第三层（行业积木与光学/着色器实验室）仅在用户明确要求对应窄域业务或品牌特效封面时按需检索，禁止往常规后台乱塞旋钮/拉绳/重度 WebGL 着色器。",
+    tiers: [
+      {
+        tier: "tier1",
+        title: "默认第一层（4 套精选主风格 + Core 30 日常主力组件）",
+        whenToUse: "常规业务系统、管理后台、设置页与通用交互的默认首选，覆盖 90% 高频场景",
+        themes: CURATED_MAIN_THEMES.map((t) => t.pack),
+        components: TIER1_CORE_COMPONENTS,
+        count: counts.tier1,
+      },
+      {
+        tier: "tier2",
+        title: "第二层（AI 与业务工作台套件）",
+        whenToUse: "涉及流式对话、思考链、人工审批卡、任务日志或中后台指标筛选条时叠加选用",
+        highlights: TIER2_WORKBENCH_COMPONENTS,
+        count: counts.tier2,
+      },
+      {
+        tier: "tier3",
+        title: "第三层（行业积木与光学/着色器实验室）",
+        whenToUse: "仅在用户明确要求对应垂直窄域业务或品牌视觉特效封面时按需检索",
+        guardrail:
+          "严禁 AI 往常规中后台、设置页或表单页面乱塞旋钮（UiRotaryDial）、拉绳开关（UiPullCordSwitch）或重度 WebGL 着色器（UiDitherCanvas / UiLiquidGlassDock）",
+        restrictedExamples: ["UiRotaryDial", "UiPullCordSwitch", "UiDitherCanvas", "UiLiquidGlassDock"],
+        count: counts.tier3,
+      },
+    ],
+  };
+}
+
 export function okResult(payload, rawText = undefined, exitCode = 0) {
   return rawText !== undefined
     ? { exitCode, payload, rawText }
@@ -583,6 +783,7 @@ export function runDoctor() {
     packages: manifest.packages,
     platforms: manifest.platforms,
     optionalPacks: manifest.optionalPacks,
+    priorityHierarchy: buildPriorityHierarchy(manifest),
     bundleBudgets: {
       status: "ok",
       items: budgetItems,
@@ -861,19 +1062,36 @@ export function runList({ framework, layer } = {}) {
   const items = manifest.items.filter(
     (x) => x.framework === framework && (!layer || x.layer === layer),
   );
+  const mappedItems = items
+    .filter((x) => x.kind === "component")
+    .map(({ id, name, layer: itemLayer, importPath, purpose }) => ({
+      id,
+      name,
+      layer: itemLayer,
+      tier: classifyComponentTier(name, itemLayer),
+      importPath,
+      purpose,
+    }))
+    .sort((a, b) => (TIER_RANK[a.tier] ?? 9) - (TIER_RANK[b.tier] ?? 9));
+  const tierCounts = { tier1: 0, tier2: 0, tier3: 0 };
+  for (const entry of mappedItems) {
+    tierCounts[entry.tier] += 1;
+  }
   return okResult({
     state: "matched",
     framework,
     ...(layer ? { layer } : {}),
-    items: items
-      .filter((x) => x.kind === "component")
-      .map(({ id, name, layer: itemLayer, importPath, purpose }) => ({
-        id,
-        name,
-        layer: itemLayer,
-        importPath,
-        purpose,
-      })),
+    recommendedSummary: {
+      curatedMainThemes: CURATED_MAIN_THEMES,
+      tierCounts,
+      tier1Mainline: mappedItems.filter((x) => x.tier === "tier1").map((x) => x.name),
+      tier2Highlights: mappedItems
+        .filter((x) => x.tier === "tier2" && TIER2_WORKBENCH_SET.has(x.name))
+        .map((x) => x.name),
+      selectionRule:
+        "默认优先选用 tier1（Core 30 日常主力组件）配 4 套精选主风格（paper / liquid / frost-gold / ink）；涉及 AI 流式与中后台工作台时组合 tier2；tier3（窄域行业积木与旋钮/拉绳/重度 WebGL 着色器）仅在用户明确点名时按需检索，禁止塞入常规后台页面。",
+    },
+    items: mappedItems,
   });
 }
 
@@ -899,10 +1117,10 @@ export function runBrief({ framework, page = "landing", design } = {}) {
   };
   const resolvedDesign = design ?? defaultDesignByPage[page];
   const recommendedByPage = {
-    landing: ["UiTheme", "UiLocaleSwitcher", "UiBackdrop", "UiCtaBand", "UiSiteFooter", "UiButton", "UiBadge", "UiMotionSurface"],
-    admin: ["UiTheme", "UiStatCard", "UiFilterBar", "UiDateRangePicker", "UiDataTable", "UiPagination", "UiTabs", "UiDialog", "UiDrawer", "UiPopconfirm", "UiAlert", "UiBadge", "UiMetadataList", "UiTaskLifecycleBadge"],
-    settings: ["UiTheme", "UiLocaleSwitcher", "UiSettingsSection", "UiInput", "UiSelect", "UiSwitch", "UiRadioGroup", "UiNumberInput", "UiButton", "UiAlert", "UiTaskLifecycleBadge"],
-    ai: ["UiTheme", "UiPresenceOrb", "UiVoicePicker", "UiVoiceCallBar", "UiAgentShell", "UiAgentPlanBar", "UiChatMessage", "UiThinkingBlock", "UiCodeBlock", "UiSlashCommandMenu", "UiMessageFeedback", "UiApprovalCard", "UiCitationList", "UiAiComposer", "UiAiSuggestion", "UiToolActivity", "UiTaskLog"],
+    landing: ["UiTheme", "UiAppearancePicker", "UiLocaleSwitcher", "UiBackdrop", "UiCtaBand", "UiSiteFooter", "UiButton", "UiBadge", "UiMotionSurface"],
+    admin: ["UiTheme", "UiAppearancePicker", "UiPageHeader", "UiPanel", "UiButton", "UiStatCard", "UiFilterBar", "UiDateRangePicker", "UiDataTable", "UiPagination", "UiTabs", "UiDialog", "UiDrawer", "UiPopconfirm", "UiAlert", "UiBadge", "UiToastProvider", "UiMetadataList", "UiTaskLifecycleBadge"],
+    settings: ["UiTheme", "UiAppearancePicker", "UiLocaleSwitcher", "UiSettingsSection", "UiPanel", "UiInput", "UiSelect", "UiSwitch", "UiRadioGroup", "UiNumberInput", "UiButton", "UiAlert", "UiToastProvider", "UiTaskLifecycleBadge"],
+    ai: ["UiTheme", "UiAppearancePicker", "UiPresenceOrb", "UiVoicePicker", "UiVoiceCallBar", "UiAgentShell", "UiAgentPlanBar", "UiChatMessage", "UiThinkingBlock", "UiCodeBlock", "UiSlashCommandMenu", "UiMessageFeedback", "UiApprovalCard", "UiCitationList", "UiAiComposer", "UiAiSuggestion", "UiToolActivity", "UiTaskLog"],
     auth: ["UiTheme", "UiAuthLayout", "UiBackdrop", "UiAuthCharacters", "UiGlowBorder", "UiInput", "UiButton", "UiAlert"],
   };
   const components = recommendedByPage[page]
@@ -912,6 +1130,7 @@ export function runBrief({ framework, page = "landing", design } = {}) {
       id,
       name,
       layer: itemLayer,
+      tier: classifyComponentTier(name, itemLayer),
       importPath,
       purpose,
     }));
@@ -941,6 +1160,7 @@ export function runBrief({ framework, page = "landing", design } = {}) {
       "Unjustified dark-mode or warm-ivory calm-editorial serif autopilot",
       "Emoji as UI icons (use Lucide or clean vector primitives)",
       "Averaging conflicting references into a safe muddy middle or faking photos with CSS blobs",
+      "Stuffing Tier-3 specialty gadgets or heavy WebGL shaders (UiRotaryDial, UiPullCordSwitch, UiDitherCanvas, UiLiquidGlassDock) into routine admin, settings, or form pages",
     ],
   };
   const antiAiSlopChecklist = [
@@ -950,6 +1170,7 @@ export function runBrief({ framework, page = "landing", design } = {}) {
     "所有图标使用 Lucide/矢量图标并遵循 16/24/32/40px 容器档位，禁止用 emoji 代替图标",
     "标题应用 text-wrap: balance，正文限宽 65ch，所有交互焦点保留 :focus-visible",
     "空/加载/错误/恢复与 prefers-reduced-motion 均按真实服务状态实现",
+    "已遵守三级组件与主题优先级：默认优先 4 套主风格（paper/liquid/frost-gold/ink）+ Core 30 主力件，未往常规后台乱塞旋钮/拉绳/重度 WebGL 着色器",
   ];
   const decisionLedgerColumns = ["Decision", "Source", "Source rule / role", "Why"];
   const systemCraftGuidelinesByPage = {
@@ -1006,6 +1227,7 @@ export function runBrief({ framework, page = "landing", design } = {}) {
     "JS/MCP 适配：调用 `resolveViewportProfile(width)` 或 MCP `design_tokens(viewportWidth)` 获取当前视口的列数、密度与间距建议。",
   ];
   const systemCraftGuidelines = systemCraftGuidelinesByPage[page] ?? systemCraftGuidelinesByPage.landing;
+  const priorityHierarchy = buildPriorityHierarchy(manifest, framework);
   const briefLines = [
     `# DESIGN.md · ${page.toUpperCase()} 设计简报（${framework} · ${resolvedDesign} · v${pkgMeta.version}）`,
     "",
@@ -1016,11 +1238,15 @@ export function runBrief({ framework, page = "landing", design } = {}) {
     `- **Token Role Rules**：${referenceLock.roleRules.join("；")}`,
     `- **Reject（反均值化与反 AI 味）**：${referenceLock.reject.join("；")}`,
     "",
-    `## 2. 推荐复用组件（${framework} 真实导出 · 共 ${components.length} 项）`,
-    ...components.map((c) => `- \`${c.name}\` (\`${c.importPath}\`, layer: \`${c.layer}\`) — ${c.purpose}`),
+    `## 2. 推荐复用组件与三级选型优先级（${framework} 真实导出 · 共 ${components.length} 项）`,
+    `- **默认第一层（4 套精选主风格 + Core 30 日常主力组件）**：优先选用 \`paper\`（素构纸墨 / \`astryx\`）、\`liquid\`（液态玻璃 / \`ios\`）、\`frost-gold\`（霜降黑金 / \`glass\`）、\`ink\`（墨界极简 / \`geist\`），搭配 \`UiButton\` / \`UiInput\` / \`UiSelect\` / \`UiDialog\` / \`UiDrawer\` / \`UiTabs\` / \`UiDataTable\` / \`UiAppearancePicker\` / \`UiPanel\` / \`UiBadge\` / \`UiToastProvider\` 等高频基础件。`,
+    "- **第二层（AI 与业务工作台套件）**：对话（`UiChatMessage` / `UiAiComposer`）、思考链（`UiThinkingBlock`）、审批卡（`UiApprovalCard`）、任务日志（`UiTaskLog`）、指标筛选条（`UiFilterBar` / `UiStatCard`）按业务流叠加。",
+    "- **第三层（行业积木与光学/着色器实验室）**：仅在用户明确要求窄域业务或品牌特效封面时按需检索，严禁往常规后台乱塞旋钮（`UiRotaryDial`）、拉绳（`UiPullCordSwitch`）或重度 WebGL 着色器（`UiDitherCanvas` / `UiLiquidGlassDock`）。",
+    "- **6 大外部动效参考直用映射（零外装依赖）**：需要 `Animate UI`（滑动高亮/状态图标）、`React Bits`（文本解码/光斑/抖动）、`Motion Primitives`（变形浮层/渐进模糊）、`Cult UI`（灵动岛/弹性滑块）、`Aceternity UI`（聚焦卡片/流光边框）或 `Libraries.dev`（`border-beam`/`thinking-orbs`/`voice-visualizer`/`liquid-metal`/`magnet-tracking`）同类质感时，直接用 `ui find` / `design_find` 检索本库原生 `Ui*` 组件，严禁额外安装 `motion`/`gsap`/`three` 或搬运受限源码。",
+    ...components.map((c) => `- \`${c.name}\` (\`${c.importPath}\`, layer: \`${c.layer}\`, tier: \`${c.tier}\`) — ${c.purpose}`),
     "",
     "## 3. 样式接入层",
-    `- 推荐样式层：${[...styleLayers].map((l) => `\`@ai-design-system/styles/${l}.css\``).join(" → ")}（Tailwind v4 宿主使用 \`${pkgMeta.layeredStyles}\`）；**12 套主力视觉语言**（\`base\` / \`ios\` / \`material\` / \`glass\` / \`geist\` / \`astryx\` / \`carbon\` / \`atelier\` / \`brutal\` / \`nexus\` / \`bento\` / \`obsidian\`）均支持单语言按需引入 \`@ai-design-system/styles/languages/<name>.css\`，\`skins\` 为兼容别名层。`,
+    `- 推荐样式层：${[...styleLayers].map((l) => `\`@ai-design-system/styles/${l}.css\``).join(" → ")}（Tailwind v4 宿主使用 \`${pkgMeta.layeredStyles}\`）；默认精选 **4 套主风格包**（\`paper\` / \`liquid\` / \`frost-gold\` / \`ink\`），完整 **12 套主力视觉语言**（\`base\` / \`ios\` / \`material\` / \`glass\` / \`geist\` / \`astryx\` / \`carbon\` / \`atelier\` / \`brutal\` / \`nexus\` / \`bento\` / \`obsidian\`）均支持单语言按需引入 \`@ai-design-system/styles/languages/<name>.css\`，\`skins\` 为兼容别名层。`,
     "",
     "## 4. Decision Ledger（设计决策台账模板）",
     `| ${decisionLedgerColumns.join(" | ")} |`,
@@ -1051,6 +1277,8 @@ export function runBrief({ framework, page = "landing", design } = {}) {
       visualGrammar,
       adaptiveGuide,
       decisionLedgerColumns,
+      priorityHierarchy,
+      externalMotionGuidance: EXTERNAL_MOTION_GUIDANCE,
       styleLayers: [...styleLayers],
       components,
       prompt,
@@ -1093,6 +1321,7 @@ export function runShow({ framework, layer, query } = {}) {
   return okResult({
     state: "matched",
     package: manifest.packages[framework],
+    tier: classifyComponentTier(resolved.item.name, resolved.item.layer),
     item: resolved.item,
   });
 }
@@ -1103,6 +1332,7 @@ export function runPrompt({ framework, layer, query } = {}) {
   const resolved = resolveScopedItem(manifest, framework, layer, query, "prompt");
   if (resolved.error) return resolved.error;
   const { item } = resolved;
+  const itemTier = classifyComponentTier(item.name, item.layer);
 
   const pkgPrefix = framework === "vue" ? "@ai-design-system/ui" : "@ai-design-system/react";
   const styleImports = [
@@ -1118,6 +1348,7 @@ export function runPrompt({ framework, layer, query } = {}) {
     `# OHLao Craft UI 组件迁移配方：${item.name} (${item.id})`,
     `- 适用框架：${framework}（包：${item.package} v${item.version}）`,
     `- 用途：${item.purpose ?? item.name}`,
+    `- 优先级分层：\`${itemTier}\`（${itemTier === "tier1" ? "默认第一层 · Core 30 日常主力组件" : itemTier === "tier2" ? "第二层 · AI 与业务工作台套件" : "第三层 · 行业积木与光学/着色器实验室"}）`,
     `- 组件导入：\`import { ${item.name} } from '${importPath}'\``,
     `- 样式层导入：${styleImports.map((s) => `\`${s}\``).join("、")}`,
     "- 真实 API 摘要（严禁编造未导出属性）：",
@@ -1151,6 +1382,11 @@ export function runPrompt({ framework, layer, query } = {}) {
     "  3. 多语言长译文采用按钮自适应增宽、操作栏折行或 block 按钮增高，禁止缩小字号硬塞；完整接入 empty / pending / error / recovery 状态机并保持键盘导航与 prefers-reduced-motion 可用。",
     "  4. 遵守 Token 角色保护与反 AI 味检查：60/30/10 分布、单组件至多 2 色、CTA 强调色禁铺大背景、左侧彩条仅表达真实状态，标题保持 text-wrap: balance 与 :focus-visible。",
   );
+  if (itemTier === "tier3") {
+    lines.push(
+      "  5. 第三层选型克制纪律：该组件属于垂直行业积木或光学/着色器微件，仅在用户明确要求对应窄域业务或品牌视觉封面时使用，严禁混入常规中后台表单、设置页或数据表格页。",
+    );
+  }
   const prompt = lines.join("\n");
   return okResult(
     {
@@ -1160,6 +1396,7 @@ export function runPrompt({ framework, layer, query } = {}) {
       id: item.id,
       name: item.name,
       layer: item.layer ?? null,
+      tier: itemTier,
       importPath,
       styleImports,
       prompt,
@@ -1188,7 +1425,13 @@ export function runFind({ framework, layer, query } = {}) {
     (item) =>
       item.kind === "component" &&
       words.every((word) =>
-        [item.name, item.purpose, item.layer ?? "", ...item.keywords]
+        [
+          item.name,
+          item.purpose,
+          item.layer ?? "",
+          ...item.keywords,
+          ...(EXTERNAL_MOTION_ALIASES[item.name] ?? []),
+        ]
           .join(" ")
           .toLowerCase()
           .includes(word),
@@ -1202,14 +1445,20 @@ export function runFind({ framework, layer, query } = {}) {
       3,
     );
   }
+  const sortedMatches = [...matches].sort(
+    (a, b) =>
+      (TIER_RANK[classifyComponentTier(a.name, a.layer)] ?? 9) -
+      (TIER_RANK[classifyComponentTier(b.name, b.layer)] ?? 9),
+  );
   return okResult({
     state: "matched",
     framework,
     ...(layer ? { layer } : {}),
-    items: matches.map(({ id, name, layer: itemLayer, importPath, purpose, source, examples, limits }) => ({
+    items: sortedMatches.map(({ id, name, layer: itemLayer, importPath, purpose, source, examples, limits }) => ({
       id,
       name,
       layer: itemLayer,
+      tier: classifyComponentTier(name, itemLayer),
       importPath,
       purpose,
       source,

@@ -197,7 +197,7 @@ const columns = [
     <DemoCard
       v-if="tab === 'all' || tab === 'focus'"
       class="settings-demo-card"
-      title="v1.6.0 主次聚焦虚化卡片（移动端主卡置顶）"
+      title="主次聚焦虚化卡片（移动端主卡置顶）"
       names="UiFocusCards"
       :code="`<UiFocusCards :items=&quot;cards&quot; @select=&quot;onSelect&quot; />`"
     >

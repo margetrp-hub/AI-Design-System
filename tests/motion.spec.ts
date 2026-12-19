@@ -1,10 +1,16 @@
 import { test, expect } from "@playwright/test";
 test.beforeEach(async ({ page }) => {
   await page.goto("/");
-  await page.getByRole("button", { name: "动效与场景", exact: true }).click();
+  const navigation = page.getByRole("navigation", { name: "组件库导航" });
+  await navigation
+    .getByRole("button", { name: /^专项扩展与实验室/ })
+    .click();
+  await navigation
+    .getByRole("link", { name: /^光学与动效实验室/ })
+    .click();
   await page
-    .getByRole("navigation", { name: "组件库导航" })
-    .getByRole("link", { name: /动效与过渡/ })
+    .getByRole("navigation", { name: "光学与动效实验室子频道切换" })
+    .getByRole("link", { name: /^动效与过渡/ })
     .click();
 });
 test("transitions retain drafts, restore focus and reverse without inert leftovers", async ({

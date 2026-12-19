@@ -7,6 +7,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.24.0] - 2026-12-20
+
+### Added & Changed
+
+- **Workshop Information Architecture, Hero Showcase & Single Global Appearance Entry (`apps/catalog`, `tests/*.spec.ts`)**:
+  - Removed the redundant `#overview` `.theme-toolbar` (12-language horizontal bar + 16-color drawer), establishing top-bar `UiAppearancePicker` (`DEFAULT_BUNDLES` 4 primary styles + `show-more-bundles` + 3-stop `pickerFont` mapping) as the single global appearance entry while keeping deep 12-theme / 14-skeleton exploration in `#compose`.
+  - Consolidated the 20 scattered sidebar channels into a clean 3-tier, 9-entry hierarchy (*开始与定制*, *日常主力控件*, and collapsible *专项扩展与实验室* + footer *安装与接入*) with `.catalog-hub-bar` sub-channel pills, preserving 100% backward compatibility with all 20 `#hash` routes and `?demo=<ComponentName>` deep links.
+  - Rebuilt `#overview` with a hero showcase, live interactive 4-primary-theme specimen cards (`paper`, `liquid`, `frost-gold`, `ink`), and a searchable **Core 30 Everyday Primitives** directory; aligned all 46 Playwright E2E checks (`11` spec files).
+- **6-Benchmark First-Principles Motion Craft & GPU/Runtime Silkiness (`packages/tokens`, `packages/styles`, `packages/effects`, `packages/ui`, `packages/react`)**:
+  - Distilled physical micro-interaction mechanics from `Animate UI`, `React Bits`, `Motion Primitives`, `Cult UI`, `Aceternity UI`, and `Libraries.dev` into existing core/effects primitives (`0` new toy exports, 100% original MIT code respecting upstream Commons Clause boundaries): added 2D dual-spring sliding capsule indicator (`--ui-tab-indicator-x/y/w/h`) to `UiTabs` (`variant="segment"`), spring stroke-draw & pop feedback on `UiCopyButton` / SVG `UiAccordion` chevron / `UiAppearancePicker` mode & check icons, orthogonal CSS `translate: var(--ui-mag-x) var(--ui-mag-y) 0` on `UiMagneticField`, 1px `mask-composite: exclude` specular border ring + `pointerenter` cached `DOMRect` on `UiSpotlight`, and spring morph/reveal curves on `UiMorphPopover` / `UiDynamicIsland`.
+  - Calibrated 4-level light/dark surface contrast (`canvas -> surface -> raised -> overlay`), unified `.ui-button` / `.ui-input` / `.ui-select` heights across all 12 visual languages, refactored `UiAppearancePicker` CSS variables (`0` `!important` rules) with collapsible `showMoreBundles` (`zh-CN` / `en-US` / `ja-JP` / `ar-SA`), converted remaining `width`/`height` progress transitions to GPU `transform: scaleX()/scaleY()`, coalesced geometry & pointer handlers via `requestAnimationFrame`, added `WEBGL_lose_context` teardown, and optimized `buildLiquidLensMaps` with zero-GC `Uint32Array` fast paths (`9/9` bundle budgets `withinBudget: true`).
+- **3-Tier AI Toolchain, Multi-Client Native MCP & Unified Documentation (`scripts/`, `skills/ai-design-system`, `DESIGN.md`, `README*.md`, `docs/*`, `llms.txt`)**:
+  - Upgraded `scripts/lib/ui-engine.mjs`, `scripts/mcp-server.mjs`, and portable `skills/ai-design-system/**` with explicit **3-Tier Theme & Component Priority** (`CURATED_MAIN_THEMES` + `TIER1_CORE_COMPONENTS` 30 everyday primitives -> `TIER2_WORKBENCH_COMPONENTS` -> `TIER3` vertical & optical lab) plus `EXTERNAL_MOTION_ALIASES` / `EXTERNAL_MOTION_GUIDANCE` mapping external motion keywords directly onto native `Ui*` exports.
+  - Unified naming and scope boundaries (`OHLao Craft UI` / `@ai-design-system/*` vs `craft.ohlao.cfd` online skin workshop), documented the two-layer theme model (`4` curated primary styles + `12` `THEME_PACKS` ↔ `12` `languages/<design>.css` mapping table), 3-tier component guide, 12 workshop page templates (`design-cases.ts`), and 6-benchmark license/component mapping ledger across `DESIGN.md`, `README.md`, `README.en.md`, `docs/*.md`, and `llms.txt`.
+
 ## [1.23.0] - 2026-12-17
 
 ### Added & Changed

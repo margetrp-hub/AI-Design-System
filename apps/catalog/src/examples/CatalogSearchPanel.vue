@@ -333,7 +333,7 @@ function onSearchInputKeyDown(event: KeyboardEvent) {
     </template>
 
     <div class="catalog-search-shell">
-      <search aria-label="组件索引检索" class="catalog-search-controls">
+      <div role="search" aria-label="组件索引检索" class="catalog-search-controls">
         <div ref="searchFieldRef" class="catalog-search-input-wrap" style="min-width: 0">
           <UiInput
             v-model="query"
@@ -372,7 +372,7 @@ function onSearchInputKeyDown(event: KeyboardEvent) {
           label="业务域"
           :options="availableDomains"
         />
-      </search>
+      </div>
 
       <div class="catalog-search-bar-row">
         <UiTabs

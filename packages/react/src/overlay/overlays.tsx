@@ -96,7 +96,7 @@ export function UiTabs({
   const listRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
-    if (!elastic || variant !== "line" || !listRef.current) return;
+    if (!elastic || !listRef.current) return;
     return trackDualSpringIndicator(listRef.current);
   }, [elastic, variant, items]);
 
@@ -162,7 +162,7 @@ export function UiTabs({
             </button>
           );
         })}
-        {elastic && variant === "line" ? (
+        {elastic ? (
           <span className="ui-tabs-indicator" aria-hidden="true" />
         ) : null}
       </div>
@@ -474,16 +474,26 @@ export function UiTooltip({
   useEffect(() => {
     if (!open || typeof document === "undefined") return;
     updatePos();
+    let posRaf = 0;
+    const schedulePos = () => {
+      if (!posRaf) {
+        posRaf = requestAnimationFrame(() => {
+          posRaf = 0;
+          updatePos();
+        });
+      }
+    };
     const onKeyDown = (event: globalThis.KeyboardEvent) => {
       if (event.key === "Escape") hideTip();
     };
     document.addEventListener("keydown", onKeyDown);
-    window.addEventListener("resize", updatePos);
-    window.addEventListener("scroll", updatePos, true);
+    window.addEventListener("resize", schedulePos, { passive: true });
+    window.addEventListener("scroll", schedulePos, { capture: true, passive: true });
     return () => {
+      cancelAnimationFrame(posRaf);
       document.removeEventListener("keydown", onKeyDown);
-      window.removeEventListener("resize", updatePos);
-      window.removeEventListener("scroll", updatePos, true);
+      window.removeEventListener("resize", schedulePos);
+      window.removeEventListener("scroll", schedulePos, true);
     };
   }, [open, updatePos, hideTip]);
 
@@ -506,6 +516,7 @@ export function UiTooltip({
               <div
                 id={tipId}
                 role="tooltip"
+                data-side={side}
                 data-state="delayed-open"
                 className={classes("ui-tooltip", className)}
               >
@@ -590,15 +601,25 @@ export function UiPopover({
         setOpenState(false, false);
       }
     };
+    let posRaf = 0;
+    const schedulePos = () => {
+      if (!posRaf) {
+        posRaf = requestAnimationFrame(() => {
+          posRaf = 0;
+          updatePos();
+        });
+      }
+    };
     document.addEventListener("keydown", onKeyDown);
     document.addEventListener("pointerdown", onPointerDown);
-    window.addEventListener("resize", updatePos);
-    window.addEventListener("scroll", updatePos, true);
+    window.addEventListener("resize", schedulePos, { passive: true });
+    window.addEventListener("scroll", schedulePos, { capture: true, passive: true });
     return () => {
+      cancelAnimationFrame(posRaf);
       document.removeEventListener("keydown", onKeyDown);
       document.removeEventListener("pointerdown", onPointerDown);
-      window.removeEventListener("resize", updatePos);
-      window.removeEventListener("scroll", updatePos, true);
+      window.removeEventListener("resize", schedulePos);
+      window.removeEventListener("scroll", schedulePos, true);
       removeOverlay(overlayId);
     };
   }, [currentOpen, updatePos, setOpenState]);
@@ -622,6 +643,7 @@ export function UiPopover({
                 ref={contentRef}
                 role="dialog"
                 aria-labelledby={titleId}
+                data-side={side}
                 data-state="open"
                 className={classes("ui-popover", className)}
               >
@@ -733,16 +755,26 @@ export function UiPopconfirm({
         setOpenState(false, false);
       }
     };
+    let posRaf = 0;
+    const schedulePos = () => {
+      if (!posRaf) {
+        posRaf = requestAnimationFrame(() => {
+          posRaf = 0;
+          updatePos();
+        });
+      }
+    };
     document.addEventListener("keydown", onKeyDown);
     document.addEventListener("pointerdown", onPointerDown);
-    window.addEventListener("resize", updatePos);
-    window.addEventListener("scroll", updatePos, true);
+    window.addEventListener("resize", schedulePos, { passive: true });
+    window.addEventListener("scroll", schedulePos, { capture: true, passive: true });
     return () => {
       cancelAnimationFrame(timer);
+      cancelAnimationFrame(posRaf);
       document.removeEventListener("keydown", onKeyDown);
       document.removeEventListener("pointerdown", onPointerDown);
-      window.removeEventListener("resize", updatePos);
-      window.removeEventListener("scroll", updatePos, true);
+      window.removeEventListener("resize", schedulePos);
+      window.removeEventListener("scroll", schedulePos, true);
       removeOverlay(overlayId);
     };
   }, [currentOpen, updatePos, onCancel, setOpenState]);
@@ -768,6 +800,7 @@ export function UiPopconfirm({
                 aria-labelledby={titleId}
                 aria-describedby={description ? descId : undefined}
                 data-tone={tone}
+                data-side={side}
                 data-state="open"
                 className={classes("ui-popconfirm", className)}
               >

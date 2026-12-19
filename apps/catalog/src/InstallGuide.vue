@@ -12,30 +12,32 @@ const vueCount = catalogCounts.vue;
 const reactCount = catalogCounts.react;
 const framework = ref<"vue" | "react">("vue");
 const themePreset = ref<
-  | "liquid"
-  | "frost"
-  | "frost-gold"
-  | "tonal"
-  | "ink"
-  | "grid"
   | "paper"
+  | "liquid"
+  | "frost-gold"
+  | "ink"
+  | "frost"
+  | "tonal"
   | "atelier"
-  | "clarity"
+  | "wasteland"
   | "pop"
   | "nexus"
->("liquid");
+  | "bento"
+  | "obsidian"
+>("paper");
 const themePresetOptions = [
-  { id: "liquid", label: "液态 · 玻璃", tag: "liquid" },
-  { id: "frost", label: "霜降 · 冰川", tag: "frost" },
-  { id: "frost-gold", label: "霜降 · 黑金", tag: "frost-gold" },
-  { id: "tonal", label: "彩阶 · 质感层级", tag: "tonal" },
-  { id: "ink", label: "墨界 · 简约黑白", tag: "ink" },
-  { id: "grid", label: "格构 · 工业蓝图", tag: "grid" },
   { id: "paper", label: "素构 · 温润纸墨", tag: "paper" },
+  { id: "liquid", label: "液态 · 玻璃", tag: "liquid" },
+  { id: "frost-gold", label: "霜降 · 黑金", tag: "frost-gold" },
+  { id: "ink", label: "墨界 · 极简工程", tag: "ink" },
+  { id: "frost", label: "霜降 · 冰川", tag: "frost" },
+  { id: "tonal", label: "彩阶 · 质感层级", tag: "tonal" },
   { id: "atelier", label: "织光 · 柔光展陈", tag: "atelier" },
-  { id: "clarity", label: "静序 · 纯平工作台", tag: "clarity" },
+  { id: "wasteland", label: "废土 · 工业重工", tag: "wasteland" },
   { id: "pop", label: "波普 · 粗野扁平", tag: "pop" },
   { id: "nexus", label: "玄枢 · 商业中台", tag: "nexus" },
+  { id: "bento", label: "便当 · 柔影卡片", tag: "bento" },
+  { id: "obsidian", label: "曜石 · 极光终端", tag: "obsidian" },
 ] as const;
 const quickThemeCode = computed(() =>
   framework.value === "vue"

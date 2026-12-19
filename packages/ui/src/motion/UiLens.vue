@@ -9,6 +9,7 @@ const element=ref<HTMLElement>(),maps=ref<LiquidLensMaps|null>(null),enabled=ref
 const id='ui-lens-'+useId().replace(/[^a-zA-Z0-9_-]/g,'')
 const filterId=computed(()=>`${id}-${filterVer.value}`)
 let observer:ResizeObserver|undefined
+let reduceTransQuery:MediaQueryList|null=null
 let frame=0
 let dispFrame=0
 let lastW=0
@@ -18,8 +19,16 @@ let lastDark=false
 let lastDepth=-1
 let lastBend=-1
 let lastZoom=-1
+function isTransparencySuppressed(el:HTMLElement){
+ return Boolean(reduceTransQuery?.matches && !el.closest('[data-ui-force-glass="true"]'))
+}
 function measure(){
+ frame=0
  const el=element.value;if(!el)return
+ if(isTransparencySuppressed(el)){
+  if(maps.value){maps.value=null;lastW=0;lastH=0}
+  return
+ }
  const {width,height}=el.getBoundingClientRect();if(!width||!height)return
  const roundW=Math.round(width),roundH=Math.round(height),design=theme?.value.design??''
  const dark=theme?.value.mode==='dark'||Boolean(el.closest('[data-ui-mode="dark"]'))
@@ -31,6 +40,7 @@ function measure(){
  maps.value=buildLiquidLensMaps({width,height,radius,dark,depth,bend,zoom})
  filterVer.value++
 }
+const scheduleMeasure=()=>{cancelAnimationFrame(frame);frame=requestAnimationFrame(measure)}
 const hasMaps=computed(()=>enabled.value&&Boolean(maps.value))
 const scales=computed(()=>{
  const r=maps.value?.reach??0
@@ -44,11 +54,16 @@ const lensStyle=computed(()=>{
 onMounted(()=>{
  // Chromium implements SVG backdrop displacement. Other engines retain CSS glass.
  enabled.value=/Chrome|Chromium|Edg\//.test(navigator.userAgent)
- if(enabled.value){observer=new ResizeObserver(()=>{cancelAnimationFrame(frame);frame=requestAnimationFrame(measure)});if(element.value)observer.observe(element.value)}
+ reduceTransQuery=typeof window!=='undefined'&&typeof window.matchMedia==='function'?window.matchMedia('(prefers-reduced-transparency: reduce)'):null
+ if(enabled.value){
+  reduceTransQuery?.addEventListener?.('change',scheduleMeasure)
+  observer=new ResizeObserver(scheduleMeasure)
+  if(element.value)observer.observe(element.value)
+ }
 })
-watch(()=>[theme?.value.design,theme?.value.mode,props.depth,props.bend,props.zoom],()=>{if(enabled.value){cancelAnimationFrame(frame);frame=requestAnimationFrame(measure)}},{flush:'post'})
+watch(()=>[theme?.value.design,theme?.value.mode,props.depth,props.bend,props.zoom],()=>{if(enabled.value)scheduleMeasure()},{flush:'post'})
 watch(()=>props.dispersion,()=>{if(hasMaps.value){cancelAnimationFrame(dispFrame);dispFrame=requestAnimationFrame(()=>{filterVer.value++})}},{flush:'post'})
-onUnmounted(()=>{observer?.disconnect();cancelAnimationFrame(frame);cancelAnimationFrame(dispFrame)})
+onUnmounted(()=>{observer?.disconnect();reduceTransQuery?.removeEventListener?.('change',scheduleMeasure);cancelAnimationFrame(frame);cancelAnimationFrame(dispFrame)})
 </script>
 <template>
  <span ref="element" aria-hidden="true" class="ui-lens" :data-refraction="hasMaps" :data-rim="hasMaps ? 'true' : undefined" :style="lensStyle">

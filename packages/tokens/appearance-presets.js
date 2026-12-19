@@ -441,6 +441,10 @@ export const DEFAULT_BUNDLES = Object.freeze(
   CURATED_THEME_PACK_IDS.map((id) => packToBundle(THEME_PACKS[id])),
 );
 
+export const EXTENDED_BUNDLES = Object.freeze(
+  ALL_BUNDLES.filter((bundle) => !CURATED_THEME_PACK_IDS.includes(bundle.id)),
+);
+
 export const APPEARANCE_TAB_ORDER = Object.freeze([
   { id: "theme", label: "主题" },
   { id: "style", label: "风格" },
@@ -503,35 +507,81 @@ export function resolveAppearanceBundlePreview(bundle, previewMode) {
   };
 }
 
+let themeSwitchToken = 0;
+let inThemeCallback = false;
+
+export function suppressThemeSwitchTransitions(targetRoot) {
+  if (typeof document === "undefined") return () => {};
+  const root = targetRoot ?? document.documentElement;
+  if (!root?.dataset) return () => {};
+  const token = ++themeSwitchToken;
+  root.dataset.uiThemeSwitching = "true";
+  const clear = () => {
+    if (themeSwitchToken === token && root?.dataset) {
+      delete root.dataset.uiThemeSwitching;
+    }
+  };
+  if (typeof requestAnimationFrame === "function") {
+    requestAnimationFrame(() => {
+      requestAnimationFrame(clear);
+    });
+  } else {
+    setTimeout(clear, 32);
+  }
+  return clear;
+}
+
 export function withThemeTransition(applyTheme) {
   if (typeof applyTheme !== "function") return;
-  if (typeof document === "undefined") {
+  if (typeof document === "undefined" || inThemeCallback) {
     applyTheme();
     return;
   }
   const root = document.documentElement;
+  const token = ++themeSwitchToken;
+  const clearSwitching = () => {
+    if (typeof requestAnimationFrame === "function") {
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          if (themeSwitchToken === token && root?.dataset) {
+            delete root.dataset.uiThemeSwitching;
+          }
+        });
+      });
+    } else if (themeSwitchToken === token && root?.dataset) {
+      delete root.dataset.uiThemeSwitching;
+    }
+  };
+  const runApply = () => {
+    inThemeCallback = true;
+    try {
+      applyTheme();
+    } finally {
+      inThemeCallback = false;
+    }
+  };
   const reduce =
     typeof window !== "undefined" && typeof window.matchMedia === "function"
       ? window.matchMedia("(prefers-reduced-motion: reduce)")
       : null;
-  if (typeof document.startViewTransition === "function" && !reduce?.matches) {
-    const transition = document.startViewTransition(() => applyTheme());
-    transition?.ready?.catch?.(() => {});
-    transition?.finished?.catch?.(() => {});
-    return;
-  }
   if (root?.dataset) root.dataset.uiThemeSwitching = "true";
+  if (typeof document.startViewTransition === "function" && !reduce?.matches) {
+    try {
+      const transition = document.startViewTransition(runApply);
+      transition?.ready?.catch?.(() => {});
+      Promise.resolve(transition?.finished)
+        .catch(() => {})
+        .finally(clearSwitching);
+      return;
+    } catch {
+      // Fall through to synchronous fallback when ViewTransition cannot start
+    }
+  }
   try {
-    applyTheme();
+    runApply();
     if (root) void root.offsetHeight;
   } finally {
-    if (typeof requestAnimationFrame === "function") {
-      requestAnimationFrame(() => {
-        if (root?.dataset) delete root.dataset.uiThemeSwitching;
-      });
-    } else if (root?.dataset) {
-      delete root.dataset.uiThemeSwitching;
-    }
+    clearSwitching();
   }
 }
 

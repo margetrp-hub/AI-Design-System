@@ -35,6 +35,7 @@ import {
   coreDesignChoices,
   type DesignStyle,
   type Mode,
+  type ThemePackName,
 } from "@ai-design-system/ui";
 import {
   ArrowRight,
@@ -46,7 +47,7 @@ import {
   Sun,
   X,
 } from "@lucide/vue";
-import { groups } from "./library";
+import { curatedFlagshipThemes, groups } from "./library";
 import { resolveComponentRoute } from "./examples/component-routes";
 
 type CommandItem =
@@ -67,6 +68,7 @@ const props = defineProps<{
   activeView: string;
   mode: Mode;
   visualLanguage: DesignStyle;
+  activePack?: string;
   icons: Record<string, Component>;
 }>();
 
@@ -74,6 +76,7 @@ const emit = defineEmits<{
   navigate: [target: string | { view: string; component?: string }];
   toggleMode: [];
   selectDesign: [design: DesignStyle];
+  selectPack: [pack: ThemePackName];
   resetAppearance: [];
   copyCurrentUrl: [];
 }>();
@@ -119,18 +122,27 @@ const quickActions = computed<CommandItem[]>(() => {
       run: () => emit("resetAppearance"),
     },
   ];
+  const flagshipPacks: CommandItem[] = curatedFlagshipThemes.map((pack) => ({
+    key: `action:pack:${pack.id}`,
+    group: "actions",
+    title: `精选主风格 · ${pack.label}`,
+    subtitle: pack.craftNote,
+    badge: props.activePack === pack.id ? "当前" : "精选",
+    icon: Sparkles,
+    run: () => emit("selectPack", pack.id),
+  }));
   const designs: CommandItem[] = coreDesignChoices.map(([id, label]) => ({
     key: `action:design:${id}`,
     group: "actions",
-    title: `视觉语言 · ${label}`,
-    subtitle: `切换整站设计语言为 ${id}`,
-    badge: props.visualLanguage === id ? "当前" : "语言",
+    title: `扩展风格 · ${label}`,
+    subtitle: "切换整站视觉语言与材质预设",
+    badge: props.visualLanguage === id ? "当前" : "风格",
     icon: Sparkles,
     run: () => emit("selectDesign", id),
   }));
   const q = query.value.trim().toLocaleLowerCase();
-  if (!q) return [...base, ...designs.slice(0, 3)];
-  return [...base, ...designs].filter((item) =>
+  if (!q) return [...base, ...flagshipPacks];
+  return [...base, ...flagshipPacks, ...designs].filter((item) =>
     `${item.title} ${item.subtitle}`.toLocaleLowerCase().includes(q),
   );
 });

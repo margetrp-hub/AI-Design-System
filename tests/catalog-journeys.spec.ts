@@ -115,31 +115,34 @@ test("navigation retains orientation through collapse, history and short windows
   await page.goto("/#themes");
   const navigation = page.getByRole("navigation", { name: "组件库导航" });
   const visual = navigation.getByRole("button", {
-    name: "主题与样板",
-    exact: true,
+    name: /^开始与定制/,
   });
-  const colors = navigation.getByRole("link", {
-    name: "配色与语义色",
-    exact: true,
+  const themeHub = navigation.getByRole("link", {
+    name: /^主题与组合器/,
   });
   await expect(visual).toHaveAttribute("aria-expanded", "true");
-  await expect(colors).toHaveAttribute("aria-current", "page");
+  await expect(themeHub).toHaveAttribute("aria-current", "page");
+  await expect(
+    page
+      .getByRole("navigation", { name: "主题与组合器子频道切换" })
+      .getByRole("link", { name: /^外观与语义色板/ }),
+  ).toHaveAttribute("aria-current", "page");
   await visual.focus();
   await visual.press("Enter");
-  await expect(colors).toBeHidden();
+  await expect(themeHub).toBeHidden();
   const current = navigation.getByRole("button", {
-    name: "主题与样板 当前",
+    name: "开始与定制 当前",
     exact: true,
   });
   await expect(current).toBeFocused();
   await expect(current).toHaveAttribute("aria-expanded", "false");
-  await navigation.getByRole("button", { name: "基础与业务控件", exact: true }).click();
-  await navigation.getByRole("link", { name: "按钮与表单", exact: true }).click();
+  await navigation.getByRole("link", { name: /^按钮与表单/ }).click();
   await page.goBack();
-  await expect(colors).toBeVisible();
-  await expect(colors).toHaveAttribute("aria-current", "page");
-  for (const name of ["AI 与流式交互", "光学与动效实验室"])
-    await navigation.getByRole("button", { name, exact: true }).click();
+  await expect(themeHub).toBeVisible();
+  await expect(themeHub).toHaveAttribute("aria-current", "page");
+  await navigation
+    .getByRole("button", { name: /^专项扩展与实验室/ })
+    .click();
   const install = navigation.getByRole("link", {
     name: "安装与接入",
     exact: true,
@@ -197,10 +200,12 @@ test("long translated actions keep readable labels at the largest type setting",
   page,
 }) => {
   await page.goto("/#forms");
-  await page.getByRole("button", { name: /精细微调/ }).click();
+  await page.getByRole("button", { name: "快捷外观设置" }).click();
   await page
-    .getByRole("combobox", { name: "字号", exact: true })
-    .selectOption("1.2");
+    .getByRole("group", { name: "字体大小" })
+    .getByRole("button", { name: "特大", exact: true })
+    .click();
+  await page.keyboard.press("Escape");
   await page.getByRole("switch", { name: "窄容器预览" }).check();
   const action = page.getByRole("button", {
     name: "Alle Dateien herunterladen",

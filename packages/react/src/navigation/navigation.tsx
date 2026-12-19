@@ -112,16 +112,26 @@ export function UiDropdownMenu({
         closeMenu(false);
       }
     };
+    let posRaf = 0;
+    const schedulePos = () => {
+      if (!posRaf) {
+        posRaf = requestAnimationFrame(() => {
+          posRaf = 0;
+          updatePos();
+        });
+      }
+    };
     document.addEventListener("keydown", onKeyDown);
     document.addEventListener("pointerdown", onPointerDown);
-    window.addEventListener("resize", updatePos);
-    window.addEventListener("scroll", updatePos, true);
+    window.addEventListener("resize", schedulePos, { passive: true });
+    window.addEventListener("scroll", schedulePos, { capture: true, passive: true });
     return () => {
       cancelAnimationFrame(raf);
+      cancelAnimationFrame(posRaf);
       document.removeEventListener("keydown", onKeyDown);
       document.removeEventListener("pointerdown", onPointerDown);
-      window.removeEventListener("resize", updatePos);
-      window.removeEventListener("scroll", updatePos, true);
+      window.removeEventListener("resize", schedulePos);
+      window.removeEventListener("scroll", schedulePos, true);
     };
   }, [open, items, highlightedIndex, onSelect, updatePos, closeMenu]);
 
@@ -155,6 +165,7 @@ export function UiDropdownMenu({
                 aria-activedescendant={
                   highlightedIndex >= 0 ? `${baseId}-item-${highlightedIndex}` : undefined
                 }
+                data-side="bottom"
                 data-state="open"
                 className={classes("ui-menu", className)}
               >
@@ -276,13 +287,23 @@ export function UiCombobox({
         setQuery("");
       }
     };
+    let posRaf = 0;
+    const schedulePos = () => {
+      if (!posRaf) {
+        posRaf = requestAnimationFrame(() => {
+          posRaf = 0;
+          updatePos();
+        });
+      }
+    };
     document.addEventListener("pointerdown", onPointerDown);
-    window.addEventListener("resize", updatePos);
-    window.addEventListener("scroll", updatePos, true);
+    window.addEventListener("resize", schedulePos, { passive: true });
+    window.addEventListener("scroll", schedulePos, { capture: true, passive: true });
     return () => {
+      cancelAnimationFrame(posRaf);
       document.removeEventListener("pointerdown", onPointerDown);
-      window.removeEventListener("resize", updatePos);
-      window.removeEventListener("scroll", updatePos, true);
+      window.removeEventListener("resize", schedulePos);
+      window.removeEventListener("scroll", schedulePos, true);
     };
   }, [open, updatePos]);
 
@@ -679,13 +700,18 @@ export function UiAccordion({
               <button
                 type="button"
                 className="ui-accordion-trigger"
+                data-state={isOpen ? "open" : "closed"}
                 aria-expanded={isOpen}
                 aria-controls={panelId}
                 disabled={item.disabled}
                 onClick={() => toggle(item.value)}
               >
                 <span>{item.title}</span>
-                <span aria-hidden="true" className="ui-chevron">⌄</span>
+                <span aria-hidden="true" className="ui-chevron">
+                  <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="m4 6 4 4 4-4" />
+                  </svg>
+                </span>
               </button>
             </div>
             {isOpen ? (

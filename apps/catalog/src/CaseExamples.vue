@@ -400,8 +400,8 @@ onUnmounted(() => window.removeEventListener("hashchange", readRoute));
   <section v-else ref="gallery" class="case-library-gallery">
     <header class="case-gallery-heading">
       <div>
-        <h1>案例库</h1>
-        <p>覆盖 10 套视觉语言的整页样板与对比，支持源码与设计契约导出。</p>
+        <h1>案例 12 · 整页样板</h1>
+        <p>覆盖全部 12 套视觉语言的整页样板与对比，支持源码与设计契约导出。</p>
       </div>
       <a href="#compose">进入组合器 <ArrowUpRight :size="16" /></a>
     </header>
@@ -454,6 +454,7 @@ onUnmounted(() => window.removeEventListener("hashchange", readRoute));
           v-for="d in DESIGN_FILTERS"
           :key="d.id"
           type="button"
+          :aria-label="d.id === '全部' ? d.label : `${d.label} ${d.id}`"
           :aria-pressed="designFilter === d.id"
           @click="designFilter = d.id"
         >

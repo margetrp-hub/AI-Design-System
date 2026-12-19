@@ -54,7 +54,18 @@ function selectBundle(bundle: AppearanceBundleOption) {
   design.value = bundle.design as DesignStyle;
   palette.value = bundle.palette;
   if (bundle.decoration) decoration.value = bundle.decoration;
-  if (bundle.font) font.value = bundle.font;
+  if (
+    bundle.headingFont === "noto-serif" ||
+    bundle.headingFont === "fraunces" ||
+    bundle.headingFont === "wenkai" ||
+    bundle.font === "noto-serif"
+  ) {
+    font.value = "noto-serif";
+  } else if (bundle.font === "plex-mono" || bundle.headingFont === "plex-mono") {
+    font.value = "plex-mono";
+  } else {
+    font.value = "geist";
+  }
 }
 
 function resetAppearance() {
@@ -142,7 +153,7 @@ export function AppearanceControl() {
 <template>
   <div class="appearance-examples">
     <DemoCard
-      title="v1.6.1 可视化主题卡片与字号滑动选择器"
+      title="可视化主题卡片与一站式外观选择器"
       names="UiAppearancePicker"
       :code="demoCode"
     >

@@ -19,11 +19,13 @@ import {
   UiSlider,
   UiSignalOrbit,
   UiCommandDock,
+  DEFAULT_PALETTES,
   compositionChoices,
   designRecipes,
   layoutGuides,
   parseDesignRecipe,
   type DesignRecipe,
+  type Palette,
   type Theme,
   type DesignStyle,
 } from "@ai-design-system/ui";
@@ -47,13 +49,7 @@ const project = ref("设计系统 v2.0 改版"),
   reminder = ref(true),
   dialog = ref(false),
   selectedRecord = ref("品牌更新");
-const quickPalettes = [
-  { id: "default", label: "默认中性" },
-  { id: "cobalt", label: "钴蓝" },
-  { id: "jade", label: "青绿" },
-  { id: "vermilion", label: "朱印" },
-  { id: "black-gold", label: "黑金" },
-] as const;
+const quickPalettes = DEFAULT_PALETTES;
 const conversations = ref<
     Record<string, { draft: string; messages: string[] }>
   >(
@@ -293,19 +289,19 @@ onMounted(() => {
           <div class="composer-swatch-row" role="group" aria-label="快捷配色">
             <button
               v-for="sw in quickPalettes"
-              :key="sw.id"
+              :key="sw.value"
               type="button"
               class="composer-swatch-btn"
-              :data-palette-dot="sw.id"
+              :style="{ background: sw.swatch }"
               :aria-label="sw.label"
               :title="sw.label"
-              :aria-pressed="draft.theme.palette === sw.id"
-              @click="draft.theme.palette = sw.id"
+              :aria-pressed="draft.theme.palette === sw.value"
+              @click="draft.theme.palette = sw.value as Palette"
             />
           </div>
           <UiSelect
             v-model="draft.theme.palette"
-            label="全部配色"
+            label="配色方案"
             :options="palettes"
           />
           <div class="composer-segmented-row">
@@ -345,26 +341,15 @@ onMounted(() => {
         </div>
         <div class="composer-control-group">
           <span class="composer-group-label">排版与手感</span>
-          <div class="composer-segmented-row">
-            <span class="composer-seg-label">字号</span>
-            <div class="composer-seg-group" role="group" aria-label="预览字号">
-              <button
-                type="button"
-                :aria-pressed="fontScale === '1'"
-                @click="fontScale = '1'"
-              >100%</button>
-              <button
-                type="button"
-                :aria-pressed="fontScale === '1.1'"
-                @click="fontScale = '1.1'"
-              >110%</button>
-              <button
-                type="button"
-                :aria-pressed="fontScale === '1.2'"
-                @click="fontScale = '1.2'"
-              >120%</button>
-            </div>
-          </div>
+          <UiSelect
+            v-model="fontScale"
+            label="预览字号"
+            :options="[
+              { value: '1', label: '100% 标准' },
+              { value: '1.1', label: '110% 略大' },
+              { value: '1.2', label: '120% 放大' },
+            ]"
+          />
           <UiSelect
             v-model="draft.theme.font"
             label="正文字体"

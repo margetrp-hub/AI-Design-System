@@ -135,12 +135,14 @@ export function mountDitherCanvas(host, initial = {}) {
   let disposed = false;
   let active = true;
   let frame = 0;
+  let auxRaf = 0;
   let lastStamp = 0;
   let elapsed = 0;
   let width = 320;
   let height = 180;
   let dpr = 1;
   let hasRendered = false;
+  let hostRect = { left: 0, top: 0, width: 320, height: 180 };
 
   const pointer = { x: 0.5, y: 0.5, tx: 0.5, ty: 0.5, moving: false };
 
@@ -228,8 +230,19 @@ export function mountDitherCanvas(host, initial = {}) {
     );
   };
 
-  const measure = () => {
+  const refreshRect = () => {
     const rect = host.getBoundingClientRect();
+    hostRect = {
+      left: Number(rect.left) || 0,
+      top: Number(rect.top) || 0,
+      width: Number(rect.width) || 320,
+      height: Number(rect.height) || 180,
+    };
+    return hostRect;
+  };
+
+  const measure = () => {
+    const rect = refreshRect();
     dpr = Math.min(window.devicePixelRatio || 1, 2);
     width = Math.max(1, Math.round((rect.width || 320) * dpr));
     height = Math.max(1, Math.round((rect.height || 180) * dpr));
@@ -312,6 +325,10 @@ export function mountDitherCanvas(host, initial = {}) {
       cancelAnimationFrame(frame);
       frame = 0;
     }
+    if (auxRaf) {
+      cancelAnimationFrame(auxRaf);
+      auxRaf = 0;
+    }
     lastStamp = 0;
   };
 
@@ -347,26 +364,41 @@ export function mountDitherCanvas(host, initial = {}) {
     }
   };
 
+  const scheduleStaticRender = (needsRemeasure = false) => {
+    if (disposed || frame) return;
+    if (auxRaf) return;
+    auxRaf = requestAnimationFrame(() => {
+      auxRaf = 0;
+      if (disposed) return;
+      if (needsRemeasure) measure();
+      renderFrame();
+    });
+  };
+
+  const onPointerEnter = () => {
+    if (!disposed) refreshRect();
+  };
+
   const onPointerMove = (event) => {
     if (disposed || event.pointerType === "touch") return;
-    const rect = host.getBoundingClientRect();
-    if (rect.width <= 0 || rect.height <= 0) return;
-    pointer.tx = clamp((event.clientX - rect.left) / rect.width, 0, 1, 0.5);
-    pointer.ty = clamp((event.clientY - rect.top) / rect.height, 0, 1, 0.5);
-    if (!shouldAnimate()) {
+    if (hostRect.width <= 0 || hostRect.height <= 0) refreshRect();
+    if (hostRect.width <= 0 || hostRect.height <= 0) return;
+    pointer.tx = clamp((event.clientX - hostRect.left) / hostRect.width, 0, 1, 0.5);
+    pointer.ty = clamp((event.clientY - hostRect.top) / hostRect.height, 0, 1, 0.5);
+    if (!shouldAnimate() && !options.paused && active) {
       pointer.x = pointer.tx;
       pointer.y = pointer.ty;
-      renderFrame();
+      scheduleStaticRender(false);
     }
   };
 
   const onPointerLeave = () => {
     pointer.tx = 0.5;
     pointer.ty = 0.5;
-    if (!shouldAnimate()) {
+    if (!shouldAnimate() && !options.paused && active) {
       pointer.x = 0.5;
       pointer.y = 0.5;
-      renderFrame();
+      scheduleStaticRender(false);
     }
   };
 
@@ -375,14 +407,18 @@ export function mountDitherCanvas(host, initial = {}) {
   measure();
 
   const pointerTarget = options.pointerTarget || host;
-  pointerTarget.addEventListener("pointermove", onPointerMove);
-  pointerTarget.addEventListener("pointerleave", onPointerLeave);
+  pointerTarget.addEventListener("pointerenter", onPointerEnter, { passive: true });
+  pointerTarget.addEventListener("pointermove", onPointerMove, { passive: true });
+  pointerTarget.addEventListener("pointerleave", onPointerLeave, { passive: true });
 
   const ro =
     typeof ResizeObserver === "function"
       ? new ResizeObserver(() => {
-          measure();
-          renderFrame();
+          if (shouldAnimate()) {
+            measure();
+          } else {
+            scheduleStaticRender(true);
+          }
         })
       : null;
   ro?.observe(host);
@@ -403,12 +439,14 @@ export function mountDitherCanvas(host, initial = {}) {
       stop();
       stopActivity();
       ro?.disconnect();
+      pointerTarget.removeEventListener("pointerenter", onPointerEnter);
       pointerTarget.removeEventListener("pointermove", onPointerMove);
       pointerTarget.removeEventListener("pointerleave", onPointerLeave);
       if (gl) {
         shaders.splice(0).forEach((s) => gl.deleteShader(s));
         if (buffer) gl.deleteBuffer(buffer);
         if (program) gl.deleteProgram(program);
+        gl.getExtension?.("WEBGL_lose_context")?.loseContext?.();
         gl = null;
       }
       canvas.remove();

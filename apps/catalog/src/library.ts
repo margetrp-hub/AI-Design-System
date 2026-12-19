@@ -1,60 +1,257 @@
+import {
+  ALL_PALETTES,
+  CURATED_THEME_PACK_IDS,
+  THEME_PACKS,
+  type DesignStyle,
+  type Palette,
+  type ThemePackName,
+} from "@ai-design-system/ui";
+
 export const skins = [
   { id: "console" },
   { id: "workspace" },
   { id: "warm" },
 ] as const;
-export const palettes = [
-  { value: "default", label: "默认配色" },
-  { value: "glacier", label: "冰川青蓝" },
-  { value: "cobalt", label: "钴蓝" },
-  { value: "iris", label: "鸢尾紫" },
-  { value: "dream-pink", label: "梦境粉" },
-  { value: "powder-blue", label: "粉末天青" },
-  { value: "yellow-violet", label: "黄紫" },
-  { value: "jade", label: "青绿" },
-  { value: "black-gold", label: "黑金" },
-  { value: "neutral-black", label: "中性黑" },
-  { value: "vermilion", label: "和纸朱印" },
-  { value: "mineral", label: "莫兰迪石青" },
-  { value: "google", label: "彩阶蓝" },
-  { value: "ios", label: "晴空蓝" },
-  { value: "pop", label: "波普明黄" },
-  { value: "nexus", label: "玄炭石灰" },
-];
-export const navigationSections = [
-  {
-    label: "主题与样板",
-    ids: ["overview", "cases", "compose", "themes"],
+
+export const palettes: Array<{ value: Palette; label: string; swatch: string }> =
+  ALL_PALETTES.map((item) => ({
+    value: item.value as Palette,
+    label: item.label,
+    swatch: item.swatch,
+  }));
+
+export interface CuratedFlagshipTheme {
+  id: ThemePackName;
+  label: string;
+  badge: string;
+  craftNote: string;
+  description: string;
+  design: DesignStyle;
+  palette: Palette;
+  mode: "light" | "dark";
+  specimenGlyph: string;
+  specimenMeta: string;
+  swatches: readonly string[];
+}
+
+const FLAGSHIP_CRAFT_META: Record<
+  string,
+  { craftNote: string; specimenGlyph: string; specimenMeta: string }
+> = {
+  paper: {
+    craftNote: "宣纸微纹 · 衬线展示标题 · 朱砂印章按压",
+    specimenGlyph: "文",
+    specimenMeta: "Noto Serif · Paper",
   },
+  liquid: {
+    craftNote: "流体折射镜片 · 悬浮双岛 · 晴空透底胶囊",
+    specimenGlyph: "Aa",
+    specimenMeta: "Liquid Lens · Clear",
+  },
+  "frost-gold": {
+    craftNote: "曜石霜透磨砂 · 24K 鎏金棱线 · 暗色高定锁定",
+    specimenGlyph: "Au",
+    specimenMeta: "Obsidian · 24K Rim",
+  },
+  ink: {
+    craftNote: "纯白坐标网格 · 1px 锐角描边 · 零阴影工程台",
+    specimenGlyph: "01",
+    specimenMeta: "Geist · Sharp Grid",
+  },
+};
+
+export const curatedFlagshipThemes: CuratedFlagshipTheme[] =
+  CURATED_THEME_PACK_IDS.map((packId) => {
+    const pack = THEME_PACKS[packId];
+    const meta = FLAGSHIP_CRAFT_META[packId] ?? {
+      craftNote: pack.description ?? pack.label,
+      specimenGlyph: "Aa",
+      specimenMeta: pack.id,
+    };
+    return {
+      id: pack.id as ThemePackName,
+      label: pack.label,
+      badge: pack.badge ?? pack.label,
+      craftNote: meta.craftNote,
+      description: pack.description ?? pack.label,
+      design: pack.design as DesignStyle,
+      palette: pack.palette as Palette,
+      mode: pack.mode as "light" | "dark",
+      specimenGlyph: meta.specimenGlyph,
+      specimenMeta: meta.specimenMeta,
+      swatches: pack.swatches ?? ["#f7f8fa", "#18191c", "#0d0e11", "#f2f3f6"],
+    };
+  });
+
+export type CoreComponentPillar =
+  | "inputs"
+  | "choices"
+  | "navigation"
+  | "overlays"
+  | "data";
+
+export interface CoreComponentEntry {
+  name: string;
+  pillar: CoreComponentPillar;
+  view: string;
+  summary: string;
+}
+
+export const CORE_COMPONENT_PILLARS: ReadonlyArray<{
+  id: "all" | CoreComponentPillar;
+  label: string;
+}> = [
+  { id: "all", label: "全部主力 (30)" },
+  { id: "inputs", label: "输入与触发 (8)" },
+  { id: "choices", label: "选择与校验 (5)" },
+  { id: "navigation", label: "导航与外壳 (6)" },
+  { id: "overlays", label: "浮层与通知 (6)" },
+  { id: "data", label: "数据与状态 (5)" },
+];
+
+export const CORE_30_COMPONENTS: ReadonlyArray<CoreComponentEntry> = [
+  { name: "UiButton", pillar: "inputs", view: "forms", summary: "主次分级、加载与长按防误触动作按钮" },
+  { name: "UiInput", pillar: "inputs", view: "forms", summary: "单行输入、早奖励晚惩罚校验与前缀插槽" },
+  { name: "UiTextarea", pillar: "inputs", view: "forms", summary: "多行文本编辑、字数提示与草稿保持" },
+  { name: "UiSelect", pillar: "inputs", view: "forms", summary: "跨主题对齐的原生与增强下拉选择器" },
+  { name: "UiCombobox", pillar: "inputs", view: "navigation", summary: "可搜索选项过滤、键盘导航与失败重试" },
+  { name: "UiNumberInput", pillar: "inputs", view: "forms", summary: "精确步进、多语言小数与滚轮防误改数值框" },
+  { name: "UiSwitch", pillar: "inputs", view: "forms", summary: "即时生效布尔开关与无障碍 switch 语义" },
+  { name: "UiCheckbox", pillar: "inputs", view: "forms", summary: "多选与半选（mixed）状态复选框" },
+  { name: "UiRadioGroup", pillar: "choices", view: "forms", summary: "列表、整面卡片与分段胶囊单选组" },
+  { name: "UiSlider", pillar: "choices", view: "forms", summary: "单值与双端范围滑块及键盘步进" },
+  { name: "UiDateRangePicker", pillar: "choices", view: "workbench", summary: "快捷时间段预设与起止日期范围选择" },
+  { name: "UiFilePicker", pillar: "choices", view: "forms", summary: "类型与体积前置校验、失败保留已选附件" },
+  { name: "UiField", pillar: "choices", view: "forms", summary: "统一标签、描述与错误关联的表单字段容器" },
+  { name: "UiLayout", pillar: "navigation", view: "compose", summary: "14 种响应式页面骨架，切换保留插槽输入" },
+  { name: "UiTabs", pillar: "navigation", view: "navigation", summary: "双弹簧弹性指示器与分段胶囊页签" },
+  { name: "UiDropdownMenu", pillar: "navigation", view: "navigation", summary: "键盘可达命令菜单、禁用态与危险分隔" },
+  { name: "UiBreadcrumbs", pillar: "navigation", view: "navigation", summary: "页面层级路径与当前位置语义导航" },
+  { name: "UiCommand", pillar: "navigation", view: "navigation", summary: "快捷键唤起、模糊过滤与焦点归还命令面板" },
+  { name: "UiAppearancePicker", pillar: "navigation", view: "themes", summary: "4 套精选主风格、点缀色与字号一站式换肤器" },
+  { name: "UiDialog", pillar: "overlays", view: "overlays", summary: "模态对话框、未保存草稿拦截与嵌套关闭栈" },
+  { name: "UiDrawer", pillar: "overlays", view: "overlays", summary: "右侧详情抽屉与移动端安全区底部面板" },
+  { name: "UiPopover", pillar: "overlays", view: "overlays", summary: "贴近触发点的轻量设置与上下文浮层" },
+  { name: "UiPopconfirm", pillar: "overlays", view: "overlays", summary: "破坏性微操作就近二次确认气泡" },
+  { name: "UiTooltip", pillar: "overlays", view: "overlays", summary: "悬停与键盘聚焦双可达的紧凑文字说明" },
+  { name: "UiToastProvider", pillar: "overlays", view: "feedback", summary: "带撤销回执、悬停暂停的全局轻量通知队列" },
+  { name: "UiDataTable", pillar: "data", view: "data", summary: "跨页勾选保留、排序筛选、固定列与刷新恢复表格" },
+  { name: "UiTable", pillar: "data", view: "data", summary: "轻量语义表格表面与等宽数字列对齐" },
+  { name: "UiPanel", pillar: "data", view: "data", summary: "带标题、副标题与分类身份色的标准业务面板" },
+  { name: "UiBadge", pillar: "data", view: "feedback", summary: "结果状态语义与对象分类色双重徽标" },
+  { name: "UiAlert", pillar: "data", view: "feedback", summary: "页内常驻风险提示、失败原因与原地重试入口" },
+];
+
+export interface NavigationHubItem {
+  id: string;
+  primaryId: string;
+  label: string;
+  shortLabel?: string;
+  ids: string[];
+  badge?: string;
+}
+
+export interface NavigationTier {
+  id: string;
+  label: string;
+  defaultExpanded: boolean;
+  hubs: NavigationHubItem[];
+}
+
+export const navigationTiers: NavigationTier[] = [
   {
-    label: "基础与业务控件",
-    ids: [
-      "forms",
-      "navigation",
-      "data",
-      "overlays",
-      "feedback",
-      "blocks",
-      "workbench",
+    id: "start",
+    label: "开始与定制",
+    defaultExpanded: true,
+    hubs: [
+      {
+        id: "overview",
+        primaryId: "overview",
+        label: "总览与精选",
+        ids: ["overview"],
+      },
+      {
+        id: "cases",
+        primaryId: "cases",
+        label: "整页样板",
+        ids: ["cases"],
+        badge: "12",
+      },
+      {
+        id: "theme-studio",
+        primaryId: "compose",
+        label: "主题与组合器",
+        ids: ["compose", "themes"],
+      },
     ],
   },
   {
-    label: "AI 与流式交互",
-    ids: ["ai", "agent", "logs"],
+    id: "core",
+    label: "日常主力控件",
+    defaultExpanded: true,
+    hubs: [
+      {
+        id: "forms",
+        primaryId: "forms",
+        label: "按钮与表单",
+        ids: ["forms"],
+      },
+      {
+        id: "nav-overlays",
+        primaryId: "navigation",
+        label: "导航与浮层",
+        ids: ["navigation", "overlays"],
+      },
+      {
+        id: "data-workbench",
+        primaryId: "data",
+        label: "数据与工作台",
+        ids: ["data", "workbench"],
+      },
+      {
+        id: "feedback-blocks",
+        primaryId: "feedback",
+        label: "状态与页面区块",
+        ids: ["feedback", "blocks"],
+      },
+    ],
   },
   {
-    label: "光学与动效实验室",
-    ids: ["optical", "motion", "craft", "assets", "studio"],
+    id: "labs",
+    label: "专项扩展与实验室",
+    defaultExpanded: false,
+    hubs: [
+      {
+        id: "ai-suite",
+        primaryId: "ai",
+        label: "AI 与流式套件",
+        ids: ["ai", "agent", "logs"],
+      },
+      {
+        id: "optics-lab",
+        primaryId: "optical",
+        label: "光学与动效实验室",
+        ids: ["optical", "motion", "craft", "assets", "studio"],
+      },
+    ],
   },
 ];
+
+export const navigationSections = navigationTiers.map((tier) => ({
+  label: tier.label,
+  defaultExpanded: tier.defaultExpanded,
+  ids: tier.hubs.flatMap((hub) => hub.ids),
+  hubs: tier.hubs,
+}));
+
 export const groups = [
   {
     id: "cases",
-    label: "案例",
-    title: "案例",
+    label: "整页样板",
+    title: "整页样板",
     description:
-      "按场景和视觉语言浏览 12 套整页样板，支持源码与设计契约导出。",
-    short: "12 套样板（覆盖全 10 套风格）",
+      "按业务场景与视觉风格浏览 12 套完整样板，支持源码、AI 提示词与设计契约导出。",
+    short: "12 套样板 · 源码与契约导出",
     count: 12,
   },
   {
@@ -62,16 +259,16 @@ export const groups = [
     label: "终端与任务日志",
     title: "SSE 任务日志",
     description:
-      "macOS 与 Windows 终端外观，可体验流式日志、断线恢复与取消状态。浏览器模拟。",
+      "macOS 与 Windows 终端外观，支持流式日志、断线续传与取消恢复（浏览器模拟）。",
     short: "终端、任务与流式日志",
     count: 1,
   },
   {
     id: "ai",
     label: "AI 对话与助手",
-    title: "页面内 AI",
+    title: "AI 对话与页内改写",
     description:
-      "文档上下文、改写 Diff 审阅、工具状态与浏览器流式交互实例。",
+      "文档上下文、改写 Diff 审阅、工具状态与流式中断恢复（浏览器模拟）。",
     short: "页面助手与流式 SSE",
     count: 3,
   },
@@ -80,7 +277,7 @@ export const groups = [
     label: "三态 Agent 工作台",
     title: "三态 Agent 工作台",
     description:
-      "覆盖独立工作台、内嵌侧栏与轻量问答三态及审批、队列编排套件。",
+      "覆盖独立工作台、内嵌侧栏与轻量问答三态及计划审批、队列编排套件。",
     short: "三态外壳、计划审批与队列评测",
     count: 14,
   },
@@ -89,7 +286,7 @@ export const groups = [
     label: "背景与场景特效",
     title: "背景与场景特效",
     description:
-      "登录角色、粒子首页、星尘光束、流光边框、关系轨道与命令坞。",
+      "登录角色、粒子光场、流光边框、关系轨道与命令坞，按需用于品牌封面。",
     short: "动态背景、登录角色与命令坞",
     count: 8,
   },
@@ -104,35 +301,35 @@ export const groups = [
   },
   {
     id: "studio",
-    label: "空间与角色",
+    label: "栖间空间组件",
     title: "栖间 · 空间组件",
     description:
-      "原创空间、几何伙伴与温暖的家具细节，可独立使用的场景、角色与工作室骨架。",
+      "原创空间场景、几何角色伙伴、折页便签与轮播文字动效。",
     short: "原创空间、角色、折页与文字动效",
     count: 5,
   },
   {
     id: "overview",
-    label: "资产总览",
-    title: "资产总览",
-    description: "组件、视觉语言、动态场景与完整页面，按需组合到项目。",
-    short: "",
+    label: "总览与精选",
+    title: "总览与精选",
+    description: "4 套默认精选主风格一键切换，Core 30 日常主力组件 3 秒直达。",
+    short: "主风格体验与 Core 30 速览",
     count: 0,
   },
   {
     id: "compose",
-    label: "视觉语言与布局",
+    label: "设计组合器",
     title: "设计组合器",
     description:
-      "选择完整视觉语言，再自由搭配页面骨架、字体、透明度、装饰与动效。",
-    short: "页面骨架、字体与可组合外观",
+      "深度探索全部 12 套视觉风格、14 种页面骨架、22 款语义色板与材质透明度。",
+    short: "12 套风格、页面骨架与导出",
     count: 2,
   },
   {
     id: "forms",
     label: "按钮与表单",
     title: "按钮与表单",
-    description: "按钮、液态/滑动确认与四问状态机反馈、输入框、开关、滑块、步进器与验证码。",
+    description: "按钮、防误触确认、输入框、开关、滑块、步进器、附件与验证码。",
     short: "输入、开关、滑块与反馈确认",
     count: 18,
   },
@@ -140,15 +337,15 @@ export const groups = [
     id: "navigation",
     label: "选择与导航",
     title: "选择与导航",
-    description: "搜索选择器、菜单、弹性页签、面包屑、展开搜索与滚动分页指示器。",
-    short: "展开搜索、菜单、命令与分页点",
+    description: "搜索选择器、命令菜单、双弹簧页签、面包屑、可展开搜索与分页圆点。",
+    short: "展开搜索、菜单、命令与页签",
     count: 9,
   },
   {
     id: "blocks",
     label: "页面区块与官网",
     title: "页面区块与官网",
-    description: "整页分组设置、吸顶毛玻璃页头、高转化 CTA、多栏页脚与主次 Bento 网格区块。",
+    description: "整页分组设置、吸顶毛玻璃页头、高转化 CTA、多栏页脚与 Bento 网格。",
     short: "分组设置、页头、CTA、页脚与 Bento",
     count: 5,
   },
@@ -157,65 +354,65 @@ export const groups = [
     label: "业务工作台套件",
     title: "业务工作台套件",
     description:
-      "统计指标、筛选条、环境变量、图表与批量操作等工作台标准组件。",
-    short: "指标、清单、视觉对比与工作台",
+      "统计指标、筛选条、环境变量、排期看板、双屏对比与领域工作台积木。",
+    short: "指标、筛选条、对比与工作台",
     count: 12,
   },
   {
     id: "overlays",
     label: "浮层与面板",
     title: "浮层与面板",
-    description: "从轻量说明到集中编辑，焦点、关闭和上下文一起处理。",
-    short: "提示、弹出层、气泡确认与抽屉",
+    description: "对话框草稿保护、侧边抽屉、底部面板、气泡确认与键盘焦点归还。",
+    short: "对话框、抽屉、气泡确认与提示",
     count: 5,
   },
   {
     id: "feedback",
     label: "状态与反馈",
     title: "状态与反馈",
-    description: "灵动状态岛、交易核验印章、服务心跳矩阵、消息铃铛与梯级可用性切片。",
-    short: "灵动岛、印章、心跳矩阵与状态",
+    description: "徽标、页内警告、全局通知、骨架进度、灵动状态岛与服务心跳矩阵。",
+    short: "徽标、通知、进度与灵动状态岛",
     count: 14,
   },
   {
     id: "data",
-    label: "数据与摘要",
-    title: "数据与摘要",
-    description: "信息摘要、离线 ISO 二维码、流光趋势面积图、精密弧形仪表、表格与聚焦卡片。",
-    short: "二维码、趋势图、仪表与表格",
+    label: "数据与图表",
+    title: "数据与图表",
+    description: "全功能数据表、分页、信息摘要、趋势面积图、弧形仪表与离线二维码。",
+    short: "数据表、摘要、趋势图与二维码",
     count: 10,
   },
   {
     id: "themes",
-    label: "配色与语义色",
-    title: "外观选择器、亮暗对比与语义色",
+    label: "外观与语义色板",
+    title: "外观选择器与语义色板",
     description:
-      "可视化主题外观卡片、字号滑块、亮暗双模式对比与对象分类色；在设计组合器中自由搭配。",
-    short: "外观卡片、字号滑块、亮暗对比与语义色",
+      "顶栏外观选择器、亮暗双态对比、对象分类身份色与全量语义色板。",
+    short: "外观卡片、亮暗对比与语义色",
     count: 1,
   },
   {
     id: "motion",
     label: "动效与过渡",
     title: "动效与过渡",
-    description: "磁吸容器、触点涟漪、文字揭示、数字跳动、焦点光斑与 36 微交互状态机图鉴。",
-    short: "磁吸、涟漪与 36 微交互图鉴",
+    description: "磁吸容器、触点涟漪、文字揭示、数字跳动、焦点光斑与微交互状态机。",
+    short: "磁吸、涟漪与微交互图鉴",
     count: 10,
   },
   {
     id: "craft",
     label: "精工微交互与着色器",
     title: "精工微交互与着色器",
-    description: "有序抖动与半色调画布、渐进羽化、变形浮层、滚轮跳字、阻尼旋钮与拉绳/弹性/声波原语。",
-    short: "着色器画布、阻尼旋钮与精工微交互",
+    description: "有序抖动与半色调画布、渐进羽化、变形浮层、滚轮跳字与阻尼旋钮原语。",
+    short: "着色器画布、阻尼旋钮与拉绳开关",
     count: 9,
   },
   {
     id: "install",
     label: "安装与接入",
     title: "安装与接入",
-    description: "选择项目框架，获取组件包与设计 Skill。",
-    short: "",
+    description: "选择 Vue 3 或 React 框架，复制分层样式、一键主题与 AI Skill 配置。",
+    short: "包安装、分层 CSS 与 AI 接入",
     count: 0,
   },
 ];

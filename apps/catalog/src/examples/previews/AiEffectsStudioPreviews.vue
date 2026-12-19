@@ -322,9 +322,9 @@ const studioSelectedId = ref("fern");
 
   <div v-else-if="name === 'UiAiSuggestion'" class="catalog-preview-stack">
     <UiAiSuggestion
-      title="优化玻璃对比度变量"
-      before="--ui-surface: rgba(255,255,255,0.62);"
-      after="--ui-surface: rgba(255,255,255,0.78);"
+      title="优化玻璃背景模糊半径"
+      before="backdrop-filter: blur(8px) saturate(140%);"
+      after="backdrop-filter: blur(16px) saturate(180%);"
       @apply="suggestionStatus = 'applied'"
       @dismiss="suggestionStatus = 'dismissed'"
       @retry="suggestionStatus = 'idle'"
@@ -348,7 +348,7 @@ const studioSelectedId = ref("fern");
       请汇总当前视觉语言下对比度异常组件。
     </UiChatMessage>
     <UiChatMessage role="assistant" author="二呆" timestamp="22:02" status="done">
-      全部 10 套视觉语言均已通过 WCAG AA 文本对比度基线校验。
+      全部 12 套视觉语言均已通过 WCAG AA 文本对比度基线校验。
     </UiChatMessage>
   </div>
 

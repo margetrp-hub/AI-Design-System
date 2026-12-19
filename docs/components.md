@@ -1,21 +1,22 @@
-# OHLao Craft UI 组件接口 · 1.21.0
+# OHLao Craft UI 组件接口 · 1.24.0
 
-Vue 入口 `@ai-design-system/ui`（支持 `/core`、`/ai`、`/effects`、`/studio` 子路径），React 入口 `@ai-design-system/react`（支持 `/core`、`/ai`、`/effects` 子路径），共用 `@ai-design-system/tokens`（含 W3C DTCG 标准 `dtcg.tokens.json`）与 `@ai-design-system/styles` 的分层样式（`core.css / languages.css / 12 套单语言按需 languages/<name>.css / effects.css / ai.css / studio.css` 或全量 `style.css`）。当前 **248 个 Vue、231 个 React 生产组件（共 479 导出）**；API 表和可操作示例见[在线工坊](https://margetrp-hub.github.io/AI-Design-System/)。源码按 **L1 核心基础 / L2 光学动效 / L3 业务区块** 维护在 `packages/ui/src/<domain>/` 与 `packages/react/src/`，12 套完整案例母版页面（100% 覆盖主力视觉语言）归属工坊 `apps/catalog/src/cases/`。`v1.2.0`–`v1.21.0` 连续完善 **12 套去品牌化纯净中文主题体系**（静序 `base`、液态 `ios`、彩阶 `material`、霜降 `glass`、墨界 `geist`、格构 `carbon`、织光 `atelier`、素构 `astryx`、波普 `brutal`、玄枢 `nexus`、便当 `bento`、曜石 `obsidian`）、12 套规范 `THEME_PACKS`、单主题按需设计契约（`skills/ai-design-system/references/themes/*.md`）、跨全站项目实战组件吸收（见 [project-absorption-ledger.md](project-absorption-ledger.md)）及微交互四问状态机图鉴（见 [microinteractions-catalog.md](microinteractions-catalog.md)）。
+Vue 入口 `@ai-design-system/ui`（支持 `/core`、`/ai`、`/effects`、`/studio` 子路径），React 入口 `@ai-design-system/react`（支持 `/core`、`/ai`、`/effects` 子路径），共用 `@ai-design-system/tokens`（含 W3C DTCG 标准 `dtcg.tokens.json`、`appearance-presets.js` 与 4 语种 `i18n`）与 `@ai-design-system/styles` 的分层样式（`core.css / languages.css / 12 套单语言按需 languages/<design>.css / effects.css / ai.css / studio.css`、`layered.css` 或全量 `style.css`）。当前已验证 **248 个 Vue、231 个 React 生产组件（共 479 导出）**；API 表和可操作示例见[在线工坊](https://margetrp-hub.github.io/AI-Design-System/)（注意：本仓 `OHLao Craft UI` 为源码组件与令牌底座，客户端在线皮肤包分发站为独立的 `craft.ohlao.cfd`）。源码按 **L1 核心基础 / L2 光学动效 / L3 业务区块** 维护在 `packages/ui/src/<domain>/` 与 `packages/react/src/`，**12 套整页工坊样板**（含 8 套旗舰品牌吸收母版 + 4 套扩展行业样板）归属工坊 `apps/catalog/src/cases/`。`v1.2.0`–`v1.24.0` 完整建立 **默认精选 4 套主风格（`paper` / `liquid` / `frost-gold` / `ink`）+ 完整扩展 12 套 `THEME_PACKS` / 12 套视觉语言切片**、跨全站实战组件吸收（见 [project-absorption-ledger.md](project-absorption-ledger.md)）及微交互四问状态机图鉴（见 [microinteractions-catalog.md](microinteractions-catalog.md)）。
 
-## 组件分层与合并推荐入口（479 导出零破坏性收敛）
+## 组件三级使用指南与薄壳收敛入口（479 导出零破坏性兼容）
 
-| 层级 | 范围与推荐入口 |
+| 选型层级 / 代码分层 | 范围与推荐入口 |
 | --- | --- |
-| **L1 核心基础** | `UiTheme`（支持 `theme` 预设键）、`UiSurface`（支持 `lensDepth`/`lensBend`/`lensDispersion`）、`UiButton`、`UiInput`、`UiSelect`、`UiSwitch`、`UiCheckbox`、`UiRadioGroup`、`UiSlider`、`UiTabs`、`UiTable`、`UiDataTable`、`UiDialog`、`UiAlert`、`UiLayout`、`UiQrCode`、`UiSparkAreaChart`、`UiArcGauge`、`UiHeartbeatMatrix`、`UiDualCompare` |
-| **L2 光学动效与微交互** | `UiLens`（内部光学层）、`UiBackdrop`、`UiLiquidGlassDock`、`UiOpticalCommandBar`、`UiMagneticVernier`、`UiOrbitalMagnifier`、`UiLiquidMorphButton`、`UiGyroResonator`、`UiDitherCanvas`、`UiProgressiveBlur`、`UiMorphPopover`、`UiSlotCounter`、`UiRotaryDial`、`UiTaglineReveal`、`UiPullCordSwitch`、`UiElasticSlider`、`UiWaveLoader`、`UiMotionSurface`、`UiSlideToConfirm`、`UiLiquidActionButton`、`UiDynamicIsland`、`UiPaymentSeal`、`UiMagneticField`、`UiActionFeedbackButton`、`UiBookmarkToggle`、`UiNotificationBell`、`UiAnimatedChecklist`、`UiPaginationDots`、`UiRippleSurface` |
-| **L3 业务区块（含薄壳收敛）** | `UiSegmentedControl`（`@deprecated` → 推荐 `<UiTabs variant="segment" />`）；`UiRangeSlider`（`@deprecated` → 推荐 `<UiSlider v-model="[start, end]" />`）；`UiIncidentBanner` / `UiQuotaAlertStrip` / `UiRuleAlertBanner`（`@deprecated` → 推荐 `<UiAlert>` 搭配 `tone` / `compact` / `live` / `#action`） |
+| **第一级：Core 主力基础件（L1 · 日常 90% 必用）** | `UiTheme`（支持 12 套 `theme` 预设键）、`UiAppearancePicker`（默认单屏零标签精选 4 套主风格 + 6 颗点缀色 + 3 字体）、`UiSurface`（支持 `lensDepth`/`lensBend`/`lensDispersion`）、`UiButton`、`UiInput`、`UiTextarea`、`UiSelect`、`UiSwitch`、`UiCheckbox`、`UiRadioGroup`、`UiSlider`、`UiTabs`、`UiTable`、`UiDataTable`、`UiDialog`、`UiDrawer`、`UiPopover`、`UiPopconfirm`、`UiDropdownMenu`、`UiTooltip`、`UiBadge`、`UiAlert`、`UiToastProvider`、`UiEmptyState`、`UiLayout`（Vue）等核心原语 |
+| **第二级：AI 与工作台套件（L3 AI / Workbench）** | `UiAgentShell`、`UiChatMessage`、`UiThinkingBlock`、`UiApprovalCard`、`UiCitationList`、`UiAiComposer`、`UiSlashCommandMenu`、`UiAgentPlanBar`、`UiTaskLog`、`UiLogStreamPanel`、`UiKanbanBoard`、`UiStatCard`、`UiFilterBar`、`UiPageHeader`、`UiCommand`、`UiExpandableSearch` |
+| **第三级：行业积木与光学/着色器实验室（L2 / 垂直域 · 按需选用）** | 垂直业务控件（`UiQrCode`、`UiSparkAreaChart`、`UiArcGauge`、`UiHeartbeatMatrix`、`UiDualCompare` 等）与光学/物理微交互（`UiLens`、`UiBackdrop`、`UiLiquidGlassDock`、`UiOpticalCommandBar`、`UiMagneticVernier`、`UiOrbitalMagnifier`、`UiLiquidMorphButton`、`UiGyroResonator`、`UiDitherCanvas`、`UiProgressiveBlur`、`UiMorphPopover`、`UiSlotCounter`、`UiRotaryDial`、`UiTaglineReveal`、`UiPullCordSwitch`、`UiElasticSlider`、`UiWaveLoader`、`UiMotionSurface`、`UiSlideToConfirm`、`UiLiquidActionButton`、`UiDynamicIsland`、`UiPaymentSeal`、`UiMagneticField`、`UiActionFeedbackButton`、`UiBookmarkToggle`、`UiNotificationBell`、`UiAnimatedChecklist`、`UiPaginationDots`、`UiRippleSurface`、原创「栖间」空间组件） |
+| **历史薄壳收敛（`@deprecated` 100% 兼容）** | `UiSegmentedControl` → 推荐 `<UiTabs variant="segment" />`；`UiRangeSlider` → 推荐 `<UiSlider v-model="[start, end]" />`；`UiIncidentBanner` / `UiQuotaAlertStrip` / `UiRuleAlertBanner` → 推荐 `<UiAlert>` 搭配 `tone` / `compact` / `live` / `#action` |
 
 ## 1.19.0 跨项目吸收与微交互四问状态机组件（Vue & React 双端齐平）
 
 | 导出 | 接口与边界 |
 | --- | --- |
 | UiSlideToConfirm | Vue `v-model / @confirm / @reset`、React `confirmed / defaultConfirmed / onConfirm / onReset`、`label / confirmedLabel / threshold(0.86) / resettable`；防误触滑动确认轨，支持拖拽与键盘方向键触发、未达阈值弹回 |
-| UiLiquidActionButton | `variant('primary' \| 'glass' \| 'ghost') / size('sm' \| 'md' \| 'lg') / loading`；指针高光坐标追踪行动按钮，自动适配 10 套主题 |
+| UiLiquidActionButton | `variant('primary' \| 'glass' \| 'ghost') / size('sm' \| 'md' \| 'lg') / loading`；指针高光坐标追踪行动按钮，自动适配 12 套主题 |
 | UiDynamicIsland | `status('idle' \| 'live' \| 'progress' \| 'success' \| 'error') / title / subtitle / progress / expandable / expanded`；胶囊与详情面板弹簧展开多态状态岛 |
 | UiPaymentSeal | `status('idle' \| 'processing' \| 'sealed' \| 'failed') / amount / currency / referenceId / sealLabel`；交易核验印章卡与落印 SVG 动效 |
 | UiMagneticField | `strength(12) / radius(140) / tilt / disabled`；基于 `computeMagneticOffset` 的有界磁吸微倾容器，触控与减弱动态自动静止 |
@@ -32,23 +33,26 @@ Vue 入口 `@ai-design-system/ui`（支持 `/core`、`/ai`、`/effects`、`/stud
 | UiRippleSurface | `disabled / bouncy / as`；指针相对坐标扩散涟漪表面容器，遵循 `prefers-reduced-motion` |
 | UiUptimeCard (`variant="stepped"`) | 新增 `variant?: "flat" \| "stepped"`，`stepped` 模式下切片高度随健康状态编码 |
 
-## 1.18.0 真主题 7 维预设（Vue & React 双端 `THEME_PRESETS`）
+## 规范 12 套主题包预设（Vue & React 双端 `THEME_PACKS` / `THEME_PRESETS`）
 
-Vue 与 React 的 `UiTheme` / `themeAttrs` / `themeAttributes` 均支持一行传入 `theme="<preset>"` 自动展开完整 7 维外观参数，同时保留显式单属性局部覆盖能力：
+Vue 与 React 的 `UiTheme` / `themeAttrs` / `themeAttributes` 均支持一行传入 `theme="<packId>"` 自动展开完整多维外观参数（默认精选 4 套主风格为 `paper` / `liquid` / `frost-gold` / `ink`），同时保留显式单属性局部覆盖与 `LEGACY_THEME_PACK_ALIASES`（如 `clarity` → `ink`、`grid` → `wasteland`、`liquid-glass` → `frost`）向后兼容：
 
-| 预设键 `theme` | 对应视觉语言 | 核心配置摘要 |
-| --- | --- | --- |
-| `clarity` | `base`（静序 · 纯平工作台） | `cobalt` + `solid` + `geist` + `flat` + `crisp` |
-| `liquid` | `ios`（液态 · 玻璃） | `ios` + `liquid` + `clear` (`52%`) + `soft` |
-| `frost` | `glass`（霜降 · 冰川） | `glacier` + `frosted` (`76%`) + `gradient` + `manrope`/`space-grotesk` |
-| `frost-gold` | `glass`（霜降 · 黑金暗色） | `dark` + `black-gold` + `frosted` (`74%`) + `brushed` + `fraunces` |
-| `tonal` | `material`（彩阶 · 质感层级） | `google` + `solid` + `manrope` + `standard` |
-| `ink` | `geist`（墨界 · 简约黑白） | `neutral-black` + `solid` + `grid` + `flat` + `crisp` |
-| `grid` | `carbon`（格构 · 工业蓝图） | `cobalt` + `solid` + `space-grotesk` + `flat` + `crisp` |
-| `paper` | `astryx`（素构 · 温润纸墨） | `vermilion` + `solid` + `paper` + `noto-sans`/`noto-serif` + `stamp` |
-| `atelier` | `atelier`（织光 · 柔光展陈） | `iris` + `solid` + `gradient` + `fraunces` + `tactile` + `soft` |
-| `pop` | `brutal`（波普 · 粗野扁平） | `pop` + `solid` + `space-grotesk`/`manrope` + `stamp` + `crisp` |
-| `nexus` | `nexus`（玄枢 · 商业中台） | `nexus` + `solid` + `manrope` + `flat` + `crisp` |
+| 预设键 `theme` | 标准名称 | 底层视觉语言切片 `design` | 核心配置摘要 |
+| --- | --- | --- | --- |
+| `paper` ★ | 素构 · 温润纸墨 | `astryx`（`astryx.css`） | `vermilion` + `solid` + `paper` + `noto-sans`/`noto-serif` + `stamp` + `crisp` |
+| `liquid` ★ | 液态 · 玻璃 | `ios`（`ios.css`） | `ios` + `liquid` + `clear` (`56%`) + `gradient` + `system` + `soft` |
+| `frost-gold` ★ | 霜降 · 黑金 | `glass`（`glass.css`） | `dark` (`previewDarkLock`) + `black-gold` + `glass` (`68%`) + `brushed` + `geist` + `soft` |
+| `ink` ★ | 墨界 · 极简工程 | `geist`（`geist.css`） | `neutral-black` + `solid` + `grid` + `geist` + `flat` + `crisp` |
+| `frost` | 霜降 · 冰川 | `glass`（`glass.css`） | `glacier` + `glass` (`68%`) + `fluted` + `geist` + `soft` |
+| `wasteland` | 废土 · 工业重工 | `carbon`（`carbon.css`） | `dark` + `wasteland-industrial` + `solid` + `plex-mono`/`space-grotesk` + `flat` + `crisp` |
+| `tonal` | 彩阶 · 质感层级 | `material`（`material.css`） | `google` + `solid` + `manrope` + `standard` |
+| `atelier` | 织光 · 柔光展陈 | `atelier`（`atelier.css`） | `iris` + `solid` + `gradient` + `manrope`/`fraunces` + `tactile` + `soft` |
+| `pop` | 波普 · 粗野扁平 | `brutal`（`brutal.css`） | `pop` + `solid` + `space-grotesk` + `stamp` + `crisp` |
+| `nexus` | 玄枢 · 商业中台 | `nexus`（`nexus.css`） | `nexus` + `solid` + `geist` + `standard` + `crisp` |
+| `bento` | 便当 · 柔影卡片 | `bento`（`bento.css`） | `bento` + `solid` + `geist`/`manrope` + `standard` + `soft` |
+| `obsidian` | 曜石 · 极光终端 | `obsidian`（`obsidian.css`） | `dark` + `obsidian` + `frosted` (`76%`) + `gradient` + `plex-mono`/`space-grotesk` + `flat` + `crisp` |
+
+> 中性零预设基线可直接传 `design="base"`（`languages/base.css`，静序 · 纯平工作台）。
 
 ## 1.8.0 KitesMotion 精工微交互与安全视图过渡
 
@@ -90,7 +94,7 @@ Vue 与 React 的 `UiTheme` / `themeAttrs` / `themeAttributes` 均支持一行�
 
 | 导出 | 接口与边界 |
 | --- | --- |
-| UiAppearancePicker | Vue `v-model:open/mode/design/palette/font/fontSize/density`、React `mode/onModeChange/...`；支持 `bundles` 精选组合、`designs` / `palettes` / `fonts` / `densities` 选项、`minFontSize/maxFontSize/fontSizeStep/fontSizeStops`（默认 13–19px）、`inline` 与 `UiPopover` 触发两种形态及 `showReset` |
+| UiAppearancePicker | Vue `v-model:open/mode/modePreference/design/palette/font/fontSize/density`、React `mode/onModeChange/...`；默认零标签单屏呈现 **4 套精选主风格**（`DEFAULT_BUNDLES`）+ **6 颗点缀色**（`DEFAULT_PALETTES`）+ **3 套字体**（`DEFAULT_FONTS`）+ 4 档字号（`13–19px`）+ 双密度 + 三态 `light/dark/system` + 4 语种 i18n，同时支持传入全量 12 套 `ALL_BUNDLES` / 22 套 `ALL_PALETTES` / 9 套 `ALL_FONTS`、`inline` 与 `UiPopover` 触发及 `showReset` |
 | UiPageHeader | `title/eyebrow/description`、`sticky/frosted/collapsible/autoHide/windowDrag`、`collapseThreshold/collapseProgress`、`tintColor/contrastThreshold`（调用 `resolveHeaderContrast` 自动反色）；桌面无边框拖拽区需在交互子元素加 `.ui-window-no-drag` |
 | UiExpandableSearch | Vue `v-model` + `open/defaultOpen/placeholder/clearable/collapseOnBlur` + `@submit`；React `value/onValueChange/onSubmit`；常态收起为图标按钮，点击展开输入框，Escape 关闭并返回焦点 |
 | UiFocusCards | `items: FocusCardItem[]`（含 `primary` 主卡标记）、`label`、Vue `@select` / React `onSelect`；桌面端一大两小非对称主次排版与聚焦虚化，移动端自动单列主卡置顶 |
@@ -114,7 +118,7 @@ Vue 与 React 的 `UiTheme` / `themeAttrs` / `themeAttributes` 均支持一行�
 
 | 导出 | 接口与边界 |
 | --- | --- |
-| UiViewportFrame | `src`、`title`；独立 iframe 保留页面状态，支持390/768/1366/1440/1920预设、自定义宽高、连续宽度、方向、网格和适应/原尺寸。消费方传可信演示URL；不是DPR或原生设备模拟器。8 套零重复旗舰母版页面现归属工坊 `apps/catalog/src/cases/`，不再打入核心组件包。 |
+| UiViewportFrame | `src`、`title`；独立 iframe 保留页面状态，支持390/768/1366/1440/1920预设、自定义宽高、连续宽度、方向、网格和适应/原尺寸。消费方传可信演示URL；不是DPR或原生设备模拟器。**12 套整页工坊样板**（含 8 套旗舰品牌吸收母版 + 4 套扩展样板）现归属工坊 `apps/catalog/src/cases/`，不再打入核心组件包。 |
 | UiSettingsSection | `title`、可选 `description`、默认插槽；短设置行对齐、分组和留白。宿主负责字段、保存、错误与草稿。 |
 | UiMotionSurface | `effect: tilt / magnetic / reveal`、`disabled`、默认插槽；稳定外层命中范围，内部展示层变化，支持减少动态及清理。 |
 | UiTextScramble | `text`、`replay`、`duration`；字素分段、短时解码、完整无障碍文本，减少动态直接显示最终值。不要用于金额、错误或日志正文。 |
@@ -125,7 +129,7 @@ Vue 与 React 的 `UiTheme` / `themeAttrs` / `themeAttributes` 均支持一行�
 
 | 导出 / 契约 | 关键接口 | 已实现行为 |
 | --- | --- | --- |
-| UiLayout | pattern: sidebar / topbar / master-detail / workbench / editorial / bento / settings / split / focused / conversation；label；header/navigation/default/aside/footer slots | 容器响应布局；插槽内容保持挂载，aside 不隐藏；conversation 独立滚动、底部输入slot；不提供路由或业务数据 |
+| UiLayout | pattern: sidebar / topbar / master-detail / workbench / editorial / bento / settings / split / focused / conversation / board / command-center / showcase / studio（共 14 种）；label；header/navigation/default/aside/footer slots | 容器响应布局；插槽内容保持挂载，aside 不隐藏；conversation 独立滚动、底部输入slot；不提供路由或业务数据 |
 | UiSurface | decoration: none / gradient / fluted / grid / paper / brushed / halftone；material: solid / frosted / glass / liquid；glassVariant: clear / regular；interactive；lensDepth(0.45) / lensBend(0.9) / lensDispersion(1) | Vue & React 双端装饰与光学表面；未传值时跟随主题；液态层只折射背景，不移动文字 |
 | UiTextReveal | text；effect: fade / rise / blur；by: word / character / line；replay；duration | 字词行错峰；重播/替换文本不留下旧内容；完整文字只读屏一次 |
 | UiNumberTicker | value；duration；decimals；locale；label | 有限数字更新可中断衔接；非有限值显示横线；读屏获取准确终值 |
@@ -133,7 +137,7 @@ Vue 与 React 的 `UiTheme` / `themeAttrs` / `themeAttributes` 均支持一行�
 | UiMarquee | items: readonly string[]；label；v-model:paused（默认true）；duration；reverse | 播放/暂停、悬停/聚焦暂停；重复轨道隐藏读屏且 inert；减少动态展开静态文本 |
 | UiAsyncState | status: idle / pending / refreshing / success / error / cancelled；label；message；progress；retainContent；cancellable；@cancel / @retry；default/loading/error slots | 等待骨架和未知/已知进度，刷新保留内容，失败/取消提供重试；宿主拥有请求和回执 |
 
-`UiTheme` 在 Vue 与 React 双端均支持一键预设 `theme`（`clarity` / `liquid` / `frost` / `frost-gold` / `tonal` / `ink` / `grid` / `paper` / `atelier` / `pop` / `nexus`），以及 `design`、`font`、`headingFont`、`material`、`glassVariant`（clear清透 / regular柔透，默认regular）、`transparency`（0–100）、`decoration`、`buttonFeel`、`motion`，全部通过注入与 portal 外壳传播。`design` 当前 10 套去品牌化视觉语言取值见 `compositionChoices.design`；可独立组合，完整初始方案由 `designRecipes` 导出，快捷预设由 `THEME_PRESETS` 导出。旧 `skin` 仅兼容，工作台不再提供项目预设选择。
+`UiTheme` 在 Vue 与 React 双端均支持一键预设 `theme`（12 套规范 `THEME_PACKS`：`paper` / `liquid` / `frost-gold` / `ink` / `frost` / `wasteland` / `tonal` / `atelier` / `pop` / `nexus` / `bento` / `obsidian`，并兼容 `clarity` / `grid` 等历史别名），以及 `design`、`font`、`headingFont`、`material`、`glassVariant`（clear清透 / regular柔透，默认regular）、`transparency`（0–100）、`decoration`、`buttonFeel`、`motion`，全部通过注入与 portal 外壳传播。`design` 当前 **12 套去品牌化视觉语言**取值见 `compositionChoices.design`；可独立组合，完整初始方案由 `designRecipes` 导出，快捷预设由 `THEME_PRESETS` 导出。旧 `skin` 仅兼容，工作台不再提供项目预设选择。
 
 `DesignRecipe = {version:1,name,layout,theme,override}`；`parseDesignRecipe(objectOrJson)`验证字段、枚举、字号1–1.2、透明度0–100与名称，返回规范配置，出错抛异常，不接受任意CSS/HTML。局部使用 `<UiTheme v-bind="{...recipe.theme,...recipe.override}">`。`layoutGuides` 给出任务建议和来源。
 
@@ -222,9 +226,9 @@ conversation 的默认桌面高度为680px，可在布局元素覆盖 `--ui-layo
 | --- | --- | --- |
 | UiTable | caption；head / default slots | 原生比较表面、局部横滚 |
 | UiPagination | v-model: number；v-model:pageSize；total；pageSizes；disabled | 页码从 1 开始；总量变化时夹取有效页；每页变化回第一页 |
-| UiDataTable | rows；columns；rowKey；caption；searchable；selectable；loading；error；@retry | 本地搜索、排序、分页、稳定 ID 跨页选择、错误恢复 |
-| UiPanel | title；description；color?: CategoryColor；actions / default slots | 连续工作面、统一内边距；可选分类色顶线与标题底色 |
-| UiTheme | theme；design；palette；mode；density；scale；material；glassVariant；decoration；font；headingFont；buttonFeel；motion | 双端一键 7 维预设与局部单属性覆盖及浮层继承；不污染宿主全局 reset |
+| UiDataTable | rows；columns；rowKey；caption；searchable；selectable；stickyHeader；maxHeight；virtual；rowHeight；overscan；loading；error；@retry | 本地搜索、排序、分页、虚拟行滚动与左右固定列（`pinned`）、稳定 ID 跨页选择、错误恢复 |
+| UiPanel | title；description；color?: CategoryColor；actions / default slots | 连续工作面、统一内边距；保留 `color` 分类语义兼容（不自动绘制彩色顶线或标题底色） |
+| UiTheme | theme；design；palette；mode；density；scale；material；glassVariant；decoration；font；headingFont；buttonFeel；motion | 双端一键 12 套规范主题预设（及兼容别名）与局部单属性覆盖、浮层自动继承；不污染宿主全局 reset |
 
 ### DataTable 接入
 
@@ -243,15 +247,15 @@ conversation 的默认桌面高度为680px，可在布局元素覆盖 `--ui-layo
 
 服务端分页使用 `manual` 与 `:total="serverTotal"`，传当前页 rows；库不重复进行本地筛选/排序/分页。宿主监听 query/sort/page/pageSize，控制请求、过期响应和真实总量。失败传 error、保留上次 rows，retry 重新请求；loading 不会抹掉已读数据。
 
-选中 ID 在换页和搜索后保留；“选择本页”只影响当前可见行。切换账号/租户/数据域或删除记录后，由宿主清理 selected，避免旧作用域选择。库不执行删除、权限或计费。未实现列虚拟化、列拖拽、编辑单元格、分组透视。
+选中 ID 在换页和搜索后保留；“选择本页”只影响当前可见行。切换账号/租户/数据域或删除记录后，由宿主清理 selected，避免旧作用域选择。库不执行删除、权限或计费。已支持行级虚拟滚动（`virtual` + `computeVirtualWindow`）、吸顶表头（`stickyHeader`）与列左右固定（`pinned`）；未实现列虚拟化、列拖拽重排、行内单元格直接编辑或分组透视。
 
 ### 主题组合
 
-结构：console / workspace / warm。配色：default / cobalt / iris / dream-pink / powder-blue / yellow-violet / jade / black-gold / neutral-black。配色覆盖颜色，结构保留圆角、间距、字号、阴影。三套结构与八套指定配色不是 24 套不同设计系统。
+底层结构种子：`console / workspace / warm`（向后兼容）。主风格与色板：12 套规范 `THEME_PACKS`（默认精选 4 套 `paper` / `liquid` / `frost-gold` / `ink`）、12 套视觉语言 `design` 与全量 22 套 `palette`（默认精选 6 颗点缀色 `vermilion` / `ios` / `black-gold` / `jade` / `iris` / `neutral-black`）。色板仅覆盖色彩语义，视觉语言控制圆角、解剖结构、材质与阴影层级。
 
-`mode: light / dark`；`density: comfortable / compact`；`scale: 1..1.2`。CSS 使用 `--ui-*`，允许在主题作用域覆写。浮层由 provider 继承参数；自定义 CSS 变量覆盖还需同步到 portal 或使用正式 token。
+`mode: light / dark`；`density: comfortable / compact`；`scale: 0.8..1.25`。CSS 使用 `--ui-*`，允许在主题作用域覆写。浮层由 provider 或 `html.ui-theme` 自动继承参数；自定义 CSS 变量覆盖还需同步到 portal 或使用正式 token。
 
-框架边界见 platforms.md。验收范围见 component-qa.md，实际通过记录见 verification.md。
+框架边界见 [platforms.md](platforms.md)，实际通过记录见 [verification.md](verification.md)。
 
 ### 组件色彩搭配
 

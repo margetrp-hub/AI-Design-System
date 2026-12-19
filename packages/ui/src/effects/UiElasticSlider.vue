@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref, useId } from "vue";
+import { computed, onUnmounted, ref, useId } from "vue";
 import { computeElasticStretch } from "@ai-design-system/effects";
 
 const value = defineModel<number>({ default: 50 });
@@ -26,6 +26,9 @@ const props = withDefaults(
 const inputId = useId();
 const dragging = ref(false);
 const stretchX = ref(0);
+let dragRect: DOMRect | null = null;
+let rafId = 0;
+let lastClientX = 0;
 
 const span = computed(() => Math.max(0.0001, props.max - props.min));
 const clampedValue = computed(() =>
@@ -39,23 +42,40 @@ function onInput(event: Event) {
   if (Number.isFinite(next)) value.value = next;
 }
 
-function onPointerDown() {
-  if (!props.disabled) dragging.value = true;
+function onPointerDown(event: PointerEvent) {
+  if (props.disabled) return;
+  dragging.value = true;
+  dragRect = (event.currentTarget as HTMLInputElement | null)?.getBoundingClientRect() ?? null;
+}
+
+function flushStretch() {
+  rafId = 0;
+  if (!dragging.value || props.disabled || !dragRect || dragRect.width <= 0) return;
+  stretchX.value = computeElasticStretch(lastClientX, dragRect.left, dragRect.right);
 }
 
 function onPointerMove(event: PointerEvent) {
   if (!dragging.value || props.disabled) return;
-  const el = event.currentTarget as HTMLInputElement | null;
-  if (!el) return;
-  const rect = el.getBoundingClientRect();
-  if (rect.width <= 0) return;
-  stretchX.value = computeElasticStretch(event.clientX, rect.left, rect.right);
+  if (!dragRect) {
+    dragRect = (event.currentTarget as HTMLInputElement | null)?.getBoundingClientRect() ?? null;
+  }
+  lastClientX = event.clientX;
+  if (!rafId) rafId = requestAnimationFrame(flushStretch);
 }
 
 function releaseDrag() {
+  if (rafId) {
+    cancelAnimationFrame(rafId);
+    rafId = 0;
+  }
+  dragRect = null;
   dragging.value = false;
   stretchX.value = 0;
 }
+
+onUnmounted(() => {
+  if (rafId) cancelAnimationFrame(rafId);
+});
 </script>
 
 <template>

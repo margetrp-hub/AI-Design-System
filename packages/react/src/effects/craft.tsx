@@ -363,6 +363,9 @@ export function UiRotaryDial({
   ...rest
 }: UiRotaryDialProps) {
   const knobRef = useRef<HTMLDivElement>(null);
+  const dialRectRef = useRef<DOMRect | null>(null);
+  const dialRafRef = useRef(0);
+  const dialCoordsRef = useRef({ x: 0, y: 0 });
   const [dragging, setDragging] = useState(false);
   const [innerValue, setInnerValue] = useState(() =>
     clampDialValue(defaultValue, min, max, step),
@@ -389,10 +392,13 @@ export function UiRotaryDial({
     onChange?.(next);
   };
 
-  const updateFromPointer = (clientX: number, clientY: number) => {
+  const updateFromPointer = (clientX: number, clientY: number, refresh = false) => {
     const el = knobRef.current;
     if (!el) return;
-    const rect = el.getBoundingClientRect();
+    const rect =
+      refresh || !dialRectRef.current
+        ? (dialRectRef.current = el.getBoundingClientRect())
+        : dialRectRef.current;
     if (rect.width <= 0 || rect.height <= 0) return;
     const next = pointerDeltaToDialValue(
       clientX - (rect.left + rect.width * 0.5),
@@ -405,20 +411,39 @@ export function UiRotaryDial({
     if (next !== null) commitValue(next);
   };
 
+  useEffect(
+    () => () => {
+      if (dialRafRef.current) cancelAnimationFrame(dialRafRef.current);
+    },
+    [],
+  );
+
   const onPointerDown = (event: ReactPointerEvent<HTMLDivElement>) => {
     setDragging(true);
     knobRef.current?.focus();
     knobRef.current?.setPointerCapture?.(event.pointerId);
-    updateFromPointer(event.clientX, event.clientY);
+    updateFromPointer(event.clientX, event.clientY, true);
   };
 
   const onPointerMove = (event: ReactPointerEvent<HTMLDivElement>) => {
     if (!dragging) return;
-    updateFromPointer(event.clientX, event.clientY);
+    dialCoordsRef.current.x = event.clientX;
+    dialCoordsRef.current.y = event.clientY;
+    if (!dialRafRef.current) {
+      dialRafRef.current = requestAnimationFrame(() => {
+        dialRafRef.current = 0;
+        updateFromPointer(dialCoordsRef.current.x, dialCoordsRef.current.y, false);
+      });
+    }
   };
 
   const onPointerUp = (event: ReactPointerEvent<HTMLDivElement>) => {
     if (!dragging) return;
+    if (dialRafRef.current) {
+      cancelAnimationFrame(dialRafRef.current);
+      dialRafRef.current = 0;
+    }
+    dialRectRef.current = null;
     setDragging(false);
     knobRef.current?.releasePointerCapture?.(event.pointerId);
   };
@@ -725,6 +750,9 @@ export function UiElasticSlider({
   ...rest
 }: UiElasticSliderProps) {
   const inputId = useId();
+  const dragRectRef = useRef<DOMRect | null>(null);
+  const stretchRafRef = useRef(0);
+  const lastXRef = useRef(0);
   const [innerValue, setInnerValue] = useState(defaultValue);
   const [dragging, setDragging] = useState(false);
   const [stretchX, setStretchX] = useState(0);
@@ -734,14 +762,35 @@ export function UiElasticSlider({
   const percent = ((clamped - min) / span) * 100;
   const displayValue = `${clamped}${unit}`;
 
+  useEffect(
+    () => () => {
+      if (stretchRafRef.current) cancelAnimationFrame(stretchRafRef.current);
+    },
+    [],
+  );
+
   const onPointerMove = (e: ReactPointerEvent<HTMLInputElement>) => {
     if (!dragging || disabled) return;
-    const rect = e.currentTarget.getBoundingClientRect();
-    if (rect.width <= 0) return;
-    setStretchX(computeElasticStretch(e.clientX, rect.left, rect.right));
+    if (!dragRectRef.current) {
+      dragRectRef.current = e.currentTarget.getBoundingClientRect();
+    }
+    lastXRef.current = e.clientX;
+    if (!stretchRafRef.current) {
+      stretchRafRef.current = requestAnimationFrame(() => {
+        stretchRafRef.current = 0;
+        const rect = dragRectRef.current;
+        if (!rect || rect.width <= 0) return;
+        setStretchX(computeElasticStretch(lastXRef.current, rect.left, rect.right));
+      });
+    }
   };
 
   const release = () => {
+    if (stretchRafRef.current) {
+      cancelAnimationFrame(stretchRafRef.current);
+      stretchRafRef.current = 0;
+    }
+    dragRectRef.current = null;
     setDragging(false);
     setStretchX(0);
   };
@@ -786,8 +835,11 @@ export function UiElasticSlider({
             if (value === undefined) setInnerValue(next);
             onValueChange?.(next);
           }}
-          onPointerDown={() => {
-            if (!disabled) setDragging(true);
+          onPointerDown={(e) => {
+            if (!disabled) {
+              dragRectRef.current = e.currentTarget.getBoundingClientRect();
+              setDragging(true);
+            }
           }}
           onPointerMove={onPointerMove}
           onPointerUp={release}

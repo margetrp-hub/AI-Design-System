@@ -1,88 +1,135 @@
 <script setup lang="ts">
 import { ref, useId, watch, type Component } from "vue";
 import { ChevronDown } from "@lucide/vue";
-import { groups, navigationSections } from "./library";
+import { groups, navigationTiers, type NavigationHubItem, type NavigationTier } from "./library";
+
 const props = defineProps<{
   active: string;
   icons: Record<string, Component>;
   colors: Record<string, string>;
 }>();
-defineEmits<{ navigate: [] }>();
+
+const emit = defineEmits<{
+  navigate: [view?: string];
+}>();
+
 const install = groups.find((group) => group.id === "install")!;
 const navId = useId();
-const expanded = ref(
-  new Set([
-    navigationSections.find((section) => section.ids.includes(props.active))
-      ?.label || navigationSections[0].label,
-  ]),
-);
+
+function initialExpanded(): Set<string> {
+  const open = new Set<string>();
+  for (const tier of navigationTiers) {
+    if (tier.defaultExpanded || tier.hubs.some((h) => h.ids.includes(props.active))) {
+      open.add(tier.label);
+    }
+  }
+  return open;
+}
+
+const expanded = ref<Set<string>>(initialExpanded());
+
 watch(
   () => props.active,
   (active) => {
-    const label = navigationSections.find((section) =>
-      section.ids.includes(active),
-    )?.label;
-    if (label) expanded.value.add(label);
+    const tier = navigationTiers.find((t) =>
+      t.hubs.some((h) => h.ids.includes(active)),
+    );
+    if (tier) expanded.value.add(tier.label);
   },
 );
+
 function toggle(label: string) {
-  if (expanded.value.has(label)) expanded.value.delete(label);
-  else expanded.value.add(label);
+  const next = new Set(expanded.value);
+  if (next.has(label)) next.delete(label);
+  else next.add(label);
+  expanded.value = next;
+}
+
+function tierIncludesActive(tier: NavigationTier): boolean {
+  return tier.hubs.some((h) => h.ids.includes(props.active));
+}
+
+function hubHref(hub: NavigationHubItem): string {
+  return "#" + hub.primaryId;
+}
+
+function handleHubClick(event: MouseEvent, targetId: string) {
+  if (
+    event.defaultPrevented ||
+    event.button !== 0 ||
+    event.metaKey ||
+    event.ctrlKey ||
+    event.shiftKey ||
+    event.altKey
+  ) {
+    return;
+  }
+  event.preventDefault();
+  emit("navigate", targetId);
 }
 </script>
+
 <template>
   <nav class="catalog-navigation" aria-label="组件库导航">
     <div class="catalog-nav-scroll">
       <div
-        v-for="(section, index) in navigationSections"
-        :key="section.label || 'entry'"
+        v-for="(tier, index) in navigationTiers"
+        :key="tier.id"
         class="catalog-nav-group"
-        :class="{ 'catalog-nav-entry': !section.label }"
+        :data-tier="tier.id"
         role="group"
-        :aria-label="section.label || '浏览入口'"
+        :aria-label="tier.label"
       >
-        <h2 v-if="section.label">
+        <h2>
           <button
             type="button"
             class="catalog-group-toggle"
-            :aria-expanded="expanded.has(section.label)"
+            :aria-expanded="expanded.has(tier.label)"
             :aria-controls="navId + '-group-' + index"
-            :data-active="section.ids.includes(active) || undefined"
-            @click="toggle(section.label)"
+            :data-active="tierIncludesActive(tier) ? 'true' : undefined"
+            @click="toggle(tier.label)"
           >
-            <span>{{ section.label }}</span>
+            <span>{{ tier.label }}</span>
             <small
-              v-if="
-                section.ids.includes(active) && !expanded.has(section.label)
-              "
-              >当前</small
-            ><span
+              v-if="tierIncludesActive(tier) && !expanded.has(tier.label)"
+            >当前</small>
+            <span
               v-else
               class="catalog-group-count"
               aria-hidden="true"
-              >{{ section.ids.length }}</span
-            >
+            >{{ tier.hubs.length }}</span>
             <ChevronDown aria-hidden="true" />
           </button>
         </h2>
         <div
           :id="navId + '-group-' + index"
-          v-show="!section.label || expanded.has(section.label)"
+          v-show="expanded.has(tier.label)"
           class="catalog-nav-links"
         >
           <a
-            v-for="group in section.ids.map((id) =>
-              groups.find((item) => item.id === id)!,
-            )"
-            :key="group.id"
-            :href="'#' + group.id"
-            :aria-current="active === group.id ? 'page' : undefined"
-            @click="$emit('navigate')"
+            v-for="hub in tier.hubs"
+            :key="hub.id"
+            :href="hubHref(hub)"
+            class="catalog-nav-item"
+            :aria-current="hub.ids.includes(active) ? 'page' : undefined"
+            :data-active="hub.ids.includes(active) ? 'true' : undefined"
+            @click="handleHubClick($event, hub.primaryId)"
           >
             <component
-              :is="icons[group.id]"
+              :is="icons[hub.primaryId]"
               aria-hidden="true"
-            /><span>{{ group.label }}</span>
+            />
+            <span>{{ hub.label }}</span>
+            <small
+              v-if="hub.badge"
+              class="catalog-nav-badge"
+              aria-hidden="true"
+            >{{ hub.badge }}</small>
+            <small
+              v-else-if="hub.ids.length > 1"
+              class="catalog-nav-subcount"
+              aria-hidden="true"
+            >{{ hub.ids.length }}</small>
           </a>
         </div>
       </div>
@@ -90,13 +137,15 @@ function toggle(label: string) {
     <div class="catalog-nav-footer">
       <a
         :href="'#' + install.id"
+        class="catalog-nav-item"
         :aria-current="active === install.id ? 'page' : undefined"
-        @click="$emit('navigate')"
-        ><component :is="icons.install" aria-hidden="true" /><span>{{
-          install.label
-        }}</span></a
+        :data-active="active === install.id ? 'true' : undefined"
+        @click="handleHubClick($event, install.id)"
       >
-      <p>Vue · React · AI Skill</p>
+        <component :is="icons.install" aria-hidden="true" />
+        <span>{{ install.label }}</span>
+      </a>
+      <p>Vue 3 · React 19 · MCP &amp; Skill</p>
     </div>
   </nav>
 </template>

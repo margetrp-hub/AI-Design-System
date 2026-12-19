@@ -15,8 +15,8 @@
   text-autospace: no-autospace;
 }
 :where(.ui-theme) :where(button, a, input, select, textarea, [tabindex]):focus-visible {
-  outline: 2px solid var(--ui-accent);
-  outline-offset: 3px;
+  outline: var(--ui-focus-ring-width, 2px) solid color-mix(in srgb, var(--ui-accent) 88%, transparent);
+  outline-offset: var(--ui-focus-ring-offset, 2px);
 }
 :where(.ui-theme) :where(a) {
   color: var(--ui-accent);
@@ -65,8 +65,14 @@
   transition:
     background-color var(--ui-fast) var(--ui-ease-out, var(--ui-ease)),
     border-color var(--ui-fast) var(--ui-ease-out, var(--ui-ease)),
+    color var(--ui-fast) var(--ui-ease-out, var(--ui-ease)),
     box-shadow var(--ui-fast) var(--ui-ease-out, var(--ui-ease)),
     transform var(--ui-fast) var(--ui-ease-out, var(--ui-ease));
+}
+.ui-button:focus-visible {
+  outline: var(--ui-focus-ring-width, 2px) solid var(--ui-accent);
+  outline-offset: var(--ui-focus-ring-offset, 2px);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--ui-accent) 14%, transparent);
 }
 .ui-button:hover:not(:disabled) {
   background: var(--ui-soft);
@@ -166,15 +172,21 @@
   min-height: var(--ui-control);
   width: 100%;
   min-width: 0;
-  padding: 7px 10px;
+  padding: 6px 11px;
   border: 1px solid color-mix(in srgb, var(--ui-input-border) 68%, var(--ui-border));
   border-radius: var(--ui-radius);
   color: var(--ui-text);
   background-color: var(--ui-surface);
-  line-height: 1.4;
+  line-height: 1.35;
   transition:
     border-color var(--ui-fast) var(--ui-ease-out, var(--ui-ease)),
+    background-color var(--ui-fast) var(--ui-ease-out, var(--ui-ease)),
     box-shadow var(--ui-fast) var(--ui-ease-out, var(--ui-ease));
+}
+textarea.ui-input,
+.ui-textarea {
+  padding: 8px 11px;
+  line-height: 1.5;
 }
 .ui-input:hover:not(:disabled):not(:focus-visible),
 .ui-select:hover:not(:disabled):not(:focus-visible) {
@@ -493,10 +505,12 @@ select.ui-input,
   animation: ui-dialog-enter var(--ui-enter) var(--ui-ease-out, var(--ui-ease));
 }
 .ui-overlay[data-state="closed"] {
-  animation: ui-fade var(--ui-fast) reverse;
+  animation: ui-fade var(--ui-fast) var(--ui-ease-in, ease-in) reverse forwards;
+  pointer-events: none;
 }
 .ui-dialog[data-state="closed"] {
-  animation: ui-dialog-enter var(--ui-fast) reverse;
+  animation: ui-dialog-enter var(--ui-fast) var(--ui-ease-in, ease-in) reverse forwards;
+  pointer-events: none;
 }
 .ui-table-scroll {
   position: relative;
@@ -519,12 +533,14 @@ select.ui-input,
   border-collapse: collapse;
   text-align: left;
   font-size: 0.94em;
+  font-variant-numeric: tabular-nums;
 }
 .ui-table th {
   background: var(--ui-soft);
   color: var(--ui-muted);
-  font-weight: 500;
-  font-size: 0.9em;
+  font-weight: 600;
+  font-size: 0.86em;
+  letter-spacing: 0.01em;
 }
 .ui-table :where(th, td) {
   padding: 10px 14px;
@@ -749,32 +765,54 @@ select.ui-input,
   transform: translate3d(var(--ui-tab-indicator-x, 0px), 0, 0)
     scaleX(var(--ui-tab-indicator-scale, 0));
   opacity: var(--ui-tab-indicator-opacity, 0);
+  will-change: transform, opacity;
   pointer-events: none;
-}
-.ui-tabs[data-variant="segment"] .ui-tabs-indicator {
-  display: none;
-}
-.ui-tab:disabled {
-  opacity: 0.45;
-  cursor: not-allowed;
 }
 .ui-tabs[data-variant="segment"] > .ui-tabs-list {
   display: inline-flex;
   max-width: 100%;
   gap: 3px;
-  padding: 4px;
+  padding: 3px;
   border: 1px solid var(--ui-border);
   background: var(--ui-soft);
-  border-radius: calc(var(--ui-radius) + 4px);
+  border-radius: calc(var(--ui-radius) + 3px);
 }
 .ui-tabs[data-variant="segment"] .ui-tab {
+  position: relative;
+  z-index: 1;
   padding: 5px 14px;
   border: 0;
   border-radius: var(--ui-radius);
+  transition:
+    color var(--ui-fast) var(--ui-ease-out, var(--ui-ease)),
+    background-color var(--ui-fast) var(--ui-ease-out, var(--ui-ease));
 }
 .ui-tabs[data-variant="segment"] .ui-tab[data-state="active"] {
   background: var(--ui-surface);
   box-shadow: var(--ui-shadow);
+}
+.ui-tabs[data-variant="segment"] .ui-tabs-indicator {
+  display: block;
+  z-index: 0;
+  top: var(--ui-tab-indicator-y, 3px);
+  bottom: auto;
+  width: var(--ui-tab-indicator-w, 0px);
+  height: var(--ui-tab-indicator-h, calc(100% - 6px));
+  border-radius: var(--ui-radius);
+  background: var(--ui-seg-bg, var(--ui-surface));
+  border: var(--ui-seg-border, 0);
+  box-shadow: var(--ui-seg-shadow, var(--ui-shadow));
+  transform: translate3d(var(--ui-tab-indicator-x, 0px), 0, 0);
+}
+.ui-theme .ui-tabs[data-variant="segment"] .ui-tabs-list[data-indicator-ready="true"] .ui-tab[data-state="active"],
+.ui-tabs[data-variant="segment"] .ui-tabs-list[data-indicator-ready="true"] .ui-tab[data-state="active"] {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+}
+.ui-tab:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
 }
 .ui-tab-content {
   padding-top: 18px;
@@ -808,7 +846,10 @@ select.ui-input,
   cursor: not-allowed;
 }
 .ui-chevron {
-  transition: transform var(--ui-normal);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform var(--ui-normal) var(--ui-ease-spring, var(--ui-ease-out));
 }
 .ui-accordion-trigger[data-state="open"] .ui-chevron {
   transform: rotate(180deg);
@@ -842,6 +883,7 @@ select.ui-input,
 .ui-menu {
   min-width: 220px;
   padding: 5px;
+  border-radius: min(var(--ui-panel-radius), 12px);
   max-height: min(360px, var(--reka-popper-available-height, 80dvh));
   overflow: auto;
 }
@@ -858,13 +900,21 @@ select.ui-input,
   min-height: var(--ui-control);
   padding: 7px 10px;
   outline: none;
-  border-radius: calc(var(--ui-radius) - 2px);
+  border-radius: max(4px, calc(min(var(--ui-panel-radius), 12px) - 5px));
   cursor: pointer;
   user-select: none;
+  transition:
+    background-color var(--ui-fast) var(--ui-ease-out, var(--ui-ease)),
+    color var(--ui-fast) var(--ui-ease-out, var(--ui-ease)),
+    transform var(--ui-fast) var(--ui-ease-spring, var(--ui-ease-out));
 }
 .ui-menu-item[data-highlighted] {
   color: var(--ui-accent);
   background: var(--ui-accent-soft);
+  transform: translate3d(2px, 0, 0);
+}
+.ui-menu-item[data-highlighted]:dir(rtl) {
+  transform: translate3d(-2px, 0, 0);
 }
 .ui-menu-item[data-disabled] {
   opacity: 0.45;
@@ -957,6 +1007,22 @@ select.ui-input,
   font-size: 0.86em;
   max-width: min(280px, calc(100vw - 24px));
 }
+:is(.ui-menu, .ui-popover, .ui-popconfirm, .ui-tooltip)[data-side="top"] {
+  --ui-pop-x: 0px;
+  --ui-pop-y: 4px;
+}
+:is(.ui-menu, .ui-popover, .ui-popconfirm, .ui-tooltip)[data-side="bottom"] {
+  --ui-pop-x: 0px;
+  --ui-pop-y: -4px;
+}
+:is(.ui-menu, .ui-popover, .ui-popconfirm, .ui-tooltip)[data-side="left"] {
+  --ui-pop-x: 4px;
+  --ui-pop-y: 0px;
+}
+:is(.ui-menu, .ui-popover, .ui-popconfirm, .ui-tooltip)[data-side="right"] {
+  --ui-pop-x: -4px;
+  --ui-pop-y: 0px;
+}
 .ui-menu[data-state="open"],
 .ui-popover[data-state="open"],
 .ui-popconfirm[data-state="open"],
@@ -969,6 +1035,7 @@ select.ui-input,
 .ui-popconfirm[data-state="closed"],
 .ui-tooltip[data-state="closed"] {
   animation: none;
+  pointer-events: none;
 }
 .ui-combobox-anchor {
   position: relative;
@@ -1022,13 +1089,15 @@ select.ui-input,
   animation: ui-sheet-right var(--ui-enter) var(--ui-ease-out, var(--ui-ease));
 }
 .ui-dialog[data-placement="right"][data-state="closed"] {
-  animation: ui-sheet-right var(--ui-fast) reverse;
+  animation: ui-sheet-right var(--ui-fast) var(--ui-ease-in, ease-in) reverse forwards;
+  pointer-events: none;
 }
 .ui-dialog[data-placement="bottom"][data-state="open"] {
   animation: ui-sheet-bottom var(--ui-enter) var(--ui-ease-out, var(--ui-ease));
 }
 .ui-dialog[data-placement="bottom"][data-state="closed"] {
-  animation: ui-sheet-bottom var(--ui-fast) reverse;
+  animation: ui-sheet-bottom var(--ui-fast) var(--ui-ease-in, ease-in) reverse forwards;
+  pointer-events: none;
 }
 .ui-alert {
   display: flex;
@@ -1256,6 +1325,39 @@ select.ui-input,
   width: 14px;
   height: 14px;
   flex: none;
+  transition: transform var(--ui-fast) var(--ui-ease-spring, var(--ui-ease-out));
+}
+.ui-copy[data-state="idle"] .ui-button:hover:not(:disabled) .ui-copy-icon {
+  transform: translate3d(0.5px, -0.5px, 0);
+}
+.ui-copy[data-state="copied"] .ui-copy-icon {
+  animation: ui-icon-pop 240ms var(--ui-ease-spring, cubic-bezier(0.22, 1.28, 0.36, 1)) both;
+}
+.ui-copy[data-state="copied"] .ui-copy-icon polyline {
+  stroke-dasharray: 24;
+  stroke-dashoffset: 0;
+  animation: ui-check-draw 260ms var(--ui-ease-out, ease-out) both;
+}
+.ui-copy[data-state="error"] .ui-copy-icon {
+  animation: ui-icon-pop 240ms var(--ui-ease-spring, cubic-bezier(0.22, 1.28, 0.36, 1)) both;
+}
+@keyframes ui-check-draw {
+  from {
+    stroke-dashoffset: 24;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes ui-icon-pop {
+  0% {
+    opacity: 0.4;
+    transform: scale(0.72);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
 }
 .ui-copy[data-state="copied"] .ui-button {
   border-color: color-mix(in srgb, var(--ui-success) 48%, var(--ui-border));
@@ -1347,7 +1449,8 @@ select.ui-input,
   animation: ui-pop-in var(--ui-enter) var(--ui-ease-out, var(--ui-ease));
 }
 .ui-toast[data-state="closed"] {
-  animation: ui-fade var(--ui-fast) reverse;
+  animation: ui-fade var(--ui-fast) var(--ui-ease-in, ease-in) reverse forwards;
+  pointer-events: none;
 }
 .ui-toast[data-swipe="move"] {
   transform: translateX(var(--reka-toast-swipe-move-x));
@@ -1676,11 +1779,11 @@ select.ui-input,
 @keyframes ui-pop-in {
   from {
     opacity: 0;
-    transform: translateY(4px) scale(0.98);
+    transform: translate3d(var(--ui-pop-x, 0px), var(--ui-pop-y, 4px), 0) scale(0.975);
   }
   to {
     opacity: 1;
-    transform: translateY(0) scale(1);
+    transform: translate3d(0, 0, 0) scale(1);
   }
 }
 @keyframes ui-sheet-right {
@@ -2471,10 +2574,16 @@ select.ui-input,
 }
 
 /* Instant synchronized theme transitions without staggered white/dark flash */
-:root[data-ui-theme-switching="true"] *,
-:root[data-ui-theme-switching="true"] *::before,
-:root[data-ui-theme-switching="true"] *::after {
+[data-ui-theme-switching="true"],
+[data-ui-theme-switching="true"] *,
+[data-ui-theme-switching="true"] *::before,
+[data-ui-theme-switching="true"] *::after {
   transition: none !important;
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 180ms;
+  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 /* Desktop frameless window regions (Electron / WebView2 / Tauri) */

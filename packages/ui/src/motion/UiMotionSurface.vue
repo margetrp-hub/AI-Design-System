@@ -15,6 +15,10 @@ let observer: IntersectionObserver | undefined;
 let pointerRaf = 0;
 let pendingPointerX = 0;
 let pendingPointerY = 0;
+let cachedRect: DOMRect | null = null;
+function refreshRect() {
+  if (root.value) cachedRect = root.value.getBoundingClientRect();
+}
 function applyPointerVars(x: number, y: number) {
   root.value?.style.setProperty("--ui-pointer-x", String(x));
   root.value?.style.setProperty("--ui-pointer-y", String(y));
@@ -24,13 +28,14 @@ function reset() {
     cancelAnimationFrame(pointerRaf);
     pointerRaf = 0;
   }
+  cachedRect = null;
   applyPointerVars(0, 0);
 }
 function flushPointer() {
   pointerRaf = 0;
   const el = root.value;
   if (!el) return;
-  const box = el.getBoundingClientRect();
+  const box = cachedRect ?? (cachedRect = el.getBoundingClientRect());
   if (box.width <= 0 || box.height <= 0) return;
   applyPointerVars(
     (pendingPointerX - box.left) / box.width - 0.5,
@@ -94,6 +99,7 @@ onUnmounted(() => {
     :data-effect="effect"
     :data-seen="seen"
     :data-reduced="reduced || disabled"
+    @pointerenter="refreshRect"
     @pointermove="move"
     @pointerleave="reset"
     @pointercancel="reset"

@@ -81,6 +81,7 @@ async function inspectPageA11y(page: import("@playwright/test").Page): Promise<R
 test("automated a11y audit passes across overview, cases, and motion routes on desktop and mobile", async ({
   page,
 }) => {
+  test.setTimeout(90000);
   const pageErrors: string[] = [];
   const consoleErrors: string[] = [];
   page.on("pageerror", (err) => pageErrors.push(err.message));

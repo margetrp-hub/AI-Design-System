@@ -18,6 +18,7 @@ const scale = computed(() =>
   fit.value ? Math.min(1, available.value / width.value) : 1,
 );
 let observer: ResizeObserver | undefined;
+let resizeRaf = 0;
 function dimension(event: Event, axis: "width" | "height", commit = false) {
   const input = event.target as HTMLInputElement;
   const min = 320;
@@ -30,13 +31,20 @@ function dimension(event: Event, axis: "width" | "height", commit = false) {
   input.value = String(target.value);
 }
 onMounted(() => {
-  observer = new ResizeObserver(
-    (entries) =>
-      (available.value = Math.max(1, entries[0].contentRect.width - 32)),
-  );
-  observer.observe(stage.value!);
+  observer = new ResizeObserver((entries) => {
+    const nextAvail = Math.max(1, entries[0].contentRect.width - 32);
+    cancelAnimationFrame(resizeRaf);
+    resizeRaf = requestAnimationFrame(() => {
+      resizeRaf = 0;
+      available.value = nextAvail;
+    });
+  });
+  if (stage.value) observer.observe(stage.value);
 });
-onUnmounted(() => observer?.disconnect());
+onUnmounted(() => {
+  cancelAnimationFrame(resizeRaf);
+  observer?.disconnect();
+});
 </script>
 <template>
   <section class="ui-viewport-frame" :aria-label="title + '分辨率预览'">

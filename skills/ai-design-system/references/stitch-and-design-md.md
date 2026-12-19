@@ -6,12 +6,12 @@
 
 仓根 [`DESIGN.md`](../../../DESIGN.md) 与消费项目根目录 `DESIGN.md` 采用双层结构（YAML 机器可读令牌 + Markdown 人类可读设计意图）：
 
-1. **YAML Frontmatter / 代码块令牌**：定义 `version: "alpha"`、`name`、`description`、`colors`、`typography`、`rounded`、`spacing`、`motion`、`components`（支持 `{colors.primary}` 与 `{typography.body-md}` 路径引用）。
+1. **YAML Frontmatter / 代码块令牌**：定义 `version: "1.24.0"`、`name`、`description`、`colors`、`typography`、`rounded`、`spacing`、`motion`、`components`（支持 `{colors.primary}` 与 `{typography.body-md}` 路径引用）。
 2. **10 节推荐顺序**：`Overview` → `Colors` → `Typography` → `Layout` → `Elevation & Depth` → `Shapes` → `Motion & Micro-interaction` → `Voice & Content Strategy` → `Components` → `Do's and Don'ts`。
-3. **Atmospheric Glass 双层栈**：
+3. **Atmospheric Glass 双层栈（严守 GPU 模糊半径预算）**：
    - Base：低噪声多停点微光渐变（避免压过前景可读性）；
-   - Level 2 标准玻璃面：`backdrop-filter: blur(20px)` + 1px 半透高光描边；
-   - Level 3 悬浮弹层/模态：`backdrop-filter: blur(40px)` + 更高遮蔽不透明度；
+   - Level 2 标准玻璃面：`backdrop-filter: blur(12px)`–`blur(16px)` + 1px 半透高光描边；
+   - Level 3 悬浮弹层/模态：使用 `material="frosted"` 或 `backdrop-filter: blur(16px)` + 更高遮蔽不透明度（避免 `>=30px` 大半径模糊引发掉帧）；
    - `-webkit-backdrop-filter` 始终写在标准 `backdrop-filter` 之前，确保构建压缩工具保留标准声明。
 
 ## 2. `stitch-skills` 反向抽离与提示词扩写（`/extract-design-md` & `/enhance-prompt`）

@@ -927,7 +927,6 @@ function onPuckUp() {
 .glass-study-caption small { font-size: 12px; font-weight: 400; opacity: .9; }
 
 .glass-study-scene .ui-surface {
-  --ui-surface: #ffffff;
   --ui-glass-fill: rgba(15, 23, 42, 0.36);
   --ui-glass-blur: var(--glass-study-frost, 3px);
 }

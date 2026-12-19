@@ -2,8 +2,9 @@
 let mountedThemeCount = 0;
 </script>
 <script setup lang="ts">
-import { computed, onMounted, onUnmounted, provide } from "vue";
+import { computed, onMounted, onUnmounted, provide, ref, watch } from "vue";
 import type { DesignStyle, FontFamily, Material, Decoration, ButtonFeel, MotionPreset } from "@ai-design-system/tokens";
+import { suppressThemeSwitchTransitions } from "@ai-design-system/tokens/appearance-presets";
 import {
   themeKey,
   themeAttrs,
@@ -37,6 +38,7 @@ const props = defineProps<{
   dir?: TextDirection;
   messages?: PartialUiMessages;
 }>();
+const rootEl = ref<HTMLElement | null>(null);
 const theme = computed(() =>
   resolveThemePreset(props.theme, {
     skin: props.skin,
@@ -58,6 +60,13 @@ const theme = computed(() =>
     messages: props.messages,
   }),
 );
+watch(
+  () => [theme.value.mode, theme.value.design, theme.value.palette],
+  () => {
+    if (rootEl.value) suppressThemeSwitchTransitions(rootEl.value);
+  },
+  { flush: "sync" },
+);
 onMounted(() => {
   mountedThemeCount += 1;
   if (mountedThemeCount === 1 && typeof document !== "undefined") {
@@ -73,5 +82,5 @@ onUnmounted(() => {
 provide(themeKey, theme);
 </script>
 <template>
-  <div class="ui-theme" v-bind="themeAttrs(theme)"><slot /></div>
+  <div ref="rootEl" class="ui-theme" v-bind="themeAttrs(theme)"><slot /></div>
 </template>

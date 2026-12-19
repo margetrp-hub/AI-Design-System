@@ -12,12 +12,14 @@ export {
   DEFAULT_DESIGNS,
   DEFAULT_PALETTES,
   DEFAULT_FONTS,
+  EXTENDED_BUNDLES,
   LEGACY_THEME_PACK_ALIASES,
   THEME_PACKS,
   THEME_PACK_LIST,
   THEME_PRESETS,
   applyAppearanceToRoot,
   resolveThemePack,
+  suppressThemeSwitchTransitions,
   withThemeTransition,
   type AppearanceTab,
   type AppearanceBundlePreview,
@@ -35,8 +37,9 @@ export {
 } from "@ai-design-system/tokens/appearance-presets";
 </script>
 <script setup lang="ts">
-import { computed, getCurrentInstance, useId } from "vue";
+import { computed, getCurrentInstance, ref, useId, useSlots } from "vue";
 import {
+  ALL_BUNDLES,
   ALL_FONTS,
   ALL_PALETTES,
   DEFAULT_BUNDLES,
@@ -47,6 +50,7 @@ import {
   DEFAULT_PALETTES,
   normalizeAppearanceFontMetrics,
   resolveAppearanceBundlePreview,
+  suppressThemeSwitchTransitions,
   type AppearanceBundleOption,
   type AppearanceDecorationOption,
   type AppearanceDensityOption,
@@ -79,6 +83,10 @@ const props = withDefaults(
     fontSize?: number;
     density?: "comfortable" | "compact";
     bundles?: ReadonlyArray<AppearanceBundleOption>;
+    moreBundles?: ReadonlyArray<AppearanceBundleOption>;
+    showMoreBundles?: boolean;
+    defaultMoreOpen?: boolean;
+    transition?: boolean;
     designs?: ReadonlyArray<AppearanceDesignOption>;
     palettes?: ReadonlyArray<AppearancePaletteOption>;
     decorations?: ReadonlyArray<AppearanceDecorationOption>;
@@ -114,6 +122,10 @@ const props = withDefaults(
     fontSize: 15,
     density: "comfortable",
     bundles: () => DEFAULT_BUNDLES,
+    moreBundles: undefined,
+    showMoreBundles: false,
+    defaultMoreOpen: false,
+    transition: true,
     designs: () => DEFAULT_DESIGNS,
     palettes: () => DEFAULT_PALETTES,
     decorations: undefined,
@@ -172,6 +184,14 @@ const BUNDLE_CRAFT_TAGS: Record<string, [string, string]> = {
   liquid: ["磨砂悬浮", "Frosted Glass"],
   "frost-gold": ["曜石鎏金", "Obsidian 24K"],
   ink: ["锐角网格", "Sharp Grid"],
+  frost: ["冰晶磨砂", "Glacier Glass"],
+  tonal: ["色调分层", "Tonal M3"],
+  atelier: ["柔光展陈", "Soft Gallery"],
+  wasteland: ["重工蓝图", "Blueprint"],
+  pop: ["硬线撞色", "Hard Pop"],
+  nexus: ["高密中台", "Dense Ops"],
+  bento: ["暖白柔影", "Warm Bento"],
+  obsidian: ["极光终端", "OLED Aurora"],
 };
 
 const EN_PALETTE_LABELS: Record<string, string> = {
@@ -216,6 +236,9 @@ const safeMax = computed(() => metrics.value.safeMax);
 const safeSize = computed(() => metrics.value.safeSize);
 
 const instance = getCurrentInstance();
+const slots = useSlots();
+const moreOpen = ref(props.defaultMoreOpen);
+const moreDrawerId = `${baseId}-more`;
 const themeLocale = useUiLocale();
 const resolvedLocale = computed(() => props.locale ?? themeLocale.locale.value ?? "zh-CN");
 const isEn = computed(() => String(resolvedLocale.value).toLowerCase().startsWith("en"));
@@ -244,8 +267,13 @@ const shouldShowReset = computed(
   () => props.showReset ?? Boolean(instance?.vnode.props?.onReset),
 );
 
+function guardThemeSwitch() {
+  if (props.transition !== false) suppressThemeSwitchTransitions();
+}
+
 function selectModePref(next: "light" | "dark" | "system") {
   if (props.modeLocked) return;
+  guardThemeSwitch();
   emit("update:modePreference", next);
   if (next === "light" || next === "dark") {
     emit("update:mode", next);
@@ -259,6 +287,21 @@ function selectModePref(next: "light" | "dark" | "system") {
         : "light");
     emit("update:mode", resolved);
   }
+}
+
+function selectBundle(bundle: AppearanceBundleOption) {
+  guardThemeSwitch();
+  emit("select-bundle", bundle);
+}
+
+function selectPalette(value: string) {
+  guardThemeSwitch();
+  emit("update:palette", value);
+}
+
+function handleReset() {
+  guardThemeSwitch();
+  emit("reset");
 }
 
 function labelForBundle(bundle: AppearanceBundleOption): string {
@@ -309,13 +352,13 @@ const activeFontLabel = computed(() => {
   return found ? labelForFont(found) : props.font;
 });
 
-const resolvedBundles = computed(() => {
+function mapBundleEntries(list: ReadonlyArray<AppearanceBundleOption>) {
   const pairCounts = new Map<string, number>();
-  for (const b of props.bundles) {
+  for (const b of list) {
     const k = `${b.design}::${b.palette}`;
     pairCounts.set(k, (pairCounts.get(k) ?? 0) + 1);
   }
-  return props.bundles.map((bundle) => {
+  return list.map((bundle) => {
     const key = `${bundle.design}::${bundle.palette}`;
     const hasDuplicatePair = (pairCounts.get(key) ?? 0) > 1;
     const active = props.pack
@@ -335,11 +378,34 @@ const resolvedBundles = computed(() => {
       active,
     };
   });
+}
+
+const resolvedBundles = computed(() => mapBundleEntries(props.bundles));
+
+const resolvedMoreBundles = computed(() => {
+  const source =
+    props.moreBundles ??
+    (props.showMoreBundles
+      ? ALL_BUNDLES.filter(
+          (item) => !props.bundles.some((b) => (b.packId ?? b.id) === (item.packId ?? item.id)),
+        )
+      : []);
+  return mapBundleEntries(source);
 });
 
+const hasMoreSection = computed(
+  () => resolvedMoreBundles.value.length > 0 || Boolean(slots.more),
+);
+
 const activeThemeShortLabel = computed(() => {
-  const activeEntry = resolvedBundles.value.find((e) => e.active);
+  const activeEntry =
+    resolvedBundles.value.find((e) => e.active) ??
+    resolvedMoreBundles.value.find((e) => e.active);
   if (activeEntry) return activeEntry.shortLabel;
+  if (props.pack) {
+    const fallbackPack = ALL_BUNDLES.find((b) => (b.packId ?? b.id) === props.pack);
+    if (fallbackPack) return labelForBundle(fallbackPack);
+  }
   return activePaletteLabel.value;
 });
 
@@ -431,7 +497,7 @@ function setFontSize(next: number) {
             :title="entry.bundle.description || entry.bundle.label"
             :data-active="entry.active ? 'true' : undefined"
             :aria-pressed="entry.active"
-            @click="emit('select-bundle', entry.bundle)"
+            @click="selectBundle(entry.bundle)"
           >
             <span v-if="entry.active" class="ui-ap-check" aria-hidden="true">
               <svg width="10" height="10" viewBox="0 0 12 12" fill="none">
@@ -444,18 +510,24 @@ function setFontSize(next: number) {
               :data-design="entry.bundle.design"
               :data-glass="entry.preview.glass ? 'true' : undefined"
               :data-dark-lock="entry.bundle.previewDarkLock ? 'true' : undefined"
-              :style="{ background: entry.preview.bg, borderColor: entry.preview.border }"
+              :style="{
+                '--ap-bg': entry.preview.bg,
+                '--ap-border': entry.preview.border,
+                '--ap-surface': entry.preview.surface,
+                '--ap-accent': entry.preview.accent,
+                '--ap-text': entry.preview.text || entry.preview.accent,
+              }"
             >
               <div class="ui-ap-mini-bar">
-                <span class="ui-ap-mini-dot" :style="{ background: entry.preview.accent }" />
-                <span class="ui-ap-mini-dot-muted" :style="{ background: entry.preview.text || entry.preview.accent }" />
-                <span class="ui-ap-mini-pill" :style="{ background: entry.preview.accent }" />
+                <span class="ui-ap-mini-dot" />
+                <span class="ui-ap-mini-dot-muted" />
+                <span class="ui-ap-mini-pill" />
               </div>
               <div class="ui-ap-mini-cols">
-                <span class="ui-ap-mini-rail" :style="{ background: entry.preview.surface }" />
-                <div class="ui-ap-mini-main" :style="{ background: entry.preview.surface }">
-                  <span class="ui-ap-mini-line" :style="{ background: entry.preview.text || entry.preview.accent }" />
-                  <span class="ui-ap-mini-line-short" :style="{ background: entry.preview.accent }" />
+                <span class="ui-ap-mini-rail" />
+                <div class="ui-ap-mini-main">
+                  <span class="ui-ap-mini-line" />
+                  <span class="ui-ap-mini-line-short" />
                 </div>
               </div>
             </div>
@@ -465,6 +537,81 @@ function setFontSize(next: number) {
             </div>
           </button>
         </div>
+
+        <template v-if="hasMoreSection">
+          <button
+            type="button"
+            class="ui-ap-more-toggle"
+            :aria-expanded="moreOpen"
+            :aria-controls="moreDrawerId"
+            @click="moreOpen = !moreOpen"
+          >
+            <span>{{ moreOpen ? msg.lessBundlesLabel : msg.moreBundlesLabel }}</span>
+            <svg class="ui-ap-more-chevron" width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m4 6 4 4 4-4" />
+            </svg>
+          </button>
+          <div :id="moreDrawerId" class="ui-ap-more-drawer" :data-open="moreOpen ? 'true' : undefined">
+            <div class="ui-ap-more-inner">
+              <slot name="more">
+                <div
+                  v-if="resolvedMoreBundles.length"
+                  class="ui-ap-bundle-grid"
+                  :data-cols="resolvedMoreBundles.length % 2 === 0 ? '2' : '3'"
+                >
+                  <button
+                    v-for="entry in resolvedMoreBundles"
+                    :key="entry.bundle.id"
+                    type="button"
+                    class="ui-ap-card"
+                    :title="entry.bundle.description || entry.bundle.label"
+                    :data-active="entry.active ? 'true' : undefined"
+                    :aria-pressed="entry.active"
+                    :tabindex="moreOpen ? 0 : -1"
+                    @click="selectBundle(entry.bundle)"
+                  >
+                    <span v-if="entry.active" class="ui-ap-check" aria-hidden="true">
+                      <svg width="10" height="10" viewBox="0 0 12 12" fill="none">
+                        <path :d="CHECK_PATH" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                      </svg>
+                    </span>
+                    <div
+                      class="ui-ap-mini-win"
+                      :data-pack="entry.packKey"
+                      :data-design="entry.bundle.design"
+                      :data-glass="entry.preview.glass ? 'true' : undefined"
+                      :data-dark-lock="entry.bundle.previewDarkLock ? 'true' : undefined"
+                      :style="{
+                        '--ap-bg': entry.preview.bg,
+                        '--ap-border': entry.preview.border,
+                        '--ap-surface': entry.preview.surface,
+                        '--ap-accent': entry.preview.accent,
+                        '--ap-text': entry.preview.text || entry.preview.accent,
+                      }"
+                    >
+                      <div class="ui-ap-mini-bar">
+                        <span class="ui-ap-mini-dot" />
+                        <span class="ui-ap-mini-dot-muted" />
+                        <span class="ui-ap-mini-pill" />
+                      </div>
+                      <div class="ui-ap-mini-cols">
+                        <span class="ui-ap-mini-rail" />
+                        <div class="ui-ap-mini-main">
+                          <span class="ui-ap-mini-line" />
+                          <span class="ui-ap-mini-line-short" />
+                        </div>
+                      </div>
+                    </div>
+                    <div class="ui-ap-card-caption">
+                      <span class="ui-ap-card-name">{{ entry.shortLabel }}</span>
+                      <span v-if="entry.craftTag" class="ui-ap-card-sub">{{ entry.craftTag }}</span>
+                    </div>
+                  </button>
+                </div>
+              </slot>
+            </div>
+          </div>
+        </template>
       </div>
 
       <div v-if="palettes.length" class="ui-ap-section">
@@ -487,7 +634,7 @@ function setFontSize(next: number) {
                 ? `linear-gradient(135deg, ${item.swatch}, ${item.accent})`
                 : item.swatch,
             }"
-            @click="emit('update:palette', item.value)"
+            @click="selectPalette(item.value)"
           >
             <svg v-if="palette === item.value" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
               <path :d="CHECK_PATH" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
@@ -554,7 +701,7 @@ function setFontSize(next: number) {
 
     <div class="ui-ap-foot">
       <span>{{ activeThemeShortLabel }} · {{ activeFontLabel }} · {{ safeSize }}px</span>
-      <button v-if="shouldShowReset" type="button" class="ui-ap-reset-btn" @click="emit('reset')">{{ msg.resetLabel }}</button>
+      <button v-if="shouldShowReset" type="button" class="ui-ap-reset-btn" @click="handleReset">{{ msg.resetLabel }}</button>
     </div>
   </div>
   <UiPopover v-else v-model:open="open" :label="resolvedLabel" side="bottom" :align="align">
@@ -588,6 +735,10 @@ function setFontSize(next: number) {
       :font-size="fontSize"
       :density="density"
       :bundles="bundles"
+      :more-bundles="moreBundles"
+      :show-more-bundles="showMoreBundles"
+      :default-more-open="defaultMoreOpen"
+      :transition="transition"
       :designs="designs"
       :palettes="palettes"
       :decorations="decorations"
@@ -613,6 +764,10 @@ function setFontSize(next: number) {
       @update:font-size="emit('update:fontSize', $event)"
       @update:density="emit('update:density', $event)"
       @reset="emit('reset')"
-    />
+    >
+      <template v-if="$slots.more" #more>
+        <slot name="more" />
+      </template>
+    </UiAppearancePicker>
   </UiPopover>
 </template>
