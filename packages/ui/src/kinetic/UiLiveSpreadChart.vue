@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref, useId } from "vue";
+import { computed, onBeforeUnmount, ref, useId } from "vue";
 import {
   computeSpreadRibbonLayout,
   formatCompactMetric,
@@ -84,15 +84,48 @@ const activeReadout = computed(() => {
 
 const isNeg = computed(() => (activeReadout.value?.diff ?? 0) < 0);
 
-function onStageMove(e: PointerEvent) {
+let stageRect: DOMRect | null = null;
+let stageRaf = 0;
+let pendingClientX = 0;
+
+function flushStageMove() {
+  stageRaf = 0;
   const lay = layout.value;
-  if (lay.points.length === 0) return;
-  const el = e.currentTarget as HTMLElement | null;
-  if (!el) return;
-  const rect = el.getBoundingClientRect();
-  const svgX = ((e.clientX - rect.left) / Math.max(1, rect.width)) * lay.width;
+  if (lay.points.length === 0 || !stageRect) return;
+  const svgX = ((pendingClientX - stageRect.left) / Math.max(1, stageRect.width)) * lay.width;
   scrubU.value = Math.max(0, Math.min(1, (svgX - lay.pad.left) / Math.max(1, lay.plotW)));
 }
+
+function onStageEnter(e: PointerEvent) {
+  const el = e.currentTarget as HTMLElement | null;
+  if (!el || layout.value.points.length === 0) return;
+  stageRect = el.getBoundingClientRect();
+  pendingClientX = e.clientX;
+  if (!stageRaf && typeof window !== "undefined") {
+    stageRaf = window.requestAnimationFrame(flushStageMove);
+  }
+}
+
+function onStageMove(e: PointerEvent) {
+  const el = e.currentTarget as HTMLElement | null;
+  if (!el || layout.value.points.length === 0) return;
+  if (!stageRect) stageRect = el.getBoundingClientRect();
+  pendingClientX = e.clientX;
+  if (!stageRaf && typeof window !== "undefined") {
+    stageRaf = window.requestAnimationFrame(flushStageMove);
+  }
+}
+
+function onStageLeave() {
+  stageRect = null;
+  if (stageRaf && typeof window !== "undefined") {
+    window.cancelAnimationFrame(stageRaf);
+    stageRaf = 0;
+  }
+  scrubU.value = null;
+}
+
+onBeforeUnmount(onStageLeave);
 </script>
 
 <template>
@@ -126,7 +159,7 @@ function onStageMove(e: PointerEvent) {
         </div>
       </div>
 
-      <div class="ui-spread-stage" role="img" :aria-label="`${primaryLabel}与${secondaryLabel}差值趋势图`" @pointermove="onStageMove" @pointerleave="scrubU = null">
+      <div class="ui-spread-stage" role="img" :aria-label="`${primaryLabel}与${secondaryLabel}差值趋势图`" @pointerenter="onStageEnter" @pointermove="onStageMove" @pointerleave="onStageLeave">
         <svg :viewBox="`0 0 ${layout.width} ${layout.height}`" class="ui-spread-svg">
           <defs>
             <linearGradient :id="`${uid}-pos`" x1="0" y1="0" x2="0" y2="1">

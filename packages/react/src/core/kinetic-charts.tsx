@@ -1,6 +1,7 @@
 "use client";
 import {
   useCallback,
+  useEffect,
   useId,
   useMemo,
   useRef,
@@ -107,16 +108,48 @@ export function UiLiveSpreadChart({
     };
   }, [layout, primarySeries, secondarySeries, scrubU, summaryTag]);
 
+  const stageRectRef = useRef<DOMRect | null>(null);
+  const scrubRafRef = useRef(0);
+  const pendingClientXRef = useRef(0);
+
+  const handleEnter = useCallback((e: ReactPointerEvent<HTMLDivElement>) => {
+    stageRectRef.current = e.currentTarget.getBoundingClientRect();
+  }, []);
+
   const handleMove = useCallback(
     (e: ReactPointerEvent<HTMLDivElement>) => {
       if (layout.points.length === 0) return;
-      const rect = e.currentTarget.getBoundingClientRect();
-      const svgX = ((e.clientX - rect.left) / Math.max(1, rect.width)) * layout.width;
-      const u = Math.max(0, Math.min(1, (svgX - layout.pad.left) / Math.max(1, layout.plotW)));
-      setScrubU(u);
+      const el = e.currentTarget;
+      pendingClientXRef.current = e.clientX;
+      if (scrubRafRef.current) return;
+      scrubRafRef.current = window.requestAnimationFrame(() => {
+        scrubRafRef.current = 0;
+        const rect = stageRectRef.current ?? (stageRectRef.current = el.getBoundingClientRect());
+        const svgX = ((pendingClientXRef.current - rect.left) / Math.max(1, rect.width)) * layout.width;
+        const u = Math.max(0, Math.min(1, (svgX - layout.pad.left) / Math.max(1, layout.plotW)));
+        setScrubU(u);
+      });
     },
     [layout.pad.left, layout.plotW, layout.points.length, layout.width],
   );
+
+  const handleLeave = useCallback(() => {
+    stageRectRef.current = null;
+    if (scrubRafRef.current) {
+      window.cancelAnimationFrame(scrubRafRef.current);
+      scrubRafRef.current = 0;
+    }
+    setScrubU(null);
+  }, []);
+
+  useEffect(() => {
+    return () => {
+      if (scrubRafRef.current) {
+        window.cancelAnimationFrame(scrubRafRef.current);
+        scrubRafRef.current = 0;
+      }
+    };
+  }, []);
 
   if (layout.points.length === 0) {
     return (
@@ -189,8 +222,9 @@ export function UiLiveSpreadChart({
 
       <div
         className="ui-spread-stage"
+        onPointerEnter={handleEnter}
         onPointerMove={handleMove}
-        onPointerLeave={() => setScrubU(null)}
+        onPointerLeave={handleLeave}
         role="img"
         aria-label={`${primaryLabel}与${secondaryLabel}差值趋势图`}
       >
@@ -744,26 +778,48 @@ export function UiMagneticWaffle({
   const activeCatIdx = lockedCat ?? hoveredCat;
   const activeCat = activeCatIdx != null ? layout.categories[activeCatIdx] : null;
 
+  const gridRectRef = useRef<DOMRect | null>(null);
+  const rippleRafRef = useRef(0);
+  const pendingPointerRef = useRef<{ x: number; y: number }>({ x: 0, y: 0 });
+
+  const handleGridEnter = useCallback(() => {
+    const grid = gridRef.current;
+    if (grid) gridRectRef.current = grid.getBoundingClientRect();
+  }, []);
+
   const handleGridMove = useCallback((e: ReactPointerEvent<HTMLDivElement>) => {
     const grid = gridRef.current;
     if (!grid) return;
-    const rect = grid.getBoundingClientRect();
-    const mx = e.clientX - rect.left;
-    const my = e.clientY - rect.top;
-    const step = rect.width / 10;
-    const children = grid.children;
-    for (let i = 0; i < children.length; i += 1) {
-      const node = children[i] as HTMLElement;
-      const col = i % 10;
-      const row = Math.floor(i / 10);
-      const dist = Math.hypot(mx - (col + 0.5) * step, my - (row + 0.5) * step);
-      const influence = Math.exp(-(dist * dist) / (2 * 30 * 30));
-      node.style.transform = `scale(${(1 + influence * 0.3).toFixed(3)})`;
-      node.style.borderRadius = `${(4.5 + influence * 3.5).toFixed(1)}px`;
-    }
+    pendingPointerRef.current.x = e.clientX;
+    pendingPointerRef.current.y = e.clientY;
+    if (rippleRafRef.current) return;
+    rippleRafRef.current = window.requestAnimationFrame(() => {
+      rippleRafRef.current = 0;
+      const nodeGrid = gridRef.current;
+      if (!nodeGrid) return;
+      const rect = gridRectRef.current ?? (gridRectRef.current = nodeGrid.getBoundingClientRect());
+      const mx = pendingPointerRef.current.x - rect.left;
+      const my = pendingPointerRef.current.y - rect.top;
+      const step = rect.width / 10;
+      const children = nodeGrid.children;
+      for (let i = 0; i < children.length; i += 1) {
+        const node = children[i] as HTMLElement;
+        const col = i % 10;
+        const row = Math.floor(i / 10);
+        const dist = Math.hypot(mx - (col + 0.5) * step, my - (row + 0.5) * step);
+        const influence = Math.exp(-(dist * dist) / (2 * 30 * 30));
+        node.style.transform = `scale(${(1 + influence * 0.3).toFixed(3)})`;
+        node.style.borderRadius = `${(4.5 + influence * 3.5).toFixed(1)}px`;
+      }
+    });
   }, []);
 
   const resetRipple = useCallback(() => {
+    gridRectRef.current = null;
+    if (rippleRafRef.current) {
+      window.cancelAnimationFrame(rippleRafRef.current);
+      rippleRafRef.current = 0;
+    }
     const grid = gridRef.current;
     if (grid) {
       const children = grid.children;
@@ -774,6 +830,15 @@ export function UiMagneticWaffle({
       }
     }
     setHoveredCat(null);
+  }, []);
+
+  useEffect(() => {
+    return () => {
+      if (rippleRafRef.current) {
+        window.cancelAnimationFrame(rippleRafRef.current);
+        rippleRafRef.current = 0;
+      }
+    };
   }, []);
 
   if (layout.total <= 0) {
@@ -798,6 +863,7 @@ export function UiMagneticWaffle({
         className="ui-waffle-grid"
         role="img"
         aria-label={`${displayLabel} 10x10 占比点阵`}
+        onPointerEnter={handleGridEnter}
         onPointerMove={handleGridMove}
         onPointerLeave={resetRipple}
       >

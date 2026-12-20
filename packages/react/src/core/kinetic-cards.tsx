@@ -1,7 +1,9 @@
 "use client";
 import {
   useCallback,
+  useEffect,
   useMemo,
+  useRef,
   useState,
   type CSSProperties,
   type KeyboardEvent as ReactKeyboardEvent,
@@ -93,15 +95,74 @@ export function UiCraftCard({
   role,
   children,
 }: UiCraftCardProps) {
+  const ptrRef = useRef<{
+    el: HTMLDivElement | null;
+    rect: DOMRect | null;
+    raf: number;
+    px: number;
+    py: number;
+    lx: number;
+    ly: number;
+  }>({ el: null, rect: null, raf: 0, px: 0, py: 0, lx: -999, ly: -999 });
+
+  const flushPointer = useCallback(() => {
+    const st = ptrRef.current;
+    st.raf = 0;
+    if (!st.el || !st.rect) return;
+    const x = Math.round(st.px - st.rect.left);
+    const y = Math.round(st.py - st.rect.top);
+    if (Math.abs(x - st.lx) + Math.abs(y - st.ly) < 6) return;
+    st.lx = x;
+    st.ly = y;
+    st.el.style.setProperty("--ui-kx", `${x}px`);
+    st.el.style.setProperty("--ui-ky", `${y}px`);
+  }, []);
+
+  const handlePointerEnter = useCallback(
+    (e: ReactPointerEvent<HTMLDivElement>) => {
+      if (surface !== "porcelain" || e.pointerType === "touch") return;
+      const st = ptrRef.current;
+      st.el = e.currentTarget;
+      st.rect = e.currentTarget.getBoundingClientRect();
+      st.px = e.clientX;
+      st.py = e.clientY;
+      if (!st.raf && typeof window !== "undefined") {
+        st.raf = window.requestAnimationFrame(flushPointer);
+      }
+    },
+    [flushPointer, surface],
+  );
+
   const handlePointerMove = useCallback(
     (e: ReactPointerEvent<HTMLDivElement>) => {
-      if (surface !== "porcelain") return;
-      const rect = e.currentTarget.getBoundingClientRect();
-      e.currentTarget.style.setProperty("--ui-kx", `${e.clientX - rect.left}px`);
-      e.currentTarget.style.setProperty("--ui-ky", `${e.clientY - rect.top}px`);
+      if (surface !== "porcelain" || e.pointerType === "touch") return;
+      const st = ptrRef.current;
+      if (st.el !== e.currentTarget || !st.rect) {
+        st.el = e.currentTarget;
+        st.rect = e.currentTarget.getBoundingClientRect();
+      }
+      st.px = e.clientX;
+      st.py = e.clientY;
+      if (!st.raf && typeof window !== "undefined") {
+        st.raf = window.requestAnimationFrame(flushPointer);
+      }
     },
-    [surface],
+    [flushPointer, surface],
   );
+
+  const handlePointerLeave = useCallback(() => {
+    const st = ptrRef.current;
+    st.rect = null;
+    st.el = null;
+    st.lx = -999;
+    st.ly = -999;
+    if (st.raf && typeof window !== "undefined") {
+      window.cancelAnimationFrame(st.raf);
+      st.raf = 0;
+    }
+  }, []);
+
+  useEffect(() => handlePointerLeave, [handlePointerLeave]);
 
   const handleKeyDown = useCallback(
     (e: ReactKeyboardEvent<HTMLDivElement>) => {
@@ -124,7 +185,9 @@ export function UiCraftCard({
       role={role ?? (onClick ? "button" : undefined)}
       tabIndex={onClick ? 0 : undefined}
       aria-label={ariaLabel}
+      onPointerEnter={handlePointerEnter}
       onPointerMove={handlePointerMove}
+      onPointerLeave={handlePointerLeave}
       onClick={onClick}
       onKeyDown={handleKeyDown}
     >

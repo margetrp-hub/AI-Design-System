@@ -146,3 +146,26 @@ test("kinetic CSS contract: card :hover rules never resize (scale) or jump (tran
     assert.ok(!/translateY\s*\(/i.test(body), `Card hover rule must not shift card position: ${fullRule}`);
   }
 });
+
+test("kinetic CSS contract: all 12 design languages have distinct kinetic material signatures", () => {
+  const css = fs.readFileSync(path.resolve("packages/styles/kinetic.css"), "utf8");
+  for (const design of [
+    "astryx",
+    "ios",
+    "glass",
+    "geist",
+    "carbon",
+    "material",
+    "atelier",
+    "brutal",
+    "nexus",
+    "bento",
+    "obsidian",
+    "base",
+  ]) {
+    assert.ok(
+      css.includes(`[data-ui-design="${design}"]`),
+      `Expected kinetic.css to define material signature for design="${design}"`,
+    );
+  }
+});

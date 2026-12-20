@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref } from "vue";
+import { computed, onBeforeUnmount, ref } from "vue";
 import {
   computeWaffleMatrixLayout,
   formatCompactMetric,
@@ -44,15 +44,21 @@ const displayVal = computed(() =>
     : (props.heroValue ?? `${(layout.value.categories[0]?.pct ?? 0).toFixed(1)}%`),
 );
 
-function onGridMove(e: PointerEvent) {
+let gridRect: DOMRect | null = null;
+let rippleRaf = 0;
+let pendingMx = 0;
+let pendingMy = 0;
+
+function flushRipple() {
+  rippleRaf = 0;
   const grid = gridRef.value;
-  if (!grid) return;
-  const rect = grid.getBoundingClientRect();
-  const mx = e.clientX - rect.left;
-  const my = e.clientY - rect.top;
-  const step = rect.width / 10;
-  for (let i = 0; i < grid.children.length; i += 1) {
-    const node = grid.children[i] as HTMLElement;
+  if (!grid || !gridRect) return;
+  const mx = pendingMx - gridRect.left;
+  const my = pendingMy - gridRect.top;
+  const step = gridRect.width / 10;
+  const children = grid.children;
+  for (let i = 0; i < children.length; i += 1) {
+    const node = children[i] as HTMLElement;
     const dist = Math.hypot(mx - ((i % 10) + 0.5) * step, my - (Math.floor(i / 10) + 0.5) * step);
     const influence = Math.exp(-(dist * dist) / (2 * 30 * 30));
     node.style.transform = `scale(${(1 + influence * 0.3).toFixed(3)})`;
@@ -60,7 +66,34 @@ function onGridMove(e: PointerEvent) {
   }
 }
 
+function onGridEnter(e: PointerEvent) {
+  const grid = gridRef.value;
+  if (!grid) return;
+  gridRect = grid.getBoundingClientRect();
+  pendingMx = e.clientX;
+  pendingMy = e.clientY;
+  if (!rippleRaf && typeof window !== "undefined") {
+    rippleRaf = window.requestAnimationFrame(flushRipple);
+  }
+}
+
+function onGridMove(e: PointerEvent) {
+  const grid = gridRef.value;
+  if (!grid) return;
+  if (!gridRect) gridRect = grid.getBoundingClientRect();
+  pendingMx = e.clientX;
+  pendingMy = e.clientY;
+  if (!rippleRaf && typeof window !== "undefined") {
+    rippleRaf = window.requestAnimationFrame(flushRipple);
+  }
+}
+
 function resetRipple() {
+  gridRect = null;
+  if (rippleRaf && typeof window !== "undefined") {
+    window.cancelAnimationFrame(rippleRaf);
+    rippleRaf = 0;
+  }
   const grid = gridRef.value;
   if (grid) {
     for (let i = 0; i < grid.children.length; i += 1) {
@@ -71,6 +104,14 @@ function resetRipple() {
   }
   hoveredCat.value = null;
 }
+
+onBeforeUnmount(() => {
+  if (rippleRaf && typeof window !== "undefined") {
+    window.cancelAnimationFrame(rippleRaf);
+    rippleRaf = 0;
+  }
+  gridRect = null;
+});
 </script>
 
 <template>
@@ -84,6 +125,7 @@ function resetRipple() {
         class="ui-waffle-grid"
         role="img"
         :aria-label="`${displayLabel} 10x10 占比点阵`"
+        @pointerenter="onGridEnter"
         @pointermove="onGridMove"
         @pointerleave="resetRipple"
       >
