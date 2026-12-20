@@ -1,5 +1,11 @@
 # Verification
 
+## Release · 1.26.0 · Own-Project Studio & Workshop Asset Absorption (`image-sub2api-studio` & `craft-workshop`) · 2026-12-20
+
+- **Symmetric AI & Effects Primitives (`packages/effects`, `packages/styles`, `packages/ui`, `packages/react`, `registry/`, `scripts/lib/ui-engine.mjs`, `docs/`, `tests/`)**:
+  - Absorbed non-duplicate production primitives from maintainer's own `image-sub2api-studio` (`image-agent-studio`) and `craft-workshop` (`ohlao-workshop`): `computeWordDiff()` in `@ai-design-system/effects` (`ux-primitives.js` + `index.d.ts`) and symmetric Vue 3 + React 18/19 `/ai` components **`UiCritiqueCard`** (AI review/auto-tune round history + `<ins>`/`<del>` prompt diff), **`UiPreviewBanner`** (live try-on/sandbox confirmation bar with `Escape` exit), and **`UiThemeTokenEditor`** (TweakCN-style visual `--ui-*` token editor with 5 curated presets, 6 semantic color pickers, and auto-contrast live mini-card sandbox).
+  - Verified with `npm run build:styles`, `npm run build:registry`, `npm run typecheck` (`vue-tsc --noEmit`), `npm test` (`75/75` passed, `0` failed), `npm run build`, `npm run build:examples`, `node scripts/build-styles.mjs --check`, `node scripts/build-registry.mjs --check`, `npm run ui -- doctor` (`ready`, **`489` components: `253` Vue + `236` React**, `9/9` bundle budgets `withinBudget: true`: `tokens.css` `28,553 B`, `core.css` `200,150 B`, `languages.css` `65,529 B`, `effects.css` `63,625 B`, `ai.css` `55,324 B`, `effects/index.js` `45,186 B`, `stream/index.js` `4,091 B`, `ui/dist` `487,941 B`, `react/dist` `474,901 B`), `npm run ui -- audit` (`apps/catalog/src/cases`, `packages/ui/src/ai`, `packages/react/src/ai/ai.tsx`, `packages/styles/src/ai-base.css`: all `0` issues), and `npm run ui -- optimize apps/catalog/src` (`0` suggestions).
+
 ## Release · 1.25.0 · Wave 2 High-Craft, Streaming Generative UI, 3D QA Gates & Anti-AI-Slop Hardening · 2026-12-20
 
 - **Wave 2 Primitives, Zero-Dependency 3D Studio QA & Anti-AI-Slop Gates (`packages/effects`, `packages/stream`, `packages/styles`, `packages/ui`, `packages/react`, `apps/catalog`, `scripts/`, `DESIGN.md`, `skills/ai-design-system`, `docs/*`)**:

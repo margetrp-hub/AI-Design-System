@@ -18,10 +18,13 @@ import * as ReactAi from "../packages/react/dist/ai-entry.js";
 import * as ReactEffects from "../packages/react/dist/effects-entry.js";
 import * as Effects from "../packages/effects/index.js";
 
-test("React subpath exports expose all 233 components without overlap errors", () => {
+test("React subpath exports expose all 236 components without overlap errors", () => {
   const names = Object.keys(ReactAll).filter((key) => /^Ui[A-Z]/.test(key));
-  assert.equal(names.length, 233, `Expected 233 Ui* exports, got ${names.length}: ${names.join(", ")}`);
+  assert.equal(names.length, 236, `Expected 236 Ui* exports, got ${names.length}: ${names.join(", ")}`);
   assert.ok("UiGenerativeView" in ReactAi);
+  assert.ok("UiCritiqueCard" in ReactAi);
+  assert.ok("UiPreviewBanner" in ReactAi);
+  assert.ok("UiThemeTokenEditor" in ReactAi);
   assert.ok("UiGhostInput" in ReactAi);
   assert.ok("UiLocaleSwitcher" in ReactCore);
   assert.ok("UiCanvasToolbar" in ReactCore);
@@ -1137,4 +1140,54 @@ test("v1.24 9-standards primitives: undo normalization, 0-CLS async stage, conci
   assert.match(genHtml, /\$128\.4k/);
   assert.match(genHtml, /ui-gen-spark-svg/);
   assert.match(genHtml, /ui-gen-diagnostics/);
+
+  // Absorbed studio & workshop SSR: UiCritiqueCard + UiPreviewBanner + UiThemeTokenEditor
+  const studioHtml = renderToStaticMarkup(
+    h(
+      "div",
+      null,
+      h(ReactAi.UiCritiqueCard, {
+        round: 2,
+        score: 91,
+        targetScore: 85,
+        history: [
+          { round: 1, score: 74 },
+          { round: 2, score: 91 },
+        ],
+        summary: "主体构图与材质质感已达标",
+        issues: ["背景亮度略高"],
+        suggestions: ["收紧边缘补光"],
+        originalText: "自然光线产品静物",
+        tunedText: "柔和棚拍侧光产品静物",
+      }),
+      h(ReactAi.UiPreviewBanner, {
+        active: true,
+        subject: "霜降黑金",
+        badge: "沙盒试穿",
+        primaryLabel: "应用方案",
+        secondaryLabel: "导出 JSON",
+      }),
+      h(ReactAi.UiThemeTokenEditor, {
+        defaultValue: {
+          canvas: "#0d1016",
+          sidebar: "#131722",
+          surface: "#181d2b",
+          text: "#eef2f8",
+          accent: "#d9b65b",
+          border: "#2a3142",
+        },
+      }),
+    ),
+  );
+  assert.match(studioHtml, /ui-critique-card/);
+  assert.match(studioHtml, /data-status="passed"/);
+  assert.match(studioHtml, /R1:74 \/ R2:91/);
+  assert.match(studioHtml, /ui-critique-diff-add/);
+  assert.match(studioHtml, /ui-critique-diff-del/);
+  assert.match(studioHtml, /ui-preview-banner/);
+  assert.match(studioHtml, /霜降黑金/);
+  assert.match(studioHtml, /Esc/);
+  assert.match(studioHtml, /ui-token-editor/);
+  assert.match(studioHtml, /#D9B65B/);
+  assert.match(studioHtml, /ui-token-preview/);
 });

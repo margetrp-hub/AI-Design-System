@@ -871,3 +871,61 @@ export function isUndoHotkeyEvent(event) {
   }
   return !isEditableUndoTarget(event.target);
 }
+
+/**
+ * Lightweight CJK + Latin token-level LCS diff for AI prompt critique and
+ * rewrite review (absorbed from image-sub2api-studio). Bounds DP memory at
+ * 40,000 cells with deterministic whole-block fallback for very long inputs.
+ */
+export function computeWordDiff(beforeText = "", afterText = "") {
+  const before = String(beforeText ?? "");
+  const after = String(afterText ?? "");
+  if (!before && !after) return [];
+  if (before === after) return [{ type: "same", text: before }];
+  const tokenize = (text) =>
+    text.match(/[\u4e00-\u9fa5]|[A-Za-z0-9_.-]+|\s+|[^\s]/g) || [];
+  const a = tokenize(before);
+  const b = tokenize(after);
+  if (a.length * b.length > 40000) {
+    return [
+      ...(before ? [{ type: "removed", text: before }] : []),
+      ...(after ? [{ type: "added", text: after }] : []),
+    ];
+  }
+  const m = a.length;
+  const n = b.length;
+  const dp = Array.from({ length: m + 1 }, () => new Uint16Array(n + 1));
+  for (let i = m - 1; i >= 0; i--) {
+    for (let j = n - 1; j >= 0; j--) {
+      dp[i][j] =
+        a[i] === b[j]
+          ? dp[i + 1][j + 1] + 1
+          : Math.max(dp[i + 1][j], dp[i][j + 1]);
+    }
+  }
+  const parts = [];
+  let i = 0;
+  let j = 0;
+  const push = (type, text) => {
+    if (!text) return;
+    const prev = parts[parts.length - 1];
+    if (prev && prev.type === type) prev.text += text;
+    else parts.push({ type, text });
+  };
+  while (i < m && j < n) {
+    if (a[i] === b[j]) {
+      push("same", a[i]);
+      i++;
+      j++;
+    } else if (dp[i + 1][j] >= dp[i][j + 1]) {
+      push("removed", a[i]);
+      i++;
+    } else {
+      push("added", b[j]);
+      j++;
+    }
+  }
+  while (i < m) push("removed", a[i++]);
+  while (j < n) push("added", b[j++]);
+  return parts;
+}

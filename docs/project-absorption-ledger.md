@@ -1,6 +1,6 @@
 # 全站项目组件吸收台账（Project Absorption Ledger）
 
-> 本文档记录对本地 13 个在建前端项目源码的只读盘点结论，以及对应高价值交互、视觉与业务组件向 **`OHLao Craft UI`**（GitHub `AI-Design-System` · npm `@ai-design-system/*`）的吸收边界、落地阶段与设计取舍。现行基线已演进至 **`v1.25.0`**（483 导出：250 Vue + 233 React，默认精选 4 套主风格 / 完整 12 套 `THEME_PACKS`）；下方各阶段条目保留对应版本当时的核验口径。
+> 本文档记录对本地在建自有前端项目源码的盘点结论，以及对应高价值交互、视觉与业务组件向 **`OHLao Craft UI`**（GitHub `AI-Design-System` · npm `@ai-design-system/*`）的吸收边界、落地阶段与设计取舍。现行源码基线已演进至 **`v1.26.0`**（**489 导出**：253 Vue + 236 React，默认精选 4 套主风格 / 完整 12 套 `THEME_PACKS`）；下方各阶段条目保留对应版本当时的核验口径。
 
 ## 一、盘点范围与分类原则
 
@@ -52,3 +52,20 @@
 | `ohlao-ops` | `OpsLatencyBarChart`、`ErrorFingerprintCard`、`AutoRefreshCountdown` | P50/P90 尾差对比条、错误指纹聚类、叶子隔离倒计时 | `v1.20.0+` 融入 `ops/` 延迟分布与排障卡片 |
 | `ag-gateway` | `NodeLatencyPinSelector`（`agapp/ui/index.html`） | 测速、手动锁定线路节点胶囊与轻量日志窗 | 网关路由切换参考，反哺 `UiProxyNodeCard` |
 | `sub2api-release` | `ModelSwitchboard`、`EdgeRouterWidget`、`IndustrialGate`、`ThemeCharacterDock` | 厂商轮播交换台、三栏实时网关拓扑、路由机械闸门转场、拖拽伴侣窗 | 官网转化与动效案例（`maas/` + `motion/`） |
+
+---
+
+## 四、`v1.26.0` `image-sub2api-studio`（`image-agent-studio`）与 `craft-workshop`（`ohlao-workshop`）自有成熟资产吸收（2026-12-20，489 导出）
+
+两座维护者自有项目的成熟交互与视觉原语已完成去重盘点并正式回流 `OHLao Craft UI`（避开已有同名/同责的 `UiAgentQueue`、`UiCanvasToolbar`、`UiDualCompare`、`UiMediaGalleryGrid`、`UiLightboxModal`、`UiViewSwitcher`、`UiWorkflowNodeCard`、`UiEvalScoreCard`）：
+
+| 新增组件 / 原语 | 归属包 / 分层 | 来源项目与源码参考 | 吸收要点与跨项目复用价值 |
+| --- | --- | --- | --- |
+| `computeWordDiff` | `@ai-design-system/effects`（`ux-primitives.js`） | `image-sub2api-studio`（`src/studio/util/uxPrimitives.js`） | 零依赖中英文词级 LCS Diff（40,000 DP 格上限安全回退），支撑所有 AI 审片、提示词改写与审批对比场景 |
+| `UiCritiqueCard` | `ai`（Vue / React 双端齐平） | `image-sub2api-studio`（`src/studio/components/AutoTuneCritiqueCard.jsx`） | AI 审片与自动调优诊断卡：支持 `critiquing`/`passed`/`needs-tune`/`error` 四态、轮次与评分轨迹、问题/建议双栏清单、内联 `<ins>`/`<del>` 词级提示词 Diff 与「采纳优化 / 采纳并重跑」动作 |
+| `UiPreviewBanner` | `ai`（Vue / React 双端齐平） | `craft-workshop`（`src/ui-portal.js` & `src/ui-admin.js` `.tryon-bar`） | 实时试穿与沙盒预览确认条：支持吸顶/内联、`accent`/`surface`/`warning` 三色调、主次动作按钮与 `Escape` 快捷键退出 |
+| `UiThemeTokenEditor` | `ai`（Vue / React 双端齐平） | `craft-workshop`（`src/ui-portal.js` `.tweak-box` 可视化调色台） | TweakCN 风格可视化 `--ui-*` 令牌编辑器：内置 5 套精选预设芯片、6 语义色原生拾取器与十六进制读数、自动对比度实时微型沙箱预览及「重置 / 导出令牌 / 实时试穿」回调 |
+
+**两项目后续衔接策略**：
+- `image-sub2api-studio`：后续迭代可直接消费 `@ai-design-system/effects`（`computeWordDiff`）与 `@ai-design-system/react/ai`（`UiCritiqueCard`）替代本地重复实现；其强耦合多画布与 WebCodecs/蒙版重引擎的部分（`MaskEditor`、`CanvasPlane`、`WorkflowStoryboard`）仍留在业务仓，避免污染轻量设计库预算。
+- `craft-workshop`：作为轻量 Cloudflare Worker 服务端渲染 HTML 站点，继续保持零前端打包体积并共享同一套 4 主风格与 `--ui-*` 语义色板；未来若扩展 Vue/React 管理端或创作者工作台，可直接复用 `UiPreviewBanner` 与 `UiThemeTokenEditor`。

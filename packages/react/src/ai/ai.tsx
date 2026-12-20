@@ -1,12 +1,12 @@
 "use client";
-import { Fragment, useId, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode } from "react";
+import { Fragment, useEffect, useId, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode } from "react";
 import { classes } from "../primitives/primitives.js";
 import {
   validateGenerativeUiSpec,
   type GenerativeUiCatalog,
   type GenerativeUiNode,
 } from "@ai-design-system/stream";
-import { sampleSparkSeries } from "@ai-design-system/effects";
+import { computeWordDiff, sampleSparkSeries } from "@ai-design-system/effects";
 export interface UiAiComposerProps {
   value: string;
   onValueChange: (value: string) => void;
@@ -754,6 +754,551 @@ export function UiGenerativeView({
           </ul>
         </details>
       ) : null}
+    </section>
+  );
+}
+
+export interface CritiqueHistoryItem {
+  round: number;
+  score: number;
+}
+
+export type CritiqueStatus = "critiquing" | "passed" | "needs-tune" | "error";
+
+export interface UiCritiqueCardProps {
+  round?: number;
+  status?: CritiqueStatus;
+  title?: string;
+  score?: number;
+  targetScore?: number;
+  history?: ReadonlyArray<CritiqueHistoryItem>;
+  summary?: string;
+  issues?: ReadonlyArray<string>;
+  suggestions?: ReadonlyArray<string>;
+  originalText?: string;
+  tunedText?: string;
+  tunedLabel?: string;
+  issuesTitle?: string;
+  suggestionsTitle?: string;
+  applyLabel?: string;
+  rerunLabel?: string;
+  dismissLabel?: string;
+  errorMessage?: string;
+  label?: string;
+  onApply?: (rerun: boolean) => void;
+  onDismiss?: () => void;
+  className?: string;
+}
+
+export function UiCritiqueCard({
+  round = 1,
+  status,
+  title,
+  score,
+  targetScore = 85,
+  history = [],
+  summary,
+  issues = [],
+  suggestions = [],
+  originalText = "",
+  tunedText = "",
+  tunedLabel = "调优后提示词",
+  issuesTitle = "发现问题",
+  suggestionsTitle = "改进建议",
+  applyLabel = "采纳优化",
+  rerunLabel = "采纳并重跑",
+  dismissLabel = "收起诊断",
+  errorMessage,
+  label = "AI 审片与调优诊断",
+  onApply,
+  onDismiss,
+  className,
+}: UiCritiqueCardProps) {
+  const resolvedStatus: CritiqueStatus =
+    status ??
+    (errorMessage && score === undefined
+      ? "error"
+      : typeof score === "number" && score >= targetScore
+        ? "passed"
+        : "needs-tune");
+
+  const headingText =
+    title ??
+    (resolvedStatus === "critiquing"
+      ? "AI 审片中..."
+      : resolvedStatus === "error"
+        ? errorMessage || "评审异常"
+        : resolvedStatus === "passed"
+          ? "已达标"
+          : "待优化");
+
+  const scoreTone =
+    resolvedStatus === "passed"
+      ? "success"
+      : resolvedStatus === "error"
+        ? "danger"
+        : "warning";
+
+  const diffParts = useMemo(() => {
+    const before = originalText.trim();
+    const after = tunedText.trim();
+    if (!before || !after || before === after) return null;
+    return computeWordDiff(before, after);
+  }, [originalText, tunedText]);
+
+  const historyText =
+    history.length > 1
+      ? history.map((item) => `R${item.round}:${item.score}`).join(" / ")
+      : "";
+
+  return (
+    <section
+      className={classes("ui-critique-card", className)}
+      data-status={resolvedStatus}
+      aria-live="polite"
+      aria-label={label}
+    >
+      <header className="ui-critique-head">
+        <div className="ui-critique-title-group">
+          <span className="ui-critique-round">{`R${round}`}</span>
+          <strong className="ui-critique-heading">{headingText}</strong>
+          {historyText ? <span className="ui-critique-trail">{historyText}</span> : null}
+        </div>
+        <div className="ui-critique-head-right">
+          {typeof score === "number" ? (
+            <span className="ui-badge" data-tone={scoreTone}>
+              {score} 分
+            </span>
+          ) : null}
+          <button
+            type="button"
+            className="ui-ai-btn"
+            data-variant="ghost"
+            aria-label={dismissLabel}
+            onClick={onDismiss}
+          >
+            {dismissLabel}
+          </button>
+        </div>
+      </header>
+
+      {summary ? <p className="ui-critique-summary">{summary}</p> : null}
+
+      {issues.length > 0 || suggestions.length > 0 ? (
+        <div className="ui-critique-lists">
+          {issues.length > 0 ? (
+            <div className="ui-critique-list-block">
+              <span className="ui-critique-list-title">{issuesTitle}</span>
+              <ul>
+                {issues.map((item, idx) => (
+                  <li key={`${idx}-${item}`}>{item}</li>
+                ))}
+              </ul>
+            </div>
+          ) : null}
+          {suggestions.length > 0 ? (
+            <div className="ui-critique-list-block">
+              <span className="ui-critique-list-title">{suggestionsTitle}</span>
+              <ul>
+                {suggestions.map((item, idx) => (
+                  <li key={`${idx}-${item}`}>{item}</li>
+                ))}
+              </ul>
+            </div>
+          ) : null}
+        </div>
+      ) : null}
+
+      {tunedText ? (
+        <div className="ui-critique-diff-wrap">
+          <span className="ui-critique-list-title">{tunedLabel}</span>
+          <p className="ui-critique-diff-box">
+            {diffParts
+              ? diffParts.map((part, idx) =>
+                  part.type === "added" ? (
+                    <ins key={idx} className="ui-critique-diff-add">
+                      {part.text}
+                    </ins>
+                  ) : part.type === "removed" ? (
+                    <del key={idx} className="ui-critique-diff-del">
+                      {part.text}
+                    </del>
+                  ) : (
+                    <span key={idx}>{part.text}</span>
+                  ),
+                )
+              : tunedText}
+          </p>
+          <div className="ui-critique-actions">
+            <button type="button" className="ui-ai-btn" onClick={() => onApply?.(false)}>
+              {applyLabel}
+            </button>
+            <button
+              type="button"
+              className="ui-ai-btn"
+              data-variant="primary"
+              onClick={() => onApply?.(true)}
+            >
+              {rerunLabel}
+            </button>
+          </div>
+        </div>
+      ) : null}
+    </section>
+  );
+}
+
+export interface UiPreviewBannerProps {
+  active?: boolean;
+  label?: string;
+  subject: string;
+  badge?: string;
+  sticky?: boolean;
+  tone?: "accent" | "surface" | "warning";
+  primaryLabel?: string;
+  secondaryLabel?: string;
+  exitLabel?: string;
+  escapeToExit?: boolean;
+  ariaLabel?: string;
+  actions?: ReactNode;
+  onPrimary?: () => void;
+  onSecondary?: () => void;
+  onExit?: () => void;
+  className?: string;
+}
+
+export function UiPreviewBanner({
+  active = true,
+  label = "正在实时试穿",
+  subject,
+  badge,
+  sticky = true,
+  tone = "accent",
+  primaryLabel,
+  secondaryLabel,
+  exitLabel = "退出预览",
+  escapeToExit = true,
+  ariaLabel = "实时预览确认条",
+  actions,
+  onPrimary,
+  onSecondary,
+  onExit,
+  className,
+}: UiPreviewBannerProps) {
+  useEffect(() => {
+    if (!active || !escapeToExit || typeof window === "undefined") return;
+    const onKeyDown = (event: globalThis.KeyboardEvent) => {
+      if (event.key === "Escape") onExit?.();
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [active, escapeToExit, onExit]);
+
+  if (!active) return null;
+
+  return (
+    <aside
+      className={classes("ui-preview-banner", className)}
+      role="status"
+      aria-live="polite"
+      aria-label={ariaLabel}
+      data-sticky={sticky ? "true" : undefined}
+      data-tone={tone}
+    >
+      <div className="ui-preview-banner-info">
+        <span className="ui-preview-banner-dot" aria-hidden="true" />
+        <span>{label}</span>
+        <strong className="ui-preview-banner-subject">{subject}</strong>
+        {badge ? <span className="ui-preview-banner-badge">{badge}</span> : null}
+      </div>
+      <div className="ui-preview-banner-actions">
+        {actions}
+        {secondaryLabel ? (
+          <button type="button" className="ui-preview-banner-btn" onClick={onSecondary}>
+            {secondaryLabel}
+          </button>
+        ) : null}
+        {primaryLabel ? (
+          <button
+            type="button"
+            className="ui-preview-banner-btn"
+            data-primary="true"
+            onClick={onPrimary}
+          >
+            {primaryLabel}
+          </button>
+        ) : null}
+        <button type="button" className="ui-preview-banner-btn" onClick={onExit}>
+          <span>{exitLabel}</span>
+          {escapeToExit ? <kbd className="ui-preview-banner-kbd">Esc</kbd> : null}
+        </button>
+      </div>
+    </aside>
+  );
+}
+
+export interface ThemeTokenField {
+  key: string;
+  label: string;
+  cssVar?: string;
+  fallback?: string;
+}
+
+export interface ThemeTokenPreset {
+  id: string;
+  label: string;
+  swatch?: string;
+  tokens: Record<string, string>;
+}
+
+const DEFAULT_TOKEN_FIELDS: ReadonlyArray<ThemeTokenField> = [
+  { key: "canvas", label: "画布底色", cssVar: "--ui-bg", fallback: "#ffffff" },
+  { key: "sidebar", label: "侧栏底色", cssVar: "--ui-soft", fallback: "#f4f4f5" },
+  { key: "surface", label: "卡片表面", cssVar: "--ui-surface", fallback: "#ffffff" },
+  { key: "text", label: "正文文字", cssVar: "--ui-text", fallback: "#18181b" },
+  { key: "accent", label: "强调主色", cssVar: "--ui-primary", fallback: "#18181b" },
+  { key: "border", label: "描边分隔", cssVar: "--ui-border", fallback: "#e4e4e7" },
+];
+
+const DEFAULT_TOKEN_PRESETS: ReadonlyArray<ThemeTokenPreset> = [
+  {
+    id: "ink",
+    label: "墨界 Ink",
+    swatch: "#18181b",
+    tokens: { canvas: "#ffffff", sidebar: "#f4f4f5", surface: "#ffffff", text: "#18181b", accent: "#18181b", border: "#e4e4e7" },
+  },
+  {
+    id: "paper",
+    label: "宣纸 Paper",
+    swatch: "#8c6d46",
+    tokens: { canvas: "#f8f5ef", sidebar: "#efe9de", surface: "#fffdf9", text: "#2c241b", accent: "#8c6d46", border: "#e2d8c8" },
+  },
+  {
+    id: "frost-gold",
+    label: "霜降黑金",
+    swatch: "#d9b65b",
+    tokens: { canvas: "#0d1016", sidebar: "#131722", surface: "#181d2b", text: "#eef2f8", accent: "#d9b65b", border: "#2a3142" },
+  },
+  {
+    id: "liquid",
+    label: "液态晴空",
+    swatch: "#0ea5e9",
+    tokens: { canvas: "#f4f8fc", sidebar: "#eaf2fa", surface: "#ffffff", text: "#0f172a", accent: "#0ea5e9", border: "#d6e4f0" },
+  },
+  {
+    id: "matcha",
+    label: "抹茶竹韵",
+    swatch: "#2f6f4e",
+    tokens: { canvas: "#f4f7f4", sidebar: "#e8efe9", surface: "#ffffff", text: "#1c2a22", accent: "#2f6f4e", border: "#d2dfd6" },
+  },
+];
+
+function hexContrastInk(hex: string): string {
+  const m = /^#?([0-9a-f]{6})$/i.exec((hex || "").trim());
+  if (!m) return "#ffffff";
+  const n = parseInt(m[1], 16);
+  const lum = (0.299 * ((n >> 16) & 255) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255)) / 255;
+  return lum > 0.6 ? "#18181b" : "#ffffff";
+}
+
+export interface UiThemeTokenEditorProps {
+  value?: Record<string, string>;
+  defaultValue?: Record<string, string>;
+  title?: string;
+  fields?: ReadonlyArray<ThemeTokenField>;
+  presets?: ReadonlyArray<ThemeTokenPreset>;
+  showLivePreview?: boolean;
+  previewTitle?: string;
+  previewDescription?: string;
+  tryonLabel?: string;
+  exportLabel?: string;
+  resetLabel?: string;
+  showTryon?: boolean;
+  showExport?: boolean;
+  label?: string;
+  onChange?: (tokens: Record<string, string>) => void;
+  onPreset?: (preset: ThemeTokenPreset) => void;
+  onTryon?: (tokens: Record<string, string>) => void;
+  onExport?: (tokens: Record<string, string>) => void;
+  onReset?: (tokens: Record<string, string>) => void;
+  className?: string;
+}
+
+export function UiThemeTokenEditor({
+  value,
+  defaultValue,
+  title = "可视化调色台",
+  fields,
+  presets,
+  showLivePreview = true,
+  previewTitle = "实时令牌预览",
+  previewDescription = "即时核对底色、侧栏、卡片表面、正文与强调主色对比层级。",
+  tryonLabel = "实时试穿",
+  exportLabel = "导出令牌",
+  resetLabel = "重置",
+  showTryon = true,
+  showExport = true,
+  label = "可视化主题令牌编辑器",
+  onChange,
+  onPreset,
+  onTryon,
+  onExport,
+  onReset,
+  className,
+}: UiThemeTokenEditorProps) {
+  const resolvedFields = fields && fields.length ? fields : DEFAULT_TOKEN_FIELDS;
+  const resolvedPresets = presets && presets.length ? presets : DEFAULT_TOKEN_PRESETS;
+
+  const baseDefaults = useMemo(() => {
+    const out: Record<string, string> = {};
+    for (const f of resolvedFields) out[f.key] = f.fallback || "#18181b";
+    return out;
+  }, [resolvedFields]);
+
+  const [internal, setInternal] = useState<Record<string, string>>(() => ({
+    ...baseDefaults,
+    ...(defaultValue || {}),
+  }));
+
+  const currentTokens = useMemo(
+    () => (value ? { ...baseDefaults, ...value } : { ...baseDefaults, ...internal }),
+    [baseDefaults, value, internal],
+  );
+
+  const activePresetId = useMemo(() => {
+    for (const preset of resolvedPresets) {
+      const keys = Object.keys(preset.tokens);
+      if (
+        keys.length > 0 &&
+        keys.every((k) => (currentTokens[k] || "").toLowerCase() === preset.tokens[k].toLowerCase())
+      ) {
+        return preset.id;
+      }
+    }
+    return "";
+  }, [currentTokens, resolvedPresets]);
+
+  const commit = (next: Record<string, string>) => {
+    if (!value) setInternal(next);
+    onChange?.(next);
+  };
+
+  const accent = currentTokens.accent || "#18181b";
+  const previewStyle = {
+    "--ui-te-canvas": currentTokens.canvas || "#ffffff",
+    "--ui-te-sidebar": currentTokens.sidebar || "#f4f4f5",
+    "--ui-te-surface": currentTokens.surface || "#ffffff",
+    "--ui-te-text": currentTokens.text || "#18181b",
+    "--ui-te-accent": accent,
+    "--ui-te-accent-ink": hexContrastInk(accent),
+    "--ui-te-border": currentTokens.border || "#e4e4e7",
+  } as CSSProperties;
+
+  return (
+    <section className={classes("ui-token-editor", className)} aria-label={label}>
+      <header className="ui-token-editor-head">
+        <h3 className="ui-token-editor-title">{title}</h3>
+        <div className="ui-token-editor-presets" role="group" aria-label="快捷主题预设">
+          {resolvedPresets.map((preset) => (
+            <button
+              key={preset.id}
+              type="button"
+              className="ui-token-preset-chip"
+              aria-pressed={activePresetId === preset.id ? "true" : "false"}
+              onClick={() => {
+                const next = { ...currentTokens, ...preset.tokens };
+                commit(next);
+                onPreset?.(preset);
+              }}
+            >
+              <span
+                className="ui-token-preset-swatch"
+                style={{ background: preset.swatch || preset.tokens.accent || "#18181b" }}
+                aria-hidden="true"
+              />
+              <span>{preset.label}</span>
+            </button>
+          ))}
+        </div>
+      </header>
+
+      <div className="ui-token-editor-grid">
+        {resolvedFields.map((field) => {
+          const hex = currentTokens[field.key] || field.fallback || "#18181b";
+          return (
+            <label key={field.key} className="ui-token-color-ctl">
+              <input
+                type="color"
+                aria-label={field.label}
+                value={hex}
+                onChange={(event) => commit({ ...currentTokens, [field.key]: event.target.value })}
+              />
+              <span className="ui-token-color-meta">
+                <span>{field.label}</span>
+                <code>{hex.toUpperCase()}</code>
+              </span>
+            </label>
+          );
+        })}
+      </div>
+
+      {showLivePreview ? (
+        <div
+          className="ui-token-preview"
+          style={previewStyle}
+          aria-label="令牌对比度实时沙箱"
+        >
+          <div className="ui-token-preview-rail" aria-hidden="true">
+            <span />
+            <span />
+            <span />
+          </div>
+          <div className="ui-token-preview-stage">
+            <div className="ui-token-preview-card">
+              <div className="ui-token-preview-card-head">
+                <strong>{previewTitle}</strong>
+                <span className="ui-token-preview-pill">主按钮</span>
+              </div>
+              <p>{previewDescription}</p>
+            </div>
+          </div>
+        </div>
+      ) : null}
+
+      <footer className="ui-token-editor-foot">
+        <button
+          type="button"
+          className="ui-ai-btn"
+          data-variant="ghost"
+          onClick={() => {
+            commit({ ...baseDefaults });
+            onReset?.({ ...baseDefaults });
+          }}
+        >
+          {resetLabel}
+        </button>
+        <div className="ui-token-editor-presets">
+          {showExport ? (
+            <button
+              type="button"
+              className="ui-ai-btn"
+              onClick={() => onExport?.({ ...currentTokens })}
+            >
+              {exportLabel}
+            </button>
+          ) : null}
+          {showTryon ? (
+            <button
+              type="button"
+              className="ui-ai-btn"
+              data-variant="primary"
+              onClick={() => onTryon?.({ ...currentTokens })}
+            >
+              {tryonLabel}
+            </button>
+          ) : null}
+        </div>
+      </footer>
     </section>
   );
 }

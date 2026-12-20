@@ -50,12 +50,12 @@ test("ui prompt exits with code 3 when component is unavailable for target frame
   assert.ok(data.related.includes("vue:UiLayout"));
 });
 
-test("ui doctor reports 483 components, bundle size budgets, and keywords cover absorbed cross-project, ghost input & microinteraction primitives", () => {
+test("ui doctor reports 489 components, bundle size budgets, and keywords cover absorbed cross-project, studio/workshop, ghost input & microinteraction primitives", () => {
   const doc = runUi(["doctor"]);
   assert.equal(doc.status, 0, doc.stderr);
   const doctorData = JSON.parse(doc.stdout);
   assert.equal(doctorData.state, "ready");
-  assert.equal(doctorData.components, 483);
+  assert.equal(doctorData.components, 489);
   assert.equal(doctorData.packages.vue.version, rootPkgVersion);
   assert.equal(doctorData.packages.react.version, rootPkgVersion);
   assert.equal(doctorData.bundleBudgets.status, "ok");
@@ -76,6 +76,18 @@ test("ui doctor reports 483 components, bundle size budgets, and keywords cover 
   const appearance = runUi(["find", "--framework", "react", "appearance"]);
   assert.equal(appearance.status, 0, appearance.stderr);
   assert.ok(JSON.parse(appearance.stdout).items.some((i) => i.id === "react:UiAppearancePicker"));
+
+  const critique = runUi(["find", "--framework", "react", "auto-tune"]);
+  assert.equal(critique.status, 0, critique.stderr);
+  assert.ok(JSON.parse(critique.stdout).items.some((i) => i.id === "react:UiCritiqueCard"));
+
+  const previewBanner = runUi(["find", "--framework", "vue", "tryon"]);
+  assert.equal(previewBanner.status, 0, previewBanner.stderr);
+  assert.ok(JSON.parse(previewBanner.stdout).items.some((i) => i.id === "vue:UiPreviewBanner"));
+
+  const tokenEditor = runUi(["find", "--framework", "react", "tweakcn"]);
+  assert.equal(tokenEditor.status, 0, tokenEditor.stderr);
+  assert.ok(JSON.parse(tokenEditor.stdout).items.some((i) => i.id === "react:UiThemeTokenEditor"));
 
   const expandable = runUi(["find", "--framework", "react", "expandable"]);
   assert.equal(expandable.status, 0, expandable.stderr);

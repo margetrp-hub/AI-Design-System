@@ -1,13 +1,23 @@
 export {
   UiAiComposer,
   UiAiSuggestion,
+  UiCritiqueCard,
   UiGenerativeView,
   UiGhostInput,
+  UiPreviewBanner,
+  UiThemeTokenEditor,
   UiToolActivity,
+  type CritiqueHistoryItem,
+  type CritiqueStatus,
+  type ThemeTokenField,
+  type ThemeTokenPreset,
   type UiAiComposerProps,
   type UiAiSuggestionProps,
+  type UiCritiqueCardProps,
   type UiGenerativeViewProps,
   type UiGhostInputProps,
+  type UiPreviewBannerProps,
+  type UiThemeTokenEditorProps,
   type UiToolActivityProps,
 } from "./ai/ai.js";
 

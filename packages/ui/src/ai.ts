@@ -39,6 +39,11 @@ export type { PresenceOrbState } from "./ai/UiPresenceOrb.vue";
 export { default as UiVoicePicker } from "./ai/UiVoicePicker.vue";
 export type { VoiceOption } from "./ai/UiVoicePicker.vue";
 export { default as UiVoiceCallBar } from "./ai/UiVoiceCallBar.vue";
+export { default as UiCritiqueCard } from "./ai/UiCritiqueCard.vue";
+export type { CritiqueHistoryItem, CritiqueStatus } from "./ai/UiCritiqueCard.vue";
+export { default as UiPreviewBanner } from "./ai/UiPreviewBanner.vue";
+export { default as UiThemeTokenEditor } from "./ai/UiThemeTokenEditor.vue";
+export type { ThemeTokenField, ThemeTokenPreset } from "./ai/UiThemeTokenEditor.vue";
 export type {
   TaskLogEntry,
   TaskStatus,

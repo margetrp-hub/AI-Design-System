@@ -7,6 +7,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.26.0] - 2026-12-20
+
+### Added & Changed
+
+- **Own-Project Studio & Workshop Asset Absorption (`packages/effects`, `packages/styles`, `packages/ui`, `packages/react`, `registry/`, `scripts/lib/ui-engine.mjs`)**:
+  - Added zero-dependency CJK + Latin token-level LCS diff utility **`computeWordDiff()`** (`@ai-design-system/effects`, `packages/effects/ux-primitives.js`, bounded at 40,000 DP cells with safe block fallback) absorbed from `image-sub2api-studio` (`image-agent-studio`).
+  - Added 3 symmetric Vue 3 & React 18/19 `/ai` components (bringing verified production exports to **489: `253 Vue + 236 React`**, all 9/9 `ui doctor` bundle budgets `withinBudget: true`):
+    - **`UiCritiqueCard`** (absorbed from `image-sub2api-studio` `AutoTuneCritiqueCard`): AI review & auto-tune critique card with `critiquing` / `passed` / `needs-tune` / `error` states, round score history trail, issues & suggestions lists, inline `<ins>`/`<del>` prompt diff via `computeWordDiff`, and apply/rerun actions.
+    - **`UiPreviewBanner`** (absorbed from `craft-workshop` `.tryon-bar`): sticky/inline live try-on & sandbox preview confirmation bar with `accent` / `surface` / `warning` tones, primary/secondary action buttons, and automatic `Escape` exit handling.
+    - **`UiThemeTokenEditor`** (absorbed from `craft-workshop` `.tweak-box`): TweakCN-style visual `--ui-*` token composer with 5 curated presets, 6 semantic native color pickers + hex readouts, auto-contrast live mini-card preview sandbox, and reset/export/try-on callbacks.
+  - Added `image-sub2api-studio`, `image-agent-studio`, `craft-workshop`, `ohlao-workshop`, `auto-tune`, `critique`, `tryon`, and `tweakcn` lookup aliases to `scripts/lib/ui-engine.mjs` and updated absorption ledgers (`docs/project-absorption-ledger.md`, `docs/design-absorption.md`).
+- **CLI Workspace Sync Glob Fix (`scripts/lib/ui-engine.mjs`, `tests/ui-cli.test.mjs`)**:
+  - Fixed `ui sync --mode workspace` to expand glob patterns (`*.css`, `*.js`, `*.d.ts`) from `package.json#files` before verifying and copying workspace package artifacts, with live temp-directory test coverage.
+
 ## [1.25.0] - 2026-12-20
 
 ### Added & Changed

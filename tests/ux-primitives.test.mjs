@@ -12,6 +12,7 @@ import {
   findZeroResultSuggestions,
   isEditableUndoTarget,
   isUndoHotkeyEvent,
+  computeWordDiff,
 } from "../packages/effects/index.js";
 
 test("Safe Triangle allows diagonal travel toward target rect and rejects opposite travel", () => {
@@ -194,4 +195,24 @@ test("Global Cmd/Ctrl+Z undo hotkey guard avoids native text inputs while allowi
     isUndoHotkeyEvent({ key: "z", ctrlKey: true, target: { tagName: "INPUT", type: "search" } }),
     false,
   );
+});
+
+test("computeWordDiff computes CJK + Latin token diffs and safely falls back on very long inputs", () => {
+  assert.deepEqual(computeWordDiff("", ""), []);
+  assert.deepEqual(computeWordDiff("纯白极简光影", "纯白极简光影"), [
+    { type: "same", text: "纯白极简光影" },
+  ]);
+
+  const parts = computeWordDiff("电影级柔和光线 studio portrait", "电影级高对比柔和光线 editorial studio portrait");
+  assert.ok(parts.some((p) => p.type === "added" && p.text.includes("高对比")));
+  assert.ok(parts.some((p) => p.type === "added" && p.text.includes("editorial")));
+  assert.ok(parts.some((p) => p.type === "same" && p.text.includes("电影级")));
+
+  // Oversized DP matrix (>40,000 cells) falls back to deterministic removed/added blocks
+  const longA = "a ".repeat(260);
+  const longB = "b ".repeat(260);
+  const fallback = computeWordDiff(longA, longB);
+  assert.equal(fallback.length, 2);
+  assert.equal(fallback[0].type, "removed");
+  assert.equal(fallback[1].type, "added");
 });

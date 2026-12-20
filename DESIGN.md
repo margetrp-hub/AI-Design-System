@@ -1,7 +1,7 @@
 ---
-version: 1.25.0
+version: 1.26.0
 name: OHLao Craft UI
-description: Multi-framework (Vue 3 & React 18/19) design system (@ai-design-system/*) with 4 curated primary themes (12 THEME_PACKS & 12 CSS language slices), 483 verified exports (250 Vue + 233 React), W3C DTCG tokens, 9 interaction standards, and deterministic anti-slop gates.
+description: Multi-framework (Vue 3 & React 18/19) design system (@ai-design-system/*) with 4 curated primary themes (12 THEME_PACKS & 12 CSS language slices), 489 verified exports (253 Vue + 236 React), W3C DTCG tokens, 9 interaction standards, and deterministic anti-slop gates.
 colors:
   primary: "#282828"
   on-primary: "#ffffff"
@@ -53,7 +53,7 @@ components:
 
 # OHLao Craft UI · 设计契约
 
-版本：`1.25.0`（2026-12-20 修订）
+版本：`1.26.0`（2026-12-20 修订）
 
 ## 命名与单一事实源
 
@@ -62,7 +62,7 @@ components:
 | **组件库名称** | **`OHLao Craft UI`**（仓库 `margetrp-hub/AI-Design-System`，包作用域 `@ai-design-system/{tokens,styles,effects,stream,ui,react}`） |
 | **与云端工坊边界** | `craft.ohlao.cfd`（联合创意工坊）仅分发桌面/智能体在线皮肤包（`.craft-pack.json`），与本组件库代码解耦 |
 | **令牌事实源** | [tokens.json](packages/tokens/tokens.json) · [appearance-presets.js](packages/tokens/appearance-presets.js) → 自动构建 [dtcg.tokens.json](packages/tokens/dtcg.tokens.json) 与 `tokens.css` |
-| **组件与样式事实源** | [registry/manifest.json](registry/manifest.json)（**483 导出：250 Vue + 233 React**）· [components.md](docs/components.md)；样式按 `core / languages/<design> / effects / ai / studio` 分层（含 `layered.css`） |
+| **组件与样式事实源** | [registry/manifest.json](registry/manifest.json)（**489 导出：253 Vue + 236 React**）· [components.md](docs/components.md)；样式按 `core / languages/<design> / effects / ai / studio` 分层（含 `layered.css`） |
 | **样板与门禁** | **12 套整页工坊样板**解耦于 `apps/catalog/src/cases/`（零打入消费包）；由 `ui doctor`（9/9 体积预算）与 `ui audit` / `ui optimize` 守护 |
 
 ---
@@ -110,12 +110,12 @@ components:
 
 ---
 
-## 组件三级选型纪律（483 导出）
+## 组件三级选型纪律（489 导出）
 
 | 层级 | 场景占比与边界 | 核心导出示例 | 选型铁律 |
 | --- | --- | --- | --- |
 | **第一级：Core 主力件** | **日常 90% 页面必用**（后台、设置、CRUD、弹窗、外壳） | `UiTheme`, `UiAppearancePicker`, `UiButton`, `UiInput`, `UiSelect`, `UiSwitch`, `UiTabs`, `UiDialog`, `UiDrawer`, `UiPopconfirm`, `UiCommand`, `UiDataTable`, `UiPanel`, `UiAlert`, `UiToastProvider`, `UiEmptyState`, `UiSkeleton` 等 30 件 | 新建页面一律从第一级起步；分段切换用 `<UiTabs variant="segment" />`，横幅告警用 `<UiAlert>` |
-| **第二级：AI 与工作台** | **流式会话、研发控制台与运营看板** | `UiAgentShell`, `UiChatMessage`, `UiThinkingBlock`, `UiApprovalCard`, `UiAiComposer`, `UiSlashCommandMenu`, `UiTaskLog`, `UiFilterBar`, `UiStatCard`, `UiBulkActionBar`, `UiShortcutKey`, `UiAsyncState` | 按真实流式会话、工具调用或高密筛选需求叠加；业务终态必须来自真实回执 |
+| **第二级：AI 与工作台** | **流式会话、研发控制台与运营看板** | `UiAgentShell`, `UiChatMessage`, `UiThinkingBlock`, `UiApprovalCard`, `UiCritiqueCard`, `UiPreviewBanner`, `UiThemeTokenEditor`, `UiAiComposer`, `UiSlashCommandMenu`, `UiTaskLog`, `UiFilterBar`, `UiStatCard`, `UiBulkActionBar`, `UiShortcutKey`, `UiAsyncState` | 按真实流式会话、工具调用或高密筛选需求叠加；业务终态必须来自真实回执 |
 | **第三级：行业与光学实验室** | **窄域业务、品牌首屏或交互画廊** | 10 大垂直业务域 + `UiLiquidGlassDock`, `UiDitherCanvas`, `UiProgressiveBlur`, `UiMorphPopover`, `UiRotaryDial`, `UiPullCordSwitch` 及原创「栖间」空间原语 | **严格按需点选**：禁止往常规后台、表单或严肃医疗/财务页乱塞旋钮、拉绳或全屏 WebGL 着色器 |
 
 ---

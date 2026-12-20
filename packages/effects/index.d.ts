@@ -937,3 +937,13 @@ export function validateStudio3DMetrics(
   metrics?: Studio3DMetricsInput,
   profileId?: BlenderExportProfileId,
 ): Studio3DValidationResult;
+
+export interface WordDiffPart {
+  type: "same" | "added" | "removed";
+  text: string;
+}
+
+export function computeWordDiff(
+  beforeText?: string,
+  afterText?: string,
+): WordDiffPart[];

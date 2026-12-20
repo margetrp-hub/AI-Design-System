@@ -31,7 +31,7 @@ Every page, dialog, and workbench generated with this skill must uphold all 9 st
 
 ## Three-Tier Theme & Component Priority (`主力优先、三级分层`)
 
-Select from top to bottom across all **483 verified exports** (250 Vue + 233 React) and **12 themes**:
+Select from top to bottom across all **489 verified exports** (253 Vue + 236 React) and **12 themes**:
 
 1. **Tier 1 — Default First Choice (4 Curated Main Styles + Core 30 Everyday Components)**:
    - **4 Curated Main Styles (`DEFAULT_BUNDLES`)**:
@@ -47,7 +47,7 @@ Select from top to bottom across all **483 verified exports** (250 Vue + 233 Rea
      - *Navigation & Commands*: `UiTabs`, `UiBreadcrumbs`, `UiPagination`, `UiCommand`
      - *Data & Feedback*: `UiDataTable`, `UiBadge`, `UiAlert`, `UiToastProvider`, `UiEmptyState`, `UiSkeleton`
 2. **Tier 2 — AI & Business Workbench Suite**:
-   - *AI & Streaming (`*/ai`)*: `UiAgentShell`, `UiAgentPlanBar`, `UiChatMessage`, `UiGenerativeView`, `UiAiComposer`, `UiPresenceOrb`, `UiThinkingBlock`, `UiCitationList`, `UiToolActivity`, `UiCodeBlock`, `UiApprovalCard`, `UiTaskLog`, `UiSlashCommandMenu`.
+   - *AI & Streaming (`*/ai`)*: `UiAgentShell`, `UiAgentPlanBar`, `UiChatMessage`, `UiGenerativeView`, `UiCritiqueCard`, `UiPreviewBanner`, `UiThemeTokenEditor`, `UiAiComposer`, `UiPresenceOrb`, `UiThinkingBlock`, `UiCitationList`, `UiToolActivity`, `UiCodeBlock`, `UiApprovalCard`, `UiTaskLog`, `UiSlashCommandMenu`.
    - *Workbench (`*/core`)*: `UiStatCard`, `UiFilterBar`, `UiDateRangePicker`, `UiSearchCommandBar`, `UiBulkActionBar`, `UiSettingsSection`, `UiMetadataList`, `UiTaskLifecycleBadge`, `UiSplitInspector`, `UiShortcutKey`, `UiAsyncState`.
 3. **Tier 3 — Industry Domain Blocks & Optical / Shader Lab (Explicit Request Only)**:
    - Vertical domain blocks and WebGL2 optical/shader/physics primitives (`UiLiquidGlassDock`, `UiOrbitalMagnifier`, `UiDitherCanvas`, `UiBackdrop`, `UiRotaryDial`, `UiPullCordSwitch`, `UiSlotCounter`, `UiStudio*`).
