@@ -97,13 +97,18 @@ export function UiSearchCommandBar({
   defaultQuery = "",
   onQueryChange,
   onSubmit,
-  placeholder = "搜索命令、组件或资源…",
+  placeholder = "搜索或输入指令…",
   shortcutHint = "Ctrl K",
-  label = "全局命令检索",
+  label = "命令检索",
   className,
 }: UiSearchCommandBarProps) {
   const [internal, setInternal] = useState(defaultQuery);
   const current = query !== undefined ? query : internal;
+
+  const update = (val: string) => {
+    if (query === undefined) setInternal(val);
+    onQueryChange?.(val);
+  };
 
   return (
     <form
@@ -118,9 +123,12 @@ export function UiSearchCommandBar({
         value={current}
         placeholder={placeholder}
         aria-label={label}
-        onChange={(e) => {
-          if (query === undefined) setInternal(e.target.value);
-          onQueryChange?.(e.target.value);
+        onChange={(e) => update(e.target.value)}
+        onKeyDown={(e) => {
+          if (e.key === "Escape" && current) {
+            e.preventDefault();
+            update("");
+          }
         }}
       />
       {shortcutHint ? <kbd className="ui-kbd">{shortcutHint}</kbd> : null}

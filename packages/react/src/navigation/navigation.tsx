@@ -11,6 +11,7 @@ import {
   type ReactNode,
 } from "react";
 import { createPortal } from "react-dom";
+import { findZeroResultSuggestions } from "@ai-design-system/effects";
 import { classes, useUiPortalThemeProps } from "../primitives/primitives.js";
 import { computeFloatingStyle, focusTriggerTarget, UiDialog } from "../overlay/overlays.js";
 import type { UiOption } from "../forms/forms.js";
@@ -19,6 +20,9 @@ export interface UiMenuItem {
   id: string;
   label: string;
   shortcut?: string;
+  group?: string;
+  keywords?: ReadonlyArray<string>;
+  description?: string;
   disabled?: boolean;
   danger?: boolean;
   separator?: boolean;
@@ -766,6 +770,12 @@ export function UiBreadcrumbs({
   );
 }
 
+export interface UiCommandEmptyContext {
+  query: string;
+  clear: () => void;
+  suggestions: UiMenuItem[];
+}
+
 export interface UiCommandProps {
   open?: boolean;
   defaultOpen?: boolean;
@@ -773,6 +783,9 @@ export interface UiCommandProps {
   items: ReadonlyArray<UiMenuItem>;
   title?: string;
   description?: string;
+  placeholder?: string;
+  emptyText?: string;
+  empty?: ReactNode | ((context: UiCommandEmptyContext) => ReactNode);
   onSelect?: (id: string) => void;
   trigger?: ReactNode;
 }
@@ -783,13 +796,17 @@ export function UiCommand({
   onOpenChange,
   items,
   title = "快捷命令",
-  description = "搜索并执行一个操作，使用方向键与 Enter 选择。",
+  description = "",
+  placeholder = "搜索或输入指令…",
+  emptyText = "没有匹配的命令",
+  empty,
   onSelect,
   trigger,
 }: UiCommandProps) {
   const [internalOpen, setInternalOpen] = useState(defaultOpen);
   const [query, setQuery] = useState("");
   const [highlighted, setHighlighted] = useState(0);
+  const optionRefs = useRef<Array<HTMLButtonElement | null>>([]);
   const resolvedOpen = open !== undefined ? open : internalOpen;
 
   function setOpen(next: boolean) {
@@ -798,22 +815,101 @@ export function UiCommand({
     onOpenChange?.(next);
   }
 
+  const actionableItems = useMemo(
+    () => items.filter((item) => !item.separator),
+    [items],
+  );
+
   const results = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    return items.filter(
-      (item) => !item.separator && item.label.toLowerCase().includes(q),
+    const q = query.trim().toLocaleLowerCase();
+    if (!q) return actionableItems;
+    return actionableItems.filter((item) => {
+      const fields = [
+        item.label,
+        item.group,
+        item.description,
+        item.shortcut,
+        ...(item.keywords ?? []),
+      ];
+      return fields.some(
+        (field) => field && field.toLocaleLowerCase().includes(q),
+      );
+    });
+  }, [actionableItems, query]);
+
+  const groupedResults = useMemo(() => {
+    const sections: Array<{
+      group: string | null;
+      entries: Array<{ item: UiMenuItem; flatIndex: number }>;
+    }> = [];
+    const indexByGroup = new Map<string | null, number>();
+    results.forEach((item, flatIndex) => {
+      const key = item.group?.trim() || null;
+      const existing = indexByGroup.get(key);
+      if (existing !== undefined) {
+        sections[existing].entries.push({ item, flatIndex });
+      } else {
+        indexByGroup.set(key, sections.length);
+        sections.push({ group: key, entries: [{ item, flatIndex }] });
+      }
+    });
+    return sections;
+  }, [results]);
+
+  const suggestions = useMemo(() => {
+    const q = query.trim();
+    if (!q || results.length > 0) return [];
+    return findZeroResultSuggestions(
+      q,
+      actionableItems.filter((item) => !item.disabled),
+      {
+        limit: 3,
+        getText: (item) => [
+          item.label,
+          item.group ?? "",
+          ...(item.keywords ?? []),
+        ],
+      },
     );
-  }, [items, query]);
+  }, [actionableItems, query, results.length]);
 
   useEffect(() => {
-    setHighlighted(0);
-  }, [query, resolvedOpen]);
+    const firstEnabled = results.findIndex((item) => !item.disabled);
+    setHighlighted(firstEnabled >= 0 ? firstEnabled : 0);
+  }, [query, resolvedOpen, results]);
+
+  function stepHighlight(delta: 1 | -1 | "home" | "end") {
+    const enabledIndices: number[] = [];
+    results.forEach((item, idx) => {
+      if (!item.disabled) enabledIndices.push(idx);
+    });
+    if (!enabledIndices.length) return;
+    let nextFlat = enabledIndices[0];
+    if (delta === "home") {
+      nextFlat = enabledIndices[0];
+    } else if (delta === "end") {
+      nextFlat = enabledIndices[enabledIndices.length - 1];
+    } else {
+      const curPos = enabledIndices.indexOf(highlighted);
+      const nextPos =
+        curPos < 0
+          ? delta > 0
+            ? 0
+            : enabledIndices.length - 1
+          : (curPos + delta + enabledIndices.length) % enabledIndices.length;
+      nextFlat = enabledIndices[nextPos];
+    }
+    setHighlighted(nextFlat);
+    optionRefs.current[nextFlat]?.scrollIntoView?.({ block: "nearest" });
+  }
 
   function commit(item: UiMenuItem | undefined) {
     if (!item || item.disabled) return;
     setOpen(false);
     onSelect?.(item.id);
   }
+
+  const clearQuery = () => setQuery("");
 
   return (
     <>
@@ -832,47 +928,107 @@ export function UiCommand({
           type="search"
           className="ui-input"
           aria-label="搜索命令"
-          placeholder="搜索命令…"
+          placeholder={placeholder}
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           onKeyDown={(e) => {
             if (!results.length) return;
             if (e.key === "ArrowDown") {
               e.preventDefault();
-              setHighlighted((prev) => (prev + 1) % results.length);
+              stepHighlight(1);
             } else if (e.key === "ArrowUp") {
               e.preventDefault();
-              setHighlighted((prev) => (prev - 1 + results.length) % results.length);
+              stepHighlight(-1);
+            } else if (e.key === "Home") {
+              e.preventDefault();
+              stepHighlight("home");
+            } else if (e.key === "End") {
+              e.preventDefault();
+              stepHighlight("end");
             } else if (e.key === "Enter") {
               e.preventDefault();
               commit(results[highlighted]);
             }
           }}
         />
-        <div className="ui-command-list" role="listbox" aria-label="命令结果">
-          {results.map((item, idx) => (
-            <button
-              key={item.id}
-              type="button"
-              role="option"
-              aria-selected={highlighted === idx}
-              data-highlighted={highlighted === idx || undefined}
-              disabled={item.disabled}
-              className="ui-menu-item"
-              data-danger={item.danger || undefined}
-              onMouseEnter={() => setHighlighted(idx)}
-              onClick={() => commit(item)}
-            >
-              <span>{item.label}</span>
-              {item.shortcut ? <kbd>{item.shortcut}</kbd> : null}
-            </button>
-          ))}
-        </div>
-        {!results.length ? (
-          <p className="ui-menu-message" role="status">
-            没有匹配的命令
-          </p>
-        ) : null}
+        {results.length > 0 ? (
+          <div className="ui-command-list" role="listbox" aria-label="命令结果">
+            {groupedResults.map((section, sIdx) => (
+              <div
+                key={section.group ?? `ungrouped-${sIdx}`}
+                role={section.group ? "group" : undefined}
+                aria-label={section.group ?? undefined}
+              >
+                {section.group ? (
+                  <div className="ui-command-group-label">{section.group}</div>
+                ) : null}
+                {section.entries.map(({ item, flatIndex }) => (
+                  <button
+                    key={item.id}
+                    ref={(el) => {
+                      optionRefs.current[flatIndex] = el;
+                    }}
+                    type="button"
+                    role="option"
+                    aria-selected={highlighted === flatIndex}
+                    data-highlighted={highlighted === flatIndex || undefined}
+                    data-disabled={item.disabled ? "" : undefined}
+                    disabled={item.disabled}
+                    className="ui-menu-item"
+                    data-danger={item.danger || undefined}
+                    onMouseEnter={() => {
+                      if (!item.disabled) setHighlighted(flatIndex);
+                    }}
+                    onClick={() => commit(item)}
+                  >
+                    <span>
+                      {item.label}
+                      {item.description ? <small>{item.description}</small> : null}
+                    </span>
+                    {item.shortcut ? (
+                      <kbd className="ui-kbd">{item.shortcut}</kbd>
+                    ) : null}
+                  </button>
+                ))}
+              </div>
+            ))}
+          </div>
+        ) : (
+          <div className="ui-command-empty" role="status">
+            {typeof empty === "function" ? (
+              empty({ query, clear: clearQuery, suggestions })
+            ) : empty !== undefined ? (
+              empty
+            ) : (
+              <>
+                <p className="ui-menu-message">{emptyText}</p>
+                {suggestions.length > 0 ? (
+                  <div className="ui-command-suggestions">
+                    {suggestions.map((sug) => (
+                      <button
+                        key={sug.id}
+                        type="button"
+                        className="ui-filter-chip"
+                        onClick={() => commit(sug)}
+                      >
+                        {sug.label}
+                      </button>
+                    ))}
+                  </div>
+                ) : null}
+                {query.trim() ? (
+                  <button
+                    type="button"
+                    className="ui-filter-clear"
+                    onClick={clearQuery}
+                  >
+                    清空
+                  </button>
+                ) : null}
+              </>
+            )}
+          </div>
+        )}
       </UiDialog>
     </>
   );

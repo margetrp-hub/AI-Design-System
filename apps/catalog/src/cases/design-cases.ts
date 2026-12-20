@@ -36,8 +36,7 @@ export const designCases: readonly DesignCaseDefinition[] = [
     brand: "液态光学",
     name: "霜降 · 光学产品画廊",
     category: "产品展示",
-    description:
-      "居中产品展示舞台与渐进景深遮罩，集成镜组选色、规格切换与悬浮液态 Dock。",
+    description: "光学放大舞台、材质选色与液态玻璃 Dock。",
     signature: [
       "轨道光学放大舞台与材质选色",
       "渐进景深羽化遮罩消除硬边",
@@ -66,8 +65,7 @@ export const designCases: readonly DesignCaseDefinition[] = [
     brand: "光感商业",
     name: "织光 · 商业转化母版",
     category: "产品展示",
-    description:
-      "结合实时清结算滚轮读数、能力对比矩阵与周期阶梯定价的高转化产品页。",
+    description: "实时清结算滚轮、能力矩阵与阶梯定价。",
     signature: [
       "斜切暖光色场与单一主行动收口",
       "十进制滚轮槽非整数清结算指标",
@@ -96,8 +94,7 @@ export const designCases: readonly DesignCaseDefinition[] = [
     brand: "精密工程",
     name: "墨界 · 部署与网关中枢",
     category: "工作空间",
-    description:
-      "在单色坐标网格中集成光学命令栏、构建流水线进度条、日志流与接口示例。",
+    description: "单色工程网格、光学命令栏与流水线日志。",
     signature: [
       "十字坐标与 1px 单色工程网格",
       "光学扫光命令栏与液态变形触发器",
@@ -125,8 +122,7 @@ export const designCases: readonly DesignCaseDefinition[] = [
     brand: "静序协作",
     name: "静序 · 敏捷协作工作台",
     category: "工作空间",
-    description:
-      "低噪暗色研发协作工作台，集成看板、双弹簧标签页、速记弹层与行内评审。",
+    description: "低噪暗色看板、弹性页签与速记弹层。",
     signature: [
       "暗色低对比边界与高密度信息流",
       "双弹簧指示线视图与状态看板联动",
@@ -153,8 +149,7 @@ export const designCases: readonly DesignCaseDefinition[] = [
     brand: "温润纸墨",
     name: "素构 · 精密光学选配台",
     category: "内容与消费",
-    description:
-      "以素构暖灰工作面与玉色刻度承载镜头按需装配，实时联动磁吸焦段游标、阻尼光圈旋钮与出厂标定单。",
+    description: "磁吸焦段游标、阻尼旋钮与出厂标定单。",
     signature: [
       "精密磁吸焦段游标与光学阻尼旋钮",
       "卡片式卡口选择与分段镀膜切换",
@@ -182,8 +177,7 @@ export const designCases: readonly DesignCaseDefinition[] = [
     brand: "先锋着色器",
     name: "光域 · 着色器先锋画报",
     category: "内容与消费",
-    description:
-      "融合夜间声景母带与先锋运动企划，在有序抖动光影画布上编排焦点卡片、流光选集与四轨信号环。",
+    description: "有序抖动画布、焦点卡片与四轨信号环。",
     signature: [
       "Bayer 有序抖动与半色调网点光影画布",
       "高反差焦点企划卡片与流光边框母带面板",
@@ -210,8 +204,7 @@ export const designCases: readonly DesignCaseDefinition[] = [
     brand: "纸感研究",
     name: "纸语 · Agent 思考伙伴",
     category: "AI 与数据",
-    description:
-      "温暖纸面与衬线标题承托可审计的 Agent 研究协作流，完整呈现推理链折叠、人工审批与文献溯源。",
+    description: "衬线纸面承托推理链折叠、审批与文献溯源。",
     signature: [
       "暖纸衬线限宽阅读面与克制留白",
       "可展开多步推理链与风险分级审批卡",
@@ -240,8 +233,7 @@ export const designCases: readonly DesignCaseDefinition[] = [
     brand: "工业蓝图",
     name: "格构 · 算力与数据总控",
     category: "AI 与数据",
-    description:
-      "合并企业云治理与多区域推理集群监控，在无圆角格构平面内集成陀螺谐振仪、遥测磁贴、可用性切片与节点表。",
+    description: "无圆角格构集成陀螺仪、可用性切片与节点表。",
     signature: [
       "方正无圆角 1px 连续暗色工程格构",
       "3D 陀螺谐振监测与实时阈值遥测磁贴",
@@ -268,8 +260,7 @@ export const designCases: readonly DesignCaseDefinition[] = [
     brand: "波普粗野",
     name: "波普 · 潮玩发售与交互沙盒",
     category: "产品展示",
-    description:
-      "以 2px 粗黑描边、零模糊硬偏移投影与波普明黄高对比结构承载限量发售活动与离线核销凭证。",
+    description: "2px 粗黑描边、硬偏移投影与右滑核销凭证。",
     signature: [
       "2px 纯黑描边与零模糊硬偏移立体按键",
       "防误触右滑锁定抢购 + 离线 ISO 二维码核验",
@@ -297,8 +288,7 @@ export const designCases: readonly DesignCaseDefinition[] = [
     brand: "玄枢中台",
     name: "玄枢 · 商业运营与对账指挥台",
     category: "工作空间",
-    description:
-      "冷石灰高密工程中台，将实时吞吐面积图、安全区间弧形表盘、节点心跳矩阵与结算印章收归同一工作面。",
+    description: "冷石灰工程中台集成面积图、仪表与心跳矩阵。",
     signature: [
       "冷石灰底板、玄炭主墨与顶边微亮层次",
       "流光趋势面积图与区域压差/负荷表盘",
@@ -326,8 +316,7 @@ export const designCases: readonly DesignCaseDefinition[] = [
     brand: "液态空间",
     name: "液态 · 流体媒体控制台",
     category: "内容与消费",
-    description:
-      "透明通透的流体表面配合多态灵动状态岛、指针高光胶囊按钮与弹性分页圆点，演绎媒体与设备控制台。",
+    description: "通透流体表面配合灵动岛、高光胶囊与分页圆点。",
     signature: [
       "高通透晴空蓝与多层折射胶囊工具面",
       "五态灵动状态岛实时展开播放详情",
@@ -356,8 +345,7 @@ export const designCases: readonly DesignCaseDefinition[] = [
     brand: "彩阶协作",
     name: "彩阶 · 团队发布审阅室",
     category: "工作空间",
-    description:
-      "无生硬边框的柔和材质分层，结合消息摇摆铃铛、四问状态机同步按钮与划线核对清单组织跨端发版评审。",
+    description: "柔和色阶分层结合状态机按钮与发版核对清单。",
     signature: [
       "色阶分层容器、胶囊选态与彩阶蓝视觉体系",
       "触发→进度→完成→失败重试闭环按钮",

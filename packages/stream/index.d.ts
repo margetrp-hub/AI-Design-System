@@ -156,3 +156,77 @@ export function createAgUiSession(options: {
   fetcher?: typeof fetch;
   maxEventBytes?: number;
 }): AgUiSession;
+
+export interface StreamingMarkdownSplitResult {
+  stable: string[];
+  tail: string;
+  repairedTail: string;
+  repairedFull: string;
+}
+
+export function repairStreamingMarkdown(input: string): string;
+export function splitStreamingMarkdownBlocks(
+  input: string,
+): StreamingMarkdownSplitResult;
+
+export type GenerativeUiBlockType =
+  | "stack"
+  | "grid"
+  | "panel"
+  | "stat-strip"
+  | "stat-card"
+  | "spark-area"
+  | "alert"
+  | "badge"
+  | "table"
+  | "kv-list"
+  | "text"
+  | "code";
+
+export interface GenerativeUiCatalogEntry {
+  readonly allowsChildren: boolean;
+  readonly allowedProps?: ReadonlyArray<string>;
+}
+
+export type GenerativeUiCatalog = Readonly<Record<string, GenerativeUiCatalogEntry>>;
+
+export declare const DEFAULT_GENERATIVE_UI_CATALOG: Readonly<
+  Record<GenerativeUiBlockType, GenerativeUiCatalogEntry>
+>;
+
+export interface GenerativeUiNode {
+  id: string;
+  type: GenerativeUiBlockType | string;
+  props: Record<string, unknown>;
+  children?: GenerativeUiNode[];
+}
+
+export interface GenerativeUiIssue {
+  code: string;
+  path: string;
+  message: string;
+}
+
+export interface GenerativeUiValidationResult {
+  ok: boolean;
+  root: GenerativeUiNode | null;
+  issues: GenerativeUiIssue[];
+  nodeCount: number;
+  strippedProps: number;
+  partial: boolean;
+}
+
+export function repairPartialJson(raw: string): {
+  text: string;
+  repaired: boolean;
+};
+
+export function validateGenerativeUiSpec(
+  rawSpec: unknown,
+  options?: {
+    catalog?: GenerativeUiCatalog;
+    maxDepth?: number;
+    maxNodes?: number;
+    allowPartial?: boolean;
+  },
+): GenerativeUiValidationResult;

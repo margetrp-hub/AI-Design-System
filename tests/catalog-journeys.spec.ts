@@ -246,3 +246,174 @@ test("cases gallery filters across all 10 styles and exports source, AI prompt, 
   await page.getByRole("tab", { name: "主题设计契约", exact: true }).click();
   await expect(page.locator("pre code")).toContainText("references/themes/brutal.md");
 });
+
+test("slash search, Ctrl+K intent execution, optimistic Ctrl+Z undo, and global Vue/React context work end-to-end", async ({
+  page,
+}) => {
+  await page.goto("/#overview");
+  await expect(page.getByRole("heading", { name: "总览与精选", exact: true })).toBeVisible();
+
+  // 1. "/" focuses inline search; typo shows rescue + intent pills; Esc clears optimistically
+  const searchInput = page.locator("[data-catalog-search-input]");
+  await expect(searchInput).toBeVisible();
+  await page.keyboard.press("/");
+  await expect(searchInput).toBeFocused();
+  await searchInput.fill("UiGhostInpt");
+  const rescueBtn = page.getByRole("button", { name: /试试 UiGhostInput/ });
+  await expect(rescueBtn).toBeVisible();
+  await expect(page.getByRole("button", { name: "搭建登录认证" }).first()).toBeVisible();
+  await rescueBtn.click();
+  await expect(searchInput).toHaveValue("UiGhostInput");
+  await searchInput.focus();
+  await page.keyboard.press("Escape");
+  await expect(searchInput).toHaveValue("");
+  await page.locator("#main-content").click({ position: { x: 8, y: 8 } });
+
+  // 2. Ctrl+K executes flagship intent action 0ms optimistically; Ctrl+Z rolls it back
+  await page.keyboard.press("Control+k");
+  const cmdInput = page.getByRole("searchbox", { name: "搜索命令、页面或组件" });
+  await expect(cmdInput).toBeFocused();
+  await cmdInput.fill("暗黑奢曜换肤");
+  await cmdInput.press("Enter");
+  await expect(page.locator(".studio-shell")).toHaveAttribute("data-ui-design", "glass");
+  await expect(page.locator(".studio-shell")).toHaveAttribute("data-ui-mode", "dark");
+  await expect(page.getByRole("button", { name: "撤销" }).first()).toBeVisible();
+  await page.keyboard.press("Control+z");
+  await expect(page.locator(".studio-shell")).toHaveAttribute("data-ui-design", "base");
+  await expect(page.locator(".studio-shell")).toHaveAttribute("data-ui-mode", "light");
+
+  // 3. Optimistic row archive without confirmation dialog + Ctrl+Z rollback
+  await page.goto("/#data");
+  const table = page.getByRole("region", { name: "演示空间列表" });
+  await expect(table.getByText("产品设计 1", { exact: true })).toBeVisible();
+  await table.getByRole("button", { name: "归档 WS-001", exact: true }).click();
+  await expect(table.getByText("产品设计 1", { exact: true })).toHaveCount(0);
+  await page.keyboard.press("Control+z");
+  await expect(table.getByText("产品设计 1", { exact: true })).toBeVisible();
+
+  // 4. Spatial continuity indicator in .catalog-hub-bar
+  await page.goto("/#navigation");
+  const indicator = page.locator(".catalog-hub-indicator");
+  await expect(indicator).toBeVisible();
+  const initialTransform = await indicator.evaluate((el) => el.style.transform);
+  await page
+    .getByRole("navigation", { name: "导航与浮层子频道切换" })
+    .getByRole("link", { name: /^浮层与面板/ })
+    .click();
+  await expect
+    .poll(() => indicator.evaluate((el) => el.style.transform))
+    .not.toBe(initialTransform);
+
+  // 5. Global Vue / React context syncs across DemoCard, API drawer, InstallGuide, and reload
+  await page
+    .getByRole("group", { name: "代码框架视角" })
+    .getByRole("button", { name: "React", exact: true })
+    .click();
+  await page.goto("/#forms");
+  await page.getByRole("button", { name: "查看代码：数值步进", exact: true }).click();
+  await expect(page.locator(".demo-source .code-block")).toContainText("@ai-design-system/react");
+  await page.getByRole("button", { name: /^导出接口/ }).click();
+  await expect(page.getByRole("dialog", { name: /导出与接口/ })).toContainText("@ai-design-system/react");
+  await page.keyboard.press("Escape");
+
+  await page.goto("/#install");
+  await expect(
+    page.getByRole("button", { name: `React ${catalogCounts.react} 个组件`, exact: true }),
+  ).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator(".install-command")).toContainText(
+    `ai-design-system-react-${reactPackage.version}.tgz`,
+  );
+  await page.reload();
+  await expect(
+    page.getByRole("group", { name: "代码框架视角" }).getByRole("button", { name: "React", exact: true }),
+  ).toHaveAttribute("aria-pressed", "true");
+});
+
+test("stage-first DemoCard, CatalogSearchPanel, Ctrl+K, and InstallGuide copy framework-aware AI Markdown and expose llms.txt", async ({
+  page,
+}) => {
+  await page.addInitScript(() => {
+    (window as any).__copiedLog = [] as string[];
+    Object.defineProperty(navigator, "clipboard", {
+      value: {
+        writeText: async (text: string) => {
+          (window as any).__copiedLog.push(text);
+        },
+      },
+    });
+  });
+
+  // 1. Overview CatalogSearchPanel inspector copies Vue AI Markdown + exposes llms.txt
+  await page.goto("/#overview");
+  await expect(page.getByRole("link", { name: "llms.txt ↗" }).first()).toHaveAttribute(
+    "href",
+    /llms\.txt$/,
+  );
+  const inspectorCopyBtn = page
+    .getByRole("complementary", { name: "组件接口速查" })
+    .getByRole("button", { name: /^复制 AI Markdown：/ });
+  await expect(inspectorCopyBtn).toBeVisible();
+  await inspectorCopyBtn.click();
+  await expect(inspectorCopyBtn).toContainText("已复制");
+  const vueInspectorMd = await page.evaluate(
+    () => (window as any).__copiedLog.at(-1) as string,
+  );
+  expect(vueInspectorMd).toContain("(Vue 3)");
+  expect(vueInspectorMd).toContain("@ai-design-system/ui/");
+  expect(vueInspectorMd).toContain("llms.txt");
+
+  // 2. Switch global context to React -> DemoCard stage micro-toolbar copies React AI Markdown in 0ms
+  await page
+    .getByRole("group", { name: "代码框架视角" })
+    .getByRole("button", { name: "React", exact: true })
+    .click();
+  await page.goto("/#forms");
+  const demoAiBtn = page.getByRole("button", {
+    name: "复制 AI Markdown：数值步进",
+    exact: true,
+  });
+  await expect(demoAiBtn).toBeVisible();
+  await demoAiBtn.click();
+  await expect(demoAiBtn).toHaveAttribute("data-copied", "true");
+  const reactDemoMd = await page.evaluate(
+    () => (window as any).__copiedLog.at(-1) as string,
+  );
+  expect(reactDemoMd).toContain("UiNumberInput");
+  expect(reactDemoMd).toContain("(React)");
+  expect(reactDemoMd).toContain("@ai-design-system/react/core");
+  expect(reactDemoMd).toContain("llms.txt");
+
+  // 3. Ctrl+K command palette exposes and executes AI Markdown & llms.txt commands
+  await page.keyboard.press("Control+k");
+  const cmdInput = page.getByRole("searchbox", { name: "搜索命令、页面或组件" });
+  await expect(cmdInput).toBeFocused();
+  await cmdInput.fill("llms.txt");
+  await expect(
+    page.getByRole("option", { name: /打开 llms\.txt/ }),
+  ).toBeVisible();
+  await cmdInput.fill("AI 规范");
+  await cmdInput.press("Enter");
+  await expect
+    .poll(() => page.evaluate(() => (window as any).__copiedLog.length))
+    .toBeGreaterThanOrEqual(3);
+  const systemAiMd = await page.evaluate(
+    () => (window as any).__copiedLog.at(-1) as string,
+  );
+  expect(systemAiMd).toContain("OHLao Craft UI · AI 接入摘要 (React)");
+
+  // 4. InstallGuide (#install) exposes AI Markdown copy + llms.txt link synced with React context
+  await page.goto("/#install");
+  await expect(
+    page.locator(".install-ai-actions").getByRole("link", { name: "llms.txt ↗" }),
+  ).toHaveAttribute("href", /llms\.txt$/);
+  const installAiBtn = page.getByRole("button", {
+    name: "复制 AI Markdown",
+    exact: true,
+  });
+  await installAiBtn.click();
+  await expect(installAiBtn).toHaveAttribute("data-copied", "true");
+  const installAiMd = await page.evaluate(
+    () => (window as any).__copiedLog.at(-1) as string,
+  );
+  expect(installAiMd).toContain(`ai-design-system-react-${reactPackage.version}.tgz`);
+});

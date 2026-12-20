@@ -813,3 +813,61 @@ export function playFlipTransition(elements, snapshot, options = {}) {
     }
   }
 }
+
+const NON_TEXT_INPUT_TYPES = new Set([
+  "button",
+  "submit",
+  "reset",
+  "checkbox",
+  "radio",
+  "range",
+  "file",
+  "color",
+  "image",
+  "hidden",
+]);
+
+/**
+ * Returns true when `target` owns native text undo (`<input>`, `<textarea>`,
+ * `<select>`, or `[contenteditable]`) so global Cmd/Ctrl+Z toast undo never
+ * hijacks user typing history.
+ */
+export function isEditableUndoTarget(target) {
+  if (!target || typeof target !== "object") return false;
+  const el = /** @type {any} */ (target);
+  if (el.isContentEditable === true) return true;
+  if (typeof el.getAttribute === "function") {
+    const ce = el.getAttribute("contenteditable");
+    if (ce === "" || ce === "true" || ce === "plaintext-only") return true;
+  }
+  if (
+    typeof el.closest === "function" &&
+    el.closest('[contenteditable=""], [contenteditable="true"], [contenteditable="plaintext-only"]')
+  ) {
+    return true;
+  }
+  const tag = typeof el.tagName === "string" ? el.tagName.toUpperCase() : "";
+  if (tag === "SELECT") return !el.disabled;
+  if (tag === "TEXTAREA") return !el.readOnly && !el.disabled;
+  if (tag === "INPUT") {
+    if (el.readOnly || el.disabled) return false;
+    const type = String(el.type || "text").toLowerCase();
+    return !NON_TEXT_INPUT_TYPES.has(type);
+  }
+  return false;
+}
+
+/**
+ * Matches global `Cmd/Ctrl + Z` (without Shift/Alt or IME composition) outside
+ * native text inputs, enabling optimistic Toast undo via keyboard.
+ */
+export function isUndoHotkeyEvent(event) {
+  if (!event || event.defaultPrevented || event.isComposing) return false;
+  if (!(event.metaKey || event.ctrlKey) || event.shiftKey || event.altKey) {
+    return false;
+  }
+  if (typeof event.key !== "string" || event.key.toLowerCase() !== "z") {
+    return false;
+  }
+  return !isEditableUndoTarget(event.target);
+}

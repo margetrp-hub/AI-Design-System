@@ -9,6 +9,8 @@ const props = withDefaults(
     prefix?: string;
     suffix?: string;
     label?: string;
+    format?: Intl.NumberFormatOptions;
+    locale?: string;
   }>(),
   {
     decimals: 0,
@@ -20,7 +22,7 @@ const props = withDefaults(
 const DIGITS = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9] as const;
 
 const parsed = computed(() =>
-  splitSlotCharacters(props.value, props.decimals, props.prefix, props.suffix),
+  splitSlotCharacters(props.value, props.decimals, props.prefix, props.suffix, props.format, props.locale),
 );
 
 const srText = computed(() =>

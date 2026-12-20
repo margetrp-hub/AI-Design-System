@@ -1,0 +1,102 @@
+# OHLao Craft UI
+
+> Cross-project Vue 3 & React 18/19 design system (`@ai-design-system/*`, v1.25.0). 483 verified production exports (250 Vue + 233 React), W3C DTCG tokens, 12 visual language CSS slices, 14 layout skeletons, 9 interaction standards, and a zero-dependency native stdio MCP server (`ohlao-craft-ui`). Separate from `craft.ohlao.cfd` (online desktop/agent skin-pack hub).
+
+## Install & Layered Styles
+
+6 lockstep packages: `@ai-design-system/{tokens,styles,effects,stream,ui,react}` (`@radix-ui/react-slot` is React's sole external dependency; fonts load on demand via `@fontsource/*`).
+
+```sh
+npm run pack:all
+npm run ui -- sync --target ../my-app/vendor --mode tgz --framework react
+```
+
+- **Standard CSS**: `@ai-design-system/tokens/tokens.css` -> `@ai-design-system/styles/core.css` -> `@ai-design-system/styles/languages/<design>.css` (plus optional `effects.css` / `ai.css` / `studio.css`).
+- **Tailwind CSS v4**: `@import "@ai-design-system/react/layered.css";` (or `ui/layered.css`) after `@import "tailwindcss";`.
+- **Root Theme**: `<UiTheme theme="paper">` or `html.ui-theme` (portals inherit mode/palette/design automatically without altering `1rem`).
+
+## Rules for Agents (9 Interaction & Craft Standards)
+
+1. **Self-Explanatory Copy**: Never generate narrating filler subtitles under headers/panels/forms (omit `description` unless stating non-obvious risk/limits <=60 chars). Rely on hierarchy, placeholders, `<kbd>` (`UiShortcutKey`), and 2-5 char CJK / 1-3 word verbs.
+2. **Progressive Disclosure**: Keep the initial stage clean; place code, raw JSON, and low-frequency options inside `UiDrawer`, `UiPopover`, or `UiAccordion` without hiding errors.
+3. **Spatial Continuity**: Use shared spring sliding indicators (`UiTabs`, `UiBottomNav`) and GPU-only `transform`/`opacity` or `startSafeViewTransition` (`0` CLS, preserved scroll & drafts).
+4. **Keyboard & Command First**: Support `/` search focus, `⌘K / Ctrl+K` executable intent commands (`UiCommand`), `Esc` layered dismissal, `:focus-visible`, and Chinese IME `Enter` safety.
+5. **Optimistic Updates**: Apply routine toggles, saves, archives, and resets in `0ms` locally (`<=16ms`), rolling back while preserving drafts on failure.
+6. **Undo Over Confirm**: Never call `window.confirm()` on reversible actions; apply immediately with an undoable `useToast()` (`UiToastProvider`, hover-paused countdown bar + `⌘Z / Ctrl+Z`). Reserve `UiPopconfirm` or `holdDuration` for irreversible destructive actions.
+7. **Polished Edge States**: Deliver equal craft on empty states (`UiEmptyState` typo/intent recovery), height-matched skeletons (`UiSkeleton` / `UiAsyncState`, `0` CLS), draft-preserving inline retry, and `390px` / multilingual text.
+8. **Context-Aware**: Persist `Vue | React` perspective, theme mode, active filters, and reading scroll anchor across views.
+9. **Intent-Driven**: Search and compose by user goal (`撤销`/`undo`, `键盘指令`/`快捷键`, `渐进披露`, `空状态`/`容错`) via `design_find` / `ui find`.
+- **Token & Motion Discipline**: Use `--ui-*` semantic CSS variables (`--ui-canvas`, `--ui-surface`, `--ui-text`, `--ui-muted`, `--ui-border`, `--ui-accent`, `--ui-danger`) — never raw hex or `.ui-* !important`. Gate hover styles on `@media (hover: hover) and (pointer: fine)` and always provide a `prefers-reduced-motion: reduce` branch.
+- **Anti-AI-Slop Typography & Icon Discipline**: Use restrained `400 / 500 / 600` font weights (ban `800–900` black weights and default indigo/purple gradients), avoid decorative middots (`•`), trailing button arrows (`→`), and UI emojis; keep dense consoles sans-serif (reserve serif display headings for editorial/`paper` themes) and use one unified vector icon family site-wide (default Lucide; whole-site Phosphor/Tabler allowed on flagship brands, never mixed).
+
+## Curated Primary Themes (`<UiTheme theme="...">`)
+
+- `paper` (`astryx.css` · `vermilion` · light): Warm rice-paper grain, serif display headings, tactile stamp feel.
+- `liquid` (`ios.css` · `ios` · light): Convex liquid-glass refraction pills and translucent floating chrome.
+- `frost-gold` (`glass.css` · `black-gold` · dark lock): Obsidian frosted glass with 24K champagne-gold hairline rims.
+- `ink` (`geist.css` · `neutral-black` · light): Sharp 1px engineering grid and zero-shadow monochrome console.
+- Extended packs (`#compose` / programmatic): `frost` (`glass`), `wasteland` (`carbon`), `tonal` (`material`), `atelier` (`atelier`), `pop` (`brutal`), `nexus` (`nexus`), `bento` (`bento`), `obsidian` (`obsidian`), plus neutral `design="base"`.
+
+## Tier 1 — Core 30 Everyday Primitives (Default First Choice)
+
+- `UiTheme` (`@ai-design-system/{ui,react}/core`): 主题作用域：视觉语言、明暗、配色和字体
+- `UiAppearancePicker` (`@ai-design-system/{ui,react}/core`): 可视化主题外观卡片与字号左右滑动选择器（支持明暗、精选组合、配色色票、视觉语言微缩卡、密度与连续字号滑块）
+- `UiLocaleSwitcher` (`@ai-design-system/{ui,react}/core`): 多语言切换器（zh-CN / en-US / ja-JP / ar-SA RTL），配合 UiTheme 同步文本与排版方向
+- `UiPageHeader` (`@ai-design-system/{ui,react}/core`): 标准化页面眉标、大标题、动作区页头，支持吸顶、24px 毛玻璃、滚动收缩与背景取色反色
+- `UiPanel` (`@ai-design-system/{ui,react}/core`): 标题和内容分组面板
+- `UiButton` (`@ai-design-system/{ui,react}/core`): 执行动作、提交、长按确认与多语言自适应
+- `UiInput` (`@ai-design-system/{ui,react}/core`): 带标签的单行输入
+- `UiTextarea` (`@ai-design-system/{ui,react}/core`): 多行文本输入
+- `UiSelect` (`@ai-design-system/{ui,react}/core`): 有限选项的原生下拉选择
+- `UiCheckbox` (`@ai-design-system/{ui,react}/core`): 复选与半选
+- `UiSwitch` (`@ai-design-system/{ui,react}/core`): 布尔开关
+- `UiRadioGroup` (`@ai-design-system/{ui,react}/core`): 列表、卡片和分段式互斥选项
+- `UiNumberInput` (`@ai-design-system/{ui,react}/core`): 带步进、上下限和本地化格式的数值输入
+- `UiField` (`@ai-design-system/{ui,react}/core`): 自定义输入的标签、描述与错误关联
+- `UiDialog` (`@ai-design-system/{ui,react}/core`): 聚焦任务弹窗、草稿保护与焦点返回
+- `UiDrawer` (`@ai-design-system/{ui,react}/core`): 侧边或底部详情面板
+- `UiPopover` (`@ai-design-system/{ui,react}/core`): 带交互的轻浮层
+- `UiDropdownMenu` (`@ai-design-system/{ui,react}/core`): 上下文动作菜单
+- `UiPopconfirm` (`@ai-design-system/{ui,react}/core`): 贴近触发点的轻量操作二次确认气泡
+- `UiTooltip` (`@ai-design-system/{ui,react}/core`): 非交互的简短说明
+- `UiTabs` (`@ai-design-system/{ui,react}/core`): 同页内容分组、双弹簧弹性下划线与边缘渐隐切换
+- `UiBreadcrumbs` (`@ai-design-system/{ui,react}/core`): 层级路径导航
+- `UiPagination` (`@ai-design-system/{ui,react}/core`): 分页与每页数量
+- `UiCommand` (`@ai-design-system/{ui,react}/core`): 可搜索的命令列表
+- `UiDataTable` (`@ai-design-system/{ui,react}/core`): 搜索、排序、分页、选择和失败重试的数据表格
+- `UiBadge` (`@ai-design-system/{ui,react}/core`): 分类和语义状态标签
+- `UiAlert` (`@ai-design-system/{ui,react}/core`): 持续展示错误、提示与恢复动作
+- `UiToastProvider` (`@ai-design-system/{ui,react}/core`): 短消息通知的作用域
+- `UiEmptyState` (`@ai-design-system/{ui,react}/core`): 空结果与下一步动作
+- `UiSkeleton` (`@ai-design-system/{ui,react}/core`): 加载占位，不代表业务进度
+
+## Tier 2 & Tier 3 Selection Guardrail
+
+- **Tier 2 (AI & Workbench)**: `UiAgentShell`, `UiAgentPlanBar`, `UiChatMessage`, `UiThinkingBlock`, `UiApprovalCard`, `UiCitationList`, `UiAiComposer`, `UiSlashCommandMenu`, `UiTaskLog`, `UiCodeBlock`, `UiPresenceOrb`, `UiStatCard`, `UiFilterBar`, `UiDateRangePicker`, `UiSearchCommandBar`, `UiBulkActionBar`, `UiSettingsSection`, `UiMetadataList`, `UiTaskLifecycleBadge`, `UiSplitInspector`, `UiShortcutKey`, `UiAsyncState`.
+- **Tier 3 (Domain & Optical/Shader Lab — Explicit Request Only)**: 10 vertical domains + `UiLiquidGlassDock`, `UiDitherCanvas`, `UiProgressiveBlur`, `UiMorphPopover`, `UiRotaryDial`, `UiPullCordSwitch`, `UiStudio*`. Never place rotary dials, pull-cords, or heavy WebGL shaders in routine admin/CRUD/settings pages.
+
+## Native MCP Server & Component Markdown Specs
+
+Connect `node scripts/mcp-server.mjs` (`npm run ui:mcp`) for 9 tools (`design_doctor`, `design_brief`, `design_find`, `design_show`, `design_list`, `design_prompt`, `design_tokens`, `design_audit`, `design_optimize`), 3 core resources (`design://manifest`, `design://tokens/dtcg`, `design://contract`), and dynamic per-component Markdown specs (`design://component/react/UiButton`, `design://component/vue/UiDataTable`, or `design_show` with `markdown: true`).
+
+```sh
+npm run ui -- doctor
+npm run ui -- brief --framework react --page admin --raw
+npm run ui -- find --framework vue 撤销
+npm run ui -- show --framework react UiButton --markdown
+npm run ui -- prompt --framework vue UiDataTable --raw
+npm run ui -- audit apps/catalog/src --raw
+npm run ui -- optimize apps/catalog/src --raw
+```
+
+## Reference Index
+
+- [Design Contract](DESIGN.md)
+- [Portable AI Skill](skills/ai-design-system/SKILL.md)
+- [MCP Server Guide](docs/mcp.md)
+- [AI & CLI Guide](docs/ai.md)
+- [Integration Guide](docs/integration.md)
+- [Component Registry Manifest](registry/manifest.json)
+- [Task Compositions](registry/tasks.json)
+- [Platform Boundaries](docs/platforms.md)
+- [Provenance & Motion Mapping](docs/design-absorption.md)

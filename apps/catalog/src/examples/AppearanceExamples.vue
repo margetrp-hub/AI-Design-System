@@ -20,6 +20,11 @@ import {
   type Theme,
 } from "@ai-design-system/ui";
 import DemoCard from "../DemoCard.vue";
+import {
+  pushWorkshopUndo,
+  setWorkshopFramework,
+  workshopFramework,
+} from "../workshop-context";
 
 const emit = defineEmits<{ applyTheme: [theme: Partial<Theme> & { fontSize?: number }] }>();
 
@@ -31,9 +36,13 @@ const font = ref<string>("geist");
 const density = ref<"comfortable" | "compact">("comfortable");
 const fontSize = ref<number>(16);
 const popoverOpen = ref(false);
-const codeTab = ref<"vue" | "react">("vue");
-const sampleNote = ref("主题对比草稿保留");
+const sampleNote = ref("对比草稿保留");
 const sampleToggle = ref(true);
+
+const codeTab = computed({
+  get: () => workshopFramework.value,
+  set: (val: "vue" | "react") => setWorkshopFramework(val),
+});
 
 const bundles = DEFAULT_BUNDLES;
 
@@ -69,6 +78,15 @@ function selectBundle(bundle: AppearanceBundleOption) {
 }
 
 function resetAppearance() {
+  const prev = {
+    m: mode.value,
+    d: design.value,
+    p: palette.value,
+    dec: decoration.value,
+    f: font.value,
+    den: density.value,
+    fs: fontSize.value,
+  };
   mode.value = "light";
   design.value = "ios";
   palette.value = "ios";
@@ -76,13 +94,21 @@ function resetAppearance() {
   font.value = "geist";
   density.value = "comfortable";
   fontSize.value = 16;
+  pushWorkshopUndo({
+    title: "已重置局部外观",
+    rollback: () => {
+      mode.value = prev.m;
+      design.value = prev.d;
+      palette.value = prev.p;
+      decoration.value = prev.dec;
+      font.value = prev.f;
+      density.value = prev.den;
+      fontSize.value = prev.fs;
+    },
+  });
 }
 
 function syncToWorkshop() {
-  emitThemePatch();
-}
-
-function emitThemePatch() {
   emit("applyTheme", {
     mode: mode.value,
     design: design.value,
@@ -94,18 +120,15 @@ function emitThemePatch() {
   });
 }
 
-const demoCode = computed(() =>
-  codeTab.value === "vue"
-    ? `<script setup lang="ts">
+const vueCode = computed(
+  () => `<script setup lang="ts">
 import { ref } from 'vue'
 import { UiAppearancePicker, UiTheme } from '@ai-design-system/ui/core'
 
 const mode = ref<'light' | 'dark'>('${mode.value}')
 const design = ref('${design.value}')
 const palette = ref('${palette.value}')
-const font = ref('${font.value}')
 const fontSize = ref(${fontSize.value})
-const density = ref<'comfortable' | 'compact'>('${density.value}')
 <\/script>
 
 <template>
@@ -114,22 +137,21 @@ const density = ref<'comfortable' | 'compact'>('${density.value}')
       v-model:mode="mode"
       v-model:design="design"
       v-model:palette="palette"
-      v-model:font="font"
       v-model:font-size="fontSize"
-      v-model:density="density"
-      :bundles="bundles"
       show-reset
     />
   </UiTheme>
-</template>`
-    : `import { useState } from 'react'
+</template>`,
+);
+
+const reactCode = computed(
+  () => `import { useState } from 'react'
 import { UiAppearancePicker, UiTheme } from '@ai-design-system/react/core'
 
 export function AppearanceControl() {
   const [mode, setMode] = useState<'light' | 'dark'>('${mode.value}')
   const [design, setDesign] = useState('${design.value}')
   const [palette, setPalette] = useState('${palette.value}')
-  const [fontSize, setFontSize] = useState(${fontSize.value})
 
   return (
     <UiTheme theme={{ mode, design, palette }}>
@@ -140,8 +162,6 @@ export function AppearanceControl() {
         onDesignChange={setDesign}
         palette={palette}
         onPaletteChange={setPalette}
-        fontSize={fontSize}
-        onFontSizeChange={setFontSize}
         showReset
       />
     </UiTheme>
@@ -153,9 +173,10 @@ export function AppearanceControl() {
 <template>
   <div class="appearance-examples">
     <DemoCard
-      title="可视化主题卡片与一站式外观选择器"
+      title="外观选择器与亮暗对照"
       names="UiAppearancePicker"
-      :code="demoCode"
+      :code="vueCode"
+      :react-code="reactCode"
     >
       <div class="appearance-demo-grid">
         <div class="appearance-picker-stage">
@@ -178,10 +199,10 @@ export function AppearanceControl() {
                 @select-bundle="selectBundle"
                 @reset="resetAppearance"
               />
-              <span class="muted small">点左侧图标体验顶栏弹层</span>
+              <span class="muted small">弹层态</span>
             </div>
             <UiButton size="sm" variant="primary" @click="syncToWorkshop">
-              同步到全站工坊
+              同步到全站
             </UiButton>
           </div>
           <UiTabs
@@ -189,8 +210,8 @@ export function AppearanceControl() {
             label="示例代码框架"
             variant="segment"
             :items="[
-              { value: 'vue', label: 'Vue 示例' },
-              { value: 'react', label: 'React 示例' },
+              { value: 'vue', label: 'Vue' },
+              { value: 'react', label: 'React' },
             ]"
           />
 
@@ -213,13 +234,8 @@ export function AppearanceControl() {
 
         <div class="appearance-compare-stack" aria-label="亮暗双主题实时对比">
           <div class="appearance-compare-head">
-            <div>
-              <strong>亮暗双主题并排对比</strong>
-              <p class="muted small">
-                左侧固定浅色、右侧固定深色；共同继承当前视觉语言（{{ design }}）、配色（{{ mappedPalette }}）与 {{ fontSize }}px 字号基准。
-              </p>
-            </div>
-            <UiBadge tone="accent">{{ density === "compact" ? "紧凑密度" : "舒适密度" }}</UiBadge>
+            <strong>Light / Dark 并排对照</strong>
+            <UiBadge tone="accent">{{ density === "compact" ? "紧凑" : "舒适" }} · {{ fontSize }}px</UiBadge>
           </div>
           <div class="appearance-compare-grid">
             <UiTheme
@@ -233,23 +249,17 @@ export function AppearanceControl() {
               :scale="mappedScale"
               class="appearance-compare-pane"
             >
-              <UiPanel
-                :title="sideMode === 'light' ? '浅色工作面 · Light' : '深色工作面 · Dark'"
-                description="检查边框、正文对比度与选中高亮。"
-              >
+              <UiPanel :title="sideMode === 'light' ? 'Light' : 'Dark'">
                 <div class="form-stack">
                   <div class="ui-actions">
                     <UiButton size="sm" variant="primary">主操作</UiButton>
                     <UiButton size="sm" variant="secondary">次操作</UiButton>
                     <UiBadge tone="success">已对齐</UiBadge>
                   </div>
-                  <UiInput v-model="sampleNote" label="对比输入边界" />
-                  <UiSwitch v-model="sampleToggle" label="状态切换保留对比" />
-                  <UiProgress label="进度条对比" :value="76" color="blue" />
-                  <UiAlert
-                    title="语义状态不随主题漂移"
-                    tone="warning"
-                  />
+                  <UiInput v-model="sampleNote" label="对比输入" />
+                  <UiSwitch v-model="sampleToggle" label="状态对比" />
+                  <UiProgress label="进度对比" :value="76" color="blue" />
+                  <UiAlert title="语义状态独立" tone="info" />
                 </div>
               </UiPanel>
             </UiTheme>

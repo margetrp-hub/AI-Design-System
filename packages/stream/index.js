@@ -7,6 +7,15 @@ export {
   applyJsonPatch,
   createAgUiSession,
 } from "./ag-ui.js";
+export {
+  repairStreamingMarkdown,
+  splitStreamingMarkdownBlocks,
+} from "./markdown.js";
+export {
+  DEFAULT_GENERATIVE_UI_CATALOG,
+  repairPartialJson,
+  validateGenerativeUiSpec,
+} from "./generative-ui.js";
 export async function* readSse(
   response,
   { signal, maxEventBytes = 1024 * 1024 } = {},

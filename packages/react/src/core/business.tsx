@@ -1,6 +1,7 @@
 "use client";
-import { useId, useState, type ReactNode } from "react";
+import { useId, useMemo, useState, type ReactNode } from "react";
 import type { CategoryColor } from "@ai-design-system/tokens";
+import { sampleSparkSeries } from "@ai-design-system/effects";
 import { classes, UiButton, UiEmptyState } from "../primitives/primitives.js";
 import { UiSkeleton } from "../primitives/feedback.js";
 
@@ -14,6 +15,8 @@ export interface UiStatCardProps {
   hint?: string;
   loading?: boolean;
   emphasis?: "default" | "primary";
+  variant?: "card" | "strip";
+  sparkline?: ReadonlyArray<number>;
   color?: CategoryColor;
   meta?: ReactNode;
   className?: string;
@@ -29,20 +32,60 @@ export function UiStatCard({
   hint,
   loading = false,
   emphasis = "default",
+  variant = "card",
+  sparkline,
   color,
   meta,
   className,
 }: UiStatCardProps) {
+  const sparkGradId = useId();
+  const spark = useMemo(
+    () => (sparkline && sparkline.length >= 2 ? sampleSparkSeries(sparkline, 68, 22, 3) : null),
+    [sparkline],
+  );
+  const sparkEnd = spark && spark.points.length ? spark.points[spark.points.length - 1] : null;
+
   return (
     <article
       className={classes("ui-stat-card", className)}
       data-emphasis={emphasis}
+      data-variant={variant}
       data-ui-color={color}
       aria-busy={loading || undefined}
     >
       <header className="ui-stat-head">
         <p className="ui-stat-label">{label}</p>
-        {period ? <span className="ui-stat-period">{period}</span> : null}
+        {spark && !loading ? (
+          <svg
+            className="ui-stat-spark"
+            data-tone={deltaTone}
+            width={68}
+            height={22}
+            viewBox="0 0 68 22"
+            fill="none"
+            aria-hidden="true"
+          >
+            <defs>
+              <linearGradient id={sparkGradId} x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stopColor="currentColor" stopOpacity={0.24} />
+                <stop offset="100%" stopColor="currentColor" stopOpacity={0} />
+              </linearGradient>
+            </defs>
+            {spark.areaPath ? <path d={spark.areaPath} fill={`url(#${sparkGradId})`} /> : null}
+            {spark.linePath ? (
+              <path
+                d={spark.linePath}
+                stroke="currentColor"
+                strokeWidth={1.65}
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            ) : null}
+            {sparkEnd ? <circle cx={sparkEnd.x} cy={sparkEnd.y} r={2.2} fill="currentColor" /> : null}
+          </svg>
+        ) : period ? (
+          <span className="ui-stat-period">{period}</span>
+        ) : null}
       </header>
       {loading ? (
         <UiSkeleton lines={2} />
@@ -97,12 +140,12 @@ export function UiFilterBar({
   search,
   defaultSearch = "",
   onSearchChange,
-  searchPlaceholder = "搜索关键词…",
+  searchPlaceholder = "搜索…",
   searchLabel = "筛选搜索",
   activeFilters = [],
-  moreLabel = "更多筛选",
-  clearLabel = "清空筛选",
-  label = "筛选工具栏",
+  moreLabel = "筛选",
+  clearLabel = "清空",
+  label = "筛选",
   filters,
   more,
   actions,
@@ -132,6 +175,12 @@ export function UiFilterBar({
             placeholder={searchPlaceholder}
             aria-label={searchLabel}
             onChange={(event) => updateSearch(event.target.value)}
+            onKeyDown={(event) => {
+              if (event.key === "Escape" && resolvedSearch) {
+                event.preventDefault();
+                updateSearch("");
+              }
+            }}
           />
         </div>
         {filters ? <div className="ui-filter-group">{filters}</div> : null}
@@ -339,8 +388,8 @@ export function UiChartCard({
   subtitle,
   loading = false,
   empty = false,
-  emptyTitle = "暂无图表数据",
-  emptyDescription = "调整时间范围或筛选条件后重试。",
+  emptyTitle = "暂无数据",
+  emptyDescription = "",
   error,
   legend = [],
   controls,
@@ -562,8 +611,8 @@ export function UiBulkActionBar({
   selectedCount,
   unitLabel = "项",
   sticky = false,
-  clearLabel = "取消全选",
-  label = "批量操作栏",
+  clearLabel = "清空",
+  label = "批量操作",
   actions,
   children,
   onClear,
@@ -578,7 +627,7 @@ export function UiBulkActionBar({
       aria-label={label}
     >
       <span className="ui-bulk-bar-count">
-        已选择 {selectedCount} {unitLabel}
+        已选 {selectedCount} {unitLabel}
       </span>
       <div className="ui-bulk-bar-actions">
         {actions}

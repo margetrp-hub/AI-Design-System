@@ -22,8 +22,8 @@ withDefaults(
   {
     loading: false,
     empty: false,
-    emptyTitle: "暂无图表数据",
-    emptyDescription: "调整时间范围或筛选条件后重试。",
+    emptyTitle: "暂无数据",
+    emptyDescription: "",
     legend: () => [],
   },
 );

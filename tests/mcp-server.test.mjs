@@ -164,7 +164,7 @@ test("MCP server handles NDJSON handshake, 9 tools, 3 resources, 2 prompts, and 
     const doctorRes = await client.request("tools/call", { name: "design_doctor", arguments: {} });
     assert.equal(doctorRes.result.isError, false);
     assert.equal(doctorRes.result.structuredContent.state, "ready");
-    assert.equal(doctorRes.result.structuredContent.components, 479);
+    assert.equal(doctorRes.result.structuredContent.components, 483);
     assert.deepEqual(
       doctorRes.result.structuredContent.priorityHierarchy.curatedMainThemes.map((t) => t.pack),
       ["paper", "liquid", "frost-gold", "ink"],
@@ -186,6 +186,24 @@ test("MCP server handles NDJSON handshake, 9 tools, 3 resources, 2 prompts, and 
     assert.equal(motionFindRes.result.isError, false);
     assert.ok(motionFindRes.result.structuredContent.items.some((i) => i.name === "UiPresenceOrb"));
 
+    for (const [fw, query, expectedNames] of [
+      ["vue", "撤销", ["UiToastProvider"]],
+      ["react", "undo", ["UiToastProvider"]],
+      ["react", "键盘指令", ["UiCommand", "UiShortcutKey"]],
+      ["vue", "渐进披露", ["UiDrawer", "UiPopover", "UiAccordion"]],
+      ["react", "空状态", ["UiEmptyState", "UiAsyncState"]],
+    ]) {
+      const intentRes = await client.request("tools/call", {
+        name: "design_find",
+        arguments: { framework: fw, query },
+      });
+      assert.equal(intentRes.result.isError, false);
+      const hitNames = intentRes.result.structuredContent.items.map((i) => i.name);
+      for (const expected of expectedNames) {
+        assert.ok(hitNames.includes(expected), `MCP design_find(${fw}, ${query}) missing ${expected}`);
+      }
+    }
+
     // Tools: design_show
     const showRes = await client.request("tools/call", {
       name: "design_show",
@@ -193,6 +211,15 @@ test("MCP server handles NDJSON handshake, 9 tools, 3 resources, 2 prompts, and 
     });
     assert.equal(showRes.result.isError, false);
     assert.equal(showRes.result.structuredContent.item.id, "vue:UiTaskLog");
+    assert.match(showRes.result.structuredContent.markdown, /^# UiTaskLog/);
+
+    const showMdToolRes = await client.request("tools/call", {
+      name: "design_show",
+      arguments: { framework: "react", query: "UiButton", markdown: true },
+    });
+    assert.equal(showMdToolRes.result.isError, false);
+    assert.match(showMdToolRes.result.content[0].text, /^# UiButton \(`react:UiButton`\)/);
+    assert.match(showMdToolRes.result.content[0].text, /## Accessibility, Keyboard & Reduced Motion Contract/);
 
     // Tools: design_list
     const listRes = await client.request("tools/call", {
@@ -212,6 +239,8 @@ test("MCP server handles NDJSON handshake, 9 tools, 3 resources, 2 prompts, and 
     });
     assert.equal(briefRes.result.isError, false);
     assert.ok(briefRes.result.content[0].text.includes(`# DESIGN.md · ADMIN 设计简报（vue · geist · v${rootPkgVersion}）`));
+    assert.equal(briefRes.result.structuredContent.interactionStandards.length, 9);
+    assert.match(briefRes.result.content[0].text, /九大交互与反说明文标准契约/);
 
     // Tools: design_prompt
     const promptRes = await client.request("tools/call", {
@@ -304,7 +333,7 @@ test("MCP server handles NDJSON handshake, 9 tools, 3 resources, 2 prompts, and 
     assert.equal(optRes.result.structuredContent.state, "fixed");
     assert.equal(optRes.result.structuredContent.fixedCount, 3);
     const fixedCss = readFileSync(sampleCss, "utf8");
-    assert.ok(fixedCss.includes("font-weight: 700"));
+    assert.ok(fixedCss.includes("font-weight: 600"));
     assert.ok(!fixedCss.includes("transition: all"));
     assert.ok(fixedCss.includes("blur(16px)"));
 
@@ -320,6 +349,22 @@ test("MCP server handles NDJSON handshake, 9 tools, 3 resources, 2 prompts, and 
     const contractRes = await client.request("resources/read", { uri: "design://contract" });
     assert.equal(contractRes.result.contents[0].mimeType, "text/markdown");
     assert.match(contractRes.result.contents[0].text, /OHLao Craft UI · 设计契约/);
+
+    const templatesList = await client.request("resources/templates/list");
+    assert.equal(templatesList.result.resourceTemplates.length, 2);
+
+    const llmsRes = await client.request("resources/read", { uri: "design://llms" });
+    assert.equal(llmsRes.result.contents[0].mimeType, "text/markdown");
+    assert.match(llmsRes.result.contents[0].text, /# OHLao Craft UI/);
+
+    const compScopedRes = await client.request("resources/read", { uri: "design://component/react/UiButton" });
+    assert.equal(compScopedRes.result.contents[0].mimeType, "text/markdown");
+    assert.match(compScopedRes.result.contents[0].text, /^# UiButton \(`react:UiButton`\)/);
+
+    const compBothRes = await client.request("resources/read", { uri: "design://component/UiToastProvider" });
+    assert.equal(compBothRes.result.contents[0].mimeType, "text/markdown");
+    assert.match(compBothRes.result.contents[0].text, /vue:UiToastProvider/);
+    assert.match(compBothRes.result.contents[0].text, /react:UiToastProvider/);
 
     const missingRes = await client.request("resources/read", { uri: "design://nonexistent" });
     assert.equal(missingRes.error.code, -32002);

@@ -1,4 +1,4 @@
 interface:
   display_name: "OHLao Craft UI (AI Design System)"
-  short_description: "Build Vue/React UIs with 4 main styles, Core 30 components & real APIs"
-  default_prompt: "Use $ai-design-system (and ohlao-craft-ui MCP if available) with the 3-tier theme & component priority to build and verify this interface."
+  short_description: "Build self-explanatory Vue/React UIs with 9 interaction standards & Core 30 primitives"
+  default_prompt: "Use $ai-design-system (and ohlao-craft-ui MCP if available) to build and verify this interface with zero boilerplate subtitles, the 9 interaction standards, and the 3-tier theme & component priority."

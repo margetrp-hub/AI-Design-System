@@ -14,13 +14,14 @@ import {
 } from "@ai-design-system/ui";
 import { MoreHorizontal } from "@lucide/vue";
 import DemoCard from "../DemoCard.vue";
+import { pushWorkshopUndo } from "../workshop-context";
 import { demoComboError, demoMenus, demoOptions } from "./demo-state";
 
 const selection = ref("team");
 const tab = ref("all");
 const segment = ref("month");
 const expanded = ref(["sharing"]);
-const menuResult = ref("尚未执行操作");
+const menuResult = ref("未执行");
 const navSearchQuery = ref("");
 const navSearchSubmit = ref("");
 const elasticTabs = ref(true);
@@ -29,24 +30,34 @@ const longTab = ref("core");
 const activeDot = ref(1);
 const menuMorphed = ref(false);
 
+function handleMenuSelect(id: string) {
+  const prev = menuResult.value;
+  menuResult.value = "已选择：" + id;
+  if (id === "archive") {
+    pushWorkshopUndo({
+      title: "已归档空间",
+      rollback: () => {
+        menuResult.value = prev;
+      },
+    });
+  }
+}
+
 const accordionItems = [
   {
     value: "sharing",
     title: "组件如何跨项目共享？",
-    description:
-      "安装同一个包，在项目中组合组件；业务权限、请求和数据归项目管理。",
+    description: "安装离线 .tgz 或执行 ui sync 同步。",
   },
   {
     value: "theme",
     title: "改主题需要改页面吗？",
-    description:
-      "切换 UiTheme 上的风格、配色与深浅色，菜单和弹窗继承相同主题。",
+    description: "UiTheme 自动向菜单与弹层透传令牌。",
   },
   {
     value: "platform",
-    title: "哪些平台现在可以直接用？",
-    description:
-      "Vue 和 React 分别提供组件包，覆盖范围不同。Next.js、Electron 需验证宿主；Uni-app、React Native 目前共享设计值。",
+    title: "哪些平台可以直接用？",
+    description: "Vue 3 与 React 19 共享分层 CSS。",
   },
 ];
 </script>
@@ -54,7 +65,7 @@ const accordionItems = [
 <template>
   <div class="demo-grid">
     <DemoCard
-      title="搜索选择器"
+      title="搜索选择"
       names="UiCombobox"
       :code="`<UiCombobox v-model=&quot;selected&quot; label=&quot;空间&quot; :options=&quot;options&quot;\n  :error=&quot;error&quot; @retry=&quot;reload&quot; />`"
     >
@@ -63,14 +74,10 @@ const accordionItems = [
           v-model="selection"
           label="选择空间"
           :options="demoOptions"
-          :error="demoComboError ? '示例请求失败，保留当前选择。' : undefined"
+          :error="demoComboError ? '加载失败，保留当前选择。' : undefined"
           @retry="demoComboError = false"
         />
-        <span class="muted small">选择值：{{ selection || "未选择" }}</span>
         <UiSwitch v-model="demoComboError" label="模拟选项加载失败" />
-        <p class="muted small">
-          输入搜索；方向键移动，Enter 选择，Escape 关闭。无匹配时显示空结果。
-        </p>
       </div>
     </DemoCard>
     <DemoCard
@@ -82,18 +89,15 @@ const accordionItems = [
         <UiDropdownMenu
           :items="demoMenus"
           label="当前空间"
-          @select="menuResult = '已选择：' + $event"
+          @select="handleMenuSelect"
         >
           <UiButton>更多操作 <MoreHorizontal /></UiButton>
         </UiDropdownMenu>
         <p class="demo-result" role="status">{{ menuResult }}</p>
-        <p class="muted small">
-          菜单触发动作。导出为禁用项，危险动作有分隔；示例仅回传动作 ID。
-        </p>
       </div>
     </DemoCard>
     <DemoCard
-      title="页签与分段选择"
+      title="页签与分段"
       names="UiTabs"
       :code="`<UiTabs v-model=&quot;tab&quot; label=&quot;资源状态&quot; :items=&quot;tabs&quot;>\n  <template #all>全部内容</template>\n</UiTabs>`"
     >
@@ -121,12 +125,12 @@ const accordionItems = [
         ]"
       >
         <template #default="{ value }">
-          <span class="muted small">当前时段：{{ value }}</span>
+          <span class="muted small">{{ value }}</span>
         </template>
       </UiTabs>
     </DemoCard>
     <DemoCard
-      title="逐层展开"
+      title="路径与手风琴"
       names="UiAccordion · UiBreadcrumbs · UiSeparator"
       :code="`<UiAccordion v-model=&quot;expanded&quot; :items=&quot;items&quot; />\n<UiBreadcrumbs :items=&quot;[{label:'项目'},{label:'设置'}]&quot; />`"
     >
@@ -141,9 +145,9 @@ const accordionItems = [
       <UiAccordion v-model="expanded" :items="accordionItems" />
     </DemoCard>
     <DemoCard
-      title="顶栏可展开搜索"
+      title="可展开搜索"
       names="UiExpandableSearch"
-      :code="`<UiExpandableSearch\n  v-model=&quot;query&quot;\n  placeholder=&quot;输入组件或命令关键词...&quot;\n  @submit=&quot;onSearch&quot;\n/>`"
+      :code="`<UiExpandableSearch\n  v-model=&quot;query&quot;\n  placeholder=&quot;输入关键词...&quot;\n  @submit=&quot;onSearch&quot;\n/>`"
     >
       <div class="form-stack">
         <div class="expandable-navbar-mock">
@@ -158,31 +162,25 @@ const accordionItems = [
             <UiButton
               size="sm"
               variant="secondary"
-              @click="navSearchSubmit = '已触发顶栏「新建」快捷动作'"
+              @click="navSearchSubmit = '已触发新建'"
               >新建</UiButton
             >
           </div>
         </div>
-        <p class="demo-result" role="status">
-          {{
-            navSearchSubmit
-              ? `已提交顶栏搜索：${navSearchSubmit}`
-              : navSearchQuery
-                ? `实时输入：${navSearchQuery}（Escape 收起）`
-                : "常态仅占 1 个图标位，点击 0.3s 展开输入框。"
-          }}
+        <p v-if="navSearchSubmit || navSearchQuery" class="demo-result" role="status">
+          {{ navSearchSubmit ? `已提交：${navSearchSubmit}` : `输入：${navSearchQuery}` }}
         </p>
       </div>
     </DemoCard>
     <DemoCard
-      title="双弹簧弹性下划线与边缘渐隐"
+      title="弹性下划线页签"
       names="UiTabs (elastic · edgeFade)"
       :code="`<UiTabs\n  v-model=&quot;tab&quot;\n  label=&quot;产品工作域&quot;\n  :items=&quot;items&quot;\n  :elastic=&quot;${elasticTabs}&quot;\n  :edge-fade=&quot;${fadeTabs}&quot;\n/>`"
     >
       <div class="form-stack">
         <div class="ui-actions">
-          <UiSwitch v-model="elasticTabs" label="双弹簧弹性指示器" />
-          <UiSwitch v-model="fadeTabs" label="横向边缘渐隐" />
+          <UiSwitch v-model="elasticTabs" label="弹性指示器" />
+          <UiSwitch v-model="fadeTabs" label="边缘渐隐" />
         </div>
         <UiTabs
           v-model="longTab"
@@ -192,54 +190,42 @@ const accordionItems = [
           :items="[
             { value: 'core', label: '基础原语' },
             { value: 'maas', label: 'MaaS 网关' },
-            { value: 'agent', label: '多智能体编排' },
-            { value: 'governance', label: '权限与审计' },
+            { value: 'agent', label: '智能体编排' },
+            { value: 'governance', label: '权限审计' },
             { value: 'billing', label: '计费对账' },
             { value: 'ops', label: '监控产线' },
             { value: 'media', label: '媒体收件箱' },
           ]"
         >
           <template #default="{ value }">
-            <p class="muted small">
-              当前激活域：{{ value }} · 窄屏横向滚动自动呈现边缘渐隐并保持指示线跟随。
-            </p>
+            <span class="muted small">{{ value }}</span>
           </template>
         </UiTabs>
       </div>
     </DemoCard>
     <DemoCard
       class="settings-demo-card"
-      title="滚动分页圆点与菜单变形"
+      title="分页圆点与菜单变形"
       names="UiPaginationDots · .ui-menu-morph"
-      :recommended-designs="['ios', 'material', 'atelier']"
-      :code="`<UiPaginationDots v-model=&quot;page&quot; :total=&quot;5&quot; />\n<button class=&quot;ui-menu-morph&quot; :data-open=&quot;open&quot; @click=&quot;open = !open&quot;><i /><i /><i /></button>`"
+      :recommended-designs="['ios', 'glass', 'bento']"
+      code='<UiPaginationDots v-model="step" :total="5" label="引导步骤" />'
     >
-      <div class="form-stack">
-        <div class="ui-actions">
-          <UiPaginationDots v-model="activeDot" :total="5" label="轮播分页指示" />
-          <span class="muted small">当前第 {{ activeDot + 1 }} / 5 页（支持左右方向键）</span>
-        </div>
-        <UiSeparator />
-        <div class="ui-actions">
-          <button
-            type="button"
-            class="ui-menu-morph"
-            :data-open="menuMorphed ? 'true' : undefined"
-            :aria-expanded="menuMorphed"
-            aria-label="切换菜单变形图标"
-            @click="menuMorphed = !menuMorphed"
-          >
+      <div class="ui-actions" style="justify-content: space-between; flex-wrap: wrap">
+        <UiPaginationDots v-model="activeDot" :total="5" label="引导步骤" />
+        <button
+          type="button"
+          class="ui-button"
+          data-variant="secondary"
+          :aria-pressed="menuMorphed"
+          aria-label="切换汉堡菜单变形"
+          @click="menuMorphed = !menuMorphed"
+        >
+          <span class="ui-menu-morph" :data-open="menuMorphed ? 'true' : undefined" aria-hidden="true">
             <i /><i /><i />
-          </button>
-          <span class="muted small">{{ menuMorphed ? "已变形为关闭 (×)" : "菜单常态（≡），点击旋转变形" }}</span>
-        </div>
+          </span>
+          {{ menuMorphed ? "关闭" : "菜单" }}
+        </button>
       </div>
     </DemoCard>
   </div>
 </template>
-
-<style scoped>
-.expandable-navbar-mock {
-  flex-wrap: wrap;
-}
-</style>

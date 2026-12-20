@@ -6,6 +6,7 @@ import {
   useRef,
   useState,
   type CSSProperties,
+  type KeyboardEvent as ReactKeyboardEvent,
   type ReactNode,
 } from "react";
 import { createPortal } from "react-dom";
@@ -159,19 +160,13 @@ const EN_BUNDLE_LABELS: Record<string, string> = {
   pop: "Pop Brutal",
 };
 
-const BUNDLE_CRAFT_TAGS: Record<string, [string, string]> = {
-  paper: ["宣纸衬线", "Paper Serif"],
-  liquid: ["磨砂悬浮", "Frosted Glass"],
-  "frost-gold": ["曜石鎏金", "Obsidian 24K"],
-  ink: ["锐角网格", "Sharp Grid"],
-  frost: ["冰晶磨砂", "Glacier Glass"],
-  tonal: ["色调分层", "Tonal M3"],
-  atelier: ["柔光展陈", "Soft Gallery"],
-  wasteland: ["重工蓝图", "Blueprint"],
-  pop: ["硬线撞色", "Hard Pop"],
-  nexus: ["高密中台", "Dense Ops"],
-  bento: ["暖白柔影", "Warm Bento"],
-  obsidian: ["极光终端", "OLED Aurora"],
+const SHORT_ZH_FONT_LABELS: Record<string, string> = {
+  system: "系统",
+  manrope: "人文",
+  "noto-sans": "黑体",
+  wenkai: "文楷",
+  "space-grotesk": "几何",
+  fraunces: "雕版",
 };
 
 const EN_PALETTE_LABELS: Record<string, string> = {
@@ -372,12 +367,6 @@ export function UiAppearancePicker({
     return bundle.badge || bundle.label.split("·")[0].trim();
   };
 
-  const craftTagForBundle = (bundle: AppearanceBundleOption): string => {
-    const pair = BUNDLE_CRAFT_TAGS[bundle.packId ?? bundle.id];
-    if (!pair) return "";
-    return isEn ? pair[1] : pair[0];
-  };
-
   const labelForPalette = (item: AppearancePaletteOption): string => {
     if (isEn && EN_PALETTE_LABELS[item.value]) return EN_PALETTE_LABELS[item.value];
     return item.label.replace("（默认）", "");
@@ -385,7 +374,7 @@ export function UiAppearancePicker({
 
   const labelForFont = (item: AppearanceFontOption): string => {
     if (isEn && EN_FONT_LABELS[item.value]) return EN_FONT_LABELS[item.value];
-    return item.label;
+    return SHORT_ZH_FONT_LABELS[item.value] || item.label;
   };
 
   const labelForDensity = (item: AppearanceDensityOption): string => {
@@ -434,7 +423,6 @@ export function UiAppearancePicker({
           adaptivePreview ? effectiveMode : undefined,
         ),
         shortLabel: labelForBundle(bundle),
-        craftTag: craftTagForBundle(bundle),
         packKey: bundle.packId ?? bundle.id,
         active,
       };
@@ -463,13 +451,25 @@ export function UiAppearancePicker({
       : activePaletteLabel;
   const shouldShowReset = showReset ?? Boolean(onReset);
 
+  const moreToggleRef = useRef<HTMLButtonElement | null>(null);
+  const rovingTabIndex = (isActive: boolean, idx: number, hasAnyActive: boolean) =>
+    isActive || (!hasAnyActive && idx === 0) ? 0 : -1;
+
+  const hasActiveMainBundle = resolvedBundles.some((e) => e.active);
+  const hasActiveMoreBundle = resolvedMoreBundles.some((e) => e.active);
+  const hasActivePalette = palettes.some((p) => p.value === palette);
+  const hasActiveStop = fontSizeStops.some((s) => s.value === safeSize);
+  const hasActiveFont = fonts.some((f) => f.value === font);
+  const hasActiveDensity = densities.some((d) => d.value === density);
+
   const setOpenState = useCallback(
     (next: boolean, restoreFocus = false) => {
       if (open === undefined) setInternalOpen(next);
+      if (!next) setMoreOpen(defaultMoreOpen);
       onOpenChange?.(next);
       if (!next && restoreFocus) focusTriggerTarget(anchorRef.current);
     },
-    [open, onOpenChange],
+    [open, defaultMoreOpen, onOpenChange],
   );
 
   const syncPosition = useCallback(() => {
@@ -527,6 +527,62 @@ export function UiAppearancePicker({
     onFontSizeChange?.(clamped);
   };
 
+  const handlePanelKeyDown = (event: ReactKeyboardEvent<HTMLDivElement>) => {
+    if (event.key === "Escape") {
+      if (inline && moreOpen) {
+        event.preventDefault();
+        event.stopPropagation();
+        setMoreOpen(false);
+        moreToggleRef.current?.focus();
+      }
+      return;
+    }
+    if (
+      !["ArrowRight", "ArrowLeft", "ArrowDown", "ArrowUp", "Home", "End"].includes(
+        event.key,
+      )
+    ) {
+      return;
+    }
+    const btn = (event.target as HTMLElement | null)?.closest(
+      "button:not(:disabled)",
+    ) as HTMLButtonElement | null;
+    const group = btn?.closest(
+      ".ui-ap-mode-icons, .ui-ap-bundle-grid, .ui-ap-swatch-row, .ui-ap-seg-group",
+    ) as HTMLElement | null;
+    if (!btn || !group) return;
+    const items = Array.from(
+      group.querySelectorAll<HTMLButtonElement>("button:not(:disabled)"),
+    );
+    const idx = items.indexOf(btn);
+    if (idx < 0 || items.length < 2) return;
+
+    event.preventDefault();
+    const len = items.length;
+    const isGrid = group.classList.contains("ui-ap-bundle-grid");
+    const cols = isGrid ? Number(group.dataset.cols) || 3 : 1;
+    let nextIdx = idx;
+
+    if (event.key === "Home") nextIdx = 0;
+    else if (event.key === "End") nextIdx = len - 1;
+    else if (event.key === "ArrowRight") nextIdx = (idx + 1) % len;
+    else if (event.key === "ArrowLeft") nextIdx = (idx - 1 + len) % len;
+    else if (event.key === "ArrowDown") {
+      nextIdx = isGrid ? (idx + cols < len ? idx + cols : idx % cols) : (idx + 1) % len;
+    } else if (event.key === "ArrowUp") {
+      nextIdx = isGrid
+        ? idx - cols >= 0
+          ? idx - cols
+          : Math.min(len - 1, Math.floor((len - 1) / cols) * cols + (idx % cols))
+        : (idx - 1 + len) % len;
+    }
+
+    const nextBtn = items[nextIdx];
+    if (!nextBtn) return;
+    for (const el of items) el.tabIndex = el === nextBtn ? 0 : -1;
+    nextBtn.focus();
+  };
+
   const panelBody = (
     <div
       ref={panelRef}
@@ -537,6 +593,7 @@ export function UiAppearancePicker({
       data-inline={inline ? "true" : undefined}
       className={classes("ui-ap-panel", className)}
       style={!inline && posStyle.maxHeight ? { maxHeight: posStyle.maxHeight } : undefined}
+      onKeyDown={handlePanelKeyDown}
     >
       <div className="ui-ap-head">
         <span id={titleId} className="ui-ap-title">
@@ -551,6 +608,7 @@ export function UiAppearancePicker({
               aria-pressed={activeModePref === "light"}
               aria-label={msg.modeLight}
               title={msg.modeLight}
+              tabIndex={activeModePref === "light" ? 0 : -1}
               disabled={modeLocked}
               onClick={() => selectModePref("light")}
             >
@@ -566,6 +624,7 @@ export function UiAppearancePicker({
               aria-pressed={activeModePref === "dark"}
               aria-label={msg.modeDark}
               title={msg.modeDark}
+              tabIndex={activeModePref === "dark" ? 0 : -1}
               disabled={modeLocked}
               onClick={() => selectModePref("dark")}
             >
@@ -581,6 +640,7 @@ export function UiAppearancePicker({
                 aria-pressed={activeModePref === "system"}
                 aria-label={msg.modeSystem}
                 title={msg.modeSystem}
+                tabIndex={activeModePref === "system" ? 0 : -1}
                 disabled={modeLocked}
                 onClick={() => selectModePref("system")}
               >
@@ -609,9 +669,11 @@ export function UiAppearancePicker({
             </div>
             <div
               className="ui-ap-bundle-grid"
+              role="group"
+              aria-label={msg.bundlesLabel}
               data-cols={resolvedBundles.length === 4 || resolvedBundles.length <= 2 ? "2" : "3"}
             >
-              {resolvedBundles.map(({ bundle, preview: pv, shortLabel, craftTag, packKey, active }) => (
+              {resolvedBundles.map(({ bundle, preview: pv, shortLabel, packKey, active }, idx) => (
                 <button
                   key={bundle.id}
                   type="button"
@@ -619,6 +681,7 @@ export function UiAppearancePicker({
                   className="ui-ap-card"
                   data-active={active ? "true" : undefined}
                   aria-pressed={active}
+                  tabIndex={rovingTabIndex(active, idx, hasActiveMainBundle)}
                   onClick={() => selectBundle(bundle)}
                 >
                   {active ? <CheckMark /> : null}
@@ -653,7 +716,6 @@ export function UiAppearancePicker({
                   </div>
                   <div className="ui-ap-card-caption">
                     <span className="ui-ap-card-name">{shortLabel}</span>
-                    {craftTag ? <span className="ui-ap-card-sub">{craftTag}</span> : null}
                   </div>
                 </button>
               ))}
@@ -661,6 +723,7 @@ export function UiAppearancePicker({
             {hasMoreSection ? (
               <>
                 <button
+                  ref={moreToggleRef}
                   type="button"
                   className="ui-ap-more-toggle"
                   aria-expanded={moreOpen}
@@ -672,14 +735,22 @@ export function UiAppearancePicker({
                     <path d="m4 6 4 4 4-4" />
                   </svg>
                 </button>
-                <div id={moreDrawerId} className="ui-ap-more-drawer" data-open={moreOpen ? "true" : undefined}>
+                <div
+                  id={moreDrawerId}
+                  className="ui-ap-more-drawer"
+                  data-open={moreOpen ? "true" : undefined}
+                  aria-hidden={!moreOpen || undefined}
+                  inert={!moreOpen || undefined}
+                >
                   <div className="ui-ap-more-inner">
                     {moreSlot ?? (
                       <div
                         className="ui-ap-bundle-grid"
+                        role="group"
+                        aria-label={msg.moreBundlesLabel}
                         data-cols={resolvedMoreBundles.length % 2 === 0 ? "2" : "3"}
                       >
-                        {resolvedMoreBundles.map(({ bundle, preview: pv, shortLabel, craftTag, packKey, active }) => (
+                        {resolvedMoreBundles.map(({ bundle, preview: pv, shortLabel, packKey, active }, idx) => (
                           <button
                             key={bundle.id}
                             type="button"
@@ -687,7 +758,7 @@ export function UiAppearancePicker({
                             className="ui-ap-card"
                             data-active={active ? "true" : undefined}
                             aria-pressed={active}
-                            tabIndex={moreOpen ? 0 : -1}
+                            tabIndex={moreOpen ? rovingTabIndex(active, idx, hasActiveMoreBundle) : -1}
                             onClick={() => selectBundle(bundle)}
                           >
                             {active ? <CheckMark /> : null}
@@ -722,7 +793,6 @@ export function UiAppearancePicker({
                             </div>
                             <div className="ui-ap-card-caption">
                               <span className="ui-ap-card-name">{shortLabel}</span>
-                              {craftTag ? <span className="ui-ap-card-sub">{craftTag}</span> : null}
                             </div>
                           </button>
                         ))}
@@ -742,7 +812,7 @@ export function UiAppearancePicker({
               <span className="ui-ap-section-meta">{activePaletteLabel}</span>
             </div>
             <div className="ui-ap-swatch-row" role="group" aria-label={msg.palettesLabel}>
-              {palettes.map((item) => {
+              {palettes.map((item, idx) => {
                 const active = palette === item.value;
                 const cleanLabel = labelForPalette(item);
                 return (
@@ -754,6 +824,7 @@ export function UiAppearancePicker({
                     aria-pressed={active}
                     aria-label={cleanLabel}
                     title={cleanLabel}
+                    tabIndex={rovingTabIndex(active, idx, hasActivePalette)}
                     style={{
                       background: item.accent
                         ? `linear-gradient(135deg, ${item.swatch}, ${item.accent})`
@@ -778,7 +849,7 @@ export function UiAppearancePicker({
             <div className="ui-ap-compact-row">
               <span className="ui-ap-section-label">{msg.fontSizeLabel}</span>
               <div className="ui-ap-seg-group" role="group" aria-label={msg.fontSizeLabel}>
-                {fontSizeStops.map((stop) => (
+                {fontSizeStops.map((stop, idx) => (
                   <button
                     key={stop.value}
                     type="button"
@@ -786,6 +857,7 @@ export function UiAppearancePicker({
                     data-active={safeSize === stop.value ? "true" : undefined}
                     aria-pressed={safeSize === stop.value}
                     title={`${stop.value}px`}
+                    tabIndex={rovingTabIndex(safeSize === stop.value, idx, hasActiveStop)}
                     onClick={() => emitFontSize(stop.value)}
                   >
                     {labelForStop(stop)}
@@ -799,7 +871,7 @@ export function UiAppearancePicker({
             <div className="ui-ap-compact-row">
               <span className="ui-ap-section-label">{msg.fontsLabel}</span>
               <div className="ui-ap-seg-group" role="group" aria-label={msg.fontsLabel}>
-                {fonts.map((item) => (
+                {fonts.map((item, idx) => (
                   <button
                     key={item.value}
                     type="button"
@@ -807,6 +879,7 @@ export function UiAppearancePicker({
                     style={{ fontFamily: item.family }}
                     data-active={font === item.value ? "true" : undefined}
                     aria-pressed={font === item.value}
+                    tabIndex={rovingTabIndex(font === item.value, idx, hasActiveFont)}
                     onClick={() => onFontChange?.(item.value)}
                   >
                     {labelForFont(item)}
@@ -820,13 +893,14 @@ export function UiAppearancePicker({
             <div className="ui-ap-compact-row">
               <span className="ui-ap-section-label">{msg.densitiesLabel}</span>
               <div className="ui-ap-seg-group" role="group" aria-label={msg.densitiesLabel}>
-                {densities.map((item) => (
+                {densities.map((item, idx) => (
                   <button
                     key={item.value}
                     type="button"
                     className="ui-ap-seg-btn"
                     data-active={density === item.value ? "true" : undefined}
                     aria-pressed={density === item.value}
+                    tabIndex={rovingTabIndex(density === item.value, idx, hasActiveDensity)}
                     onClick={() => onDensityChange?.(item.value)}
                   >
                     {labelForDensity(item)}

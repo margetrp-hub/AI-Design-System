@@ -17,7 +17,7 @@ import {
 } from "./lib/ui-engine.mjs";
 
 const USAGE =
-  "Usage: npm run ui -- <find|show|list|prompt|install|brief> --framework <vue|react> [--layer <core|ai|effects|studio>] [--dir vendor] [--page <landing|admin|settings|ai|auth>] [--design <name>] [--raw] [query]; npm run ui -- sync --target <dir> [--mode <tgz|css|workspace>] [--framework <vue|react>] [--dry-run]; npm run ui -- audit [targetPath] [--raw]; npm run ui -- optimize [targetPath] [--fix] [--raw]; npm run ui -- doctor";
+  "Usage: npm run ui -- <find|show|list|prompt|install|brief> --framework <vue|react> [--layer <core|ai|effects|studio>] [--dir vendor] [--page <landing|admin|settings|ai|auth>] [--design <name>] [--raw] [--markdown] [query]; npm run ui -- sync --target <dir> [--mode <tgz|css|workspace>] [--framework <vue|react>] [--dry-run]; npm run ui -- audit [targetPath] [--raw]; npm run ui -- optimize [targetPath] [--fix] [--raw]; npm run ui -- doctor";
 
 const args = process.argv.slice(2);
 const command = args.shift();
@@ -110,9 +110,14 @@ if (command === "sync") {
 }
 
 const raw = takeFlag("--raw");
-if (raw && !["prompt", "install", "brief"].includes(command)) {
-  emitAndExit(failResult("invalid", "--raw is only supported with prompt, install, or brief"));
+const markdown = takeFlag("--markdown");
+if (raw && !["show", "prompt", "install", "brief"].includes(command)) {
+  emitAndExit(failResult("invalid", "--raw is only supported with show, prompt, install, or brief"));
 }
+if (markdown && !["show", "prompt", "brief"].includes(command)) {
+  emitAndExit(failResult("invalid", "--markdown is only supported with show, prompt, or brief"));
+}
+const useMarkdownText = raw || markdown;
 
 const { present: hasDir, value: dirOpt } = takeOption("--dir");
 const dirArg = hasDir ? dirOpt : "vendor";
@@ -157,15 +162,15 @@ if (command === "list") {
 
 if (command === "brief") {
   if (query) emitAndExit(failResult("invalid", "brief takes no positional query; use --page and --design"));
-  emitAndExit(runBrief({ framework, page: pageArg, design: designArg }), raw);
+  emitAndExit(runBrief({ framework, page: pageArg, design: designArg }), useMarkdownText);
 }
 
 if (command === "show") {
-  emitAndExit(runShow({ framework, layer, query }));
+  emitAndExit(runShow({ framework, layer, query }), useMarkdownText);
 }
 
 if (command === "prompt") {
-  emitAndExit(runPrompt({ framework, layer, query }), raw);
+  emitAndExit(runPrompt({ framework, layer, query }), useMarkdownText);
 }
 
 emitAndExit(runFind({ framework, layer, query }));

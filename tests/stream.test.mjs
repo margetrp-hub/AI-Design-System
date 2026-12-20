@@ -8,6 +8,11 @@ import {
   parseAgUiEvent,
   applyJsonPatch,
   createAgUiSession,
+  repairStreamingMarkdown,
+  splitStreamingMarkdownBlocks,
+  DEFAULT_GENERATIVE_UI_CATALOG,
+  repairPartialJson,
+  validateGenerativeUiSpec,
 } from "../packages/stream/index.js";
 import { createTaskDemo } from "../server/task-demo.mjs";
 
@@ -321,4 +326,65 @@ test("AG-UI applyJsonPatch clones safely, supports add/replace/remove, and rejec
     () => parseAgUiEvent({ event: "message", data: '{"type":"UNKNOWN_EVENT"}' }),
     /Unsupported AG-UI event type/,
   );
+});
+
+test("Streamdown-style streaming Markdown repair closes unterminated fences, emphasis, links and splits stable blocks", () => {
+  assert.equal(repairStreamingMarkdown("Hello **bold and *italic"), "Hello **bold and *italic***");
+  assert.equal(repairStreamingMarkdown("Inline `code"), "Inline `code`");
+  assert.equal(repairStreamingMarkdown("Read [OHLao Docs](https://craft.ohlao"), "Read OHLao Docs");
+  assert.equal(repairStreamingMarkdown("Before ![hero](https://cdn.example/img"), "Before ");
+  // Currency "$100" must NOT be falsely closed as inline LaTeX math
+  assert.equal(repairStreamingMarkdown("Total cost is $100 today"), "Total cost is $100 today");
+  assert.equal(repairStreamingMarkdown("Formula $\\alpha + \\beta"), "Formula $\\alpha + \\beta$");
+  // Unterminated code fence closes cleanly without mutating code inside
+  assert.equal(
+    repairStreamingMarkdown("```ts\nconst x = '**raw';"),
+    "```ts\nconst x = '**raw';\n```",
+  );
+  // Stable block splitting preserves multi-line code fences containing blank lines
+  const split = splitStreamingMarkdownBlocks(
+    "# Title\n\n```js\nconst a = 1;\n\nconst b = 2;\n```\n\nStreaming **active",
+  );
+  assert.equal(split.stable.length, 2);
+  assert.match(split.stable[1], /const b = 2;/);
+  assert.equal(split.tail, "Streaming **active");
+  assert.equal(split.repairedTail, "Streaming **active**");
+});
+
+test("json-render style Generative UI validator enforces allowlist, sanitizes XSS props, and recovers partial JSON", () => {
+  assert.ok("stat-strip" in DEFAULT_GENERATIVE_UI_CATALOG);
+  assert.ok("spark-area" in DEFAULT_GENERATIVE_UI_CATALOG);
+
+  const partialStr = '{"type":"stack","props":{"gap":12},"children":[{"type":"stat-card","props":{"label":"Revenue","value":"$42k"';
+  const recovered = repairPartialJson(partialStr);
+  assert.equal(recovered.repaired, true);
+  const partialRes = validateGenerativeUiSpec(partialStr);
+  assert.equal(partialRes.ok, true);
+  assert.equal(partialRes.partial, true);
+  assert.equal(partialRes.root.type, "stack");
+  assert.equal(partialRes.root.children[0].props.value, "$42k");
+
+  // Security sanitization: unknown block dropped, onClick & dangerouslySetInnerHTML & javascript: stripped
+  const unsafeRes = validateGenerativeUiSpec({
+    type: "panel",
+    props: {
+      title: "Metrics",
+      onClick: "alert(1)",
+      dangerouslySetInnerHTML: { __html: "<script>" },
+      description: "javascript:alert(1)",
+      unknownProp: "drop-me",
+    },
+    children: [
+      { type: "script-inject", props: {} },
+      { type: "badge", props: { label: "Verified", tone: "success" } },
+    ],
+  });
+  assert.equal(unsafeRes.ok, true);
+  assert.equal(unsafeRes.root.props.title, "Metrics");
+  assert.equal(unsafeRes.root.props.onClick, undefined);
+  assert.equal(unsafeRes.root.props.description, undefined);
+  assert.equal(unsafeRes.root.children.length, 1);
+  assert.equal(unsafeRes.root.children[0].type, "badge");
+  assert.ok(unsafeRes.strippedProps >= 4);
+  assert.ok(unsafeRes.issues.some((i) => i.code === "disallowed-type"));
 });

@@ -8,17 +8,19 @@ import {
   UiBadge,
   UiDialog,
 } from "@ai-design-system/ui";
+import { pushWorkshopUndo } from "./workshop-context";
+
 const seats = ref<number | undefined>(6),
   plan = ref("team"),
   period = ref("month"),
   preview = ref(false);
 const plans = [
-  { value: "personal", label: "个人", description: "基础创作 · ¥19 / 人 / 月" },
-  { value: "team", label: "团队", description: "共享资源 · ¥39 / 人 / 月" },
+  { value: "personal", label: "个人", description: "¥19 / 人 / 月" },
+  { value: "team", label: "团队", description: "¥39 / 人 / 月" },
   {
     value: "enterprise",
     label: "企业",
-    description: "暂未开放",
+    description: "未开放",
     disabled: true,
   },
 ];
@@ -56,19 +58,24 @@ const summary = computed(() => [
   },
 ]);
 function reset() {
+  const prev = { s: seats.value, p: plan.value, pr: period.value };
   seats.value = 6;
   plan.value = "team";
   period.value = "month";
+  pushWorkshopUndo({
+    title: "已重置席位方案",
+    rollback: () => {
+      seats.value = prev.s;
+      plan.value = prev.p;
+      period.value = prev.pr;
+    },
+  });
 }
 </script>
 <template>
   <section class="choice-example" aria-label="团队配置演示">
     <div class="choice-example-grid">
       <div class="choice-example-fields">
-        <header>
-          <h3>配置团队空间</h3>
-          <p>选择方案、周期和席位。</p>
-        </header>
         <UiRadioGroup
           v-model="plan"
           label="协作方案"
@@ -91,7 +98,6 @@ function reset() {
           :max="50"
           unit="人"
           required
-          hint="1–50 人；可直接输入或使用方向键"
           :error="seats === undefined ? '请填写成员席位' : undefined"
         />
       </div>
@@ -111,11 +117,7 @@ function reset() {
         </div>
       </aside>
     </div>
-    <UiDialog
-      v-model:open="preview"
-      title="配置预览"
-      description="仅演示配置，不会创建订单或扣费。"
-    >
+    <UiDialog v-model:open="preview" title="配置预览">
       <UiMetadataList :items="summary" label="预览费用" />
       <template #footer
         ><UiButton @click="preview = false">返回调整</UiButton></template
@@ -130,28 +132,24 @@ function reset() {
 .choice-example-grid {
   display: grid;
   grid-template-columns: minmax(0, 1.4fr) minmax(220px, 0.8fr);
-  gap: 32px;
+  gap: 28px;
   align-items: start;
 }
 .choice-example-fields {
   display: grid;
-  gap: 24px;
+  gap: 20px;
 }
 .choice-example h3 {
   margin: 0;
-  font-size: 1.25em;
-  letter-spacing: -0.03em;
-}
-.choice-example header p {
-  color: var(--ui-muted);
-  margin: 6px 0 0;
+  font-size: 1.15em;
+  letter-spacing: -0.02em;
 }
 .choice-example-summary {
   min-width: 0;
   background: color-mix(in srgb, var(--ui-soft) 72%, var(--ui-surface));
   border: 1px solid color-mix(in srgb, var(--ui-border) 75%, transparent);
   border-radius: var(--ui-panel-radius);
-  padding: 22px;
+  padding: 20px;
 }
 .choice-example-summary-heading {
   display: flex;
@@ -162,12 +160,12 @@ function reset() {
   margin-bottom: 12px;
 }
 .choice-example-summary .ui-actions {
-  margin-top: 24px;
+  margin-top: 20px;
 }
 @container (max-width: 680px) {
   .choice-example-grid {
     grid-template-columns: minmax(0, 1fr);
-    gap: 24px;
+    gap: 20px;
   }
 }
 </style>

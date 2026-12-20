@@ -24,6 +24,7 @@ export { default as UiGyroResonator } from "./effects/UiGyroResonator.vue";
 export { default as UiDitherCanvas } from "./effects/UiDitherCanvas.vue";
 export { default as UiProgressiveBlur } from "./effects/UiProgressiveBlur.vue";
 export { default as UiMorphPopover } from "./effects/UiMorphPopover.vue";
+export { default as UiMorphText } from "./effects/UiMorphText.vue";
 export { default as UiSlotCounter } from "./effects/UiSlotCounter.vue";
 export { default as UiRotaryDial } from "./effects/UiRotaryDial.vue";
 export { default as UiTaglineReveal } from "./effects/UiTaglineReveal.vue";

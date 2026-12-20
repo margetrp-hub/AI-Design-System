@@ -1431,3 +1431,5 @@ export * from "./craft.js";
 export * from "./qr.js";
 export * from "./interaction.js";
 export * from "./ux-primitives.js";
+export * from "./high-craft.js";
+export * from "./studio-3d.js";

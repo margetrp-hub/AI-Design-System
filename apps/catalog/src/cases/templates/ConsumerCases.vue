@@ -36,21 +36,9 @@ const mountType = ref("leica-m");
 const coatingType = ref("amber");
 
 const mountOptions: UiOption[] = [
-  {
-    value: "leica-m",
-    label: "M 旁轴卡口",
-    description: "黄铜镀铬卡口环 · 0.7m 黄斑联动校准",
-  },
-  {
-    value: "sony-e",
-    label: "E 触点卡口",
-    description: "写入逐帧 EXIF 元数据 · 机身防抖协同",
-  },
-  {
-    value: "nikon-z",
-    label: "Z 宽口卡口",
-    description: "近摄浮动镜片优化 · 边缘像场平坦增强",
-  },
+  { value: "leica-m", label: "M 旁轴卡口", description: "0.7m 黄斑校准" },
+  { value: "sony-e", label: "E 触点卡口", description: "EXIF 与防抖协同" },
+  { value: "nikon-z", label: "Z 宽口卡口", description: "浮动镜片优化" },
 ];
 
 const coatingOptions: UiOption[] = [
@@ -114,24 +102,24 @@ const issueCards: FocusCardItem[] = [
   {
     id: "loop-01",
     eyebrow: "ISSUE 09 · A SIDE · 128.4 BPM",
-    title: "零点环线：高架桥夜跑配速声场",
-    summary: "采集凌晨 00:40 沥青路面步频共振与模拟多复音合成器琶音，随心率区间平滑切换滤波截止频率。",
-    actionLabel: "载入母带切片",
+    title: "零点环线：夜跑配速声场",
+    summary: "步频共振与多复音合成器琶音。",
+    actionLabel: "载入切片",
     primary: true,
   },
   {
     id: "loop-02",
     eyebrow: "ISSUE 09 · B SIDE · 94.5 BPM",
-    title: "混凝土回声：地下通道脉冲混响志",
-    summary: "以气球爆破采样提取真实隧道卷积核，叠加磁带饱和底噪与亚低频正弦扫频。",
-    actionLabel: "载入母带切片",
+    title: "混凝土回声：地下脉冲混响",
+    summary: "真实隧道卷积核叠加亚低频扫频。",
+    actionLabel: "载入切片",
   },
   {
     id: "loop-03",
     eyebrow: "ISSUE 09 · C SIDE · 112.0 BPM",
-    title: "海岸测风塔：短波电台与金属索具采样",
-    summary: "记录七级海风掠过拉索的泛音列，通过颗粒合成器重组为可交互的四轨节拍矩阵。",
-    actionLabel: "载入母带切片",
+    title: "海岸测风塔：短波与索具采样",
+    summary: "颗粒合成器重组四轨节拍矩阵。",
+    actionLabel: "载入切片",
   },
 ];
 
@@ -186,10 +174,7 @@ function toggleStemMonitor() {
     <section class="case-astryx-grid">
       <div class="case-astryx-stage-col">
         <span class="case-kicker">TACTILE INSTRUMENTATION · SERIES II</span>
-        <h2>毫米级机械刻度，亲手标定你的取景透视。</h2>
-        <p>
-          拖动磁吸焦段游标或调节 T 制通光阻尼环，右侧出厂标定单将同步重算全画幅对角线视角、配重与装配估价。
-        </p>
+        <h2>毫米级机械刻度，标定取景透视。</h2>
 
         <div class="case-astryx-instrument">
           <div class="case-line">
@@ -231,11 +216,7 @@ function toggleStemMonitor() {
               :max="82"
               :step="3"
               unit="mm"
-              hint="可选范围 49 – 82 mm"
             />
-            <p class="case-astryx-note">
-              标准 P0.75 消光阳极氧化内螺纹，叠加圆形偏振镜与遮光罩仍保持全画幅边缘零机械暗角。
-            </p>
           </div>
         </div>
       </div>
@@ -307,9 +288,6 @@ function toggleStemMonitor() {
         <div class="case-kinetic-copy">
           <span class="case-kicker">SHADER EDITORIAL · SOUND & MOTION</span>
           <h2>在有序网点与低频脉冲之间，记录夜行配速。</h2>
-          <p>
-            本期收录三组实地环境采样与模块化合成器母带。切换上方网点算法或点选下方企划卡片，实时检视多轨空间声场路由。
-          </p>
         </div>
       </UiDitherCanvas>
     </section>

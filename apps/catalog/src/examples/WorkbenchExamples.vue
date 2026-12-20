@@ -1,9 +1,10 @@
 <script setup lang="ts">
-import { ref } from "vue";
+import { computed, ref } from "vue";
 import {
   UiPanel,
   UiButton,
   UiBadge,
+  UiCopyButton,
   UiTabs,
   UiStatCard,
   UiFilterBar,
@@ -22,15 +23,20 @@ import {
   useToast,
 } from "@ai-design-system/ui";
 import { catalogCounts } from "../catalog-meta";
+import {
+  buildComponentAiMarkdown,
+  pushWorkshopUndo,
+  workshopFramework,
+} from "../workshop-context";
 
 const toast = useToast();
 const totalCount = catalogCounts.total;
 
 const filterSearch = ref("");
 const checklistItems = ref<ChecklistItem[]>([
-  { id: "c1", label: "梳理业务组件盘点清单", done: true, note: "覆盖 13 个在建仓库" },
-  { id: "c2", label: "对齐 Vue 与 React 导出契约", done: true, note: `${totalCount} 个生产组件` },
-  { id: "c3", label: "跑通 2x 实拍 QA 与单主题 Skill", done: false, note: "发版前最终复核" },
+  { id: "c1", label: "梳理组件清单", done: true, note: "13 个仓库" },
+  { id: "c2", label: "对齐双端契约", done: true, note: `${totalCount} 导出` },
+  { id: "c3", label: "跑通 2x 视觉门禁", done: false, note: "发版复核" },
 ]);
 const activeFilters = ref([
   { id: "env", label: "环境", value: "预发" },
@@ -51,13 +57,41 @@ const navItems = [
   { id: "mine", label: "我的" },
 ];
 const navSecondary = [
-  { id: "sync", label: "同步仓库资产" },
+  { id: "sync", label: "同步资产" },
   { id: "prefs", label: "工作区偏好" },
-  { id: "reset", label: "重置本地缓存", danger: true },
+  { id: "reset", label: "重置缓存", danger: true },
 ];
+
 function removeDemoFilter(id: string) {
+  const prev = [...activeFilters.value];
+  const removed = prev.find((f) => f.id === id);
   activeFilters.value = activeFilters.value.filter((f) => f.id !== id);
+  if (removed) {
+    pushWorkshopUndo({
+      title: `已移除筛选 · ${removed.label}`,
+      rollback: () => {
+        activeFilters.value = prev;
+      },
+    });
+  }
 }
+
+function clearDemoFilters() {
+  const prev = [...activeFilters.value];
+  const prevSearch = filterSearch.value;
+  activeFilters.value = [];
+  filterSearch.value = "";
+  if (prev.length || prevSearch) {
+    pushWorkshopUndo({
+      title: "已清空全部筛选",
+      rollback: () => {
+        activeFilters.value = prev;
+        filterSearch.value = prevSearch;
+      },
+    });
+  }
+}
+
 const kvEntries = ref([
   { id: "k1", key: "UPSTREAM_TIMEOUT", value: "3000ms" },
   { id: "k2", key: "API_TOKEN", value: "demo-secret", masked: true },
@@ -74,11 +108,77 @@ const chartSeries = [
   { day: "Fri", req: 94, hit: 81 },
   { day: "Sat", req: 72, hit: 58 },
 ];
+
+function clearBulkOptimistically() {
+  const prev = bulkSelected.value;
+  bulkSelected.value = 0;
+  if (prev > 0) {
+    pushWorkshopUndo({
+      title: `已清空 ${prev} 项勾选`,
+      rollback: () => {
+        bulkSelected.value = prev;
+      },
+    });
+  }
+}
+
+function archiveBulkOptimistically() {
+  const prev = bulkSelected.value;
+  if (!prev) return;
+  bulkSelected.value = 0;
+  pushWorkshopUndo({
+    title: `已批量归档 ${prev} 项`,
+    tone: "success",
+    rollback: () => {
+      bulkSelected.value = prev;
+    },
+  });
+}
+
+const workbenchFlowMarkdown = computed(() =>
+  buildComponentAiMarkdown({
+    title: "指标、筛选与批量控制",
+    names:
+      "UiStatCard UiFilterBar UiDateRangePicker UiChartCard UiKeyValueEditor UiBulkActionBar",
+    framework: workshopFramework.value,
+    code: `<UiStatCard label="周活跃工作区" value="1,284" unit="个" delta="+18.4%" delta-tone="success" />\n<UiFilterBar v-model:search="search" :active-filters="filters" />\n<UiBulkActionBar :selected-count="selectedCount" @clear="clear" />`,
+  }),
+);
+
+const gatewayPanelMarkdown = computed(() =>
+  buildComponentAiMarkdown({
+    title: "MaaS 网关与底部导航",
+    names: "UiRateLimitBadge UiModelSelector UiRangeSlider UiBottomNav",
+    framework: workshopFramework.value,
+    code: `<UiRateLimitBadge metric="RPM" :remaining="180" :limit="200" />\n<UiModelSelector v-model="model" :models="models" />\n<UiBottomNav v-model="current" :items="items" variant="indicator" />`,
+  }),
+);
+
+const comparePanelMarkdown = computed(() =>
+  buildComponentAiMarkdown({
+    title: "视觉对比与核对清单",
+    names: "UiDualCompare UiAnimatedChecklist",
+    framework: workshopFramework.value,
+    code: `<UiDualCompare before-label="旧版" after-label="新版" />\n<UiAnimatedChecklist v-model="items" title="发版清单" />`,
+  }),
+);
 </script>
 
 <template>
-  <h2 class="ui-sr-only">业务工作台套件</h2>
-  <div class="workbench-flow" data-demo-names="UiStatCard UiFilterBar UiDateRangePicker UiChartCard UiEmptyState UiKeyValueEditor UiBulkActionBar">
+  <article
+    class="demo-card workbench-stage-card"
+    data-demo-names="UiStatCard UiFilterBar UiDateRangePicker UiChartCard UiEmptyState UiKeyValueEditor UiBulkActionBar"
+  >
+    <header class="demo-card-heading">
+      <div>
+        <h2>指标、筛选与批量控制</h2>
+        <p>UiStatCard · UiFilterBar · UiChartCard · UiKeyValueEditor · UiBulkActionBar</p>
+      </div>
+      <div class="demo-card-actions">
+        <UiCopyButton :text="workbenchFlowMarkdown" label="复制 AI Markdown" />
+      </div>
+    </header>
+    <div class="demo-card-body workbench-flow">
     <div class="workbench-kpi-row">
       <UiStatCard
         label="周活跃工作区"
@@ -88,23 +188,21 @@ const chartSeries = [
         delta="+18.4%"
         delta-tone="success"
         emphasis="primary"
-        hint="包含 Vue 与 React 同步接入站点"
       />
       <UiStatCard
-        label="平均样式构建耗时"
+        label="平均构建耗时"
         value="3.2"
         unit="秒"
-        period="当前基线"
+        period="基线"
         delta="-14%"
         delta-tone="success"
-        hint="按需引入单语言样式表后的平均耗时"
       />
     </div>
     <UiFilterBar
       v-model:search="filterSearch"
       :active-filters="activeFilters"
       @remove-filter="removeDemoFilter"
-      @clear-filters="activeFilters = []"
+      @clear-filters="clearDemoFilters"
     >
       <template #more>
         <UiDateRangePicker
@@ -117,8 +215,8 @@ const chartSeries = [
     </UiFilterBar>
     <div class="workbench-chart-row">
       <UiChartCard
-        title="周吞吐与缓存命中率"
-        subtitle="每日请求量与缓存命中占比（千次 / 日）"
+        title="吞吐与缓存命中"
+        subtitle="千次 / 日"
         :legend="[
           { label: '请求量', color: 'var(--ui-accent)' },
           { label: '缓存命中', color: 'color-mix(in srgb, var(--ui-muted) 45%, var(--ui-border))' },
@@ -159,37 +257,46 @@ const chartSeries = [
       <div class="workbench-empty-card">
         <UiEmptyState
           illustration="agent"
-          title="尚未关联知识库"
-          description="选择文档来源或接入索引后，这里将展示命中率与调用明细。"
+          title="未关联知识库"
         >
           <UiButton size="sm" variant="secondary" @click="bulkSelected = 3">
-            恢复演示勾选
+            恢复 3 项勾选
           </UiButton>
         </UiEmptyState>
       </div>
     </div>
-    <UiKeyValueEditor v-model="kvEntries" label="运行时环境变量配置" />
+    <UiKeyValueEditor v-model="kvEntries" label="环境变量" />
     <UiBulkActionBar
       :selected-count="bulkSelected"
-      @clear="bulkSelected = 0"
+      @clear="clearBulkOptimistically"
     >
       <UiButton
         size="sm"
         variant="primary"
-        @click="toast.notify({ title: `已对 ${bulkSelected} 项执行批量校验`, tone: 'success' })"
+        @click="archiveBulkOptimistically"
       >
-        批量测活
+        批量归档
+      </UiButton>
+      <UiButton
+        size="sm"
+        variant="secondary"
+        @click="toast.notify({ title: `已校验 ${bulkSelected} 项`, tone: 'success' })"
+      >
+        测活
       </UiButton>
     </UiBulkActionBar>
-  </div>
+    </div>
+  </article>
   <div class="overview-grid" style="margin-top: 16px">
-
     <UiPanel
+      class="stage-panel-card"
       data-demo-names="UiRateLimitBadge UiModelSelector UiRangeSlider UiBottomNav"
       style="grid-column: 1 / -1; min-width: 0; max-width: 100%"
-      title="MaaS 网关、移动端五态底部导航与双向滚动条"
-      description="模型选择器、配额限流与安全阈值滑条、5 态 UiBottomNav 及渐隐/高对比自适应双向滚动条"
+      title="MaaS 网关与五态底部导航"
     >
+      <template #actions>
+        <UiCopyButton :text="gatewayPanelMarkdown" label="复制 AI Markdown" />
+      </template>
       <div class="form-stack" style="min-width: 0">
         <div class="ui-actions">
           <UiRateLimitBadge metric="RPM" :remaining="180" :limit="200" :reset-seconds="18" />
@@ -200,14 +307,14 @@ const chartSeries = [
             v-model="demoModel"
             :searchable="false"
             :models="[
-              { id: 'gpt-4o', name: '通用推理主力模型', provider: 'Gateway Core', contextWindow: '128K', pricingLabel: '¥0.015 / 1K', capabilities: ['JSON', 'Tools'] },
-              { id: 'embed-v3', name: '高精度向量模型', provider: 'Gateway Core', contextWindow: '8K', capabilities: ['Embedding'] },
+              { id: 'gpt-4o', name: '主力推理模型', provider: 'Gateway Core', contextWindow: '128K', pricingLabel: '¥0.015 / 1K', capabilities: ['JSON', 'Tools'] },
+              { id: 'embed-v3', name: '向量模型', provider: 'Gateway Core', contextWindow: '8K', capabilities: ['Embedding'] },
             ]"
           />
           <UiRangeSlider
             v-model:start="demoRateMin"
             v-model:end="demoRateMax"
-            label="并发配额安全阈值"
+            label="并发配额阈值"
             unit="%"
           />
         </div>
@@ -229,57 +336,57 @@ const chartSeries = [
           :variant="navVariant"
           primary-action-label="+"
           :secondary-items="navSecondary"
-          @primary-action="toast.notify({ title: '触发悬浮主动作', tone: 'info' })"
-          @select-secondary="(id) => toast.notify({ title: `已选择次级菜单：${id}`, tone: 'neutral' })"
+          @primary-action="toast.notify({ title: '悬浮主动作', tone: 'info' })"
+          @select-secondary="(id) => toast.notify({ title: `已选：${id}`, tone: 'neutral' })"
         />
         <div class="ui-scroll-x" style="max-width: 100%; min-width: 0; padding: 8px 0">
           <div style="display: inline-flex; gap: 8px; white-space: nowrap">
-            <UiBadge tone="info">横向渐隐滑条 · RTL 自适应</UiBadge>
+            <UiBadge tone="info">横向渐隐滑条</UiBadge>
             <UiBadge>scrollbar-width: thin</UiBadge>
-            <UiBadge>prefers-contrast: more</UiBadge>
-            <UiBadge>WebKit corner 透明</UiBadge>
             <UiBadge>overscroll-behavior: contain</UiBadge>
-            <UiBadge>{{ totalCount }} 双端导出齐平</UiBadge>
+            <UiBadge>{{ totalCount }} 双端导出</UiBadge>
           </div>
         </div>
         <div
           class="ui-scroll-both"
           tabindex="0"
           aria-label="上下左右双向滚动示例容器"
-          style="max-width: 100%; min-width: 0; max-height: 110px; border: 1px solid var(--ui-border); border-radius: min(var(--ui-radius), 12px); padding: 10px"
+          style="max-width: 100%; min-width: 0; max-height: 96px; border: 1px solid var(--ui-border); border-radius: min(var(--ui-radius), 12px); padding: 10px"
         >
-          <div style="min-width: 720px; display: grid; gap: 6px; font-size: 12px; color: var(--ui-muted)">
-            <strong>双向精细滚动区（.ui-scroll-both · 上下左右均可独立滑动且锁定滑槽宽度）</strong>
-            <span>Row 01 · OHLao Craft UI v1.11.1 — Gateway / Workbench / Governance / Billing / Media / Shell 通用组件套件已就绪。</span>
-            <span>Row 02 · 自动适配深浅色模式与系统高对比度，防止页面整体横向溢出，保持 320px 移动端视口稳态。</span>
-            <span>Row 03 · Scrollbar corner transparent fallback & scroll-gutter: stable.</span>
+          <div style="min-width: 680px; display: grid; gap: 6px; font-size: 12px; color: var(--ui-muted)">
+            <strong>.ui-scroll-both 双向滚动区</strong>
+            <span>Row 01 · Gateway / Workbench / Governance / Billing / Media / Shell</span>
+            <span>Row 02 · scroll-gutter: stable · 320px 窄屏稳态</span>
           </div>
         </div>
       </div>
     </UiPanel>
 
     <UiPanel
+      class="stage-panel-card"
       data-demo-names="UiDualCompare UiAnimatedChecklist"
       style="grid-column: 1 / -1; min-width: 0; max-width: 100%"
-      title="前后视觉对比器与任务核对清单"
-      description="分屏拖滑/并排双模式视觉对比（UiDualCompare）与带划线完成反馈的任务清单（UiAnimatedChecklist）"
+      title="视觉对比与核对清单"
     >
+      <template #actions>
+        <UiCopyButton :text="comparePanelMarkdown" label="复制 AI Markdown" />
+      </template>
       <div class="two-fields" style="align-items: start">
-        <UiDualCompare before-label="重构前布局" after-label="语义重构后">
+        <UiDualCompare before-label="旧版" after-label="新版">
           <template #before>
-            <div style="min-height: 190px; padding: 38px 18px 18px; background: var(--ui-soft); display: grid; align-content: start; justify-items: start; gap: 4px; text-align: left">
-              <strong>静态等宽硬框表</strong>
-              <span class="muted small">无层级区分 · 固定浅灰底</span>
+            <div style="min-height: 170px; padding: 34px 16px 16px; background: var(--ui-soft); display: grid; align-content: start; justify-items: start; gap: 4px; text-align: left">
+              <strong>固定硬框</strong>
+              <span class="muted small">无层级区分</span>
             </div>
           </template>
           <template #after>
-            <div style="min-height: 190px; padding: 38px 18px 18px; background: color-mix(in srgb, var(--ui-accent) 12%, var(--ui-surface)); display: grid; align-content: end; justify-items: end; gap: 4px; text-align: right">
+            <div style="min-height: 170px; padding: 34px 16px 16px; background: color-mix(in srgb, var(--ui-accent) 12%, var(--ui-surface)); display: grid; align-content: end; justify-items: end; gap: 4px; text-align: right">
               <strong>60/30/10 语义高亮</strong>
-              <span class="muted small">拖动分割线或按方向键精确对比</span>
+              <span class="muted small">拖滑或方向键对比</span>
             </div>
           </template>
         </UiDualCompare>
-        <UiAnimatedChecklist v-model="checklistItems" title="发布前核对清单" />
+        <UiAnimatedChecklist v-model="checklistItems" title="发版清单" />
       </div>
     </UiPanel>
   </div>

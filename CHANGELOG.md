@@ -7,6 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.25.0] - 2026-12-20
+
+### Added & Changed
+
+- **Wave 2 High-Craft Primitives, Streaming Generative UI & Hardware Optical Polish (`packages/effects`, `packages/stream`, `packages/styles`, `packages/ui`, `packages/react`, `apps/catalog`)**:
+  - Added symmetric Vue & React **`UiMorphText`** (LCS-keyed smooth character/token morphing via `computeMorphTextTokens`) and **`UiGenerativeView`** (allowlisted Generative UI renderer), bringing verified production exports to **483 (`250 Vue + 233 React`)**.
+  - Added `@ai-design-system/effects` **`high-craft.js`** (`createTactileSoundController` zero-asset Web Audio micro-sounds, `observeFluidHeight` smooth drawer height transitions, `HAPTIC_PATTERNS` / `triggerHaptic`) and **`studio-3d.js`** (`STUDIO_3D_LIGHTING_PRESETS`, `BLENDER_EXPORT_PROFILES`, `STUDIO_3D_QA_GATES`, `detectWebGpuSupport`, `resolveStudio3DSceneConfig`, `validateStudio3DMetrics`).
+  - Added `@ai-design-system/stream` **`markdown.js`** (`repairStreamingMarkdown`, `splitStreamingMarkdownBlocks`) and **`generative-ui.js`** (`validateGenerativeUiSpec` XSS-safe allowlist validator & partial JSON recovery).
+  - Enhanced `packages/styles` and core primitives with progressive `@supports (corner-shape: squircle)`, 4-level optical elevation shadows (`--ui-shadow-optical-*` / `--ui-rim-top`), `UiStatCard` hairline strip & `sparkline`, `UiSparkAreaChart` dashed micro-grid/halo, `UiSlotCounter` `Intl.NumberFormat` formatting, spring `UiToastProvider` entry, and workshop 9-standard showcase refinements (`workshop-context.ts`, command palette, search panel, and interactive examples).
+- **Tightened Anti-AI-Slop Gates, 3D Closed-Loop QA & License Ledger (`scripts/`, `DESIGN.md`, `README*.md`, `docs/*`, `skills/ai-design-system`, `llms.txt`)**:
+  - Tightened `scripts/lib/ui-engine.mjs`: expanded `black-font-weight` to catch `800/900` and `font-extrabold`/`font-black` with `ui optimize --fix` converging to restrained **`600 / font-semibold`**; expanded `hardcoded-indigo-violet` to cover Tailwind default violet/indigo utility classes (`from/via/to/bg-{indigo,violet,purple}-{400..600}`); added low-priority `decorative-ui-glyphs` rule in `ui optimize` (`•`, trailing `→`, decorative UI emojis) and cleaned remaining catalog trailing arrows (`apps/catalog/src` `clean` with `0` suggestions).
+  - Recorded external license boundaries for `Gelatin UI` (Free `MIT + Commons Clause v1.0` / Pro non-redistribution & no-AI-training), `Godly`, `Fontshare` (`SIL OFL` vs `ITF FFL`), and `Realtime Colors` in `docs/design-absorption.md`; synchronized `DESIGN.md`, `README.md`, `README.en.md`, `docs/*.md`, `skills/ai-design-system/SKILL.md`, `registry/manifest.json`, and `/llms.txt` to **`v1.25.0`**.
+
 ## [1.24.0] - 2026-12-20
 
 ### Added & Changed

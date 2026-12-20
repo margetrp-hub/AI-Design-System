@@ -8,6 +8,9 @@ export interface UiMenuItem {
   id: string;
   label: string;
   shortcut?: string;
+  group?: string;
+  keywords?: ReadonlyArray<string>;
+  description?: string;
   disabled?: boolean;
   danger?: boolean;
   separator?: boolean;

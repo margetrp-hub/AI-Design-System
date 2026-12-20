@@ -338,6 +338,8 @@ export function splitSlotCharacters(
   decimals?: number,
   prefix?: string,
   suffix?: string,
+  format?: Intl.NumberFormatOptions,
+  locale?: string,
 ): SlotCounterSplitResult;
 export function clampDialValue(
   value: number,
@@ -692,3 +694,246 @@ export function playFlipTransition(
   snapshot: Map<Element, DOMRect>,
   options?: { duration?: number; easing?: string },
 ): void;
+
+export function isEditableUndoTarget(target: unknown): boolean;
+
+export function isUndoHotkeyEvent(
+  event: {
+    key?: string;
+    metaKey?: boolean;
+    ctrlKey?: boolean;
+    shiftKey?: boolean;
+    altKey?: boolean;
+    defaultPrevented?: boolean;
+    isComposing?: boolean;
+    target?: unknown;
+  } | null | undefined,
+): boolean;
+
+export type TactileSoundCue = "tap" | "toggle-on" | "toggle-off" | "snap" | "success" | "undo";
+
+export interface TactileSoundProfile {
+  readonly freqStart: number;
+  readonly freqEnd: number;
+  readonly durationMs: number;
+  readonly gain: number;
+  readonly type: OscillatorType;
+}
+
+export declare const TACTILE_SOUND_PROFILES: Readonly<Record<TactileSoundCue, TactileSoundProfile>>;
+
+export interface TactileSoundController {
+  play(cue?: TactileSoundCue): boolean;
+  isEnabled(): boolean;
+  setEnabled(enabled: boolean): void;
+  setVolume(volume: number): void;
+  getVolume(): number;
+  destroy(): void;
+}
+
+export function createTactileSoundController(options?: {
+  enabled?: boolean;
+  volume?: number;
+}): TactileSoundController;
+
+export function playTactileSound(
+  cue?: TactileSoundCue,
+  options?: { volume?: number },
+): boolean;
+
+export function observeFluidHeight(
+  containerEl: HTMLElement | null | undefined,
+  innerEl: HTMLElement | null | undefined,
+  options?: { durationMs?: number; easing?: string },
+): () => void;
+
+export type HapticPatternName =
+  | "light"
+  | "selection"
+  | "medium"
+  | "heavy"
+  | "success"
+  | "warning"
+  | "error";
+
+export declare const HAPTIC_PATTERNS: Readonly<Record<HapticPatternName, ReadonlyArray<number>>>;
+
+export function triggerHaptic(
+  pattern?: HapticPatternName | number | ReadonlyArray<number>,
+  options?: { force?: boolean },
+): boolean;
+
+export type MorphTextGranularity = "word" | "char";
+export type MorphTextTokenState = "stay" | "enter" | "exit";
+
+export interface MorphTextToken {
+  key: string;
+  text: string;
+  state: MorphTextTokenState;
+  index: number;
+}
+
+export function computeMorphTextTokens(
+  prevText: string,
+  nextText: string,
+  options?: { granularity?: MorphTextGranularity; includeExiting?: boolean },
+): MorphTextToken[];
+
+export type Studio3DPresetId =
+  | "quiet-studio"
+  | "obsidian-rim"
+  | "liquid-refraction"
+  | "editorial-paper";
+
+export type BlenderExportProfileId =
+  | "hero-product"
+  | "interactive-scene"
+  | "gaussian-splat";
+
+export interface WebGpuSupportResult {
+  webgpu: boolean;
+  webgl2: boolean;
+  preferredRenderer: "webgpu" | "webgl2" | "canvas2d";
+}
+
+export interface Studio3DLightSpec {
+  readonly role: string;
+  readonly type: "directional" | "spot" | "hemisphere" | "rectArea";
+  readonly color: string;
+  readonly intensity: number;
+  readonly position?: ReadonlyArray<number>;
+  readonly castShadow?: boolean;
+  readonly groundColor?: string;
+  readonly width?: number;
+  readonly height?: number;
+}
+
+export interface Studio3DPreset {
+  readonly id: Studio3DPresetId;
+  readonly themeAlignment: string;
+  readonly background: string;
+  readonly toneMapping: "AgX" | "ACESFilmic";
+  readonly exposure: number;
+  readonly environmentIntensity: number;
+  readonly camera: {
+    readonly fov: number;
+    readonly near: number;
+    readonly far: number;
+    readonly position: ReadonlyArray<number>;
+    readonly dampingFactor: number;
+  };
+  readonly lights: ReadonlyArray<Studio3DLightSpec>;
+  readonly material: Readonly<Record<string, number | string>>;
+}
+
+export interface BlenderExportProfile {
+  readonly id: BlenderExportProfileId;
+  readonly format: "glb" | "spz";
+  readonly maxTriangles?: number;
+  readonly maxTexturePx?: number;
+  readonly geometryCompression?: string;
+  readonly textureCompression?: string;
+  readonly ktx2Mode?: string;
+  readonly renderer?: string;
+  readonly maxSplatsDesktop?: number;
+  readonly maxSplatsMobile?: number;
+  readonly targetPayloadKb: number;
+  readonly pipelineSteps: ReadonlyArray<string>;
+  readonly cliRecipe: string;
+}
+
+export interface Studio3DSceneConfig {
+  preset: Studio3DPresetId;
+  themeAlignment: string;
+  reducedMotion: boolean;
+  lowPower: boolean;
+  renderer: {
+    preferred: "webgpu" | "webgl2" | "canvas2d";
+    webgpu: boolean;
+    webgl2: boolean;
+    antialias: boolean;
+    dpr: [number, number];
+    toneMapping: string;
+    exposure: number;
+    powerPreference: "low-power" | "high-performance";
+    frameloop: "always" | "demand";
+  };
+  background: string;
+  environmentIntensity: number;
+  camera: {
+    fov: number;
+    near: number;
+    far: number;
+    position: ReadonlyArray<number>;
+    dampingFactor: number;
+  };
+  lights: Studio3DLightSpec[];
+  material: Record<string, number | string>;
+}
+
+export declare const STUDIO_3D_LIGHTING_PRESETS: Readonly<Record<Studio3DPresetId, Studio3DPreset>>;
+export declare const BLENDER_EXPORT_PROFILES: Readonly<Record<BlenderExportProfileId, BlenderExportProfile>>;
+
+export function detectWebGpuSupport(nav?: unknown, doc?: unknown): WebGpuSupportResult;
+
+export function resolveStudio3DSceneConfig(
+  preset?: Studio3DPresetId,
+  options?: {
+    mode?: "light" | "dark";
+    background?: string;
+    toneMapping?: string;
+    exposure?: number;
+    environmentIntensity?: number;
+    reducedMotion?: boolean;
+    lowPower?: boolean;
+    deviceMemory?: number;
+    hardwareConcurrency?: number;
+    capabilities?: WebGpuSupportResult;
+    camera?: Partial<Studio3DSceneConfig["camera"]>;
+    material?: Record<string, number | string>;
+  },
+): Studio3DSceneConfig;
+
+export interface Studio3DMetricViolation {
+  metric: string;
+  actual: number | string | boolean;
+  limit: number | string | boolean;
+  message: string;
+}
+
+export interface Studio3DMetricsInput {
+  payloadKb?: number;
+  triangles?: number;
+  maxTexturePx?: number;
+  splatsDesktop?: number;
+  splatsMobile?: number;
+  drawCalls?: number;
+  activeWebGlContexts?: number;
+  fps?: number;
+  hasPartsSpec?: boolean;
+  renderVerified?: boolean;
+}
+
+export interface Studio3DValidationResult {
+  ok: boolean;
+  profile: string;
+  checkedMetrics: string[];
+  violations: Studio3DMetricViolation[];
+}
+
+export declare const STUDIO_3D_QA_GATES: {
+  readonly workflowSteps: ReadonlyArray<string>;
+  readonly viewports: ReadonlyArray<{ readonly id: string; readonly width: number; readonly height: number }>;
+  readonly runtimeBudgets: {
+    readonly minFpsDesktop: number;
+    readonly maxDrawCallsInteractive: number;
+    readonly maxActiveWebGlContexts: number;
+    readonly requireReducedMotionDemandLoop: boolean;
+    readonly requireAssetIntegrityHash: boolean;
+  };
+};
+
+export function validateStudio3DMetrics(
+  metrics?: Studio3DMetricsInput,
+  profileId?: BlenderExportProfileId,
+): Studio3DValidationResult;

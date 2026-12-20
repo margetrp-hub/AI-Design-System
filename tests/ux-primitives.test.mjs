@@ -10,6 +10,8 @@ import {
   createFieldValidationFlow,
   scoreFuzzyMatch,
   findZeroResultSuggestions,
+  isEditableUndoTarget,
+  isUndoHotkeyEvent,
 } from "../packages/effects/index.js";
 
 test("Safe Triangle allows diagonal travel toward target rect and rejects opposite travel", () => {
@@ -145,4 +147,51 @@ test("Zero-Result Rescue fuzzy matching rescues typos for component names and CJ
     getText: (x) => [x.name, x.purpose],
   });
   assert.equal(ghostRescued[0]?.name, "UiGhostInput");
+});
+
+test("Global Cmd/Ctrl+Z undo hotkey guard avoids native text inputs while allowing non-text controls", () => {
+  assert.equal(isEditableUndoTarget({ tagName: "INPUT", type: "text" }), true);
+  assert.equal(isEditableUndoTarget({ tagName: "INPUT", type: "search" }), true);
+  assert.equal(isEditableUndoTarget({ tagName: "TEXTAREA" }), true);
+  assert.equal(isEditableUndoTarget({ tagName: "SELECT" }), true);
+  assert.equal(isEditableUndoTarget({ tagName: "DIV", isContentEditable: true }), true);
+  assert.equal(
+    isEditableUndoTarget({
+      tagName: "SPAN",
+      closest: (sel) => (sel.includes("contenteditable") ? {} : null),
+    }),
+    true,
+  );
+
+  // Checkboxes, buttons, readonly inputs, and body should allow global toast undo
+  assert.equal(isEditableUndoTarget({ tagName: "INPUT", type: "checkbox" }), false);
+  assert.equal(isEditableUndoTarget({ tagName: "INPUT", type: "text", readOnly: true }), false);
+  assert.equal(isEditableUndoTarget({ tagName: "BUTTON" }), false);
+  assert.equal(isEditableUndoTarget({ tagName: "BODY" }), false);
+
+  assert.equal(
+    isUndoHotkeyEvent({ key: "z", ctrlKey: true, target: { tagName: "BUTTON" } }),
+    true,
+  );
+  assert.equal(
+    isUndoHotkeyEvent({ key: "Z", metaKey: true, target: { tagName: "INPUT", type: "checkbox" } }),
+    true,
+  );
+  // Shift+Z (Redo), IME composing, preventDefault, and text inputs must be rejected
+  assert.equal(
+    isUndoHotkeyEvent({ key: "z", ctrlKey: true, shiftKey: true, target: { tagName: "BODY" } }),
+    false,
+  );
+  assert.equal(
+    isUndoHotkeyEvent({ key: "z", ctrlKey: true, isComposing: true, target: { tagName: "BODY" } }),
+    false,
+  );
+  assert.equal(
+    isUndoHotkeyEvent({ key: "z", ctrlKey: true, defaultPrevented: true, target: { tagName: "BODY" } }),
+    false,
+  );
+  assert.equal(
+    isUndoHotkeyEvent({ key: "z", ctrlKey: true, target: { tagName: "INPUT", type: "search" } }),
+    false,
+  );
 });

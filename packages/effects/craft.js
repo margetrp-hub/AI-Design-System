@@ -487,8 +487,66 @@ export function splitSlotCharacters(
   decimals = 0,
   prefix = "",
   suffix = "",
+  format = undefined,
+  locale = undefined,
 ) {
   const safeVal = Number.isFinite(value) ? value : 0;
+
+  if (format && typeof format === "object" && typeof Intl !== "undefined" && typeof Intl.NumberFormat === "function") {
+    const nf = new Intl.NumberFormat(locale || "en-US", format);
+    const parts = nf.formatToParts(safeVal);
+    const core = parts.map((p) => p.value).join("");
+    const formatted = `${prefix}${core}${suffix}`;
+    const tokens = [];
+    if (prefix) {
+      tokens.push({ key: "prefix", kind: "prefix", char: prefix, digit: null });
+    }
+    const intDigits = parts
+      .filter((p) => p.type === "integer")
+      .map((p) => p.value)
+      .join("");
+    let digitsRemaining = intDigits.length;
+    let sepIdx = 0;
+    let fracIdx = 0;
+    let affixIdx = 0;
+    for (const part of parts) {
+      if (part.type === "integer") {
+        for (const ch of part.value) {
+          if (ch >= "0" && ch <= "9") {
+            digitsRemaining -= 1;
+            tokens.push({ key: `int-${digitsRemaining}`, kind: "digit", char: ch, digit: ch.charCodeAt(0) - 48 });
+          } else {
+            tokens.push({ key: `sep-${sepIdx++}`, kind: "sep", char: ch, digit: null });
+          }
+        }
+      } else if (part.type === "fraction") {
+        for (const ch of part.value) {
+          if (ch >= "0" && ch <= "9") {
+            tokens.push({ key: `frac-${fracIdx++}`, kind: "digit", char: ch, digit: ch.charCodeAt(0) - 48 });
+          } else {
+            tokens.push({ key: `sep-${sepIdx++}`, kind: "sep", char: ch, digit: null });
+          }
+        }
+      } else if (part.type === "minusSign" || part.type === "plusSign") {
+        tokens.push({ key: `sign-${part.type}`, kind: "sign", char: part.value, digit: null });
+      } else if (part.type === "group" || part.type === "decimal") {
+        tokens.push({ key: `sep-${sepIdx++}`, kind: "sep", char: part.value, digit: null });
+      } else {
+        const isLeading = tokens.every((t) => t.kind !== "digit");
+        tokens.push({
+          key: `intl-${affixIdx++}`,
+          kind: isLeading ? "prefix" : "suffix",
+          char: part.value,
+          digit: null,
+        });
+      }
+    }
+    if (suffix) {
+      tokens.push({ key: "suffix", kind: "suffix", char: suffix, digit: null });
+    }
+    return { formatted, tokens };
+  }
+
   const dec = Math.round(clamp(decimals, 0, 6, 0));
   const negative = safeVal < 0 && Number(Math.abs(safeVal).toFixed(dec)) > 0;
   const fixed = Math.abs(safeVal).toFixed(dec);

@@ -30,10 +30,16 @@ import {
   type DesignStyle,
 } from "@ai-design-system/ui";
 import { palettes } from "./library";
+import {
+  pushWorkshopUndo,
+  setWorkshopFramework,
+  workshopFramework,
+} from "./workshop-context";
 import "./composer.css";
 import LanguagePicker from "./LanguagePicker.vue";
 import GlassExamples from "./GlassExamples.vue";
 import ChoiceExamples from "./ChoiceExamples.vue";
+
 const emit = defineEmits<{ apply: [theme: Theme] }>();
 const fresh = () => parseDesignRecipe(JSON.stringify(designRecipes[0]));
 const draft = ref<DesignRecipe>(fresh()),
@@ -44,8 +50,8 @@ const draft = ref<DesignRecipe>(fresh()),
   failureKind = ref(""),
   importText = ref(""),
   focused = ref(false);
-const project = ref("设计系统 v2.0 改版"),
-  notes = ref("整理组件规范、排版阶梯与多端主题令牌。"),
+const project = ref("设计系统 v2.0"),
+  notes = ref("统一组件规范与多端令牌。"),
   reminder = ref(true),
   dialog = ref(false),
   selectedRecord = ref("品牌更新");
@@ -133,9 +139,10 @@ const language = computed({
   },
 });
 const json = computed(() => JSON.stringify(draft.value, null, 2));
-const code = computed(
-  () =>
-    `<script setup>\nimport { UiTheme, UiLayout, UiPanel, UiSurface } from '@ai-design-system/ui'\nimport '@ai-design-system/ui/tokens.css'\nimport '@ai-design-system/ui/core.css'\nimport '@ai-design-system/ui/languages.css'\n/* 若使用 Tailwind CSS v4，可直接改为 import '@ai-design-system/ui/layered.css' */\n/* 按需安装对应 @fontsource/* 字体包，或使用系统字体回退 */\nconst theme = ${JSON.stringify(draft.value.theme, null, 2)}\nconst override = ${JSON.stringify(draft.value.override, null, 2)}\n<\/script>\n<template>\n  <UiTheme v-bind="theme">\n    <UiLayout pattern="${draft.value.layout}">\n      <template #header>你的产品</template>\n      <template #navigation>项目导航</template>\n      <UiSurface><h2>工作区域</h2>你的内容</UiSurface>\n      <UiTheme v-bind="{...theme,...override}">\n        <UiPanel title="局部搭配">你的内容</UiPanel>\n      </UiTheme>\n      <template #aside>属性或详情</template>\n    </UiLayout>\n  </UiTheme>\n</template>`,
+const code = computed(() =>
+  workshopFramework.value === "vue"
+    ? `<script setup>\nimport { UiTheme, UiLayout, UiPanel, UiSurface } from '@ai-design-system/ui'\nimport '@ai-design-system/ui/tokens.css'\nimport '@ai-design-system/ui/core.css'\nimport '@ai-design-system/ui/languages.css'\nconst theme = ${JSON.stringify(draft.value.theme, null, 2)}\nconst override = ${JSON.stringify(draft.value.override, null, 2)}\n<\/script>\n<template>\n  <UiTheme v-bind="theme">\n    <UiLayout pattern="${draft.value.layout}">\n      <template #header>你的产品</template>\n      <template #navigation>项目导航</template>\n      <UiSurface><h2>工作区域</h2></UiSurface>\n      <UiTheme v-bind="{...theme,...override}">\n        <UiPanel title="局部搭配">内容</UiPanel>\n      </UiTheme>\n    </UiLayout>\n  </UiTheme>\n</template>`
+    : `import { UiTheme, UiPanel, UiSurface } from '@ai-design-system/react'\nimport '@ai-design-system/react/tokens.css'\nimport '@ai-design-system/react/core.css'\nimport '@ai-design-system/react/languages.css'\n\nconst theme = ${JSON.stringify(draft.value.theme, null, 2)}\nconst override = ${JSON.stringify(draft.value.override, null, 2)}\n\nexport default function ComposedWorkspace() {\n  return (\n    <UiTheme theme={theme}>\n      <UiSurface><h2>工作区域</h2></UiSurface>\n      <UiTheme theme={{ ...theme, ...override }}>\n        <UiPanel title="局部搭配">内容</UiPanel>\n      </UiTheme>\n    </UiTheme>\n  )\n}`,
 );
 function choose() {
   const [kind, index] = selected.value.split(":");
@@ -161,12 +168,12 @@ function save() {
     draft.value = next;
     selected.value = "saved:" + (list.length - 1);
     failed.value = false;
-    message.value = "方案已保存到本机，刷新后可继续使用。";
+    message.value = "方案已保存。";
   } catch (e) {
     failed.value = true;
     failureKind.value = "save";
     message.value =
-      "未能保存，当前搭配已保留。可重试或复制配置导出。" +
+      "未能保存，当前搭配已保留。" +
       (e instanceof Error ? e.message : "");
   }
 }
@@ -176,7 +183,7 @@ function applyImport() {
     draft.value = next;
     selected.value = "";
     failed.value = false;
-    message.value = "配置已载入；保存后可在本机继续使用。";
+    message.value = "配置已载入。";
   } catch (e) {
     failed.value = true;
     failureKind.value = "import";
@@ -185,10 +192,20 @@ function applyImport() {
   }
 }
 function reset() {
+  const prevDraft = parseDesignRecipe(JSON.stringify(draft.value));
+  const prevSelected = selected.value;
   draft.value = fresh();
   selected.value = "preset:0";
   failed.value = false;
-  message.value = "当前搭配已重置，已保存的方案保留。";
+  message.value = "已重置搭配。";
+  pushWorkshopUndo({
+    title: "已重置组合器搭配",
+    rollback: () => {
+      draft.value = prevDraft;
+      selected.value = prevSelected;
+      message.value = "";
+    },
+  });
 }
 function download() {
   const url = URL.createObjectURL(
@@ -216,7 +233,7 @@ onMounted(() => {
   } catch {
     failed.value = true;
     failureKind.value = "load";
-    message.value = "本机方案无法读取。可以重新导入配置，当前预览仍可编辑。";
+    message.value = "本机方案读取失败，当前预览仍可编辑。";
   }
 });
 </script>
@@ -232,7 +249,7 @@ onMounted(() => {
         />
         <div class="ui-actions">
           <UiButton size="sm" @click="focused = !focused">{{
-            focused ? "显示搭配选项" : "展开预览"
+            focused ? "搭配选项" : "展开预览"
           }}</UiButton><UiButton size="sm" variant="primary" @click="emit('apply', { ...draft.theme })"
             >应用到全部组件</UiButton
           >
@@ -243,7 +260,7 @@ onMounted(() => {
     <div class="composer-grid" :data-focused="focused || undefined">
       <div v-show="!focused" class="composer-controls">
         <div class="composer-control-heading">
-          <strong>搭配配置</strong>
+          <strong>参数</strong>
           <UiButton size="sm" variant="ghost" @click="reset">重置</UiButton>
         </div>
         <div class="composer-control-group">
@@ -281,7 +298,7 @@ onMounted(() => {
               :min="0"
               :max="100"
               unit="%"
-            /><span class="composer-note">0 不透明 / 100 全透明底</span>
+            />
           </div>
         </div>
         <div class="composer-control-group">
@@ -385,7 +402,7 @@ onMounted(() => {
               options("layout").find((o) => o.value === draft.layout)?.label
             }}</strong><span>{{ guide.use }}</span>
           </div>
-          <a :href="guide.url" target="_blank" rel="noreferrer">布局依据 ↗</a>
+          <a :href="guide.url" target="_blank" rel="noreferrer">参考 ↗</a>
         </div>
         <UiTheme
           v-bind="draft.theme"
@@ -418,15 +435,11 @@ onMounted(() => {
               ref="conversation"
               class="sample-conversation"
             >
-              <p class="sample-note">本地对话示例 · 不连接 AI 或消息服务</p>
+              <p class="sample-note">浏览器模拟对话</p>
               <h2>{{ selectedRecord }}</h2>
               <div class="sample-chat-message">
                 <strong>工作室</strong>
-                <p>把参考整理成可以直接使用的布局，保留自己的色彩与字体。</p>
-              </div>
-              <div class="sample-chat-message" data-author="me">
-                <strong>我</strong>
-                <p>先比较页面骨架，再搭配视觉语言。</p>
+                <p>先定骨架，再选视觉语言。</p>
               </div>
               <div
                 v-for="(text, index) in localMessages"
@@ -434,7 +447,7 @@ onMounted(() => {
                 class="sample-chat-message"
                 data-author="me"
               >
-                <strong>我 · 本地添加</strong>
+                <strong>我</strong>
                 <p>{{ text }}</p>
               </div>
             </div>
@@ -454,7 +467,6 @@ onMounted(() => {
                   :key="item.id"
                   ><span class="sample-kicker">DESIGN / {{ item.id }}</span>
                   <h3>{{ item.title }}</h3>
-                  <p>本次演示的设计事项。</p>
                   <UiButton
                     size="sm"
                     @click="item.stage = (item.stage + 1) % 3"
@@ -469,7 +481,7 @@ onMounted(() => {
                   v-if="!board.some((item) => item.stage === index)"
                   class="sample-note"
                 >
-                  此列暂无事项
+                  空列
                 </p>
               </section></template
             >
@@ -477,8 +489,8 @@ onMounted(() => {
               v-else-if="draft.layout === 'command-center'"
               class="sample-command"
             >
-              <span class="sample-kicker">SYSTEM / OVERVIEW</span>
-              <h2>让关系，清晰可见。</h2>
+              <span class="sample-kicker">SYSTEM</span>
+              <h2>关系总览</h2>
               <UiSignalOrbit
                 :nodes="orbitNodes"
                 label="设计适配关系"
@@ -487,10 +499,7 @@ onMounted(() => {
                 @select="node = $event"
               />
               <p class="sample-note">
-                当前选择：{{
-                  orbitNodes.find((item) => item.id === node)?.label
-                }}
-                · 关系展示示例
+                当前：{{ orbitNodes.find((item) => item.id === node)?.label }}
               </p>
             </div>
             <div
@@ -498,13 +507,10 @@ onMounted(() => {
               class="sample-showcase"
             >
               <span class="sample-kicker">SYSTEM ARCHITECTURE</span>
-              <h2>统一底层规范，<br /><em>适配多端产品</em></h2>
-              <p>
-                从同一套设计令牌与基础组件出发，自由组合排版、色彩和表面材质。
-              </p>
+              <h2>统一规范，<br /><em>多端表达</em></h2>
               <div class="ui-actions">
                 <UiButton variant="primary" @click="dialog = true"
-                  >创作你的工作室 ↗</UiButton
+                  >创作工作室 ↗</UiButton
                 >
               </div>
               <div class="sample-showcase-objects" aria-hidden="true">
@@ -528,24 +534,21 @@ onMounted(() => {
             </div>
             <div v-else class="sample-content">
               <div v-if="entryLayout" class="sample-entry-heading">
-                <span class="sample-kicker">开始使用 · 工作室</span>
-                <h2>把创意放在一起。</h2>
-                <p>为你的工作室设置名称与介绍。</p>
+                <span class="sample-kicker">开始使用</span>
+                <h2>设置工作室</h2>
               </div>
               <UiSurface v-if="!entryLayout && draft.layout !== 'settings'"
-                ><p class="sample-kicker">当前专题</p>
+                ><p class="sample-kicker">专题</p>
                 <h2>{{ selectedRecord }}</h2>
-                <p>统一字距、圆角层级与组件交互状态，降低多团队协作的维护成本。</p>
                 <div class="ui-actions">
                   <UiButton variant="primary" @click="dialog = true"
-                    >继续编辑</UiButton
+                    >编辑</UiButton
                   ><UiBadge tone="info">进行中</UiBadge>
                 </div></UiSurface
               >
               <div class="ui-section">
                 <div class="ui-section-heading">
                   <h3>项目设置</h3>
-                  <span>切换布局保留输入</span>
                 </div>
                 <UiInput v-model="project" label="工作室名称" /><UiTextarea
                   v-model="notes"
@@ -562,12 +565,9 @@ onMounted(() => {
                 v-if="!entryLayout"
                 v-bind="{ ...draft.theme, ...draft.override }"
                 class="sample-local-override"
-                ><UiPanel
-                  title="独立搭配的卡片"
-                  description="可替换造型，保留同一组内容。"
+                ><UiPanel title="局部覆盖卡片"
                   ><div class="sample-local-content">
-                    <strong>让细节有出处。</strong>
-                    <p>同样的按钮、文字和面板，可以有不同的表达。</p>
+                    <strong>独立局部造型</strong>
                     <UiButton @click="dialog = true">查看详情</UiButton>
                   </div></UiPanel
                 ></UiTheme
@@ -581,9 +581,6 @@ onMounted(() => {
                   label="画布说明"
                   :rows="3"
                 />
-                <p class="sample-note">
-                  文字直接更新中央画布；底部选择不同构图。
-                </p>
               </div>
               <div
                 v-else-if="draft.layout === 'split'"
@@ -595,15 +592,13 @@ onMounted(() => {
                     <nav>项目<br />素材<br />设置</nav>
                     <section>
                       <strong>品牌更新</strong>
-                      <p>让想法成为作品</p>
                       <span>设计协作</span>
                       <div class="sample-mini-progress" />
                     </section>
                   </div>
                 </div>
-                <span class="sample-kicker">一起，把想法变成作品</span>
-                <h2>每一个好界面，<br />都有自己的表达。</h2>
-                <p>同一套基础组件，适配不同的内容、场景和品牌。</p>
+                <span class="sample-kicker">WORKFLOW</span>
+                <h2>一套组件，<br />多维表达。</h2>
               </div>
               <p
                 v-else-if="
@@ -611,18 +606,12 @@ onMounted(() => {
                 "
                 class="sample-note"
               >
-                {{ project }} · 输入和局部消息只保留在本次演示中。
+                {{ project }}
               </p>
               <div v-else class="sample-aside">
                 <h3>当前项目</h3>
                 <UiBadge>设计协作</UiBadge
                 ><UiProgress label="示例进度" :value="72" />
-                <div class="sample-reading">
-                  <strong>本周安排</strong>
-                  <p>确认内容层级</p>
-                  <p>制作页面原型</p>
-                  <p>验证键盘与窄屏</p>
-                </div>
                 <p class="sample-note">
                   中文 · Typography<br />Aa Bb 0123456789<br />¥ 1,280.50
                 </p>
@@ -669,10 +658,7 @@ onMounted(() => {
             v-if="draft.theme.design === 'astryx'"
             class="composer-choice-example"
           />
-          <UiDialog
-            v-model:open="dialog"
-            title="编辑工作室"
-            description="切换搭配会保留本次输入；此处是组件演示。"
+          <UiDialog v-model:open="dialog" title="编辑工作室"
             ><UiInput v-model="project" label="弹层工作室名称" /><template
               #footer
               ><UiButton @click="dialog = false">完成编辑</UiButton></template
@@ -710,14 +696,31 @@ onMounted(() => {
           /><UiButton @click="applyImport">应用导入配置</UiButton>
         </div>
         <div>
-          <pre><code>{{code}}</code></pre>
-          <UiCopyButton :text="code" label="复制接入代码" />
+          <div class="demo-source-toolbar" style="margin-bottom: 8px">
+            <div class="demo-fw-pills" role="group" aria-label="切换代码框架">
+              <button
+                type="button"
+                class="demo-fw-pill"
+                :aria-pressed="workshopFramework === 'vue'"
+                @click="setWorkshopFramework('vue')"
+              >
+                Vue
+              </button>
+              <button
+                type="button"
+                class="demo-fw-pill"
+                :aria-pressed="workshopFramework === 'react'"
+                @click="setWorkshopFramework('react')"
+              >
+                React
+              </button>
+            </div>
+            <UiCopyButton :text="code" label="复制接入代码" />
+          </div>
+          <pre><code>{{ code }}</code></pre>
         </div>
       </div>
     </details>
-    <p class="composer-note">
-      视觉语言可独立搭配字体、布局与配色。玻璃包含边缘折射与指针高光；不支持折射的浏览器使用透明磨砂表面。参考细节和适用范围见设计契约。
-    </p>
   </section>
 </template>
 <style scoped>

@@ -1987,6 +1987,14 @@
 .ui-tide-progress{position:relative;display:inline-grid;place-items:center;width:68px;height:68px;border-radius:50%;border:2px solid var(--ui-accent);overflow:hidden;background:var(--ui-soft);font-size:13px;font-weight:700;}
 .ui-tide-progress-fill{position:absolute;inset:0;transform-origin:bottom center;transform:scaleY(var(--ui-tide-p,50%));background:color-mix(in srgb,var(--ui-accent) 28%,transparent);transition:transform 240ms var(--ui-ease-out,var(--ui-ease));}
 
+.ui-morph-text{display:inline-flex;align-items:baseline;position:relative;white-space:pre-wrap;}
+.ui-morph-text-visual{display:inline;}
+.ui-morph-token{display:inline-block;white-space:pre;}
+@media (prefers-reduced-motion:no-preference){
+  .ui-morph-token[data-state="enter"]{animation:uiMorphIn 240ms var(--ui-ease-spring,cubic-bezier(.22,1,.36,1)) calc(var(--ui-morph-i,0)*14ms) both;}
+  @keyframes uiMorphIn{0%{opacity:0;transform:translate3d(0,4px,0) scale(.96);filter:blur(2px);}100%{opacity:1;transform:none;filter:none;}}
+}
+
 @media (prefers-reduced-motion:no-preference){
   .ui-dynamic-island[data-status="live"] .ui-dynamic-island-bars i:nth-child(1){animation:uiWaveBar 850ms ease-in-out infinite;}
   .ui-dynamic-island[data-status="live"] .ui-dynamic-island-bars i:nth-child(2){animation:uiWaveBar 850ms ease-in-out 160ms infinite;}

@@ -23,7 +23,7 @@ import {
   ArrowRight,
   ArrowUpRight,
   Check,
-  MoreHorizontal,
+  Compass,
   Search,
   Sparkles,
 } from "@lucide/vue";
@@ -36,6 +36,11 @@ import {
   navigationTiers,
   type CoreComponentPillar,
 } from "../library";
+import {
+  WORKSHOP_INTENTS,
+  getLlmsTxtHref,
+  type WorkshopIntentRecipe,
+} from "../workshop-context";
 import CatalogSearchPanel from "./CatalogSearchPanel.vue";
 import {
   demoName,
@@ -65,7 +70,12 @@ const openCommandPalette = inject<(() => void) | undefined>(
   undefined,
 );
 
+const isMac =
+  typeof navigator !== "undefined" &&
+  /Mac|iPhone|iPad|iPod/i.test(navigator.platform || navigator.userAgent);
+
 const activePillar = ref<"all" | CoreComponentPillar>("all");
+const coreExpanded = ref(false);
 const selection = ref("team");
 const segment = ref("month");
 const holdResult = ref("");
@@ -75,6 +85,7 @@ const matrixThreshold = ref([68]);
 const vueCount = catalogCounts.vue;
 const reactCount = catalogCounts.react;
 const totalCount = catalogCounts.total;
+const llmsHref = getLlmsTxtHref();
 
 const filteredCoreComponents = computed(() =>
   activePillar.value === "all"
@@ -82,12 +93,18 @@ const filteredCoreComponents = computed(() =>
     : CORE_30_COMPONENTS.filter((item) => item.pillar === activePillar.value),
 );
 
+const displayedCoreComponents = computed(() =>
+  activePillar.value !== "all" || coreExpanded.value
+    ? filteredCoreComponents.value
+    : filteredCoreComponents.value.slice(0, 10),
+);
+
 const pillarLabels: Record<CoreComponentPillar, string> = {
-  inputs: "输入与触发",
-  choices: "选择与校验",
-  navigation: "导航与外壳",
-  overlays: "浮层与通知",
-  data: "数据与状态",
+  inputs: "输入",
+  choices: "选择",
+  navigation: "导航",
+  overlays: "浮层",
+  data: "数据",
 };
 
 function isFlagshipActive(id: ThemePackName, design: DesignStyle, mode: "light" | "dark"): boolean {
@@ -102,10 +119,24 @@ function selectFlagship(id: ThemePackName) {
   applyThemePack?.(id);
 }
 
+function triggerIntent(intent: WorkshopIntentRecipe) {
+  if (intent.pack) {
+    applyThemePack?.(intent.pack);
+    return;
+  }
+  if (intent.view && intent.component) {
+    emit("navigate", { view: intent.view, component: intent.component });
+    return;
+  }
+  if (intent.view) {
+    emit("navigate", intent.view);
+  }
+}
+
 const matrixRows = [
-  { module: "Button / Switch", spec: "胶囊 · 阻尼反馈", state: "双端对齐", ratio: "100%" },
-  { module: "Input / Select", spec: "1px 描边 · 焦点环", state: "实时同步", ratio: "100%" },
-  { module: "DataTable / Tabs", spec: "等宽数值 · 弹性轨", state: "零溢出", ratio: "98%" },
+  { module: "Button / Switch", spec: "胶囊 · 阻尼", state: "对齐", ratio: "100%" },
+  { module: "Input / Select", spec: "1px · 焦点环", state: "同步", ratio: "100%" },
+  { module: "DataTable / Tabs", spec: "等宽 · 弹性轨", state: "稳态", ratio: "98%" },
 ];
 
 const directoryTiers = computed(() =>
@@ -121,14 +152,13 @@ const directoryTiers = computed(() =>
         const subtitle =
           subGroups.length > 1
             ? subGroups.map((g) => g!.label).join(" · ")
-            : subGroups[0]?.short || subGroups[0]?.description || "";
+            : subGroups[0]?.short || "";
         return {
           id: hub.id,
           primaryId: hub.primaryId,
           label: hub.label,
           subtitle,
           count: totalDemos,
-          subCount: subGroups.length,
         };
       }),
   })),
@@ -137,59 +167,79 @@ const directoryTiers = computed(() =>
 
 <template>
   <div class="overview-exhibition">
-    <!-- 1. Hero + 4 Flagship Live Theme Experience Cards -->
     <section class="overview-hero-showcase" aria-label="设计系统导览与旗舰主风格">
       <div class="overview-hero-lead">
         <div class="overview-hero-copy">
-          <span class="overview-kicker">OHLAO CRAFT UI · DESIGN SYSTEM EXHIBITION</span>
-          <h2>先定风格秩序，再取主力组件。</h2>
-          <p>
-            顶栏收敛为唯一全局外观入口，默认精选 <strong>4 套高辨识度主风格</strong> 与
-            <strong>Core 30 日常主力基础件</strong>，3 秒完成整站换肤与核心控件选型；进阶定制再按需进入组合器解锁全部 12 套主题切片。
-          </p>
+          <span class="overview-kicker">OHLao Craft UI</span>
+          <h2>先定风格，再取组件</h2>
           <div class="ui-actions overview-hero-actions">
             <UiButton variant="primary" @click="emit('navigate', 'compose')">
-              进入主题组合器 <ArrowRight :size="15" />
+              组合器 <ArrowRight :size="15" />
             </UiButton>
             <UiButton variant="secondary" @click="emit('navigate', 'cases')">
-              浏览 12 套整页样板
+              样板 12
             </UiButton>
             <UiButton
               v-if="openCommandPalette"
               variant="ghost"
               @click="openCommandPalette"
             >
-              <Search :size="14" /> 全局检索组件
+              <Search :size="14" /> 指令 <kbd class="topbar-kbd">{{ isMac ? "⌘K" : "Ctrl K" }}</kbd>
             </UiButton>
+            <a
+              class="demo-llms-link"
+              :href="llmsHref"
+              target="_blank"
+              rel="noopener"
+              >llms.txt ↗</a
+            >
           </div>
         </div>
         <dl class="overview-telemetry" aria-label="系统核心规模">
           <div>
-            <dt>主题体系规模</dt>
-            <dd>4<span>/ 12 套</span></dd>
+            <dt>主风格</dt>
+            <dd>4<span>/ 12</span></dd>
           </div>
           <div>
-            <dt>日常主力基础件</dt>
-            <dd>30<span>Core 必用</span></dd>
+            <dt>主力件</dt>
+            <dd>30<span>Core</span></dd>
           </div>
           <div>
-            <dt>双端生产导出</dt>
+            <dt>总导出</dt>
             <dd>{{ totalCount }}<span>{{ vueCount }}V · {{ reactCount }}R</span></dd>
           </div>
         </dl>
       </div>
 
+      <div class="overview-intent-bar" role="group" aria-label="按任务意图直达">
+        <span class="overview-intent-label">
+          <Compass :size="13" aria-hidden="true" /> 意图直达
+        </span>
+        <div class="overview-intent-pills">
+          <button
+            v-for="intent in WORKSHOP_INTENTS"
+            :key="intent.id"
+            type="button"
+            class="overview-intent-chip"
+            @click="triggerIntent(intent)"
+          >
+            <strong>{{ intent.label }}</strong>
+            <small>{{ intent.meta }}</small>
+          </button>
+        </div>
+      </div>
+
       <div class="overview-flagship-header">
         <div class="overview-flagship-title">
           <Sparkles :size="14" aria-hidden="true" />
-          <span>4 套旗舰主风格 · 点击卡片实时切换整座工坊外观</span>
+          <span>精选主风格</span>
         </div>
         <a
           href="#compose"
           class="overview-inline-link"
           @click.exact.prevent="emit('navigate', 'compose')"
         >
-          探索全部 12 套风格与 14 种骨架 <ArrowUpRight :size="13" />
+          全部 12 套风格 <ArrowUpRight :size="13" />
         </a>
       </div>
 
@@ -237,7 +287,7 @@ const directoryTiers = computed(() =>
                   :size="11"
                   aria-hidden="true"
                 />
-                {{ isFlagshipActive(pack.id, pack.design, pack.mode) ? "当前风格" : "一键体验" }}
+                {{ isFlagshipActive(pack.id, pack.design, pack.mode) ? "当前" : "切换" }}
               </span>
             </div>
             <p>{{ pack.craftNote }}</p>
@@ -246,13 +296,9 @@ const directoryTiers = computed(() =>
       </div>
     </section>
 
-    <!-- 2. Core 30 Daily Workhorse Components Quick Directory -->
     <section class="overview-core30-section" aria-label="Core 30 日常主力组件精选速览">
       <div class="overview-section-head">
-        <div>
-          <h2>Core 30 · 日常主力组件精选速览</h2>
-          <p>覆盖 90% 常规后台、表单、工作台与门户场景的第一优先级基础件，点击直达交互演示卡。</p>
-        </div>
+        <h2>Core 30 主力件</h2>
         <div class="core30-pillars" role="group" aria-label="按职责筛选主力组件">
           <button
             v-for="pillar in CORE_COMPONENT_PILLARS"
@@ -270,7 +316,7 @@ const directoryTiers = computed(() =>
 
       <div class="core30-grid">
         <a
-          v-for="comp in filteredCoreComponents"
+          v-for="comp in displayedCoreComponents"
           :key="comp.name"
           :href="`#${comp.view}?demo=${encodeURIComponent(comp.name)}`"
           class="core30-card"
@@ -283,28 +329,29 @@ const directoryTiers = computed(() =>
           <p>{{ comp.summary }}</p>
         </a>
       </div>
+      <div v-if="activePillar === 'all'" class="catalog-more-row">
+        <UiButton
+          size="sm"
+          variant="ghost"
+          @click="coreExpanded = !coreExpanded"
+        >
+          {{ coreExpanded ? "收起（仅看前 10 项）" : "展开全部 30 项主力组件" }}
+        </UiButton>
+      </div>
     </section>
 
-    <!-- 3. Live Theme-Reactive Controls & Data Stage -->
     <section class="overview-live-section" aria-label="核心交互实时联动">
       <div class="overview-section-head">
-        <div>
-          <h2>实时联动工作台 · 所见即所得验证</h2>
-          <p>在上方切换任意旗舰主风格或使用顶栏外观选择器，下方表单、指标与表格同步响应令牌变化。</p>
-        </div>
+        <h2>实时工作台</h2>
       </div>
 
       <div class="overview-grid">
-        <UiPanel
-          title="交互控件预览"
-          description="输入、选择、滑块与开关随主题令牌实时联动。"
-        >
+        <UiPanel title="空间配置">
           <div class="form-stack">
             <div class="profile-row">
               <UiAvatar name="OHLAO" fallback="OHLAO" size="sm" color="blue" />
               <div>
                 <strong>OHLao Design Studio</strong>
-                <p class="muted small">共享设计令牌与跨端组件工作区</p>
               </div>
               <UiBadge tone="success">已对齐</UiBadge>
             </div>
@@ -340,7 +387,7 @@ const directoryTiers = computed(() =>
               <UiButton variant="primary" @click="saveDemoSettings">
                 保存设置 <ArrowRight />
               </UiButton>
-              <UiButton variant="secondary" @click="emit('navigate', 'forms')">查看表单</UiButton>
+              <UiButton variant="secondary" @click="emit('navigate', 'forms')">表单</UiButton>
               <UiButton variant="ghost" @click="emit('navigate', 'compose')">组合器</UiButton>
             </div>
             <p v-if="demoSavedMessage" class="demo-result" role="status">
@@ -349,15 +396,12 @@ const directoryTiers = computed(() =>
           </div>
         </UiPanel>
 
-        <UiPanel
-          title="组件与数据联动"
-          description="指标、徽标、页签与数据表统一响应主题切换。"
-        >
+        <UiPanel title="指标与状态">
           <div class="metric-row" style="margin-top: 0">
-            <span class="metric-number">{{ vueCount }}<span>个 Vue 组件</span></span>
+            <span class="metric-number">{{ vueCount }}<span>Vue</span></span>
             <div class="overview-badges">
-              <UiBadge>React {{ reactCount }} 同步</UiBadge>
-              <UiBadge>AA 对比度</UiBadge>
+              <UiBadge>React {{ reactCount }}</UiBadge>
+              <UiBadge>AA 对比</UiBadge>
             </div>
           </div>
           <UiTabs
@@ -374,7 +418,7 @@ const directoryTiers = computed(() =>
               <div class="overview-mini-flat">
                 <div class="overview-mini-card-head">
                   <span class="muted small">
-                    {{ value === "week" ? "本周" : value === "month" ? "本月" : "本年" }}令牌采纳率
+                    {{ value === "week" ? "本周" : value === "month" ? "本月" : "本年" }}采纳率
                   </span>
                   <div class="ui-actions">
                     <UiButton
@@ -382,8 +426,7 @@ const directoryTiers = computed(() =>
                       variant="ghost"
                       @click="
                         toast.notify({
-                          title: '主题状态已同步',
-                          description: '当前令牌已应用至浮层与卡片。',
+                          title: '令牌已同步',
                           tone: 'success',
                         })
                       "
@@ -404,9 +447,9 @@ const directoryTiers = computed(() =>
             <template #head>
               <tr>
                 <th scope="col">控件簇</th>
-                <th scope="col">造型特征</th>
+                <th scope="col">特征</th>
                 <th scope="col">状态</th>
-                <th scope="col">覆盖率</th>
+                <th scope="col">覆盖</th>
               </tr>
             </template>
             <tr v-for="row in matrixRows" :key="row.module">
@@ -420,59 +463,34 @@ const directoryTiers = computed(() =>
 
         <UiPanel
           style="grid-column: 1 / -1"
-          title="同心圆角与防误触微交互"
-          description="统一图标档位、自动内圆角推导（--ui-inner-radius）、多语言长文案自适应折行与长按防误触。"
+          title="多语言折行与长按防误触"
         >
-          <div class="two-fields" style="align-items: start; gap: 22px">
-            <div class="ui-media-list">
-              <div class="ui-media-row">
-                <span class="ui-color-icon" data-size="lg" aria-hidden="true">
-                  <ArrowRight />
-                </span>
-                <div class="ui-media-copy">
-                  <strong>共享几何与同心圆角</strong>
-                  <small>内圆角由外圆角减去内边距自动推导，行内图标对齐首行文字视觉中线。</small>
-                </div>
-              </div>
-              <div class="ui-media-row">
-                <span class="ui-color-icon" data-size="lg" aria-hidden="true">
-                  <MoreHorizontal />
-                </span>
-                <div class="ui-media-copy">
-                  <strong>多语言扩展与长按确认</strong>
-                  <small>长译文按钮自适应换行零截断；高危操作支持按住 1200ms 才触发提交。</small>
-                </div>
-              </div>
+          <div class="ui-actions" style="justify-content: space-between; flex-wrap: wrap">
+            <div class="ui-actions">
+              <UiButton
+                variant="secondary"
+                size="sm"
+                @click="deLang = !deLang"
+              >
+                {{ deLang ? "切换中文标签" : "切换德语长译文" }}
+              </UiButton>
+              <UiButton
+                variant="primary"
+                @click="holdResult = deLang ? 'Herunterladen und lokale Einstellungen synchronisieren' : '已同步当前设计变量'"
+              >
+                {{ deLang ? "Herunterladen und lokale Einstellungen synchronisieren" : "邀请成员协同" }}
+              </UiButton>
+              <UiButton
+                variant="danger"
+                :hold-duration="1200"
+                @hold-confirm="holdResult = '已完成长按确认重置。'"
+              >
+                按住 1.2 秒清空草稿
+              </UiButton>
             </div>
-            <div class="form-stack">
-              <div class="ui-actions">
-                <UiButton
-                  variant="secondary"
-                  size="sm"
-                  @click="deLang = !deLang"
-                >
-                  {{ deLang ? "切换中文标签" : "切换德语长译文" }}
-                </UiButton>
-                <UiButton
-                  variant="danger"
-                  :hold-duration="1200"
-                  @hold-confirm="holdResult = '已完成长按确认重置。'"
-                >
-                  按住 1.2 秒清空草稿
-                </UiButton>
-              </div>
-              <div class="ui-actions">
-                <UiButton
-                  variant="primary"
-                  @click="holdResult = deLang ? 'Herunterladen und lokale Einstellungen synchronisieren' : '已同步当前设计变量'"
-                >
-                  {{ deLang ? "Herunterladen und lokale Einstellungen synchronisieren" : "邀请成员协同" }}
-                </UiButton>
-              </div>
-              <p v-if="holdResult" class="demo-result" role="status">
-                {{ holdResult }}
-              </p>
-            </div>
+            <p v-if="holdResult" class="demo-result" role="status">
+              {{ holdResult }}
+            </p>
           </div>
         </UiPanel>
 
@@ -480,23 +498,20 @@ const directoryTiers = computed(() =>
       </div>
     </section>
 
-    <!-- 4. Clean 3-Tier Workshop Channel Directory -->
-    <section class="overview-directory-section" aria-label="三层频道架构索引">
-      <div class="overview-section-head">
-        <div>
-          <h2>三层频道架构 · 按场景渐进深入</h2>
-          <p>侧栏精简为 9 个高辨识度主入口；专项 AI 与光学着色器实验室按需展开，不干扰日常核心研发。</p>
-        </div>
-      </div>
-      <div class="overview-tier-columns">
+    <details class="overview-disclosure">
+      <summary class="overview-disclosure-summary">
+        <span>频道全索引 (9)</span>
+        <small>按需展开全部工作台与实验室入口</small>
+      </summary>
+      <div class="overview-tier-columns" style="margin-top: 12px">
         <div
           v-for="tier in directoryTiers"
           :key="tier.id"
           class="overview-tier-card"
         >
           <div class="overview-tier-head">
-            <h3>{{ tier.label }}</h3>
-            <span>{{ tier.items.length }} 组入口</span>
+            <strong>{{ tier.label }}</strong>
+            <span>{{ tier.items.length }} 组</span>
           </div>
           <div class="overview-tier-links">
             <a
@@ -518,6 +533,6 @@ const directoryTiers = computed(() =>
           </div>
         </div>
       </div>
-    </section>
+    </details>
   </div>
 </template>

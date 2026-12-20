@@ -2,6 +2,10 @@
   container: settings-demo / inline-size;
   background: var(--ui-canvas);
   color: var(--ui-text);
+  border: 1px solid color-mix(in srgb, var(--ui-border) 84%, transparent);
+  border-radius: min(var(--ui-panel-radius, 12px), 12px);
+  overflow: hidden;
+  box-shadow: 0 1px 3px color-mix(in srgb, var(--ui-text) 5%, transparent);
 }
 .case-settings-top {
   display: flex;

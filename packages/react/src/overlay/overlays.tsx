@@ -194,7 +194,7 @@ export interface UiDialogProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   title: string;
-  description: string;
+  description?: string;
   preventClose?: boolean;
   onCloseRequest?: () => void;
   placement?: "center" | "right" | "bottom";
@@ -308,7 +308,7 @@ export function UiDialog({
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}
-        aria-describedby={descriptionId}
+        aria-describedby={description ? descriptionId : undefined}
         tabIndex={-1}
         data-placement={placement}
         data-state="open"
@@ -319,9 +319,11 @@ export function UiDialog({
             <h2 id={titleId} className="ui-dialog-title">
               {title}
             </h2>
-            <p id={descriptionId} className="ui-dialog-description">
-              {description}
-            </p>
+            {description ? (
+              <p id={descriptionId} className="ui-dialog-description">
+                {description}
+              </p>
+            ) : null}
           </div>
           <UiButton
             type="button"

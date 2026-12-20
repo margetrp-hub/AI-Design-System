@@ -33,6 +33,18 @@ import {
   createAnalyticSpring,
   attachLiquidPress,
   computeLiquidBevelProfile,
+  TACTILE_SOUND_PROFILES,
+  createTactileSoundController,
+  observeFluidHeight,
+  HAPTIC_PATTERNS,
+  triggerHaptic,
+  computeMorphTextTokens,
+  STUDIO_3D_LIGHTING_PRESETS,
+  BLENDER_EXPORT_PROFILES,
+  STUDIO_3D_QA_GATES,
+  detectWebGpuSupport,
+  resolveStudio3DSceneConfig,
+  validateStudio3DMetrics,
   buildLiquidLensDataUrl,
   buildLiquidLensMaps,
 } from "../packages/effects/index.js";
@@ -464,6 +476,14 @@ test("craft batch-2 math helpers validate Bayer matrices, progressive blur, slot
   const slotNeg = splitSlotCharacters(-42.5, 2, "", "%");
   assert.equal(slotNeg.formatted, "-42.50%");
 
+  const slotUsd = splitSlotCharacters(1284.5, 0, "", "", { style: "currency", currency: "USD" }, "en-US");
+  assert.equal(slotUsd.formatted, "$1,284.50");
+  assert.equal(slotUsd.tokens.filter((t) => t.kind === "digit").length, 6);
+
+  const slotCompact = splitSlotCharacters(4820000, 0, "", "", { notation: "compact", maximumFractionDigits: 2 }, "en-US");
+  assert.equal(slotCompact.formatted, "4.82M");
+  assert.equal(slotCompact.tokens.some((t) => t.kind === "suffix" && t.char === "M"), true);
+
   assert.equal(valueToDialAngle(0, 0, 100), -135);
   assert.equal(valueToDialAngle(50, 0, 100), 0);
   assert.equal(valueToDialAngle(100, 0, 100), 135);
@@ -758,4 +778,149 @@ test("analytic spring three damping regimes, convex lens refraction LRU cache, a
   } finally {
     env.restore();
   }
+});
+
+test("2026 high-craft runtime: tactile micro-sound controller and Family-style fluid height observer degrade safely", () => {
+  assert.deepEqual(Object.keys(TACTILE_SOUND_PROFILES).sort(), [
+    "snap",
+    "success",
+    "tap",
+    "toggle-off",
+    "toggle-on",
+    "undo",
+  ]);
+  const sound = createTactileSoundController({ enabled: false, volume: 0.6 });
+  assert.equal(sound.isEnabled(), false);
+  assert.equal(sound.play("tap"), false);
+  sound.setEnabled(true);
+  sound.setVolume(0.4);
+  assert.equal(sound.getVolume(), 0.4);
+  // In Node without AudioContext, play degrades gracefully to false without throwing
+  assert.equal(sound.play("success"), false);
+  sound.destroy();
+  assert.equal(sound.isEnabled(), false);
+
+  const styleMap = new Map();
+  const container = {
+    style: {
+      set transition(v) { styleMap.set("transition", v); },
+      set height(v) { styleMap.set("height", v); },
+      set overflow(v) { styleMap.set("overflow", v); },
+      removeProperty(k) { styleMap.delete(k); },
+    },
+  };
+  const inner = { getBoundingClientRect: () => ({ height: 214.4 }), offsetHeight: 214 };
+  const stop = observeFluidHeight(container, inner, { durationMs: 180 });
+  assert.equal(styleMap.get("height"), "214.4px");
+  stop();
+  assert.equal(styleMap.has("height"), false);
+  assert.equal(styleMap.has("transition"), false);
+});
+
+test("Wave-2 high-craft: Torph LCS morph text, Web Haptics, and Three.js/Blender 3D studio presets", () => {
+  // 1. Torph-style LCS morph tokens preserve unchanged words and mark new words as enter
+  const tokens = computeMorphTextTokens("Deploy to staging cluster", "Deploy to production cluster");
+  const stayTexts = tokens.filter((t) => t.state === "stay").map((t) => t.text).join("");
+  const enterTexts = tokens.filter((t) => t.state === "enter").map((t) => t.text);
+  assert.match(stayTexts, /Deploy to/);
+  assert.match(stayTexts, /cluster/);
+  assert.deepEqual(enterTexts, ["production"]);
+
+  const cjkTokens = computeMorphTextTokens("静奢纯白工作台", "静奢黑金工作台");
+  assert.deepEqual(
+    cjkTokens.filter((t) => t.state === "enter").map((t) => t.text),
+    ["黑", "金"],
+  );
+
+  // 2. Web Haptics degrades cleanly in Node (no navigator.vibrate) and preserves pattern presets
+  assert.deepEqual(Object.keys(HAPTIC_PATTERNS).sort(), [
+    "error",
+    "heavy",
+    "light",
+    "medium",
+    "selection",
+    "success",
+    "warning",
+  ]);
+  assert.equal(triggerHaptic("success"), false);
+
+  // 3. Three.js / WebGPU / TresJS / Blender Studio Bridge presets & adaptive DPR config
+  assert.deepEqual(Object.keys(STUDIO_3D_LIGHTING_PRESETS).sort(), [
+    "editorial-paper",
+    "liquid-refraction",
+    "obsidian-rim",
+    "quiet-studio",
+  ]);
+  assert.deepEqual(Object.keys(BLENDER_EXPORT_PROFILES).sort(), [
+    "gaussian-splat",
+    "hero-product",
+    "interactive-scene",
+  ]);
+  assert.equal(STUDIO_3D_LIGHTING_PRESETS["liquid-refraction"].material.ior, 1.45);
+  assert.equal(BLENDER_EXPORT_PROFILES["hero-product"].geometryCompression, "meshopt");
+  assert.equal(BLENDER_EXPORT_PROFILES["gaussian-splat"].renderer, "sparkjs");
+
+  const caps = detectWebGpuSupport({ gpu: {} }, undefined);
+  assert.equal(caps.webgpu, true);
+  assert.equal(caps.preferredRenderer, "webgpu");
+
+  const lowPowerCfg = resolveStudio3DSceneConfig("quiet-studio", {
+    mode: "dark",
+    reducedMotion: true,
+    deviceMemory: 2,
+    hardwareConcurrency: 2,
+    capabilities: { webgpu: false, webgl2: true, preferredRenderer: "webgl2" },
+  });
+  assert.equal(lowPowerCfg.background, "#0E1117");
+  assert.equal(lowPowerCfg.lowPower, true);
+  assert.deepEqual(lowPowerCfg.renderer.dpr, [1, 1.25]);
+  assert.equal(lowPowerCfg.renderer.frameloop, "demand");
+  assert.equal(lowPowerCfg.renderer.preferred, "webgl2");
+
+  // 4. AI 3D closed-loop QA gates & budget validator
+  assert.equal(STUDIO_3D_QA_GATES.workflowSteps.length, 4);
+  assert.equal(STUDIO_3D_QA_GATES.viewports.length, 3);
+  const ok3d = validateStudio3DMetrics(
+    {
+      payloadKb: 1450,
+      triangles: 52000,
+      maxTexturePx: 2048,
+      drawCalls: 48,
+      activeWebGlContexts: 1,
+      fps: 60,
+      hasPartsSpec: true,
+      renderVerified: true,
+    },
+    "hero-product",
+  );
+  assert.equal(ok3d.ok, true);
+  assert.equal(ok3d.violations.length, 0);
+
+  const bad3d = validateStudio3DMetrics(
+    {
+      payloadKb: 2400,
+      triangles: 110000,
+      drawCalls: 180,
+      fps: 38,
+      hasPartsSpec: false,
+      renderVerified: false,
+    },
+    "hero-product",
+  );
+  assert.equal(bad3d.ok, false);
+  const badMetrics = new Set(bad3d.violations.map((v) => v.metric));
+  assert.ok(badMetrics.has("payloadKb"));
+  assert.ok(badMetrics.has("triangles"));
+  assert.ok(badMetrics.has("drawCalls"));
+  assert.ok(badMetrics.has("fps"));
+  assert.ok(badMetrics.has("hasPartsSpec"));
+  assert.ok(badMetrics.has("renderVerified"));
+
+  const badSplat = validateStudio3DMetrics({ splatsMobile: 320000 }, "gaussian-splat");
+  assert.equal(badSplat.ok, false);
+  assert.equal(badSplat.violations[0].metric, "splatsMobile");
+
+  const unknownProfile = validateStudio3DMetrics({ payloadKb: 100 }, "unknown-profile");
+  assert.equal(unknownProfile.ok, false);
+  assert.equal(unknownProfile.violations[0].metric, "profile");
 });

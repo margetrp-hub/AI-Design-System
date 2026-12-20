@@ -24,19 +24,16 @@ const morphPhase = ref<MorphButtonPhase>("deploy");
 <template>
   <section class="optical-examples" aria-label="WebGL2 光学与零 GC 画布组件">
     <div class="catalog-subbar">
-      <div class="catalog-subbar-meta">
-        <h2 class="catalog-subbar-title">光学折射与零分配精密交互</h2>
-        <span class="catalog-subbar-desc">单次 HiDPI 纹理上传 · 片元实时计算胶囊 SDF / 球面凸透镜色散与菲涅尔亮边</span>
-      </div>
+      <h2 class="catalog-subbar-title">WebGL2 光学透镜</h2>
       <div class="optical-controls">
-        <UiSwitch v-model="paused" label="暂停光学循环" />
-        <UiBadge tone="info">{{ paused ? "已暂停" : "60fps 运行" }}</UiBadge>
+        <UiSwitch v-model="paused" label="暂停循环" />
+        <UiBadge tone="info">{{ paused ? "已暂停" : "60fps" }}</UiBadge>
       </div>
     </div>
 
     <div class="demo-grid">
       <DemoCard
-        title="1 · 液态玻璃悬浮 Dock"
+        title="1 · 液态玻璃 Dock"
         names="UiLiquidGlassDock"
         code='<UiLiquidGlassDock :paused="paused" @select="(_, item) => selected = item.label" />'
       >
@@ -45,14 +42,12 @@ const morphPhase = ref<MorphButtonPhase>("deploy");
             :paused="paused"
             @select="(_idx, item) => (dockLabel = item.label)"
           />
-          <p class="muted small">
-            禁用平面 blur；五次缓动滑行叠加最高 22% 速度拉伸、RGB 色散与双菲涅尔亮边。当前项：<code>{{ dockLabel }}</code>
-          </p>
+          <code class="small muted">{{ dockLabel }}</code>
         </div>
       </DemoCard>
 
       <DemoCard
-        title="2 · 光学扫光命令栏"
+        title="2 · 扫光命令栏"
         names="UiOpticalCommandBar"
         code='<UiOpticalCommandBar :paused="paused" @command="(_, item) => cmd = item.cmd" />'
       >
@@ -61,14 +56,12 @@ const morphPhase = ref<MorphButtonPhase>("deploy");
             :paused="paused"
             @command="(_idx, item) => (activeCmd = item.cmd)"
           />
-          <p class="muted small">
-            微点阵深黑画布，按圆角矩形精确弧长高速巡航天蓝至纯白渐变星芒与三拍节奏切换。当前指令：<code>{{ activeCmd }}</code>
-          </p>
+          <code class="small muted">{{ activeCmd }}</code>
         </div>
       </DemoCard>
 
       <DemoCard
-        title="3 · 精密磁吸游标尺"
+        title="3 · 磁吸游标尺"
         names="UiMagneticVernier"
         code='<UiMagneticVernier :paused="paused" @change="(mm) => focal = mm" />'
       >
@@ -77,9 +70,7 @@ const morphPhase = ref<MorphButtonPhase>("deploy");
             :paused="paused"
             @change="(mm) => (focalMm = mm)"
           />
-          <p class="muted small">
-            49 根发丝刻度按高斯距离平滑拉长、增亮与磁力外推；支持水平拖拽与松手指数阻尼。当前读数：<code>{{ focalMm.toFixed(1) }} mm</code>
-          </p>
+          <code class="small muted">{{ focalMm.toFixed(1) }} mm</code>
         </div>
       </DemoCard>
 
@@ -88,16 +79,11 @@ const morphPhase = ref<MorphButtonPhase>("deploy");
         names="UiOrbitalMagnifier"
         code='<UiOrbitalMagnifier title="Optics" :paused="paused" />'
       >
-        <div class="form-stack">
-          <UiOrbitalMagnifier title="Optics" :paused="paused" />
-          <p class="muted small">
-            解析球面高度场实现中心凸透镜放大、RGB 1.12/1.00/0.88 边缘色散与动态投影；悬停可接管 8 字利萨如轨迹。
-          </p>
-        </div>
+        <UiOrbitalMagnifier title="Optics" :paused="paused" />
       </DemoCard>
 
       <DemoCard
-        title="5 · 液态玻璃变形胶囊按钮"
+        title="5 · 液态变形胶囊"
         names="UiLiquidMorphButton"
         code='<UiLiquidMorphButton :phase="phase" :paused="paused" @phase-change="phase = $event" />'
       >
@@ -127,23 +113,15 @@ const morphPhase = ref<MorphButtonPhase>("deploy");
               >Complete</UiButton
             >
           </div>
-          <p class="muted small">
-            点击胶囊或上方按钮以弹性过冲切换 Deploy → Syncing 液态波浪 → Complete 勾选光环。当前状态：<code>{{ morphPhase }}</code>
-          </p>
         </div>
       </DemoCard>
 
       <DemoCard
-        title="6 · 3D 陀螺光学谐振仪"
+        title="6 · 3D 陀螺谐振仪"
         names="UiGyroResonator"
         code='<UiGyroResonator :paused="paused" />'
       >
-        <div class="form-stack">
-          <UiGyroResonator :paused="paused" />
-          <p class="muted small">
-            预分配 Float32Array 零 GC 渲染三层轨道环、赤道刻度与 Z 轴景深彗尾光脉冲；指针悬停实时倾转 3D 视角并复位。
-          </p>
-        </div>
+        <UiGyroResonator :paused="paused" />
       </DemoCard>
     </div>
   </section>

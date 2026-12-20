@@ -8,6 +8,7 @@ import {
   provide,
   ref,
   watch,
+  watchEffect,
 } from "vue";
 import {
   createScrollRestoration,
@@ -26,6 +27,7 @@ import {
   UiTooltip,
   UiDrawer,
   UiTabs,
+  UiCopyButton,
   UiAppearancePicker,
   UiToastProvider,
   DEFAULT_BUNDLES,
@@ -75,6 +77,16 @@ import {
   ArrowUp,
   Search,
 } from "@lucide/vue";
+import {
+  bindWorkshopToast,
+  buildComponentAiMarkdown,
+  getFrameworkInstallCommand,
+  getLlmsTxtHref,
+  pushWorkshopUndo,
+  setWorkshopFramework,
+  undoLastWorkshopAction,
+  workshopFramework,
+} from "./workshop-context";
 
 const ComponentExamples = defineAsyncComponent(
   () => import("./ComponentExamples.vue"),
@@ -140,8 +152,13 @@ const navigationOpen = ref(false);
 const apiDrawerOpen = ref(false);
 const themesTab = ref<"semantic" | "palettes" | "all">("semantic");
 const showBackToTop = ref(false);
+const isScrolledCompact = ref(false);
 const readProgress = ref(0);
 const avoidInspectorOverlap = ref(false);
+
+watchEffect(() => {
+  bindWorkshopToast(globalToast.value ?? null);
+});
 
 function focusMain() {
   document.getElementById("main-content")?.focus();
@@ -194,6 +211,7 @@ function runSmoothThemeCommit(mutate: () => void) {
     });
   });
 }
+
 const DESIGN_TO_PRESET: Record<DesignStyle, ThemePresetName> = {
   base: "clarity",
   ios: "liquid",
@@ -208,6 +226,40 @@ const DESIGN_TO_PRESET: Record<DesignStyle, ThemePresetName> = {
   bento: "bento",
   obsidian: "obsidian",
 };
+
+interface AppearanceSnapshot {
+  skin: Skin;
+  palette: Palette;
+  mode: Mode;
+  density: Density;
+  fontSize: number;
+  activePackId: string;
+  appearance: Partial<Theme>;
+}
+
+function captureAppearanceSnapshot(): AppearanceSnapshot {
+  return {
+    skin: skin.value,
+    palette: palette.value,
+    mode: mode.value,
+    density: density.value,
+    fontSize: fontSize.value,
+    activePackId: activePackId.value,
+    appearance: { ...appearance.value },
+  };
+}
+
+function restoreAppearanceSnapshot(snap: AppearanceSnapshot) {
+  runSmoothThemeCommit(() => {
+    skin.value = snap.skin;
+    palette.value = snap.palette;
+    mode.value = snap.mode;
+    density.value = snap.density;
+    fontSize.value = snap.fontSize;
+    activePackId.value = snap.activePackId;
+    appearance.value = { ...snap.appearance };
+  });
+}
 
 function commitVisualPreset(value: DesignStyle) {
   const presetName = DESIGN_TO_PRESET[value];
@@ -238,9 +290,10 @@ const visualLanguage = computed({
   },
 });
 
-function applyThemePack(packId: ThemePackName) {
+function applyThemePack(packId: ThemePackName, announce = true) {
   const pack = THEME_PACKS[packId];
   if (!pack) return;
+  const prev = captureAppearanceSnapshot();
   runSmoothThemeCommit(() => {
     activePackId.value = pack.id;
     palette.value = pack.palette as Palette;
@@ -257,15 +310,29 @@ function applyThemePack(packId: ThemePackName) {
       motion: pack.motion as MotionPreset,
     };
   });
+  if (announce) {
+    pushWorkshopUndo({
+      title: `已应用 · ${pack.label}`,
+      tone: "neutral",
+      rollback: () => restoreAppearanceSnapshot(prev),
+    });
+  }
 }
 
 provide("activeVisualLanguage", visualLanguage);
 provide("activeThemePack", activePackId);
 provide("activeThemeMode", mode);
+provide("workshopFramework", workshopFramework);
+provide("setWorkshopFramework", setWorkshopFramework);
 provide("applyVisualLanguage", (design: DesignStyle) => {
+  const prev = captureAppearanceSnapshot();
   visualLanguage.value = design;
+  pushWorkshopUndo({
+    title: `已切风格 · ${design}`,
+    rollback: () => restoreAppearanceSnapshot(prev),
+  });
 });
-provide("applyThemePack", applyThemePack);
+provide("applyThemePack", (packId: ThemePackName) => applyThemePack(packId, true));
 provide("openCommandPalette", () => {
   commandOpen.value = true;
 });
@@ -348,6 +415,7 @@ function applyAppearancePatch(next: Partial<Theme> & { fontSize?: number; packId
 }
 
 function handlePickerBundle(bundle: AppearanceBundleOption) {
+  const prev = captureAppearanceSnapshot();
   applyAppearancePatch({
     packId: bundle.packId ?? bundle.id,
     design: bundle.design as DesignStyle,
@@ -361,6 +429,10 @@ function handlePickerBundle(bundle: AppearanceBundleOption) {
     headingFont: bundle.headingFont as FontFamily | undefined,
     buttonFeel: (bundle.buttonFeel ?? "standard") as ButtonFeel,
     motion: (bundle.motion ?? "standard") as MotionPreset,
+  });
+  pushWorkshopUndo({
+    title: `已应用 · ${bundle.label}`,
+    rollback: () => restoreAppearanceSnapshot(prev),
   });
 }
 
@@ -382,40 +454,6 @@ function handlePickerMode(next: Mode) {
   });
 }
 
-interface AppearanceSnapshot {
-  skin: Skin;
-  palette: Palette;
-  mode: Mode;
-  density: Density;
-  fontSize: number;
-  activePackId: string;
-  appearance: Partial<Theme>;
-}
-
-function captureAppearanceSnapshot(): AppearanceSnapshot {
-  return {
-    skin: skin.value,
-    palette: palette.value,
-    mode: mode.value,
-    density: density.value,
-    fontSize: fontSize.value,
-    activePackId: activePackId.value,
-    appearance: { ...appearance.value },
-  };
-}
-
-function restoreAppearanceSnapshot(snap: AppearanceSnapshot) {
-  runSmoothThemeCommit(() => {
-    skin.value = snap.skin;
-    palette.value = snap.palette;
-    mode.value = snap.mode;
-    density.value = snap.density;
-    fontSize.value = snap.fontSize;
-    activePackId.value = snap.activePackId;
-    appearance.value = { ...snap.appearance };
-  });
-}
-
 function resetWorkshopAppearance() {
   const prev = captureAppearanceSnapshot();
   runSmoothThemeCommit(() => {
@@ -432,17 +470,15 @@ function resetWorkshopAppearance() {
       glassVariant: "regular",
     };
   });
-  globalToast.value?.notify({
+  pushWorkshopUndo({
     title: "已恢复默认外观",
     tone: "neutral",
-    action: {
-      label: "撤销",
-      onClick: () => restoreAppearanceSnapshot(prev),
-    },
+    rollback: () => restoreAppearanceSnapshot(prev),
   });
 }
 
 function toggleModeQuick(announce = false) {
+  const prev = captureAppearanceSnapshot();
   runSmoothThemeCommit(() => {
     mode.value = mode.value === "light" ? "dark" : "light";
     if (activePackId.value === "frost-gold" && mode.value === "light") {
@@ -450,40 +486,69 @@ function toggleModeQuick(announce = false) {
     }
   });
   if (announce) {
-    globalToast.value?.notify({
-      title: mode.value === "dark" ? "已切换为深色模式" : "已切换为浅色模式",
+    pushWorkshopUndo({
+      title: mode.value === "dark" ? "已切换深色" : "已切换浅色",
       tone: "neutral",
-      duration: 2200,
+      rollback: () => restoreAppearanceSnapshot(prev),
     });
   }
 }
 
+function toggleDensityQuick() {
+  const prev = captureAppearanceSnapshot();
+  density.value = density.value === "compact" ? "comfortable" : "compact";
+  pushWorkshopUndo({
+    title: density.value === "compact" ? "已切至紧凑密度" : "已切至舒适密度",
+    tone: "neutral",
+    rollback: () => restoreAppearanceSnapshot(prev),
+  });
+}
+
+async function copyTextSafe(value: string) {
+  if (navigator.clipboard?.writeText) {
+    await navigator.clipboard.writeText(value);
+    return;
+  }
+  const ta = document.createElement("textarea");
+  ta.value = value;
+  ta.setAttribute("readonly", "");
+  ta.style.position = "fixed";
+  ta.style.opacity = "0";
+  document.body.appendChild(ta);
+  ta.select();
+  document.execCommand("copy");
+  document.body.removeChild(ta);
+}
+
 async function copyCurrentPageLink() {
-  const url = location.href;
   try {
-    if (navigator.clipboard?.writeText) {
-      await navigator.clipboard.writeText(url);
-    } else {
-      const ta = document.createElement("textarea");
-      ta.value = url;
-      ta.setAttribute("readonly", "");
-      ta.style.position = "fixed";
-      ta.style.opacity = "0";
-      document.body.appendChild(ta);
-      ta.select();
-      document.execCommand("copy");
-      document.body.removeChild(ta);
-    }
+    await copyTextSafe(location.href);
     globalToast.value?.notify({
-      title: "已复制当前页面链接",
+      title: "已复制链接",
       description: currentGroup.value?.label,
       tone: "success",
-      duration: 2400,
+      duration: 2200,
     });
   } catch {
     globalToast.value?.notify({
-      title: "复制链接失败",
-      description: "请手动复制浏览器地址栏链接。",
+      title: "复制失败",
+      tone: "warning",
+    });
+  }
+}
+
+async function copyInstallCommandQuick() {
+  const cmd = getFrameworkInstallCommand(workshopFramework.value);
+  try {
+    await copyTextSafe(cmd);
+    globalToast.value?.notify({
+      title: `已复制 ${workshopFramework.value === "vue" ? "Vue 3" : "React"} 安装命令`,
+      tone: "success",
+      duration: 2200,
+    });
+  } catch {
+    globalToast.value?.notify({
+      title: "复制失败",
       tone: "warning",
     });
   }
@@ -596,6 +661,18 @@ function navigateView(next?: string) {
   void switchViewFast(next, true);
 }
 
+function isEditableTarget(target: EventTarget | null): boolean {
+  const el = target as HTMLElement | null;
+  if (!el) return false;
+  const tag = el.tagName;
+  return (
+    tag === "INPUT" ||
+    tag === "TEXTAREA" ||
+    tag === "SELECT" ||
+    el.isContentEditable
+  );
+}
+
 function handleGlobalShortcuts(event: KeyboardEvent) {
   if (event.isComposing) return;
   const key = event.key.toLowerCase();
@@ -604,19 +681,47 @@ function handleGlobalShortcuts(event: KeyboardEvent) {
     commandOpen.value = !commandOpen.value;
     return;
   }
+  if (
+    (event.metaKey || event.ctrlKey) &&
+    !event.shiftKey &&
+    !event.altKey &&
+    key === "z"
+  ) {
+    if (event.defaultPrevented || isEditableTarget(event.target)) return;
+    if (undoLastWorkshopAction()) {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+    }
+    return;
+  }
   if (event.altKey && !event.ctrlKey && !event.metaKey && key === "d") {
-    const t = event.target as HTMLElement | null;
-    const tag = t?.tagName;
-    if (
-      tag === "INPUT" ||
-      tag === "TEXTAREA" ||
-      tag === "SELECT" ||
-      t?.isContentEditable
-    ) {
+    if (isEditableTarget(event.target)) return;
+    event.preventDefault();
+    toggleModeQuick(true);
+    return;
+  }
+  if (
+    event.key === "/" &&
+    !event.ctrlKey &&
+    !event.metaKey &&
+    !event.altKey &&
+    !isEditableTarget(event.target) &&
+    !commandOpen.value
+  ) {
+    const openDialog = document.querySelector('[role="dialog"], [role="alertdialog"]');
+    if (openDialog) return;
+    const inlineInput = document.querySelector<HTMLInputElement>(
+      "[data-catalog-search-input], [data-case-search-input], .catalog-search-input-wrap input",
+    );
+    if (inlineInput && inlineInput.offsetParent !== null) {
+      event.preventDefault();
+      inlineInput.scrollIntoView({ block: "nearest" });
+      inlineInput.focus();
+      inlineInput.select();
       return;
     }
     event.preventDefault();
-    toggleModeQuick(true);
+    commandOpen.value = true;
   }
 }
 
@@ -648,13 +753,10 @@ function applyAppearance(next: Theme) {
     } = next;
     appearance.value = visual;
   });
-  globalToast.value?.notify({
-    title: "已将搭配应用到全部组件",
+  pushWorkshopUndo({
+    title: "已应用搭配到全站",
     tone: "success",
-    action: {
-      label: "撤销",
-      onClick: () => restoreAppearanceSnapshot(prev),
-    },
+    rollback: () => restoreAppearanceSnapshot(prev),
   });
 }
 
@@ -712,6 +814,45 @@ const currentHub = computed(() => {
   return null;
 });
 
+const hubPillsRef = ref<HTMLElement | null>(null);
+const hubIndicator = ref({ x: 0, w: 0, ready: false });
+let hubResizeObserver: ResizeObserver | null = null;
+
+function syncHubIndicator() {
+  const container = hubPillsRef.value;
+  if (!container) {
+    hubIndicator.value = { x: 0, w: 0, ready: false };
+    return;
+  }
+  const activeEl = container.querySelector<HTMLElement>(
+    '.catalog-hub-pill[data-active="true"]',
+  );
+  if (!activeEl || activeEl.offsetWidth <= 0) {
+    hubIndicator.value = { x: 0, w: 0, ready: false };
+    return;
+  }
+  hubIndicator.value = {
+    x: activeEl.offsetLeft,
+    w: activeEl.offsetWidth,
+    ready: true,
+  };
+}
+
+watch(
+  () => [view.value, currentHub.value?.id, fontSize.value, density.value],
+  () => {
+    void nextTick(() => {
+      syncHubIndicator();
+      if (typeof ResizeObserver !== "undefined" && hubPillsRef.value) {
+        hubResizeObserver?.disconnect();
+        hubResizeObserver = new ResizeObserver(() => syncHubIndicator());
+        hubResizeObserver.observe(hubPillsRef.value);
+      }
+    });
+  },
+  { immediate: true },
+);
+
 const breadcrumbItems = computed(() => {
   if (currentHub.value && currentHub.value.views.length > 1) {
     return [
@@ -741,9 +882,31 @@ watch(
 const currentComponents = computed(() =>
   components.filter((c) => c.group === view.value),
 );
-const themeCode = computed(
-  () =>
-    `const theme = ${JSON.stringify({ ...appearance.value, skin: skin.value, palette: palette.value, mode: mode.value, density: density.value, scale: fontScale.value }, null, 2)}\n\n<UiTheme v-bind="theme">\n  <UiButton variant="primary">保存设置</UiButton>\n</UiTheme>`,
+
+const llmsHref = getLlmsTxtHref();
+
+const apiImportSnippet = computed(() => {
+  const names = currentComponents.value.slice(0, 5).map((c) => c.name).join(", ");
+  const pkg =
+    workshopFramework.value === "vue"
+      ? "@ai-design-system/ui"
+      : "@ai-design-system/react";
+  return `import { ${names} } from '${pkg}'`;
+});
+
+const apiDrawerAiMarkdown = computed(() => {
+  const names = currentComponents.value.map((c) => c.name).join(" ");
+  return buildComponentAiMarkdown({
+    title: currentGroup.value.label,
+    names,
+    framework: workshopFramework.value,
+  });
+});
+
+const themeCode = computed(() =>
+  workshopFramework.value === "vue"
+    ? `const theme = ${JSON.stringify({ ...appearance.value, skin: skin.value, palette: palette.value, mode: mode.value, density: density.value, scale: fontScale.value }, null, 2)}\n\n<UiTheme v-bind="theme">\n  <UiButton variant="primary">保存设置</UiButton>\n</UiTheme>`
+    : `const theme = ${JSON.stringify({ ...appearance.value, skin: skin.value, palette: palette.value, mode: mode.value, density: density.value, scale: fontScale.value }, null, 2)}\n\n<UiTheme theme={theme}>\n  <UiButton variant="primary">保存设置</UiButton>\n</UiTheme>`,
 );
 
 let stopAutoHideScrollbars: (() => void) | undefined;
@@ -774,6 +937,7 @@ function handleBackToTopScroll() {
   if (scrollRaf) return;
   scrollRaf = window.requestAnimationFrame(() => {
     scrollRaf = 0;
+    isScrolledCompact.value = window.scrollY > 120;
     showBackToTop.value = window.scrollY > 560;
     const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
     readProgress.value =
@@ -803,6 +967,9 @@ onMounted(() => {
     if (["light", "dark"].includes(p.mode)) mode.value = p.mode;
     if (["comfortable", "compact"].includes(p.density))
       density.value = p.density;
+    if (p.framework === "react" || p.framework === "vue") {
+      setWorkshopFramework(p.framework, { silent: true });
+    }
     if (typeof p.activePackId === "string") activePackId.value = p.activePackId;
     if (Number.isFinite(p.fontSize)) {
       fontSize.value = Math.max(13, Math.min(19, Math.round(p.fontSize)));
@@ -827,6 +994,7 @@ onMounted(() => {
 
 onUnmounted(() => {
   stopAutoHideScrollbars?.();
+  hubResizeObserver?.disconnect();
   window.removeEventListener("scroll", handleBackToTopScroll);
   window.removeEventListener("resize", handleBackToTopScroll);
   if (scrollRaf) {
@@ -845,7 +1013,7 @@ watch(
 );
 
 watch(
-  [skin, palette, mode, density, fontSize, activePackId, appearance],
+  [skin, palette, mode, density, fontSize, activePackId, appearance, workshopFramework],
   () => {
     try {
       localStorage.setItem(
@@ -858,6 +1026,7 @@ watch(
           scale: scale.value,
           fontSize: fontSize.value,
           activePackId: activePackId.value,
+          framework: workshopFramework.value,
           appearance: appearance.value,
         }),
       );
@@ -924,7 +1093,7 @@ watch(view, (next, prev) => {
           <span class="brand-mark">OC</span>
           <span>
             <strong>OHLao Craft UI</strong>
-            <small>设计资产工坊</small>
+            <small>v{{ release.version }}</small>
           </span>
         </a>
         <button
@@ -942,14 +1111,13 @@ watch(view, (next, prev) => {
           @navigate="navigateView"
         />
         <div class="sidebar-bottom">
-          <span>开源设计工坊<small>v{{ release.version }}</small></span>
-          <Code2 :size="16" />
+          <span><kbd class="topbar-kbd">/</kbd> 搜索 · <kbd class="topbar-kbd">{{ isMac ? "⌘K" : "^K" }}</kbd> 指令</span>
+          <Code2 :size="15" />
         </div>
       </aside>
       <UiDrawer
         v-model:open="navigationOpen"
         title="浏览设计库"
-        description="组件、整页样板与接入指南"
         side="right"
       >
         <CatalogNavigation
@@ -961,9 +1129,48 @@ watch(view, (next, prev) => {
         />
       </UiDrawer>
       <div class="studio-body">
-        <header class="studio-topbar">
-          <UiBreadcrumbs :items="breadcrumbItems" />
+        <header
+          class="studio-topbar"
+          :data-scrolled="isScrolledCompact ? 'true' : undefined"
+        >
+          <div class="topbar-left">
+            <UiBreadcrumbs :items="breadcrumbItems" />
+            <button
+              v-if="isScrolledCompact && currentComponents.length"
+              type="button"
+              class="topbar-context-pill"
+              @click="apiDrawerOpen = true"
+            >
+              接口 {{ currentComponents.length }}
+            </button>
+            <button
+              v-else-if="isScrolledCompact && view === 'overview'"
+              type="button"
+              class="topbar-context-pill"
+              @click="navigateView('compose')"
+            >
+              组合器
+            </button>
+          </div>
           <div class="ui-actions">
+            <div class="topbar-fw-switch" role="group" aria-label="代码框架视角">
+              <button
+                type="button"
+                class="topbar-fw-btn"
+                :aria-pressed="workshopFramework === 'vue'"
+                @click="setWorkshopFramework('vue')"
+              >
+                Vue
+              </button>
+              <button
+                type="button"
+                class="topbar-fw-btn"
+                :aria-pressed="workshopFramework === 'react'"
+                @click="setWorkshopFramework('react')"
+              >
+                React
+              </button>
+            </div>
             <button
               type="button"
               class="topbar-cmd-trigger"
@@ -973,10 +1180,9 @@ watch(view, (next, prev) => {
               @click="commandOpen = true"
             >
               <Search :size="13" aria-hidden="true" />
-              <span>快速跳转…</span>
+              <span>指令与检索</span>
               <kbd class="topbar-kbd">{{ isMac ? "⌘K" : "Ctrl K" }}</kbd>
             </button>
-            <span class="topbar-version">v{{ release.version }}</span>
             <UiAppearancePicker
               v-model:open="topbarPickerOpen"
               :mode="mode"
@@ -1004,14 +1210,14 @@ watch(view, (next, prev) => {
                 type="button"
                 class="topbar-mode-btn ui-hit-expand"
                 :aria-label="mode === 'light' ? '切换深色' : '切换浅色'"
-                @click="toggleModeQuick(false)"
+                @click="toggleModeQuick(true)"
               >
                 <Moon v-if="mode === 'light'" :size="15" aria-hidden="true" />
                 <Sun v-else :size="15" aria-hidden="true" />
               </button>
             </UiTooltip>
             <UiButton size="sm" @click="navigateView('install')">
-              接入项目 <ArrowUpRight :size="14" />
+              接入 <ArrowUpRight :size="14" />
             </UiButton>
           </div>
           <span
@@ -1025,10 +1231,10 @@ watch(view, (next, prev) => {
           <div v-if="view !== 'cases'" class="page-heading">
             <div class="page-heading-title">
               <h1>{{ currentGroup.title }}</h1>
-              <p>{{ currentGroup.description }}</p>
+              <span class="page-heading-tag">{{ currentGroup.short }}</span>
             </div>
             <div v-if="view === 'overview'" class="page-heading-actions">
-              <span class="edition-mark">{{ vueCount }} Vue · {{ reactCount }} React</span>
+              <span class="edition-mark">{{ vueCount }}V · {{ reactCount }}R</span>
               <UiButton size="sm" variant="secondary" @click="navigateView('cases')">
                 样板 12
               </UiButton>
@@ -1045,7 +1251,7 @@ watch(view, (next, prev) => {
                 导出接口 ({{ currentComponents.length }})
               </UiButton>
               <UiButton size="sm" variant="ghost" @click="navigateView('overview')">
-                返回总览
+                总览
               </UiButton>
             </div>
           </div>
@@ -1056,7 +1262,16 @@ watch(view, (next, prev) => {
             :aria-label="currentHub.label + '子频道切换'"
           >
             <span class="catalog-hub-label">{{ currentHub.label }}</span>
-            <div class="catalog-hub-pills">
+            <div ref="hubPillsRef" class="catalog-hub-pills">
+              <span
+                v-if="hubIndicator.ready"
+                class="catalog-hub-indicator"
+                aria-hidden="true"
+                :style="{
+                  width: `${hubIndicator.w}px`,
+                  transform: `translate3d(${hubIndicator.x}px, 0, 0)`,
+                }"
+              />
               <a
                 v-for="sub in currentHub.views"
                 :key="sub.id"
@@ -1107,9 +1322,9 @@ watch(view, (next, prev) => {
                     label="配色内容分组"
                     variant="segment"
                     :items="[
-                      { value: 'semantic', label: '外观选择器与语义色' },
-                      { value: 'palettes', label: `全量语义色板 (${nonDefaultPalettes.length})` },
-                      { value: 'all', label: '全部展示' },
+                      { value: 'semantic', label: '换肤与语义色' },
+                      { value: 'palettes', label: `语义色板 (${nonDefaultPalettes.length})` },
+                      { value: 'all', label: '全部' },
                     ]"
                   />
                 </div>
@@ -1119,10 +1334,7 @@ watch(view, (next, prev) => {
                 </template>
                 <template v-if="themesTab === 'palettes' || themesTab === 'all'">
                   <div class="section-heading">
-                    <div>
-                      <h2>标准语义色板 · 跨结构与浮层同步</h2>
-                      <p>全部色板统一源自 @ai-design-system/tokens 标准命名，切换后自动传递至所有控件与弹窗。</p>
-                    </div>
+                    <h2>标准语义色板</h2>
                   </div>
                   <div class="palette-grid">
                     <UiTheme
@@ -1149,7 +1361,7 @@ watch(view, (next, prev) => {
                     </UiTheme>
                   </div>
                   <DemoCard
-                    title="同一套接口，随项目组合"
+                    title="主题透传"
                     names="UiTheme"
                     :code="themeCode"
                   >
@@ -1162,7 +1374,7 @@ watch(view, (next, prev) => {
                           <UiButton>查看浮层主题</UiButton>
                         </template>
                         <div class="form-stack">
-                          <strong>主题跟随到浮层</strong>
+                          <strong>浮层跟随主题</strong>
                           <UiSwitch v-model="enabled" label="活动提醒" />
                         </div>
                       </UiPopover>
@@ -1185,15 +1397,39 @@ watch(view, (next, prev) => {
           <UiDrawer
             v-model:open="apiDrawerOpen"
             :title="`${currentGroup.label} · 导出与接口 (${currentComponents.length})`"
-            description="当前分组演示使用的组件导出与核心接口。"
           >
             <div v-if="currentComponents.length" class="catalog-api-drawer-body">
+              <div class="api-drawer-toolbar">
+                <div class="demo-fw-pills" role="group" aria-label="接口示例框架">
+                  <button
+                    type="button"
+                    class="demo-fw-pill"
+                    :aria-pressed="workshopFramework === 'vue'"
+                    @click="setWorkshopFramework('vue')"
+                  >
+                    Vue 3
+                  </button>
+                  <button
+                    type="button"
+                    class="demo-fw-pill"
+                    :aria-pressed="workshopFramework === 'react'"
+                    @click="setWorkshopFramework('react')"
+                  >
+                    React
+                  </button>
+                </div>
+                <div class="ui-actions">
+                  <UiCopyButton :text="apiDrawerAiMarkdown" label="复制 AI Markdown" />
+                  <UiCopyButton :text="apiImportSnippet" label="复制导入" />
+                </div>
+              </div>
+              <pre class="code-block" style="margin-bottom: 12px"><code>{{ apiImportSnippet }}</code></pre>
               <UiTable caption="组件接口">
                 <template #head>
                   <tr>
                     <th scope="col">导出</th>
                     <th scope="col">主要接口</th>
-                    <th scope="col">可以复用的行为</th>
+                    <th scope="col">职责</th>
                   </tr>
                 </template>
                 <tr v-for="item in currentComponents" :key="item.name">
@@ -1215,11 +1451,14 @@ watch(view, (next, prev) => {
             aria-label="回到顶部"
             @click="scrollToTop"
           >
-            <ArrowUp :size="14" /> 回到顶部
+            <ArrowUp :size="14" /> 顶部
           </UiButton>
           <footer class="studio-footer">
             <span>OHLao Craft UI · v{{ release.version }}</span>
-            <span>一套源码，多维表达</span>
+            <span class="studio-footer-right">
+              <span>/ 搜索 · {{ isMac ? "⌘K" : "Ctrl+K" }} 指令 · {{ isMac ? "⌘Z" : "Ctrl+Z" }} 撤销</span>
+              <a class="demo-llms-link" :href="llmsHref" target="_blank" rel="noopener">llms.txt ↗</a>
+            </span>
           </footer>
         </main>
       </div>
@@ -1227,15 +1466,27 @@ watch(view, (next, prev) => {
         v-model:open="commandOpen"
         :active-view="view"
         :mode="mode"
+        :density="density"
         :visual-language="visualLanguage"
         :active-pack="activePackId"
         :icons="icons"
         @navigate="handleNavigate"
         @toggle-mode="toggleModeQuick(true)"
-        @select-design="visualLanguage = $event"
-        @select-pack="applyThemePack"
+        @toggle-density="toggleDensityQuick"
+        @select-design="
+          (d) => {
+            const prev = captureAppearanceSnapshot();
+            visualLanguage = d;
+            pushWorkshopUndo({
+              title: `已切风格 · ${d}`,
+              rollback: () => restoreAppearanceSnapshot(prev),
+            });
+          }
+        "
+        @select-pack="applyThemePack($event, true)"
         @reset-appearance="resetWorkshopAppearance"
         @copy-current-url="copyCurrentPageLink"
+        @copy-install-command="copyInstallCommandQuick"
       />
     </UiToastProvider>
   </UiTheme>

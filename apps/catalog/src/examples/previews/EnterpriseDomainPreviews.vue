@@ -275,7 +275,7 @@ const activeMarkerId = ref("mk2");
   <div v-else-if="name === 'UiConsentBanner'" class="catalog-preview-stack">
     <UiConsentBanner
       title="数据采集与 Cookie 偏好"
-      description="仅用于保存外观令牌偏好与排查前端异常，不会追踪跨站行为。"
+      description="仅保存本地外观偏好"
       @accept-all="consentNote = '已允许全部偏好项'"
       @accept-essential="consentNote = '仅保留必要功能存储'"
     />
@@ -285,7 +285,7 @@ const activeMarkerId = ref("mk2");
   <div v-else-if="name === 'UiDangerZoneCard'" class="catalog-preview-stack">
     <UiDangerZoneCard
       title="清空测试工作区索引"
-      description="将移除本地演练缓存并重置检索游标，操作不可撤销。"
+      description="清理本地缓存与检索游标"
       confirm-keyword="RESET"
       action-label="确认重置"
       @confirm="dangerNote = '已通过口令校验并触发重置'"

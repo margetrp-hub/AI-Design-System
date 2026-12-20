@@ -8,6 +8,8 @@ import {
   UiSelect,
   UiSwitch,
 } from "@ai-design-system/ui";
+import { pushWorkshopUndo } from "./workshop-context";
+
 const section = ref("阅读体验");
 const initial = {
   name: "我的阅读空间",
@@ -28,24 +30,36 @@ const status = ref<"idle" | "saving" | "saved" | "error">("idle");
 const invalid = ref(false),
   failNext = ref(false);
 let timer: ReturnType<typeof setTimeout> | undefined;
+
 function save() {
   invalid.value = !draft.value.name.trim();
   if (invalid.value) {
     section.value = "阅读体验";
     return;
   }
+  const prevSaved = { ...saved.value };
   const submitted = { ...draft.value };
-  status.value = "saving";
-  timer = setTimeout(() => {
-    if (failNext.value) {
+  if (failNext.value) {
+    status.value = "saving";
+    timer = setTimeout(() => {
       status.value = "error";
       failNext.value = false;
-    } else {
-      saved.value = submitted;
-      status.value = "saved";
-    }
-  }, 650);
+    }, 320);
+    return;
+  }
+  saved.value = submitted;
+  status.value = "saved";
+  pushWorkshopUndo({
+    title: "已保存阅读设置",
+    tone: "success",
+    rollback: () => {
+      saved.value = prevSaved;
+      draft.value = { ...prevSaved };
+      status.value = "idle";
+    },
+  });
 }
+
 function discard() {
   draft.value = { ...saved.value };
   status.value = "idle";
@@ -63,35 +77,29 @@ onUnmounted(() => clearTimeout(timer));
 <template>
   <div class="case-settings-shell">
     <header class="case-settings-top">
-      <strong>分组设置</strong
-      ><span>名称与控件对齐 · 组间留白 · 草稿与保存</span>
+      <strong>偏好设置</strong>
+      <span>{{ dirty ? "未保存" : "已同步" }}</span>
     </header>
     <div class="case-settings-layout">
       <nav aria-label="设置分类">
-        <small>偏好设置</small
-        ><button
+        <button
           v-for="(item, i) in ['阅读体验', '通知与同步', '高级选项']"
           :key="item"
+          type="button"
           :aria-current="section === item ? 'page' : undefined"
           @click="section = item"
         >
-          <span>0{{ i + 1 }}</span
-          >{{ item }}
+          <span>0{{ i + 1 }}</span>{{ item }}
         </button>
-        <p>给阅读，<br />留一点安静。</p>
       </nav>
       <form class="case-settings-form" @submit.prevent="save" novalidate>
         <div class="case-settings-intro">
-          <span class="case-kicker">MAKE ROOM FOR READING</span>
           <h2>{{ section }}</h2>
-          <p>让这个空间，适合自己的节奏。</p>
         </div>
         <fieldset :disabled="status === 'saving'">
           <template v-if="section === '阅读体验'">
-            <UiSettingsSection
-              title="空间"
-              description="给你的阅读角落起个名字。"
-              ><UiInput
+            <UiSettingsSection title="空间">
+              <UiInput
                 v-model="draft.name"
                 label="阅读空间名称"
                 :error="
@@ -99,11 +107,9 @@ onUnmounted(() => clearTimeout(timer));
                 "
                 maxlength="60"
                 required
-            /></UiSettingsSection>
-            <UiSettingsSection
-              title="文字与排版"
-              description="舒服的字号，让长文也读得轻松。"
-            >
+              />
+            </UiSettingsSection>
+            <UiSettingsSection title="文字与排版">
               <UiSelect
                 v-model="draft.font"
                 label="正文字体"
@@ -128,25 +134,19 @@ onUnmounted(() => clearTimeout(timer));
                 :data-font="draft.font"
                 :style="{ fontSize: draft.size + 'px' }"
               >
-                <small>阅读预览</small>
-                <p>在日常的缝隙里，<br />为一个好故事停留。</p>
+                <small>预览</small>
+                <p>在日常缝隙里，为好故事停留。</p>
               </div>
             </UiSettingsSection>
           </template>
           <template v-else-if="section === '通知与同步'">
-            <UiSettingsSection
-              title="同步与下载"
-              description="保持内容一致，也照顾流量。"
-              ><UiSwitch v-model="draft.sync" label="同步阅读标注" /><UiSwitch
-                v-model="draft.wifi"
-                label="仅在 Wi-Fi 下下载"
-            /></UiSettingsSection>
-            <UiSettingsSection
-              title="提醒"
-              description="只有你愿意时，我们才打扰。"
-              ><UiSwitch
-                v-model="draft.reminder"
-                label="接收阅读提醒" /><UiSelect
+            <UiSettingsSection title="同步与下载">
+              <UiSwitch v-model="draft.sync" label="同步阅读标注" />
+              <UiSwitch v-model="draft.wifi" label="仅在 Wi-Fi 下下载" />
+            </UiSettingsSection>
+            <UiSettingsSection title="提醒">
+              <UiSwitch v-model="draft.reminder" label="接收阅读提醒" />
+              <UiSelect
                 v-if="draft.reminder"
                 v-model="draft.digest"
                 label="提醒频率"
@@ -154,13 +154,12 @@ onUnmounted(() => clearTimeout(timer));
                   { value: 'daily', label: '每天一次' },
                   { value: 'weekly', label: '每周一次' },
                 ]"
-            /></UiSettingsSection>
+              />
+            </UiSettingsSection>
           </template>
           <template v-else>
-            <UiSettingsSection
-              title="离线内容"
-              description="仅影响本设备的下载副本。"
-              ><UiSelect
+            <UiSettingsSection title="离线内容">
+              <UiSelect
                 v-model="draft.retention"
                 label="离线保留时间"
                 :options="[
@@ -168,24 +167,17 @@ onUnmounted(() => clearTimeout(timer));
                   { value: '30', label: '30 天' },
                   { value: 'forever', label: '长期保留' },
                 ]"
-            /></UiSettingsSection>
-            <details class="case-settings-detail">
-              <summary>查看同步细节</summary>
-              <p>
-                标注按内容合并；关闭同步不会清除本页已有草稿。这里是本地交互演示，没有连接账户服务。
-              </p>
-            </details>
+              />
+            </UiSettingsSection>
           </template>
         </fieldset>
         <footer class="case-settings-save">
           <div aria-live="polite">
             <strong v-if="status === 'error'" class="ui-error"
-              >保存失败，修改仍保留。请重试。</strong
-            ><span v-else-if="status === 'saving'">正在保存演示设置…</span
-            ><span v-else-if="status === 'saved'">已保存到本次演示</span
-            ><span v-else>{{
-              dirty ? "有未保存的修改" : "所有设置均为本地演示"
-            }}</span>
+              >保存失败，草稿已保留</strong
+            ><span v-else-if="status === 'saving'">保存中…</span
+            ><span v-else-if="status === 'saved'">已保存</span
+            ><span v-else>{{ dirty ? "待保存" : "就绪" }}</span>
           </div>
           <div>
             <UiButton
@@ -208,15 +200,12 @@ onUnmounted(() => clearTimeout(timer));
           </div>
         </footer>
         <details class="case-settings-demo">
-          <summary>体验失败与恢复</summary>
+          <summary>异常演练</summary>
           <UiSwitch
             v-model="failNext"
-            label="让下一次保存失败"
+            label="模拟下次保存失败"
             :disabled="status === 'saving'"
           />
-          <p>
-            用于检查失败后草稿、错误和重试是否都留在原位。刷新页面会重置演示。
-          </p>
         </details>
       </form>
     </div>

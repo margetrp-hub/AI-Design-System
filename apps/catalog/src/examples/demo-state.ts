@@ -5,9 +5,10 @@ import {
   type FieldValidationState,
 } from "@ai-design-system/effects";
 import type { RowId } from "@ai-design-system/ui";
+import { pushWorkshopUndo } from "../workshop-context";
 
 export const demoName = ref("同源工作空间");
-export const demoBio = ref("把日常使用的细节做好，留给下一个项目。");
+export const demoBio = ref("保持组件与令牌同步。");
 export const demoScope = ref("private");
 export const demoEnabled = ref(true);
 export const demoChoice = ref("team");
@@ -52,12 +53,8 @@ export const demoComboError = ref(false);
 export const demoSelectedRows = ref<RowId[]>([]);
 
 export const demoOptions = [
-  {
-    value: "personal",
-    label: "个人空间",
-    description: "适合个人工具与独立项目",
-  },
-  { value: "team", label: "团队空间", description: "共享资源与协作设置" },
+  { value: "personal", label: "个人空间", description: "独立项目" },
+  { value: "team", label: "团队空间", description: "共享协作" },
   { value: "archived", label: "归档空间", disabled: true },
 ];
 
@@ -67,6 +64,8 @@ export const demoMenus = [
   { id: "export", label: "导出数据", disabled: true },
   { id: "archive", label: "归档此空间", danger: true, separator: true },
 ];
+
+const SETTINGS_KEY = "ai-design-system-demo-settings";
 
 export function saveDemoSettings() {
   demoSavedMessage.value = "";
@@ -92,16 +91,34 @@ export function saveDemoSettings() {
     return;
   }
   try {
-    localStorage.setItem(
-      "ai-design-system-demo-settings",
-      JSON.stringify({
-        name: demoName.value,
-        bio: demoBio.value,
-        scope: demoScope.value,
-        enabled: demoEnabled.value,
-      }),
-    );
+    const prevRaw = localStorage.getItem(SETTINGS_KEY);
+    const snapshot = {
+      name: demoName.value,
+      bio: demoBio.value,
+      scope: demoScope.value,
+      enabled: demoEnabled.value,
+    };
+    localStorage.setItem(SETTINGS_KEY, JSON.stringify(snapshot));
     demoSavedMessage.value = "已保存到本机演示设置。";
+    pushWorkshopUndo({
+      title: "已保存空间设置",
+      tone: "success",
+      rollback: () => {
+        if (prevRaw) {
+          localStorage.setItem(SETTINGS_KEY, prevRaw);
+          try {
+            const parsed = JSON.parse(prevRaw);
+            if (typeof parsed.name === "string") demoName.value = parsed.name;
+            if (typeof parsed.bio === "string") demoBio.value = parsed.bio;
+            if (typeof parsed.scope === "string") demoScope.value = parsed.scope;
+            if (typeof parsed.enabled === "boolean") demoEnabled.value = parsed.enabled;
+          } catch {}
+        } else {
+          localStorage.removeItem(SETTINGS_KEY);
+        }
+        demoSavedMessage.value = "";
+      },
+    });
   } catch {
     demoSavedMessage.value = "本地存储不可用，输入已保留，可再次保存。";
   }
@@ -114,7 +131,16 @@ export function openDemoDialog() {
 
 export function applyDemoDraft() {
   if (!demoDraft.value.trim()) return;
+  const prev = demoDraftSaved.value;
   demoDraftSaved.value = demoDraft.value;
   demoDialogOpen.value = false;
   demoOverlayResult.value = "已应用名称：" + demoDraft.value;
+  pushWorkshopUndo({
+    title: `已重命名 · ${demoDraft.value}`,
+    rollback: () => {
+      demoDraftSaved.value = prev;
+      demoDraft.value = prev;
+      demoOverlayResult.value = "已恢复名称：" + prev;
+    },
+  });
 }

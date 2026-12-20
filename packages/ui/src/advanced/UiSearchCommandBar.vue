@@ -8,13 +8,20 @@ withDefaults(
     label?: string;
   }>(),
   {
-    placeholder: "搜索命令、组件或资源…",
+    placeholder: "搜索或输入指令…",
     shortcutHint: "Ctrl K",
-    label: "全局命令检索",
+    label: "命令检索",
   },
 );
 
 const emit = defineEmits<{ submit: [query: string] }>();
+
+function onKeyDown(event: KeyboardEvent) {
+  if (event.key === "Escape" && query.value) {
+    event.preventDefault();
+    query.value = "";
+  }
+}
 </script>
 
 <template>
@@ -24,6 +31,7 @@ const emit = defineEmits<{ submit: [query: string] }>();
       type="search"
       :placeholder="placeholder"
       :aria-label="label"
+      @keydown="onKeyDown"
     />
     <kbd v-if="shortcutHint" class="ui-kbd">{{ shortcutHint }}</kbd>
   </form>

@@ -1,10 +1,12 @@
 export {
   UiAiComposer,
   UiAiSuggestion,
+  UiGenerativeView,
   UiGhostInput,
   UiToolActivity,
   type UiAiComposerProps,
   type UiAiSuggestionProps,
+  type UiGenerativeViewProps,
   type UiGhostInputProps,
   type UiToolActivityProps,
 } from "./ai/ai.js";
@@ -87,4 +89,9 @@ export type {
   TaskStatus,
   TaskConnection,
   TaskLogSnapshot,
+  GenerativeUiCatalog,
+  GenerativeUiNode,
+  GenerativeUiIssue,
+  GenerativeUiValidationResult,
+  StreamingMarkdownSplitResult,
 } from "@ai-design-system/stream";

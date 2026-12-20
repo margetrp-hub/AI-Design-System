@@ -11,6 +11,8 @@ import {
   UiResizable,
 } from "@ai-design-system/ui";
 import DemoCard from "./DemoCard.vue";
+import { pushWorkshopUndo } from "./workshop-context";
+
 const props = defineProps<{ view: string; tab?: string }>();
 const amount = ref([40]),
   range = ref([20, 80]),
@@ -38,13 +40,29 @@ const codes = {
   split:
     '<UiResizable label="编辑与预览" :default-size="40">\n  <template #first>编辑区</template>\n  <template #second>预览区</template>\n</UiResizable>',
 };
+
+function clearPin() {
+  const prev = [...pin.value];
+  const prevRes = pinResult.value;
+  pin.value = [];
+  pinResult.value = "";
+  if (prev.some(Boolean)) {
+    pushWorkshopUndo({
+      title: "已清空验证码",
+      rollback: () => {
+        pin.value = prev;
+        pinResult.value = prevRes;
+      },
+    });
+  }
+}
 </script>
 <template>
   <div
     v-if="view === 'forms' && (!props.tab || props.tab === 'all' || props.tab === 'advanced')"
     class="demo-grid supplementary"
   >
-    <DemoCard title="连续数值与区间" names="UiSlider" :code="codes.slider"
+    <DemoCard title="数值与区间滑块" names="UiSlider" :code="codes.slider"
       ><div class="form-stack">
         <UiSlider v-model="amount" label="音量" unit="%" /><UiSlider
           v-model="range"
@@ -52,12 +70,9 @@ const codes = {
           :step="5"
           unit="元"
         />
-        <p class="muted small">
-          单个或多个滑块；方向键微调，Home / End 到边界。
-        </p>
       </div></DemoCard
     >
-    <DemoCard title="验证码输入" names="UiPinInput" :code="codes.pin"
+    <DemoCard title="分格验证码" names="UiPinInput" :code="codes.pin"
       ><div class="form-stack">
         <UiPinInput
           v-model="pin"
@@ -66,25 +81,19 @@ const codes = {
             pinResult = '已填满 ' + $event.length + ' 位，等待业务校验。'
           "
         />
-        <p class="muted small" role="status">
-          {{ pinResult || "可连续输入或粘贴，允许以 0 开头。" }}
+        <p v-if="pinResult" class="muted small" role="status">
+          {{ pinResult }}
         </p>
-        <UiButton
-          @click="
-            pin = [];
-            pinResult = '';
-          "
-          >清空验证码</UiButton
-        >
+        <UiButton @click="clearPin">清空验证码</UiButton>
       </div></DemoCard
     >
-    <DemoCard title="多个标签与去重" names="UiTagsInput" :code="codes.tags"
+    <DemoCard title="多标签去重" names="UiTagsInput" :code="codes.tags"
       ><div class="form-stack">
         <UiTagsInput v-model="tags" label="项目标签" :max="5" />
         <p class="muted small">当前 {{ tags.length }} / 5 个标签</p>
       </div></DemoCard
     >
-    <DemoCard title="文件选择与校验" names="UiFilePicker" :code="codes.files"
+    <DemoCard title="附件选择校验" names="UiFilePicker" :code="codes.files"
       ><UiFilePicker
         v-model="files"
         label="项目附件"
@@ -94,7 +103,7 @@ const codes = {
     /></DemoCard>
   </div>
   <div v-else-if="view === 'navigation'" class="supplementary">
-    <DemoCard title="搜索后执行命令" names="UiCommand" :code="codes.command"
+    <DemoCard title="命令面板原语" names="UiCommand" :code="codes.command"
       ><UiCommand
         v-model:open="command"
         :items="commands"
@@ -103,11 +112,8 @@ const codes = {
           ><UiButton>打开快捷命令</UiButton></template
         ></UiCommand
       >
-      <p class="muted small" role="status">
-        {{
-          commandResult ||
-          "输入关键词，用方向键与 Enter 选择。快捷键由消费项目绑定。"
-        }}
+      <p v-if="commandResult" class="muted small" role="status">
+        {{ commandResult }}
       </p></DemoCard
     >
   </div>
@@ -115,23 +121,17 @@ const codes = {
     v-else-if="view === 'data' && (!props.tab || props.tab === 'all' || props.tab === 'focus')"
     class="supplementary"
   >
-    <DemoCard title="可以调整的工作面" names="UiResizable" :code="codes.split"
+    <DemoCard title="可调分栏" names="UiResizable" :code="codes.split"
       ><UiResizable label="编辑与预览"
         ><template #first
           ><div class="form-stack">
             <strong>编辑区</strong
             ><UiInput v-model="splitTitle" label="分栏草稿" />
-            <p class="muted small">
-              拖动分隔线或用方向键调整；双击或按钮重置。
-            </p>
           </div></template
         ><template #second
           ><div class="form-stack">
             <strong>预览区</strong>
             <p>{{ splitTitle }}</p>
-            <p class="muted small">
-              窄容器自动上下排列，草稿不因重新布局而丢失。
-            </p>
           </div></template
         ></UiResizable
       ></DemoCard

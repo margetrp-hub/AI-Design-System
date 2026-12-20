@@ -1,47 +1,55 @@
 # OHLao Craft UI
 
-A cross-project component and design system workshop for Vue 3 and React 18/19 (**`OHLao Craft UI`**, GitHub repo `margetrp-hub/AI-Design-System`, npm package scope `@ai-design-system/*`, current baseline **`v1.24.0`**).
+**Reusable design craft as verified code assets for humans and AI.**
 
-> **Scope & Naming Boundary**: **`OHLao Craft UI`** (`AI-Design-System` / `@ai-design-system/*`) is the cross-framework Vue/React source component, W3C DTCG token, layered CSS, and AI toolchain foundation; **`craft.ohlao.cfd`** (OHLao Craft Workshop) is the separate cloud distribution hub for online desktop/agent skin packs (`.craft-pack.json` / `.nisoo-skin.json`).
+Cross-project **Vue 3 and React 18/19** design system and source component foundation (repo `margetrp-hub/AI-Design-System` · npm scope `@ai-design-system/*` · baseline **`v1.25.0`**).
 
-[Live demo](https://margetrp-hub.github.io/AI-Design-System/) · [中文](README.md) · [Skill](skills/ai-design-system/SKILL.md) · [MCP Guide](docs/mcp.md) · [Design Contract](DESIGN.md) · [API registry](registry/manifest.json) · [Changelog](CHANGELOG.md)
+> **Scope Boundary**: This repository (`OHLao Craft UI` / `@ai-design-system/*`) ships cross-framework Vue/React components, W3C DTCG tokens, layered CSS, and native AI tooling; **`craft.ohlao.cfd`** (OHLao Craft Workshop) is the separate cloud hub for desktop/agent online skin packs.
+
+[Live Demo](https://margetrp-hub.github.io/AI-Design-System/) · [llms.txt](llms.txt) · [中文](README.md) · [Design Contract](DESIGN.md) · [AI Skill](skills/ai-design-system/SKILL.md) · [MCP Guide](docs/mcp.md) · [API Registry](registry/manifest.json) · [Changelog](CHANGELOG.md)
 
 ![Original studio scene](docs/screenshots/studio.png)
 
-## What Ships in `v1.24.0`
+## What Ships in `v1.25.0`
 
-**248 Vue and 231 React production components (479 verified exports total)** share W3C DTCG design tokens (`@ai-design-system/tokens/dtcg.tokens.json`), modular CSS layers (`core / languages / languages/<design>.css / effects / ai / studio`), cross-platform bidirectional & idle auto-hide scrollbars (`scrollbars.css`), native browser control unification (`native-controls.css`), desktop frameless window drag regions, and mobile `100dvh`/safe-area/44px touch ergonomics. `@ai-design-system/react` maintains full parity while keeping `@radix-ui/react-slot` as its sole external runtime dependency.
+| Dimension | Verified Scale & Architecture |
+| --- | --- |
+| **Vue & React Parity** | **483 verified exports** (`250 Vue + 233 React`); `@ai-design-system/react` keeps `@radix-ui/react-slot` as its sole external dependency |
+| **Curated Theme Layer** | Zero-tab single-screen `UiAppearancePicker` with **4 primary styles** (`paper`, `liquid`, `frost-gold`, `ink`), **6 accent dots**, **3 fonts**, and `light / dark / system` modes |
+| **Full Customization** | **12 `THEME_PACKS`** ↔ **12 `languages/<design>.css` slices**, **22 palettes**, **9 font stacks**, **7 surface textures**, and W3C DTCG `dtcg.tokens.json` |
+| **Skeletons & Cases** | **14 Vue `UiLayout` skeletons** + **12 interactive page templates** decoupled in `apps/catalog/src/cases/` (zero consumer bundle bloat) |
+| **Native AI Toolchain** | Zero-dependency **`ohlao-craft-ui` MCP Server**, `/llms.txt` index, per-component Markdown specs (`ui show --markdown` / `design://component/<name>`), `$ai-design-system` skill, and `doctor / brief / find / audit / optimize / sync` CLI |
 
-### Two-Layer Theme Architecture (Zero Choice Paralysis)
+## Nine Interaction & Craft Standards
 
-- **Default Curated Layer (`UiAppearancePicker` single-screen zero-tab view)**:
-  - **4 primary structural themes** (`CURATED_THEME_PACK_IDS`): `paper` (*Astryx* warm rice-paper & serif stamp, `design="astryx"`), `liquid` (*iOS* convex liquid glass, `design="ios"`), `frost-gold` (*Obsidian Gold* frosted dark lock, `design="glass"`), and `ink` (*Geist* sharp engineering grid, `design="geist"`);
-  - **6 curated accent dots** (`vermilion`, `ios`, `black-gold`, `jade`, `iris`, `neutral-black`), **3 default font stacks** (`geist`, `noto-serif`, `plex-mono`), 4 font-size stops (`14–17px`, continuous `13–19px`), 2 densities (`comfortable` / `compact`), 3-state `light / dark / system` mode, and 4-locale i18n (`zh-CN` / `en-US` / `ja-JP` / `ar-SA`).
-- **Full Extension Layer (`#compose` & programmatic APIs)**:
-  - **12 canonical `THEME_PACKS`** (`paper`, `liquid`, `frost-gold`, `ink`, `frost`, `wasteland`, `tonal`, `atelier`, `pop`, `nexus`, `bento`, `obsidian` + `LEGACY_THEME_PACK_ALIASES`) mapped onto **12 CSS visual language slices** (`languages/{base,ios,material,glass,geist,carbon,atelier,astryx,brutal,nexus,bento,obsidian}.css`), **22 palettes**, **9 font stacks**, **7 surface decorations**, and **14 Vue layout skeletons** (`sidebar`, `topbar`, `master-detail`, `workbench`, `editorial`, `bento`, `settings`, `split`, `focused`, `conversation`, `board`, `command-center`, `showcase`, `studio`). See [DESIGN.md](DESIGN.md) for the complete `THEME_PACKS` ↔ `design` mapping table.
+| Standard | Default Contract |
+| --- | --- |
+| **1. Self-Explanatory** | Eliminate narrating filler subtitles; communicate via visual hierarchy, concrete placeholders, `<kbd>` hints, and crisp action verbs |
+| **2. Progressive Disclosure** | Keep the primary stage focused; reveal source code, advanced options, and raw payloads on demand (`UiDrawer` / `UiPopover` / `UiAccordion`) |
+| **3. Spatial Continuity** | Shared spring sliding pills (`UiTabs`) and GPU-only `transform`/`opacity` or `View Transition` updates (`0` CLS, preserved scroll & drafts) |
+| **4. Keyboard & Command First** | `/` search focus, `⌘K / Ctrl+K` executable intent commands (`UiCommand`), `Esc` layered exit, and IME composition safety |
+| **5. Optimistic Updates** | Routine toggles, saves, resets, and archives update in `0ms` locally and roll back while preserving user drafts on failure |
+| **6. Undo Over Confirm** | Zero `window.confirm()` on reversible actions; apply immediately with an undoable Toast (`UiToastProvider`, hover-paused timer + `⌘Z / Ctrl+Z`) |
+| **7. Polished Edge States** | Equal craft on empty states (typo/intent recovery), height-matched skeletons (`0` CLS), inline single-click retry, and `390px` / multilingual text |
+| **8. Context-Aware** | Persist `Vue | React` perspective, theme mode, active filters, and reading scroll anchor across views |
+| **9. Intent-Driven** | Navigate and search by user goal (`undo`, `shortcut`, `progressive-disclosure`, `empty-state`) rather than memorizing internal class names |
 
-### Three-Tier Component Selection Guide
+## Three-Tier Component Selection
 
-1. **Tier 1 — Core Everyday Primitives (~30 components, used in 90% of pages)**: `UiTheme`, `UiAppearancePicker`, `UiButton`, `UiInput`, `UiTextarea`, `UiSelect`, `UiCheckbox`, `UiRadioGroup`, `UiSwitch`, `UiTabs`, `UiDialog`, `UiDrawer`, `UiPopover`, `UiPopconfirm`, `UiDropdownMenu`, `UiTooltip`, `UiDataTable`, `UiPanel`, `UiBadge`, `UiAlert`, `UiToastProvider`, `UiEmptyState`, `UiLayout` (Vue).
-2. **Tier 2 — AI & Workbench Suites**: `UiAgentShell`, `UiChatMessage`, `UiThinkingBlock`, `UiApprovalCard`, `UiCitationList`, `UiAiComposer`, `UiSlashCommandMenu`, `UiTaskLog`, `UiLogStreamPanel`, `UiKanbanBoard`, `UiStatCard`, `UiFilterBar`, `UiPageHeader`, `UiCommand`.
-3. **Tier 3 — Vertical Domain Blocks & Optical/Shader Lab (opt-in only)**: 10 vertical product domains plus 15+ WebGL2 optical glass, Bayer/halftone dithering shader, and precision physics primitives (`UiLiquidGlassDock`, `UiDitherCanvas`, `UiProgressiveBlur`, `UiMorphPopover`, `UiSlotCounter`, `UiRotaryDial`, `UiPullCordSwitch`, `UiElasticSlider`, `UiWaveLoader`, original Studio scene, etc.) — reserved for dedicated showcases or specialized workflows rather than routine admin forms.
+| Priority Tier | When to Use | Representative Exports |
+| --- | --- | --- |
+| **Tier 1 — Core 30** | Default for ~90% of admin, form, settings, and dialog views | `UiTheme`, `UiAppearancePicker`, `UiButton`, `UiInput`, `UiSelect`, `UiSwitch`, `UiTabs`, `UiDialog`, `UiDrawer`, `UiCommand`, `UiDataTable`, `UiPanel`, `UiAlert`, `UiToastProvider`, `UiEmptyState`, `UiSkeleton` |
+| **Tier 2 — AI & Workbench** | Streaming agents, operational logs, and dense dashboards | `UiAgentShell`, `UiChatMessage`, `UiThinkingBlock`, `UiApprovalCard`, `UiAiComposer`, `UiTaskLog`, `UiFilterBar`, `UiStatCard`, `UiBulkActionBar`, `UiShortcutKey`, `UiAsyncState` |
+| **Tier 3 — Domain & Lab** | Explicit vertical domains or hero showcases (**never routine admin forms**) | 10 vertical domains + `UiLiquidGlassDock`, `UiDitherCanvas`, `UiProgressiveBlur`, `UiRotaryDial`, `UiPullCordSwitch`, and original Studio scene |
 
 ![Astryx-inspired controls](docs/screenshots/astryx.jpg)
-
-## Workshop & 12 Interactive Page Templates
-
-The [case library](https://margetrp-hub.github.io/AI-Design-System/#cases) ships **12 interactive workshop page templates** (8 flagship brand-distilled editions: `apple`, `stripe`, `vercel`, `linear`, `astryx`, `kinetic`, `claude`, `ibm`, plus 4 extended domain templates: `brutal-drop`, `nexus-command`, `ios-spatial`, `material-flow` in `apps/catalog/src/cases/design-cases.ts`), decoupled from consumer npm bundles. Each template runs inside a real iframe viewport with responsive presets, continuous width scrubbing, rotation, and grid overlays while preserving draft state.
-
-Workshop navigation is organized into a clean three-tier hierarchy (*Getting Started & Customization*, *Core Everyday Controls*, and *Specialized Suites & Optical Lab*) while maintaining 100% backward compatibility with all 20 `#hash` routes and `Ctrl+K` global search.
-
 ![Interactive page cases](docs/screenshots/cases.jpg)
-
-The [asset workshop](https://margetrp-hub.github.io/AI-Design-System/#assets) provides a centered administrator login with a four-plane scanning tunnel, the five-shape WebGL particle field, and split-screen character auth layouts shared across Vue and React.
-
 ![Centered administrator login](docs/screenshots/admin-login.png)
 ![Five-shape particle homepage](docs/screenshots/particle-home.png)
 
-## Run & Consume (`v1.24.0`)
+## Quick Start & Consumption (`v1.25.0`)
+
+Requires Node.js `22.12+`:
 
 ```sh
 git clone https://github.com/margetrp-hub/AI-Design-System.git
@@ -51,26 +59,25 @@ npm run build:registry
 npm run dev
 ```
 
-Requires Node.js 22.12+. Visit `http://127.0.0.1:4318`. Built with Vite, TypeScript, Vue 3, and layered CSS (Tailwind CSS v4 hosts can `@import '@ai-design-system/react/layered.css'`).
-
-Build tarballs into `dist/packs/` with `npm run pack:ui`, `npm run pack:react`, or `npm run pack:all`. Install the generated `tokens`, `styles`, `effects`, `stream`, and framework **`1.24.0`** tarballs together, or sync automatically via `npm run ui -- sync --target <dir> --mode <tgz|css|workspace> --framework <vue|react|all>`. Fonts (`@fontsource/*`) are installed on demand by the host. Packages are distributed via GitHub Releases rather than the public npm registry. [Integration](docs/integration.md) · [Releases](https://github.com/margetrp-hub/AI-Design-System/releases).
+Open `http://127.0.0.1:4318`. Build release tarballs into `dist/packs/` via `npm run pack:all` and sync into consumer repos with `npm run ui -- sync --target <dir> --mode <tgz|workspace|css> --framework <vue|react|all>` (Tailwind CSS v4 hosts can `@import '@ai-design-system/react/layered.css'`). See [Integration](docs/integration.md) · [Releases](https://github.com/margetrp-hub/AI-Design-System/releases).
 
 ![Visual language composer](docs/screenshots/composer.png)
 
-## Native MCP Server & Portable AI Skill
+## Native MCP Server & AI CLI
 
-Install `skills/ai-design-system` (`$ai-design-system`) and connect the zero-dependency native stdio **`ohlao-craft-ui` MCP Server** (`npm run ui:mcp` / `node scripts/mcp-server.mjs` — 9 tools, 3 resources, and 2 prompts for Antigravity, Codex, Claude Code, Gemini CLI, Cursor, and Grok Build; see [MCP Guide](docs/mcp.md)):
+Connect `skills/ai-design-system` (`$ai-design-system`) and the zero-dependency **`ohlao-craft-ui` MCP Server** (`npm run ui:mcp`, see [MCP Guide](docs/mcp.md)) for Antigravity, Codex, Claude Code, Gemini CLI, Cursor, and Grok Build:
 
 ```sh
 npm run ui:mcp
 npm run ui -- doctor
+npm run ui -- brief --framework react --page admin --raw
+npm run ui -- find --framework react undo
+npm run ui -- find --framework vue shortcut
+npm run ui -- show --framework react UiButton --markdown
 npm run ui -- audit apps/catalog/src/cases --raw
 npm run ui -- optimize apps/catalog/src/cases --raw
-npm run ui -- list --framework react --layer core
-npm run ui -- find --framework vue table
-npm run ui -- show --framework react UiDataTable
 ```
 
 ![Terminal design example](docs/screenshots/terminal.png)
 
-All online AI and SSE demos are labeled **browser simulations**; connect real SSE or AG-UI services via `@ai-design-system/stream`. Vue and React cover desktop Web, frameless Desktop WebView shells (WebView2 / Electron), and mobile H5; Next.js SSR requires host verification, and React Native / Uni-app receive numeric token mappings only. [Platform boundaries](docs/platforms.md) · [Verification](docs/verification.md) · [Provenance](docs/design-absorption.md). MIT License for original code.
+> Online AI and SSE demos are **browser simulations**; connect real SSE or AG-UI streams via `@ai-design-system/stream`. Covers desktop Web, frameless WebView2/Electron, and mobile H5 ([Platform boundaries](docs/platforms.md) · [Verification](docs/verification.md) · [Provenance](docs/design-absorption.md)). MIT License.

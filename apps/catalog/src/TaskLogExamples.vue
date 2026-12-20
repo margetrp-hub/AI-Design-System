@@ -12,6 +12,7 @@ import {
   type TaskLogSnapshot,
 } from "@ai-design-system/stream";
 import { createDemoTransport } from "../../../examples/shared/demo-stream";
+
 const demo = createDemoTransport();
 const shell = ref("mac"),
   fault = ref("none");
@@ -33,16 +34,16 @@ const session = createTaskLogSession({
 function run() {
   void session.start({ fault: fault.value });
 }
-onBeforeUnmount(() => { session.destroy(); demo.destroy(); });
+onBeforeUnmount(() => {
+  session.destroy();
+  demo.destroy();
+});
 </script>
 <template>
   <div class="asset-stack">
     <div class="catalog-subbar">
-      <div class="catalog-subbar-meta">
-        <h2 class="catalog-subbar-title">每一步，都看得见。</h2>
-        <span class="catalog-subbar-desc">同一条任务流，macOS 与 Windows 双终端外观，滚动停在你正在阅读的位置。</span>
-      </div>
-      <UiBadge tone="info">SSE 设计实例 · 浏览器模拟</UiBadge>
+      <h2 class="catalog-subbar-title">双终端 SSE 任务流</h2>
+      <UiBadge tone="info">浏览器模拟</UiBadge>
     </div>
     <div class="asset-toolbar" data-demo-names="UiCommandDock">
       <UiCommandDock
@@ -90,48 +91,5 @@ onBeforeUnmount(() => { session.destroy(); demo.destroy(); });
       @pause="session.pause"
       @retry="run"
     />
-    <div class="task-demo-notes">
-      <div>
-        <strong>暂停跟随</strong>
-        <p>仅固定阅读位置，日志仍继续到达。</p>
-      </div>
-      <div>
-        <strong>暂停接收 / 继续接收</strong>
-        <p>模拟流程继续推进，恢复时补收遗漏日志。</p>
-      </div>
-      <div>
-        <strong>取消任务</strong>
-        <p>演示取消请求与完成回执之间的状态变化。</p>
-      </div>
-    </div>
-    <p class="asset-muted">
-      所有日志和状态均为浏览器模拟，不执行 Shell、不访问源码、不连接业务任务。刷新页面将清空本次演示。
-    </p>
   </div>
 </template>
-<style scoped>
-.task-demo-notes p {
-  font-size: 12px;
-  color: var(--ui-muted);
-  line-height: 1.7;
-  margin: 0;
-}
-.task-demo-notes {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 24px;
-  padding: 24px 0;
-  border-bottom: 1px solid var(--ui-border);
-}
-.task-demo-notes strong {
-  font-size: 12px;
-  display: block;
-  margin-bottom: 8px;
-}
-@media (max-width: 700px) {
-  .task-demo-notes {
-    grid-template-columns: 1fr;
-    gap: 16px;
-  }
-}
-</style>

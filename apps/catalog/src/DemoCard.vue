@@ -1,24 +1,81 @@
 <script setup lang="ts">
-import { inject, onBeforeUnmount, ref, type Ref } from "vue";
+import { computed, inject, onBeforeUnmount, ref, type Ref } from "vue";
 import { UiButton, UiCopyButton, useToast, type DesignStyle } from "@ai-design-system/ui";
-import { Check, Link2 } from "@lucide/vue";
+import { Check, FileText, Link2 } from "@lucide/vue";
+import {
+  buildComponentAiMarkdown,
+  copyClipboardText,
+  getLlmsTxtHref,
+  setWorkshopFramework,
+  toReactSnippet,
+  workshopFramework,
+} from "./workshop-context";
 
 const props = defineProps<{
   title: string;
   names: string;
   code: string;
+  reactCode?: string;
+  layer?: string;
   recommendedDesigns?: DesignStyle[];
 }>();
 
 const source = ref(false);
 const linkCopied = ref(false);
+const mdCopied = ref(false);
 let linkTimer: ReturnType<typeof setTimeout> | undefined;
+let mdTimer: ReturnType<typeof setTimeout> | undefined;
 const toast = useToast();
+const llmsHref = getLlmsTxtHref();
 const activeView = inject<Ref<string> | undefined>("activeCatalogView", undefined);
 const activeDesign = inject<Ref<DesignStyle> | undefined>("activeVisualLanguage", undefined);
 const applyDesign = inject<((design: DesignStyle) => void) | undefined>("applyVisualLanguage", undefined);
 
-onBeforeUnmount(() => clearTimeout(linkTimer));
+onBeforeUnmount(() => {
+  clearTimeout(linkTimer);
+  clearTimeout(mdTimer);
+});
+
+const displayedCode = computed(() => {
+  if (workshopFramework.value === "react") {
+    return props.reactCode || toReactSnippet(props.code, props.names);
+  }
+  return props.code;
+});
+
+const aiMarkdownSpec = computed(() =>
+  buildComponentAiMarkdown({
+    title: props.title,
+    names: props.names,
+    framework: workshopFramework.value,
+    code: props.code,
+    reactCode: props.reactCode,
+    layer: props.layer,
+  }),
+);
+
+async function copyAiMarkdown() {
+  const firstComp = props.names.split(/[·,\s]+/).find(Boolean) || props.title;
+  const fwLabel = workshopFramework.value === "vue" ? "Vue 3" : "React";
+  mdCopied.value = true;
+  clearTimeout(mdTimer);
+  mdTimer = setTimeout(() => {
+    mdCopied.value = false;
+  }, 1600);
+  const ok = await copyClipboardText(aiMarkdownSpec.value);
+  if (ok) {
+    toast.notify({
+      title: "已复制 AI Markdown",
+      description: `${firstComp} · ${fwLabel}`,
+      tone: "success",
+      duration: 2000,
+    });
+  } else {
+    mdCopied.value = false;
+    clearTimeout(mdTimer);
+    toast.notify({ title: "复制失败", tone: "warning" });
+  }
+}
 
 async function copyCardLink() {
   const firstComp = props.names.split(/[·,\s]+/).find(Boolean);
@@ -26,33 +83,23 @@ async function copyCardLink() {
   const hash = firstComp ? `#${currentView}?demo=${encodeURIComponent(firstComp)}` : `#${currentView}`;
   const url = `${location.origin}${location.pathname}${hash}`;
   history.replaceState(history.state, "", hash);
-  try {
-    if (navigator.clipboard?.writeText) {
-      await navigator.clipboard.writeText(url);
-    } else {
-      const ta = document.createElement("textarea");
-      ta.value = url;
-      ta.setAttribute("readonly", "");
-      ta.style.position = "fixed";
-      ta.style.opacity = "0";
-      document.body.appendChild(ta);
-      ta.select();
-      document.execCommand("copy");
-      document.body.removeChild(ta);
-    }
-    linkCopied.value = true;
-    clearTimeout(linkTimer);
-    linkTimer = setTimeout(() => {
-      linkCopied.value = false;
-    }, 1600);
+  linkCopied.value = true;
+  clearTimeout(linkTimer);
+  linkTimer = setTimeout(() => {
+    linkCopied.value = false;
+  }, 1600);
+  const ok = await copyClipboardText(url);
+  if (ok) {
     toast.notify({
-      title: "已复制直达链接",
+      title: "已复制链接",
       description: firstComp || props.title,
       tone: "success",
-      duration: 2200,
+      duration: 2000,
     });
-  } catch {
-    toast.notify({ title: "链接复制失败", tone: "warning" });
+  } else {
+    linkCopied.value = false;
+    clearTimeout(linkTimer);
+    toast.notify({ title: "复制失败", tone: "warning" });
   }
 }
 
@@ -83,9 +130,8 @@ const DESIGN_SHORT_LABELS: Record<DesignStyle, string> = {
           v-if="recommendedDesigns?.length && applyDesign"
           class="demo-design-chips"
           role="group"
-          aria-label="适配风格快速预览"
+          aria-label="切换推荐风格"
         >
-          <span class="demo-design-prefix">适配风格</span>
           <button
             v-for="design in recommendedDesigns"
             :key="design"
@@ -100,9 +146,22 @@ const DESIGN_SHORT_LABELS: Record<DesignStyle, string> = {
         <UiButton
           size="sm"
           variant="ghost"
+          class="demo-ai-md-btn"
+          :data-copied="mdCopied ? 'true' : undefined"
+          :aria-label="'复制 AI Markdown：' + title"
+          :title="mdCopied ? '已复制 AI Markdown' : '复制 AI Markdown'"
+          @click="copyAiMarkdown"
+        >
+          <Check v-if="mdCopied" :size="13" aria-hidden="true" />
+          <FileText v-else :size="13" aria-hidden="true" />
+          <span class="demo-ai-md-label">{{ mdCopied ? "已复制" : "AI MD" }}</span>
+        </UiButton>
+        <UiButton
+          size="sm"
+          variant="ghost"
           class="demo-link-btn"
           :aria-label="'复制直达链接：' + title"
-          :title="linkCopied ? '已复制直达链接' : '复制此卡片直达链接'"
+          :title="linkCopied ? '已复制' : '复制链接'"
           @click="copyCardLink"
         >
           <Check v-if="linkCopied" :size="14" />
@@ -111,6 +170,7 @@ const DESIGN_SHORT_LABELS: Record<DesignStyle, string> = {
         <UiButton
           size="sm"
           variant="ghost"
+          class="demo-code-toggle-btn"
           :aria-label="(source ? '查看预览：' : '查看代码：') + title"
           :aria-pressed="source"
           @click="source = !source"
@@ -119,8 +179,38 @@ const DESIGN_SHORT_LABELS: Record<DesignStyle, string> = {
       </div>
     </header>
     <div v-if="source" class="demo-source">
-      <pre class="code-block"><code>{{code}}</code></pre>
-      <UiCopyButton :text="code" label="复制代码" />
+      <div class="demo-source-toolbar">
+        <div class="demo-fw-pills" role="group" aria-label="切换代码框架">
+          <button
+            type="button"
+            class="demo-fw-pill"
+            :aria-pressed="workshopFramework === 'vue'"
+            @click="setWorkshopFramework('vue')"
+          >
+            Vue
+          </button>
+          <button
+            type="button"
+            class="demo-fw-pill"
+            :aria-pressed="workshopFramework === 'react'"
+            @click="setWorkshopFramework('react')"
+          >
+            React
+          </button>
+        </div>
+        <div class="ui-actions">
+          <a
+            class="demo-llms-link"
+            :href="llmsHref"
+            target="_blank"
+            rel="noopener"
+            >llms.txt ↗</a
+          >
+          <UiCopyButton :text="aiMarkdownSpec" label="复制 AI Markdown" />
+          <UiCopyButton :text="displayedCode" label="复制代码" />
+        </div>
+      </div>
+      <pre class="code-block"><code>{{ displayedCode }}</code></pre>
     </div>
     <div v-else class="demo-card-body"><slot /></div>
   </article>

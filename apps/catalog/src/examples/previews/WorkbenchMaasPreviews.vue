@@ -445,7 +445,7 @@ function addWorkspaceTab() {
     <UiHoverDetailCard
       trigger-label="悬停或点击查看详情"
       title="光学液态折射引擎"
-      description="基于 WebGL2 实时采样背景并叠加色散与高光边线。"
+      description="WebGL2 采样与色散边线"
       meta="GPU 帧耗时 < 1.2ms"
     />
   </div>

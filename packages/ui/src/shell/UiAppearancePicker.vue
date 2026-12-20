@@ -179,19 +179,13 @@ const EN_BUNDLE_LABELS: Record<string, string> = {
   pop: "Pop Brutal",
 };
 
-const BUNDLE_CRAFT_TAGS: Record<string, [string, string]> = {
-  paper: ["宣纸衬线", "Paper Serif"],
-  liquid: ["磨砂悬浮", "Frosted Glass"],
-  "frost-gold": ["曜石鎏金", "Obsidian 24K"],
-  ink: ["锐角网格", "Sharp Grid"],
-  frost: ["冰晶磨砂", "Glacier Glass"],
-  tonal: ["色调分层", "Tonal M3"],
-  atelier: ["柔光展陈", "Soft Gallery"],
-  wasteland: ["重工蓝图", "Blueprint"],
-  pop: ["硬线撞色", "Hard Pop"],
-  nexus: ["高密中台", "Dense Ops"],
-  bento: ["暖白柔影", "Warm Bento"],
-  obsidian: ["极光终端", "OLED Aurora"],
+const SHORT_ZH_FONT_LABELS: Record<string, string> = {
+  system: "系统",
+  manrope: "人文",
+  "noto-sans": "黑体",
+  wenkai: "文楷",
+  "space-grotesk": "几何",
+  fraunces: "雕版",
 };
 
 const EN_PALETTE_LABELS: Record<string, string> = {
@@ -312,12 +306,6 @@ function labelForBundle(bundle: AppearanceBundleOption): string {
   return bundle.badge || bundle.label.split("·")[0].trim();
 }
 
-function craftTagForBundle(bundle: AppearanceBundleOption): string {
-  const pair = BUNDLE_CRAFT_TAGS[bundle.packId ?? bundle.id];
-  if (!pair) return "";
-  return isEn.value ? pair[1] : pair[0];
-}
-
 function labelForPalette(item: AppearancePaletteOption): string {
   if (isEn.value && EN_PALETTE_LABELS[item.value]) return EN_PALETTE_LABELS[item.value];
   return item.label.replace("（默认）", "");
@@ -325,7 +313,7 @@ function labelForPalette(item: AppearancePaletteOption): string {
 
 function labelForFont(item: AppearanceFontOption): string {
   if (isEn.value && EN_FONT_LABELS[item.value]) return EN_FONT_LABELS[item.value];
-  return item.label;
+  return SHORT_ZH_FONT_LABELS[item.value] || item.label;
 }
 
 function labelForDensity(item: AppearanceDensityOption): string {
@@ -373,7 +361,6 @@ function mapBundleEntries(list: ReadonlyArray<AppearanceBundleOption>) {
         props.adaptivePreview ? effectiveMode.value : undefined,
       ),
       shortLabel: labelForBundle(bundle),
-      craftTag: craftTagForBundle(bundle),
       packKey: bundle.packId ?? bundle.id,
       active,
     };
@@ -414,6 +401,76 @@ function setFontSize(next: number) {
   const clamped = Math.max(safeMin.value, Math.min(safeMax.value, next));
   emit("update:fontSize", clamped);
 }
+
+const moreToggleRef = ref<HTMLButtonElement | null>(null);
+
+function rovingTabIndex(isActive: boolean, index: number, hasAnyActive: boolean): number {
+  return isActive || (!hasAnyActive && index === 0) ? 0 : -1;
+}
+
+const hasActiveMainBundle = computed(() => resolvedBundles.value.some((e) => e.active));
+const hasActiveMoreBundle = computed(() => resolvedMoreBundles.value.some((e) => e.active));
+const hasActivePalette = computed(() => props.palettes.some((p) => p.value === props.palette));
+const hasActiveStop = computed(() => props.fontSizeStops.some((s) => s.value === safeSize.value));
+const hasActiveFont = computed(() => props.fonts.some((f) => f.value === props.font));
+const hasActiveDensity = computed(() => props.densities.some((d) => d.value === props.density));
+
+function handlePanelKeyDown(event: KeyboardEvent) {
+  const panel = event.currentTarget as HTMLElement | null;
+  if (event.key === "Escape") {
+    if (moreOpen.value && !panel?.closest(".ui-popover")) {
+      event.preventDefault();
+      event.stopPropagation();
+      moreOpen.value = false;
+      moreToggleRef.value?.focus();
+    }
+    return;
+  }
+  if (
+    !["ArrowRight", "ArrowLeft", "ArrowDown", "ArrowUp", "Home", "End"].includes(
+      event.key,
+    )
+  ) {
+    return;
+  }
+  const btn = (event.target as HTMLElement | null)?.closest(
+    "button:not(:disabled)",
+  ) as HTMLButtonElement | null;
+  const group = btn?.closest(
+    ".ui-ap-mode-icons, .ui-ap-bundle-grid, .ui-ap-swatch-row, .ui-ap-seg-group",
+  ) as HTMLElement | null;
+  if (!btn || !group) return;
+  const items = Array.from(
+    group.querySelectorAll<HTMLButtonElement>("button:not(:disabled)"),
+  );
+  const idx = items.indexOf(btn);
+  if (idx < 0 || items.length < 2) return;
+
+  event.preventDefault();
+  const len = items.length;
+  const isGrid = group.classList.contains("ui-ap-bundle-grid");
+  const cols = isGrid ? Number(group.dataset.cols) || 3 : 1;
+  let nextIdx = idx;
+
+  if (event.key === "Home") nextIdx = 0;
+  else if (event.key === "End") nextIdx = len - 1;
+  else if (event.key === "ArrowRight") nextIdx = (idx + 1) % len;
+  else if (event.key === "ArrowLeft") nextIdx = (idx - 1 + len) % len;
+  else if (event.key === "ArrowDown") {
+    nextIdx = isGrid ? (idx + cols < len ? idx + cols : idx % cols) : (idx + 1) % len;
+  } else if (event.key === "ArrowUp") {
+    nextIdx = isGrid
+      ? idx - cols >= 0
+        ? idx - cols
+        : Math.min(len - 1, Math.floor((len - 1) / cols) * cols + (idx % cols))
+      : (idx - 1 + len) % len;
+  }
+
+  const nextBtn = items[nextIdx];
+  if (!nextBtn) return;
+  for (const el of items) el.tabIndex = el === nextBtn ? 0 : -1;
+  nextBtn.focus();
+}
 </script>
 <template>
   <div
@@ -423,6 +480,7 @@ function setFontSize(next: number) {
     :aria-labelledby="titleId"
     data-slot="appearance-picker"
     data-inline="true"
+    @keydown="handlePanelKeyDown"
   >
     <div class="ui-ap-head">
       <span :id="titleId" class="ui-ap-title">{{ resolvedTitle }}</span>
@@ -434,6 +492,7 @@ function setFontSize(next: number) {
           :aria-pressed="activeModePref === 'light'"
           :aria-label="msg.modeLight"
           :title="msg.modeLight"
+          :tabindex="activeModePref === 'light' ? 0 : -1"
           :disabled="modeLocked"
           @click="selectModePref('light')"
         >
@@ -449,6 +508,7 @@ function setFontSize(next: number) {
           :aria-pressed="activeModePref === 'dark'"
           :aria-label="msg.modeDark"
           :title="msg.modeDark"
+          :tabindex="activeModePref === 'dark' ? 0 : -1"
           :disabled="modeLocked"
           @click="selectModePref('dark')"
         >
@@ -464,6 +524,7 @@ function setFontSize(next: number) {
           :aria-pressed="activeModePref === 'system'"
           :aria-label="msg.modeSystem"
           :title="msg.modeSystem"
+          :tabindex="activeModePref === 'system' ? 0 : -1"
           :disabled="modeLocked"
           @click="selectModePref('system')"
         >
@@ -487,16 +548,19 @@ function setFontSize(next: number) {
         </div>
         <div
           class="ui-ap-bundle-grid"
+          role="group"
+          :aria-label="msg.bundlesLabel"
           :data-cols="resolvedBundles.length === 4 || resolvedBundles.length <= 2 ? '2' : '3'"
         >
           <button
-            v-for="entry in resolvedBundles"
+            v-for="(entry, idx) in resolvedBundles"
             :key="entry.bundle.id"
             type="button"
             class="ui-ap-card"
             :title="entry.bundle.description || entry.bundle.label"
             :data-active="entry.active ? 'true' : undefined"
             :aria-pressed="entry.active"
+            :tabindex="rovingTabIndex(entry.active, idx, hasActiveMainBundle)"
             @click="selectBundle(entry.bundle)"
           >
             <span v-if="entry.active" class="ui-ap-check" aria-hidden="true">
@@ -533,13 +597,13 @@ function setFontSize(next: number) {
             </div>
             <div class="ui-ap-card-caption">
               <span class="ui-ap-card-name">{{ entry.shortLabel }}</span>
-              <span v-if="entry.craftTag" class="ui-ap-card-sub">{{ entry.craftTag }}</span>
             </div>
           </button>
         </div>
 
         <template v-if="hasMoreSection">
           <button
+            ref="moreToggleRef"
             type="button"
             class="ui-ap-more-toggle"
             :aria-expanded="moreOpen"
@@ -551,23 +615,31 @@ function setFontSize(next: number) {
               <path d="m4 6 4 4 4-4" />
             </svg>
           </button>
-          <div :id="moreDrawerId" class="ui-ap-more-drawer" :data-open="moreOpen ? 'true' : undefined">
+          <div
+            :id="moreDrawerId"
+            class="ui-ap-more-drawer"
+            :data-open="moreOpen ? 'true' : undefined"
+            :aria-hidden="!moreOpen || undefined"
+            :inert="!moreOpen || undefined"
+          >
             <div class="ui-ap-more-inner">
               <slot name="more">
                 <div
                   v-if="resolvedMoreBundles.length"
                   class="ui-ap-bundle-grid"
+                  role="group"
+                  :aria-label="msg.moreBundlesLabel"
                   :data-cols="resolvedMoreBundles.length % 2 === 0 ? '2' : '3'"
                 >
                   <button
-                    v-for="entry in resolvedMoreBundles"
+                    v-for="(entry, idx) in resolvedMoreBundles"
                     :key="entry.bundle.id"
                     type="button"
                     class="ui-ap-card"
                     :title="entry.bundle.description || entry.bundle.label"
                     :data-active="entry.active ? 'true' : undefined"
                     :aria-pressed="entry.active"
-                    :tabindex="moreOpen ? 0 : -1"
+                    :tabindex="moreOpen ? rovingTabIndex(entry.active, idx, hasActiveMoreBundle) : -1"
                     @click="selectBundle(entry.bundle)"
                   >
                     <span v-if="entry.active" class="ui-ap-check" aria-hidden="true">
@@ -604,7 +676,6 @@ function setFontSize(next: number) {
                     </div>
                     <div class="ui-ap-card-caption">
                       <span class="ui-ap-card-name">{{ entry.shortLabel }}</span>
-                      <span v-if="entry.craftTag" class="ui-ap-card-sub">{{ entry.craftTag }}</span>
                     </div>
                   </button>
                 </div>
@@ -621,7 +692,7 @@ function setFontSize(next: number) {
         </div>
         <div class="ui-ap-swatch-row" role="group" :aria-label="msg.palettesLabel">
           <button
-            v-for="item in palettes"
+            v-for="(item, idx) in palettes"
             :key="item.value"
             type="button"
             class="ui-ap-swatch-dot"
@@ -629,6 +700,7 @@ function setFontSize(next: number) {
             :aria-pressed="palette === item.value"
             :aria-label="labelForPalette(item)"
             :title="labelForPalette(item)"
+            :tabindex="rovingTabIndex(palette === item.value, idx, hasActivePalette)"
             :style="{
               background: item.accent
                 ? `linear-gradient(135deg, ${item.swatch}, ${item.accent})`
@@ -648,13 +720,14 @@ function setFontSize(next: number) {
           <span class="ui-ap-section-label">{{ msg.fontSizeLabel }}</span>
           <div class="ui-ap-seg-group" role="group" :aria-label="msg.fontSizeLabel">
             <button
-              v-for="stop in fontSizeStops"
+              v-for="(stop, idx) in fontSizeStops"
               :key="stop.value"
               type="button"
               class="ui-ap-seg-btn"
               :data-active="safeSize === stop.value ? 'true' : undefined"
               :aria-pressed="safeSize === stop.value"
               :title="`${stop.value}px`"
+              :tabindex="rovingTabIndex(safeSize === stop.value, idx, hasActiveStop)"
               @click="setFontSize(stop.value)"
             >
               {{ labelForStop(stop) }}
@@ -666,13 +739,14 @@ function setFontSize(next: number) {
           <span class="ui-ap-section-label">{{ msg.fontsLabel }}</span>
           <div class="ui-ap-seg-group" role="group" :aria-label="msg.fontsLabel">
             <button
-              v-for="item in fonts"
+              v-for="(item, idx) in fonts"
               :key="item.value"
               type="button"
               class="ui-ap-seg-btn"
               :style="{ fontFamily: item.family }"
               :data-active="font === item.value ? 'true' : undefined"
               :aria-pressed="font === item.value"
+              :tabindex="rovingTabIndex(font === item.value, idx, hasActiveFont)"
               @click="emit('update:font', item.value)"
             >
               {{ labelForFont(item) }}
@@ -684,12 +758,13 @@ function setFontSize(next: number) {
           <span class="ui-ap-section-label">{{ msg.densitiesLabel }}</span>
           <div class="ui-ap-seg-group" role="group" :aria-label="msg.densitiesLabel">
             <button
-              v-for="item in densities"
+              v-for="(item, idx) in densities"
               :key="item.value"
               type="button"
               class="ui-ap-seg-btn"
               :data-active="density === item.value ? 'true' : undefined"
               :aria-pressed="density === item.value"
+              :tabindex="rovingTabIndex(density === item.value, idx, hasActiveDensity)"
               @click="emit('update:density', item.value)"
             >
               {{ labelForDensity(item) }}

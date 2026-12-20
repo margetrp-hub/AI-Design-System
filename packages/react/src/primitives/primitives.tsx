@@ -441,6 +441,7 @@ export const UiButton = forwardRef<HTMLButtonElement, UiButtonProps>(
           data-variant={variant}
           data-size={size}
           data-block={block || undefined}
+          data-loading={loading ? "true" : undefined}
           data-hold={isHold ? "true" : undefined}
           aria-disabled={disabled || loading || undefined}
           aria-busy={loading || undefined}
@@ -460,14 +461,23 @@ export const UiButton = forwardRef<HTMLButtonElement, UiButtonProps>(
         data-variant={variant}
         data-size={size}
         data-block={block || undefined}
+        data-loading={loading ? "true" : undefined}
         data-hold={isHold ? "true" : undefined}
-        disabled={disabled || loading}
+        disabled={disabled || undefined}
+        aria-disabled={disabled || loading || undefined}
         aria-busy={loading || undefined}
         style={
           isHold
             ? ({ ...style, "--ui-hold-progress": "0" } as CSSProperties)
             : style
         }
+        onClick={(event) => {
+          if (disabled || loading) {
+            event.preventDefault();
+            return;
+          }
+          props.onClick?.(event);
+        }}
         onPointerDown={(event) => {
           onPointerDown?.(event);
           if (event.button === 0) startHold();
@@ -488,6 +498,10 @@ export const UiButton = forwardRef<HTMLButtonElement, UiButtonProps>(
           onKeyDown?.(event);
           if (event.key === "Escape") {
             cancelHold();
+            return;
+          }
+          if (loading && (event.key === " " || event.key === "Enter")) {
+            event.preventDefault();
             return;
           }
           if (isHold && (event.key === " " || event.key === "Enter")) {
@@ -995,6 +1009,8 @@ export interface UiAlertProps extends ComponentPropsWithoutRef<"div"> {
   description?: string;
   tone?: "neutral" | "info" | "success" | "warning" | "danger";
   live?: boolean;
+  compact?: boolean;
+  as?: "div" | "aside" | "section";
   action?: ReactNode;
 }
 
@@ -1003,16 +1019,19 @@ export function UiAlert({
   description,
   tone = "neutral",
   live = false,
+  compact = false,
+  as: Tag = "div",
   action,
   className,
   children,
   ...props
 }: UiAlertProps) {
   return (
-    <div
+    <Tag
       {...props}
       className={classes("ui-alert", className)}
       data-tone={tone}
+      data-compact={compact ? "true" : undefined}
       role={live ? (tone === "danger" ? "alert" : "status") : undefined}
     >
       <span className="ui-alert-marker" aria-hidden="true">
@@ -1024,11 +1043,11 @@ export function UiAlert({
       </span>
       <div className="ui-alert-copy">
         <strong>{title}</strong>
-        {description && <p>{description}</p>}
+        {description ? <p>{description}</p> : null}
         {children}
       </div>
-      {action && <div className="ui-alert-action">{action}</div>}
-    </div>
+      {action ? <div className="ui-alert-action">{action}</div> : null}
+    </Tag>
   );
 }
 
@@ -1041,9 +1060,10 @@ export type EmptyIllustration =
   | "agent";
 
 export interface UiEmptyStateProps extends ComponentPropsWithoutRef<"div"> {
-  title: string;
-  description: string;
+  title?: string;
+  description?: string;
   illustration?: EmptyIllustration;
+  compact?: boolean;
 }
 
 function renderEmptyIllustration(kind: EmptyIllustration) {
@@ -1057,38 +1077,110 @@ function renderEmptyIllustration(kind: EmptyIllustration) {
     >
       {kind === "empty" ? (
         <>
-          <rect x="12" y="14" width="48" height="32" rx="6" stroke="var(--ui-border)" strokeWidth="1.5" />
-          <path d="M12 24h16l4 5h8l4-5h16" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
-          <circle cx="36" cy="37" r="2" fill="currentColor" />
+          <rect
+            x="12"
+            y="14"
+            width="48"
+            height="32"
+            rx="6"
+            fill="color-mix(in srgb, var(--ui-accent) 7%, transparent)"
+            stroke="var(--ui-border)"
+            strokeWidth="1.5"
+          />
+          <path
+            d="M12 24h16l4 5h8l4-5h16"
+            stroke="currentColor"
+            strokeWidth="1.5"
+            strokeLinejoin="round"
+          />
+          <circle cx="36" cy="37" r="2.2" fill="var(--ui-accent)" />
         </>
       ) : null}
       {kind === "search" ? (
         <>
-          <circle cx="32" cy="25" r="13" stroke="currentColor" strokeWidth="1.5" />
-          <path d="M41.5 34.5L53 46" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" />
-          <path d="M26 25h12" stroke="var(--ui-border)" strokeWidth="1.5" strokeLinecap="round" />
+          <circle
+            cx="32"
+            cy="25"
+            r="13"
+            fill="color-mix(in srgb, var(--ui-accent) 8%, transparent)"
+            stroke="currentColor"
+            strokeWidth="1.5"
+          />
+          <path
+            d="M41.5 34.5L53 46"
+            stroke="var(--ui-accent)"
+            strokeWidth="1.8"
+            strokeLinecap="round"
+          />
+          <path
+            d="M26 25h12"
+            stroke="var(--ui-border)"
+            strokeWidth="1.5"
+            strokeLinecap="round"
+          />
         </>
       ) : null}
       {kind === "offline" ? (
         <>
           <circle cx="19" cy="28" r="6" stroke="var(--ui-border)" strokeWidth="1.5" />
-          <circle cx="53" cy="28" r="6" stroke="currentColor" strokeWidth="1.5" />
-          <path d="M25 28h7m8 0h7" stroke="var(--ui-border)" strokeWidth="1.5" strokeLinecap="round" strokeDasharray="3 3" />
-          <path d="M33 21l6 14" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+          <circle
+            cx="53"
+            cy="28"
+            r="6"
+            fill="color-mix(in srgb, var(--ui-accent) 8%, transparent)"
+            stroke="currentColor"
+            strokeWidth="1.5"
+          />
+          <path
+            d="M25 28h7m8 0h7"
+            stroke="var(--ui-border)"
+            strokeWidth="1.5"
+            strokeLinecap="round"
+            strokeDasharray="3 3"
+          />
+          <path
+            d="M33 21l6 14"
+            stroke="var(--ui-accent)"
+            strokeWidth="1.6"
+            strokeLinecap="round"
+          />
         </>
       ) : null}
       {kind === "locked" ? (
         <>
-          <rect x="18" y="24" width="36" height="24" rx="6" stroke="var(--ui-border)" strokeWidth="1.5" />
+          <rect
+            x="18"
+            y="24"
+            width="36"
+            height="24"
+            rx="6"
+            fill="color-mix(in srgb, var(--ui-accent) 7%, transparent)"
+            stroke="var(--ui-border)"
+            strokeWidth="1.5"
+          />
           <path d="M26 24v-5a10 10 0 0 1 20 0v5" stroke="currentColor" strokeWidth="1.5" />
-          <circle cx="36" cy="36" r="2.5" fill="currentColor" />
+          <circle cx="36" cy="36" r="2.5" fill="var(--ui-accent)" />
         </>
       ) : null}
       {kind === "agent" ? (
         <>
-          <rect x="14" y="12" width="44" height="32" rx="8" stroke="var(--ui-border)" strokeWidth="1.5" />
-          <path d="M26 24h20M26 32h12" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-          <circle cx="44" cy="32" r="2.2" fill="currentColor" />
+          <rect
+            x="14"
+            y="12"
+            width="44"
+            height="32"
+            rx="8"
+            fill="color-mix(in srgb, var(--ui-accent) 8%, transparent)"
+            stroke="var(--ui-border)"
+            strokeWidth="1.5"
+          />
+          <path
+            d="M26 24h20M26 32h12"
+            stroke="currentColor"
+            strokeWidth="1.5"
+            strokeLinecap="round"
+          />
+          <circle cx="44" cy="32" r="2.4" fill="var(--ui-accent)" />
         </>
       ) : null}
     </svg>
@@ -1096,9 +1188,10 @@ function renderEmptyIllustration(kind: EmptyIllustration) {
 }
 
 export function UiEmptyState({
-  title,
-  description,
+  title = "暂无内容",
+  description = "",
   illustration = "none",
+  compact = false,
   className,
   children,
   ...props
@@ -1108,11 +1201,12 @@ export function UiEmptyState({
       {...props}
       className={classes("ui-empty", className)}
       data-illustration={illustration !== "none" ? illustration : undefined}
+      data-compact={compact ? "true" : undefined}
     >
       {renderEmptyIllustration(illustration)}
       <strong>{title}</strong>
-      <p>{description}</p>
-      {children}
+      {description ? <p>{description}</p> : null}
+      {children ? <div className="ui-empty-actions">{children}</div> : null}
     </div>
   );
 }

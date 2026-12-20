@@ -383,8 +383,7 @@ function onPuckUp() {
   >
     <div class="glass-study-heading">
       <div>
-        <strong>液态玻璃光学实验室</strong>
-        <p>点击或拖动顶部 TabBar，按住拖动悬浮水滴并在下方实时调整折射与磨砂参数。</p>
+        <strong>液态玻璃</strong>
       </div>
       <div class="glass-study-controls">
         <div class="glass-wallpapers" role="group" aria-label="壁纸氛围">
@@ -534,8 +533,7 @@ function onPuckUp() {
     <div class="glass-study-tuners" aria-label="液态玻璃光学参数调节">
       <div class="glass-tuners-head">
         <div>
-          <strong>光学参数实时调节</strong>
-          <span>实时调节上方液态玻璃的尺寸、倒角、折射、色散、缩放与磨砂雾度。</span>
+          <strong>光学参数</strong>
         </div>
         <div class="glass-tuners-actions" role="group" aria-label="光学预设">
           <UiButton

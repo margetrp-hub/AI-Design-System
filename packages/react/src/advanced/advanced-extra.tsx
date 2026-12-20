@@ -132,12 +132,13 @@ export function UiInlineEditableText({
 
 export interface UiShortcutKeyProps {
   keys: ReadonlyArray<string>;
+  label?: string;
   className?: string;
 }
 
-export function UiShortcutKey({ keys, className }: UiShortcutKeyProps) {
+export function UiShortcutKey({ keys, label, className }: UiShortcutKeyProps) {
   return (
-    <span className={classes("ui-actions", className)} style={{ gap: 4 }}>
+    <span className={classes("ui-actions", className)} style={{ gap: 3 }} aria-label={label}>
       {keys.map((k, idx) => (
         <kbd key={k + idx} className="ui-kbd">
           {k}

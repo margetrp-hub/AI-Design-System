@@ -18,6 +18,7 @@ import {
   DIAL_TICKS,
   clampDialValue,
   computeElasticStretch,
+  computeMorphTextTokens,
   computeProgressiveBlurLayers,
   computeWordRevealOpacities,
   formatDialReadout,
@@ -30,6 +31,7 @@ import {
   valueToDialAngle,
   type DitherCanvasHandle,
   type DitherMode,
+  type MorphTextGranularity,
   type ProgressiveBlurDirection,
 } from "@ai-design-system/effects";
 
@@ -272,6 +274,8 @@ export interface UiSlotCounterProps extends ComponentPropsWithoutRef<"span"> {
   prefix?: string;
   suffix?: string;
   label?: string;
+  format?: Intl.NumberFormatOptions;
+  locale?: string;
 }
 
 export function UiSlotCounter({
@@ -280,12 +284,14 @@ export function UiSlotCounter({
   prefix = "",
   suffix = "",
   label,
+  format,
+  locale,
   className = "",
   ...rest
 }: UiSlotCounterProps) {
   const parsed = useMemo(
-    () => splitSlotCharacters(value, decimals, prefix, suffix),
-    [value, decimals, prefix, suffix],
+    () => splitSlotCharacters(value, decimals, prefix, suffix, format, locale),
+    [value, decimals, prefix, suffix, format, locale],
   );
   const srText = label ? `${label}: ${parsed.formatted}` : parsed.formatted;
 
@@ -929,5 +935,68 @@ export function UiWaveLoader({
         </button>
       ) : null}
     </div>
+  );
+}
+
+export interface UiMorphTextProps extends ComponentPropsWithoutRef<"span"> {
+  text: string;
+  granularity?: MorphTextGranularity;
+  label?: string;
+}
+
+export function UiMorphText({
+  text,
+  granularity = "word",
+  label,
+  className = "",
+  ...rest
+}: UiMorphTextProps) {
+  const prevRef = useRef<string>(text);
+  const genRef = useRef<number>(0);
+
+  let baseline = prevRef.current;
+  if (baseline !== text) {
+    genRef.current += 1;
+  }
+
+  const tokens = useMemo(
+    () => computeMorphTextTokens(baseline, text, { granularity }),
+    [baseline, text, granularity],
+  );
+
+  useEffect(() => {
+    prevRef.current = text;
+  }, [text]);
+
+  const srText = label ? `${label}: ${text}` : text;
+  const gen = genRef.current;
+
+  return (
+    <span
+      {...rest}
+      className={("ui-morph-text " + className).trim()}
+      role="status"
+      aria-live="polite"
+      aria-label={srText}
+      data-granularity={granularity}
+    >
+      <span className="ui-sr-only">{srText}</span>
+      <span className="ui-morph-text-visual" aria-hidden="true">
+        {tokens.map((token, idx) => (
+          <span
+            key={token.state === "enter" ? `${gen}:${token.key}` : token.key}
+            className="ui-morph-token"
+            data-state={token.state}
+            style={
+              token.state === "enter"
+                ? ({ "--ui-morph-i": String(Math.min(idx, 12)) } as CSSProperties)
+                : undefined
+            }
+          >
+            {token.text}
+          </span>
+        ))}
+      </span>
+    </span>
   );
 }

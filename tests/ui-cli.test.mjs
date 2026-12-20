@@ -50,12 +50,12 @@ test("ui prompt exits with code 3 when component is unavailable for target frame
   assert.ok(data.related.includes("vue:UiLayout"));
 });
 
-test("ui doctor reports 479 components, bundle size budgets, and keywords cover absorbed cross-project, ghost input & microinteraction primitives", () => {
+test("ui doctor reports 483 components, bundle size budgets, and keywords cover absorbed cross-project, ghost input & microinteraction primitives", () => {
   const doc = runUi(["doctor"]);
   assert.equal(doc.status, 0, doc.stderr);
   const doctorData = JSON.parse(doc.stdout);
   assert.equal(doctorData.state, "ready");
-  assert.equal(doctorData.components, 479);
+  assert.equal(doctorData.components, 483);
   assert.equal(doctorData.packages.vue.version, rootPkgVersion);
   assert.equal(doctorData.packages.react.version, rootPkgVersion);
   assert.equal(doctorData.bundleBudgets.status, "ok");
@@ -265,8 +265,9 @@ test("ui audit exits 0 on clean files and exits 1 with structured issues on AI-s
         "export function SlopSample() {",
         "  window.addEventListener('scroll', () => {});",
         "  window.alert('saved');",
+        "  if (window.confirm('Delete item?')) {}",
         "  return (",
-        "    <div className=\"font-black\" style={{ background: '#6366f1', color: '#ffffff', borderColor: '#8b5cf6' }}>",
+        "    <div description=\"在此页面您可以查看并管理当前工作区下的所有成员权限、API 密钥配额以及审计日志记录。\" className=\"font-black\" style={{ background: '#6366f1', color: '#ffffff', borderColor: '#8b5cf6' }}>",
         "      Revolutionize your world class product with effortless AI",
         "    </div>",
         "  );",
@@ -291,6 +292,8 @@ test("ui audit exits 0 on clean files and exits 1 with structured issues on AI-s
     assert.ok(hitRules.has("banned-marketing-filler"));
     assert.ok(hitRules.has("black-font-weight"));
     assert.ok(hitRules.has("raw-window-alert"));
+    assert.ok(hitRules.has("raw-window-confirm"));
+    assert.ok(hitRules.has("verbose-explanatory-copy"));
     assert.ok(hitRules.has("unthrottled-scroll-listener"));
     assert.ok(hitRules.has("css-transition-all"));
     assert.ok(hitRules.has("inline-hardcoded-color"));
@@ -356,8 +359,9 @@ test("ui optimize prioritizes consumer performance/theme/aesthetic suggestions a
         "<script setup lang=\"ts\">",
         "import '@ai-design-system/ui/style.css';",
         "window.addEventListener('scroll', () => {});",
+        "if (window.confirm('Reset settings?')) {}",
         "</script>",
-        "<template><h1 class=\"font-black\" style=\"color: #ffffff\">Revolutionize workflow</h1></template>",
+        "<template><section description=\"Manage, configure, and review all workspace members, billing quotas, and audit policies from this centralized control panel.\"><h1 class=\"font-black from-indigo-500\" style=\"color: #ffffff\">Revolutionize workflow</h1><button>✨ 开始体验 →</button></section></template>",
       ].join("\n"),
       "utf8",
     );
@@ -391,9 +395,13 @@ test("ui optimize prioritizes consumer performance/theme/aesthetic suggestions a
     assert.ok(rules.has("important-ui-override"));
     assert.ok(rules.has("unthrottled-scroll-listener"));
     assert.ok(rules.has("banned-marketing-filler"));
+    assert.ok(rules.has("raw-window-confirm"));
+    assert.ok(rules.has("verbose-explanatory-copy"));
     assert.ok(rules.has("container-opacity-dimming"));
     assert.ok(rules.has("hardcoded-ui-token-override"));
     assert.ok(rules.has("linear-ui-transition"));
+    assert.ok(rules.has("hardcoded-indigo-violet"));
+    assert.ok(rules.has("decorative-ui-glyphs"));
     const linearHits = previewData.suggestions.filter((s) => s.rule === "linear-ui-transition");
     assert.equal(linearHits.length, 1, "continuous spin-indicator should be excluded from linear-ui-transition");
     assert.ok(previewData.expectedBenefits.length >= 4);
@@ -419,9 +427,9 @@ test("ui optimize prioritizes consumer performance/theme/aesthetic suggestions a
     const updatedVue = readFileSync(vueFile, "utf8");
     const updatedCss = readFileSync(cssFile, "utf8");
     assert.ok(!updatedVue.includes("font-black"));
-    assert.ok(updatedVue.includes("font-bold"));
+    assert.ok(updatedVue.includes("font-semibold"));
     assert.ok(updatedVue.includes("color: #ffffff"), "unsafe inline color rewrite should not happen");
-    assert.ok(updatedCss.includes("font-weight: 700"));
+    assert.ok(updatedCss.includes("font-weight: 600"));
     assert.ok(!updatedCss.includes("font-weight: 900"));
     assert.ok(!updatedCss.includes("transition: all"));
     assert.ok(updatedCss.includes("transition: color, background-color, border-color, transform, opacity;"));
@@ -507,6 +515,9 @@ test("ui doctor, list, find, brief, and prompt enforce the 3-tier theme & compon
   assert.ok(JSON.parse(cliMotionCheck.stdout).items.some((x) => x.name === "UiTabs"));
 
   const motionQueries = [
+    ["react", "uiarc undo-toast", "UiToastProvider"],
+    ["vue", "uiarc hold-to-confirm", "UiButton"],
+    ["react", "uiarc expanding-search", "UiExpandableSearch"],
     ["react", "animate-ui 复制打勾", "UiCopyButton"],
     ["vue", "reactbits decrypted-text", "UiTextScramble"],
     ["react", "reactbits scroll-reveal-text", "UiTaglineReveal"],
@@ -516,6 +527,15 @@ test("ui doctor, list, find, brief, and prompt enforce the 3-tier theme & compon
     ["react", "libraries.dev thinking-orbs", "UiPresenceOrb"],
     ["react", "libraries.dev liquid-metal", "UiLiquidMorphButton"],
     ["react", "libraries.dev magnet-tracking", "UiMagneticField"],
+    ["react", "number-flow", "UiSlotCounter"],
+    ["vue", "bklit spark-area", "UiSparkAreaChart"],
+    ["react", "sileo spring-toast", "UiToastProvider"],
+    ["vue", "tablecn midday", "UiDataTable"],
+    ["react", "tweakcn dialkit", "UiAppearancePicker"],
+    ["vue", "torph morph-text", "UiMorphText"],
+    ["react", "json-render generative-ui", "UiGenerativeView"],
+    ["vue", "streamdown", "UiChatMessage"],
+    ["react", "three.js blender webgpu", "UiBackdrop"],
   ];
   for (const [fw, q, expectedName] of motionQueries) {
     const res = engine.runFind({ framework: fw, query: q });
@@ -526,6 +546,67 @@ test("ui doctor, list, find, brief, and prompt enforce the 3-tier theme & compon
     );
   }
   assert.ok(briefAdminData.externalMotionGuidance);
-  assert.equal(briefAdminData.externalMotionGuidance.sources.length, 6);
-  assert.match(briefAdminData.prompt, /6 大外部动效参考直用映射/);
+  assert.equal(briefAdminData.externalMotionGuidance.sources.length, 15);
+  assert.match(briefAdminData.prompt, /15 大外部组件\/动效参考直用映射/);
+
+  // Pure per-component Markdown spec (ui show --markdown) & synced llms.txt
+  const showMdRes = runUi(["show", "--framework", "react", "UiButton", "--markdown"]);
+  assert.equal(showMdRes.status, 0, showMdRes.stderr);
+  assert.match(showMdRes.stdout, /^# UiButton \(`react:UiButton`\)/);
+  assert.match(showMdRes.stdout, /## API Reference/);
+  assert.match(showMdRes.stdout, /--ui-accent/);
+  assert.match(showMdRes.stdout, /prefers-reduced-motion/);
+  assert.match(showMdRes.stdout, /:focus-visible/);
+
+  const rootLlms = readFileSync(path.join(root, "llms.txt"), "utf8").replaceAll("\r\n", "\n");
+  const publicLlms = readFileSync(path.join(root, "apps", "catalog", "public", "llms.txt"), "utf8").replaceAll("\r\n", "\n");
+  assert.equal(rootLlms, publicLlms, "root llms.txt and apps/catalog/public/llms.txt must match");
+  assert.match(rootLlms, /## Rules for Agents \(9 Interaction & Craft Standards\)/);
+  assert.match(rootLlms, /## Tier 1 — Core 30 Everyday Primitives/);
+  assert.match(rootLlms, /UiToastProvider/);
+  assert.match(rootLlms, /--markdown/);
+
+  // 9 Interaction Standards contract in brief + intent-driven find mappings
+  assert.ok(Array.isArray(briefAdminData.interactionStandards));
+  assert.equal(briefAdminData.interactionStandards.length, 9);
+  assert.deepEqual(
+    briefAdminData.interactionStandards.map((s) => s.id),
+    [
+      "self-explanatory",
+      "progressive-disclosure",
+      "spatial-continuity",
+      "keyboard-command-first",
+      "optimistic-ui",
+      "undo-over-confirm",
+      "polished-edge-states",
+      "context-aware",
+      "intent-driven",
+    ],
+  );
+  assert.match(briefAdminData.prompt, /九大交互与反说明文标准契约/);
+  assert.match(briefAdminData.prompt, /撤销优于确认/);
+
+  const intentChecks = [
+    ["vue", "撤销", ["UiToastProvider"]],
+    ["react", "undo", ["UiToastProvider"]],
+    ["vue", "键盘指令", ["UiCommand", "UiShortcutKey"]],
+    ["react", "快捷键", ["UiCommand", "UiShortcutKey"]],
+    ["vue", "渐进披露", ["UiDrawer", "UiPopover", "UiAccordion"]],
+    ["react", "渐进披露", ["UiDrawer", "UiPopover", "UiAccordion"]],
+    ["vue", "空状态", ["UiEmptyState", "UiAsyncState"]],
+    ["react", "容错", ["UiEmptyState", "UiAsyncState"]],
+    ["vue", "空间连续性", ["UiTabs"]],
+    ["react", "上下文感知", ["UiAppearancePicker"]],
+  ];
+  for (const [fw, q, requiredNames] of intentChecks) {
+    const res = engine.runFind({ framework: fw, query: q });
+    assert.equal(res.exitCode, 0, `${fw} intent "${q}": ${JSON.stringify(res.payload)}`);
+    const foundNames = res.payload.items.map((x) => x.name);
+    for (const reqName of requiredNames) {
+      assert.ok(
+        foundNames.includes(reqName),
+        `Expected ${reqName} when searching intent "${q}" (${fw}), got: ${foundNames.join(", ")}`,
+      );
+    }
+  }
 });

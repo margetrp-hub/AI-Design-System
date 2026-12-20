@@ -15,7 +15,7 @@ import UiButton from "../primitives/UiButton.vue";
 const open = defineModel<boolean>("open", { default: false });
 const props = defineProps<{
   title: string;
-  description: string;
+  description?: string;
   preventClose?: boolean;
   returnFocus?: HTMLElement | null;
   placement?: "center" | "right" | "bottom";
@@ -58,14 +58,17 @@ function restoreFocus(event: Event) {
         <DialogContent
           class="ui-dialog"
           :data-placement="placement || 'center'"
+          v-bind="description ? {} : { 'aria-describedby': undefined }"
           @close-auto-focus="restoreFocus"
         >
           <div class="ui-dialog-heading">
             <div>
               <DialogTitle class="ui-dialog-title">{{ title }}</DialogTitle
-              ><DialogDescription class="ui-dialog-description">{{
-                description
-              }}</DialogDescription>
+              ><DialogDescription
+                v-if="description"
+                class="ui-dialog-description"
+                >{{ description }}</DialogDescription
+              >
             </div>
             <DialogClose as-child
               ><UiButton variant="ghost" aria-label="关闭对话框"

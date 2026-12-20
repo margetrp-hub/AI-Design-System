@@ -11,15 +11,17 @@ import {
   toggleSelection,
 } from "../packages/react/dist/core/table-model.js";
 import { computeVirtualWindow as computeVueVirtualWindow } from "../packages/ui/src/core/table-model.ts";
+import { resolveToastAction } from "../packages/ui/src/core/toast.ts";
 import * as ReactAll from "../packages/react/dist/index.js";
 import * as ReactCore from "../packages/react/dist/core.js";
 import * as ReactAi from "../packages/react/dist/ai-entry.js";
 import * as ReactEffects from "../packages/react/dist/effects-entry.js";
 import * as Effects from "../packages/effects/index.js";
 
-test("React subpath exports expose all 231 components without overlap errors", () => {
+test("React subpath exports expose all 233 components without overlap errors", () => {
   const names = Object.keys(ReactAll).filter((key) => /^Ui[A-Z]/.test(key));
-  assert.equal(names.length, 231, `Expected 231 Ui* exports, got ${names.length}: ${names.join(", ")}`);
+  assert.equal(names.length, 233, `Expected 233 Ui* exports, got ${names.length}: ${names.join(", ")}`);
+  assert.ok("UiGenerativeView" in ReactAi);
   assert.ok("UiGhostInput" in ReactAi);
   assert.ok("UiLocaleSwitcher" in ReactCore);
   assert.ok("UiCanvasToolbar" in ReactCore);
@@ -88,6 +90,7 @@ test("React subpath exports expose all 231 components without overlap errors", (
   assert.ok("UiDitherCanvas" in ReactEffects);
   assert.ok("UiProgressiveBlur" in ReactEffects);
   assert.ok("UiMorphPopover" in ReactEffects);
+  assert.ok("UiMorphText" in ReactEffects);
   assert.ok("UiSlotCounter" in ReactEffects);
   assert.ok("UiRotaryDial" in ReactEffects);
   assert.ok("UiTaglineReveal" in ReactEffects);
@@ -1028,4 +1031,110 @@ test("React i18n theme propagation, RTL dir, and multi-voice/canvas/lifecycle SS
   assert.match(ghostHtml, /ui-ghost-input-wrap/);
   assert.match(ghostHtml, /生成检查清单/);
   assert.match(ghostHtml, /接纳/);
+});
+
+test("v1.24 9-standards primitives: undo normalization, 0-CLS async stage, concise defaults & roving tabindex", () => {
+  let undone = 0;
+  const fromUndoFn = resolveToastAction({
+    title: "已归档",
+    undo: () => {
+      undone += 1;
+    },
+  });
+  assert.equal(fromUndoFn?.label, "撤销");
+  fromUndoFn?.onClick();
+  assert.equal(undone, 1);
+
+  const fromOnUndo = resolveToastAction({
+    title: "已重置",
+    undoLabel: "撤回",
+    onUndo: () => {
+      undone += 10;
+    },
+  });
+  assert.equal(fromOnUndo?.label, "撤回");
+  fromOnUndo?.onClick();
+  assert.equal(undone, 11);
+
+  const edgeHtml = renderToStaticMarkup(
+    h(
+      "div",
+      null,
+      h(
+        ReactCore.UiEmptyState,
+        { illustration: "search", compact: true },
+        h(ReactCore.UiButton, { size: "sm" }, "清空"),
+      ),
+      h(ReactCore.UiAlert, {
+        as: "aside",
+        compact: true,
+        tone: "warning",
+        title: "配额接近上限",
+      }),
+      h(
+        ReactCore.UiAsyncState,
+        { status: "success", label: "无闪烁态", minHeight: 96 },
+        h("div", null, "稳定正文"),
+      ),
+      h(ReactCore.UiBulkActionBar, { selectedCount: 3 }),
+      h(ReactCore.UiFilterBar, {
+        activeFilters: [{ id: "f1", label: "状态", value: "活跃" }],
+      }),
+      h(ReactCore.UiSearchCommandBar, {}),
+      h(ReactCore.UiShortcutKey, { keys: ["⌘", "K"], label: "打开命令面板" }),
+      h(ReactCore.UiAppearancePicker, {
+        inline: true,
+        showMoreBundles: true,
+      }),
+    ),
+  );
+
+  assert.match(edgeHtml, /data-compact="true"/);
+  assert.match(edgeHtml, /class="ui-empty-actions"/);
+  assert.doesNotMatch(edgeHtml, /<div class="ui-empty"[^>]*>[\s\S]*?<p><\/p>/);
+  assert.match(edgeHtml, /<aside class="ui-alert" data-tone="warning" data-compact="true">/);
+  assert.match(edgeHtml, /class="ui-async-stage"/);
+  assert.match(edgeHtml, /--ui-async-min-h:96px/);
+  assert.doesNotMatch(edgeHtml, /内容已更新。/);
+  assert.match(edgeHtml, /已选 3 项/);
+  assert.match(edgeHtml, /placeholder="搜索或输入指令…"/);
+  assert.match(edgeHtml, /aria-label="打开命令面板"/);
+  assert.doesNotMatch(edgeHtml, /宣纸衬线|曜石鎏金/);
+  assert.match(edgeHtml, /inert=""/);
+
+  const loadingBtnHtml = renderToStaticMarkup(
+    h(ReactCore.UiButton, { loading: true }, "保存中"),
+  );
+  assert.match(loadingBtnHtml, /aria-busy="true"/);
+  assert.match(loadingBtnHtml, /aria-disabled="true"/);
+  assert.match(loadingBtnHtml, /data-loading="true"/);
+  assert.doesNotMatch(loadingBtnHtml, /\sdisabled=""/);
+
+  // Wave-2 React SSR: UiMorphText + UiGenerativeView
+  const morphHtml = renderToStaticMarkup(
+    h(ReactEffects.UiMorphText, { text: "Quiet Luxury Craft", label: "状态" }),
+  );
+  assert.match(morphHtml, /ui-morph-text/);
+  assert.match(morphHtml, /Quiet Luxury Craft/);
+
+  const genHtml = renderToStaticMarkup(
+    h(ReactAi.UiGenerativeView, {
+      spec: {
+        type: "stat-strip",
+        children: [
+          {
+            type: "stat-card",
+            props: { label: "MRR", value: "$128.4k", delta: "+14%", sparkline: [10, 14, 18, 24], variant: "strip" },
+          },
+          { type: "disallowed-widget", props: {} },
+        ],
+      },
+      showDiagnostics: true,
+    }),
+  );
+  assert.match(genHtml, /ui-generative-view/);
+  assert.match(genHtml, /ui-stat-strip/);
+  assert.match(genHtml, /\$128\.4k/);
+  assert.match(genHtml, /ui-gen-spark-svg/);
+  assert.match(genHtml, /ui-gen-diagnostics/);
 });

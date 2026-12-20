@@ -1,6 +1,6 @@
 {
   "name": "@ai-design-system/stream",
-  "version": "1.24.0",
+  "version": "1.25.0",
   "private": true,
   "type": "module",
   "description": "Fetch SSE parser for host-owned AI runs; explicit cancellation and resume cursor",
@@ -14,6 +14,8 @@
     "index.js",
     "index.d.ts",
     "ag-ui.js",
+    "generative-ui.js",
+    "markdown.js",
     "README.md",
     "task.js",
     "LICENSE"

@@ -2,72 +2,85 @@
 
 **把好的设计做成资产，让人和 AI 都能直接使用。**
 
-跨项目可复用的 **Vue 3 与 React 18/19 设计系统与源码组件底座**：正式名称为 **`OHLao Craft UI`**（GitHub 仓库 `margetrp-hub/AI-Design-System`，npm 包作用域 `@ai-design-system/*`，当前基线 **`v1.24.0`**）。
+跨项目可复用的 **Vue 3 与 React 18/19 设计系统与源码组件底座**（仓库 `margetrp-hub/AI-Design-System` · 包作用域 `@ai-design-system/*` · 基线 **`v1.25.0`**）。
 
-> **名称与职责边界**：本仓库（`OHLao Craft UI` / `@ai-design-system/*`）提供跨框架 UI 源码组件、W3C DTCG 设计令牌、分层 CSS 视觉语言与原生 AI 工具链；云端在线站点 **`craft.ohlao.cfd`（联合创意工坊）** 则专注于桌面客户端与智能体的在线主题/皮肤包发布与订阅分发，二者定位清晰互补、代码解耦。
+> **职责边界**：本仓提供跨框架源码组件、W3C DTCG 设计令牌、分层 CSS 与原生 AI 工具链；云端站点 **`craft.ohlao.cfd`（联合创意工坊）** 独立负责桌面与智能体在线皮肤包分发。
 
-[在线体验](https://margetrp-hub.github.io/AI-Design-System/) · [English](README.en.md) · [设计 Skill](skills/ai-design-system/SKILL.md) · [MCP 接入](docs/mcp.md) · [接入指南](docs/integration.md) · [设计契约](DESIGN.md) · [更新日志](CHANGELOG.md)
+[在线体验](https://margetrp-hub.github.io/AI-Design-System/) · [llms.txt](llms.txt) · [English](README.en.md) · [设计契约](DESIGN.md) · [AI Skill](skills/ai-design-system/SKILL.md) · [MCP 接入](docs/mcp.md) · [接入指南](docs/integration.md) · [更新日志](CHANGELOG.md)
 
 ![栖间：原创空间、家具与几何伙伴](docs/screenshots/studio.png)
 
-## 已经可以用什么（`v1.24.0`）
+## 核心资产规模（`v1.25.0`）
 
-| 资产维度 | 核心能力与真实规模 |
+| 维度 | 现行规模与工程特性 |
 | --- | --- |
-| **双端生产组件** | **479 个已验证导出（248 Vue + 231 React）**；React 保持仅 `@radix-ui/react-slot` 单一外部运行时依赖，双端在核心原语、`<UiTheme theme="..." />`、零标签单屏 `UiAppearancePicker`、`UiSurface` 光学折射参数、Agent UI 套件、10 大通用业务域与 WebGL2 光学/着色器微交互原语上全面齐平 |
-| **默认精选层（零选择焦虑）** | 顶栏唯一全局外观入口 `UiAppearancePicker` 默认直出 **4 套精选主风格**（`paper` 素构·温润纸墨、`liquid` 液态·玻璃、`frost-gold` 霜降·黑金、`ink` 墨界·极简工程）+ **6 颗点缀色** + **3 套字体** + 4 档字号 + 舒适/紧凑双密度 + 浅色/深色/跟随系统三态切换 |
-| **完整扩展层（深度定制）** | 全量 **12 套规范主题包（`THEME_PACKS`）** 与 **12 套底层视觉语言切片（`languages/<design>.css`）**、**22 套语义色板**、**9 套字体栈**、**7 种表面肌理**，自动同步输出符合 **W3C DTCG** 规范的 `@ai-design-system/tokens/dtcg.tokens.json` |
-| **页面骨架与整页样板** | **14 种可消费页面布局骨架**（后台侧栏、顶栏、主从、三栏工作台、阅读、便当盒、设置、分屏、聚焦、会话、看板、指挥中心、展示页、创作画布）+ **12 套整页工坊样板**（含 8 套旗舰品牌吸收母版与 4 套扩展行业样板，解耦于 `apps/catalog/src/cases/`） |
-| **原生 AI 工具链** | 零外部依赖原生 **MCP Server**（`npm run ui:mcp`，提供 9 Tools / 3 Resources / 2 Prompts，直连 Antigravity / Codex / Claude Code / Gemini CLI / Cursor / Grok Build）、可移植 `$ai-design-system` Skill，以及 `doctor`（9/9 包体积预算门禁）/ `audit`（反 AI Slop 审美门禁）/ `optimize`（`--fix` 确定性性能与主题优化）/ `brief` / `prompt` / `sync` CLI |
+| **双端生产组件** | **483 个已验证导出**（`250 Vue + 233 React`）；React 仅保留 `@radix-ui/react-slot` 单一外部依赖 |
+| **默认精选主题** | 单屏零标签 `UiAppearancePicker` 直出 **4 套主风格**（`paper` / `liquid` / `frost-gold` / `ink`）+ **6 颗点缀色** + **3 套字体** + 明暗/系统三态 |
+| **完整定制矩阵** | **12 套 `THEME_PACKS`** ↔ **12 套 `languages/<design>.css` 切片**、**22 套色板**、**9 套字体**、**7 种肌理**，同步构建 W3C DTCG 令牌 |
+| **页面骨架与样板** | **14 种 `UiLayout` 页面骨架** + **12 套整页工坊样板**（解耦于 `apps/catalog/src/cases/`，零打入消费包） |
+| **原生 AI 工具链** | 零依赖 **`ohlao-craft-ui` MCP Server**、站点级 `/llms.txt` 索引、单组件纯净 Markdown 规格（`ui show --markdown` / `design://component/<name>`）、`$ai-design-system` Skill 与 `doctor / brief / find / audit / optimize / sync` CLI |
 
 ![视觉语言与页面组合器](docs/screenshots/composer.png)
 
-## 主题与组件的人话分层指南
+## 九大交互与产品质感标准
 
-### 1. 主题两层选型与「主题包 ↔ 底层 `design` 切片」对照表
+| 标准 | 默认行为契约 |
+| --- | --- |
+| **1. 自解释** | 砍掉解释界面的啰嗦副标题与长说明文；靠视觉层级、占位示例、`<kbd>` 键位与 2–5 字精确动词自解释 |
+| **2. 渐进式披露** | 首屏只留主交互舞台与主操作；源码、高级参数、原始载荷按需展开（`UiDrawer` / `UiPopover` / `UiAccordion`） |
+| **3. 空间连续性** | 子频道与页签采用共享弹簧滑移胶囊，跨层与换肤仅驱动 GPU `transform/opacity` 或 `View Transition`，保留滚动与草稿 |
+| **4. 键盘优先与指令化** | 全局 `/` 聚焦搜索、`⌘K / Ctrl+K` 命令中心直接执行意图动作、`Esc` 逐层退出，保护中文 IME `Enter` |
+| **5. 乐观更新** | 常规切换、保存、重置、归档与筛选本地 `0ms` 即时生效，后台同步，失败自动回滚并保留输入 |
+| **6. 撤销优于确认** | 可逆删除/重置/归档严禁弹 `window.confirm` 确认框，默认即时生效并弹出带悬停暂停倒计时的 `撤销` Toast（`⌘Z / Ctrl+Z`） |
+| **7. 边缘状态同等打磨** | `0` 结果纠错与推荐、等高骨架屏（`0` 跳动）、保留草稿的原地单键重试，以及 `390px` / 超长译文零溢出 |
+| **8. 上下文感知** | 全局记忆 `Vue | React` 框架视角、主题模式、筛选条件与阅读锚点，滚动吸顶凝聚快捷动作 |
+| **9. 意图驱动** | 命令面板与 `ui find` 支持按任务意图（如 `撤销`、`键盘指令`、`渐进披露`、`空状态`）一步直达目标动作或组件 |
 
-日常项目直接使用 **4 套默认精选主风格**即可获得顶级秩序感；需要垂直气质时再从完整 **12 套 `THEME_PACKS`**（及中性底板 `base`）中按需启用：
+## 主题与组件选型速查
 
-| 层级 | 主题包 ID（`<UiTheme theme="...">`） | 标准名称 | 底层 CSS 切片（`languages/<design>.css`） | 默认色板与核心气质 |
+### 1. 两层主题对照表（`THEME_PACKS` ↔ `design`）
+
+日常项目优先使用前 4 套精选主风格；垂直品牌气质按需启用扩展包（历史别名经 `LEGACY_THEME_PACK_ALIASES` 自动兼容）：
+
+| 层级 | 主题包 ID | 名称 | 底层 CSS 切片 | 默认色板与核心质感 |
 | --- | --- | --- | --- | --- |
-| ★ 默认精选 | `paper` | 素构 · 温润纸墨 | `astryx`（`astryx.css`） | `vermilion` 朱砂红 · 宣纸微纹、衬线展示标题、印章按压 |
-| ★ 默认精选 | `liquid` | 液态 · 玻璃 | `ios`（`ios.css`） | `ios` 晴空蓝 · 凸弧折射镜片、霜透磨砂、悬浮双岛胶囊 |
-| ★ 默认精选 | `frost-gold` | 霜降 · 黑金 | `glass`（`glass.css`） | `black-gold` 鎏金 · 深色锁态曜石磨砂玻璃、24K 香槟金拉丝棱线 |
-| ★ 默认精选 | `ink` | 墨界 · 极简工程 | `geist`（`geist.css`） | `neutral-black` 炭墨 · 纯白坐标网格、1px 锐角发丝框、零阴影工作台 |
-| 扩展主题包 | `frost` | 霜降 · 冰川 | `glass`（`glass.css`） | `glacier` 冰川蓝 · 冷调霜透琉璃与长虹棱纹 |
-| 扩展主题包 | `wasteland` | 废土 · 工业重工 | `carbon`（`carbon.css`） | `wasteland-industrial` · 深色直角蓝图与琥珀警示等宽台 |
-| 扩展主题包 | `tonal` | 彩阶 · 质感层级 | `material`（`material.css`） | `google` 彩阶蓝 · 无硬框色调分层与胶囊激活指示器 |
-| 扩展主题包 | `atelier` | 织光 · 柔光展陈 | `atelier`（`atelier.css`） | `iris` 暮紫 · 舒展字阶、漫射光晕与立体按压卡片 |
-| 扩展主题包 | `pop` | 波普 · 粗野扁平 | `brutal`（`brutal.css`） | `pop` 波普黄 · 2px 纯黑实线框与零模糊硬偏移投影 |
-| 扩展主题包 | `nexus` | 玄枢 · 商业中台 | `nexus`（`nexus.css`） | `nexus` 玄炭墨 · 冷石灰底板与高密经营对账驾驶舱 |
-| 扩展主题包 | `bento` | 便当 · 柔影卡片 | `bento`（`bento.css`） | `bento` 暖白靛蓝 · 大圆角便当盒网格与柔和漫射投影 |
-| 扩展主题包 | `obsidian` | 曜石 · 极光终端 | `obsidian`（`obsidian.css`） | `obsidian` 极光紫 · 纯黑 OLED 高对比终端与极光微描边 |
-| 中性基线 | —（传 `design="base"`） | 静序 · 纯平工作台 | `base`（`base.css`） | `cobalt` / `default` · 零阴影纯平分区与 1px 细边界 |
+| ★ 精选 | `paper` | 素构 · 温润纸墨 | `astryx.css` | `vermilion` · 宣纸微纹、衬线展示标题、朱印按压 |
+| ★ 精选 | `liquid` | 液态 · 玻璃 | `ios.css` | `ios` · 凸弧折射镜片、霜透磨砂、悬浮胶囊 |
+| ★ 精选 | `frost-gold` | 霜降 · 黑金 | `glass.css` | `black-gold` · 深色锁态曜石磨砂、24K 金拉丝棱线 |
+| ★ 精选 | `ink` | 墨界 · 极简工程 | `geist.css` | `neutral-black` · 纯白坐标网格、1px 发丝框、零阴影 |
+| 扩展 | `frost` | 霜降 · 冰川 | `glass.css` | `glacier` · 冷调冰川琉璃与长虹棱纹 |
+| 扩展 | `wasteland` | 废土 · 工业重工 | `carbon.css` | `wasteland-industrial` · 深色直角蓝图与等宽监控台 |
+| 扩展 | `tonal` | 彩阶 · 质感层级 | `material.css` | `google` · 无硬框色调分层与胶囊指示器 |
+| 扩展 | `atelier` | 织光 · 柔光展陈 | `atelier.css` | `iris` · 舒展字阶、漫射光晕与立体卡片 |
+| 扩展 | `pop` | 波普 · 粗野扁平 | `brutal.css` | `pop` · 2px 纯黑实框与零模糊硬偏移投影 |
+| 扩展 | `nexus` | 玄枢 · 商业中台 | `nexus.css` | `nexus` · 冷石灰底板与高密经营驾驶舱 |
+| 扩展 | `bento` | 便当 · 柔影卡片 | `bento.css` | `bento` · 暖白大圆角便当盒网格与柔影 |
+| 扩展 | `obsidian` | 曜石 · 极光终端 | `obsidian.css` | `obsidian` · 纯黑 OLED 终端与紫青极光微描边 |
+| 基线 | `design="base"` | 静序 · 纯平工作台 | `base.css` | `cobalt` / `default` · 零阴影纯平分区与 1px 细框 |
 
-> 历史预设键（如 `clarity`、`grid`、`liquid-glass`、`black-gold`、`vermilion-paper` 等）均通过 `@ai-design-system/tokens` 的 `LEGACY_THEME_PACK_ALIASES` 保持 100% 自动兼容。
+### 2. 组件三级优先级
 
-### 2. 组件三级使用指南（避免被 479 个导出淹没）
-
-1. **第一级：Core 主力基础件（日常 90% 必用）**：`UiTheme`、`UiAppearancePicker`、`UiButton`、`UiInput`、`UiTextarea`、`UiSelect`、`UiCheckbox`、`UiRadioGroup`、`UiSwitch`、`UiTabs`、`UiDialog`、`UiDrawer`、`UiPopover`、`UiPopconfirm`、`UiDropdownMenu`、`UiTooltip`、`UiDataTable`、`UiPanel`、`UiBadge`、`UiAlert`、`UiToastProvider`、`UiEmptyState`、`UiLayout`（Vue）等约 30 个高频核心原语，新建常规页面一律从这里起步。
-2. **第二级：AI 与工作台套件（按业务形态选用）**：`UiAgentShell`、`UiChatMessage`、`UiThinkingBlock`、`UiApprovalCard`、`UiCitationList`、`UiAiComposer`、`UiSlashCommandMenu`、`UiTaskLog`、`UiLogStreamPanel`、`UiKanbanBoard`、`UiStatCard`、`UiFilterBar`、`UiPageHeader`、`UiCommand`。
-3. **第三级：行业积木与光学/着色器实验室（窄域或品牌首屏按需点选）**：10 大垂直业务域积木与 15+ WebGL2 光学玻璃、有序抖动着色器及物理微交互原语（`UiLiquidGlassDock`、`UiDitherCanvas`、`UiProgressiveBlur`、`UiRotaryDial`、`UiPullCordSwitch`、原创「栖间」空间组件等）——严禁往普通管理后台乱塞重度特效或物理旋钮。
+| 优先级 | 适用范围 | 代表组件 |
+| --- | --- | --- |
+| **第一级：Core 主力件** | 日常 90% 后台、表单、设置与弹层首选 | `UiTheme`, `UiAppearancePicker`, `UiButton`, `UiInput`, `UiSelect`, `UiSwitch`, `UiTabs`, `UiDialog`, `UiDrawer`, `UiCommand`, `UiDataTable`, `UiPanel`, `UiAlert`, `UiToastProvider`, `UiEmptyState`, `UiSkeleton` |
+| **第二级：AI 与工作台** | 智能体对话、任务流日志与高密运营台 | `UiAgentShell`, `UiChatMessage`, `UiThinkingBlock`, `UiApprovalCard`, `UiAiComposer`, `UiTaskLog`, `UiFilterBar`, `UiStatCard`, `UiBulkActionBar`, `UiShortcutKey`, `UiAsyncState` |
+| **第三级：行业与光学实验室** | 窄域业务或高表现力品牌页按需点选（**禁塞普通后台**） | 10 大垂直业务域 + `UiLiquidGlassDock`, `UiDitherCanvas`, `UiProgressiveBlur`, `UiRotaryDial`, `UiPullCordSwitch` 及原创「栖间」空间组件 |
 
 ![素构：方案选择、数值输入与信息摘要](docs/screenshots/astryx.jpg)
 
-## 在线工坊与 12 套整页样板
+## 在线工坊与整页样板
 
-工坊侧栏采用清爽三层导航（**开始与定制** / **日常主力控件 Core** / **专项扩展与实验室**，同时 100% 兼容原有 20 个 `#hash` 直达锚点与 `Ctrl+K` 全局检索），顶栏右侧 `UiAppearancePicker` 为全局唯一换肤入口。[整页样板库](https://margetrp-hub.github.io/AI-Design-System/#cases) 收录 **12 套可交互整页样板**（`apple`、`stripe`、`vercel`、`linear`、`astryx`、`kinetic`、`claude`、`ibm` 8 套经典旗舰母版 + `brutal-drop`、`nexus-command`、`ios-spatial`、`material-flow` 4 套扩展样板），在真实 iframe 视口内支持预设尺寸、连续缩放与网格标尺，切换尺寸不丢草稿。[吸收记录](docs/design-absorption.md)
+- **三层清爽侧栏**：分为「开始与定制 / 日常主力控件 Core / 专项扩展与实验室」，兼容全部 20 个 `#hash` 直达锚点、`/` 搜索、`⌘K` 意图命令中心与顶栏唯一换肤器 `UiAppearancePicker`。
+- **[12 套整页样板](https://margetrp-hub.github.io/AI-Design-System/#cases)**：含 8 套旗舰品牌母版（`apple` / `stripe` / `vercel` / `linear` / `astryx` / `kinetic` / `claude` / `ibm`）与 4 套扩展样板（`brutal-drop` / `nexus-command` / `ios-spatial` / `material-flow`），运行于真实 iframe 响应式视口并保留草稿。
+- **[场景与登录资产](https://margetrp-hub.github.io/AI-Design-System/#assets)**：提供四面扫描隧道管理员登录、五形态粒子场首页与分屏认证布局（各渲染引擎降级边界见 [平台边界](docs/platforms.md)）。
 
 ![完整页面案例与分组导航](docs/screenshots/cases.jpg)
-
-[背景与场景特效](https://margetrp-hub.github.io/AI-Design-System/#assets) 独立提供居中管理员扫描隧道登录、企业首页五形态粒子场（流带/球体/螺旋/环阵/星系）与分屏入口，Vue 与 React 共享布局及 `ui-auth-console-*` 样式配方。「液态 · 玻璃（`ios`）」与「霜降 · 冰川/黑金（`glass`）」支持可调透明度与 `UiSurface` 凸弧折射参数（`lensDepth` / `lensBend` / `lensDispersion`）；各引擎降级行为见 [平台边界](docs/platforms.md)。
-
 ![深网：四面扫描隧道与居中管理员入口](docs/screenshots/admin-login.png)
 ![星序：企业首页五形态粒子背景](docs/screenshots/particle-home.png)
 
-## 运行工坊
+## 快速启动与项目接入
 
-需要 Node.js 22.12+ 与 npm。
+需要 Node.js `22.12+`：
 
 ```sh
 git clone https://github.com/margetrp-hub/AI-Design-System.git
@@ -77,11 +90,7 @@ npm run build:registry
 npm run dev
 ```
 
-打开 `http://127.0.0.1:4318`。技术栈为 Vite、TypeScript、Vue 3、独立分层 CSS；Vue 使用 Reka UI 管理弹层与无障碍焦点，React 共用同一套 CSS、设计令牌与动效运行时，消费方无需安装 Tailwind（若宿主使用 Tailwind CSS v4，可直接导入 `layered.css`）。
-
-## 在自己的项目中使用
-
-运行 `npm run pack:ui`、`npm run pack:react` 或 `npm run pack:all`（产物统一输出至 `dist/packs/`；推送 `v*` Tag 时由 [release.yml](.github/workflows/release.yml) 自动校验打包发布），在消费方可通过 `npm run ui -- sync --target <dir> [--mode tgz|css|workspace] [--framework <vue|react|all>]` 一键同步生成的 `tokens`、`styles`、`effects`、`stream` 与框架包五个 **`1.24.0`** `.tgz`（或解包工作区包 / 纯静态 CSS + `appearance-presets.js`）。推荐按分层导入子路径与单语言切片，并用 `<UiTheme theme="paper">` 等规范预设键一行展开主题。详见 [接入指南](docs/integration.md)。
+本地预览默认监听 `http://127.0.0.1:4318`。消费项目可通过 `npm run pack:all` 与 `npm run ui -- sync --target <dir> --mode <tgz|workspace|css> --framework <vue|react>` 一键同步锁步包（详见 [接入指南](docs/integration.md) 与 [Releases](https://github.com/margetrp-hub/AI-Design-System/releases)）：
 
 ```vue
 <script setup lang="ts">
@@ -92,39 +101,33 @@ import '@ai-design-system/styles/languages/astryx.css'
 </script>
 <template>
   <UiTheme theme="paper">
-    <UiButton variant="primary">开始创作</UiButton>
+    <UiButton variant="primary">新建项目</UiButton>
   </UiTheme>
 </template>
 ```
 
-React 使用 `@ai-design-system/react/core`、`@ai-design-system/react/ai` 与 `@ai-design-system/react/effects`（`v1.24.0` 导出 **231 个生产组件**，设计令牌同步提供 `@ai-design-system/tokens/dtcg.tokens.json`）。包可本地构建或从 [Releases](https://github.com/margetrp-hub/AI-Design-System/releases) 获取，当前不向公共 npm registry 发布；完整类型签名以 [registry/manifest.json](registry/manifest.json) 为准。
+> Tailwind CSS v4 宿主可直接导入 `@ai-design-system/ui/layered.css` 或 `@ai-design-system/react/layered.css`。
 
-## 让 AI 直接使用
+## 原生 MCP 与 AI CLI
 
-将 [skills/ai-design-system](skills/ai-design-system) 安装至全局或项目 skills 目录调用 `$ai-design-system`，并在 Antigravity、Codex、Claude Code、Gemini CLI、Cursor、Grok Build 中挂载内置零依赖 **`ohlao-craft-ui` MCP Server**（`npm run ui:mcp` / `node scripts/mcp-server.mjs`，配置详见 [MCP 接入指南](docs/mcp.md)）。AI 会优先锁定 4 套默认精选主风格与第一级 Core 主力组件，查询真实 API 与 `--ui-*` 令牌，并在交付前执行 `audit` 与 `optimize` 双门禁。
+挂载 [skills/ai-design-system](skills/ai-design-system) 与零依赖 **`ohlao-craft-ui` MCP Server**（[MCP 指南](docs/mcp.md) · [AI 指南](docs/ai.md)），直接按任务意图检索真实导出、生成包含 9 大交互标准的简报并执行双门禁：
 
 ```sh
 npm run ui:mcp
 npm run ui -- doctor
+npm run ui -- brief --framework react --page admin --raw
+npm run ui -- find --framework vue 撤销
+npm run ui -- find --framework react 键盘指令
+npm run ui -- show --framework react UiButton --markdown
 npm run ui -- audit apps/catalog/src/cases --raw
 npm run ui -- optimize apps/catalog/src/cases --raw
-npm run ui -- brief --framework react --page landing --raw
-npm run ui -- list --framework react --layer core
-npm run ui -- find --framework vue 数据表
-npm run ui -- show --framework react UiDataTable
 ```
-
-> 用 OHLao Craft UI 做一个墨界（`theme="ink"` / `design="geist"`）风格的部署与日志总控页，使用侧栏工作台与 Mac 风格任务日志，明确加载、失败和重试状态。
-
-[MCP 接入指南](docs/mcp.md) · [AI 接入](docs/ai.md) · [任务组合](registry/tasks.json) · [规划与吸收方式](docs/architecture.md)
 
 ![流式日志设计实例](docs/screenshots/terminal.png)
 
-在线 AI / SSE 页面均为**浏览器模拟设计实例**，不连接真实模型或执行后端任务；生产接入 SSE 或 AG-UI 协议可直接调用 `@ai-design-system/stream`。
+> 在线 AI / SSE 演示均为**浏览器模拟实例**；生产环境接入真实 SSE 或 AG-UI 协议请使用 `@ai-design-system/stream`。
 
-## 支持与维护
-
-Vue 和 React 已完成桌面 Web、无边框桌面端（WebView2 / Electron）与移动端 H5 的构建、独立包安装及浏览器验收；Next.js SSR 需在消费宿主单独验证，Uni-app 与 React Native 目前仅提供数值化 token 映射。[平台边界](docs/platforms.md)
+## 质量验证与开源许可
 
 ```sh
 node scripts/bump-version.mjs --check
@@ -134,6 +137,4 @@ npm run test:browser
 npm run check:packages
 ```
 
-[实现验证](docs/verification.md) · [贡献方式](CONTRIBUTING.md) · [来源与许可](docs/design-absorption.md)
-
-自有实现使用 [MIT](LICENSE) 许可，第三方依赖与改编保留各自声明。栖间的机器人、家具与空间构图为原创，未包含 workstation-teacher 的角色、家具或源码；品牌启发的视觉语言不代表官方关联。
+支持桌面 Web、无边框桌面壳（WebView2 / Electron）与移动 H5（详见 [平台边界](docs/platforms.md) · [实现验证](docs/verification.md) · [架构分层](docs/architecture.md) · [吸收来源](docs/design-absorption.md)）。自有代码采用 [MIT](LICENSE) 许可，第三方声明保留于 `THIRD_PARTY_NOTICES.md`。

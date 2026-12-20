@@ -656,7 +656,7 @@ watchEffect(() => {
         <UiAlert
           tone="info"
           title="系统契约校验通过"
-          description="Vue 与 React 双端导出与 CSS 变量保持完全对齐。"
+          description="双端导出与 CSS 变量对齐"
         />
       </div>
 
@@ -801,7 +801,7 @@ watchEffect(() => {
         <UiCtaBand
           eyebrow="QUICK START"
           title="3 分钟接入设计工坊"
-          description="按需导入 core/ai/effects，兼容现有工程。"
+          description="按需导入分层样式"
           layout="banner"
           surface="tinted"
         >

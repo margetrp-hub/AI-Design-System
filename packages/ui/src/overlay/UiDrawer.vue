@@ -4,7 +4,7 @@ const open = defineModel<boolean>("open", { default: false });
 withDefaults(
   defineProps<{
     title: string;
-    description: string;
+    description?: string;
     side?: "right" | "bottom";
     preventClose?: boolean;
     returnFocus?: HTMLElement | null;

@@ -9,6 +9,7 @@ import {
   VALID_PAGES,
   runAudit,
   runBrief,
+  runComponentResource,
   runDoctor,
   runFind,
   runList,
@@ -45,12 +46,16 @@ export const TOOL_DEFINITIONS = [
   {
     name: "design_find",
     description:
-      "Search verified Vue 3 or React components by keywords and optional package layer (ranked by Tier 1 Core 30 mainline -> Tier 2 AI/Workbench -> Tier 3 specialty/optical lab).",
+      "Search verified Vue 3 or React components by task intent, keywords, or motion references (e.g. '撤销'/'undo', '键盘指令'/'快捷键', '渐进披露', '空状态'/'容错', ranked Tier 1 -> Tier 2 -> Tier 3).",
     inputSchema: {
       type: "object",
       properties: {
         framework: { type: "string", enum: VALID_FRAMEWORKS, description: "Target framework: vue or react" },
-        query: { type: "string", description: "Space-separated search keywords (e.g. 'data table', 'glass', 'chart')" },
+        query: {
+          type: "string",
+          description:
+            "Task intent or space-separated keywords (e.g. '撤销', 'undo', '键盘指令', '快捷键', '渐进披露', '空状态', '容错', 'data table')",
+        },
         layer: { type: "string", enum: VALID_LAYERS, description: "Optional package layer filter" },
       },
       required: ["framework", "query"],
@@ -59,13 +64,20 @@ export const TOOL_DEFINITIONS = [
   },
   {
     name: "design_show",
-    description: "Inspect full exported API metadata (props, models, events, slots, limits, examples, priority tier) of a component.",
+    description:
+      "Inspect full exported API metadata (props, models, events, slots, limits, examples, priority tier) or pure AI-ready Markdown spec (markdown=true) of a component.",
     inputSchema: {
       type: "object",
       properties: {
         framework: { type: "string", enum: VALID_FRAMEWORKS },
         query: { type: "string", description: "Component name or id (e.g. 'UiDataTable' or 'react:UiDataTable')" },
         layer: { type: "string", enum: VALID_LAYERS },
+        markdown: {
+          type: "boolean",
+          default: false,
+          description: "Return pure per-component Markdown spec (Props, --ui-* tokens, keyboard/a11y & reduced-motion contract) as primary text",
+        },
+        raw: { type: "boolean", default: false },
       },
       required: ["framework", "query"],
       additionalProperties: false,
@@ -88,7 +100,7 @@ export const TOOL_DEFINITIONS = [
   {
     name: "design_brief",
     description:
-      "Generate a DESIGN.md page brief with Reference Lock, 3-tier component & theme priority (4 curated main styles: paper/liquid/frost-gold/ink + Core 30 mainline), style layers, Decision Ledger, and Anti-AI-Slop checklist.",
+      "Generate a DESIGN.md page brief with Reference Lock, 9 interaction & self-explanatory copy standards (interactionStandards), 3-tier component & theme priority, style layers, Decision Ledger, and Anti-AI-Slop checklist.",
     inputSchema: {
       type: "object",
       properties: {
@@ -119,7 +131,8 @@ export const TOOL_DEFINITIONS = [
   },
   {
     name: "design_audit",
-    description: "Run OHLao Craft UI Anti-AI-Slop aesthetic gate on a target file or directory (.vue/.tsx/.ts/.css).",
+    description:
+      "Run OHLao Craft UI Anti-AI-Slop & interaction gate on a target file or directory (.vue/.tsx/.ts/.css), catching hardcoded colors, window.alert/window.confirm, verbose description copy, and layout-thrashing CSS.",
     inputSchema: {
       type: "object",
       properties: {
@@ -206,6 +219,23 @@ export const RESOURCE_DEFINITIONS = [
     description: "OHLao Craft UI architectural design contract & anti-slop rules (DESIGN.md)",
     mimeType: "text/markdown",
     filePath: path.join(root, "DESIGN.md"),
+  },
+];
+
+export const RESOURCE_TEMPLATES = [
+  {
+    uriTemplate: "design://component/{framework}/{name}",
+    name: "component-markdown-scoped",
+    title: "Component AI Markdown Spec (Framework-Scoped)",
+    description: "Pure Markdown specification for a Vue or React component (Props, --ui-* tokens, keyboard/a11y & reduced-motion contract)",
+    mimeType: "text/markdown",
+  },
+  {
+    uriTemplate: "design://component/{name}",
+    name: "component-markdown",
+    title: "Component AI Markdown Spec (Cross-Framework)",
+    description: "Pure Markdown specification across supported frameworks for a component (e.g. design://component/UiButton)",
+    mimeType: "text/markdown",
   },
 ];
 
@@ -326,7 +356,10 @@ function callTool(name, rawArgs) {
     case "design_find":
       return toToolResult(runFind({ framework: args.framework, layer: args.layer, query: args.query }));
     case "design_show":
-      return toToolResult(runShow({ framework: args.framework, layer: args.layer, query: args.query }));
+      return toToolResult(
+        runShow({ framework: args.framework, layer: args.layer, query: args.query }),
+        Boolean(args.markdown || args.raw),
+      );
     case "design_list":
       return toToolResult(runList({ framework: args.framework, layer: args.layer }));
     case "design_brief":
@@ -368,12 +401,13 @@ function getPromptPayload(name, args = {}) {
       `Goal: ${goal}`,
       "",
       "Required workflow:",
-      `1. Call \`design_brief\` (framework="${framework}", page="${page}"${design ? `, design="${design}"` : ""}) and lock the Reference Lock + Decision Ledger.`,
+      `1. Call \`design_brief\` (framework="${framework}", page="${page}"${design ? `, design="${design}"` : ""}) and lock the Reference Lock, Decision Ledger, and 9 Interaction Standards (\`interactionStandards\`).`,
       "2. Follow the 3-tier selection hierarchy: start from the 4 curated main styles (`paper` / `liquid` / `frost-gold` / `ink`) + Tier 1 Core 30 everyday components; add Tier 2 for AI/streaming/workbench workflows; query Tier 3 domain blocks or optical/WebGL shaders only when explicitly requested (never stuff rotary dials, pull-cords, or heavy WebGL shaders into routine admin/settings pages).",
-      "3. Call `design_show` / `design_prompt` for every component before writing code — never invent unexported props or slots.",
-      "4. Call `design_tokens` to inspect semantic tokens / CSS vars if custom styling is needed; prefer `--ui-*` variables over hardcoded hex values.",
-      "5. Import layered styles (`@ai-design-system/<ui|react>/layered.css` for Tailwind v4 or `core.css` + `languages/<design>.css`).",
-      "6. Run `design_audit` and `design_optimize` on the finished files before delivering.",
+      "3. Enforce Self-Explanatory Copy & Undo Over Confirm: never write narrating filler subtitles under headers/panels/forms (omit `description` unless non-obvious risk/limit <=60 chars); execute routine create/toggle/archive/reset optimistically in `0ms` + undoable `useToast` (`⌘Z`/`Ctrl+Z`), never `window.confirm()`.",
+      "4. Call `design_find` (supports task intents like `撤销`, `键盘指令`, `渐进披露`, `空状态`), `design_show`, and `design_prompt` before writing code — never invent unexported props or slots.",
+      "5. Call `design_tokens` to inspect semantic tokens / CSS vars if custom styling is needed; prefer `--ui-*` variables over hardcoded hex values.",
+      "6. Import layered styles (`@ai-design-system/<ui|react>/layered.css` for Tailwind v4 or `core.css` + `languages/<design>.css`).",
+      "7. Run `design_audit` and `design_optimize` on the finished files before delivering.",
     ].join("\n") + briefSnippet;
     return {
       description: `Build workflow for ${framework} ${page} page`,
@@ -389,15 +423,15 @@ function getPromptPayload(name, args = {}) {
       `Review and proactively optimize target \`${targetPath}\`${framework ? ` (${framework})` : ""} against OHLao Craft UI gates & 4-Layer Real Browser Verification.`,
       "",
       "Required review & optimization steps:",
-      `1. Call \`design_audit\` on \`${targetPath}\` to detect Anti-AI-Slop & theme-isolation violations (hardcoded indigo/violet, marketing filler, window.alert, inline #fff/#000, !important overrides, direct --ui-* token color overrides, transition: all, blur >= 30px, unthrottled scroll).`,
-      `2. Call \`design_optimize\` on \`${targetPath}\` with \`fix: ${autoFix}\` to prioritize performance/theme/aesthetic improvements (including container opacity dimming) and inspect expected benefits.`,
-      "3. Check `design://contract` (`DESIGN.md`) for color roles, 16/24/32/40px icon steps, concentric inner radii, text-autospace exemptions, and typography balance.",
+      `1. Call \`design_audit\` on \`${targetPath}\` to detect Anti-AI-Slop, interaction & theme-isolation violations (hardcoded indigo/violet, marketing filler, verbose-explanatory-copy in description="...", window.alert / window.confirm, inline #fff/#000, !important overrides, direct --ui-* token color overrides, transition: all, blur >= 30px, unthrottled scroll).`,
+      `2. Call \`design_optimize\` on \`${targetPath}\` with \`fix: ${autoFix}\` to prioritize performance/theme/interaction/copy improvements (including container opacity dimming and verbose descriptions) and inspect expected benefits.`,
+      "3. Check `design://contract` (`DESIGN.md`) for the 9 Interaction Standards, color roles, 16/24/32/40px icon steps, concentric inner radii, text-autospace exemptions, and typography balance.",
       "4. Replace full `style.css` / `languages.css` imports with `layered.css` or single-language CSS slices where applicable.",
-      "5. Verify rendered UI across the **4-Layer Browser Review Model**:",
-      "   - **Layer 1 (Technical Reachability)**: Direct URL refresh, auth guards, zero blank screens, zero console/page errors, zero critical 4xx/5xx, zero raw JSON payloads on initial viewport.",
-      "   - **Layer 2 (Content Contract)**: Core domain objects match route purpose; statuses show clear next actions (`unknown`/`manual`/`interrupted` remain visible and recoverable); empty states explain cause + next step; traceable source/timestamp.",
-      "   - **Layer 3 (Real User Journeys)**: Walk through primary creation/edit/retry/recovery/back-navigation flows (preserve filters/pagination on return; Chinese IME Enter does not prematurely submit).",
-      "   - **Layer 4 (Visual & Interaction Judgement)**: Primary/secondary hierarchy over flat card-in-card borders, action buttons close to objects, zero overlap at 390px and 1440px, and verified light/dark contrast.",
+      "5. Verify rendered UI across the **4-Layer Browser Review Model** & **9 Interaction Standards**:",
+      "   - **Layer 1 (Technical Reachability)**: Direct URL refresh, auth guards, zero blank screens, zero console/page errors, zero critical 4xx/5xx, zero raw JSON payloads on initial viewport (progressive disclosure).",
+      "   - **Layer 2 (Content & Self-Explanatory Copy)**: Zero narrating filler subtitles; crisp 2–5 char CJK / 1–3 word verbs, placeholders, and `<kbd>` hints; equal polish on empty/skeleton/error/long-text edge states (`0` CLS skeleton, draft-preserving inline retry).",
+      "   - **Layer 3 (Real User Journeys, Optimistic Undo & Keyboard)**: `/` search focus, `⌘K`/`Ctrl+K` intent command execution, `Esc` layered exit, Chinese IME `Enter` safety; `0ms` optimistic updates + undoable Toast (`⌘Z`/`Ctrl+Z`) instead of blocking confirms; persistent context (`Vue/React`, theme, filters, scroll).",
+      "   - **Layer 4 (Spatial Continuity & Visual Judgement)**: Shared spring indicator transitions (`transform`/`opacity`), primary/secondary hierarchy over card-in-card borders, zero overlap at 390px and 1440px, and verified light/dark contrast.",
       "   - Report unresolved blockers as `P0` (release blocker), `P1` (must schedule), or `P2` (polish).",
     ].join("\n");
     return {
@@ -455,7 +489,7 @@ export function handleJsonRpcMessage(msg) {
         },
         serverInfo: SERVER_INFO,
         instructions:
-          "OHLao Craft UI native MCP server. Default to the 3-tier hierarchy: Tier 1 (4 curated main styles paper/liquid/frost-gold/ink + Core 30 everyday components) -> Tier 2 (AI & workbench suite) -> Tier 3 (domain blocks & optical/WebGL lab only when explicitly requested; never place rotary dials, pull-cords, or heavy shaders in routine admin pages). Call design_brief / design_find / design_show / design_prompt / design_tokens before coding, and run design_audit + design_optimize before delivery.",
+          "OHLao Craft UI native MCP server. Default to the 3-tier hierarchy (4 curated main styles paper/liquid/frost-gold/ink + Core 30 everyday components -> Tier 2 AI/workbench -> Tier 3 domain/optical lab on explicit request only) and enforce the 9 Interaction Standards: self-explanatory zero-filler copy, progressive disclosure, spatial continuity, keyboard/command-first (/ & ⌘K), 0ms optimistic updates, undo over confirm (⌘Z Toast, never window.confirm), polished edge states, context-awareness, and intent-driven flows. Call design_brief / design_find / design_show / design_prompt / design_tokens before coding, and run design_audit + design_optimize before delivery.",
       });
     }
     case "notifications/initialized":
@@ -484,9 +518,26 @@ export function handleJsonRpcMessage(msg) {
           mimeType,
         })),
       });
+    case "resources/templates/list":
+      return jsonRpcResult(id, { resourceTemplates: RESOURCE_TEMPLATES });
     case "resources/read": {
       if (typeof params.uri !== "string" || !params.uri) {
         return jsonRpcError(id, -32602, "Invalid params: resources/read requires uri");
+      }
+      const dynRes = runComponentResource(params.uri);
+      if (dynRes) {
+        if (dynRes.exitCode !== 0) {
+          return jsonRpcError(id, -32002, dynRes.payload.message ?? `Resource not found: ${params.uri}`, { uri: params.uri });
+        }
+        return jsonRpcResult(id, {
+          contents: [
+            {
+              uri: dynRes.payload.uri,
+              mimeType: dynRes.payload.mimeType,
+              text: dynRes.payload.text,
+            },
+          ],
+        });
       }
       const resDef = RESOURCE_DEFINITIONS.find((r) => r.uri === params.uri);
       if (!resDef) {

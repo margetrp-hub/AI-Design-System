@@ -75,12 +75,15 @@ function onKeyDown(event: KeyboardEvent) {
     >
       <defs>
         <linearGradient :id="gradId" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="currentColor" stop-opacity="0.28" />
+          <stop offset="0%" stop-color="currentColor" stop-opacity="0.24" />
           <stop offset="100%" stop-color="currentColor" stop-opacity="0.01" />
         </linearGradient>
       </defs>
+      <line class="ui-spark-area-grid" x1="12" :y1="height * 0.25" :x2="width - 12" :y2="height * 0.25" />
+      <line class="ui-spark-area-grid" x1="12" :y1="height * 0.5" :x2="width - 12" :y2="height * 0.5" />
+      <line class="ui-spark-area-grid" x1="12" :y1="height * 0.75" :x2="width - 12" :y2="height * 0.75" />
       <path v-if="series.areaPath" :d="series.areaPath" :fill="`url(#${gradId})`" />
-      <path v-if="series.linePath" class="ui-spark-area-line" :d="series.linePath" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+      <path v-if="series.linePath" class="ui-spark-area-line" :d="series.linePath" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
       <line
         v-if="activePoint"
         class="ui-spark-area-guide"
@@ -101,10 +104,17 @@ function onKeyDown(event: KeyboardEvent) {
       />
       <circle
         v-if="activePoint"
+        class="ui-spark-area-halo"
+        :cx="activePoint.x"
+        :cy="activePoint.y"
+        r="8"
+      />
+      <circle
+        v-if="activePoint"
         class="ui-spark-area-dot"
         :cx="activePoint.x"
         :cy="activePoint.y"
-        r="4"
+        r="3.8"
       />
     </svg>
   </figure>

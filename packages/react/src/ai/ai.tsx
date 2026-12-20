@@ -1,6 +1,12 @@
 "use client";
-import { useId, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
+import { Fragment, useId, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode } from "react";
 import { classes } from "../primitives/primitives.js";
+import {
+  validateGenerativeUiSpec,
+  type GenerativeUiCatalog,
+  type GenerativeUiNode,
+} from "@ai-design-system/stream";
+import { sampleSparkSeries } from "@ai-design-system/effects";
 export interface UiAiComposerProps {
   value: string;
   onValueChange: (value: string) => void;
@@ -463,5 +469,291 @@ export function UiGhostInput({
         </span>
       ) : null}
     </div>
+  );
+}
+
+export interface UiGenerativeViewProps {
+  spec: unknown;
+  catalog?: GenerativeUiCatalog;
+  streaming?: boolean;
+  maxDepth?: number;
+  maxNodes?: number;
+  showDiagnostics?: boolean;
+  emptyText?: string;
+  label?: string;
+  className?: string;
+}
+
+function genStr(v: unknown, fallback = ""): string {
+  if (typeof v === "string") return v;
+  if (typeof v === "number" || typeof v === "boolean") return String(v);
+  return fallback;
+}
+
+function genNums(v: unknown): number[] {
+  if (!Array.isArray(v)) return [];
+  return v.filter((n): n is number => typeof n === "number" && Number.isFinite(n));
+}
+
+function renderGenSpark(values: number[], width: number, height: number, area = false): ReactNode {
+  if (values.length < 2) return null;
+  const s = sampleSparkSeries(values, width, height, 3);
+  const last = s.points[s.points.length - 1];
+  return (
+    <svg className="ui-gen-spark-svg" viewBox={`0 0 ${width} ${height}`} aria-hidden="true">
+      {area ? (
+        <>
+          <line className="ui-gen-spark-grid" x1={0} y1={height * 0.25} x2={width} y2={height * 0.25} />
+          <line className="ui-gen-spark-grid" x1={0} y1={height * 0.65} x2={width} y2={height * 0.65} />
+          <path className="ui-gen-spark-area" d={s.areaPath} />
+        </>
+      ) : null}
+      <path className="ui-gen-spark-line" d={s.linePath} fill="none" />
+      {last ? <circle className="ui-gen-spark-dot" cx={last.x} cy={last.y} r={2.5} /> : null}
+    </svg>
+  );
+}
+
+function renderGenerativeNode(node: GenerativeUiNode): ReactNode {
+  const { id, type, props: p, children = [] } = node;
+
+  if (type === "stack") {
+    const direction = p.direction === "row" ? "row" : "column";
+    const gap = typeof p.gap === "number" ? `${p.gap}px` : genStr(p.gap, "12px");
+    return (
+      <div key={id} className="ui-gen-stack" data-direction={direction} style={{ gap }}>
+        {children.map(renderGenerativeNode)}
+      </div>
+    );
+  }
+  if (type === "grid") {
+    const cols = typeof p.columns === "number" ? Math.max(1, Math.min(6, Math.round(p.columns))) : 2;
+    const gap = typeof p.gap === "number" ? `${p.gap}px` : genStr(p.gap, "12px");
+    return (
+      <div
+        key={id}
+        className="ui-gen-grid"
+        style={{ "--ui-gen-cols": String(cols), gap } as CSSProperties}
+      >
+        {children.map(renderGenerativeNode)}
+      </div>
+    );
+  }
+  if (type === "stat-strip") {
+    return (
+      <div key={id} className="ui-stat-strip" aria-label={genStr(p.label) || undefined}>
+        {children.map(renderGenerativeNode)}
+      </div>
+    );
+  }
+  if (type === "panel") {
+    const title = genStr(p.title);
+    const eyebrow = genStr(p.eyebrow);
+    const description = genStr(p.description);
+    return (
+      <section key={id} className="ui-panel ui-gen-panel" data-tone={genStr(p.tone) || undefined}>
+        {title || eyebrow || description ? (
+          <header className="ui-gen-panel-head">
+            {eyebrow ? <span className="ui-gen-eyebrow">{eyebrow}</span> : null}
+            {title ? <strong className="ui-gen-panel-title">{title}</strong> : null}
+            {description ? <p className="ui-gen-panel-desc">{description}</p> : null}
+          </header>
+        ) : null}
+        <div className="ui-gen-panel-body">{children.map(renderGenerativeNode)}</div>
+      </section>
+    );
+  }
+  if (type === "stat-card") {
+    const series = genNums(p.sparkline);
+    const delta = genStr(p.delta);
+    const hint = genStr(p.hint);
+    return (
+      <article
+        key={id}
+        className="ui-stat-card"
+        data-variant={p.variant === "strip" ? "strip" : "card"}
+        data-tone={genStr(p.tone) || undefined}
+      >
+        <div className="ui-stat-head">
+          <span className="ui-stat-label">{genStr(p.label)}</span>
+          {delta ? <span className="ui-stat-delta">{delta}</span> : null}
+        </div>
+        <div className="ui-stat-body">
+          <strong className="ui-stat-value">{genStr(p.value, "—")}</strong>
+          {series.length >= 2 ? renderGenSpark(series, 88, 28, false) : null}
+        </div>
+        {hint ? <p className="ui-stat-hint">{hint}</p> : null}
+      </article>
+    );
+  }
+  if (type === "spark-area") {
+    const series = genNums(p.values);
+    const unit = genStr(p.unit);
+    const latest = series.length ? `${series[series.length - 1]}${unit}` : "—";
+    const height = typeof p.height === "number" ? Math.max(48, Math.min(200, p.height)) : 88;
+    return (
+      <figure key={id} className="ui-gen-spark-card" data-tone={genStr(p.tone) || undefined}>
+        <figcaption className="ui-gen-spark-head">
+          <span>{genStr(p.label, "趋势")}</span>
+          <strong>{latest}</strong>
+        </figcaption>
+        {renderGenSpark(series, 280, height, true)}
+      </figure>
+    );
+  }
+  if (type === "alert") {
+    const title = genStr(p.title);
+    const desc = genStr(p.description);
+    return (
+      <div key={id} className="ui-alert" role="status" data-tone={genStr(p.tone, "info")}>
+        {title ? <strong>{title}</strong> : null}
+        {desc ? <p>{desc}</p> : null}
+      </div>
+    );
+  }
+  if (type === "badge") {
+    return (
+      <span key={id} className="ui-badge" data-tone={genStr(p.tone, "neutral")}>
+        {genStr(p.label)}
+      </span>
+    );
+  }
+  if (type === "table") {
+    const columns = Array.isArray(p.columns) ? p.columns.map((c) => genStr(c)) : [];
+    const rows = Array.isArray(p.rows) ? p.rows : [];
+    const caption = genStr(p.caption);
+    return (
+      <div key={id} className="ui-gen-table-wrap">
+        <table className="ui-table ui-gen-table">
+          {caption ? <caption>{caption}</caption> : null}
+          {columns.length ? (
+            <thead>
+              <tr>
+                {columns.map((col, idx) => (
+                  <th key={idx}>{col}</th>
+                ))}
+              </tr>
+            </thead>
+          ) : null}
+          <tbody>
+            {rows.map((row, rIdx) => {
+              const cells = Array.isArray(row)
+                ? row.map((v) => genStr(v))
+                : row && typeof row === "object"
+                  ? columns.map((col) => genStr((row as Record<string, unknown>)[col]))
+                  : [genStr(row)];
+              return (
+                <tr key={rIdx}>
+                  {cells.map((cell, cIdx) => (
+                    <td key={cIdx}>{cell}</td>
+                  ))}
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+    );
+  }
+  if (type === "kv-list") {
+    const items = Array.isArray(p.items) ? p.items : [];
+    const title = genStr(p.title);
+    return (
+      <div key={id} className="ui-gen-kv-wrap">
+        {title ? <strong className="ui-gen-kv-title">{title}</strong> : null}
+        <dl className="ui-gen-kv">
+          {items.map((entry, idx) => {
+            const obj = entry && typeof entry === "object" ? (entry as Record<string, unknown>) : {};
+            return (
+              <Fragment key={idx}>
+                <dt>{genStr(obj.label ?? obj.key)}</dt>
+                <dd>{genStr(obj.value)}</dd>
+              </Fragment>
+            );
+          })}
+        </dl>
+      </div>
+    );
+  }
+  if (type === "code") {
+    const title = genStr(p.title);
+    const lang = genStr(p.language);
+    return (
+      <div key={id} className="ui-gen-code">
+        {title || lang ? (
+          <header className="ui-gen-code-head">
+            <span>{title || lang}</span>
+            {title && lang ? <code>{lang}</code> : null}
+          </header>
+        ) : null}
+        <pre>
+          <code>{genStr(p.code)}</code>
+        </pre>
+      </div>
+    );
+  }
+  return (
+    <p
+      key={id}
+      className="ui-gen-text"
+      data-variant={genStr(p.variant, "body")}
+      data-muted={p.muted ? "true" : undefined}
+    >
+      {genStr(p.content)}
+    </p>
+  );
+}
+
+export function UiGenerativeView({
+  spec,
+  catalog,
+  streaming = false,
+  maxDepth = 6,
+  maxNodes = 80,
+  showDiagnostics = false,
+  emptyText = "暂无可渲染的生成式界面结构",
+  label = "生成式界面视图",
+  className,
+}: UiGenerativeViewProps) {
+  const validated = useMemo(
+    () =>
+      validateGenerativeUiSpec(spec, {
+        catalog,
+        maxDepth,
+        maxNodes,
+        allowPartial: true,
+      }),
+    [spec, catalog, maxDepth, maxNodes],
+  );
+
+  return (
+    <section
+      className={classes("ui-generative-view", className)}
+      aria-label={label}
+      data-streaming={streaming || validated.partial ? "true" : undefined}
+      data-ok={validated.ok ? "true" : "false"}
+    >
+      {validated.root ? (
+        renderGenerativeNode(validated.root)
+      ) : (
+        <div className="ui-gen-empty" role="status">
+          {emptyText}
+        </div>
+      )}
+      {showDiagnostics && validated.issues.length > 0 ? (
+        <details className="ui-gen-diagnostics">
+          <summary>
+            安全校验拦截 {validated.issues.length} 项（已剥离 {validated.strippedProps} 个不安全属性）
+          </summary>
+          <ul>
+            {validated.issues.map((issue, idx) => (
+              <li key={idx}>
+                <code>{issue.code}</code> {issue.path} — {issue.message}
+              </li>
+            ))}
+          </ul>
+        </details>
+      ) : null}
+    </section>
   );
 }

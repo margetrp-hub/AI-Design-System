@@ -306,7 +306,7 @@ onBeforeUnmount(() => clearTimeout(thinkTimer));
         <UiApprovalCard
           v-if="!preview"
           title="在共享评阅目录生成季度归因修订草稿"
-          description="Agent 请求将归因摘要写入只读评阅草稿文件，以便团队成员逐段批注，不会修改线上配置。"
+          description="写入只读审阅草稿（不影响线上）"
           risk="medium"
           :status="approvalStatus"
           :details="approvalDetails"

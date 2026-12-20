@@ -20,12 +20,12 @@ withDefaults(
     label?: string;
   }>(),
   {
-    searchPlaceholder: "搜索关键词…",
+    searchPlaceholder: "搜索…",
     searchLabel: "筛选搜索",
     activeFilters: () => [],
-    moreLabel: "更多筛选",
-    clearLabel: "清空筛选",
-    label: "筛选工具栏",
+    moreLabel: "筛选",
+    clearLabel: "清空",
+    label: "筛选",
   },
 );
 
@@ -47,6 +47,12 @@ const moreOpen = ref(false);
           class="ui-input"
           :placeholder="searchPlaceholder"
           :aria-label="searchLabel"
+          @keydown.esc="
+            if (searchModel) {
+              $event.preventDefault();
+              searchModel = '';
+            }
+          "
         />
       </div>
       <div v-if="$slots.filters" class="ui-filter-group">

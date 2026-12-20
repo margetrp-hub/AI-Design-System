@@ -113,7 +113,6 @@ const AdditionalExamples = defineAsyncComponent(
     <UiDialog
       v-model:open="demoDialogOpen"
       title="编辑空间"
-      description="修改名称后，可以应用或明确放弃草稿。"
       :prevent-close="demoDraft !== demoDraftSaved"
       @close-request="demoDiscard = true"
     >
@@ -127,12 +126,11 @@ const AdditionalExamples = defineAsyncComponent(
           <template #trigger>
             <UiButton variant="ghost">打开嵌套浮层</UiButton>
           </template>
-          <p>按 Escape 先关闭这个浮层，再返回编辑。</p>
+          <p>Escape 先关闭当前浮层。</p>
         </UiPopover>
         <UiAlert
           v-if="demoDiscard"
           title="修改尚未应用"
-          description="继续编辑，或者放弃本次修改。"
           tone="warning"
         >
           <div class="ui-actions">

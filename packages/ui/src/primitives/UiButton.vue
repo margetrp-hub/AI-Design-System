@@ -1,5 +1,7 @@
 <script setup lang="ts">
-import { onUnmounted, ref } from "vue";
+import { computed, onUnmounted, ref, useAttrs } from "vue";
+
+defineOptions({ inheritAttrs: false });
 
 const props = withDefaults(
   defineProps<{
@@ -21,6 +23,11 @@ const props = withDefaults(
 );
 
 const emit = defineEmits<{ holdConfirm: [] }>();
+const attrs = useAttrs();
+const forwardedAttrs = computed(() => {
+  const { onClick: _onClick, ...rest } = attrs;
+  return rest;
+});
 const btnEl = ref<HTMLButtonElement>();
 let rafId: number | null = null;
 let startTime = 0;
@@ -79,6 +86,10 @@ function onKeyDown(event: KeyboardEvent) {
     cancelHold();
     return;
   }
+  if (props.loading && (event.key === " " || event.key === "Enter")) {
+    event.preventDefault();
+    return;
+  }
   if (
     props.holdDuration &&
     props.holdDuration > 0 &&
@@ -93,15 +104,33 @@ function onKeyUp(event: KeyboardEvent) {
   if (event.key === " " || event.key === "Enter") cancelHold();
 }
 
+function onClick(event: MouseEvent) {
+  if (props.disabled || props.loading) {
+    event.preventDefault();
+    event.stopPropagation();
+    return;
+  }
+  const raw = attrs.onClick;
+  if (Array.isArray(raw)) {
+    for (const fn of raw) {
+      if (typeof fn === "function") fn(event);
+    }
+  } else if (typeof raw === "function") {
+    raw(event);
+  }
+}
+
 onUnmounted(cancelHold);
 </script>
 <template>
   <button
+    v-bind="forwardedAttrs"
     ref="btnEl"
     class="ui-button"
     :data-variant="variant"
     :data-size="size"
     :data-block="block || undefined"
+    :data-loading="loading ? 'true' : undefined"
     :data-hold="holdDuration && holdDuration > 0 ? 'true' : undefined"
     :style="
       holdDuration && holdDuration > 0
@@ -109,8 +138,10 @@ onUnmounted(cancelHold);
         : undefined
     "
     :type="type"
-    :disabled="disabled || loading"
+    :disabled="disabled || undefined"
+    :aria-disabled="disabled || loading || undefined"
     :aria-busy="loading || undefined"
+    @click="onClick"
     @pointerdown="onPointerDown"
     @pointerup="cancelHold"
     @pointerleave="cancelHold"

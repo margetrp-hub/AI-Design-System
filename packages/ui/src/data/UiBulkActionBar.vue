@@ -12,8 +12,8 @@ withDefaults(
   {
     unitLabel: "项",
     sticky: false,
-    clearLabel: "取消全选",
-    label: "批量操作栏",
+    clearLabel: "清空",
+    label: "批量操作",
   },
 );
 
@@ -28,7 +28,7 @@ const emit = defineEmits<{ clear: [] }>();
     :aria-label="label"
   >
     <span class="ui-bulk-bar-count"
-      >已选择 {{ selectedCount }} {{ unitLabel }}</span
+      >已选 {{ selectedCount }} {{ unitLabel }}</span
     >
     <div class="ui-bulk-bar-actions">
       <slot name="actions" />

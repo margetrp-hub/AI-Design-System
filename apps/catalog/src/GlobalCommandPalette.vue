@@ -33,40 +33,60 @@ import {
   UiBadge,
   UiDialog,
   coreDesignChoices,
+  type Density,
   type DesignStyle,
   type Mode,
   type ThemePackName,
 } from "@ai-design-system/ui";
 import {
   ArrowRight,
+  Code2,
+  Compass,
+  Copy,
+  ExternalLink,
+  FileText,
   Link2,
   Moon,
+  Rows3,
   RotateCcw,
   Search,
   Sparkles,
   Sun,
+  Undo2,
   X,
 } from "@lucide/vue";
 import { curatedFlagshipThemes, groups } from "./library";
 import { resolveComponentRoute } from "./examples/component-routes";
+import {
+  WORKSHOP_INTENTS,
+  buildSystemAiMarkdown,
+  copyClipboardText,
+  getLlmsTxtHref,
+  latestUndoEntry,
+  notifyWorkshopToast,
+  setWorkshopFramework,
+  undoLastWorkshopAction,
+  workshopFramework,
+  type WorkshopIntentRecipe,
+} from "./workshop-context";
 
-type CommandItem =
-  | {
-      key: string;
-      group: "actions" | "pages" | "components" | "rescue";
-      title: string;
-      subtitle: string;
-      badge?: string;
-      shortcut?: string;
-      icon?: Component;
-      run: () => void;
-    };
+type CommandItem = {
+  key: string;
+  group: "intents" | "actions" | "pages" | "components" | "rescue";
+  title: string;
+  subtitle: string;
+  badge?: string;
+  shortcut?: string;
+  icon?: Component;
+  run: () => void;
+};
 
 const open = defineModel<boolean>("open", { default: false });
 
 const props = defineProps<{
   activeView: string;
   mode: Mode;
+  density: Density;
   visualLanguage: DesignStyle;
   activePack?: string;
   icons: Record<string, Component>;
@@ -75,11 +95,17 @@ const props = defineProps<{
 const emit = defineEmits<{
   navigate: [target: string | { view: string; component?: string }];
   toggleMode: [];
+  toggleDensity: [];
   selectDesign: [design: DesignStyle];
   selectPack: [pack: ThemePackName];
   resetAppearance: [];
   copyCurrentUrl: [];
+  copyInstallCommand: [];
 }>();
+
+const isMac =
+  typeof navigator !== "undefined" &&
+  /Mac|iPhone|iPad|iPod/i.test(navigator.platform || navigator.userAgent);
 
 const query = ref("");
 const activeIndex = ref(0);
@@ -94,38 +120,147 @@ async function ensureIndexLoaded() {
   indexLoaded.value = true;
 }
 
+function runIntent(intent: WorkshopIntentRecipe) {
+  if (intent.pack) {
+    emit("selectPack", intent.pack);
+    return;
+  }
+  if (intent.view && intent.component) {
+    emit("navigate", { view: intent.view, component: intent.component });
+    return;
+  }
+  if (intent.view) {
+    emit("navigate", intent.view);
+  }
+}
+
+const intentItems = computed<CommandItem[]>(() => {
+  const q = query.value.trim().toLocaleLowerCase();
+  return WORKSHOP_INTENTS.map<CommandItem>((intent) => ({
+    key: `intent:${intent.id}`,
+    group: "intents",
+    title: intent.label,
+    subtitle: intent.meta,
+    badge: intent.pack ? "换肤" : "意图",
+    icon: Compass,
+    run: () => runIntent(intent),
+  })).filter((item) => {
+    if (!q) return true;
+    return `${item.title} ${item.subtitle}`.toLocaleLowerCase().includes(q);
+  });
+});
+
 const quickActions = computed<CommandItem[]>(() => {
+  const nextFw = workshopFramework.value === "vue" ? "react" : "vue";
+  const curFwLabel = workshopFramework.value === "vue" ? "Vue 3" : "React";
+  const undo = latestUndoEntry.value;
   const base: CommandItem[] = [
+    ...(undo
+      ? [
+          {
+            key: "action:undo",
+            group: "actions" as const,
+            title: `撤销 · ${undo.title}`,
+            subtitle: "回滚上一步变更",
+            shortcut: isMac ? "⌘Z" : "Ctrl Z",
+            icon: Undo2,
+            run: () => {
+              undoLastWorkshopAction();
+            },
+          },
+        ]
+      : []),
+    {
+      key: "action:toggle-framework",
+      group: "actions",
+      title: nextFw === "react" ? "切换为 React 视角" : "切换为 Vue 视角",
+      subtitle: `当前代码上下文：${curFwLabel}`,
+      badge: curFwLabel,
+      icon: Code2,
+      run: () => setWorkshopFramework(nextFw),
+    },
     {
       key: "action:toggle-mode",
       group: "actions",
-      title: props.mode === "light" ? "切换为深色模式" : "切换为浅色模式",
-      subtitle: "全站明暗主题即时切换",
+      title: props.mode === "light" ? "切换深色模式" : "切换浅色模式",
+      subtitle: "全站明暗即时切换",
       shortcut: "Alt D",
       icon: props.mode === "light" ? Moon : Sun,
       run: () => emit("toggleMode"),
     },
     {
-      key: "action:copy-url",
+      key: "action:toggle-density",
       group: "actions",
-      title: "复制当前页面直达链接",
-      subtitle: "分享当前路由与演示上下文",
-      icon: Link2,
-      run: () => emit("copyCurrentUrl"),
+      title: props.density === "compact" ? "切换舒适密度" : "切换紧凑密度",
+      subtitle: `当前：${props.density === "compact" ? "紧凑" : "舒适"}`,
+      icon: Rows3,
+      run: () => emit("toggleDensity"),
+    },
+    {
+      key: "action:copy-ai-markdown",
+      group: "actions",
+      title: `复制 ${curFwLabel} AI 规范 (Markdown)`,
+      subtitle: "安装 · 分层导入 · Agent 令牌守则",
+      badge: "AI MD",
+      icon: FileText,
+      run: () => {
+        void copyClipboardText(
+          buildSystemAiMarkdown(workshopFramework.value),
+        ).then((ok) => {
+          notifyWorkshopToast({
+            title: ok ? "已复制 AI Markdown" : "复制失败",
+            description: ok ? `${curFwLabel} · 接入规范` : undefined,
+            tone: ok ? "success" : "warning",
+          });
+        });
+      },
+    },
+    {
+      key: "action:open-llms-txt",
+      group: "actions",
+      title: "打开 llms.txt（AI 全量索引）",
+      subtitle: "机器可读 Core 30 与风格索引",
+      badge: "llms.txt",
+      icon: ExternalLink,
+      run: () => {
+        if (typeof window !== "undefined") {
+          window.open(getLlmsTxtHref(), "_blank", "noopener");
+        }
+        notifyWorkshopToast({
+          title: "已打开 llms.txt",
+          tone: "info",
+        });
+      },
+    },
+    {
+      key: "action:copy-install",
+      group: "actions",
+      title: `复制 ${curFwLabel} 安装命令`,
+      subtitle: "5 个离线 .tgz 依赖包",
+      icon: Copy,
+      run: () => emit("copyInstallCommand"),
     },
     {
       key: "action:reset-appearance",
       group: "actions",
-      title: "恢复默认外观配置",
-      subtitle: "重置视觉语言、配色与字号",
+      title: "重置默认外观",
+      subtitle: "支持 ⌘Z 一键撤销",
       icon: RotateCcw,
       run: () => emit("resetAppearance"),
+    },
+    {
+      key: "action:copy-url",
+      group: "actions",
+      title: "复制当前页面链接",
+      subtitle: "保留锚点与演示参数",
+      icon: Link2,
+      run: () => emit("copyCurrentUrl"),
     },
   ];
   const flagshipPacks: CommandItem[] = curatedFlagshipThemes.map((pack) => ({
     key: `action:pack:${pack.id}`,
     group: "actions",
-    title: `精选主风格 · ${pack.label}`,
+    title: `主风格 · ${pack.label}`,
     subtitle: pack.craftNote,
     badge: props.activePack === pack.id ? "当前" : "精选",
     icon: Sparkles,
@@ -134,15 +269,15 @@ const quickActions = computed<CommandItem[]>(() => {
   const designs: CommandItem[] = coreDesignChoices.map(([id, label]) => ({
     key: `action:design:${id}`,
     group: "actions",
-    title: `扩展风格 · ${label}`,
-    subtitle: "切换整站视觉语言与材质预设",
-    badge: props.visualLanguage === id ? "当前" : "风格",
+    title: `风格 · ${label}`,
+    subtitle: id,
+    badge: props.visualLanguage === id ? "当前" : undefined,
     icon: Sparkles,
     run: () => emit("selectDesign", id),
   }));
   const q = query.value.trim().toLocaleLowerCase();
-  if (!q) return [...base, ...flagshipPacks];
-  return [...base, ...flagshipPacks, ...designs].filter((item) =>
+  if (!q) return [...flagshipPacks, ...base];
+  return [...flagshipPacks, ...base, ...designs].filter((item) =>
     `${item.title} ${item.subtitle}`.toLocaleLowerCase().includes(q),
   );
 });
@@ -156,12 +291,12 @@ const pageItems = computed<CommandItem[]>(() => {
         .toLocaleLowerCase()
         .includes(q);
     })
-    .slice(0, q ? 8 : 6)
+    .slice(0, q ? 8 : 5)
     .map((g) => ({
       key: `page:${g.id}`,
       group: "pages" as const,
       title: g.label,
-      subtitle: g.short || g.description,
+      subtitle: g.short,
       badge: props.activeView === g.id ? "当前" : undefined,
       icon: props.icons[g.id],
       run: () => emit("navigate", g.id),
@@ -172,9 +307,17 @@ const componentItems = computed<CommandItem[]>(() => {
   const q = query.value.trim().toLocaleLowerCase();
   if (!q || !indexLoaded.value) return [];
   const terms = q.split(/\s+/).filter(Boolean);
+  const preferredFw = workshopFramework.value;
+  const ordered = [...indexItems.value].sort((a, b) =>
+    a.framework === preferredFw && b.framework !== preferredFw
+      ? -1
+      : b.framework === preferredFw && a.framework !== preferredFw
+        ? 1
+        : 0,
+  );
   const seen = new Set<string>();
   const matches: CommandItem[] = [];
-  for (const item of indexItems.value) {
+  for (const item of ordered) {
     if (seen.has(item.name)) continue;
     const hay = `${item.name} ${item.purpose} ${item.domain} ${item.keywords.join(" ")}`.toLocaleLowerCase();
     if (!terms.every((t) => hay.includes(t))) continue;
@@ -185,7 +328,7 @@ const componentItems = computed<CommandItem[]>(() => {
       group: "components",
       title: item.name,
       subtitle: item.purpose,
-      badge: item.layer,
+      badge: `${item.framework.toUpperCase()} · ${item.layer}`,
       run: () => emit("navigate", { view, component: item.name }),
     });
     if (matches.length >= 12) break;
@@ -193,10 +336,28 @@ const componentItems = computed<CommandItem[]>(() => {
   return matches;
 });
 
+const rescueSuggestions = computed<string[]>(() => {
+  const q = query.value.trim();
+  if (!q || !indexItems.value.length) return [];
+  const uniqueNames: Array<{ name: string; keywords: string[]; purpose: string }> = [];
+  const seen = new Set<string>();
+  for (const item of indexItems.value) {
+    if (seen.has(item.name)) continue;
+    seen.add(item.name);
+    uniqueNames.push(item);
+  }
+  return findZeroResultSuggestions(q, uniqueNames, {
+    limit: 4,
+    minScore: 0.2,
+    getText: (item) => [item.name, item.purpose, ...item.keywords],
+  }).map((i) => i.name);
+});
+
 const rescueItems = computed<CommandItem[]>(() => {
   const q = query.value.trim();
   if (
     !q ||
+    intentItems.value.length > 0 ||
     quickActions.value.length > 0 ||
     pageItems.value.length > 0 ||
     componentItems.value.length > 0
@@ -211,8 +372,8 @@ const rescueItems = computed<CommandItem[]>(() => {
     uniqueComponents.push(item);
   }
   const matchedComps = findZeroResultSuggestions(q, uniqueComponents, {
-    limit: 5,
-    minScore: 0.34,
+    limit: 4,
+    minScore: 0.24,
     getText: (item) => [item.name, item.purpose, ...item.keywords],
   }).map<CommandItem>((item) => {
     const { view } = resolveComponentRoute(item.name, item.domain, item.layer);
@@ -221,21 +382,21 @@ const rescueItems = computed<CommandItem[]>(() => {
       group: "rescue",
       title: item.name,
       subtitle: item.purpose,
-      badge: "近似推荐",
+      badge: "纠错推荐",
       run: () => emit("navigate", { view, component: item.name }),
     };
   });
   if (matchedComps.length) return matchedComps;
   return findZeroResultSuggestions(q, groups, {
-    limit: 4,
-    minScore: 0.3,
+    limit: 3,
+    minScore: 0.24,
     getText: (g) => [g.label, g.title, g.id, g.short || ""],
   }).map<CommandItem>((g) => ({
     key: `rescue:page:${g.id}`,
     group: "rescue",
     title: g.label,
-    subtitle: g.short || g.description,
-    badge: "页面推荐",
+    subtitle: g.short,
+    badge: "近似频道",
     icon: props.icons[g.id],
     run: () => emit("navigate", g.id),
   }));
@@ -243,23 +404,26 @@ const rescueItems = computed<CommandItem[]>(() => {
 
 const sections = computed(() => {
   const list: Array<{ id: string; label: string; items: CommandItem[] }> = [];
-  if (quickActions.value.length) {
-    list.push({ id: "actions", label: "快捷操作", items: quickActions.value });
+  if (intentItems.value.length) {
+    list.push({ id: "intents", label: "意图直达", items: intentItems.value });
   }
-  if (pageItems.value.length) {
-    list.push({ id: "pages", label: "工坊页面", items: pageItems.value });
+  if (quickActions.value.length) {
+    list.push({ id: "actions", label: "指令动作", items: quickActions.value });
   }
   if (componentItems.value.length) {
     list.push({
       id: "components",
-      label: "直达组件演示",
+      label: "匹配组件",
       items: componentItems.value,
     });
+  }
+  if (pageItems.value.length) {
+    list.push({ id: "pages", label: "工坊频道", items: pageItems.value });
   }
   if (rescueItems.value.length) {
     list.push({
       id: "rescue",
-      label: "未精确命中 · 你可能想找",
+      label: "相近纠错",
       items: rescueItems.value,
     });
   }
@@ -289,6 +453,12 @@ function scrollActiveIntoView() {
 
 function onInputKeyDown(event: KeyboardEvent) {
   if (event.isComposing) return;
+  if (event.key === "Escape" && query.value) {
+    event.preventDefault();
+    event.stopPropagation();
+    query.value = "";
+    return;
+  }
   const total = flatItems.value.length;
   if (!total) return;
   if (event.key === "ArrowDown") {
@@ -324,11 +494,7 @@ watch(open, (next) => {
 </script>
 
 <template>
-  <UiDialog
-    v-model:open="open"
-    title="全局命令面板"
-    description="跳转页面、切换主题或搜索组件演示；使用 ↑↓ 与 Enter 快速执行。"
-  >
+  <UiDialog v-model:open="open" title="全局指令">
     <div class="cmd-palette">
       <div class="cmd-palette-input-wrap">
         <Search :size="15" class="cmd-palette-search-icon" aria-hidden="true" />
@@ -338,11 +504,11 @@ watch(open, (next) => {
           type="search"
           class="cmd-palette-input"
           aria-label="搜索命令、页面或组件"
-          placeholder="搜索页面、组件或快捷操作…"
+          placeholder="输入意图、动作或组件名…"
           autocorrect="off"
           autocapitalize="none"
           spellcheck="false"
-          enterkeyhint="search"
+          enterkeyhint="go"
           @keydown="onInputKeyDown"
         />
         <button
@@ -367,19 +533,33 @@ watch(open, (next) => {
         aria-label="命令结果"
       >
         <div v-if="!flatItems.length" class="cmd-palette-empty" role="status">
-          <p>没有匹配的页面、组件或快捷命令，试试以下热门入口：</p>
-          <div class="cmd-palette-rescue-chips">
+          <p>未找到「{{ query }}」</p>
+          <div v-if="rescueSuggestions.length" class="cmd-palette-rescue-chips">
             <button
-              v-for="tag in ['UiGhostInput', 'UiQrCode', 'UiDataTable', 'UiApprovalCard']"
-              :key="tag"
+              v-for="cand in rescueSuggestions"
+              :key="cand"
               type="button"
               class="cmd-palette-reset-btn"
               @click="
-                query = tag;
+                query = cand;
                 inputEl?.focus();
               "
             >
-              {{ tag }}
+              试试 {{ cand }}
+            </button>
+          </div>
+          <div class="cmd-palette-rescue-chips">
+            <button
+              v-for="intent in WORKSHOP_INTENTS.slice(0, 4)"
+              :key="intent.id"
+              type="button"
+              class="cmd-palette-reset-btn"
+              @click="
+                open = false;
+                runIntent(intent);
+              "
+            >
+              {{ intent.label }}
             </button>
             <button
               v-if="query"
@@ -390,7 +570,7 @@ watch(open, (next) => {
                 inputEl?.focus();
               "
             >
-              清空关键词
+              清空 (Esc)
             </button>
           </div>
         </div>

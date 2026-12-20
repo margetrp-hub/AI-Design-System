@@ -164,10 +164,13 @@ export function UiSparkAreaChart({
       >
         <defs>
           <linearGradient id={gradId} x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="currentColor" stopOpacity={0.28} />
+            <stop offset="0%" stopColor="currentColor" stopOpacity={0.24} />
             <stop offset="100%" stopColor="currentColor" stopOpacity={0.01} />
           </linearGradient>
         </defs>
+        <line className="ui-spark-area-grid" x1={12} y1={height * 0.25} x2={width - 12} y2={height * 0.25} />
+        <line className="ui-spark-area-grid" x1={12} y1={height * 0.5} x2={width - 12} y2={height * 0.5} />
+        <line className="ui-spark-area-grid" x1={12} y1={height * 0.75} x2={width - 12} y2={height * 0.75} />
         {series.areaPath ? <path d={series.areaPath} fill={`url(#${gradId})`} /> : null}
         {series.linePath ? (
           <path
@@ -175,7 +178,7 @@ export function UiSparkAreaChart({
             d={series.linePath}
             fill="none"
             stroke="currentColor"
-            strokeWidth={2.2}
+            strokeWidth={2}
             strokeLinecap="round"
           />
         ) : null}
@@ -201,10 +204,18 @@ export function UiSparkAreaChart({
         ))}
         {activePoint ? (
           <circle
+            className="ui-spark-area-halo"
+            cx={activePoint.x}
+            cy={activePoint.y}
+            r={8}
+          />
+        ) : null}
+        {activePoint ? (
+          <circle
             className="ui-spark-area-dot"
             cx={activePoint.x}
             cy={activePoint.y}
-            r={4}
+            r={3.8}
           />
         ) : null}
       </svg>

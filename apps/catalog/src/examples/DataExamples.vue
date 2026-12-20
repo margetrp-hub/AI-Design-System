@@ -16,10 +16,12 @@ import {
   UiQrCode,
   UiSparkAreaChart,
   UiArcGauge,
+  type RowId,
   useToast,
 } from "@ai-design-system/ui";
 import DemoCard from "../DemoCard.vue";
 import { catalogCounts } from "../catalog-meta";
+import { pushWorkshopUndo } from "../workshop-context";
 import { demoSelectedRows } from "./demo-state";
 const tab = defineModel<"all" | "table" | "focus">("tab", { default: "all" });
 
@@ -34,7 +36,16 @@ const qrScanline = ref(true);
 const gaugePressure = ref(12);
 const sparkSeries = ref([42, 48, 45, 58, 63, 74, 69, 86, 92]);
 
-const rows = Array.from({ length: 26 }, (_, i) => ({
+interface WorkspaceRow {
+  id: string;
+  name: string;
+  owner: string;
+  status: string;
+  usage: number | null;
+  [key: string]: unknown;
+}
+
+const initialRows: WorkspaceRow[] = Array.from({ length: 26 }, (_, i) => ({
   id: "WS-" + String(i + 1).padStart(3, "0"),
   name:
     ["产品设计", "研发工作台", "运营后台", "客户支持", "资源中心"][i % 5] +
@@ -44,6 +55,39 @@ const rows = Array.from({ length: 26 }, (_, i) => ({
   status: i % 4 === 0 ? "待处理" : "使用中",
   usage: i === 5 ? null : Math.round((i + 1) * 124.35),
 }));
+
+const activeRows = ref<WorkspaceRow[]>([...initialRows]);
+
+function archiveSingleRow(row: Record<string, unknown>) {
+  const id = String(row.id);
+  const prevRows = [...activeRows.value];
+  const prevSelected = [...demoSelectedRows.value];
+  activeRows.value = activeRows.value.filter((r) => r.id !== id);
+  demoSelectedRows.value = demoSelectedRows.value.filter((k) => String(k) !== id);
+  pushWorkshopUndo({
+    title: `已归档 ${id}`,
+    rollback: () => {
+      activeRows.value = prevRows;
+      demoSelectedRows.value = prevSelected;
+    },
+  });
+}
+
+function archiveSelectedRows(ids: RowId[]) {
+  if (!ids.length) return;
+  const idSet = new Set(ids.map(String));
+  const prevRows = [...activeRows.value];
+  const prevSelected = [...demoSelectedRows.value];
+  activeRows.value = activeRows.value.filter((r) => !idSet.has(r.id));
+  demoSelectedRows.value = [];
+  pushWorkshopUndo({
+    title: `已批量归档 ${ids.length} 项`,
+    rollback: () => {
+      activeRows.value = prevRows;
+      demoSelectedRows.value = prevSelected;
+    },
+  });
+}
 
 const columns = [
   { key: "name", label: "空间名称", sortable: true },
@@ -62,14 +106,14 @@ const columns = [
       variant="segment"
       :items="[
         { value: 'all', label: '全部 (9)' },
-        { value: 'table', label: '数据表格与分页' },
-        { value: 'focus', label: '聚焦卡片与对比' },
+        { value: 'table', label: '数据表与分页' },
+        { value: 'focus', label: '聚焦卡与对比' },
       ]"
     />
   </div>
   <DemoCard
     v-if="tab === 'all' || tab === 'table'"
-    title="信息摘要"
+    title="键值摘要"
     names="UiMetadataList"
     code='<UiMetadataList label="任务信息" :items="facts"><template #status><UiBadge tone="success">已完成</UiBadge></template></UiMetadataList>'
   >
@@ -79,7 +123,7 @@ const columns = [
         {
           id: 'name',
           label: '任务',
-          value: '跨团队的设计组件与多语言界面可用性检查',
+          value: '跨团队组件与多语言可用性检查',
         },
         { id: 'status', label: '状态', value: '已完成' },
         { id: 'errors', label: '错误', value: 0 },
@@ -91,14 +135,14 @@ const columns = [
   </DemoCard>
   <DemoCard
     v-if="tab === 'all' || tab === 'table'"
-    title="一张可工作的表格"
+    title="数据表格"
     names="UiDataTable · UiTable · UiPagination"
     :code="`<UiDataTable :rows=&quot;rows&quot; :columns=&quot;columns&quot; row-key=&quot;id&quot;\n  caption=&quot;空间列表&quot; selectable v-model:selected=&quot;selected&quot;\n  :loading=&quot;loading&quot; :error=&quot;error&quot; @retry=&quot;loadRows&quot;>\n  <template #cell-status=&quot;{value}&quot;><UiBadge>{{ value }}</UiBadge></template>\n</UiDataTable>`"
   >
     <UiDataTable
       v-model:selected="demoSelectedRows"
       v-model:query="tableQuery"
-      :rows="tableState === 'empty' ? [] : rows"
+      :rows="tableState === 'empty' ? [] : activeRows"
       :columns="columns"
       row-key="id"
       caption="演示空间列表"
@@ -106,7 +150,7 @@ const columns = [
       :loading="tableState === 'refreshing'"
       :error="
         tableState === 'error'
-          ? '失败状态演示。已有记录和选择保持可见。'
+          ? '加载失败，已有记录与勾选保留。'
           : undefined
       "
       @retry="tableState = 'ready'"
@@ -129,18 +173,28 @@ const columns = [
         </UiBadge>
       </template>
       <template #cell-id="{ row }">
-        <UiButton
-          size="sm"
-          variant="ghost"
-          @click="
-            toast.notify({
-              title: String(row.name),
-              description: '记录 ID：' + String(row.id),
-            })
-          "
-        >
-          查看
-        </UiButton>
+        <div class="ui-actions" style="gap: 4px">
+          <UiButton
+            size="sm"
+            variant="ghost"
+            @click="
+              toast.notify({
+                title: String(row.name),
+                description: String(row.id),
+              })
+            "
+          >
+            查看
+          </UiButton>
+          <UiButton
+            size="sm"
+            variant="ghost"
+            :aria-label="'归档 ' + String(row.id)"
+            @click="archiveSingleRow(row)"
+          >
+            归档
+          </UiButton>
+        </div>
       </template>
       <template #selection="{ ids }">
         <UiButton
@@ -155,13 +209,21 @@ const columns = [
         >
           读取选中项
         </UiButton>
+        <UiButton
+          size="sm"
+          variant="secondary"
+          :disabled="!ids.length"
+          @click="archiveSelectedRows(ids)"
+        >
+          归档选中
+        </UiButton>
       </template>
     </UiDataTable>
   </DemoCard>
   <div class="demo-grid supplementary">
     <DemoCard
       v-if="tab === 'all' || tab === 'table'"
-      title="分页可以独立使用"
+      title="独立分页"
       names="UiPagination"
       :code="`<UiPagination v-model=&quot;page&quot; v-model:page-size=&quot;pageSize&quot; :total=&quot;126&quot; />`"
     >
@@ -173,7 +235,7 @@ const columns = [
     </DemoCard>
     <DemoCard
       v-if="tab === 'all' || tab === 'table'"
-      title="只需要表面时"
+      title="轻量表格"
       names="UiTable · UiPanel"
       :code="`<UiTable caption=&quot;计量单位&quot;>\n  <template #head><tr><th>项目</th><th>单位</th></tr></template>\n  <tr><td>用量</td><td>次</td></tr>\n</UiTable>`"
     >
@@ -197,7 +259,7 @@ const columns = [
     <DemoCard
       v-if="tab === 'all' || tab === 'focus'"
       class="settings-demo-card"
-      title="主次聚焦虚化卡片（移动端主卡置顶）"
+      title="主次聚焦卡组"
       names="UiFocusCards"
       :code="`<UiFocusCards :items=&quot;cards&quot; @select=&quot;onSelect&quot; />`"
     >
@@ -206,38 +268,38 @@ const columns = [
           :items="[
             {
               id: 'design-system',
-              eyebrow: 'PRIMARY · DESIGN TOKENS',
-              title: '6 套核心视觉语言与语义色分离',
-              summary: '桌面端呈一大两小非对称主次构图，悬停或聚焦一卡时其余卡片柔和虚化；移动端自动单列并将主卡置顶。',
-              actionLabel: '查看选中状态',
+              eyebrow: 'PRIMARY · TOKENS',
+              title: '视觉语言与语义色分离',
+              summary: '一大两小主次构图，悬停聚焦虚化背景卡。',
+              actionLabel: '选择主卡',
               primary: true,
             },
             {
               id: 'cross-framework',
               eyebrow: 'PARITY',
-              title: `Vue ${catalogCounts.vue} + React ${catalogCounts.react} 齐平`,
-              summary: '共享同一套 CSS 分层、WebGL2 光学渲染器与语义 Token。',
-              actionLabel: '选择此卡片',
+              title: `Vue ${catalogCounts.vue} + React ${catalogCounts.react}`,
+              summary: '共享 CSS 分层与语义 Token。',
+              actionLabel: '选择卡片',
             },
             {
               id: 'cross-platform',
               eyebrow: 'RUNTIME',
-              title: 'Web / 桌面壳 / 移动 H5',
-              summary: '内置安全区、双向滚动条与无边框拖拽。',
-              actionLabel: '选择此卡片',
+              title: 'Web / 桌面 / H5',
+              summary: '内置安全区与双向滚动条。',
+              actionLabel: '选择卡片',
             },
           ]"
           @select="focusedCard = $event"
         />
         <p class="demo-result" role="status">
-          当前选中的聚焦卡片：<code>{{ focusedCard }}</code>
+          选中：<code>{{ focusedCard }}</code>
         </p>
       </div>
     </DemoCard>
     <DemoCard
       v-if="tab === 'all' || tab === 'focus'"
       class="settings-demo-card"
-      title="方案能力对比表（横向渐隐滑条）"
+      title="能力对比表"
       names="UiFeatureCompareTable"
       :code="`<UiFeatureCompareTable :tier-names=&quot;['Core 层', '全量全端']&quot; :rows=&quot;rows&quot; />`"
     >
@@ -245,11 +307,11 @@ const columns = [
         :tier-names="['Core 轻量', 'AI 套件', '全端/桌面']"
         :rows="[
           {
-            feature: '零 Tailwind 分层 CSS',
+            feature: '分层 CSS',
             tiers: { 'Core 轻量': true, 'AI 套件': true, '全端/桌面': true },
           },
           {
-            feature: 'UiAppearancePicker 卡片',
+            feature: 'UiAppearancePicker',
             tiers: { 'Core 轻量': true, 'AI 套件': true, '全端/桌面': true },
           },
           {
@@ -265,16 +327,16 @@ const columns = [
     </DemoCard>
     <DemoCard
       v-if="tab === 'all' || tab === 'table'"
-      title="离线真二维码与弧形压力仪表"
+      title="二维码与弧形仪表"
       names="UiQrCode · UiArcGauge"
       :recommended-designs="['carbon', 'geist', 'nexus']"
-      :code="`<UiQrCode :value=&quot;url&quot; :scanline=&quot;true&quot; caption=&quot;内网离线直连码&quot; />\n<UiArcGauge :value=&quot;pressure&quot; :min=&quot;-25&quot; :max=&quot;25&quot; :safe-range=&quot;[-10, 18]&quot; unit=&quot; Pa&quot; label=&quot;手术室压差&quot; />`"
+      :code="`<UiQrCode :value=&quot;url&quot; :scanline=&quot;true&quot; />\n<UiArcGauge :value=&quot;pressure&quot; :min=&quot;-25&quot; :max=&quot;25&quot; :safe-range=&quot;[-10, 18]&quot; unit=&quot; Pa&quot; label=&quot;压差&quot; />`"
     >
       <div class="two-fields">
         <div class="form-stack">
-          <UiQrCode :value="qrText" :size="148" :scanline="qrScanline" caption="零依赖 ISO/IEC 18004 矢量码" />
+          <UiQrCode :value="qrText" :size="148" :scanline="qrScanline" caption="ISO/IEC 18004" />
           <UiInput v-model="qrText" label="编码文本" />
-          <UiSwitch v-model="qrScanline" label="启用收银台扫光线" />
+          <UiSwitch v-model="qrScanline" label="扫光线" />
         </div>
         <div class="form-stack">
           <UiArcGauge
@@ -288,7 +350,7 @@ const columns = [
             label="洁净区压差"
           />
           <label class="ui-field">
-            调节采样值（{{ gaugePressure }} Pa）
+            采样值（{{ gaugePressure }} Pa）
             <input
               v-model.number="gaugePressure"
               type="range"
@@ -304,21 +366,18 @@ const columns = [
     <DemoCard
       v-if="tab === 'all' || tab === 'table'"
       class="settings-demo-card"
-      title="流光趋势面积图（键盘十字准星）"
+      title="趋势面积图"
       names="UiSparkAreaChart"
       :recommended-designs="['nexus', 'carbon', 'atelier']"
-      :code="`<UiSparkAreaChart title=&quot;网关每分钟吞吐&quot; :data=&quot;points&quot; :labels=&quot;labels&quot; unit=&quot; req/s&quot; />`"
+      :code="`<UiSparkAreaChart title=&quot;网关吞吐&quot; :data=&quot;points&quot; :labels=&quot;labels&quot; unit=&quot; req/s&quot; />`"
     >
-      <div class="form-stack">
-        <UiSparkAreaChart
-          title="边缘集群实时请求趋势"
-          :data="sparkSeries"
-          :labels="['09:00', '09:10', '09:20', '09:30', '09:40', '09:50', '10:00', '10:10', '10:20']"
-          unit=" req/s"
-          tone="accent"
-        />
-        <p class="muted small">悬停采样节点或聚焦后按左右方向键精确读取瞬时数值。</p>
-      </div>
+      <UiSparkAreaChart
+        title="集群吞吐趋势"
+        :data="sparkSeries"
+        :labels="['09:00', '09:10', '09:20', '09:30', '09:40', '09:50', '10:00', '10:10', '10:20']"
+        unit=" req/s"
+        tone="accent"
+      />
     </DemoCard>
   </div>
 </template>

@@ -1,8 +1,8 @@
-# MCP Server 接入与主动优化指南（`OHLao Craft UI` · `v1.24.0`）
+# MCP Server 接入与主动优化指南（`OHLao Craft UI` · `v1.25.0`）
 
-**`OHLao Craft UI`**（GitHub `AI-Design-System` · npm `@ai-design-system/*`）内置**零外部运行时依赖**的原生 Model Context Protocol（MCP）Server（标准配置名 `ohlao-craft-ui`），让 Antigravity、Codex、Claude Code、Gemini CLI、Cursor、Grok Build 等 AI 编程工具无需拼接命令行参数即可直接查询**已验证的 479 个 Vue / React 生产导出（248 Vue + 231 React）**、实时解析语义与 W3C DTCG 令牌、读取 `DESIGN.md` 设计契约，并在交付前后执行审美门禁（`design_audit`）与消费侧主动优化（`design_optimize`）。
+**`OHLao Craft UI`**（`margetrp-hub/AI-Design-System` · `@ai-design-system/*`）内置**零外部依赖**原生 stdio MCP Server（配置名 `ohlao-craft-ui`），直连 **483 个已验证导出**（`250 Vue + 233 React`）、W3C DTCG 令牌、`DESIGN.md` **9 大交互标准契约**，以及 `design_audit` / `design_optimize` 双门禁。
 
-> **职责与技能分工**：在自有项目或涉及 `@ai-design-system/*` 的任务中，`ohlao-craft-ui` MCP 与 `ai-design-system` Skill 为唯一默认设计工具链，优先引导 AI 使用 **4 套精选主风格（`paper` / `liquid` / `frost-gold` / `ink`）+ Core 主力基础组件**；云端站点 `craft.ohlao.cfd`（联合创意工坊）则独立承担在线皮肤包发布与订阅分发。
+> **职责分工**：自有项目统一以 `ohlao-craft-ui` MCP + `ai-design-system` Skill 为默认设计主权（优先 4 套主风格 `paper / liquid / frost-gold / ink` + Core 30 主力件 + 9 大交互标准）；`craft.ohlao.cfd` 独立负责在线皮肤包分发。
 
 ## 运行前置与协议特性
 
@@ -131,13 +131,13 @@ Grok Build 支持标准 `stdio` MCP 接入（自动兼容 NDJSON 与 `Content-Le
 
 | Tool 名称 | 参数签名 | 功能与返回要点 |
 | --- | --- | --- |
-| `design_doctor` | `{}` | 检查 `registry/manifest.json` 新鲜度、已验证组件计数（Vue `248` / React `231`，共 `479`）、6 个工作区包版本一致性及核心构建产物体积预算（`bundleBudgets`）。 |
-| `design_find` | `{ framework: "vue" \| "react", query: string, layer?: "core" \| "ai" \| "effects" \| "studio" }` | 按空格分词关键词（AND 匹配）与可选分层检索真实导出的组件，返回匹配的 `id`、`importPath`、用途摘要与关键词。 |
-| `design_show` | `{ framework: "vue" \| "react", query: string, layer?: "core" \| "ai" \| "effects" \| "studio" }` | 查询单个组件（如 `"UiDataTable"` 或 `"react:UiDataTable"`）的完整类型化 API：`props`、`models`、`events`、`slots`、`limits`、`examples` 与关联组件 `related`。 |
+| `design_doctor` | `{}` | 检查 `registry/manifest.json` 新鲜度、已验证组件计数（Vue `250` / React `233`，共 `483`）、6 个工作区包版本一致性及核心构建产物体积预算（`bundleBudgets`）。 |
+| `design_find` | `{ framework: "vue" \| "react", query: string, layer?: "core" \| "ai" \| "effects" \| "studio" }` | 支持**任务意图词**（如 `撤销`/`undo`、`键盘指令`/`快捷键`、`渐进披露`、`空状态`/`容错`）、关键词与外部动效别名检索，按 Tier 1 → Tier 2 → Tier 3 排序返回。 |
+| `design_show` | `{ framework: "vue" \| "react", query: string, layer?: "core" \| "ai" \| "effects" \| "studio", markdown?: boolean, raw?: boolean }` | 查询单个组件完整类型化 API；传入 `markdown: true` 时直出单组件纯净 AI Markdown 规格（Props 表、`--ui-*` 变量、键盘/无障碍与 `prefers-reduced-motion` 契约）。 |
 | `design_list` | `{ framework: "vue" \| "react", layer?: "core" \| "ai" \| "effects" \| "studio" }` | 列出目标框架（及可选子包分层）下的全部已导出组件清单。 |
-| `design_brief` | `{ framework: "vue" \| "react", page?: "landing" \| "admin" \| "settings" \| "ai" \| "auth", design?: "base" \| "ios" \| "material" \| "glass" \| "geist" \| "carbon" \| "atelier" \| "astryx" \| "brutal" \| "nexus" \| "bento" \| "obsidian", raw?: boolean }` | 生成对齐 `DESIGN.md` 的页面设计简报，包含 `Reference Lock`、推荐组件集、按需样式层导入建议、`Decision Ledger` 与 `Anti-AI-Slop` 检查项（`page` 默认 `"landing"`）。 |
+| `design_brief` | `{ framework: "vue" \| "react", page?: "landing" \| "admin" \| "settings" \| "ai" \| "auth", design?: "base" \| "ios" \| "material" \| "glass" \| "geist" \| "carbon" \| "atelier" \| "astryx" \| "brutal" \| "nexus" \| "bento" \| "obsidian", raw?: boolean }` | 生成页面设计简报：含 `Reference Lock`、**9 大交互标准契约（`interactionStandards`）**、三级推荐组件、样式层、`Decision Ledger` 与 `Anti-AI-Slop` 清单。 |
 | `design_prompt` | `{ framework: "vue" \| "react", query: string, layer?: "core" \| "ai" \| "effects" \| "studio", raw?: boolean }` | 为指定组件生成即拷即用的接入与迁移提示词配方，内含真实分层导入语句、配套 CSS 层、API 约束及空态/加载/错误/恢复四态要求。 |
-| `design_audit` | `{ targetPath?: string, raw?: boolean }` | 对目标文件或目录（`.vue`/`.tsx`/`.ts`/`.css`，默认 `"apps/catalog/src/cases"`）运行反 AI Slop 审美门禁，拦截硬编码紫蓝、行内 `#fff`/`#000`、`.ui-* !important` 覆盖、营销套话、`font-weight: 900`、`window.alert`、`transition: all`、`blur(>=30px)` 与未节流 `scroll` 监听，并给出替换建议。 |
+| `design_audit` | `{ targetPath?: string, raw?: boolean }` | 运行反 AI Slop 与交互门禁：拦截硬编码紫蓝、行内 `#fff`/`#000`、`.ui-* !important`、营销套话、啰嗦副标题 `verbose-explanatory-copy`、`window.alert`、阻塞确认 `window.confirm`（`raw-window-confirm`）、`font-weight: 900`、`transition: all`、`blur(>=30px)` 与未节流 `scroll`。 |
 | `design_optimize` | `{ targetPath?: string, fix?: boolean, raw?: boolean }` | 扫描消费侧代码的性能、主题语义与审美优化点，按 `high` → `medium` → `low` 优先级排序输出 `suggestions` 与 `expectedBenefits`；传入 `fix: true` 时安全执行确定性自动重写。 |
 | `design_tokens` | `{ skin?, mode?, density?, palette?, design?, font?, headingFont?, motion?, scale?, reducedMotion? }` | 调用 `@ai-design-system/tokens` 运行时实时解析设计令牌，返回 `{ state: "resolved", options, tokens, cssVars, native, chartPalette, colorRecipes }`。 |
 
@@ -162,7 +162,9 @@ Grok Build 支持标准 `stdio` MCP 接入（自动兼容 NDJSON 与 `Content-Le
 | --- | --- | --- | --- |
 | `design://manifest` | `application/json` | `registry/manifest.json` | 全量已验证 Vue / React 组件与工具函数的机器可读注册表。 |
 | `design://tokens/dtcg` | `application/json` | `packages/tokens/dtcg.tokens.json` | 符合 W3C DTCG 标准的 `$type` / `$value` 跨平台设计令牌源。 |
-| `design://contract` | `text/markdown` | `DESIGN.md` | OHLao Craft UI 架构级设计契约、两层主题对照表、三级组件选用指南、四类颜色分工、同心内圆角与排版规范。 |
+| `design://contract` | `text/markdown` | `DESIGN.md` | OHLao Craft UI 架构级设计契约、9 大交互铁律、两层主题对照表、三级组件选用指南、四类颜色分工与排版规范。 |
+
+> **动态组件规格与 `llms.txt` 资源模板（`resources/templates/list`）**：除上述 3 个核心静态资源外，`resources/read` 原生支持按需读取 `design://llms`（根 `llms.txt` 紧凑全局索引）、`design://component/<framework>/<name>`（如 `design://component/react/UiButton`）与 `design://component/<name>`（跨端合并 Markdown 规格）。
 
 ---
 
@@ -202,7 +204,8 @@ npm run ui -- optimize <target-path> --fix
 | `black-font-weight` | `font-weight: 900` 或 `font-black` 导致中文与无衬线标题笔画粘连发闷 | **自动安全重写**：收敛为清晰的 `font-weight: 700` / `font-bold`。 |
 | `inline-hardcoded-color` / `hardcoded-indigo-violet` | 模板或样式中写死 `#fff`、`#000`、`#6366f1`、`#8b5cf6` 破坏明暗双模与色板切换 | **仅建议（不自动改写）**：提示根据实际角色替换为 `var(--ui-surface)`、`var(--ui-text)`、`var(--ui-on-accent)` 或 `var(--ui-accent)`，防止误伤深色徽章或特定品牌插画。 |
 | `important-ui-override` | 使用 `!important` 强行覆盖 `.ui-*` 组件内部样式 | **仅建议（不自动改写）**：提示改为通过 `<UiTheme>`、组件公开 `variant`/`size` Props 或作用域 `--ui-*` 变量定制。 |
-| `unthrottled-scroll-listener` / `banned-marketing-filler` | 未节流 `scroll` 监听、空洞营销口号或裸 `window.alert()` | **仅建议（不自动改写）**：提示改用 CSS Scroll-Driven Animations / `requestAnimationFrame` + `{ passive: true }`、具象产品文案及 `UiDialog` / `UiPopconfirm` / `useToast`。 |
+| `unthrottled-scroll-listener` / `banned-marketing-filler` | 未节流 `scroll` 监听、空洞营销口号或裸 `window.alert()` | **仅建议（不自动改写）**：提示改用 CSS Scroll-Driven Animations / `requestAnimationFrame` + `{ passive: true }`、具象产品文案及 `useToast` / `UiAlert`。 |
+| `raw-window-confirm` / `verbose-explanatory-copy` | 原生阻塞确认 `window.confirm(` 或超长啰嗦 `description="..."` 说明文 | **仅建议（不自动改写）**：常规可逆操作改用 `0ms` 乐观更新 + 带撤销（`⌘Z`）的 `useToast()`（高危不可逆用 `UiPopconfirm`/`holdDuration`）；副标题说明文精简至 `<=60` 字或留白。 |
 
 ### 推荐闭环顺序
 

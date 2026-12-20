@@ -129,8 +129,8 @@ const bulkNote = ref("");
 
 // UiChangelogList
 const changelogEntries: ChangelogEntry[] = [
-  { version: "v1.17.0", date: "2026-12-07", tag: "FEAT", summary: "全量 7 层主题视觉语言与 247 组件真机预览齐平。" },
-  { version: "v1.16.2", date: "2026-11-28", tag: "FIX", summary: "优化移动端视口安全留白与高对比度令牌映射。" },
+  { version: "v1.17.0", date: "2026-12-07", tag: "FEAT", summary: "7 层主题与真机预览齐平。" },
+  { version: "v1.16.2", date: "2026-11-28", tag: "FIX", summary: "窄屏留白与高对比映射。" },
 ];
 
 // UiChartCard
@@ -427,12 +427,11 @@ const wizardSteps: WizardStep[] = [
       <UiDialog
         v-model:open="dialogOpen"
         title="发布网关配置"
-        description="确认将当前路由权重发布至生产集群？"
       >
         <template #trigger>
           <UiButton size="sm" variant="primary">打开模态弹窗</UiButton>
         </template>
-        <p class="small muted" style="margin: 0">发布过程保持无中断灰度切换，支持一键回滚。</p>
+        <p class="small muted" style="margin: 0">无中断灰度切换。</p>
         <template #footer>
           <UiButton size="sm" variant="ghost" @click="dialogOpen = false">取消</UiButton>
           <UiButton size="sm" variant="primary" @click="dialogSaved = true; dialogOpen = false">
@@ -459,12 +458,11 @@ const wizardSteps: WizardStep[] = [
         v-model:open="drawerOpen"
         :side="drawerSide"
         title="节点检查抽屉"
-        description="查看边缘节点实时健康状况与配置摘要。"
       >
         <template #trigger>
           <UiButton size="sm" variant="primary">打开抽屉</UiButton>
         </template>
-        <p class="small muted" style="margin: 0">支持 Esc 关闭，自动恢复触发按钮焦点。</p>
+        <p class="small muted" style="margin: 0">Esc 关闭并归还焦点。</p>
         <template #footer>
           <UiButton size="sm" variant="primary" @click="drawerOpen = false">完成关闭</UiButton>
         </template>
@@ -494,8 +492,8 @@ const wizardSteps: WizardStep[] = [
     </div>
     <UiErrorPage
       :code="errorCode"
-      :title="errorCode === '404' ? '页面未找到' : '上游服务暂时不可用'"
-      description="请检查路径或稍后点击重试恢复访问。"
+      :title="errorCode === '404' ? '页面未找到' : '服务暂不可用'"
+      description="请检查路径或点击重试"
       @home="errorStatus = '点击了返回首页'"
       @retry="errorStatus = '点击了重试加载'"
     />
@@ -539,11 +537,9 @@ const wizardSteps: WizardStep[] = [
 
   <div v-else-if="name === 'UiFoldedNote'" class="catalog-preview-stack">
     <UiFoldedNote v-model:open="foldedOpen" title="60 / 30 / 10 色彩角色分层">
-      <p style="margin: 0">主中性面承载 60% 呼吸留白，强调色仅保留在主行动路径。</p>
+      <p style="margin: 0">中性面 60%，主行动 10%。</p>
       <template #detail>
-        <p class="small muted" style="margin: 0">
-          所有浮层与卡片自动继承当前语言圆角与边线对比度，避免色阶失衡。
-        </p>
+        <p class="small muted" style="margin: 0">浮层继承圆角与对比度。</p>
       </template>
     </UiFoldedNote>
   </div>

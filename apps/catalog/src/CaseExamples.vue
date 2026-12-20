@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, nextTick, onMounted, onUnmounted, ref, watch } from "vue";
+import { findZeroResultSuggestions } from "@ai-design-system/effects";
 import { ArrowLeft, ArrowUpRight, Moon, Search, Sun, X } from "@lucide/vue";
 import {
   UiViewportFrame,
@@ -14,6 +15,11 @@ import { designCases } from "./cases/design-cases";
 import "./cases.css";
 import "./cases/design-cases.css";
 import { vueSourceMap } from "./catalog-sources";
+import {
+  pushWorkshopUndo,
+  setWorkshopFramework,
+  workshopFramework,
+} from "./workshop-context";
 
 const DESIGN_FILTERS: ReadonlyArray<{ id: "全部" | DesignStyle; label: string }> = [
   { id: "全部", label: "全部风格" },
@@ -86,6 +92,15 @@ const results = computed(() => {
   );
 });
 
+const caseRescueSuggestions = computed(() => {
+  if (results.value.length || !query.value.trim()) return [];
+  return findZeroResultSuggestions(query.value.trim(), [...designCases], {
+    limit: 3,
+    minScore: 0.2,
+    getText: (item) => [item.name, item.brand, item.category, ...item.components],
+  });
+});
+
 const current = computed(() =>
   designCases.find((item) => item.id === selected.value),
 );
@@ -136,9 +151,25 @@ const activeDesignId = computed<DesignStyle>(
 const code = computed(() => {
   const names = (current.value?.components ?? ["UiTheme", "UiLayout"]).join(", ");
   const d = activeDesignId.value;
+  if (workshopFramework.value === "react") {
+    return [
+      `/* 案例样板：${selected.value} */`,
+      `import { UiTheme, ${names} } from '@ai-design-system/react'`,
+      `import '@ai-design-system/styles/core.css'`,
+      `import '@ai-design-system/styles/languages/${d}.css'`,
+      ``,
+      `export default function CaseTemplate() {`,
+      `  return (`,
+      `    <UiTheme theme={{ design: "${d}" }}>`,
+      `      {/* ${current.value?.name ?? selected.value} */}`,
+      `    </UiTheme>`,
+      `  )`,
+      `}`,
+    ].join("\n");
+  }
   return (
     `<script setup lang="ts">\n/* 案例样板：${selected.value} */\nimport { UiTheme, ${names} } from '@ai-design-system/ui'\nimport '@ai-design-system/styles/core.css'\nimport '@ai-design-system/styles/languages/${d}.css'\n<` +
-    `/script>\n\n<template>\n  <UiTheme design="${d}">\n    <!-- 基于 ${current.value?.name ?? selected.value} 组合真实业务组件 -->\n  </UiTheme>\n</template>`
+    `/script>\n\n<template>\n  <UiTheme design="${d}">\n    <!-- ${current.value?.name ?? selected.value} -->\n  </UiTheme>\n</template>`
   );
 });
 
@@ -149,8 +180,7 @@ const brief = computed(() =>
         `设计契约：skills/ai-design-system/references/themes/${activeDesignId.value}.md`,
         `关键约束：${current.value.signature.join("；")}。`,
         `交互重点：${current.value.action}。`,
-        `先按当前项目框架核查可用导出：${current.value.components.join("、")}。`,
-        "保留宿主真实数据接口、路由权限与失败恢复入口，不在业务中硬编码色值或 !important。",
+        `先按 ${workshopFramework.value === "react" ? "React" : "Vue 3"} 核查导出：${current.value.components.join("、")}。`,
       ].join("\n")
     : "",
 );
@@ -166,7 +196,6 @@ const themeContractSnippet = computed(() => {
     `import "@ai-design-system/styles/languages/${d}.css";`,
     ``,
     `<UiTheme design="${d}" palette="${p}" mode="${m}" density="${dn}">`,
-    `  <!-- 60/30/10 中性表面与单主题语义色自动生效 -->`,
     `</UiTheme>`,
   ].join("\n");
 });
@@ -208,9 +237,20 @@ async function readRoute() {
 }
 
 function reset() {
+  const prev = { q: query.value, f: filter.value, df: designFilter.value };
   query.value = "";
   filter.value = "全部";
   designFilter.value = "全部";
+  if (prev.q || prev.f !== "全部" || prev.df !== "全部") {
+    pushWorkshopUndo({
+      title: "已清除案例筛选",
+      rollback: () => {
+        query.value = prev.q;
+        filter.value = prev.f;
+        designFilter.value = prev.df;
+      },
+    });
+  }
 }
 
 watch([filter, designFilter, query], () =>
@@ -240,7 +280,6 @@ onUnmounted(() => window.removeEventListener("hashchange", readRoute));
             {{ current.brand }} · {{ current.category }} · {{ DESIGN_LABELS[current.theme.design ?? "base"] }}
           </p>
           <h1>{{ current.name }}</h1>
-          <p>{{ current.description }}</p>
         </div>
         <a class="ui-button" :href="src" target="_blank" rel="noopener"
           >独立打开 <ArrowUpRight :size="16"
@@ -336,9 +375,6 @@ onUnmounted(() => window.removeEventListener("hashchange", readRoute));
           <a :href="current.source" target="_blank" rel="noopener"
             >查看设计参考 ↗</a
           >
-          <p class="case-library-source">
-            完整样板支持按需切换 10 套风格预览；核心组件均已实现 Vue 3 与 React 双端导出。
-          </p>
         </div>
         <div>
           <div class="case-export-tabs" role="tablist" aria-label="导出内容切换">
@@ -369,11 +405,28 @@ onUnmounted(() => window.removeEventListener("hashchange", readRoute));
           </div>
           <template v-if="exportTab === 'code'">
             <div class="case-code-heading">
-              <h2>Vue 接入代码</h2>
+              <div class="demo-fw-pills" role="group" aria-label="源码框架">
+                <button
+                  type="button"
+                  class="demo-fw-pill"
+                  :aria-pressed="workshopFramework === 'vue'"
+                  @click="setWorkshopFramework('vue')"
+                >
+                  Vue
+                </button>
+                <button
+                  type="button"
+                  class="demo-fw-pill"
+                  :aria-pressed="workshopFramework === 'react'"
+                  @click="setWorkshopFramework('react')"
+                >
+                  React
+                </button>
+              </div>
               <UiCopyButton :text="code" label="复制源码" />
             </div>
             <pre><code>{{ code }}</code></pre>
-            <a href="#install">安装组件包 →</a>
+            <a href="#install">安装组件包</a>
           </template>
           <template v-else-if="exportTab === 'ai'">
             <div class="case-code-heading">
@@ -384,7 +437,7 @@ onUnmounted(() => window.removeEventListener("hashchange", readRoute));
           </template>
           <template v-else>
             <div class="case-code-heading">
-              <h2>单主题 CSS 与契约导入</h2>
+              <h2>单主题契约</h2>
               <UiCopyButton :text="themeContractSnippet" label="复制契约" />
             </div>
             <pre><code>{{ themeContractSnippet }}</code></pre>
@@ -394,16 +447,12 @@ onUnmounted(() => window.removeEventListener("hashchange", readRoute));
     </template>
     <div v-else class="case-library-empty">
       <h1>没有找到这个案例</h1>
-      <p>可以返回案例库重新选择。</p>
     </div>
   </section>
   <section v-else ref="gallery" class="case-library-gallery">
     <header class="case-gallery-heading">
-      <div>
-        <h1>案例 12 · 整页样板</h1>
-        <p>覆盖全部 12 套视觉语言的整页样板与对比，支持源码与设计契约导出。</p>
-      </div>
-      <a href="#compose">进入组合器 <ArrowUpRight :size="16" /></a>
+      <h1>案例 12 · 整页样板</h1>
+      <a href="#compose">组合器 <ArrowUpRight :size="16" /></a>
     </header>
     <div class="case-library-toolbar">
       <label class="case-search"
@@ -411,8 +460,9 @@ onUnmounted(() => window.removeEventListener("hashchange", readRoute));
           >搜索案例</span
         ><input
           v-model="query"
+          data-case-search-input="true"
           type="search"
-          placeholder="搜索场景、风格或组件"
+          placeholder="按 / 搜索场景、风格或组件"
           aria-label="搜索案例"
           autocorrect="off"
           autocapitalize="none"
@@ -444,7 +494,7 @@ onUnmounted(() => window.removeEventListener("hashchange", readRoute));
         </button>
       </div>
       <span v-if="filtered" class="case-result-count" role="status">{{
-        `筛选出 ${results.length} 个案例`
+        `${results.length} 项`
       }}</span>
       <button v-if="filtered" type="button" class="case-clear" @click="reset">
         <X :size="14" />清除筛选
@@ -489,7 +539,17 @@ onUnmounted(() => window.removeEventListener("hashchange", readRoute));
     </div>
     <div v-if="!results.length" class="case-library-empty">
       <h2>没有匹配的案例</h2>
-      <p>换个关键词，或清除当前分类、风格和搜索条件。</p>
+      <div v-if="caseRescueSuggestions.length" class="zero-rescue-row" style="margin-bottom: 12px">
+        <UiButton
+          v-for="cand in caseRescueSuggestions"
+          :key="cand.id"
+          size="sm"
+          variant="secondary"
+          @click="query = cand.name"
+        >
+          试试 {{ cand.name }}
+        </UiButton>
+      </div>
       <UiButton @click="reset">显示全部案例</UiButton>
     </div>
   </section>

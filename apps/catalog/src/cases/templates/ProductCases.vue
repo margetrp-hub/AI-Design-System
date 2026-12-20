@@ -115,30 +115,10 @@ const settlementVolume = computed(() => (annual.value ? 2846.35 : 1482.63));
 const authRate = computed(() => (annual.value ? 99.64 : 99.42));
 
 const stripeBentoTiles: BentoTile[] = [
-  {
-    id: "routing",
-    title: "多收单行智能路由",
-    tag: "99.64% 授权率",
-    summary: "依据发卡行实时响应延迟动态切流，跨境卡拒付率较单通道下降 1.83 个百分点。",
-  },
-  {
-    id: "hybrid-billing",
-    title: "席位与用量混合计费",
-    tag: "毫秒级计量",
-    summary: "同一份合约同时承载固定年费、阶梯席位与 API Token 超额后付费出账。",
-  },
-  {
-    id: "tax-compliance",
-    title: "42 个辖区税务自动计提",
-    tag: "自动归档",
-    summary: "结账瞬间按买方注册地计算增值税与数字服务税，月末直接导出审计底稿。",
-  },
-  {
-    id: "reconcile",
-    title: "Webhook 幂等回放与 T+1 平账",
-    tag: "零差错账本",
-    summary: "内置签名验真与事件流水号去重，每一笔分账、退款与汇兑损益均可逐跳追溯。",
-  },
+  { id: "routing", title: "多收单行智能路由", tag: "99.64% 授权率", summary: "按响应延迟动态切流。" },
+  { id: "hybrid-billing", title: "席位与用量混合计费", tag: "毫秒级计量", summary: "固定年费与 Token 超额统一出账。" },
+  { id: "tax-compliance", title: "42 辖区税务计提", tag: "自动归档", summary: "按注册地计税并导出底稿。" },
+  { id: "reconcile", title: "幂等回放与 T+1 平账", tag: "零差错账本", summary: "签名验真与流水去重。" },
 ];
 
 const compareRows: FeatureCompareRow[] = [
@@ -264,7 +244,7 @@ const spatialLiked = ref(false);
     <UiSiteFooter
       v-if="!preview"
       brand="LUMEN Atelier"
-      description="原创工业与光学界面演绎，型号参数仅作版式与组件组合参考。"
+      description="工业与光学版式演绎"
       :columns="appleFooterColumns"
       copyright="© 2026 LUMEN Design Study · 基于自有语义 Token 构建"
       variant="columns"
@@ -275,7 +255,7 @@ const spatialLiked = ref(false);
       v-if="!preview"
       v-model:open="specsOpen"
       title="LUMEN / 01 技术规格"
-      description="虚构硬件参数，用于验证光学画廊规格披露交互。"
+      description="光学画廊规格参数"
     >
       <dl class="case-specs">
         <div>
@@ -312,9 +292,6 @@ const spatialLiked = ref(false);
       <div class="case-stripe-offer">
         <span class="case-kicker">UNIFIED REVENUE LEDGER</span>
         <h2>一套复式账本，接通跨境收单与自动分账。</h2>
-        <p>
-          把多币种收款、席位加用量混合订阅、42 国税务计提与 T+1 银行回单核对收敛进同一套确定性接口，财务团队无需在月底跨表人工平账。
-        </p>
         <div class="case-stripe-primary-cta">
           <UiButton variant="primary" @click="activateSandbox('首屏主行动')">
             立即开通沙盒账本 →
@@ -401,7 +378,7 @@ const spatialLiked = ref(false);
           name="增长版 Growth"
           :price="annual ? '¥1,580' : '¥1,940'"
           period="/ 月 + 0.45% 清算费"
-          description="适合月清结算额 300 万元以内的跨境 SaaS 与数字内容团队。"
+          description="跨境 SaaS 与数字内容团队"
           :features="[
             '36 种收单币种与主流电子钱包',
             '固定订阅 + API 用量阶梯混合出账',
@@ -414,7 +391,7 @@ const spatialLiked = ref(false);
           name="规模版 Scale"
           :price="annual ? '¥4,680' : '¥5,740'"
           period="/ 月 + 0.28% 清算费"
-          description="面向多区域运营、需要多主体自动分润与税务合规自动化的平台企业。"
+          description="多区域分润与税务合规平台"
           :features="[
             '135+ 币种智能收单路由（+1.83% 授权率）',
             '最高 20 方实时分账与灵活账期冻结',
@@ -437,7 +414,7 @@ const spatialLiked = ref(false);
       <UiCtaBand
         eyebrow="DETERMINISTIC SANDBOX"
         title="15 分钟内在本地跑通第一笔跨境分账与税务回单"
-        description="沙盒环境预置拒付争议、部分退款与跨币种结算全套状态机，所有数据仅保存在当前演示会话。"
+        description="沙盒争议、退款与跨币种状态机"
         note="支持 Node.js、Go 与 Python 类型安全 SDK"
         layout="split"
         surface="contrast"
