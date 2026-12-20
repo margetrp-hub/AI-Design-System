@@ -1,5 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import fs from "node:fs";
+import path from "node:path";
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import {
@@ -133,4 +135,14 @@ test("kinetic React components render cleanly under SSR with semantic attributes
   assert.ok(html.includes("ui-kring"));
   assert.ok(html.includes("ui-waffle-grid"));
   assert.ok(html.includes("ui-waterfall-svg"));
+});
+
+test("kinetic CSS contract: card :hover rules never resize (scale) or jump (translateY) cards", () => {
+  const css = fs.readFileSync(path.resolve("packages/styles/kinetic.css"), "utf8");
+  const cardHoverRules = [...css.matchAll(/\.ui-craft-card[^{]*:hover[^{]*\{([^}]*)\}/g)];
+  assert.ok(cardHoverRules.length >= 2, "expected interactive hover rules for UiCraftCard");
+  for (const [fullRule, body] of cardHoverRules) {
+    assert.ok(!/scale\s*\(/i.test(body), `Card hover rule must not scale card size: ${fullRule}`);
+    assert.ok(!/translateY\s*\(/i.test(body), `Card hover rule must not shift card position: ${fullRule}`);
+  }
 });

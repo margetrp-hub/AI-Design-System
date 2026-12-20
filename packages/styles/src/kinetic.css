@@ -128,14 +128,14 @@
 .ui-craft-card[data-surface="porcelain"]:hover > .ui-craft-card-inner::after {
   opacity: 1;
 }
+/* Hover never resizes or shifts cards — tactile feedback uses luminous edge, sheen, and shadow only. */
 .ui-craft-card[data-surface="porcelain"][data-interactive="true"]:hover {
-  transform: translateY(-2px);
   box-shadow:
     0 2px 6px color-mix(in srgb, var(--ui-text) 5%, transparent),
     0 16px 32px -16px color-mix(in srgb, var(--ui-text) 14%, transparent);
 }
 .ui-craft-card[data-surface="porcelain"][data-interactive="true"]:active {
-  transform: scale(0.988);
+  transform: scale(0.992);
 }
 
 /* Gelatin (果冻双层): soft outer cradle + floating elevated inner tactile plate */
@@ -155,10 +155,17 @@
     inset 0 1px 0 color-mix(in srgb, #ffffff 20%, transparent);
 }
 .ui-craft-card[data-surface="gelatin"][data-interactive="true"]:hover {
-  transform: translateY(-2px) scale(1.005);
+  border-color: color-mix(in srgb, var(--ui-accent) 32%, var(--ui-border));
+}
+.ui-craft-card[data-surface="gelatin"][data-interactive="true"]:hover > .ui-craft-card-inner {
+  border-color: color-mix(in srgb, var(--ui-accent) 26%, var(--ui-border));
+  box-shadow:
+    0 2px 6px color-mix(in srgb, var(--ui-text) 6%, transparent),
+    0 12px 24px -12px color-mix(in srgb, var(--ui-text) 14%, transparent),
+    inset 0 1px 0 color-mix(in srgb, #ffffff 28%, transparent);
 }
 .ui-craft-card[data-surface="gelatin"][data-interactive="true"]:active {
-  transform: scale(0.978);
+  transform: scale(0.99);
 }
 
 /* Bento (瑞士发丝): crisp flat precision sheet */
