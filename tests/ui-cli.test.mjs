@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import os from "node:os";
 import { spawnSync } from "node:child_process";
 import path from "node:path";
@@ -224,6 +224,23 @@ test("ui doctor reports 483 components, bundle size budgets, and keywords cover 
   assert.equal(syncWsData.version, rootPkgVersion);
   assert.equal(syncWsData.packages.length, 5);
   assert.ok(syncWsData.packages.some((p) => p.dir === "react"));
+
+  const tmpWsRoot = mkdtempSync(path.join(os.tmpdir(), "ohlao-ui-sync-ws-"));
+  try {
+    const wsTarget = path.join(tmpWsRoot, "vendor", "ai-design-system");
+    const syncWsLive = runUi(["sync", "--mode", "workspace", "--framework", "react", "--target", wsTarget]);
+    assert.equal(syncWsLive.status, 0, syncWsLive.stderr);
+    const syncWsLiveData = JSON.parse(syncWsLive.stdout);
+    assert.equal(syncWsLiveData.state, "synced");
+    assert.equal(syncWsLiveData.packages.length, 5);
+    assert.ok(existsSync(path.join(wsTarget, "styles", "core.css")));
+    assert.ok(existsSync(path.join(wsTarget, "styles", "languages", "ios.css")));
+    assert.ok(existsSync(path.join(wsTarget, "effects", "studio-3d.js")));
+    assert.ok(existsSync(path.join(wsTarget, "effects", "index.d.ts")));
+    assert.ok(existsSync(path.join(wsTarget, "react", "layered.css")));
+  } finally {
+    rmSync(tmpWsRoot, { recursive: true, force: true });
+  }
 });
 
 test("ui audit exits 0 on clean files and exits 1 with structured issues on AI-slop violations", () => {

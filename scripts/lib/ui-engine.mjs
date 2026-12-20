@@ -1178,19 +1178,42 @@ export function runSync({ target, mode = "tgz", framework, dryRun = false } = {}
       }
       const pkgJson = JSON.parse(readFileSync(pkgJsonPath, "utf8"));
       const fileEntries = Array.isArray(pkgJson.files) ? pkgJson.files : [];
-      const resolvedEntries = ["package.json", ...fileEntries];
-      for (const entry of resolvedEntries) {
+      const resolvedEntries = [];
+      for (const entry of ["package.json", ...fileEntries]) {
         const cleanEntry = entry.replace(/\/+$/, "");
+        if (cleanEntry.includes("*")) {
+          const slashIdx = cleanEntry.lastIndexOf("/");
+          const relDir = slashIdx >= 0 ? cleanEntry.slice(0, slashIdx) : "";
+          const fileGlob = slashIdx >= 0 ? cleanEntry.slice(slashIdx + 1) : cleanEntry;
+          const scanDir = relDir ? path.join(srcDir, relDir) : srcDir;
+          const pattern = new RegExp(
+            `^${fileGlob.replace(/[.+?^${}()|[\]\\]/g, "\\$&").replace(/\*/g, "[^/]*")}$`,
+          );
+          const matched = existsSync(scanDir)
+            ? readdirSync(scanDir, { withFileTypes: true })
+                .filter((d) => !d.isDirectory() && pattern.test(d.name))
+                .map((d) => (relDir ? `${relDir}/${d.name}` : d.name))
+                .sort()
+            : [];
+          if (!matched.length) {
+            missingEntries.push(`packages/${pkgName}/${cleanEntry}`);
+          } else {
+            resolvedEntries.push(...matched);
+          }
+          continue;
+        }
         const absEntry = path.join(srcDir, cleanEntry);
         if (!existsSync(absEntry)) {
           missingEntries.push(`packages/${pkgName}/${cleanEntry}`);
+        } else {
+          resolvedEntries.push(cleanEntry);
         }
       }
       syncedPackages.push({
         name: pkgJson.name,
         dir: pkgName,
         version: pkgJson.version,
-        entries: resolvedEntries,
+        entries: Array.from(new Set(resolvedEntries)),
         srcDir,
       });
     }
