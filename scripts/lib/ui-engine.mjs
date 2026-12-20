@@ -1042,10 +1042,11 @@ export function runDoctor() {
     { id: "styles/languages.css", files: [path.join(root, "packages/styles/languages.css")], maxRawBytes: 64 * 1024, maxGzipBytes: 14 * 1024 },
     { id: "styles/effects.css", files: [path.join(root, "packages/styles/effects.css")], maxRawBytes: 64 * 1024, maxGzipBytes: 14 * 1024 },
     { id: "styles/ai.css", files: [path.join(root, "packages/styles/ai.css")], maxRawBytes: 56 * 1024, maxGzipBytes: 12 * 1024 },
-    { id: "effects/index.js", files: [path.join(root, "packages/effects/index.js")], maxRawBytes: 72 * 1024, maxGzipBytes: 20 * 1024 },
+    { id: "styles/kinetic.css", files: [path.join(root, "packages/styles/kinetic.css")], maxRawBytes: 24 * 1024, maxGzipBytes: 6 * 1024 },
+    { id: "effects/index.js", files: [path.join(root, "packages/effects/index.js")], maxRawBytes: 80 * 1024, maxGzipBytes: 22 * 1024 },
     { id: "stream/index.js", files: [path.join(root, "packages/stream/index.js")], maxRawBytes: 16 * 1024, maxGzipBytes: 6 * 1024 },
-    { id: "ui/dist/*.js", files: collectJsFiles(path.join(root, "packages/ui/dist")), maxRawBytes: 512 * 1024, maxGzipBytes: 130 * 1024 },
-    { id: "react/dist/**/*.js", files: collectJsFiles(path.join(root, "packages/react/dist")), maxRawBytes: 480 * 1024, maxGzipBytes: 120 * 1024 },
+    { id: "ui/dist/*.js", files: collectJsFiles(path.join(root, "packages/ui/dist")), maxRawBytes: 580 * 1024, maxGzipBytes: 145 * 1024 },
+    { id: "react/dist/**/*.js", files: collectJsFiles(path.join(root, "packages/react/dist")), maxRawBytes: 550 * 1024, maxGzipBytes: 135 * 1024 },
   ];
 
   const missingArtifacts = budgetSpecs
@@ -1128,7 +1129,7 @@ export function runSync({ target, mode = "tgz", framework, dryRun = false } = {}
         to: path.join(resolvedTarget, "appearance-presets.js"),
         name: "appearance-presets.js",
       },
-      ...["core.css", "languages.css", "effects.css", "ai.css"].map((name) => ({
+      ...["core.css", "languages.css", "effects.css", "ai.css", "kinetic.css"].map((name) => ({
         from: path.join(root, "packages", "styles", name),
         to: path.join(resolvedTarget, name),
         name,
@@ -1163,7 +1164,7 @@ export function runSync({ target, mode = "tgz", framework, dryRun = false } = {}
       `@ai-design-system/styles ${stylesVersion}`,
       "License: MIT",
       `Source: https://github.com/margetrp-hub/AI-Design-System (${commitShort})`,
-      "Files: tokens.css, appearance-presets.js, core.css, languages.css, effects.css, ai.css",
+      "Files: tokens.css, appearance-presets.js, core.css, languages.css, effects.css, ai.css, kinetic.css",
       "",
     ].join("\n");
     if (!dryRun) {

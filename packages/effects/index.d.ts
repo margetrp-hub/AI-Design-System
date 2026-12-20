@@ -1123,3 +1123,206 @@ export function computeTrendChartLayout(
     referenceValue?: number;
   },
 ): TrendChartLayoutResult;
+
+export type KineticSurface = "porcelain" | "gelatin" | "bento";
+export type KineticFeel = "crisp" | "fluid" | "gelatin";
+
+export interface KineticSpringConfig {
+  readonly stiffness: number;
+  readonly damping: number;
+  readonly durationMs: number;
+  readonly easing: string;
+}
+
+export declare const KINETIC_SPRING_PRESETS: Readonly<Record<KineticFeel, KineticSpringConfig>>;
+
+export interface Point2D {
+  x: number;
+  y: number;
+}
+export function monotoneCubicPath(points?: ReadonlyArray<Point2D>): string;
+export function sampleSmoothSeries(values?: ReadonlyArray<number>, u?: number): number;
+
+export interface SpreadRibbonPointInput {
+  label: string;
+  primary: number;
+  secondary: number;
+  meta?: string;
+}
+export interface SpreadRibbonPointComputed extends SpreadRibbonPointInput {
+  index: number;
+  x: number;
+  primaryY: number;
+  secondaryY: number;
+  diff: number;
+}
+export interface SpreadRibbonLayoutResult {
+  width: number;
+  height: number;
+  pad: { top: number; right: number; bottom: number; left: number };
+  plotW: number;
+  plotH: number;
+  minY: number;
+  maxY: number;
+  yTicks: Array<{ value: number; y: number }>;
+  xTicks: Array<{ index: number; label: string; x: number }>;
+  points: SpreadRibbonPointComputed[];
+  primaryPath: string;
+  secondaryPath: string;
+  bandPath: string;
+  aboveSecondaryClip: string;
+  belowSecondaryClip: string;
+  avgPrimary: number;
+  avgSecondary: number;
+}
+export function computeSpreadRibbonLayout(
+  points?: ReadonlyArray<SpreadRibbonPointInput>,
+  options?: {
+    width?: number;
+    height?: number;
+    pad?: Partial<{ top: number; right: number; bottom: number; left: number }>;
+    yTickCount?: number;
+    maxXLabels?: number;
+  },
+): SpreadRibbonLayoutResult;
+
+export interface DumbbellItemInput {
+  id?: string;
+  label: string;
+  sublabel?: string;
+  detail?: string;
+  meta?: string;
+  actual: number;
+  baseline: number;
+}
+export interface DumbbellRowComputed {
+  id: string;
+  label: string;
+  sublabel: string;
+  detail: string;
+  meta: string;
+  actual: number;
+  baseline: number;
+  delta: number;
+  rate: number | null;
+  inverted: boolean;
+  actualPct: number;
+  baselinePct: number;
+  bridgeLeftPct: number;
+  bridgeWidthPct: number;
+}
+export interface DumbbellLayoutResult {
+  max: number;
+  ticks: Array<{ value: number; pct: number }>;
+  rows: DumbbellRowComputed[];
+  totalActual: number;
+  totalBaseline: number;
+  totalDelta: number;
+}
+export function computeDumbbellLayout(
+  items?: ReadonlyArray<DumbbellItemInput>,
+  options?: { tickCount?: number; invert?: boolean },
+): DumbbellLayoutResult;
+
+export interface KineticRingSliceInput {
+  id?: string;
+  label: string;
+  value: number;
+  formattedValue?: string;
+  hint?: string;
+  tone?: ChartTone;
+  color?: string;
+}
+export interface KineticRingArcComputed {
+  id: string;
+  label: string;
+  value: number;
+  formattedValue: string;
+  hint: string;
+  color: string;
+  pct: number;
+  dashLength: number;
+  dashGap: number;
+  dashOffset: number;
+}
+export interface KineticRingLayoutResult {
+  radius: number;
+  circumference: number;
+  total: number;
+  arcs: KineticRingArcComputed[];
+}
+export function computeKineticRingLayout(
+  slices?: ReadonlyArray<KineticRingSliceInput>,
+  options?: { radius?: number; gap?: number },
+): KineticRingLayoutResult;
+
+export interface WaffleCategoryComputed {
+  id: string;
+  label: string;
+  value: number;
+  formattedValue: string;
+  color: string;
+  pct: number;
+  cells: number;
+}
+export interface WaffleCellComputed {
+  index: number;
+  catIndex: number;
+  id: string;
+  color: string;
+  label: string;
+}
+export interface WaffleMatrixLayoutResult {
+  total: number;
+  categories: WaffleCategoryComputed[];
+  cells: WaffleCellComputed[];
+}
+export function computeWaffleMatrixLayout(
+  slices?: ReadonlyArray<KineticRingSliceInput>,
+  totalCells?: number,
+): WaffleMatrixLayoutResult;
+
+export interface WaterfallStepInput {
+  id?: string;
+  label: string;
+  value?: number;
+  formattedValue?: string;
+  isTotal?: boolean;
+  tone?: ChartTone;
+  color?: string;
+}
+export interface WaterfallBarComputed {
+  id: string;
+  label: string;
+  formattedValue: string;
+  isTotal: boolean;
+  tone: ChartTone;
+  color: string;
+  start: number;
+  end: number;
+  delta: number;
+  cx: number;
+  x: number;
+  width: number;
+  y: number;
+  height: number;
+  labelY: number;
+}
+export interface WaterfallLayoutResult {
+  width: number;
+  height: number;
+  pad: { top: number; right: number; bottom: number; left: number };
+  zeroY: number;
+  yTicks: Array<{ value: number; y: number }>;
+  bars: WaterfallBarComputed[];
+  connectors: Array<{ x1: number; x2: number; y: number }>;
+}
+export function computeWaterfallLayout(
+  steps?: ReadonlyArray<WaterfallStepInput>,
+  options?: {
+    width?: number;
+    height?: number;
+    pad?: Partial<{ top: number; right: number; bottom: number; left: number }>;
+    yTickCount?: number;
+  },
+): WaterfallLayoutResult;

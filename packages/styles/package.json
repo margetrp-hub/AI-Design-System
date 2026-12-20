@@ -1,6 +1,6 @@
 {
   "name": "@ai-design-system/styles",
-  "version": "1.27.0",
+  "version": "1.28.0",
   "private": true,
   "type": "module",
   "description": "Shared web component CSS for the owned Vue and React adapters",
@@ -13,6 +13,7 @@
     "./languages/*.css": "./languages/*.css",
     "./effects.css": "./effects.css",
     "./ai.css": "./ai.css",
+    "./kinetic.css": "./kinetic.css",
     "./studio.css": "./studio.css",
     "./components.css": "./components.css"
   },
@@ -24,7 +25,7 @@
     "LICENSE"
   ],
   "dependencies": {
-    "@ai-design-system/tokens": "1.27.0"
+    "@ai-design-system/tokens": "1.28.0"
   },
   "sideEffects": [
     "*.css"

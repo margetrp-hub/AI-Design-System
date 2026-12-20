@@ -1,6 +1,6 @@
 // Lightweight metadata for apps/catalog (avoids bundling 535KB registry/manifest.json)
 export const catalogCounts = {
-  vue: 257,
-  react: 240,
-  total: 497,
+  vue: 267,
+  react: 250,
+  total: 517,
 } as const;

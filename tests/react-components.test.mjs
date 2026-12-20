@@ -18,13 +18,23 @@ import * as ReactAi from "../packages/react/dist/ai-entry.js";
 import * as ReactEffects from "../packages/react/dist/effects-entry.js";
 import * as Effects from "../packages/effects/index.js";
 
-test("React subpath exports expose all 240 components without overlap errors", () => {
+test("React subpath exports expose all 250 components without overlap errors", () => {
   const names = Object.keys(ReactAll).filter((key) => /^Ui[A-Z]/.test(key));
-  assert.equal(names.length, 240, `Expected 240 Ui* exports, got ${names.length}: ${names.join(", ")}`);
+  assert.equal(names.length, 250, `Expected 250 Ui* exports, got ${names.length}: ${names.join(", ")}`);
   assert.ok("UiBulletBar" in ReactCore);
   assert.ok("UiProportionBar" in ReactCore);
   assert.ok("UiMetricBarChart" in ReactCore);
   assert.ok("UiTrendChart" in ReactCore);
+  assert.ok("UiRollingNumber" in ReactCore);
+  assert.ok("UiCraftCard" in ReactCore);
+  assert.ok("UiMetricBentoCard" in ReactCore);
+  assert.ok("UiStackedDeckCard" in ReactCore);
+  assert.ok("UiActionTriageCard" in ReactCore);
+  assert.ok("UiLiveSpreadChart" in ReactCore);
+  assert.ok("UiTactileDumbbell" in ReactCore);
+  assert.ok("UiKineticRing" in ReactCore);
+  assert.ok("UiMagneticWaffle" in ReactCore);
+  assert.ok("UiWaterfallBridge" in ReactCore);
   assert.ok("UiGenerativeView" in ReactAi);
   assert.ok("UiCritiqueCard" in ReactAi);
   assert.ok("UiPreviewBanner" in ReactAi);

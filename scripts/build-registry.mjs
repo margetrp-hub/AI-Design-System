@@ -262,8 +262,8 @@ export function buildManifest({ syncCatalog = false } = {}) {
       layeredStyles: `${pkg.name}/layered.css`,
       styleLayers:
         framework === "vue"
-          ? ["core.css", "languages.css", "effects.css", "ai.css", "studio.css"]
-          : ["core.css", "languages.css", "effects.css", "ai.css"],
+          ? ["core.css", "languages.css", "effects.css", "ai.css", "kinetic.css", "studio.css"]
+          : ["core.css", "languages.css", "effects.css", "ai.css", "kinetic.css"],
     };
     const program = ts.createProgram([path.join(root, declaration)], options),
       checker = program.getTypeChecker();

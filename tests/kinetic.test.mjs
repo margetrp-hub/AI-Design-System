@@ -1,0 +1,136 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import React from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import {
+  KINETIC_SPRING_PRESETS,
+  computeDumbbellLayout,
+  computeKineticRingLayout,
+  computeSpreadRibbonLayout,
+  computeWaffleMatrixLayout,
+  computeWaterfallLayout,
+  monotoneCubicPath,
+  sampleSmoothSeries,
+} from "../packages/effects/index.js";
+import {
+  UiActionTriageCard,
+  UiCraftCard,
+  UiKineticRing,
+  UiLiveSpreadChart,
+  UiMagneticWaffle,
+  UiMetricBentoCard,
+  UiRollingNumber,
+  UiStackedDeckCard,
+  UiTactileDumbbell,
+  UiWaterfallBridge,
+} from "../packages/react/dist/index.js";
+
+test("kinetic effects: monotoneCubicPath & sampleSmoothSeries produce smooth deterministic outputs", () => {
+  const pts = [
+    { x: 0, y: 10 },
+    { x: 20, y: 40 },
+    { x: 40, y: 15 },
+    { x: 60, y: 30 },
+  ];
+  const fwd = monotoneCubicPath(pts);
+  const rev = monotoneCubicPath([...pts].reverse());
+  assert.ok(fwd.startsWith("M 0.00 10.00 C "));
+  assert.ok(!fwd.includes("NaN") && !rev.includes("NaN"));
+  assert.equal(KINETIC_SPRING_PRESETS.gelatin.durationMs, 460);
+  const mid = sampleSmoothSeries([10, 30, 20, 50], 1.5);
+  assert.ok(mid >= 15 && mid <= 35);
+});
+
+test("kinetic effects: spread ribbon, dumbbell, ring, waffle (sum=100), and waterfall layouts", () => {
+  const spread = computeSpreadRibbonLayout([
+    { label: "12-01", primary: 112, secondary: 84 },
+    { label: "12-02", primary: 106, secondary: 119 },
+    { label: "12-03", primary: 154, secondary: 102 },
+  ]);
+  assert.equal(spread.points.length, 3);
+  assert.ok(spread.bandPath.includes("Z"));
+  assert.ok(spread.aboveSecondaryClip.includes("Z"));
+
+  const db = computeDumbbellLayout([
+    { label: "麻豆", actual: 65.84, baseline: 48.12 },
+    { label: "SIX", actual: 35.13, baseline: 40.24 },
+  ]);
+  assert.equal(db.rows[0].inverted, false);
+  assert.equal(db.rows[1].inverted, true);
+  assert.ok(db.ticks.length >= 2);
+
+  const ring = computeKineticRingLayout([
+    { label: "A", value: 75 },
+    { label: "B", value: 25 },
+  ]);
+  assert.equal(ring.total, 100);
+  assert.equal(Math.round(ring.arcs[0].pct), 75);
+
+  const waffle = computeWaffleMatrixLayout([
+    { label: "客户", value: 104.3978 },
+    { label: "管理员", value: 14.2293 },
+    { label: "测试", value: 1.11 },
+  ]);
+  assert.equal(waffle.cells.length, 100);
+
+  const wf = computeWaterfallLayout([
+    { label: "在线", value: 30 },
+    { label: "CDK", value: 20 },
+    { label: "充值", value: -90 },
+    { label: "净流", value: -40, isTotal: true },
+  ]);
+  assert.equal(wf.bars.length, 4);
+  assert.equal(wf.connectors.length, 3);
+});
+
+test("kinetic React components render cleanly under SSR with semantic attributes", () => {
+  const html = renderToStaticMarkup(
+    React.createElement(
+      "div",
+      null,
+      React.createElement(UiRollingNumber, { value: "$104.40" }),
+      React.createElement(UiCraftCard, { surface: "gelatin", feel: "gelatin" }, "Card"),
+      React.createElement(UiMetricBentoCard, {
+        label: "今日收入",
+        value: "$104.40",
+        delta: "+12.4%",
+        sparkline: [60, 80, 104.4],
+        formula: "按量计费合计",
+      }),
+      React.createElement(UiStackedDeckCard, {
+        title: "自建号池",
+        items: [{ title: "CPA #1", value: "+41.2%" }],
+      }),
+      React.createElement(UiActionTriageCard, {
+        title: "SIX 成本倒挂",
+        actionLabel: "一键降权",
+      }),
+      React.createElement(UiLiveSpreadChart, {
+        points: [
+          { label: "12-01", primary: 112, secondary: 84 },
+          { label: "12-02", primary: 106, secondary: 119 },
+        ],
+      }),
+      React.createElement(UiTactileDumbbell, {
+        items: [{ label: "SIX", actual: 35.13, baseline: 40.24 }],
+      }),
+      React.createElement(UiKineticRing, {
+        slices: [{ label: "利润", value: 505 }, { label: "成本", value: 1407 }],
+      }),
+      React.createElement(UiMagneticWaffle, {
+        slices: [{ label: "客户", value: 88 }, { label: "管理员", value: 12 }],
+      }),
+      React.createElement(UiWaterfallBridge, {
+        steps: [{ label: "入账", value: 50 }, { label: "充值", value: -90 }, { label: "结余", value: -40, isTotal: true }],
+      }),
+    ),
+  );
+  assert.ok(html.includes('data-surface="gelatin"'));
+  assert.ok(html.includes('data-feel="gelatin"'));
+  assert.ok(html.includes("ui-rolling-num"));
+  assert.ok(html.includes("ui-spread-svg"));
+  assert.ok(html.includes("ui-dumbbell"));
+  assert.ok(html.includes("ui-kring"));
+  assert.ok(html.includes("ui-waffle-grid"));
+  assert.ok(html.includes("ui-waterfall-svg"));
+});

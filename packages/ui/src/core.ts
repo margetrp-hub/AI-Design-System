@@ -297,6 +297,19 @@ export {
 export type { DesignRecipe, LayoutPattern } from "./core/composition";
 export { useToast } from "./core/toast";
 export type { ToastOptions, ToastApi } from "./core/toast";
+export { default as UiRollingNumber } from "./kinetic/UiRollingNumber.vue";
+export { default as UiCraftCard } from "./kinetic/UiCraftCard.vue";
+export { default as UiMetricBentoCard } from "./kinetic/UiMetricBentoCard.vue";
+export type { MetricBentoPoint } from "./kinetic/UiMetricBentoCard.vue";
+export { default as UiStackedDeckCard } from "./kinetic/UiStackedDeckCard.vue";
+export type { StackedDeckItem } from "./kinetic/UiStackedDeckCard.vue";
+export { default as UiActionTriageCard } from "./kinetic/UiActionTriageCard.vue";
+export { default as UiLiveSpreadChart } from "./kinetic/UiLiveSpreadChart.vue";
+export { default as UiTactileDumbbell } from "./kinetic/UiTactileDumbbell.vue";
+export { default as UiKineticRing } from "./kinetic/UiKineticRing.vue";
+export { default as UiMagneticWaffle } from "./kinetic/UiMagneticWaffle.vue";
+export { default as UiWaterfallBridge } from "./kinetic/UiWaterfallBridge.vue";
+
 export { useUiLocale } from "./core/theme";
 export type {
   UiOption,

@@ -550,3 +550,31 @@ export {
   type TrendSeries,
   type UiTrendChartProps,
 } from "./core/precision-charts.js";
+
+export {
+  UiRollingNumber,
+  UiCraftCard,
+  UiMetricBentoCard,
+  UiStackedDeckCard,
+  UiActionTriageCard,
+  type UiRollingNumberProps,
+  type UiCraftCardProps,
+  type MetricBentoPoint,
+  type UiMetricBentoCardProps,
+  type StackedDeckItem,
+  type UiStackedDeckCardProps,
+  type UiActionTriageCardProps,
+} from "./core/kinetic-cards.js";
+
+export {
+  UiLiveSpreadChart,
+  UiTactileDumbbell,
+  UiKineticRing,
+  UiMagneticWaffle,
+  UiWaterfallBridge,
+  type UiLiveSpreadChartProps,
+  type UiTactileDumbbellProps,
+  type UiKineticRingProps,
+  type UiMagneticWaffleProps,
+  type UiWaterfallBridgeProps,
+} from "./core/kinetic-charts.js";
