@@ -50,12 +50,12 @@ test("ui prompt exits with code 3 when component is unavailable for target frame
   assert.ok(data.related.includes("vue:UiLayout"));
 });
 
-test("ui doctor reports 489 components, bundle size budgets, and keywords cover absorbed cross-project, studio/workshop, ghost input & microinteraction primitives", () => {
+test("ui doctor reports 497 components, bundle size budgets, and keywords cover absorbed cross-project, studio/workshop, editorial data-viz, ghost input & microinteraction primitives", () => {
   const doc = runUi(["doctor"]);
   assert.equal(doc.status, 0, doc.stderr);
   const doctorData = JSON.parse(doc.stdout);
   assert.equal(doctorData.state, "ready");
-  assert.equal(doctorData.components, 489);
+  assert.equal(doctorData.components, 497);
   assert.equal(doctorData.packages.vue.version, rootPkgVersion);
   assert.equal(doctorData.packages.react.version, rootPkgVersion);
   assert.equal(doctorData.bundleBudgets.status, "ok");
@@ -88,6 +88,22 @@ test("ui doctor reports 489 components, bundle size budgets, and keywords cover 
   const tokenEditor = runUi(["find", "--framework", "react", "tweakcn"]);
   assert.equal(tokenEditor.status, 0, tokenEditor.stderr);
   assert.ok(JSON.parse(tokenEditor.stdout).items.some((i) => i.id === "react:UiThemeTokenEditor"));
+
+  const bullet = runUi(["find", "--framework", "react", "bullet-chart"]);
+  assert.equal(bullet.status, 0, bullet.stderr);
+  assert.ok(JSON.parse(bullet.stdout).items.some((i) => i.id === "react:UiBulletBar"));
+
+  const propBar = runUi(["find", "--framework", "vue", "donut-replacement"]);
+  assert.equal(propBar.status, 0, propBar.stderr);
+  assert.ok(JSON.parse(propBar.stdout).items.some((i) => i.id === "vue:UiProportionBar"));
+
+  const barChart = runUi(["find", "--framework", "vue", "histogram"]);
+  assert.equal(barChart.status, 0, barChart.stderr);
+  assert.ok(JSON.parse(barChart.stdout).items.some((i) => i.id === "vue:UiMetricBarChart"));
+
+  const trendChart = runUi(["find", "--framework", "react", "trend-chart"]);
+  assert.equal(trendChart.status, 0, trendChart.stderr);
+  assert.ok(JSON.parse(trendChart.stdout).items.some((i) => i.id === "react:UiTrendChart"));
 
   const expandable = runUi(["find", "--framework", "react", "expandable"]);
   assert.equal(expandable.status, 0, expandable.stderr);

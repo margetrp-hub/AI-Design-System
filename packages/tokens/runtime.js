@@ -193,15 +193,51 @@ export function getNativeTokens(options = {}) {
 
 export function getChartPalette(options = {}) {
   const t = resolveTokens(options)
+  const preset = options.preset || 'editorial'
+  const editorial = [
+    t.text,
+    t.accent,
+    t.muted,
+    t['category-teal-solid'],
+    t['category-amber-solid'],
+    t['category-rose-solid'],
+  ]
+  const classic = [
+    t['category-blue-solid'],
+    t['category-teal-solid'],
+    t['category-violet-solid'],
+    t['category-amber-solid'],
+    t['category-rose-solid'],
+    t['category-lime-solid'],
+  ]
+  const semantic = [
+    t.success,
+    t.warning,
+    t.danger,
+    t.accent,
+    t.muted,
+    t.text,
+  ]
+  const monochrome = [
+    t.text,
+    t.muted,
+    t.accent,
+    t['category-teal-solid'],
+    t.border,
+    t['category-amber-solid'],
+  ]
+  const series =
+    preset === 'classic'
+      ? classic
+      : preset === 'semantic'
+        ? semantic
+        : preset === 'monochrome'
+          ? monochrome
+          : editorial
   return {
-    series: [
-      t['category-blue-solid'],
-      t['category-teal-solid'],
-      t['category-violet-solid'],
-      t['category-amber-solid'],
-      t['category-rose-solid'],
-      t['category-lime-solid'],
-    ],
+    preset,
+    series,
+    editorial,
     grid: t.border,
     axis: t.muted,
     tooltipBg: t.raised,

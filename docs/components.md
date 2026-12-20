@@ -1,8 +1,8 @@
-# OHLao Craft UI 组件接口 · 1.26.0
+# OHLao Craft UI 组件接口 · 1.27.0
 
-Vue 入口 `@ai-design-system/ui`（支持 `/core`、`/ai`、`/effects`、`/studio` 子路径），React 入口 `@ai-design-system/react`（支持 `/core`、`/ai`、`/effects` 子路径），共用 `@ai-design-system/tokens`（含 W3C DTCG 标准 `dtcg.tokens.json`、`appearance-presets.js` 与 4 语种 `i18n`）与 `@ai-design-system/styles` 的分层样式（`core.css / languages.css / 12 套单语言按需 languages/<design>.css / effects.css / ai.css / studio.css`、`layered.css` 或全量 `style.css`）。当前已验证 **253 个 Vue、236 个 React 生产组件（共 489 导出）**；API 表和可操作示例见[在线工坊](https://margetrp-hub.github.io/AI-Design-System/)（注意：本仓 `OHLao Craft UI` 为源码组件与令牌底座，客户端在线皮肤包分发站为独立的 `craft.ohlao.cfd`）。源码按 **L1 核心基础 / L2 光学动效 / L3 业务区块** 维护在 `packages/ui/src/<domain>/` 与 `packages/react/src/`，**12 套整页工坊样板**（含 8 套旗舰品牌吸收母版 + 4 套扩展行业样板）归属工坊 `apps/catalog/src/cases/`。`v1.2.0`–`v1.26.0` 完整建立 **默认精选 4 套主风格（`paper` / `liquid` / `frost-gold` / `ink`）+ 完整扩展 12 套 `THEME_PACKS` / 12 套视觉语言切片**、跨全站实战组件吸收（见 [project-absorption-ledger.md](project-absorption-ledger.md)）及微交互四问状态机图鉴（见 [microinteractions-catalog.md](microinteractions-catalog.md)）。
+Vue 入口 `@ai-design-system/ui`（支持 `/core`、`/ai`、`/effects`、`/studio` 子路径），React 入口 `@ai-design-system/react`（支持 `/core`、`/ai`、`/effects` 子路径），共用 `@ai-design-system/tokens`（含 W3C DTCG 标准 `dtcg.tokens.json`、`appearance-presets.js` 与 4 语种 `i18n`）与 `@ai-design-system/styles` 的分层样式（`core.css / languages.css / 12 套单语言按需 languages/<design>.css / effects.css / ai.css / studio.css`、`layered.css` 或全量 `style.css`）。当前已验证 **257 个 Vue、240 个 React 生产组件（共 497 导出）**；API 表和可操作示例见[在线工坊](https://margetrp-hub.github.io/AI-Design-System/)（注意：本仓 `OHLao Craft UI` 为源码组件与令牌底座，客户端在线皮肤包分发站为独立的 `craft.ohlao.cfd`）。源码按 **L1 核心基础 / L2 光学动效 / L3 业务区块** 维护在 `packages/ui/src/<domain>/` 与 `packages/react/src/`，**12 套整页工坊样板**（含 8 套旗舰品牌吸收母版 + 4 套扩展行业样板）归属工坊 `apps/catalog/src/cases/`。`v1.2.0`–`v1.27.0` 完整建立 **默认精选 4 套主风格（`paper` / `liquid` / `frost-gold` / `ink`）+ 完整扩展 12 套 `THEME_PACKS` / 12 套视觉语言切片**、跨全站实战组件吸收（见 [project-absorption-ledger.md](project-absorption-ledger.md)）及微交互四问状态机图鉴（见 [microinteractions-catalog.md](microinteractions-catalog.md)）。
 
-## 组件三级使用指南与薄壳收敛入口（489 导出零破坏性兼容）
+## 组件三级使用指南与薄壳收敛入口（497 导出零破坏性兼容）
 
 | 选型层级 / 代码分层 | 范围与推荐入口 |
 | --- | --- |

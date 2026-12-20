@@ -7,6 +7,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.27.0] - 2026-12-20
+
+### Added & Changed
+
+- **Editorial Precision Data Visualization Suite (`packages/effects`, `packages/tokens`, `packages/styles`, `packages/ui`, `packages/react`)**:
+  - Eliminated "AI plastic chart" gaps (thick rainbow donuts, vertical transparent-gradient bars, mushy cubic-spline noodles, and markerless progress bars) by introducing zero-dependency SVG + `--ui-*` matte chart primitives shared across Vue 3 and React 18/19 (bringing verified production exports to **497: `257 Vue + 240 React`**):
+    - **`UiBulletBar`**: Stephen Few precision bullet bar with sharp vertical target benchmark markers, optional qualitative bands, `invert` support for lower-is-better KPIs, and `tabular-nums` delta pills.
+    - **`UiProportionBar`**: Segmented horizontal proportion rail + hairline breakdown list with hover/focus cross-highlighting to replace low-density chunky donuts.
+    - **`UiMetricBarChart`**: Matte-solid horizontal grouped comparison & vertical distribution bar chart with direct value readouts, hairline grid, and zero vertical transparent gradients.
+    - **`UiTrendChart`**: Editorial multi-series trend chart with crisp/monotone-zero-overshoot/step curves, optional dual Y-axes, benchmark reference lines, unified single header legend, and interactive pointer/keyboard crosshair scrub.
+  - Added `@ai-design-system/effects` **`chart-primitives.js`** (`computeNiceAxisTicks`, `computeBulletLayout`, `computeProportionLayout`, `computeBarChartLayout`, `computeTrendChartLayout`, `formatCompactMetric`, `resolveChartToneColor`).
+  - Upgraded `getChartPalette()` in `@ai-design-system/tokens` to default to `preset: "editorial"` (ink-first + single restrained accent + neutral slate ramp, eliminating default rainbow violet; supports `"editorial" | "monochrome" | "semantic" | "classic"`).
+  - Added `plastic-gradient-bar` and `plastic-thick-donut` anti-plastic chart rules to `scripts/lib/ui-engine.mjs` (`ui optimize`).
+
 ## [1.26.0] - 2026-12-20
 
 ### Added & Changed

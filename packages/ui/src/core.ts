@@ -68,6 +68,13 @@ export type { EmptyIllustration } from "./data/UiEmptyState.vue";
 export { default as UiQrCode } from "./data/UiQrCode.vue";
 export { default as UiSparkAreaChart } from "./data/UiSparkAreaChart.vue";
 export { default as UiArcGauge } from "./data/UiArcGauge.vue";
+export { default as UiBulletBar } from "./data/UiBulletBar.vue";
+export { default as UiProportionBar } from "./data/UiProportionBar.vue";
+export type { ProportionItem } from "./data/UiProportionBar.vue";
+export { default as UiMetricBarChart } from "./data/UiMetricBarChart.vue";
+export type { MetricBarItem, MetricBarSeries } from "./data/UiMetricBarChart.vue";
+export { default as UiTrendChart } from "./data/UiTrendChart.vue";
+export type { TrendSeries } from "./data/UiTrendChart.vue";
 
 export { default as UiLayout } from "./layout/UiLayout.vue";
 export { default as UiResizable } from "./layout/UiResizable.vue";

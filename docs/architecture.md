@@ -11,9 +11,9 @@
 | [Cult UI](https://github.com/nolly-studio/cult-ui) | 动效、卡片、插画、设备共享文档和 registry 分发 | 原创 `UiFoldedNote` 和「栖间」拥有真实 props、slots、状态与例子 |
 | [shadcn registry](https://ui.shadcn.com/docs/registry) | 分发组件、hooks、页面、规则；不限 React | 框架明确的生成清单（`registry/manifest.json`）与 CLI / 原生 MCP；采用同版本 `.tgz` 锁步分发 |
 
-核对于 2026-11-14（2026-12-20 随 `v1.26.0` 架构对齐更新）。Origin UI 原地址现跳转 [cosscom/ui](https://github.com/cosscom/ui)。
+核对于 2026-11-14（2026-12-20 随 `v1.27.0` 架构对齐更新）。Origin UI 原地址现跳转 [cosscom/ui](https://github.com/cosscom/ui)。
 
-## 仓库模块分层（`v1.26.0` · 489 导出）
+## 仓库模块分层（`v1.27.0` · 497 导出）
 
 | 层 | 职责 | 唯一 Owner |
 | --- | --- | --- |

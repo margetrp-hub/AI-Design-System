@@ -4676,6 +4676,50 @@ html[data-ui-scrollbar-autohide="true"]::-webkit-scrollbar-corner,
   }
 }
 
+/* === Editorial Precision Data-Viz Suite (UiBulletBar / UiProportionBar / UiMetricBarChart / UiTrendChart) === */
+.ui-bullet,.ui-proportion,.ui-mbar,.ui-trend{display:grid;gap:8px;min-width:0;color:var(--ui-text);font-variant-numeric:tabular-nums}
+.ui-bullet[data-compact="true"]{gap:5px}
+.ui-bullet-head,.ui-viz-head,.ui-mbar-row-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;min-width:0;flex-wrap:wrap}
+.ui-bullet-label,.ui-viz-title,.ui-mbar-label{font-size:12.5px;font-weight:500;color:var(--ui-text);min-width:0}
+.ui-bullet-nums,.ui-viz-legend{display:inline-flex;align-items:baseline;gap:8px;flex-wrap:wrap;font-size:12px}
+.ui-bullet-val{font-weight:600;color:var(--ui-text)}
+.ui-bullet-target,.ui-viz-muted,.ui-mbar-hint{font-size:11.5px;color:var(--ui-muted)}
+.ui-bullet-delta{font-size:11px;font-weight:600;padding:1px 5px;border-radius:3px;background:var(--ui-soft);color:var(--ui-muted)}
+.ui-bullet-delta[data-tone="success"]{background:var(--ui-success-soft);color:var(--ui-success)}
+.ui-bullet-delta[data-tone="warning"]{background:var(--ui-warning-soft);color:var(--ui-warning)}
+.ui-bullet-delta[data-tone="danger"]{background:var(--ui-danger-soft);color:var(--ui-danger)}
+.ui-bullet-track{position:relative;height:8px;border-radius:2px;background:var(--ui-soft);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ui-border) 75%,transparent)}
+.ui-bullet-band{position:absolute;inset:0 auto 0 0;border-radius:2px;background:color-mix(in srgb,var(--ui-text) 6%,transparent)}
+.ui-bullet-fill{position:absolute;inset:1px auto 1px 0;border-radius:1.5px;background:var(--ui-bullet-color,var(--ui-text));transition:width 180ms var(--ui-ease-out)}
+.ui-bullet-marker{position:absolute;top:-3px;bottom:-3px;width:2px;margin-left:-1px;border-radius:1px;background:var(--ui-text);box-shadow:0 0 0 1.5px var(--ui-surface)}
+.ui-prop-rail{display:flex;width:100%;gap:2px;border-radius:2px;overflow:hidden;background:var(--ui-soft)}
+.ui-prop-seg{display:block;min-width:2px;border:0;padding:0;cursor:pointer;transition:opacity 140ms var(--ui-ease-out)}
+.ui-prop-seg[data-dim="true"],.ui-prop-row[data-dim="true"]{opacity:.36}
+.ui-prop-list{display:grid;margin:0;padding:0;list-style:none}
+.ui-prop-list[data-cols="2"]{grid-template-columns:repeat(auto-fit,minmax(175px,1fr));column-gap:16px}
+.ui-prop-row{display:grid;grid-template-columns:8px minmax(0,1fr) auto auto;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid color-mix(in srgb,var(--ui-border) 68%,transparent);font-size:12.5px;cursor:default;transition:opacity 140ms var(--ui-ease-out)}
+.ui-prop-row:last-child{border-bottom:0}
+.ui-prop-swatch,.ui-viz-swatch{width:8px;height:8px;border-radius:2px;flex-shrink:0;display:inline-block}
+.ui-prop-val,.ui-mbar-val{font-family:var(--ui-font-mono);font-size:12px;font-weight:600;color:var(--ui-text);text-align:right}
+.ui-prop-pct{font-family:var(--ui-font-mono);font-size:11.5px;color:var(--ui-muted);min-width:40px;text-align:right}
+.ui-mbar-hlist{display:grid;gap:10px}
+.ui-mbar-hrow{display:grid;gap:4px}
+.ui-mbar-bars{display:grid;gap:3px}
+.ui-mbar-track{position:relative;height:7px;border-radius:2px;background:var(--ui-soft);overflow:hidden}
+.ui-mbar-fill{display:block;height:100%;border-radius:2px;transition:width 180ms var(--ui-ease-out)}
+.ui-mbar-vsvg,.ui-trend-svg{display:block;width:100%;height:auto;overflow:visible}
+.ui-viz-grid{stroke:color-mix(in srgb,var(--ui-border) 78%,transparent);stroke-width:1;stroke-dasharray:2 3}
+.ui-viz-axis{fill:var(--ui-muted);font-family:var(--ui-font-mono);font-size:10.5px}
+.ui-viz-vlabel{fill:var(--ui-text);font-family:var(--ui-font-mono);font-size:10.5px;font-weight:600}
+.ui-viz-legend-item{display:inline-flex;align-items:center;gap:5px;border:0;background:transparent;padding:0;color:var(--ui-muted);font:inherit;font-size:11.5px;cursor:pointer}
+.ui-viz-legend-item strong{font-family:var(--ui-font-mono);font-weight:600;color:var(--ui-text)}
+.ui-viz-legend-line{width:12px;height:2px;border-radius:1px;display:inline-block;background:currentColor}
+.ui-viz-legend-line[data-dashed="true"]{background:transparent;border-top:2px dashed currentColor;height:0}
+.ui-trend-ref{stroke:color-mix(in srgb,var(--ui-text) 38%,transparent);stroke-width:1;stroke-dasharray:3 3}
+.ui-trend-guide{stroke:color-mix(in srgb,var(--ui-text) 32%,transparent);stroke-width:1}
+.ui-viz-empty{padding:18px 12px;text-align:center;font-size:12px;color:var(--ui-muted);border:1px dashed var(--ui-border);border-radius:var(--ui-radius)}
+@media (prefers-reduced-motion:reduce){.ui-bullet-fill,.ui-mbar-fill,.ui-prop-seg,.ui-prop-row{transition:none}}
+
 /* Batch 1 · Domain 01: Professional Workbench & Scheduling (12 components) */
 .ui-tree,
 .ui-timeline-grid {

@@ -1,5 +1,12 @@
 # Verification
 
+## Release · 1.27.0 · Editorial Precision Data Visualization Suite (Anti-Plastic Charts) · 2026-12-20
+
+- **Zero-Dependency Editorial SVG Charts, Matte Tokens & Anti-Plastic Lint (`packages/effects`, `packages/tokens`, `packages/styles`, `packages/ui`, `packages/react`, `scripts/lib/ui-engine.mjs`, `registry/`, `tests/`)**:
+  - Shipped `@ai-design-system/effects` **`chart-primitives.js`** (`computeNiceAxisTicks`, `computeBulletLayout`, `computeProportionLayout`, `computeBarChartLayout`, `computeTrendChartLayout`, `formatCompactMetric`, `resolveChartToneColor`) and 4 symmetric Vue 3 + React 18/19 `/core` data-viz components: **`UiBulletBar`**, **`UiProportionBar`**, **`UiMetricBarChart`**, and **`UiTrendChart`** (**497 verified exports: 257 Vue + 240 React**).
+  - Upgraded `getChartPalette()` in `@ai-design-system/tokens` to default to `preset: "editorial"` (ink-first + restrained single accent + neutral slate ramp) and added `plastic-gradient-bar` / `plastic-thick-donut` anti-plastic chart rules to `scripts/lib/ui-engine.mjs`.
+  - Verified with `node scripts/bump-version.mjs --check --include-lockfile` (`1.27.0`), `npm run check` (`76/76` unit tests, `vue-tsc`, `build`, `build:examples`, `build-styles --check`, `build-registry --check`), `npm run pack:all && npm run check:packages` (`6` `1.27.0` `.tgz` packages), and `npm run ui -- doctor` (`ready`, `497` components, `9/9` bundle budgets `withinBudget: true`: `core.css` `204,780 B`, `ui/dist` `505,322 B`, `react/dist` `489,998 B`).
+
 ## Release · 1.26.0 · Own-Project Studio & Workshop Asset Absorption (`image-sub2api-studio` & `craft-workshop`) · 2026-12-20
 
 - **Symmetric AI & Effects Primitives (`packages/effects`, `packages/styles`, `packages/ui`, `packages/react`, `registry/`, `scripts/lib/ui-engine.mjs`, `docs/`, `tests/`)**:

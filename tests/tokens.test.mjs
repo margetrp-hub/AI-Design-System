@@ -105,9 +105,12 @@ test('v1.1.0 style modularity, Tier-1 per-language stylesheets, chart palette, v
   }
   const lightChart = getChartPalette({ design: 'geist', mode: 'light' })
   const darkChart = getChartPalette({ design: 'geist', mode: 'dark' })
+  assert.equal(lightChart.preset, 'editorial')
   assert.equal(lightChart.series.length, 6)
   assert.equal(darkChart.series.length, 6)
   assert.notEqual(lightChart.tooltipBg, darkChart.tooltipBg)
+  assert.equal(getChartPalette({ design: 'geist', mode: 'light', preset: 'classic' }).preset, 'classic')
+  assert.equal(getChartPalette({ design: 'geist', mode: 'dark', preset: 'monochrome' }).series.length, 6)
   assert.match(effectsCss, /\.ui-backdrop\[data-kind="fluid"\]/)
   assert.match(effectsCss, /\.ui-backdrop\[data-kind="fluted-glass"\]/)
   assert.equal(typeof shaders.fluid, 'string')

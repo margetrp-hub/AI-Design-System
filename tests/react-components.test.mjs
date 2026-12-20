@@ -18,9 +18,13 @@ import * as ReactAi from "../packages/react/dist/ai-entry.js";
 import * as ReactEffects from "../packages/react/dist/effects-entry.js";
 import * as Effects from "../packages/effects/index.js";
 
-test("React subpath exports expose all 236 components without overlap errors", () => {
+test("React subpath exports expose all 240 components without overlap errors", () => {
   const names = Object.keys(ReactAll).filter((key) => /^Ui[A-Z]/.test(key));
-  assert.equal(names.length, 236, `Expected 236 Ui* exports, got ${names.length}: ${names.join(", ")}`);
+  assert.equal(names.length, 240, `Expected 240 Ui* exports, got ${names.length}: ${names.join(", ")}`);
+  assert.ok("UiBulletBar" in ReactCore);
+  assert.ok("UiProportionBar" in ReactCore);
+  assert.ok("UiMetricBarChart" in ReactCore);
+  assert.ok("UiTrendChart" in ReactCore);
   assert.ok("UiGenerativeView" in ReactAi);
   assert.ok("UiCritiqueCard" in ReactAi);
   assert.ok("UiPreviewBanner" in ReactAi);
@@ -1190,4 +1194,59 @@ test("v1.24 9-standards primitives: undo normalization, 0-CLS async stage, conci
   assert.match(studioHtml, /ui-token-editor/);
   assert.match(studioHtml, /#D9B65B/);
   assert.match(studioHtml, /ui-token-preview/);
+
+  // v1.27 editorial precision data-viz SSR
+  const vizHtml = renderToStaticMarkup(
+    h(
+      "div",
+      null,
+      h(ReactCore.UiBulletBar, {
+        label: "首台准点达标",
+        value: 75,
+        target: 85,
+        max: 100,
+        unit: "%",
+        targetLabel: "国考 ≥85%",
+      }),
+      h(ReactCore.UiProportionBar, {
+        title: "今日用量分布",
+        items: [
+          { label: "客户按量扣费", value: 104.4, formattedValue: "$104.40", tone: "ink" },
+          { label: "管理员用量", value: 14.23, formattedValue: "$14.23", tone: "accent" },
+        ],
+      }),
+      h(ReactCore.UiMetricBarChart, {
+        orientation: "horizontal",
+        prefix: "$",
+        series: [
+          { key: "rev", label: "客户扣费", tone: "ink" },
+          { key: "cost", label: "渠道扣款", tone: "amber" },
+        ],
+        items: [{ label: "主站", values: [66, 48] }],
+      }),
+      h(ReactCore.UiMetricBarChart, {
+        orientation: "vertical",
+        items: [
+          { label: "0-1s", value: 12 },
+          { label: "10s+", value: 702 },
+        ],
+      }),
+      h(ReactCore.UiTrendChart, {
+        labels: ["20:25", "20:33", "20:41"],
+        referenceLine: { value: 0.35, label: "P95" },
+        series: [
+          { id: "qps", label: "QPS", data: [0.12, 0.45, 0.3], area: true },
+          { id: "tps", label: "TPS", data: [15, 48, 26], yAxis: "right", dashed: true },
+        ],
+      }),
+    ),
+  );
+  assert.match(vizHtml, /ui-bullet-marker/);
+  assert.match(vizHtml, /国考 ≥85%/);
+  assert.match(vizHtml, /ui-prop-rail/);
+  assert.match(vizHtml, /\$104\.40/);
+  assert.match(vizHtml, /ui-mbar-hlist/);
+  assert.match(vizHtml, /ui-mbar-vsvg/);
+  assert.match(vizHtml, /ui-trend-svg/);
+  assert.match(vizHtml, /ui-trend-ref/);
 });

@@ -535,3 +535,18 @@ export {
   type UiHeartbeatMatrixProps,
   type UiDualCompareProps,
 } from "./core/project-absorbed.js";
+
+export {
+  UiBulletBar,
+  UiProportionBar,
+  UiMetricBarChart,
+  UiTrendChart,
+  type UiBulletBarProps,
+  type ProportionItem,
+  type UiProportionBarProps,
+  type MetricBarSeries,
+  type MetricBarItem,
+  type UiMetricBarChartProps,
+  type TrendSeries,
+  type UiTrendChartProps,
+} from "./core/precision-charts.js";

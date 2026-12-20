@@ -33,6 +33,11 @@ import {
   createAnalyticSpring,
   attachLiquidPress,
   computeLiquidBevelProfile,
+  computeNiceAxisTicks,
+  computeBulletLayout,
+  computeProportionLayout,
+  computeBarChartLayout,
+  computeTrendChartLayout,
   TACTILE_SOUND_PROFILES,
   createTactileSoundController,
   observeFluidHeight,
@@ -923,4 +928,56 @@ test("Wave-2 high-craft: Torph LCS morph text, Web Haptics, and Three.js/Blender
   const unknownProfile = validateStudio3DMetrics({ payloadKb: 100 }, "unknown-profile");
   assert.equal(unknownProfile.ok, false);
   assert.equal(unknownProfile.violations[0].metric, "profile");
+});
+
+test("v1.27 editorial chart primitives compute nice axes, bullet benchmarks, proportions, grouped bars, and dual-axis monotone trends", () => {
+  const axis = computeNiceAxisTicks(710, 0, 4);
+  assert.equal(axis.min, 0);
+  assert.ok(axis.max >= 710 && axis.ticks.length >= 3);
+
+  const bulletOk = computeBulletLayout({ value: 67, target: 25, max: 100 });
+  assert.equal(bulletOk.met, true);
+  assert.equal(bulletOk.tone, "success");
+  assert.equal(bulletOk.targetPct, 25);
+
+  const bulletInvFail = computeBulletLayout({ value: 30, target: 25, max: 50, invert: true });
+  assert.equal(bulletInvFail.met, false);
+  assert.equal(bulletInvFail.tone, "warning");
+  assert.equal(bulletInvFail.delta, 5);
+
+  const prop = computeProportionLayout([
+    { label: "客户扣费", value: 104.4 },
+    { label: "管理员", value: 14.23 },
+  ]);
+  assert.equal(prop.segments.length, 2);
+  assert.ok(Math.abs(prop.segments[0].pct + prop.segments[1].pct - 100) < 0.2);
+
+  const bars = computeBarChartLayout(
+    [
+      { label: "站点A", values: [66, 48] },
+      { label: "站点B", values: [35, 40] },
+    ],
+    [
+      { key: "rev", label: "客户扣费", tone: "ink" },
+      { key: "cost", label: "渠道扣款", tone: "amber" },
+    ],
+  );
+  assert.equal(bars.rows.length, 2);
+  assert.equal(bars.rows[0].bars.length, 2);
+  assert.ok(bars.max >= 66);
+
+  const trend = computeTrendChartLayout(
+    [
+      { id: "qps", label: "QPS", data: [0.1, 0.4, 0.2, 0.5], area: true },
+      { id: "tps", label: "TPS", data: [10, 42, 18, 50], yAxis: "right", dashed: true },
+    ],
+    ["20:25", "20:33", "20:41", "20:49"],
+    { curve: "smooth", referenceValue: 0.35 },
+  );
+  assert.equal(trend.hasRightAxis, true);
+  assert.equal(trend.series.length, 2);
+  assert.match(trend.series[0].linePath, /^M/);
+  assert.match(trend.series[0].areaPath, /Z$/);
+  assert.ok(trend.referenceY !== null);
+  assert.equal(trend.rightTicks.length > 0, true);
 });

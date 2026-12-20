@@ -947,3 +947,179 @@ export function computeWordDiff(
   beforeText?: string,
   afterText?: string,
 ): WordDiffPart[];
+
+export type ChartTone =
+  | "ink"
+  | "accent"
+  | "muted"
+  | "slate"
+  | "soft"
+  | "success"
+  | "warning"
+  | "danger"
+  | "teal"
+  | "amber"
+  | "blue"
+  | "rose";
+
+export declare const CHART_TONE_VARS: Readonly<Record<ChartTone, string>>;
+export declare const EDITORIAL_TONE_ORDER: ReadonlyArray<ChartTone>;
+
+export function resolveChartToneColor(
+  tone?: string,
+  index?: number,
+  explicitColor?: string,
+): string;
+export function formatCompactMetric(value: number, decimals?: number): string;
+
+export interface NiceAxisResult {
+  min: number;
+  max: number;
+  ticks: number[];
+}
+export function computeNiceAxisTicks(
+  maxVal: number,
+  minVal?: number,
+  tickCount?: number,
+): NiceAxisResult;
+
+export interface BulletLayoutInput {
+  value?: number;
+  target?: number | null;
+  max?: number;
+  min?: number;
+  invert?: boolean;
+  ranges?: ReadonlyArray<number>;
+  tone?: "auto" | ChartTone;
+}
+export interface BulletLayoutResult {
+  value: number;
+  min: number;
+  max: number;
+  target: number | null;
+  valuePct: number;
+  targetPct: number | null;
+  met: boolean | null;
+  delta: number | null;
+  tone: ChartTone;
+  ranges: number[];
+}
+export function computeBulletLayout(input?: BulletLayoutInput): BulletLayoutResult;
+
+export interface ProportionLayoutSegment {
+  id: string;
+  label: string;
+  value: number;
+  formattedValue: string;
+  hint: string;
+  pct: number;
+  widthPct: number;
+  color: string;
+}
+export function computeProportionLayout(
+  items?: ReadonlyArray<{
+    id?: string;
+    label: string;
+    value: number;
+    formattedValue?: string;
+    hint?: string;
+    tone?: ChartTone;
+    color?: string;
+  }>,
+  options?: { minSegmentPct?: number },
+): { total: number; segments: ProportionLayoutSegment[] };
+
+export interface BarChartLayoutResult {
+  max: number;
+  ticks: number[];
+  series: Array<{ key: string; label: string; color: string }>;
+  rows: Array<{
+    id: string;
+    label: string;
+    hint: string;
+    bars: Array<{
+      key: string;
+      label: string;
+      value: number;
+      formattedValue: string;
+      pct: number;
+      color: string;
+    }>;
+  }>;
+}
+export function computeBarChartLayout(
+  items?: ReadonlyArray<{
+    id?: string;
+    label: string;
+    value?: number;
+    values?: ReadonlyArray<number>;
+    formattedValue?: string;
+    hint?: string;
+    tone?: ChartTone;
+    color?: string;
+  }>,
+  series?: ReadonlyArray<{
+    key: string;
+    label: string;
+    tone?: ChartTone;
+    color?: string;
+  }>,
+  options?: { tickCount?: number; defaultSeriesLabel?: string; tone?: ChartTone; color?: string },
+): BarChartLayoutResult;
+
+export interface TrendChartPoint {
+  index: number;
+  value: number;
+  x: number;
+  y: number;
+}
+export interface TrendChartComputedSeries {
+  id: string;
+  label: string;
+  unit: string;
+  yAxis: "left" | "right";
+  dashed: boolean;
+  area: boolean;
+  color: string;
+  points: TrendChartPoint[];
+  linePath: string;
+  areaPath: string;
+  latest: number;
+  peak: number;
+  peakIndex: number;
+  avg: number;
+}
+export interface TrendChartLayoutResult {
+  width: number;
+  height: number;
+  pad: { top: number; bottom: number; left: number; right: number };
+  plotW: number;
+  plotH: number;
+  count: number;
+  hasRightAxis: boolean;
+  series: TrendChartComputedSeries[];
+  gridLines: Array<{ value: number; label: string; y: number }>;
+  rightTicks: Array<{ value: number; label: string; y: number }>;
+  xTicks: Array<{ index: number; x: number; label: string }>;
+  referenceY: number | null;
+}
+export function computeTrendChartLayout(
+  series?: ReadonlyArray<{
+    id?: string;
+    label: string;
+    data: ReadonlyArray<number>;
+    tone?: ChartTone;
+    color?: string;
+    dashed?: boolean;
+    area?: boolean;
+    yAxis?: "left" | "right";
+    unit?: string;
+  }>,
+  labels?: ReadonlyArray<string>,
+  options?: {
+    width?: number;
+    height?: number;
+    curve?: "crisp" | "smooth" | "step";
+    referenceValue?: number;
+  },
+): TrendChartLayoutResult;

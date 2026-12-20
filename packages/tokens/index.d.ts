@@ -95,8 +95,16 @@ export function getNativeTokens(
   sizes: { controlMinHeight: number; rowMinHeight: number; inset: number };
   motionMs: { fast: number; normal: number; enter: number };
 };
+export type ChartPalettePreset = "editorial" | "monochrome" | "semantic" | "classic";
+
+export interface ChartPaletteOptions extends TokenOptions {
+  preset?: ChartPalettePreset;
+}
+
 export interface ChartPalette {
+  preset: ChartPalettePreset;
   series: [string, string, string, string, string, string];
+  editorial: [string, string, string, string, string, string];
   grid: string;
   axis: string;
   tooltipBg: string;
@@ -107,7 +115,7 @@ export interface ChartPalette {
   warning: string;
   negative: string;
 }
-export function getChartPalette(options?: TokenOptions): ChartPalette;
+export function getChartPalette(options?: ChartPaletteOptions): ChartPalette;
 
 export type BreakpointName = "xs" | "sm" | "md" | "lg" | "xl" | "2xl";
 export type ContainerTokenName = "compact" | "narrow" | "panel" | "wide" | "max-prose";
