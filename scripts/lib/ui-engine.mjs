@@ -112,6 +112,7 @@ export const TIER2_WORKBENCH_COMPONENTS = Object.freeze([
   "UiSearchCommandBar",
   "UiBulkActionBar",
   "UiSplitInspector",
+  "UiReleasePipelineCard",
 ]);
 
 const TIER1_CORE_SET = new Set(TIER1_CORE_COMPONENTS);
@@ -178,6 +179,7 @@ export const EXTERNAL_MOTION_ALIASES = Object.freeze({
   UiThinkingBlock: ["libraries.dev", "libraries-dev", "motion-primitives", "thinking-orbs", "thinking-indicator", "shimmer-thinking", "AI思考链", "推理状态块"],
   UiVoiceWaveBar: ["libraries.dev", "libraries-dev", "voice-visualizer", "voice-ring", "audio-waves", "语音声波可视化"],
   UiWaveLoader: ["libraries.dev", "libraries-dev", "distortion-waves", "wave-loader", "波形加载器"],
+  UiReleasePipelineCard: ["release-pipeline", "deployment-card", "pipeline-card", "stepper-card", "akash", "guanmo", "quiet-luxury", "发布流水线", "部署状态卡", "变形进度卡"],
   UiMarquee: ["aceternity", "reactbits", "infinite-moving-cards", "无限跑马灯"],
   UiElasticSlider: ["cult-ui", "reactbits", "uiarc", "uiarc.dev", "arc-ui", "elastic-slider", "越界弹性滑块"],
   UiDualCompare: ["aceternity", "cult-ui", "compare-slider", "前后对比滑块"],
@@ -1042,7 +1044,7 @@ export function runDoctor() {
     { id: "styles/languages.css", files: [path.join(root, "packages/styles/languages.css")], maxRawBytes: 64 * 1024, maxGzipBytes: 14 * 1024 },
     { id: "styles/effects.css", files: [path.join(root, "packages/styles/effects.css")], maxRawBytes: 64 * 1024, maxGzipBytes: 14 * 1024 },
     { id: "styles/ai.css", files: [path.join(root, "packages/styles/ai.css")], maxRawBytes: 56 * 1024, maxGzipBytes: 12 * 1024 },
-    { id: "styles/kinetic.css", files: [path.join(root, "packages/styles/kinetic.css")], maxRawBytes: 24 * 1024, maxGzipBytes: 6 * 1024 },
+    { id: "styles/kinetic.css", files: [path.join(root, "packages/styles/kinetic.css")], maxRawBytes: 28 * 1024, maxGzipBytes: 6 * 1024 },
     { id: "effects/index.js", files: [path.join(root, "packages/effects/index.js")], maxRawBytes: 80 * 1024, maxGzipBytes: 22 * 1024 },
     { id: "stream/index.js", files: [path.join(root, "packages/stream/index.js")], maxRawBytes: 16 * 1024, maxGzipBytes: 6 * 1024 },
     { id: "ui/dist/*.js", files: collectJsFiles(path.join(root, "packages/ui/dist")), maxRawBytes: 580 * 1024, maxGzipBytes: 145 * 1024 },

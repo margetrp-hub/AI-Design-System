@@ -137,3 +137,14 @@ export interface ViewportProfile {
 }
 
 export function resolveViewportProfile(width?: number): ViewportProfile;
+export {
+  QUIET_LUXURY_PALETTES,
+  QUIET_LUXURY_PALETTE_MAP,
+  getQuietLuxuryPalette,
+  buildQuietLuxuryGradient,
+  toQuietLuxuryCssVars,
+  type QuietLuxuryPaletteId,
+  type QuietLuxuryGradientVariant,
+  type QuietLuxuryPalette,
+  type QuietLuxuryGradientOptions,
+} from "./quiet-luxury";

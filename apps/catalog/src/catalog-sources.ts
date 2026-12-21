@@ -176,6 +176,7 @@ export const vueSourceMap: Record<string, string> = {
   "UiRatingInput": "packages/ui/src/advanced/UiRatingInput.vue",
   "UiReceiptCard": "packages/ui/src/billing/UiReceiptCard.vue",
   "UiReconcileDiff": "packages/ui/src/billing/UiReconcileDiff.vue",
+  "UiReleasePipelineCard": "packages/ui/src/ops/UiReleasePipelineCard.vue",
   "UiResizable": "packages/ui/src/layout/UiResizable.vue",
   "UiResourceSlotTile": "packages/ui/src/platform/UiResourceSlotTile.vue",
   "UiRichCardPreview": "packages/ui/src/media/UiRichCardPreview.vue",

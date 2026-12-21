@@ -375,6 +375,15 @@ export {
 } from "./ops/ops-monitoring.js";
 
 export {
+  UiReleasePipelineCard,
+  type ReleasePipelineStepStatus,
+  type ReleasePipelineStatus,
+  type ReleasePipelineStep,
+  type ReleasePipelineMetric,
+  type UiReleasePipelineCardProps,
+} from "./ops/UiReleasePipelineCard.js";
+
+export {
   UiStackedTags,
   UiViewSwitcher,
   UiSearchCommandBar,

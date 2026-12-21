@@ -181,6 +181,13 @@ export { default as UiMetricSparkCard } from "./ops/UiMetricSparkCard.vue";
 export { default as UiPipelineStageBar } from "./ops/UiPipelineStageBar.vue";
 export type { PipelineStage } from "./ops/UiPipelineStageBar.vue";
 export { default as UiBatchProgressCard } from "./ops/UiBatchProgressCard.vue";
+export { default as UiReleasePipelineCard } from "./ops/UiReleasePipelineCard.vue";
+export type {
+  ReleasePipelineStepStatus,
+  ReleasePipelineStatus,
+  ReleasePipelineStep,
+  ReleasePipelineMetric,
+} from "./ops/UiReleasePipelineCard.vue";
 export { default as UiDiagnosticBuckets } from "./ops/UiDiagnosticBuckets.vue";
 export type { DiagnosticBucket } from "./ops/UiDiagnosticBuckets.vue";
 export { default as UiHeartbeatDot } from "./ops/UiHeartbeatDot.vue";

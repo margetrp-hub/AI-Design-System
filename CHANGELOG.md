@@ -7,6 +7,26 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.29.0] - 2026-12-21
+
+### Added & Changed
+
+- **Quiet Luxury 10-Palette Token Suite & Ribbed Refraction (`packages/tokens`, `packages/styles`)**:
+  - Added `@ai-design-system/tokens` **`quiet-luxury.js`** (`./quiet-luxury` subpath + root re-exports): **`QUIET_LUXURY_PALETTES`** (10 curated 4-stop low-saturation Quiet Luxury palettes: `cashmere-sand`, `velvet-bordeaux`, `nordic-fjord`, `smoked-iris`, `amber-dusk`, `champagne-slate`, `venetian-clay`, `silver-noir`, `obsidian-pine`, `kyoto-matcha`), `QUIET_LUXURY_PALETTE_MAP`, `getQuietLuxuryPalette()`, `buildQuietLuxuryGradient()`, and `toQuietLuxuryCssVars()`.
+  - Added **`.ui-ribbed-refraction`** (vertical curved ribbed glass sheen overlay with `prefers-reduced-motion` guard) and **`.ui-quiet-luxury-card`** to `@ai-design-system/styles/effects.css`.
+- **Release Pipeline Micro-Interaction Card (`packages/ui`, `packages/react`, `packages/styles`, `registry/`)**:
+  - Added symmetric Vue 3 & React 18/19 **`UiReleasePipelineCard`** (bringing verified production exports to **519: `268 Vue + 251 React`**): horizontal multi-step progress rail with per-step `tabular-nums` timing (`completed` / `running` / `failed` / `pending`), morphing status pill (`Step X/N` → `Released`), smooth `grid-template-rows` height-morphing detail panel (live running stage → 2-column summary metrics with safe URL guard), environment segmented switcher (`Staging` / `Production`), optional alert badge trigger, morphing primary button (`Cancel` → `Reset` / `Deploy`), and optional `quietLuxury` palette tint.
+- **External Benchmark Ledger (`docs/design-absorption.md`)**:
+  - Added **CSS Design Awards (`cssdesignawards.com`)** (`WOTD`/`WOTM`/`WOTY`/`Special Kudos` & 3-axis `UI/UX/Innovation` judging benchmark) alongside `Godly`, plus `@guanmo_ai` / `Akash` absorption entries.
+
+## [1.28.0] – [1.28.2] - 2026-12-20 ~ 2026-12-21
+
+### Added & Changed
+
+- **Kinetic Card Material & Non-Bar Data-Viz Family (`packages/effects`, `packages/styles`, `packages/ui`, `packages/react`)**:
+  - Introduced `kinetic.css` + 10 dual-framework components (`UiRollingNumber`, `UiCraftCard`, `UiMetricBentoCard`, `UiStackedDeckCard`, `UiActionTriageCard`, `UiLiveSpreadChart`, `UiTactileDumbbell`, `UiKineticRing`, `UiMagneticWaffle`, `UiWaterfallBridge`), bringing exports to **517 (`267 Vue + 250 React`)**.
+  - Enforced **zero card `:hover` resize/jump contract** (no `:hover` `scale()` or `translateY()` on cards), upgraded interactive pointer tracking to `pointerenter`-cached `DOMRect` + single-frame `rAF` coalescing, and added per-theme `--ui-kc-*` kinetic material signatures across all 12 design languages (`astryx`, `ios`, `glass` + `black-gold`, `geist`, `carbon`, `material`, `atelier`, `brutal`, `nexus`, `bento`, `obsidian`, `base`).
+
 ## [1.27.0] - 2026-12-20
 
 ### Added & Changed

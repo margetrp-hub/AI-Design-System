@@ -1,6 +1,6 @@
 {
   "name": "@ai-design-system/tokens",
-  "version": "1.28.2",
+  "version": "1.29.0",
   "private": true,
   "type": "module",
   "description": "Framework-neutral design values, scoped web CSS and native token mapping",
@@ -23,6 +23,10 @@
     "./i18n": {
       "types": "./i18n.d.ts",
       "import": "./i18n.js"
+    },
+    "./quiet-luxury": {
+      "types": "./quiet-luxury.d.ts",
+      "import": "./quiet-luxury.js"
     }
   },
   "files": [
@@ -38,6 +42,8 @@
     "appearance-presets.d.ts",
     "i18n.js",
     "i18n.d.ts",
+    "quiet-luxury.js",
+    "quiet-luxury.d.ts",
     "README.md",
     "LICENSE"
   ],

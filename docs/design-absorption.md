@@ -153,6 +153,12 @@ UiWordSwitch 和 UiFoldedNote 分别吸收文字切换、纸张折角与渐进�
 | **Libraries.dev** | [libraries.dev](https://libraries.dev/)（短链 `t.co/Hvfx5GRBHx` 实跳目标）· [Jakubantalik/Libraries.dev](https://github.com/Jakubantalik/Libraries.dev) | React / SwiftUI / React Native 动效库与端侧 ML 模型策展索引（Copy-prompt for Agents） | 索引目录仓本身为 **MIT**；所收录的各独立动效库/模型遵循各自上游协议（MIT / Apache-2.0 / 商业） | 对照流光描边、AI 思考指示、语音声波可视化、液态折射与独立 CSS `translate` 磁吸追踪合成手法；自有项目直接调用下方本库现成组件，无需外装零散依赖 |
 | **Gelatin UI** | [gelatinui.com](https://gelatinui.com/) | React + Tailwind + shadcn/ui + HTTP MCP / Agent Skill / `llms.txt` | **Free（689 项）为 MIT + Commons Clause v1.0**（禁打包为 UI 库/模板/脚手架）；**Pro（\$79/席 买断）禁公开入开源仓、禁入组件库/AI 应用生成器、且明确禁止用于训练/微调/评测 AI 模型** | **与 `React Bits` / `Animate UI` 同级隔离，严禁拷贝任何源码进入 `@ai-design-system/*`**；仅作私有独立终端参考及对照其面向 Agent 的 `llms.txt` / MCP 分发工程 |
 | **Godly / Fontshare / Realtime Colors** | [godly.website](https://godly.website/) · [fontshare.com](https://www.fontshare.com/) · [realtimecolors.com](https://www.realtimecolors.com/) | 独立外部设计灵感画廊、专业字体服务与实时配色试穿器 | `Godly` / `Realtime Colors` 免费使用（收录站点版权归原作者）；`Fontshare` 100% 免费商用但分 **SIL OFL** 与 **ITF FFL**（禁止二次分发字体文件） | 仅作立项前期视觉灵感、英文展示字体补充（入开源包前须核验属 OFL）与色板对比度试穿辅助，不引入运行时依赖 |
+| **CSS Design Awards (CSSDA)** | [cssdesignawards.com](https://www.cssdesignawards.com/) | 国际 Web 设计与交互奖项库（200+ 国际评审团 `JPANEL`，2009–2026） | 免费公开浏览获奖案例、评分与标签（收录站点版权归各自工作室/作者）；严禁复刻获奖站私有资产与品牌视觉 | 与 `Godly` 组成双外部视觉标杆库：按 **UI / UX / Innovation** 三维量化打分（WOTD 评审均分一般 `> 8.10`，Special Kudos `> 6.0`）及 21 类风格/技术标签、19 行业、13 色系做交互与微动效评审参照 |
+
+### 4. 2026-12-21（`v1.29.0`）静奢 10 组色阶、长虹折射与发布流水线变形卡吸收
+
+- **10 组静奢 4 阶高级渐变（参考 `@guanmo_ai` `QUIET LUXURY` 色彩研究）**：提炼同色相低饱和 4 阶梯度（微色温瓷底 → 柔雾中浅 → 克制主调 → 有色相深醇压底），在 `@ai-design-system/tokens` 新增 `quiet-luxury.js`（导出 `QUIET_LUXURY_PALETTES` 全部 10 组色板、`getQuietLuxuryPalette`、`buildQuietLuxuryGradient` 与 `toQuietLuxuryCssVars`），并在 `@ai-design-system/styles/effects.css` 补入 `.ui-ribbed-refraction` 竖向长虹折射扫光与 `.ui-quiet-luxury-card`，零外部依赖。
+- **发布流水线微交互卡（参考 `@guanmo_ai` 转发 `Akash` `Release v2.9.0` 交互结构）**：在 Vue 与 React `/core` 双端新增 **`UiReleasePipelineCard`**（总导出增至 **519 = 268 Vue + 251 React**），融合多阶段耗时步进、顶栏状态胶囊变形（`Step X/N` → `Released`）、`grid-template-rows` 零抖动详情展开、环境分段切换与底部按钮变形（`Cancel` → `Reset`），全部为自有 MIT 独立实现。
 
 ### 3. 反 AI 味微排版与 3D 闭环验收门禁增补（2026-12-20）
 

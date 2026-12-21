@@ -15,12 +15,20 @@ import {
   sampleSmoothSeries,
 } from "../packages/effects/index.js";
 import {
+  QUIET_LUXURY_PALETTES,
+  buildQuietLuxuryGradient,
+  getContrastRatio,
+  getQuietLuxuryPalette,
+  toQuietLuxuryCssVars,
+} from "../packages/tokens/runtime.js";
+import {
   UiActionTriageCard,
   UiCraftCard,
   UiKineticRing,
   UiLiveSpreadChart,
   UiMagneticWaffle,
   UiMetricBentoCard,
+  UiReleasePipelineCard,
   UiRollingNumber,
   UiStackedDeckCard,
   UiTactileDumbbell,
@@ -168,4 +176,80 @@ test("kinetic CSS contract: all 12 design languages have distinct kinetic materi
       `Expected kinetic.css to define material signature for design="${design}"`,
     );
   }
+});
+
+test("Quiet Luxury 10 palettes: valid 4-stop light->dark contrast, gradient & CSS vars helpers", () => {
+  assert.equal(QUIET_LUXURY_PALETTES.length, 10);
+  for (const p of QUIET_LUXURY_PALETTES) {
+    assert.equal(p.stops.length, 4);
+    for (const hex of p.stops) {
+      assert.match(hex, /^#[0-9A-F]{6}$/i);
+    }
+    assert.ok(
+      getContrastRatio(p.surface, p.ink) >= 8,
+      `Expected strong surface-to-ink contrast for ${p.id}`,
+    );
+    assert.equal(getQuietLuxuryPalette(p.id).name, p.name);
+    assert.ok(buildQuietLuxuryGradient(p.id).includes(p.surface));
+    assert.ok(buildQuietLuxuryGradient(p.id, { variant: "dark", angle: 180 }).startsWith("linear-gradient(180deg,"));
+    const vars = toQuietLuxuryCssVars(p.id);
+    assert.equal(vars["--ui-ql-ink"], p.ink);
+  }
+  assert.throws(() => getQuietLuxuryPalette("non-existent"), TypeError);
+  const effectsCss = fs.readFileSync(path.resolve("packages/styles/effects.css"), "utf8");
+  assert.ok(effectsCss.includes(".ui-ribbed-refraction"));
+  assert.ok(effectsCss.includes(".ui-quiet-luxury-card"));
+});
+
+test("UiReleasePipelineCard renders running and completed morph states cleanly under SSR", () => {
+  const runningHtml = renderToStaticMarkup(
+    React.createElement(UiReleasePipelineCard, {
+      title: "Release v2.9.0",
+      subtitle: "checkout-api",
+      steps: [
+        { id: "install", label: "Install", status: "completed", duration: "15.0s" },
+        { id: "build", label: "Build", status: "completed", duration: "22.0s" },
+        { id: "test", label: "Test", status: "completed", duration: "28.0s" },
+        { id: "scan", label: "Scan", status: "running", activeLabel: "Security scan", activeDuration: "3.8s" },
+        { id: "deploy", label: "Deploy", status: "pending" },
+      ],
+      environments: ["Staging", "Production"],
+      environment: "Staging",
+      alertCount: 1,
+      quietLuxury: "cashmere-sand",
+    }),
+  );
+  assert.ok(runningHtml.includes("Step 4/5"));
+  assert.ok(runningHtml.includes("Security scan"));
+  assert.ok(runningHtml.includes("3.8s"));
+  assert.ok(runningHtml.includes("Cancel"));
+  assert.ok(runningHtml.includes("--ui-ql-surface:#F6F1E9"));
+
+  const completedHtml = renderToStaticMarkup(
+    React.createElement(UiReleasePipelineCard, {
+      title: "Release v2.9.0",
+      subtitle: "checkout-api",
+      steps: [
+        { id: "install", label: "Install", status: "completed", duration: "15.0s" },
+        { id: "build", label: "Build", status: "completed", duration: "22.0s" },
+        { id: "test", label: "Test", status: "completed", duration: "28.0s" },
+        { id: "scan", label: "Scan", status: "completed", duration: "17.0s" },
+        { id: "deploy", label: "Deploy", status: "completed", duration: "20.0s" },
+      ],
+      summaryTitle: "Live on staging",
+      summaryMetrics: [
+        { label: "Duration", value: "1:42", mono: true },
+        { label: "Tests", value: "1,284 passed" },
+        { label: "Bundle", value: "412 kB", mono: true },
+        { label: "URL", value: "staging.checkout.dev", href: "https://staging.checkout.dev", mono: true },
+      ],
+      environments: ["Staging", "Production"],
+      environment: "Staging",
+    }),
+  );
+  assert.ok(completedHtml.includes("Released"));
+  assert.ok(completedHtml.includes("Live on staging"));
+  assert.ok(completedHtml.includes("1,284 passed"));
+  assert.ok(completedHtml.includes("staging.checkout.dev"));
+  assert.ok(completedHtml.includes("Reset"));
 });
