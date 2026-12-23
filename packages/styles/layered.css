@@ -5,6 +5,7 @@
 @import "./core.css" layer(components);
 @import "./ai.css" layer(components);
 @import "./kinetic.css" layer(components);
+@import "./desktop-shell.css" layer(components);
 @import "./languages.css" layer(languages);
 @import "./effects.css" layer(effects);
 

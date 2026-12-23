@@ -7,6 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.30.0] - 2026-12-24
+
+### Added & Changed
+
+- **Desktop Islands Workbench Master & Native Craft Tokens (`packages/tokens`, `packages/styles`)**:
+  - Added `@ai-design-system/tokens/desktop-shell` (also re-exported from root `@ai-design-system/tokens`): 4-step neutral surface ladders (`cool-neutral` & `warm-paper`, light & dark with >=10:1 surface-to-text contrast), `DESKTOP_LAYOUT_MODES` (`islands | classic | inverted`), `DESKTOP_MOTION_MODES` (`system | full | reduced`), `DESKTOP_AUTONOMY_MODES` (`approve | auto | solo`), `DESKTOP_DENSITY_SPEC` (`13px` chrome, `34px` rows, `10px` radius, `6px` gutter), `resolveDesktopHostBackground()` (for Wails/Electron/Tauri native window background & DWM border color sync), `toDesktopShellCssVars()`, `applyDesktopShellPreferences()`, and `installDesktopNativeGuards()` (cleanly suppresses browser context menu, `F5`/`Ctrl+R`, and `Ctrl+wheel` zoom outside editable inputs).
+  - Added modular `@ai-design-system/styles/desktop-shell.css` (re-exported by `@ai-design-system/react/desktop-shell.css` & `@ai-design-system/ui/desktop-shell.css`, plus `style.css` / `layered.css`): zero-shadow Islands layout with `classic` & `inverted` modes, `2px` vertical left focus bar, inverted monochrome primary CTA, zero-blur compact command palette (`440px`, `11vh` top, split `<kbd>` keycaps, bottom scroll-fade mask), 3-state `[data-ui-motion="reduced"]` instant zero-motion rule, equal-width `210px` 3-segment settings spine, sidebar runtime telemetry pill, and amber human-in-the-loop approval intercept bar.
+- **Dual-Framework Desktop Workbench & AI Runtime Components (`packages/ui`, `packages/react`, `registry/`)**:
+  - Added symmetric Vue 3 & React 18/19 **`UiDesktopShell`** and **`UiRuntimeStatusPill`** (bringing verified production exports to **523: `270 Vue + 253 React`**).
+  - Enhanced **`UiCommand`** (Vue & React) with optional `variant="desktop"` rendering split `<kbd>` keycaps and bottom scroll-fade list styling.
+  - Added `tests/desktop-shell.test.mjs` and updated `ui doctor` bundle budgets (`styles/desktop-shell.css`).
+
 ## [1.29.0] - 2026-12-21
 
 ### Added & Changed

@@ -1,0 +1,643 @@
+/* OHLao Craft UI — Desktop Islands Workbench Master (v1.30.0)
+ * Clean-room native-feel desktop chrome: 4-step neutral surface ladder,
+ * islands / classic / inverted layout modes, 13px desktop density, 2px left
+ * focus bar, zero-blur command palette, 3-state motion, sidebar runtime pill,
+ * and 3-state autonomy segmented control.
+ */
+
+:root,
+:where(.ui-theme) {
+  --ui-desk-shell: #eff1f5;
+  --ui-desk-island: #fcfcfd;
+  --ui-desk-subtle: #f4f6f9;
+  --ui-desk-raised: #ffffff;
+  --ui-desk-hairline: rgba(15, 23, 42, 0.085);
+  --ui-desk-hairline-strong: rgba(15, 23, 42, 0.14);
+  --ui-desk-text: var(--ui-text, #14161a);
+  --ui-desk-muted: var(--ui-muted, #5d6472);
+  --ui-desk-cta-bg: #18191e;
+  --ui-desk-cta-fg: #f8f9fb;
+  --ui-desk-focus-bar: var(--ui-accent, #1e6053);
+  --ui-desk-gutter: 6px;
+  --ui-desk-radius: 10px;
+  --ui-desk-row-h: 34px;
+  --ui-desk-rail-w: 48px;
+  --ui-desk-sidebar-w: 224px;
+  --ui-desk-font-chrome: 13px;
+  --ui-desk-font-meta: 11.5px;
+  --ui-desk-font-prose: 14px;
+}
+
+:root[data-ui-desktop-surface="warm-paper"],
+[data-ui-desktop-surface="warm-paper"] {
+  --ui-desk-shell: #f3efe9;
+  --ui-desk-island: #fdfbf8;
+  --ui-desk-subtle: #f6f2ec;
+  --ui-desk-raised: #ffffff;
+  --ui-desk-hairline: rgba(42, 34, 26, 0.09);
+  --ui-desk-hairline-strong: rgba(42, 34, 26, 0.15);
+  --ui-desk-cta-bg: #1e1b18;
+  --ui-desk-cta-fg: #faf8f4;
+  --ui-desk-focus-bar: var(--ui-accent, #b83828);
+}
+
+:root[data-ui-mode="dark"],
+:root.dark,
+:where(.ui-theme[data-ui-mode="dark"]),
+:where([data-ui-mode="dark"] .ui-theme) {
+  --ui-desk-shell: #111317;
+  --ui-desk-island: #171a20;
+  --ui-desk-subtle: #1e222a;
+  --ui-desk-raised: #232832;
+  --ui-desk-hairline: rgba(255, 255, 255, 0.085);
+  --ui-desk-hairline-strong: rgba(255, 255, 255, 0.15);
+  --ui-desk-cta-bg: #eceff4;
+  --ui-desk-cta-fg: #14161a;
+  --ui-desk-focus-bar: var(--ui-accent, #3ab89c);
+}
+
+:root[data-ui-mode="dark"][data-ui-desktop-surface="warm-paper"],
+:root.dark[data-ui-desktop-surface="warm-paper"],
+[data-ui-mode="dark"] [data-ui-desktop-surface="warm-paper"] {
+  --ui-desk-shell: #141210;
+  --ui-desk-island: #1b1815;
+  --ui-desk-subtle: #231f1b;
+  --ui-desk-raised: #29241f;
+  --ui-desk-hairline: rgba(255, 245, 232, 0.09);
+  --ui-desk-hairline-strong: rgba(255, 245, 232, 0.16);
+  --ui-desk-cta-bg: #f2ece4;
+  --ui-desk-cta-fg: #1a1613;
+  --ui-desk-focus-bar: var(--ui-accent, #e06b58);
+}
+
+/* 3-State Motion Preference: explicit user-controlled zero-motion mode */
+:root[data-ui-motion="reduced"] *,
+:root[data-ui-motion="reduced"] *::before,
+:root[data-ui-motion="reduced"] *::after,
+[data-ui-motion="reduced"] *,
+[data-ui-motion="reduced"] *::before,
+[data-ui-motion="reduced"] *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+  scroll-behavior: auto !important;
+}
+
+/* Desktop Islands Workbench Shell */
+.ui-desktop-shell {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  min-width: 0;
+  background: var(--ui-desk-shell);
+  color: var(--ui-desk-text);
+  font-size: var(--ui-desk-font-chrome);
+  line-height: 1.4;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.ui-desktop-shell :where(input, textarea, pre, code, .ui-prose, .ui-desktop-selectable, [contenteditable="true"]) {
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+.ui-desktop-shell :where(img, a, button) {
+  -webkit-user-drag: none;
+}
+
+.ui-desktop-topbar {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 36px;
+  padding: 0 10px;
+  background: transparent;
+  color: var(--ui-desk-text);
+}
+
+.ui-desktop-body {
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+  display: flex;
+  gap: var(--ui-desk-gutter);
+  padding: var(--ui-desk-gutter);
+}
+
+.ui-desktop-topbar + .ui-desktop-body {
+  padding-top: 0;
+}
+
+.ui-desktop-rail,
+.ui-desktop-sidebar,
+.ui-desktop-list,
+.ui-desktop-main,
+.ui-desktop-inspector {
+  min-height: 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--ui-desk-island);
+  border: 1px solid var(--ui-desk-hairline);
+  border-radius: var(--ui-desk-radius);
+  box-shadow: none;
+  overflow: hidden;
+  scrollbar-gutter: stable;
+}
+
+.ui-desktop-rail {
+  flex: none;
+  width: var(--ui-desk-rail-w);
+  align-items: center;
+  padding: 6px 4px;
+  gap: 4px;
+}
+
+.ui-desktop-sidebar {
+  flex: none;
+  width: var(--ui-desk-sidebar-w);
+  padding: 8px 6px;
+  gap: 6px;
+}
+
+.ui-desktop-list {
+  flex: none;
+  width: clamp(240px, 24vw, 312px);
+}
+
+.ui-desktop-main {
+  flex: 1;
+}
+
+.ui-desktop-inspector {
+  flex: none;
+  width: clamp(240px, 24vw, 320px);
+}
+
+/* Classic layout: flush panels with crisp 1px hairlines, zero outer gutters */
+.ui-desktop-shell[data-ui-desktop-layout="classic"],
+[data-ui-desktop-layout="classic"] .ui-desktop-shell {
+  --ui-desk-gutter: 0px;
+  --ui-desk-radius: 0px;
+}
+
+.ui-desktop-shell[data-ui-desktop-layout="classic"] .ui-desktop-body,
+[data-ui-desktop-layout="classic"] .ui-desktop-shell .ui-desktop-body {
+  padding: 0;
+  gap: 0;
+}
+
+.ui-desktop-shell[data-ui-desktop-layout="classic"] :is(.ui-desktop-rail, .ui-desktop-sidebar, .ui-desktop-list, .ui-desktop-main, .ui-desktop-inspector),
+[data-ui-desktop-layout="classic"] .ui-desktop-shell :is(.ui-desktop-rail, .ui-desktop-sidebar, .ui-desktop-list, .ui-desktop-main, .ui-desktop-inspector) {
+  border-radius: 0;
+  border-top: 0;
+  border-bottom: 0;
+  border-left: 0;
+}
+
+.ui-desktop-shell[data-ui-desktop-layout="classic"] .ui-desktop-body > :last-child,
+[data-ui-desktop-layout="classic"] .ui-desktop-shell .ui-desktop-body > :last-child {
+  border-right: 0;
+}
+
+/* Inverted layout: crisp elevated sidebar chrome with recessed work well */
+.ui-desktop-shell[data-ui-desktop-layout="inverted"],
+[data-ui-desktop-layout="inverted"] .ui-desktop-shell {
+  background: var(--ui-desk-island);
+}
+
+.ui-desktop-shell[data-ui-desktop-layout="inverted"] :is(.ui-desktop-rail, .ui-desktop-sidebar),
+[data-ui-desktop-layout="inverted"] .ui-desktop-shell :is(.ui-desktop-rail, .ui-desktop-sidebar) {
+  background: var(--ui-desk-island);
+  border-color: transparent;
+}
+
+.ui-desktop-shell[data-ui-desktop-layout="inverted"] .ui-desktop-main,
+[data-ui-desktop-layout="inverted"] .ui-desktop-shell .ui-desktop-main {
+  background: var(--ui-desk-shell);
+  border-color: var(--ui-desk-hairline);
+}
+
+/* Dense 34px Desktop Row + 2px Vertical Left Focus Bar */
+.ui-desktop-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  min-height: var(--ui-desk-row-h);
+  padding: 5px 10px 5px 12px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--ui-desk-text);
+  font-size: var(--ui-desk-font-chrome);
+  font-weight: 400;
+  line-height: 1.35;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 110ms var(--ui-ease-out, cubic-bezier(0.22, 1, 0.36, 1)),
+    color 110ms var(--ui-ease-out, cubic-bezier(0.22, 1, 0.36, 1));
+}
+
+.ui-desktop-row::before {
+  content: "";
+  position: absolute;
+  left: 3px;
+  top: 50%;
+  width: 2px;
+  height: 16px;
+  border-radius: 999px;
+  background: var(--ui-desk-focus-bar);
+  transform: translateY(-50%) scaleY(0);
+  opacity: 0;
+  transition: transform 120ms var(--ui-ease-out, cubic-bezier(0.22, 1, 0.36, 1)),
+    opacity 120ms var(--ui-ease-out, cubic-bezier(0.22, 1, 0.36, 1));
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ui-desktop-row:hover:not(:disabled) {
+    background: var(--ui-desk-subtle);
+  }
+}
+
+.ui-desktop-row[data-active="true"],
+.ui-desktop-row[aria-current="page"],
+.ui-desktop-row[data-highlighted="true"] {
+  background: var(--ui-desk-subtle);
+  font-weight: 500;
+}
+
+.ui-desktop-row[data-active="true"]::before,
+.ui-desktop-row[aria-current="page"]::before,
+.ui-desktop-row[data-highlighted="true"]::before {
+  transform: translateY(-50%) scaleY(1);
+  opacity: 1;
+}
+
+.ui-desktop-meta,
+.ui-desktop-count {
+  font-size: var(--ui-desk-font-meta);
+  color: var(--ui-desk-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.ui-desktop-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  flex: none;
+  background: var(--ui-desk-focus-bar);
+}
+
+/* Inverted Monochrome Primary CTA (zero hover scale/jump) */
+.ui-desktop-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 0 12px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  background: var(--ui-desk-cta-bg);
+  color: var(--ui-desk-cta-fg);
+  font-size: var(--ui-desk-font-chrome);
+  font-weight: 500;
+  line-height: 1.25;
+  cursor: pointer;
+  transition: opacity 110ms var(--ui-ease-out, cubic-bezier(0.22, 1, 0.36, 1));
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ui-desktop-cta:hover:not(:disabled) {
+    opacity: 0.9;
+  }
+}
+
+.ui-desktop-cta:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Zero-Blur Compact Command Palette (440px, 11vh top, split kbd, scroll-fade mask) */
+.ui-desktop-command-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 11vh;
+  background: rgba(10, 12, 16, 0.28);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.ui-desktop-command {
+  width: min(440px, 92vw);
+  max-height: min(68vh, 460px);
+  display: flex;
+  flex-direction: column;
+  background: var(--ui-desk-raised);
+  color: var(--ui-desk-text);
+  border: 1px solid var(--ui-desk-hairline-strong);
+  border-radius: 12px;
+  box-shadow: 0 12px 32px -8px rgba(10, 12, 16, 0.22), 0 2px 6px rgba(10, 12, 16, 0.08);
+  overflow: hidden;
+}
+
+.ui-desktop-command-list {
+  max-height: 320px;
+  overflow-y: auto;
+  padding: 6px 6px 14px;
+  scrollbar-gutter: stable;
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 20px), transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 20px), transparent 100%);
+}
+
+.ui-desktop-command-list .ui-menu-item {
+  position: relative;
+  min-height: 34px;
+  padding: 6px 10px 6px 12px;
+  border-radius: 6px;
+  font-size: var(--ui-desk-font-chrome);
+}
+
+.ui-desktop-command-list .ui-menu-item::before {
+  content: "";
+  position: absolute;
+  left: 3px;
+  top: 50%;
+  width: 2px;
+  height: 16px;
+  border-radius: 999px;
+  background: var(--ui-desk-focus-bar);
+  transform: translateY(-50%) scaleY(0);
+  opacity: 0;
+}
+
+.ui-desktop-command-list .ui-menu-item[data-highlighted="true"]::before,
+.ui-desktop-command-list .ui-menu-item[aria-selected="true"]::before {
+  transform: translateY(-50%) scaleY(1);
+  opacity: 1;
+}
+
+.ui-desktop-kbd-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  flex: none;
+}
+
+.ui-desktop-kbd-group .ui-kbd,
+.ui-desktop-kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 19px;
+  height: 19px;
+  padding: 0 5px;
+  border: 1px solid var(--ui-desk-hairline-strong);
+  border-radius: 5px;
+  background: var(--ui-desk-subtle);
+  color: var(--ui-desk-muted);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  box-shadow: none;
+}
+
+/* Aligned Settings Spine (equal-width 210px 3-column controls) */
+.ui-desktop-settings-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 40px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--ui-desk-hairline);
+}
+
+.ui-desktop-settings-row:last-child {
+  border-bottom: 0;
+}
+
+.ui-desktop-settings-spine {
+  flex: none;
+  width: 210px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2px;
+  padding: 2px;
+  border-radius: 8px;
+  background: var(--ui-desk-subtle);
+  border: 1px solid var(--ui-desk-hairline);
+}
+
+.ui-desktop-segment-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 26px;
+  padding: 0 6px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--ui-desk-muted);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 110ms var(--ui-ease-out, cubic-bezier(0.22, 1, 0.36, 1)),
+    color 110ms var(--ui-ease-out, cubic-bezier(0.22, 1, 0.36, 1));
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ui-desktop-segment-btn:hover:not([aria-pressed="true"]):not(:disabled) {
+    color: var(--ui-desk-text);
+  }
+}
+
+.ui-desktop-segment-btn[aria-pressed="true"] {
+  background: var(--ui-desk-raised);
+  color: var(--ui-desk-text);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+}
+
+/* Sidebar Runtime Telemetry Pill & Autonomy Mode Switch (Moltskin-inspired AI craft) */
+.ui-desktop-runtime-pill {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 9px 10px;
+  border-radius: 8px;
+  background: var(--ui-desk-subtle);
+  border: 1px solid var(--ui-desk-hairline);
+  color: var(--ui-desk-text);
+  font-size: 12px;
+}
+
+.ui-desktop-runtime-pill[data-compact="true"] {
+  padding: 7px 9px;
+  gap: 6px;
+}
+
+.ui-desktop-runtime-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+}
+
+.ui-desktop-runtime-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.ui-desktop-runtime-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  font-weight: 500;
+  color: var(--ui-desk-text);
+}
+
+.ui-desktop-runtime-title > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ui-desktop-runtime-led {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  flex: none;
+  background: var(--ui-success, #16a34a);
+}
+
+.ui-desktop-runtime-pill[data-status="syncing"] .ui-desktop-runtime-led {
+  background: var(--ui-warning, #d97706);
+}
+
+.ui-desktop-runtime-pill[data-status="degraded"] .ui-desktop-runtime-led {
+  background: var(--ui-warning, #d97706);
+}
+
+.ui-desktop-runtime-pill[data-status="offline"] .ui-desktop-runtime-led {
+  background: var(--ui-danger, #dc2626);
+}
+
+.ui-desktop-runtime-status {
+  flex: none;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--ui-desk-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.ui-desktop-runtime-metrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ui-desktop-runtime-metric {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+  font-size: 11px;
+  color: var(--ui-desk-muted);
+}
+
+.ui-desktop-runtime-metric-val {
+  color: var(--ui-desk-text);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.ui-desktop-autonomy {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2px;
+  padding: 2px;
+  border-radius: 7px;
+  background: var(--ui-desk-shell);
+  border: 1px solid var(--ui-desk-hairline);
+}
+
+.ui-desktop-autonomy-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 24px;
+  padding: 0 5px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--ui-desk-muted);
+  font-size: 11.5px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 110ms var(--ui-ease-out, cubic-bezier(0.22, 1, 0.36, 1)),
+    color 110ms var(--ui-ease-out, cubic-bezier(0.22, 1, 0.36, 1));
+}
+
+.ui-desktop-autonomy-btn[aria-pressed="true"] {
+  background: var(--ui-desk-raised);
+  color: var(--ui-desk-text);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+}
+
+.ui-desktop-autonomy-btn[data-mode="auto"][aria-pressed="true"],
+.ui-desktop-autonomy-btn[data-mode="solo"][aria-pressed="true"] {
+  color: var(--ui-warning, #b45309);
+}
+
+/* Human-in-the-Loop Approval Intercept Bar */
+.ui-desktop-approval-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid color-mix(in srgb, var(--ui-warning, #d97706) 36%, var(--ui-desk-hairline));
+  background: color-mix(in srgb, var(--ui-warning, #d97706) 8%, var(--ui-desk-raised));
+  font-size: 12.5px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-desktop-shell *,
+  .ui-desktop-shell *::before,
+  .ui-desktop-shell *::after {
+    transition-duration: 0.001ms !important;
+    animation-duration: 0.001ms !important;
+  }
+}

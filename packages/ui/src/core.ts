@@ -255,6 +255,12 @@ export { default as UiShortcutHelpDialog } from "./shell/UiShortcutHelpDialog.vu
 export type { ShortcutBinding } from "./shell/UiShortcutHelpDialog.vue";
 export { default as UiWizardShell } from "./shell/UiWizardShell.vue";
 export type { WizardStep } from "./shell/UiWizardShell.vue";
+export { default as UiDesktopShell } from "./shell/UiDesktopShell.vue";
+export { default as UiRuntimeStatusPill } from "./shell/UiRuntimeStatusPill.vue";
+export type {
+  RuntimeStatusMetric,
+  RuntimeStatusState,
+} from "./shell/UiRuntimeStatusPill.vue";
 export { default as UiAppearancePicker } from "./shell/UiAppearancePicker.vue";
 export { default as UiLocaleSwitcher } from "./shell/UiLocaleSwitcher.vue";
 export {

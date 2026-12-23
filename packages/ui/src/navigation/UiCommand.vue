@@ -20,16 +20,27 @@ const props = withDefaults(
     description?: string;
     placeholder?: string;
     emptyText?: string;
+    variant?: "default" | "desktop";
   }>(),
   {
     title: "快捷命令",
     description: "",
     placeholder: "搜索或输入指令…",
     emptyText: "没有匹配的命令",
+    variant: "default",
   },
 );
 const emit = defineEmits<{ select: [id: string] }>();
 const query = ref("");
+
+function splitShortcutTokens(shortcut?: string): string[] {
+  if (!shortcut) return [];
+  const parts = shortcut
+    .split(/\s*\+\s*|\s+/)
+    .map((part) => part.trim())
+    .filter(Boolean);
+  return parts.length ? parts : [shortcut];
+}
 
 const actionableItems = computed(() =>
   props.items.filter((item) => !item.separator),
@@ -123,7 +134,11 @@ function select(value: unknown) {
       />
       <ListboxContent
         v-if="results.length"
-        class="ui-command-list"
+        :class="
+          props.variant === 'desktop'
+            ? 'ui-command-list ui-desktop-command-list'
+            : 'ui-command-list'
+        "
         aria-label="命令结果"
       >
         <template
@@ -146,7 +161,19 @@ function select(value: unknown) {
                 {{ item.label }}
                 <small v-if="item.description">{{ item.description }}</small>
               </span>
-              <kbd v-if="item.shortcut" class="ui-kbd">{{ item.shortcut }}</kbd>
+              <span
+                v-if="item.shortcut && props.variant === 'desktop'"
+                class="ui-desktop-kbd-group"
+              >
+                <kbd
+                  v-for="(token, kIdx) in splitShortcutTokens(item.shortcut)"
+                  :key="`${item.id}-${token}-${kIdx}`"
+                  class="ui-kbd"
+                >
+                  {{ token }}
+                </kbd>
+              </span>
+              <kbd v-else-if="item.shortcut" class="ui-kbd">{{ item.shortcut }}</kbd>
             </ListboxItem>
           </ListboxGroup>
           <template v-else>
@@ -162,7 +189,19 @@ function select(value: unknown) {
                 {{ item.label }}
                 <small v-if="item.description">{{ item.description }}</small>
               </span>
-              <kbd v-if="item.shortcut" class="ui-kbd">{{ item.shortcut }}</kbd>
+              <span
+                v-if="item.shortcut && props.variant === 'desktop'"
+                class="ui-desktop-kbd-group"
+              >
+                <kbd
+                  v-for="(token, kIdx) in splitShortcutTokens(item.shortcut)"
+                  :key="`${item.id}-${token}-${kIdx}`"
+                  class="ui-kbd"
+                >
+                  {{ token }}
+                </kbd>
+              </span>
+              <kbd v-else-if="item.shortcut" class="ui-kbd">{{ item.shortcut }}</kbd>
             </ListboxItem>
           </template>
         </template>

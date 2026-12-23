@@ -1,6 +1,6 @@
 {
   "name": "@ai-design-system/react",
-  "version": "1.29.0",
+  "version": "1.30.0",
   "private": true,
   "type": "module",
   "description": "Owned React primitives using the same CSS and tokens as the Vue library",
@@ -30,7 +30,8 @@
     "./languages.css": "./languages.css",
     "./effects.css": "./effects.css",
     "./ai.css": "./ai.css",
-    "./kinetic.css": "./kinetic.css"
+    "./kinetic.css": "./kinetic.css",
+    "./desktop-shell.css": "./desktop-shell.css"
   },
   "files": [
     "dist",
@@ -39,11 +40,11 @@
     "LICENSE"
   ],
   "dependencies": {
-    "@ai-design-system/tokens": "1.29.0",
-    "@ai-design-system/styles": "1.29.0",
-    "@ai-design-system/effects": "1.29.0",
+    "@ai-design-system/tokens": "1.30.0",
+    "@ai-design-system/styles": "1.30.0",
+    "@ai-design-system/effects": "1.30.0",
     "@radix-ui/react-slot": "1.2.4",
-    "@ai-design-system/stream": "1.29.0"
+    "@ai-design-system/stream": "1.30.0"
   },
   "peerDependencies": {
     "react": "^18.3.0 || ^19.0.0"

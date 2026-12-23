@@ -6,6 +6,19 @@ export {
   buildQuietLuxuryGradient,
   toQuietLuxuryCssVars,
 } from './quiet-luxury.js'
+export {
+  DESKTOP_LAYOUT_MODES,
+  DESKTOP_MOTION_MODES,
+  DESKTOP_SURFACE_TONES,
+  DESKTOP_AUTONOMY_MODES,
+  DESKTOP_DENSITY_SPEC,
+  DESKTOP_SURFACE_LADDERS,
+  resolveDesktopSurfaceLadder,
+  resolveDesktopHostBackground,
+  toDesktopShellCssVars,
+  applyDesktopShellPreferences,
+  installDesktopNativeGuards,
+} from './desktop-shell.js'
 export const colorRecipes = definitions.colorRecipes
 export const BREAKPOINTS = Object.freeze(
   Object.fromEntries(

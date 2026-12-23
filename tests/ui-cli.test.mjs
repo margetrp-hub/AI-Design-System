@@ -50,12 +50,12 @@ test("ui prompt exits with code 3 when component is unavailable for target frame
   assert.ok(data.related.includes("vue:UiLayout"));
 });
 
-test("ui doctor reports 519 components, bundle size budgets, and keywords cover absorbed cross-project, studio/workshop, editorial data-viz, kinetic cards & microinteraction primitives", () => {
+test("ui doctor reports 523 components, bundle size budgets, and keywords cover absorbed cross-project, studio/workshop, editorial data-viz, kinetic cards, desktop islands & microinteraction primitives", () => {
   const doc = runUi(["doctor"]);
   assert.equal(doc.status, 0, doc.stderr);
   const doctorData = JSON.parse(doc.stdout);
   assert.equal(doctorData.state, "ready");
-  assert.equal(doctorData.components, 519);
+  assert.equal(doctorData.components, 523);
   assert.equal(doctorData.packages.vue.version, rootPkgVersion);
   assert.equal(doctorData.packages.react.version, rootPkgVersion);
   assert.equal(doctorData.bundleBudgets.status, "ok");

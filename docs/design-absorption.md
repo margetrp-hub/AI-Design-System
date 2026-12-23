@@ -155,6 +155,11 @@ UiWordSwitch 和 UiFoldedNote 分别吸收文字切换、纸张折角与渐进�
 | **Godly / Fontshare / Realtime Colors** | [godly.website](https://godly.website/) · [fontshare.com](https://www.fontshare.com/) · [realtimecolors.com](https://www.realtimecolors.com/) | 独立外部设计灵感画廊、专业字体服务与实时配色试穿器 | `Godly` / `Realtime Colors` 免费使用（收录站点版权归原作者）；`Fontshare` 100% 免费商用但分 **SIL OFL** 与 **ITF FFL**（禁止二次分发字体文件） | 仅作立项前期视觉灵感、英文展示字体补充（入开源包前须核验属 OFL）与色板对比度试穿辅助，不引入运行时依赖 |
 | **CSS Design Awards (CSSDA)** | [cssdesignawards.com](https://www.cssdesignawards.com/) | 国际 Web 设计与交互奖项库（200+ 国际评审团 `JPANEL`，2009–2026） | 免费公开浏览获奖案例、评分与标签（收录站点版权归各自工作室/作者）；严禁复刻获奖站私有资产与品牌视觉 | 与 `Godly` 组成双外部视觉标杆库：按 **UI / UX / Innovation** 三维量化打分（WOTD 评审均分一般 `> 8.10`，Special Kudos `> 6.0`）及 21 类风格/技术标签、19 行业、13 色系做交互与微动效评审参照 |
 
+### 5. 2026-12-24（`v1.30.0`）桌面端 Islands 工作台母版与侧栏运行状态胶囊（净室吸收）
+
+- **原生级桌面工作台母版（方法论参考 `daedlock/hyperbox`，GPL-3.0 严格零源码拷贝、100% 净室 MIT 自研）**：提炼现代原生桌面客户端的核心工程质感——4 阶中性明度表面阶梯（`shell` → `island` → `subtle` → `raised`）、`islands / classic / inverted` 三态工作区布局、`13px` 桌面密度与 `34px` 单行列表、`2px` 左侧垂直聚焦条、无糊紧凑 `Ctrl+K` 指令面板（`440px` / `11vh` / 独立拆分 `<kbd>` 键帽 / 底部 `mask-image` 渐隐）、`system / full / reduced` 三态动效开关与防浏览器泄漏守卫（`installDesktopNativeGuards`），以及用于宿主窗口防闪烁的 `resolveDesktopHostBackground()`。
+- **侧栏运行状态胶囊与三档自治模式（参考 `yushui2022/Moltskin-Browser`，MIT）**：在 Vue 与 React `/core` 双端新增 **`UiDesktopShell`** 与 **`UiRuntimeStatusPill`**（总导出增至 **523 = 270 Vue + 253 React**），为 AI 桌面客户端提供不污染主画布的侧栏遥测胶囊、三档自治开关（`审批 / 自动 / 专注`）与琥珀色审批拦截条（`.ui-desktop-approval-bar`），并升级 `UiCommand` 支持 `variant="desktop"`。
+
 ### 4. 2026-12-21（`v1.29.0`）静奢 10 组色阶、长虹折射与发布流水线变形卡吸收
 
 - **10 组静奢 4 阶高级渐变（参考 `@guanmo_ai` `QUIET LUXURY` 色彩研究）**：提炼同色相低饱和 4 阶梯度（微色温瓷底 → 柔雾中浅 → 克制主调 → 有色相深醇压底），在 `@ai-design-system/tokens` 新增 `quiet-luxury.js`（导出 `QUIET_LUXURY_PALETTES` 全部 10 组色板、`getQuietLuxuryPalette`、`buildQuietLuxuryGradient` 与 `toQuietLuxuryCssVars`），并在 `@ai-design-system/styles/effects.css` 补入 `.ui-ribbed-refraction` 竖向长虹折射扫光与 `.ui-quiet-luxury-card`，零外部依赖。

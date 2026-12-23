@@ -496,6 +496,15 @@ export {
 } from "./shell/marketing.js";
 
 export {
+  UiDesktopShell,
+  UiRuntimeStatusPill,
+  type UiDesktopShellProps,
+  type RuntimeStatusMetric,
+  type RuntimeStatusState,
+  type UiRuntimeStatusPillProps,
+} from "./shell/desktop-shell.js";
+
+export {
   UiAppearancePicker,
   ALL_BUNDLES,
   ALL_FONTS,

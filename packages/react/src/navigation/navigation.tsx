@@ -786,8 +786,18 @@ export interface UiCommandProps {
   placeholder?: string;
   emptyText?: string;
   empty?: ReactNode | ((context: UiCommandEmptyContext) => ReactNode);
+  variant?: "default" | "desktop";
   onSelect?: (id: string) => void;
   trigger?: ReactNode;
+}
+
+function splitCommandShortcut(shortcut?: string): string[] {
+  if (!shortcut) return [];
+  const parts = shortcut
+    .split(/\s*\+\s*|\s+/)
+    .map((part) => part.trim())
+    .filter(Boolean);
+  return parts.length ? parts : [shortcut];
 }
 
 export function UiCommand({
@@ -800,6 +810,7 @@ export function UiCommand({
   placeholder = "搜索或输入指令…",
   emptyText = "没有匹配的命令",
   empty,
+  variant = "default",
   onSelect,
   trigger,
 }: UiCommandProps) {
@@ -952,7 +963,15 @@ export function UiCommand({
           }}
         />
         {results.length > 0 ? (
-          <div className="ui-command-list" role="listbox" aria-label="命令结果">
+          <div
+            className={
+              variant === "desktop"
+                ? "ui-command-list ui-desktop-command-list"
+                : "ui-command-list"
+            }
+            role="listbox"
+            aria-label="命令结果"
+          >
             {groupedResults.map((section, sIdx) => (
               <div
                 key={section.group ?? `ungrouped-${sIdx}`}
@@ -986,7 +1005,17 @@ export function UiCommand({
                       {item.description ? <small>{item.description}</small> : null}
                     </span>
                     {item.shortcut ? (
-                      <kbd className="ui-kbd">{item.shortcut}</kbd>
+                      variant === "desktop" ? (
+                        <span className="ui-desktop-kbd-group">
+                          {splitCommandShortcut(item.shortcut).map((token, kIdx) => (
+                            <kbd key={`${item.id}-${token}-${kIdx}`} className="ui-kbd">
+                              {token}
+                            </kbd>
+                          ))}
+                        </span>
+                      ) : (
+                        <kbd className="ui-kbd">{item.shortcut}</kbd>
+                      )
                     ) : null}
                   </button>
                 ))}
