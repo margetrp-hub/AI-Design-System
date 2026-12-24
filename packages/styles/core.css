@@ -3345,6 +3345,74 @@ select.ui-input,
   }
 }
 
+/* Theme-pack full-effect layer: font + motion dimensions of a pack must
+   actually land, not just set data attributes. Shared token structure,
+   per-pack values arrive via data-ui-font / data-ui-heading-font /
+   data-ui-motion set by UiTheme / applyAppearanceToRoot. */
+
+/* Body font stacks (pack.font) */
+.ui-theme[data-ui-font="geist"] { --ui-font-sans: "Geist Variable", "Noto Sans SC Variable", "PingFang SC", sans-serif; }
+.ui-theme[data-ui-font="system"] { --ui-font-sans: "Segoe UI", "PingFang SC", "Microsoft YaHei UI", sans-serif; }
+.ui-theme[data-ui-font="manrope"] { --ui-font-sans: "Manrope Variable", "Noto Sans SC Variable", "PingFang SC", sans-serif; }
+.ui-theme[data-ui-font="noto-sans"] { --ui-font-sans: "Noto Sans SC Variable", "PingFang SC", sans-serif; }
+.ui-theme[data-ui-font="noto-serif"] { --ui-font-sans: "Noto Serif SC Variable", serif; }
+.ui-theme[data-ui-font="wenkai"] { --ui-font-sans: "LXGW WenKai", "Noto Serif SC Variable", serif; }
+.ui-theme[data-ui-font="space-grotesk"] { --ui-font-sans: "Space Grotesk Variable", "Noto Sans SC Variable", sans-serif; }
+.ui-theme[data-ui-font="fraunces"] { --ui-font-sans: "Fraunces Variable", "Noto Serif SC Variable", serif; }
+.ui-theme[data-ui-font="plex-mono"] {
+  --ui-font-sans: "IBM Plex Mono", "Noto Sans SC Variable", monospace;
+  --ui-font-mono: "IBM Plex Mono", "Noto Sans SC Variable", monospace;
+}
+.ui-theme { font-family: var(--ui-font-sans); }
+
+/* Display font stacks (pack.headingFont) */
+.ui-theme[data-ui-heading-font="geist"] { --ui-font-heading: "Geist Variable", "Noto Sans SC Variable", sans-serif; }
+.ui-theme[data-ui-heading-font="system"] { --ui-font-heading: "Segoe UI", "PingFang SC", "Microsoft YaHei UI", sans-serif; }
+.ui-theme[data-ui-heading-font="manrope"] { --ui-font-heading: "Manrope Variable", "Noto Sans SC Variable", sans-serif; }
+.ui-theme[data-ui-heading-font="noto-sans"] { --ui-font-heading: "Noto Sans SC Variable", sans-serif; }
+.ui-theme[data-ui-heading-font="noto-serif"] { --ui-font-heading: "Noto Serif SC Variable", serif; }
+.ui-theme[data-ui-heading-font="wenkai"] { --ui-font-heading: "LXGW WenKai", "Noto Serif SC Variable", serif; }
+.ui-theme[data-ui-heading-font="space-grotesk"] { --ui-font-heading: "Space Grotesk Variable", "Noto Sans SC Variable", sans-serif; }
+.ui-theme[data-ui-heading-font="fraunces"] { --ui-font-heading: "Fraunces Variable", "Noto Serif SC Variable", serif; }
+.ui-theme[data-ui-heading-font="plex-mono"] { --ui-font-heading: "IBM Plex Mono", "Noto Sans SC Variable", monospace; }
+
+/* Motion tempo (pack.motion): speed multiplier + flourish + duration scale.
+   Calm/soft packs run slower with no overshoot; crisp packs run fast. */
+.ui-theme[data-ui-motion="soft"] {
+  --ui-motion-speed: 1.35;
+  --ui-motion-flourish: 0.35;
+  --ui-fast: 160ms;
+  --ui-normal: 270ms;
+  --ui-enter: 320ms;
+  --ui-ease: cubic-bezier(.25, .8, .35, 1);
+  --ui-ease-spring: cubic-bezier(.25, .8, .35, 1);
+}
+.ui-theme[data-ui-motion="standard"] {
+  --ui-motion-speed: 1;
+  --ui-motion-flourish: 0.5;
+  --ui-fast: 120ms;
+  --ui-normal: 200ms;
+  --ui-enter: 240ms;
+}
+.ui-theme[data-ui-motion="crisp"] {
+  --ui-motion-speed: 0.8;
+  --ui-motion-flourish: 0.15;
+  --ui-fast: 90ms;
+  --ui-normal: 150ms;
+  --ui-enter: 180ms;
+  --ui-ease: cubic-bezier(.2, .9, .25, 1);
+  --ui-ease-spring: cubic-bezier(.2, .9, .25, 1);
+}
+@media (prefers-reduced-motion: reduce) {
+  .ui-theme[data-ui-motion] {
+    --ui-motion-speed: 1;
+    --ui-motion-flourish: 0;
+    --ui-fast: 1ms;
+    --ui-normal: 1ms;
+    --ui-enter: 1ms;
+  }
+}
+
 /* Native Browser Controls & Pseudo-Elements Unification (P0 / P1 / P2) */
 
 /* P0.1: Theme-scoped system color-scheme so native popups/icons follow mode */

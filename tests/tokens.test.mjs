@@ -477,8 +477,8 @@ test('P1 THEME_PRESETS, de-branded 10 Chinese design names, control anatomy and 
 })
 
 test('v1.22.0 slimmed curated DEFAULT_BUNDLES/PALETTES/FONTS while preserving full ALL_* backward compatibility', () => {
-  assert.equal(appearancePresets.THEME_PACK_LIST.length, 12)
-  assert.equal(appearancePresets.ALL_BUNDLES.length, 12)
+  assert.equal(appearancePresets.THEME_PACK_LIST.length, 13)
+  assert.equal(appearancePresets.ALL_BUNDLES.length, 13)
   assert.equal(appearancePresets.DEFAULT_BUNDLES.length, 4)
   assert.deepEqual(
     appearancePresets.DEFAULT_BUNDLES.map((b) => b.id),
@@ -505,6 +505,14 @@ test('v1.22.0 slimmed curated DEFAULT_BUNDLES/PALETTES/FONTS while preserving fu
   assert.equal(appearancePresets.resolveThemePack('bundle-liquid-glass')?.id, 'frost')
   assert.equal(appearancePresets.resolveThemePack('ios-liquid-dark')?.id, 'liquid')
   assert.equal(appearancePresets.resolveThemePack('obsidian')?.id, 'obsidian')
+  assert.equal(appearancePresets.resolveThemePack('base')?.design, 'base')
+  for (const pack of appearancePresets.THEME_PACK_LIST) {
+    assert.ok(['comfortable', 'compact'].includes(pack.density), `${pack.id} density`)
+  }
+  const coreCss = readFileSync(new URL('../packages/styles/core.css', import.meta.url), 'utf8')
+  for (const sel of ['data-ui-font="manrope"', 'data-ui-heading-font="noto-serif"', 'data-ui-motion="soft"', 'data-ui-motion="crisp"']) {
+    assert.ok(coreCss.includes(sel), `theme foundation missing ${sel}`)
+  }
 
   const obsidianBundle = appearancePresets.ALL_BUNDLES.find((b) => b.id === 'obsidian')
   const obsidianDarkPreview = appearancePresets.resolveAppearanceBundlePreview(obsidianBundle)
