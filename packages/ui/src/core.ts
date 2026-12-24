@@ -256,11 +256,22 @@ export type { ShortcutBinding } from "./shell/UiShortcutHelpDialog.vue";
 export { default as UiWizardShell } from "./shell/UiWizardShell.vue";
 export type { WizardStep } from "./shell/UiWizardShell.vue";
 export { default as UiDesktopShell } from "./shell/UiDesktopShell.vue";
+export { default as UiPaneResizer } from "./shell/UiPaneResizer.vue";
+export { default as UiAutonomySwitch } from "./shell/UiAutonomySwitch.vue";
 export { default as UiRuntimeStatusPill } from "./shell/UiRuntimeStatusPill.vue";
 export type {
   RuntimeStatusMetric,
   RuntimeStatusState,
 } from "./shell/UiRuntimeStatusPill.vue";
+export { default as UiSidePanelOverview } from "./shell/UiSidePanelOverview.vue";
+export type {
+  SidePanelOverviewItem,
+  SidePanelOverviewStat,
+} from "./shell/UiSidePanelOverview.vue";
+export { default as UiDirectionTabs } from "./shell/UiDirectionTabs.vue";
+export type { DirectionTabItem } from "./shell/UiDirectionTabs.vue";
+export { default as UiFamilyDrawer } from "./shell/UiFamilyDrawer.vue";
+export type { FamilyDrawerViewMeta } from "./shell/UiFamilyDrawer.vue";
 export { default as UiAppearancePicker } from "./shell/UiAppearancePicker.vue";
 export { default as UiLocaleSwitcher } from "./shell/UiLocaleSwitcher.vue";
 export {

@@ -24,6 +24,12 @@ export {
 export { UiTaskLog, type UiTaskLogProps } from "./ai/task-log.js";
 
 export {
+  UiChoicePoll,
+  type ChoicePollOption,
+  type UiChoicePollProps,
+} from "./ai/choice-poll.js";
+
+export {
   UiAgentShell,
   UiChatMessage,
   UiThinkingBlock,

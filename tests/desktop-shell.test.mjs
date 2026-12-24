@@ -18,9 +18,15 @@ import {
   toDesktopShellCssVars,
 } from "../packages/tokens/runtime.js";
 import {
+  UiAutonomySwitch,
+  UiChoicePoll,
   UiCommand,
   UiDesktopShell,
+  UiDirectionTabs,
+  UiFamilyDrawer,
+  UiPaneResizer,
   UiRuntimeStatusPill,
+  UiSidePanelOverview,
 } from "../packages/react/dist/index.js";
 
 test("desktop-shell tokens: 4-step surface ladders meet high contrast & resolve native host RGB", () => {
@@ -165,6 +171,64 @@ test("UiDesktopShell, UiRuntimeStatusPill & UiCommand(variant=desktop) render cl
   assert.ok(html.includes("ui-desktop-autonomy"));
   assert.ok(html.includes('data-mode="auto"'));
   assert.ok(html.includes('aria-pressed="true"'));
+});
+
+test("v1.31 resizable dual-pane shell, UiSidePanelOverview, UiDirectionTabs, UiFamilyDrawer & UiChoicePoll render cleanly under SSR", () => {
+  const html = renderToStaticMarkup(
+    React.createElement(
+      UiDesktopShell,
+      {
+        resizable: true,
+        leftWidth: 248,
+        rightWidth: 340,
+        topbar: React.createElement(UiSidePanelOverview, {
+          panelOpen: true,
+          onTogglePanel: () => {},
+          items: [
+            { id: "review", label: "审阅", deltaAdd: 120, deltaRemove: 24, active: true },
+            { id: "files", label: "文件" },
+          ],
+          stats: [{ id: "agents", label: "活跃会话", count: 5 }],
+        }),
+        sidebar: React.createElement("div", null, "Left Sidebar"),
+        inspector: React.createElement(
+          UiDirectionTabs,
+          {
+            items: [
+              { id: "review", label: "审阅", badge: 3 },
+              { id: "files", label: "文件" },
+            ],
+            value: "review",
+          },
+          React.createElement("div", null, "Inspector Content"),
+        ),
+      },
+      React.createElement(UiAutonomySwitch, { value: "approve" }),
+      React.createElement(UiChoicePoll, {
+        title: "选择布局落地顺序",
+        options: [
+          { id: "r1", label: "先沉淀组件库再同步", recommended: true },
+          { id: "r2", label: "先直接改客户端" },
+        ],
+        defaultValue: ["r1"],
+        submitted: true,
+      }),
+      React.createElement(UiFamilyDrawer, {
+        open: true,
+        title: "工作区面板",
+        views: [{ id: "tasks", title: "审阅", content: React.createElement("div", null, "Tasks") }],
+      }),
+      React.createElement(UiPaneResizer, { side: "left", width: 248 }),
+    ),
+  );
+  assert.ok(html.includes("ui-desktop-resizer"));
+  assert.ok(html.includes('role="separator"'));
+  assert.ok(html.includes("ui-sidepanel-overview"));
+  assert.ok(html.includes("ui-direction-tabs"));
+  assert.ok(html.includes("ui-choice-poll"));
+  assert.ok(html.includes("ui-family-drawer-sheet"));
+  assert.ok(html.includes("width:248px"));
+  assert.ok(html.includes("width:340px"));
 });
 
 test("desktop-shell CSS contract: zero blur command palette, 3 layout modes, reduced motion & zero hover jump", () => {

@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.31.0] - 2026-12-24
+
+### Added & Changed
+
+- **Collapsible & Draggable Dual-Pane Workbench & Side Panel Overview (`packages/ui`, `packages/react`, `packages/styles`)**:
+  - Upgraded **`UiDesktopShell`** (Vue & React) with `leftCollapsed` / `rightCollapsed` independent folding and `resizable` pointer/keyboard drag sizing (`leftWidth` / `rightWidth`, `min/max` clamps, double-click default reset).
+  - Added symmetric Vue 3 & React 18/19 **`UiPaneResizer`**, **`UiAutonomySwitch`** (inline compact `审批 / 自动 / 专注` pill for composer footers), **`UiSidePanelOverview`** (compact top-right overview popover with diff deltas, live stat counts & half-filled `Ctrl+Shift+B` side-panel toggle), **`UiDirectionTabs`** (clean-room Cult-UI-inspired direction-aware spring tabs), **`UiFamilyDrawer`** (clean-room Cult-UI-inspired multi-view adaptive mobile bottom drawer), and AI **`UiChoicePoll`** (clean-room Cult-UI-inspired inline single/multi-select decision poll with keyboard navigation and proportional result bars) — bringing verified production exports to **535 (`276 Vue + 259 React`)**.
+  - Added full `--ui-desk-*` / `--ui-*` styles for all 6 primitives in `packages/styles/src/desktop-shell.css` and `packages/styles/src/agent.css` with zero hover jump/scale and strict `prefers-reduced-motion` support.
+
 ## [1.30.0] - 2026-12-24
 
 ### Added & Changed

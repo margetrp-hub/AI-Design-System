@@ -9,6 +9,8 @@ export { default as UiChatMessage } from "./ai/UiChatMessage.vue";
 export { default as UiThinkingBlock } from "./ai/UiThinkingBlock.vue";
 export { default as UiApprovalCard } from "./ai/UiApprovalCard.vue";
 export type { ApprovalDetail } from "./ai/UiApprovalCard.vue";
+export { default as UiChoicePoll } from "./ai/UiChoicePoll.vue";
+export type { ChoicePollOption } from "./ai/UiChoicePoll.vue";
 export { default as UiCitationList } from "./ai/UiCitationList.vue";
 export type { CitationItem } from "./ai/UiCitationList.vue";
 export { default as UiCodeBlock } from "./ai/UiCodeBlock.vue";

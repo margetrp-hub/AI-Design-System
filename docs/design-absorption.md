@@ -170,6 +170,7 @@ UiWordSwitch 和 UiFoldedNote 分别吸收文字切换、纸张折角与渐进�
 - **审美门禁上移（`scripts/lib/ui-engine.mjs`）**：将 `black-font-weight` 扩展覆盖 `font-weight: 800/900` 与 `font-extrabold/font-black`，`ui optimize --fix` 默认收口至克制 **`600 / font-semibold`**（400/500/600 字重体系）；将 `hardcoded-indigo-violet` 扩展覆盖默认 Tailwind 紫蓝渐变类（`from/via/to/bg-{indigo,violet,purple}-{400..600}`）；在 `ui optimize` 新增 `decorative-ui-glyphs` 低优提醒，排查模板中的装饰性中圆点（`•`）、按钮尾箭头（`→`）与 UI 装饰 Emoji。
 - **3D 闭环校验契约（`packages/effects/studio-3d.js`）**：新增零依赖 `STUDIO_3D_QA_GATES` 与 `validateStudio3DMetrics()`，将“先查场景数据 → 锁定参考与 `parts.json` → 单部件渲染自审 → 变更前备份”及面数/贴图/体积/DrawCall/FPS 预算结构化进 `@ai-design-system/effects`。
 - **自有产品实战资产回流（`image-sub2api-studio` & `craft-workshop`）**：将维护者自有图像创作工坊的 `computeWordDiff`（`@ai-design-system/effects`）与 `UiCritiqueCard`（AI 审片/提示词词级 Diff 诊断卡），以及联合创意工坊的 `UiPreviewBanner`（实时试穿/沙盒预览确认条）与 `UiThemeTokenEditor`（可视化语义令牌调色台与对比度沙箱）双端齐平收入 `/ai` 层，供全家族新旧项目直接复用（总导出增至 **489 = 253 Vue + 236 React**）。
+- **可折叠拖拽双栏壳、侧边面板概览与 Cult-UI 交互范式净室沉淀（v1.31.0，2026-12-24）**：升级 `UiDesktopShell` 支持左右独立折叠与自由拖拽调宽，并在 Vue / React 双端新增 `UiPaneResizer`、`UiAutonomySwitch`、`UiSidePanelOverview`（右上角概览菜单 + 半实心面板切换）、`UiDirectionTabs`（方向感知弹簧页签）、`UiFamilyDrawer`（移动端多视图自适应抽屉）与 `/ai` 层 **`UiChoicePoll`**（对话内单/多选决策投票卡），全数自有零依赖实现（总导出增至 **535 = 276 Vue + 259 React**）。
 
 ### 2. 7 大外部参考 ↔ `OHLao Craft UI` 现成组件直用映射表
 

@@ -497,11 +497,25 @@ export {
 
 export {
   UiDesktopShell,
+  UiPaneResizer,
+  UiAutonomySwitch,
   UiRuntimeStatusPill,
+  UiSidePanelOverview,
+  UiDirectionTabs,
+  UiFamilyDrawer,
   type UiDesktopShellProps,
+  type UiPaneResizerProps,
+  type UiAutonomySwitchProps,
   type RuntimeStatusMetric,
   type RuntimeStatusState,
   type UiRuntimeStatusPillProps,
+  type SidePanelOverviewItem,
+  type SidePanelOverviewStat,
+  type UiSidePanelOverviewProps,
+  type DirectionTabItem,
+  type UiDirectionTabsProps,
+  type FamilyDrawerView,
+  type UiFamilyDrawerProps,
 } from "./shell/desktop-shell.js";
 
 export {
