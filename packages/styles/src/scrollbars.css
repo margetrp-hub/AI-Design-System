@@ -64,7 +64,7 @@ html[data-ui-scrollbar-autohide="true"]::-webkit-scrollbar-thumb,
 :where(.ui-theme) *::-webkit-scrollbar-thumb {
   min-height: 36px;
   min-width: 36px;
-  border-radius: 999px;
+  border-radius: var(--ui-radius-pill);
   border: 1px solid transparent;
   background: var(--ui-scrollbar-thumb);
   background-clip: padding-box;

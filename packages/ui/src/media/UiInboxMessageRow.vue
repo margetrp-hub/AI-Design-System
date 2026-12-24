@@ -15,7 +15,7 @@ const emit = defineEmits<{ open: [id: string] }>();
 
 <template>
   <article class="ui-inbox-row" :data-unread="unread ? 'true' : 'false'" :aria-label="subject">
-    <div style="display: grid; gap: 2px">
+    <div style="display: grid; gap: var(--ui-space-05)">
       <div class="ui-actions">
         <strong>{{ sender }}</strong>
         <span class="ui-badge" :data-tone="unread ? 'accent' : 'neutral'">

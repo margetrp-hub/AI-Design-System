@@ -38,7 +38,7 @@ const emit = defineEmits<{ select: [] }>();
     <p v-if="description" style="margin: 0; font-size: var(--ui-font-caption); color: var(--ui-muted)">
       {{ description }}
     </p>
-    <ul style="margin: 0; padding-left: 16px; display: grid; gap: 4px; font-size: var(--ui-font-caption)">
+    <ul style="margin: 0; padding-left: var(--ui-space-4); display: grid; gap: var(--ui-space-1); font-size: var(--ui-font-caption)">
       <li v-for="feat in features" :key="feat">{{ feat }}</li>
     </ul>
     <UiButton :variant="recommended ? 'primary' : 'secondary'" size="sm" @click="emit('select')">

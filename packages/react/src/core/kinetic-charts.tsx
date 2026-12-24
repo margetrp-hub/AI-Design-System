@@ -154,7 +154,7 @@ export function UiLiveSpreadChart({
   if (layout.points.length === 0) {
     return (
       <div className={classes("ui-spread-chart", className)} data-feel={feel}>
-        <div style={{ padding: "32px 0", textAlign: "center", fontSize: "12px", color: "var(--ui-muted)" }}>
+        <div style={{ padding: "var(--ui-space-8) 0", textAlign: "center", fontSize: "var(--ui-space-3)", color: "var(--ui-muted)" }}>
           {emptyText}
         </div>
       </div>
@@ -203,7 +203,7 @@ export function UiLiveSpreadChart({
             <button
               type="button"
               className="ui-k-btn"
-              style={{ padding: "4px 10px", opacity: showRibbon ? 1 : 0.45 }}
+              style={{ padding: "var(--ui-space-1) var(--ui-space-25)", opacity: showRibbon ? 1 : 0.45 }}
               onClick={() => setShowRibbon((v) => !v)}
             >
               差值带
@@ -211,7 +211,7 @@ export function UiLiveSpreadChart({
             <button
               type="button"
               className="ui-k-btn"
-              style={{ padding: "4px 10px", opacity: showSecondary ? 1 : 0.45 }}
+              style={{ padding: "var(--ui-space-1) var(--ui-space-25)", opacity: showSecondary ? 1 : 0.45 }}
               onClick={() => setShowSecondary((v) => !v)}
             >
               {secondaryLabel}
@@ -406,7 +406,7 @@ export function UiTactileDumbbell({
   if (layout.rows.length === 0) {
     return (
       <div className={classes("ui-dumbbell", className)} data-feel={feel}>
-        <div style={{ padding: "28px 0", textAlign: "center", fontSize: "12px", color: "var(--ui-muted)" }}>
+        <div style={{ padding: "28px 0", textAlign: "center", fontSize: "var(--ui-space-3)", color: "var(--ui-muted)" }}>
           {emptyText}
         </div>
       </div>
@@ -606,9 +606,9 @@ export function UiTactileDumbbell({
           <span>展示合计（{layout.rows.length} 项）</span>
           <span style={{ fontFamily: "var(--ui-font-mono, ui-monospace, monospace)" }}>
             <span style={{ color: "var(--ui-text)" }}>{formatValue(layout.totalActual)}</span>
-            <span style={{ margin: "0 6px", opacity: 0.45 }}>/</span>
+            <span style={{ margin: "0 var(--ui-space-15)", opacity: 0.45 }}>/</span>
             <span>{formatValue(layout.totalBaseline)}</span>
-            <span style={{ margin: "0 6px", opacity: 0.45 }}>/</span>
+            <span style={{ margin: "0 var(--ui-space-15)", opacity: 0.45 }}>/</span>
             <span style={{ color: layout.totalDelta < 0 ? "var(--ui-danger)" : "var(--ui-success)", fontWeight: 500 }}>
               {layout.totalDelta >= 0 ? "+" : ""}
               {formatValue(layout.totalDelta)}
@@ -954,7 +954,7 @@ export function UiWaterfallBridge({
   if (layout.bars.length === 0) {
     return (
       <div className={classes("ui-waterfall", className)} data-feel={feel}>
-        <div style={{ padding: "24px 0", textAlign: "center", fontSize: "12px", color: "var(--ui-muted)" }}>
+        <div style={{ padding: "var(--ui-space-6) 0", textAlign: "center", fontSize: "var(--ui-space-3)", color: "var(--ui-muted)" }}>
           {emptyText}
         </div>
       </div>

@@ -20,7 +20,7 @@ const emit = defineEmits<{ acceptAll: []; acceptEssential: [] }>();
 
 <template>
   <aside class="ui-consent-banner" :aria-label="title">
-    <div style="display: grid; gap: 2px; max-width: 60ch">
+    <div style="display: grid; gap: var(--ui-space-05); max-width: 60ch">
       <strong>{{ title }}</strong>
       <small style="color: var(--ui-muted)">{{ description }}</small>
     </div>

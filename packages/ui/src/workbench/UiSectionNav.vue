@@ -25,7 +25,7 @@ withDefaults(
   <nav class="ui-section-nav" :aria-label="label">
     <strong
       v-if="title"
-      style="padding: 4px 10px; font-size: 11px; color: var(--ui-muted); text-transform: uppercase"
+      style="padding: 4px 10px; font-size: var(--ui-font-micro); color: var(--ui-muted); text-transform: uppercase"
     >
       {{ title }}
     </strong>

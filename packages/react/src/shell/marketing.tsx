@@ -52,7 +52,7 @@ export function UiFaqAccordion({
         <details
           key={item.id}
           style={{
-            padding: "8px 10px",
+            padding: "var(--ui-space-2) var(--ui-space-25)",
             border: "1px solid var(--ui-border)",
             borderRadius: "var(--ui-radius)",
           }}
@@ -60,7 +60,7 @@ export function UiFaqAccordion({
           <summary style={{ cursor: "pointer", fontWeight: 600 }}>{item.question}</summary>
           <p
             style={{
-              margin: "8px 0 0",
+              margin: "var(--ui-space-2) 0 0",
               fontSize: "var(--ui-font-caption)",
               color: "var(--ui-muted)",
             }}
@@ -110,7 +110,7 @@ export function UiChangelogList({
           </div>
           <p
             style={{
-              margin: "4px 0 0",
+              margin: "var(--ui-space-1) 0 0",
               fontSize: "var(--ui-font-caption)",
               color: "var(--ui-muted)",
             }}

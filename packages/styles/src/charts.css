@@ -141,7 +141,7 @@
   z-index: 10;
   pointer-events: none;
   max-width: min(280px, 90%);
-  padding: 8px 11px;
+  padding: var(--ui-space-2) 11px;
   border: 1px solid color-mix(in srgb, var(--ui-lg-edge-light) 55%, transparent);
   border-radius: calc(var(--ui-lg-radius, 22px) * 0.55);
   background:
@@ -185,7 +185,7 @@
 .ui-chart-legend {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px 16px;
+  gap: var(--ui-space-15) var(--ui-space-4);
   align-items: center;
   font-size: var(--ui-font-caption, 12px);
   color: var(--ui-muted);
@@ -193,12 +193,12 @@
 .ui-chart-legend-item {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--ui-space-15);
   font: inherit;
   color: inherit;
   background: none;
   border: 0;
-  padding: 2px 0;
+  padding: var(--ui-space-05) 0;
   transition: opacity var(--ui-fast, 120ms) var(--ui-ease-out, ease),
     color var(--ui-fast, 120ms) var(--ui-ease-out, ease);
 }
@@ -218,9 +218,9 @@ button.ui-chart-legend-item { cursor: pointer; }
 .ui-chart-empty {
   display: grid;
   place-items: center;
-  gap: 6px;
+  gap: var(--ui-space-15);
   min-height: 160px;
-  padding: 24px;
+  padding: var(--ui-space-6);
   text-align: center;
   color: var(--ui-muted);
   font-size: var(--ui-font-caption, 12px);
@@ -364,8 +364,8 @@ button.ui-chart-legend-item { cursor: pointer; }
   transform: translate3d(var(--ui-chart-tooltip-x), var(--ui-chart-tooltip-y), 0);
   transition:
     opacity var(--ui-fast, 120ms) var(--ui-ease-out, ease),
-    --ui-chart-tooltip-x 90ms var(--ui-ease-out, ease),
-    --ui-chart-tooltip-y 90ms var(--ui-ease-out, ease);
+    --ui-chart-tooltip-x var(--ui-dur-instant) var(--ui-ease-out, ease),
+    --ui-chart-tooltip-y var(--ui-dur-instant) var(--ui-ease-out, ease);
 }
 .ui-chart-tooltip-follow[data-visible="true"],
 .ui-chart-tooltip-follow.is-visible {

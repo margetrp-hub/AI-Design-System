@@ -61,7 +61,7 @@ const emit = defineEmits<{ retry: [] }>();
       <span
         v-for="item in legend"
         :key="item.label"
-        style="display: inline-flex; align-items: center; gap: 6px"
+        style="display: inline-flex; align-items: center; gap: var(--ui-space-15)"
       >
         <i
           aria-hidden="true"

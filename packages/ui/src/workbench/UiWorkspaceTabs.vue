@@ -46,7 +46,7 @@ const emit = defineEmits<{ close: [id: string]; add: [] }>();
         v-if="tab.closable"
         type="button"
         :aria-label="`关闭 ${tab.title}`"
-        style="border: 0; background: transparent; padding: 0 2px; color: var(--ui-muted); cursor: pointer"
+        style="border: 0; background: transparent; padding: 0 var(--ui-space-05); color: var(--ui-muted); cursor: pointer"
         @click="emit('close', tab.id)"
       >
         ×

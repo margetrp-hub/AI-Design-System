@@ -24,11 +24,11 @@ withDefaults(
     <div class="ui-compare-stage">
       <div class="ui-compare-before">
         <strong>{{ beforeLabel }}</strong>
-        <p style="margin: 4px 0 0; font-size: 12px">{{ beforeText }}</p>
+        <p style="margin: 4px 0 0; font-size: var(--ui-font-caption)">{{ beforeText }}</p>
       </div>
       <div class="ui-compare-after" :style="{ clipPath: `inset(0 ${100 - split}% 0 0)` }">
         <strong>{{ afterLabel }}</strong>
-        <p style="margin: 4px 0 0; font-size: 12px">{{ afterText }}</p>
+        <p style="margin: 4px 0 0; font-size: var(--ui-font-caption)">{{ afterText }}</p>
       </div>
     </div>
     <input

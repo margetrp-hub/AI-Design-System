@@ -35,7 +35,7 @@ const isPrimary = (item: FocusCardItem, index: number) =>
       :data-primary="isPrimary(item, index) ? 'true' : undefined"
       @click="emit('select', item.id)"
     >
-      <div style="display: grid; gap: 6px">
+      <div style="display: grid; gap: var(--ui-space-15)">
         <small
           v-if="item.eyebrow"
           style="text-transform: uppercase; letter-spacing: 0.06em; color: var(--ui-muted)"

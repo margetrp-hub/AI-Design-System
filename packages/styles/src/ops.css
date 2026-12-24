@@ -1,19 +1,19 @@
 /* Batch 3 · Domain 06 (10 Monitoring, Pipeline & Health Components) */
 .ui-log-stream {
   display: grid;
-  gap: 4px;
+  gap: var(--ui-space-1);
   max-height: 260px;
   overflow: auto;
-  padding: 10px 12px;
+  padding: var(--ui-space-25) var(--ui-space-3);
   border: 1px solid var(--ui-border);
   border-radius: var(--ui-panel-radius);
   background: var(--ui-canvas);
   font-family: var(--ui-font-mono);
-  font-size: 12px;
+  font-size: var(--ui-font-caption);
 }
 .ui-log-line {
   display: flex;
-  gap: 8px;
+  gap: var(--ui-space-2);
   white-space: pre-wrap;
   word-break: break-word;
 }
@@ -30,7 +30,7 @@
 .ui-diag-buckets,
 .ui-health-list {
   display: grid;
-  gap: 8px;
+  gap: var(--ui-space-2);
   padding: var(--ui-inset);
   border: 1px solid var(--ui-border);
   border-radius: var(--ui-panel-radius);
@@ -40,13 +40,13 @@
 .ui-pipeline-stages {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: var(--ui-space-2);
 }
 .ui-pipeline-stage {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 6px 10px;
+  gap: var(--ui-space-15);
+  padding: var(--ui-space-15) var(--ui-space-25);
   border: 1px solid var(--ui-border);
   border-radius: var(--ui-radius);
   background: var(--ui-soft);
@@ -64,14 +64,14 @@
 .ui-heartbeat-dot {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--ui-space-15);
   font-size: var(--ui-font-caption);
 }
 .ui-heartbeat-dot::before {
   content: "";
   width: 8px;
   height: 8px;
-  border-radius: 999px;
+  border-radius: var(--ui-radius-pill);
   background: var(--ui-muted);
 }
 .ui-heartbeat-dot[data-status="alive"]::before {
@@ -89,8 +89,8 @@
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 10px;
-  padding: 12px 14px;
+  gap: var(--ui-space-25);
+  padding: var(--ui-space-3) var(--ui-space-35);
   border: 1px solid var(--ui-danger);
   border-radius: var(--ui-panel-radius);
   background: var(--ui-danger-soft);
@@ -102,8 +102,8 @@
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 10px;
-  padding: 10px 12px;
+  gap: var(--ui-space-25);
+  padding: var(--ui-space-25) var(--ui-space-3);
   border: 1px solid var(--ui-border);
   border-radius: var(--ui-radius);
   background: var(--ui-soft);

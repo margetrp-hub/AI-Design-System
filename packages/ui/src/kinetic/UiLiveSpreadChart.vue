@@ -130,7 +130,7 @@ onBeforeUnmount(onStageLeave);
 
 <template>
   <div class="ui-spread-chart" :data-feel="feel">
-    <div v-if="layout.points.length === 0" style="padding: 32px 0; text-align: center; font-size: 12px; color: var(--ui-muted)">
+    <div v-if="layout.points.length === 0" style="padding: 32px 0; text-align: center; font-size: var(--ui-font-caption); color: var(--ui-muted)">
       {{ emptyText }}
     </div>
     <template v-else>
@@ -148,14 +148,14 @@ onBeforeUnmount(onStageLeave);
             <div class="ui-spread-readout-lbl">{{ diffLabel }}</div>
             <div class="ui-spread-readout-val" :style="{ color: isNeg ? 'var(--ui-danger)' : 'var(--ui-success)' }">
               <UiRollingNumber :value="`${activeReadout.diff >= 0 ? '+' : ''}${formatValue(activeReadout.diff)}`" />
-              <span v-if="activeReadout.rate != null" style="font-size: 12px; margin-left: 6px; opacity: 0.85">{{ activeReadout.rate.toFixed(1) }}%</span>
+              <span v-if="activeReadout.rate != null" style="font-size: 12px; margin-left: var(--ui-space-15); opacity: 0.85">{{ activeReadout.rate.toFixed(1) }}%</span>
             </div>
           </div>
         </div>
-        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px">
+        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: var(--ui-space-15)">
           <span class="ui-stacked-deck-badge">{{ activeReadout.tag }}</span>
-          <button type="button" class="ui-k-btn" :style="{ padding: '4px 10px', opacity: showRibbon ? 1 : 0.45 }" @click="showRibbon = !showRibbon">差值带</button>
-          <button type="button" class="ui-k-btn" :style="{ padding: '4px 10px', opacity: showSecondary ? 1 : 0.45 }" @click="showSecondary = !showSecondary">{{ secondaryLabel }}</button>
+          <button type="button" class="ui-k-btn" :style="{ padding: 'var(--ui-space-1) var(--ui-space-25)', opacity: showRibbon ? 1 : 0.45 }" @click="showRibbon = !showRibbon">差值带</button>
+          <button type="button" class="ui-k-btn" :style="{ padding: 'var(--ui-space-1) var(--ui-space-25)', opacity: showSecondary ? 1 : 0.45 }" @click="showSecondary = !showSecondary">{{ secondaryLabel }}</button>
         </div>
       </div>
 

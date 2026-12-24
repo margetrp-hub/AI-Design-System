@@ -160,7 +160,7 @@ function safeHref(raw?: string): string | undefined {
             <svg v-else-if="step.status === 'failed'" width="11" height="11" viewBox="0 0 12 12" fill="none">
               <path d="M3.2 3.2 8.8 8.8M8.8 3.2 3.2 8.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
             </svg>
-            <span v-else style="width: 5px; height: 5px; border-radius: 999px; background: currentColor; opacity: 0.45" />
+            <span v-else style="width: 5px; height: 5px; border-radius: var(--ui-radius-pill); background: currentColor; opacity: 0.45" />
           </span>
           <span class="ui-rpc-lbl">{{ step.label }}</span>
           <span v-if="step.duration" class="ui-rpc-dur">{{ step.duration }}</span>

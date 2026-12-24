@@ -100,7 +100,7 @@ function toneColor(tone?: StackedDeckItem["tone"]) {
           <div class="ui-stacked-deck-item">
             <div style="min-width: 0">
               <div style="font-weight: 500; color: var(--ui-text)">{{ item.title }}</div>
-              <div v-if="item.meta" style="font-size: 11.5px; color: var(--ui-muted); margin-top: 2px">{{ item.meta }}</div>
+              <div v-if="item.meta" style="font-size: 11.5px; color: var(--ui-muted); margin-top: var(--ui-space-05)">{{ item.meta }}</div>
             </div>
             <span v-if="item.value" :style="{ fontFamily: 'var(--ui-font-mono, ui-monospace, monospace)', fontVariantNumeric: 'tabular-nums', color: toneColor(item.tone), flexShrink: 0 }">
               {{ item.value }}

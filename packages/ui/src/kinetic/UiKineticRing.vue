@@ -40,7 +40,7 @@ const shownSub = computed(() =>
 
 <template>
   <div class="ui-kring" :data-feel="feel" @pointerleave="activeId = null">
-    <div v-if="layout.total <= 0" style="width: 100%; padding: 24px 0; text-align: center; font-size: 12px; color: var(--ui-muted)">
+    <div v-if="layout.total <= 0" style="width: 100%; padding: var(--ui-space-6) 0; text-align: center; font-size: var(--ui-font-caption); color: var(--ui-muted)">
       {{ emptyText }}
     </div>
     <template v-else>
@@ -75,7 +75,7 @@ const shownSub = computed(() =>
           <div class="ui-kring-center-val" :style="{ color: activeArc ? activeArc.color : 'var(--ui-text)' }">
             <UiRollingNumber :value="shownVal" />
           </div>
-          <span v-if="shownSub" style="font-size: 11px; font-family: var(--ui-font-mono, ui-monospace, monospace); color: var(--ui-muted); margin-top: 2px">
+          <span v-if="shownSub" style="font-size: 11px; font-family: var(--ui-font-mono, ui-monospace, monospace); color: var(--ui-muted); margin-top: var(--ui-space-05)">
             {{ shownSub }}
           </span>
         </div>
@@ -90,13 +90,13 @@ const shownSub = computed(() =>
           :data-dim="activeId !== null && activeId !== arc.id ? 'true' : undefined"
           @pointerenter="activeId = arc.id"
         >
-          <span style="display: inline-flex; align-items: center; gap: 8px; min-width: 0">
+          <span style="display: inline-flex; align-items: center; gap: var(--ui-space-2); min-width: 0">
             <span :style="{ width: '8px', height: '8px', borderRadius: '999px', background: arc.color, flexShrink: 0 }" />
             <span style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--ui-text)">{{ arc.label }}</span>
           </span>
           <span style="font-family: var(--ui-font-mono, ui-monospace, monospace); font-variant-numeric: tabular-nums; flex-shrink: 0">
             <span style="color: var(--ui-text)">{{ formatValue(arc.value) }}</span>
-            <span style="color: var(--ui-muted); margin-left: 6px">{{ arc.pct.toFixed(1) }}%</span>
+            <span style="color: var(--ui-muted); margin-left: var(--ui-space-15)">{{ arc.pct.toFixed(1) }}%</span>
           </span>
         </li>
       </ul>

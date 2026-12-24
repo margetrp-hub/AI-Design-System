@@ -3,7 +3,7 @@
 .ui-share-invite,
 .ui-two-factor {
   display: grid;
-  gap: 10px;
+  gap: var(--ui-space-25);
   padding: var(--ui-inset);
   border: 1px solid var(--ui-border);
   border-radius: var(--ui-panel-radius);
@@ -19,7 +19,7 @@
 }
 .ui-perm-table th,
 .ui-perm-table td {
-  padding: 8px 10px;
+  padding: var(--ui-space-2) var(--ui-space-25);
   border-bottom: 1px solid var(--ui-border);
   text-align: center;
 }
@@ -30,8 +30,8 @@
 
 .ui-account-menu {
   display: grid;
-  gap: 8px;
-  padding: 12px;
+  gap: var(--ui-space-2);
+  padding: var(--ui-space-3);
   border: 1px solid var(--ui-border);
   border-radius: var(--ui-panel-radius);
   background: var(--ui-raised);
@@ -40,8 +40,8 @@
 
 .ui-tenant-switcher {
   display: grid;
-  gap: 6px;
-  padding: 10px;
+  gap: var(--ui-space-15);
+  padding: var(--ui-space-25);
   border: 1px solid var(--ui-border);
   border-radius: var(--ui-panel-radius);
   background: var(--ui-surface);
@@ -50,9 +50,9 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  gap: var(--ui-space-2);
   width: 100%;
-  padding: 8px 10px;
+  padding: var(--ui-space-2) var(--ui-space-25);
   border: 1px solid transparent;
   border-radius: var(--ui-radius);
   background: transparent;
@@ -72,8 +72,8 @@
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 10px;
-  padding: 10px 12px;
+  gap: var(--ui-space-25);
+  padding: var(--ui-space-25) var(--ui-space-3);
   border: 1px solid var(--ui-border);
   border-radius: var(--ui-radius);
   background: var(--ui-surface);
@@ -82,12 +82,12 @@
 .ui-role-badge {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 2px 9px;
+  gap: var(--ui-space-15);
+  padding: var(--ui-space-05) 9px;
   border: 1px solid var(--ui-border);
-  border-radius: 999px;
+  border-radius: var(--ui-radius-pill);
   background: var(--ui-soft);
-  font-size: 12px;
+  font-size: var(--ui-font-caption);
   font-weight: 600;
 }
 .ui-role-badge[data-tier="owner"] {
@@ -103,8 +103,8 @@
 
 .ui-audit-diff {
   display: grid;
-  gap: 6px;
-  padding: 10px 12px;
+  gap: var(--ui-space-15);
+  padding: var(--ui-space-25) var(--ui-space-3);
   border: 1px solid var(--ui-border);
   border-radius: var(--ui-radius);
   background: var(--ui-surface);
@@ -112,14 +112,14 @@
 .ui-audit-values {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-  gap: 8px;
+  gap: var(--ui-space-2);
   font-family: var(--ui-font-mono);
-  font-size: 12px;
+  font-size: var(--ui-font-caption);
 }
 
 .ui-danger-zone {
   display: grid;
-  gap: 10px;
+  gap: var(--ui-space-25);
   padding: var(--ui-inset);
   border: 1px solid var(--ui-danger);
   border-radius: var(--ui-panel-radius);
@@ -129,12 +129,12 @@
 .ui-recovery-codes {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
-  gap: 6px;
+  gap: var(--ui-space-15);
   font-family: var(--ui-font-mono);
-  font-size: 12px;
+  font-size: var(--ui-font-caption);
 }
 .ui-recovery-codes > code {
-  padding: 4px 8px;
+  padding: var(--ui-space-1) var(--ui-space-2);
   border-radius: var(--ui-radius);
   background: var(--ui-soft);
   text-align: center;
@@ -145,8 +145,8 @@
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 12px;
-  padding: 12px 16px;
+  gap: var(--ui-space-3);
+  padding: var(--ui-space-3) var(--ui-space-4);
   border: 1px solid var(--ui-border);
   border-radius: var(--ui-panel-radius);
   background: var(--ui-raised);
