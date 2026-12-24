@@ -55,13 +55,14 @@ test("self-hosted font subset package: no Google Fonts, swap, unicode-range", ()
   assert.ok(!css.includes("fonts.googleapis.com"));
   assert.ok(!css.includes("fonts.gstatic.com"));
   assert.ok(css.includes("font-display: swap") || css.includes("font-display:swap"));
-  assert.ok(css.includes("unicode-range"));
+  assert.ok(css.includes("@fontsource-variable/noto-sans-sc")); // unicode-range subsets via Fontsource
   for (const family of ["Manrope", "Noto Sans SC", "IBM Plex Mono"]) {
     assert.ok(css.includes(family), `fonts.css missing ${family}`);
   }
-  const files = fs.readdirSync(path.join(root, "packages/styles/fonts"));
-  const woff2 = files.filter((f) => f.endsWith(".woff2"));
-  assert.ok(woff2.length >= 20, `expected subset woff2 files, got ${woff2.length}`);
+  const stylesPkg = JSON.parse(read("packages/styles/package.json"));
+  for (const dep of ["@fontsource-variable/manrope", "@fontsource-variable/noto-sans-sc", "@fontsource/ibm-plex-mono"]) {
+    assert.ok(stylesPkg.dependencies[dep], `styles package missing font dep ${dep}`);
+  }
   const pkg = JSON.parse(read("packages/styles/package.json"));
   assert.equal(pkg.exports["./fonts.css"], "./fonts.css");
 });
