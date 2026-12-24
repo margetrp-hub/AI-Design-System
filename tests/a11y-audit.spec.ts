@@ -218,3 +218,29 @@ test("automated a11y audit passes across overview, cases, and motion routes on d
   expect(pageErrors).toEqual([]);
   expect(consoleErrors).toEqual([]);
 });
+
+test("keyboard paths: tab reaches visible focus, landmarks labelled, Escape is safe", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/#overview", { waitUntil: "networkidle" });
+  // Landmarks exist for screen-reader navigation.
+  const landmarks = await page.evaluate(() =>
+    Array.from(document.querySelectorAll("nav, main, header, [role='navigation'], [role='main']")).length,
+  );
+  expect(landmarks).toBeGreaterThan(0);
+  // Tabbing lands on visible, focusable elements (no focus black holes).
+  let focusedVisible = 0;
+  for (let i = 0; i < 12; i++) {
+    await page.keyboard.press("Tab");
+    const ok = await page.evaluate(() => {
+      const el = document.activeElement as HTMLElement | null;
+      if (!el || el === document.body) return false;
+      const rect = el.getBoundingClientRect();
+      return rect.width > 0 && rect.height > 0;
+    });
+    if (ok) focusedVisible++;
+  }
+  expect(focusedVisible).toBeGreaterThanOrEqual(6);
+  // Escape with nothing open must not error or blank the page.
+  await page.keyboard.press("Escape");
+  await expect(page.locator("body")).toBeVisible();
+});

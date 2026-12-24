@@ -615,3 +615,954 @@
 @media (prefers-reduced-motion: reduce) {
   .ui-icon [class*="ui-icon-part"] { animation: none !important; }
 }
+
+/* ============================================================
+   Micro-interactions II — gesture & guidance surfaces
+   Shared-element view transitions, pull-to-refresh, swipe
+   actions, bottom sheet (liquid glass), delta badge / float,
+   expanding search field, coach marks, table column drag /
+   resize, haptic pattern tokens.
+   Contract matches the Vue/React motion components: JS owns
+   gesture math (inline transform / height / --ui-pull-distance,
+   data-state / data-open / data-dragging), CSS owns the look.
+   Every animation collapses under prefers-reduced-motion and
+   data-ui-motion="none" (degrade block at the end).
+   ============================================================ */
+
+:root,
+:where(.ui-theme) {
+  /* Shared-element morph duration. Declared on :root too because
+     ::view-transition-* pseudos live on the root element, outside
+     .ui-theme, and must still resolve the token. */
+  --ui-shared-dur: 340ms;
+  /* Haptic patterns (ms) for navigator.vibrate(); mirror
+     haptics.ts PATTERNS. From CSS-only code read via
+     getComputedStyle(el).getPropertyValue('--ui-haptic-light')
+     then split(',').map(Number).
+     light   = 10                (selection change, toggle)
+     medium  = 20                (snap / threshold crossed)
+     heavy   = 40                (destructive confirm)
+     success = 12, 60 gap, 24    (task completed)
+     error   = 40, 60, 40, 60, 40 (validation failed) */
+  --ui-haptic-light: 10;
+  --ui-haptic-medium: 20;
+  --ui-haptic-heavy: 40;
+  --ui-haptic-success: 12, 60, 24;
+  --ui-haptic-error: 40, 60, 40, 60, 40;
+}
+
+/* ---------- shared-element view transition ----------
+   .ui-shared-element marks the morphing node; the unique
+   view-transition-name is set inline per element (UiSharedElement
+   `name` prop), never from a shared class. Root cross-fade stays
+   restrained so the shared element carries the motion. (Refines
+   the theme-toggle root rule above.) */
+.ui-shared-element {
+  /* Marker hook only: view-transition-name is inline per element. */
+}
+::view-transition-group(*) {
+  animation-duration: var(--ui-shared-dur, 340ms);
+  animation-timing-function: var(--ui-ease-out-soft, cubic-bezier(0.22, 1, 0.36, 1));
+}
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: var(--ui-shared-dur, 340ms);
+  animation-timing-function: var(--ui-ease-out-soft, cubic-bezier(0.22, 1, 0.36, 1));
+  mix-blend-mode: normal;
+}
+::view-transition-old(root) {
+  animation-name: ui-shared-root-out;
+  animation-duration: calc(var(--ui-shared-dur, 340ms) * 0.7);
+}
+::view-transition-new(root) {
+  animation-name: ui-shared-root-in;
+  animation-duration: var(--ui-shared-dur, 340ms);
+}
+@keyframes ui-shared-root-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+@keyframes ui-shared-root-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* ---------- pull-to-refresh ----------
+   Root carries data-state="idle|pulling|ready|refreshing" and
+   --ui-pull-distance (px). The indicator is an in-flow strip
+   whose height tracks the pull (React sets height/opacity
+   inline, Vue via the custom property), pushing .ui-pull-content
+   down; content itself is not translated. */
+.ui-pull-to-refresh {
+  position: relative;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  -webkit-overflow-scrolling: touch;
+  /* Keep native vertical scrolling; at scrollTop 0 the contained
+     overscroll leaves the downward pull to the pointer handlers
+     instead of the browser's own pull-to-refresh. */
+  touch-action: pan-y;
+}
+.ui-pull-content { min-height: 0; }
+/* Alias of .ui-sr-only (core-base) for the motion components. */
+.ui-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+.ui-pull-indicator {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: var(--ui-pull-distance, 0px);
+  overflow: hidden;
+  color: var(--ui-muted);
+  font-size: 12.5px;
+  opacity: 0;
+  pointer-events: none;
+}
+.ui-pull-to-refresh[data-state="pulling"] .ui-pull-indicator,
+.ui-pull-to-refresh[data-state="ready"] .ui-pull-indicator,
+.ui-pull-to-refresh[data-state="refreshing"] .ui-pull-indicator,
+.ui-pull-indicator[data-state="pulling"],
+.ui-pull-indicator[data-state="ready"],
+.ui-pull-indicator[data-state="refreshing"] {
+  opacity: 1;
+}
+/* Settle animation only when the finger is off (idle/refreshing);
+   while pulling the height must track the pointer 1:1. */
+.ui-pull-to-refresh[data-state="idle"] .ui-pull-indicator,
+.ui-pull-to-refresh[data-state="refreshing"] .ui-pull-indicator {
+  transition:
+    height var(--ui-normal, 220ms) var(--ui-ease-out-soft, ease-out),
+    opacity var(--ui-fast, 120ms) ease-out;
+}
+.ui-pull-indicator-icon {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  flex: none;
+  border: 1px solid var(--ui-border);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--ui-raised, var(--ui-surface)) 92%, transparent);
+  box-shadow: var(--ui-shadow-optical-sm, 0 4px 14px rgba(15, 23, 42, 0.10));
+  font-size: 15px;
+  line-height: 1;
+  transition: transform var(--ui-normal, 200ms) var(--ui-ease-out-soft, ease-out),
+    color var(--ui-fast, 120ms) ease-out, border-color var(--ui-fast, 120ms) ease-out;
+}
+.ui-pull-indicator-icon svg { width: 16px; height: 16px; }
+.ui-pull-to-refresh[data-state="ready"] .ui-pull-indicator-icon,
+.ui-pull-indicator[data-state="ready"] .ui-pull-indicator-icon {
+  color: var(--ui-accent);
+  border-color: color-mix(in srgb, var(--ui-accent) 45%, var(--ui-border));
+  transform: rotate(180deg);
+}
+.ui-pull-to-refresh[data-state="refreshing"] .ui-pull-indicator-icon,
+.ui-pull-indicator[data-state="refreshing"] .ui-pull-indicator-icon {
+  color: var(--ui-accent);
+  animation: ui-pull-spin 720ms linear infinite;
+}
+.ui-pull-indicator-label { white-space: nowrap; }
+.ui-pull-to-refresh[data-disabled="true"] .ui-pull-indicator { display: none; }
+@keyframes ui-pull-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* ---------- swipe actions ----------
+   .ui-swipe-action > .ui-swipe-action-btn (revealed underneath,
+   width set inline) + .ui-swipe-action-content (inline
+   translateX). data-open / data-dragging mark the gesture phase;
+   the settle transition runs whenever the finger is off. The
+   default action is destructive (删除), so the button defaults
+   to the danger tone; override with data-tone. Buttons stay
+   keyboard-focusable while covered — focus reveals them. */
+.ui-swipe-action {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--ui-radius, 10px);
+  background: var(--ui-soft);
+  touch-action: pan-y;
+}
+.ui-swipe-action-content {
+  position: relative;
+  z-index: 1;
+  background: var(--ui-surface);
+  /* --ui-swipe-offset (px revealed) is set on the container;
+     the components also write the same transform inline, which
+     wins. This keeps CSS-only usage working. */
+  transform: translateX(calc(var(--ui-swipe-offset, 0px) * -1));
+}
+.ui-swipe-action[data-side="left"] .ui-swipe-action-content {
+  transform: translateX(var(--ui-swipe-offset, 0px));
+}
+.ui-swipe-action:not([data-dragging="true"]) .ui-swipe-action-content {
+  transition: transform var(--ui-normal, 240ms) var(--ui-ease-out-soft, ease-out);
+}
+.ui-swipe-action-btn {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  min-width: 64px;
+  padding: 6px 12px;
+  border: 0;
+  background: var(--ui-danger, #b32939);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 560;
+  cursor: pointer;
+  transition: filter var(--ui-fast, 120ms) ease-out;
+}
+.ui-swipe-action[data-side="left"] .ui-swipe-action-btn { right: auto; left: 0; }
+/* Extra buttons stack inward from the reveal edge (72px steps;
+   inline width on the first button wins for the common case). */
+.ui-swipe-action-btn:nth-of-type(2) { right: 72px; }
+.ui-swipe-action-btn:nth-of-type(3) { right: 144px; }
+.ui-swipe-action[data-side="left"] .ui-swipe-action-btn:nth-of-type(2) { right: auto; left: 72px; }
+.ui-swipe-action[data-side="left"] .ui-swipe-action-btn:nth-of-type(3) { right: auto; left: 144px; }
+.ui-swipe-action-btn[data-tone="accent"] { background: var(--ui-accent); color: var(--ui-on-accent, #ffffff); }
+.ui-swipe-action-btn[data-tone="neutral"] { background: var(--ui-soft); color: var(--ui-text); }
+.ui-swipe-action-btn[data-tone="warning"] { background: var(--ui-warning, #815009); color: #ffffff; }
+.ui-swipe-action-btn:hover { filter: brightness(1.07); }
+.ui-swipe-action-btn:active { filter: brightness(0.94); }
+.ui-swipe-action-btn:focus-visible {
+  outline: var(--ui-focus-ring-width, 2px) solid var(--ui-accent);
+  outline-offset: calc(var(--ui-focus-ring-offset, 2px) * -1);
+  z-index: 2;
+}
+.ui-swipe-action-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.ui-swipe-action[data-disabled="true"] .ui-swipe-action-content { opacity: 0.6; }
+
+/* ---------- bottom sheet (liquid glass) ----------
+   Rendered only while open (v-if / conditional), height and drag
+   transform inline; data-dragging while the handle is held.
+   Enter is a keyframe slide-up; data-state="closed" is also
+   supported for keep-mounted usage. Material reuses the
+   liquid-glass tokens (--ui-lg-*) with opaque fallbacks, so it
+   reads as glass in light and dark alike. */
+.ui-bottom-sheet-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: var(--ui-z-overlay, 2200);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  background: var(--ui-backdrop, rgba(17, 19, 28, 0.4));
+  animation: ui-sheet-backdrop-in var(--ui-normal, 220ms) ease-out;
+  transition: opacity var(--ui-normal, 200ms) ease-out;
+}
+.ui-bottom-sheet-backdrop[data-state="closed"] {
+  opacity: 0;
+  pointer-events: none;
+}
+@keyframes ui-sheet-backdrop-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.ui-bottom-sheet {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: min(560px, 100%);
+  max-height: 98dvh;
+  padding: 6px 20px calc(18px + env(safe-area-inset-bottom, 0px));
+  border: 1px solid transparent;
+  border-bottom: 0;
+  border-radius: var(--ui-lg-radius, 22px) var(--ui-lg-radius, 22px) 0 0;
+  corner-shape: squircle;
+  background:
+    linear-gradient(160deg,
+      color-mix(in srgb, #ffffff 14%, transparent),
+      transparent 42%,
+      color-mix(in srgb, var(--ui-accent) 5%, transparent) 100%),
+    var(--ui-lg-fill, color-mix(in srgb, var(--ui-surface) 86%, transparent));
+  backdrop-filter: var(--ui-lg-filter, blur(22px) saturate(1.9));
+  -webkit-backdrop-filter: var(--ui-lg-filter, blur(22px) saturate(1.9));
+  box-shadow: var(--ui-lg-inner-glow, var(--ui-rim-top, inset 0 1px 0 rgba(255, 255, 255, 0.65))),
+    var(--ui-lg-shadow, var(--ui-shadow-optical-lg, 0 24px 60px rgba(15, 23, 42, 0.22)));
+  color: var(--ui-text);
+  outline: none;
+  animation: ui-sheet-in 380ms var(--ui-ease-out-soft, cubic-bezier(0.22, 1, 0.36, 1));
+  transition:
+    transform 320ms var(--ui-ease-out-soft, cubic-bezier(0.22, 1, 0.36, 1)),
+    height 320ms var(--ui-ease-out-soft, cubic-bezier(0.22, 1, 0.36, 1));
+}
+.ui-bottom-sheet[data-dragging="true"] { transition: none; }
+.ui-bottom-sheet-backdrop[data-state="closed"] .ui-bottom-sheet {
+  transform: translateY(105%);
+}
+@keyframes ui-sheet-in {
+  from { transform: translateY(105%); }
+  to { transform: translateY(0); }
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .ui-bottom-sheet { background: var(--ui-raised, var(--ui-surface)); }
+}
+/* Handle is a full-width button (large hit area); the pill is
+   ::before, or the .ui-bottom-sheet-grip span when rendered. */
+.ui-bottom-sheet-handle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 26px;
+  margin: 0 0 6px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: grab;
+  touch-action: none;
+  flex: none;
+}
+.ui-bottom-sheet-handle::before,
+.ui-bottom-sheet-grip {
+  content: "";
+  display: block;
+  width: 40px;
+  height: 5px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--ui-muted) 42%, transparent);
+  transition: background-color var(--ui-fast, 120ms) ease-out, width var(--ui-fast, 120ms) ease-out;
+}
+.ui-bottom-sheet-handle:has(.ui-bottom-sheet-grip)::before { display: none; }
+.ui-bottom-sheet-handle:hover::before,
+.ui-bottom-sheet-handle:hover .ui-bottom-sheet-grip {
+  background: color-mix(in srgb, var(--ui-muted) 62%, transparent);
+}
+.ui-bottom-sheet-handle:active { cursor: grabbing; }
+.ui-bottom-sheet-handle:active::before,
+.ui-bottom-sheet-handle:active .ui-bottom-sheet-grip { width: 52px; }
+.ui-bottom-sheet-handle:focus-visible {
+  outline: var(--ui-focus-ring-width, 2px) solid var(--ui-accent);
+  outline-offset: calc(var(--ui-focus-ring-offset, 2px) * -1);
+  border-radius: 10px;
+}
+.ui-bottom-sheet-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex: none;
+}
+.ui-bottom-sheet-title {
+  margin: 0 0 10px;
+  font-size: 16px;
+  font-weight: 650;
+  line-height: 1.35;
+}
+.ui-bottom-sheet-header .ui-bottom-sheet-title { margin-bottom: 0; }
+.ui-bottom-sheet-close {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--ui-muted) 14%, transparent);
+  color: var(--ui-muted);
+  cursor: pointer;
+  flex: none;
+  transition: background-color var(--ui-fast, 120ms) ease-out, color var(--ui-fast, 120ms) ease-out;
+}
+.ui-bottom-sheet-close:hover { background: color-mix(in srgb, var(--ui-muted) 24%, transparent); color: var(--ui-text); }
+.ui-bottom-sheet-close:focus-visible {
+  outline: var(--ui-focus-ring-width, 2px) solid var(--ui-accent);
+  outline-offset: var(--ui-focus-ring-offset, 2px);
+}
+.ui-bottom-sheet-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+/* ---------- delta badge / floating delta ----------
+   data-direction="up|down|flat" and data-tone. Vue emits
+   good|bad|neutral, React positive|negative|neutral — both
+   vocabularies are styled. Without a tone, up reads positive
+   and down negative. The arrow is the .ui-delta-arrow glyph;
+   bare badges (no arrow span) get a CSS triangle instead. */
+.ui-delta-badge {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--ui-accent-soft);
+  color: var(--ui-muted);
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.45;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.ui-delta-arrow { font-size: 11px; line-height: 1; }
+.ui-delta-badge:not(:has(.ui-delta-arrow))::before {
+  content: "";
+  width: 0;
+  height: 0;
+  border-inline: 4px solid transparent;
+  flex: none;
+}
+.ui-delta-badge[data-direction="up"]:not(:has(.ui-delta-arrow))::before {
+  border-bottom: 6px solid currentColor;
+}
+.ui-delta-badge[data-direction="down"]:not(:has(.ui-delta-arrow))::before {
+  border-top: 6px solid currentColor;
+}
+.ui-delta-badge[data-direction="flat"]:not(:has(.ui-delta-arrow))::before {
+  width: 8px;
+  height: 2px;
+  border: 0;
+  border-radius: 2px;
+  background: currentColor;
+}
+.ui-delta-badge[data-direction="up"]:not([data-tone]),
+.ui-delta-badge[data-tone="good"],
+.ui-delta-badge[data-tone="positive"] {
+  background: var(--ui-success-soft, color-mix(in srgb, var(--ui-success, #176d43) 13%, transparent));
+  color: var(--ui-success, #176d43);
+}
+.ui-delta-badge[data-direction="down"]:not([data-tone]),
+.ui-delta-badge[data-tone="bad"],
+.ui-delta-badge[data-tone="negative"] {
+  background: var(--ui-danger-soft, color-mix(in srgb, var(--ui-danger, #b32939) 12%, transparent));
+  color: var(--ui-danger, #b32939);
+}
+.ui-delta-badge[data-tone="neutral"] {
+  background: var(--ui-soft);
+  color: var(--ui-muted);
+}
+/* One-shot "+1.2%" that floats up from the badge and fades;
+   the component removes it on animationend. Colour inherits
+   the badge tone unless data-tone is set on the float itself. */
+.ui-delta-float {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 2px);
+  z-index: 6;
+  font-size: 13px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: inherit;
+  pointer-events: none;
+  white-space: nowrap;
+  animation: ui-delta-float 1100ms var(--ui-ease-out-soft, ease-out) forwards;
+}
+.ui-delta-float[data-tone="good"],
+.ui-delta-float[data-tone="positive"] { color: var(--ui-success, #176d43); }
+.ui-delta-float[data-tone="bad"],
+.ui-delta-float[data-tone="negative"] { color: var(--ui-danger, #b32939); }
+.ui-delta-float[data-tone="neutral"] { color: var(--ui-muted); }
+@keyframes ui-delta-float {
+  0% { opacity: 0; transform: translate(-50%, 4px) scale(0.92); }
+  18% { opacity: 1; transform: translate(-50%, 0) scale(1); }
+  70% { opacity: 1; }
+  100% { opacity: 0; transform: translate(-50%, -26px) scale(0.98); }
+}
+
+/* ---------- expanding search field ----------
+   Width grows on :focus-within (or data-focused / data-expanded);
+   override via --ui-search-width / --ui-search-expanded-width.
+   Clear button, shortcut hint and the suggestion list are
+   mounted by the component only when relevant. */
+.ui-search-field {
+  --ui-search-width: 200px;
+  --ui-search-width-expanded: var(--ui-search-expanded-width, 320px);
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  width: var(--ui-search-width);
+  max-width: 100%;
+  height: 36px;
+  padding-inline: 11px;
+  border: 1px solid var(--ui-border);
+  border-radius: 999px;
+  background: var(--ui-soft);
+  color: var(--ui-muted);
+  transition:
+    width 320ms var(--ui-ease-out-soft, cubic-bezier(0.22, 1, 0.36, 1)),
+    background-color var(--ui-fast, 120ms) ease-out,
+    border-color var(--ui-fast, 120ms) ease-out,
+    box-shadow var(--ui-fast, 120ms) ease-out;
+}
+.ui-search-field:focus-within,
+.ui-search-field[data-focused="true"],
+.ui-search-field[data-expanded="true"] {
+  width: var(--ui-search-width-expanded);
+  background: var(--ui-surface);
+  border-color: color-mix(in srgb, var(--ui-accent) 55%, var(--ui-border));
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ui-accent) 16%, transparent);
+}
+.ui-search-icon {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  line-height: 0;
+}
+.ui-search-icon svg,
+.ui-search-field > svg { width: 16px; height: 16px; flex: none; }
+.ui-search-input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--ui-text);
+  font: inherit;
+  font-size: 13.5px;
+}
+.ui-search-input::placeholder { color: var(--ui-muted); }
+.ui-search-input::-webkit-search-cancel-button { display: none; }
+.ui-search-spinner {
+  width: 14px;
+  height: 14px;
+  flex: none;
+  border: 2px solid color-mix(in srgb, var(--ui-muted) 30%, transparent);
+  border-top-color: var(--ui-accent);
+  border-radius: 999px;
+  animation: ui-pull-spin 640ms linear infinite;
+}
+.ui-search-clear {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--ui-muted) 22%, transparent);
+  color: var(--ui-muted);
+  font-size: 11px;
+  line-height: 1;
+  cursor: pointer;
+  flex: none;
+  transition: background-color var(--ui-fast, 120ms) ease-out, color var(--ui-fast, 120ms) ease-out;
+}
+.ui-search-clear:hover { background: color-mix(in srgb, var(--ui-muted) 36%, transparent); color: var(--ui-text); }
+.ui-search-clear:focus-visible {
+  outline: var(--ui-focus-ring-width, 2px) solid var(--ui-accent);
+  outline-offset: 1px;
+}
+.ui-search-shortcut {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px 6px;
+  border: 1px solid var(--ui-border);
+  border-bottom-width: 2px;
+  border-radius: 6px;
+  background: var(--ui-surface);
+  color: var(--ui-muted);
+  font-family: var(--ui-font-mono, monospace);
+  font-size: 11px;
+  line-height: 1.3;
+  white-space: nowrap;
+  flex: none;
+}
+.ui-search-suggestions {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  right: 0;
+  z-index: var(--ui-z-dropdown, 1000);
+  max-height: 320px;
+  overflow-y: auto;
+  margin: 0;
+  padding: 5px;
+  list-style: none;
+  border: 1px solid var(--ui-border);
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--ui-raised, var(--ui-surface)) 94%, transparent);
+  backdrop-filter: blur(14px) saturate(1.4);
+  -webkit-backdrop-filter: blur(14px) saturate(1.4);
+  box-shadow: var(--ui-shadow-optical-lg, 0 18px 44px rgba(15, 23, 42, 0.18));
+  transform-origin: top center;
+  animation: ui-search-suggestions-in var(--ui-fast, 140ms) var(--ui-ease-out-soft, ease-out);
+}
+.ui-search-suggestions[data-open="false"] { display: none; }
+@keyframes ui-search-suggestions-in {
+  from { opacity: 0; transform: translateY(-4px) scale(0.99); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.ui-search-suggestions > li,
+.ui-search-suggestion {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 7px 10px;
+  border-radius: 9px;
+  color: var(--ui-text);
+  font-size: 13.5px;
+  cursor: pointer;
+  transition: background-color 90ms ease-out;
+}
+.ui-search-suggestions > li:hover,
+.ui-search-suggestion:hover,
+.ui-search-suggestions > li[data-active="true"],
+.ui-search-suggestion[data-active="true"],
+.ui-search-suggestions > li[data-highlighted="true"],
+.ui-search-suggestion[data-highlighted="true"],
+.ui-search-suggestions > li[aria-selected="true"],
+.ui-search-suggestion[aria-selected="true"] {
+  background: var(--ui-accent-soft);
+}
+.ui-search-suggestion:focus-visible {
+  outline: var(--ui-focus-ring-width, 2px) solid var(--ui-accent);
+  outline-offset: calc(var(--ui-focus-ring-offset, 2px) * -1);
+}
+.ui-search-suggestion-label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ui-search-suggestion-hint {
+  color: var(--ui-muted);
+  font-family: var(--ui-font-mono, monospace);
+  font-size: 11.5px;
+  white-space: nowrap;
+}
+.ui-search-suggestion.ui-search-loading,
+.ui-search-suggestion.ui-search-empty {
+  color: var(--ui-muted);
+  cursor: default;
+}
+.ui-search-suggestion.ui-search-loading:hover,
+.ui-search-suggestion.ui-search-empty:hover { background: transparent; }
+
+/* ---------- coach marks ----------
+   The highlight (.ui-coach-highlight in Vue, .ui-coach-spotlight
+   in React) is placed by JS over the target rect and punches the
+   spotlight via a giant shadow; without a target the backdrop
+   dims the page and the card sits bottom-center. Anchored cards
+   get inline top/left (data-placement="anchored" /
+   data-has-target="true"). */
+.ui-coach-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: calc(var(--ui-z-overlay, 2200) + 10);
+  background: transparent;
+  animation: ui-coach-fade-in var(--ui-normal, 220ms) ease-out;
+}
+.ui-coach-backdrop:not(:has(.ui-coach-highlight, .ui-coach-spotlight)) {
+  background: var(--ui-backdrop, rgba(17, 19, 28, 0.52));
+}
+@keyframes ui-coach-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.ui-coach-highlight,
+.ui-coach-spotlight {
+  position: fixed;
+  border: 2px solid var(--ui-accent);
+  border-radius: var(--ui-radius, 10px);
+  box-shadow: 0 0 0 9999px var(--ui-backdrop, rgba(17, 19, 28, 0.52));
+  pointer-events: none;
+  transition:
+    top 380ms var(--ui-ease-out-soft, cubic-bezier(0.22, 1, 0.36, 1)),
+    left 380ms var(--ui-ease-out-soft, cubic-bezier(0.22, 1, 0.36, 1)),
+    width 380ms var(--ui-ease-out-soft, cubic-bezier(0.22, 1, 0.36, 1)),
+    height 380ms var(--ui-ease-out-soft, cubic-bezier(0.22, 1, 0.36, 1));
+}
+.ui-coach-highlight::after,
+.ui-coach-spotlight::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border: 2px solid color-mix(in srgb, var(--ui-accent) 65%, transparent);
+  border-radius: inherit;
+  animation: ui-coach-pulse 1.8s var(--ui-ease-out-soft, ease-out) infinite;
+}
+@keyframes ui-coach-pulse {
+  0% { opacity: 0.9; transform: scale(1); }
+  70%, 100% { opacity: 0; transform: scale(1.06); }
+}
+.ui-coach-card {
+  position: fixed;
+  z-index: 1;
+  left: 50%;
+  bottom: 24px;
+  width: min(320px, calc(100vw - 32px));
+  padding: 16px 18px 14px;
+  border: 1px solid var(--ui-border);
+  border-radius: 16px;
+  background: var(--ui-raised, var(--ui-surface));
+  color: var(--ui-text);
+  box-shadow: var(--ui-shadow-optical-lg, 0 22px 52px rgba(15, 23, 42, 0.22));
+  outline: none;
+  transform: translateX(-50%);
+  animation: ui-coach-card-in-center 320ms var(--ui-ease-spring, ease-out);
+  transition:
+    top 380ms var(--ui-ease-out-soft, cubic-bezier(0.22, 1, 0.36, 1)),
+    left 380ms var(--ui-ease-out-soft, cubic-bezier(0.22, 1, 0.36, 1)),
+    bottom 380ms var(--ui-ease-out-soft, cubic-bezier(0.22, 1, 0.36, 1));
+}
+.ui-coach-card[data-placement="anchored"],
+.ui-coach-card[data-has-target="true"] {
+  bottom: auto;
+  transform: none;
+  animation-name: ui-coach-card-in;
+}
+@keyframes ui-coach-card-in {
+  from { opacity: 0; transform: translateY(8px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes ui-coach-card-in-center {
+  from { opacity: 0; transform: translateX(-50%) translateY(8px) scale(0.97); }
+  to { opacity: 1; transform: translateX(-50%) translateY(0) scale(1); }
+}
+.ui-coach-progress {
+  color: var(--ui-muted);
+  font-size: 11.5px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+}
+.ui-coach-title {
+  margin: 2px 0 6px;
+  font-size: 15px;
+  font-weight: 650;
+  line-height: 1.4;
+}
+.ui-coach-body {
+  margin: 0 0 14px;
+  color: var(--ui-muted);
+  font-size: 13.5px;
+  line-height: 1.6;
+}
+.ui-coach-dots {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+.ui-coach-dots > button,
+.ui-coach-dot {
+  width: 7px;
+  height: 7px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--ui-muted) 38%, transparent);
+  cursor: pointer;
+  transition:
+    width var(--ui-normal, 220ms) var(--ui-ease-out-soft, ease-out),
+    background-color var(--ui-fast, 120ms) ease-out;
+}
+.ui-coach-dots > button[aria-current="true"],
+.ui-coach-dot[aria-current="true"],
+.ui-coach-dots > button[aria-current="step"],
+.ui-coach-dot[aria-current="step"],
+.ui-coach-dots > button[data-active="true"],
+.ui-coach-dot[data-active="true"] {
+  width: 20px;
+  background: var(--ui-accent);
+}
+.ui-coach-dots > button:focus-visible,
+.ui-coach-dot:focus-visible {
+  outline: var(--ui-focus-ring-width, 2px) solid var(--ui-accent);
+  outline-offset: var(--ui-focus-ring-offset, 2px);
+}
+.ui-coach-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.ui-coach-skip,
+.ui-coach-prev,
+.ui-coach-next {
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 580;
+  cursor: pointer;
+  transition:
+    background-color var(--ui-fast, 120ms) ease-out,
+    color var(--ui-fast, 120ms) ease-out,
+    transform var(--ui-fast, 120ms) var(--ui-ease-spring, ease-out);
+}
+.ui-coach-skip {
+  margin-right: auto;
+  border: 0;
+  background: transparent;
+  color: var(--ui-muted);
+}
+.ui-coach-skip:hover { color: var(--ui-text); }
+.ui-coach-prev {
+  border: 1px solid var(--ui-border);
+  background: var(--ui-surface);
+  color: var(--ui-text);
+}
+.ui-coach-prev:hover:not(:disabled) { background: var(--ui-soft); }
+.ui-coach-prev:disabled { opacity: 0.45; cursor: not-allowed; }
+.ui-coach-next {
+  border: 1px solid var(--ui-accent);
+  background: var(--ui-accent);
+  color: var(--ui-on-accent, #ffffff);
+}
+.ui-coach-next:hover { filter: brightness(1.08); }
+.ui-coach-skip:active,
+.ui-coach-prev:active:not(:disabled),
+.ui-coach-next:active { transform: scale(0.96); }
+.ui-coach-skip:focus-visible,
+.ui-coach-prev:focus-visible,
+.ui-coach-next:focus-visible {
+  outline: var(--ui-focus-ring-width, 2px) solid var(--ui-accent);
+  outline-offset: var(--ui-focus-ring-offset, 2px);
+}
+
+/* ---------- table column drag / resize ----------
+   useTableColumns marks headers draggable with data-column-key
+   and renders the grip as .ui-table-resize-handle (alias of the
+   task-level .ui-col-resize-handle). .ui-col-dragging /
+   data-drop are available for richer drag feedback. */
+.ui-table th[draggable="true"] { cursor: grab; }
+.ui-table th[draggable="true"]:active { cursor: grabbing; }
+.ui-table th.ui-col-dragging,
+.ui-col-dragging {
+  opacity: 0.45;
+  background: var(--ui-accent-soft);
+  cursor: grabbing;
+}
+.ui-table th[data-drop="before"] { box-shadow: inset 2px 0 0 var(--ui-accent); }
+.ui-table th[data-drop="after"] { box-shadow: inset -2px 0 0 var(--ui-accent); }
+.ui-table th:not([data-pinned]):has(> .ui-col-resize-handle),
+.ui-table th:not([data-pinned]):has(> .ui-table-resize-handle) {
+  position: relative;
+}
+.ui-col-resize-handle,
+.ui-table-resize-handle {
+  position: absolute;
+  top: 0;
+  right: -5px;
+  bottom: 0;
+  z-index: 3;
+  width: 10px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: col-resize;
+  touch-action: none;
+  user-select: none;
+}
+.ui-col-resize-handle::after,
+.ui-table-resize-handle::after {
+  content: "";
+  position: absolute;
+  top: 20%;
+  bottom: 20%;
+  left: 50%;
+  width: 2px;
+  border-radius: 2px;
+  background: transparent;
+  transform: translateX(-50%);
+  transition: background-color var(--ui-fast, 120ms) ease-out, top var(--ui-fast, 120ms) ease-out, bottom var(--ui-fast, 120ms) ease-out;
+}
+.ui-col-resize-handle:hover::after,
+.ui-table-resize-handle:hover::after,
+.ui-col-resize-handle:focus-visible::after,
+.ui-table-resize-handle:focus-visible::after {
+  top: 8%;
+  bottom: 8%;
+  background: color-mix(in srgb, var(--ui-accent) 55%, transparent);
+}
+.ui-col-resize-handle[data-resizing="true"]::after,
+.ui-table-resize-handle[data-resizing="true"]::after {
+  top: 0;
+  bottom: 0;
+  background: var(--ui-accent);
+}
+.ui-col-resize-handle:focus-visible,
+.ui-table-resize-handle:focus-visible { outline: none; }
+.ui-table[data-resizing="true"] {
+  cursor: col-resize;
+  user-select: none;
+}
+
+/* ---------- degrade: reduced motion / data-ui-motion="none" ----------
+   View-transition pseudos cannot see data-ui-motion (they live
+   on the root), so JS must skip startViewTransition when motion
+   is off; the media query still neutralises them for
+   prefers-reduced-motion. */
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation-duration: 0.01ms !important;
+  }
+  .ui-pull-indicator,
+  .ui-pull-indicator-icon,
+  .ui-swipe-action-content,
+  .ui-bottom-sheet-backdrop,
+  .ui-bottom-sheet,
+  .ui-search-field,
+  .ui-coach-highlight,
+  .ui-coach-spotlight,
+  .ui-coach-card,
+  .ui-coach-dots > button,
+  .ui-coach-dot,
+  .ui-col-resize-handle::after,
+  .ui-table-resize-handle::after {
+    transition: none !important;
+  }
+  .ui-pull-to-refresh[data-state="refreshing"] .ui-pull-indicator-icon,
+  .ui-bottom-sheet-backdrop,
+  .ui-bottom-sheet,
+  .ui-delta-float,
+  .ui-search-spinner,
+  .ui-search-suggestions,
+  .ui-coach-backdrop,
+  .ui-coach-highlight::after,
+  .ui-coach-spotlight::after,
+  .ui-coach-card {
+    animation: none !important;
+  }
+  .ui-delta-float { opacity: 1; }
+}
+:where(.ui-theme[data-ui-motion="none"]) .ui-pull-indicator,
+:where(.ui-theme[data-ui-motion="none"]) .ui-pull-indicator-icon,
+:where(.ui-theme[data-ui-motion="none"]) .ui-swipe-action-content,
+:where(.ui-theme[data-ui-motion="none"]) .ui-bottom-sheet-backdrop,
+:where(.ui-theme[data-ui-motion="none"]) .ui-bottom-sheet,
+:where(.ui-theme[data-ui-motion="none"]) .ui-search-field,
+:where(.ui-theme[data-ui-motion="none"]) .ui-coach-highlight,
+:where(.ui-theme[data-ui-motion="none"]) .ui-coach-spotlight,
+:where(.ui-theme[data-ui-motion="none"]) .ui-coach-card,
+:where(.ui-theme[data-ui-motion="none"]) .ui-coach-dots > button,
+:where(.ui-theme[data-ui-motion="none"]) .ui-coach-dot,
+:where(.ui-theme[data-ui-motion="none"]) .ui-col-resize-handle::after,
+:where(.ui-theme[data-ui-motion="none"]) .ui-table-resize-handle::after {
+  transition: none !important;
+}
+:where(.ui-theme[data-ui-motion="none"]) .ui-pull-to-refresh[data-state="refreshing"] .ui-pull-indicator-icon,
+:where(.ui-theme[data-ui-motion="none"]) .ui-bottom-sheet-backdrop,
+:where(.ui-theme[data-ui-motion="none"]) .ui-bottom-sheet,
+:where(.ui-theme[data-ui-motion="none"]) .ui-delta-float,
+:where(.ui-theme[data-ui-motion="none"]) .ui-search-spinner,
+:where(.ui-theme[data-ui-motion="none"]) .ui-search-suggestions,
+:where(.ui-theme[data-ui-motion="none"]) .ui-coach-backdrop,
+:where(.ui-theme[data-ui-motion="none"]) .ui-coach-highlight::after,
+:where(.ui-theme[data-ui-motion="none"]) .ui-coach-spotlight::after,
+:where(.ui-theme[data-ui-motion="none"]) .ui-coach-card {
+  animation: none !important;
+}
+:where(.ui-theme[data-ui-motion="none"]) .ui-delta-float { opacity: 1; }

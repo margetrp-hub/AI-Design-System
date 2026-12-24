@@ -1038,9 +1038,10 @@ export function runDoctor() {
     return out.sort();
   };
 
+  // Budgets raised in v1.33.0 for the P1/P2 gap closure (+14 components, UiIcon 20→60).
   const budgetSpecs = [
     { id: "tokens/tokens.css", files: [path.join(root, "packages/tokens/tokens.css")], maxRawBytes: 36 * 1024, maxGzipBytes: 10 * 1024 },
-    { id: "styles/core.css", files: [path.join(root, "packages/styles/core.css")], maxRawBytes: 256 * 1024, maxGzipBytes: 44 * 1024 },
+    { id: "styles/core.css", files: [path.join(root, "packages/styles/core.css")], maxRawBytes: 288 * 1024, maxGzipBytes: 48 * 1024 },
     { id: "styles/languages.css", files: [path.join(root, "packages/styles/languages.css")], maxRawBytes: 64 * 1024, maxGzipBytes: 14 * 1024 },
     { id: "styles/effects.css", files: [path.join(root, "packages/styles/effects.css")], maxRawBytes: 64 * 1024, maxGzipBytes: 14 * 1024 },
     { id: "styles/ai.css", files: [path.join(root, "packages/styles/ai.css")], maxRawBytes: 62 * 1024, maxGzipBytes: 12 * 1024 },
@@ -1048,8 +1049,8 @@ export function runDoctor() {
     { id: "styles/desktop-shell.css", files: [path.join(root, "packages/styles/desktop-shell.css")], maxRawBytes: 28 * 1024, maxGzipBytes: 6 * 1024 },
     { id: "effects/index.js", files: [path.join(root, "packages/effects/index.js")], maxRawBytes: 80 * 1024, maxGzipBytes: 22 * 1024 },
     { id: "stream/index.js", files: [path.join(root, "packages/stream/index.js")], maxRawBytes: 16 * 1024, maxGzipBytes: 6 * 1024 },
-    { id: "ui/dist/*.js", files: collectJsFiles(path.join(root, "packages/ui/dist")), maxRawBytes: 620 * 1024, maxGzipBytes: 152 * 1024 },
-    { id: "react/dist/**/*.js", files: collectJsFiles(path.join(root, "packages/react/dist")), maxRawBytes: 620 * 1024, maxGzipBytes: 142 * 1024 },
+    { id: "ui/dist/*.js", files: collectJsFiles(path.join(root, "packages/ui/dist")), maxRawBytes: 672 * 1024, maxGzipBytes: 164 * 1024 },
+    { id: "react/dist/**/*.js", files: collectJsFiles(path.join(root, "packages/react/dist")), maxRawBytes: 672 * 1024, maxGzipBytes: 148 * 1024 },
   ];
 
   const missingArtifacts = budgetSpecs

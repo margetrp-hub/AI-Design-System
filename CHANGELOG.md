@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.33.0] - 2026-12-24
+
+### Added
+
+- **Roadmap P1+P2 gaps closed** (`docs/shell-and-gaps.md`): 7 symmetric Vue/React components — `UiSharedElement` (+ `startSharedTransition`), `UiPullToRefresh`, `UiSwipeAction`, `UiBottomSheet`, `UiDeltaBadge`, `UiSearchField`, `UiCoachMark` — verified exports **575 (`296 Vue + 279 React`)**.
+- **Self-hosted font subset package**: `@ai-design-system/styles/fonts.css` (also via ui/react `./fonts.css`) — Manrope variable latin, Noto Sans SC unicode-range subsets, IBM Plex Mono latin 400/500/600, `font-display: swap`, zero external requests, OFL licenses included.
+- **Utilities**: `haptic`/`useHaptics` graded vibration tokens, `useTableColumns` column drag-reorder + resize + localStorage memory (keyboard paths included).
+- **UiIcon expanded 20 → 60** semantic part-animated icons on both frameworks.
+- **a11y CI job**: Playwright a11y audit (shell/menus/keyboard paths) runs on every PR.
+
 ## [1.32.0] - 2026-12-24
 
 ### Added & Changed

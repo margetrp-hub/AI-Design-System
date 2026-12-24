@@ -1,6 +1,6 @@
 {
   "name": "@ai-design-system/styles",
-  "version": "1.32.0",
+  "version": "1.33.0",
   "private": true,
   "type": "module",
   "description": "Shared web component CSS for the owned Vue and React adapters",
@@ -16,17 +16,20 @@
     "./kinetic.css": "./kinetic.css",
     "./desktop-shell.css": "./desktop-shell.css",
     "./studio.css": "./studio.css",
-    "./components.css": "./components.css"
+    "./components.css": "./components.css",
+    "./fonts.css": "./fonts.css"
   },
   "files": [
     "*.css",
+    "fonts.css",
+    "fonts",
     "languages",
     "README.md",
     "THIRD_PARTY_NOTICES.md",
     "LICENSE"
   ],
   "dependencies": {
-    "@ai-design-system/tokens": "1.32.0"
+    "@ai-design-system/tokens": "1.33.0"
   },
   "sideEffects": [
     "*.css"

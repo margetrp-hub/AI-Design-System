@@ -386,4 +386,26 @@ export { default as UiReveal } from "./motion/UiReveal.vue";
 export { default as UiScrollProgress } from "./motion/UiScrollProgress.vue";
 export { default as UiIcon } from "./motion/UiIcon.vue";
 export type { UiIconName } from "./motion/UiIcon.vue";
+export {
+  default as UiSharedElement,
+  startSharedTransition,
+} from "./motion/UiSharedElement.vue";
+export { default as UiPullToRefresh } from "./motion/UiPullToRefresh.vue";
+export { default as UiSwipeAction } from "./motion/UiSwipeAction.vue";
+export { default as UiBottomSheet } from "./motion/UiBottomSheet.vue";
+export { default as UiDeltaBadge } from "./motion/UiDeltaBadge.vue";
+export type { DeltaDirection, DeltaTone } from "./motion/UiDeltaBadge.vue";
+export { default as UiSearchField } from "./motion/UiSearchField.vue";
+export { default as UiCoachMark } from "./motion/UiCoachMark.vue";
+export type { CoachMarkStep } from "./motion/UiCoachMark.vue";
+export { haptic, useHaptics } from "./core/haptics";
+export type { HapticLevel } from "./core/haptics";
+export { useTableColumns } from "./core/table-columns";
+export type {
+  TableColumnState,
+  UseTableColumnsOptions,
+  UseTableColumnsReturn,
+  TableHeaderProps,
+  TableResizeHandleProps,
+} from "./core/table-columns";
 export type { SidebarIconMotion } from "./shell/UiSidebarNav.vue";

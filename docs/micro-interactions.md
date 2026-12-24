@@ -52,3 +52,15 @@
 ## 液态玻璃标准（Liquid Glass）
 
 `UiTheme material="liquid"` 或任意元素加 `.ui-liquid-glass`。Tokens：`--ui-lg-blur/saturate/brightness/contrast/tint/fill/edge-light/edge-mid/edge-shade/inner-glow/shadow/radius/filter`，浅深双模式，`data-ui-glass="clear"` 为薄透版。质感构成：边缘镜面高光（左上亮→右下暗的渐变描边）、内高光四边、折射透色（blur+saturate 1.9+brightness）、连续圆角（squircle）、三层柔影。`prefers-reduced-transparency` 与 forced-colors 自动降级实色。样式事实源 `packages/styles/src/liquid-glass.css`。
+
+## v1.33.0 路线图补齐
+
+- 共享元素：`UiSharedElement name="card-1"` + `startSharedTransition(() => navigate())`，不支持 View Transition / reduced-motion 时直接切换。
+- 移动手势：`UiPullToRefresh`（下拉刷新）、`UiSwipeAction`（滑动删除，键盘 button 兜底）、`UiBottomSheet`（拖拽 snap 半屏↔全屏）。
+- 数字方向感：`UiDeltaBadge :value :previous` 涨跌箭头 + 变化上飘，`invert` 用于「越低越好」。
+- 搜索统一件：`UiSearchField` 聚焦展开、清除钮、建议下拉、⌘K 徽标与真快捷键。
+- 首次引导：`UiCoachMark :steps` 高亮定位 + dots + 跳过。
+- 触觉：`haptic('light'|'medium'|'heavy'|'success'|'error')` / `useHaptics()`，tokens `--ui-haptic-*`。
+- 表格列：`useTableColumns(cols, { storageKey })` 拖拽排序 + 列宽拖拽/键盘 + localStorage 记忆。
+- 字体：`import "@ai-design-system/styles/fonts.css"` 自托管子集，`font-family: Manrope, "Noto Sans SC", sans-serif` / 等宽 `"IBM Plex Mono"`，零 Google Fonts。
+- 图标：`UiIcon` 60 件，部件命名规范 `ui-icon-part-{flip,draw,page,sparkle,gauge,bar,eye,bell,flap,layer-top,layer-bottom,light,lift,turn}`（-2/-3 为时序错峰），新图标复用部件类即得语义动画。
