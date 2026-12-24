@@ -112,10 +112,21 @@ export function UiPageHeader({
   );
 }
 
+export type SidebarNavIconMotion =
+  | "swing"
+  | "rise"
+  | "twinkle"
+  | "draw"
+  | "bounce"
+  | "wiggle"
+  | "spin";
+
 export interface SidebarNavItem {
   id: string;
   label: string;
   badge?: string | number;
+  icon?: ReactNode | string;
+  iconMotion?: SidebarNavIconMotion;
 }
 
 export interface UiSidebarNavProps {
@@ -124,7 +135,69 @@ export interface UiSidebarNavProps {
   defaultActiveId?: string;
   onActiveChange?: (id: string) => void;
   label?: string;
+  collapsed?: boolean;
   className?: string;
+}
+
+function SidebarNavButton({
+  item,
+  active,
+  collapsed,
+  onChoose,
+}: {
+  item: SidebarNavItem;
+  active: boolean;
+  collapsed: boolean;
+  onChoose: (id: string) => void;
+}) {
+  const [badgePopping, setBadgePopping] = useState(false);
+  const prevBadgeRef = useRef(item.badge);
+
+  useEffect(() => {
+    const prev = prevBadgeRef.current;
+    prevBadgeRef.current = item.badge;
+    if (prev === undefined || prev === item.badge) return;
+    setBadgePopping(true);
+    const timer = window.setTimeout(() => setBadgePopping(false), 500);
+    return () => window.clearTimeout(timer);
+  }, [item.badge]);
+
+  return (
+    <button
+      type="button"
+      className="ui-sidebar-link"
+      aria-current={active ? "page" : undefined}
+      aria-label={collapsed ? item.label : undefined}
+      title={collapsed ? item.label : undefined}
+      onClick={() => onChoose(item.id)}
+    >
+      {item.icon !== undefined ? (
+        <span
+          className="ui-sidebar-icon"
+          data-motion={item.iconMotion}
+          aria-hidden="true"
+        >
+          {item.icon}
+        </span>
+      ) : null}
+      <span className="ui-sidebar-label">{item.label}</span>
+      {item.badge !== undefined ? (
+        <span
+          className="ui-badge ui-sidebar-badge"
+          data-tone="neutral"
+          data-pop={badgePopping ? "true" : undefined}
+          onAnimationEnd={() => setBadgePopping(false)}
+        >
+          {item.badge}
+        </span>
+      ) : null}
+      {collapsed ? (
+        <span className="ui-sidebar-tooltip" aria-hidden="true">
+          {item.label}
+        </span>
+      ) : null}
+    </button>
+  );
 }
 
 export function UiSidebarNav({
@@ -133,6 +206,7 @@ export function UiSidebarNav({
   defaultActiveId = "",
   onActiveChange,
   label = "侧边导航",
+  collapsed = false,
   className,
 }: UiSidebarNavProps) {
   const [internal, setInternal] = useState(defaultActiveId);
@@ -144,22 +218,19 @@ export function UiSidebarNav({
   };
 
   return (
-    <nav className={classes("ui-sidebar-nav", className)} aria-label={label}>
+    <nav
+      className={classes("ui-sidebar-nav", className)}
+      data-collapsed={collapsed ? "true" : undefined}
+      aria-label={label}
+    >
       {items.map((item) => (
-        <button
+        <SidebarNavButton
           key={item.id}
-          type="button"
-          className="ui-sidebar-link"
-          aria-current={current === item.id ? "page" : undefined}
-          onClick={() => choose(item.id)}
-        >
-          <span>{item.label}</span>
-          {item.badge !== undefined ? (
-            <span className="ui-badge" data-tone="neutral">
-              {item.badge}
-            </span>
-          ) : null}
-        </button>
+          item={item}
+          active={current === item.id}
+          collapsed={collapsed}
+          onChoose={choose}
+        />
       ))}
     </nav>
   );

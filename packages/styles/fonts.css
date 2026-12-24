@@ -1,0 +1,29 @@
+/* Self-hosted font subsets — zero external requests, no Google Fonts.
+   Usage: import "@ai-design-system/styles/fonts.css";
+   Then:  font-family: Manrope, "Noto Sans SC", sans-serif;
+          font-family: "IBM Plex Mono", monospace;
+   Subsets ship as @fontsource dependencies of this package and are bundled
+   locally by the consumer's bundler (unicode-range subsets download on
+   demand). font-display: swap throughout. OFL licenses: see
+   THIRD_PARTY_NOTICES.md. */
+@import "@fontsource-variable/manrope";
+@import "@fontsource-variable/noto-sans-sc";
+@import "@fontsource/ibm-plex-mono/400.css";
+@import "@fontsource/ibm-plex-mono/500.css";
+@import "@fontsource/ibm-plex-mono/600.css";
+
+/* Stable family aliases (Fontsource variable families carry a suffix). */
+@font-face {
+  font-family: Manrope;
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200 800;
+  src: local("Manrope Variable");
+}
+@font-face {
+  font-family: "Noto Sans SC";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: local("Noto Sans SC Variable");
+}

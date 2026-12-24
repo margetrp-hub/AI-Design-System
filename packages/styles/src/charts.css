@@ -1,0 +1,480 @@
+/* ============================================================
+   Charts layer — shared visual language for the eight
+   analytical charts (Sankey / heatmap calendar / beeswarm /
+   slope / bullet / treemap / stream / rose).
+   One palette, one type scale, one glass tooltip, one enter
+   choreography. Components own geometry; this layer owns
+   colour, type, emphasis and motion. Token-only: no literal
+   hex/rgb — white highlights ride --ui-lg-specular.
+   ============================================================ */
+
+.ui-chart {
+  --ui-chart-delay: 0ms;
+  --ui-chart-enter-duration: calc(var(--ui-enter, 240ms) * 2.2);
+  --ui-chart-grid: color-mix(in srgb, var(--ui-border) 55%, transparent);
+  --ui-chart-axis-line: color-mix(in srgb, var(--ui-border-strong, var(--ui-border)) 70%, transparent);
+  position: relative;
+  font-family: inherit;
+  font-variant-numeric: tabular-nums;
+  color: var(--ui-text);
+}
+.ui-chart svg { display: block; max-width: 100%; }
+.ui-chart text { font-family: inherit; }
+
+/* ---------- categorical series palette (fixed order) ----------
+   0 blue · 1 violet · 2 teal · 3 amber · 4 rose · 5 lime.
+   Same index = same colour across every chart and legend. */
+.ui-chart-series-0 { --ui-chart-color: var(--ui-category-blue-solid); }
+.ui-chart-series-1 { --ui-chart-color: var(--ui-category-violet-solid); }
+.ui-chart-series-2 { --ui-chart-color: var(--ui-category-teal-solid); }
+.ui-chart-series-3 { --ui-chart-color: var(--ui-category-amber-solid); }
+.ui-chart-series-4 { --ui-chart-color: var(--ui-category-rose-solid); }
+.ui-chart-series-5 { --ui-chart-color: var(--ui-category-lime-solid); }
+
+.ui-chart-series-0, .ui-chart-series-1, .ui-chart-series-2,
+.ui-chart-series-3, .ui-chart-series-4, .ui-chart-series-5 {
+  color: var(--ui-chart-color);
+  fill: var(--ui-chart-color);
+  stroke: var(--ui-chart-color);
+}
+
+/* ---------- semantic tones ---------- */
+.ui-chart-positive { --ui-chart-color: var(--ui-success); }
+.ui-chart-negative { --ui-chart-color: var(--ui-danger); }
+.ui-chart-warning  { --ui-chart-color: var(--ui-warning); }
+.ui-chart-positive, .ui-chart-negative, .ui-chart-warning {
+  color: var(--ui-chart-color);
+  fill: var(--ui-chart-color);
+  stroke: var(--ui-chart-color);
+}
+
+/* ---------- heat scale ----------
+   Positive ladder mixes --ui-success over the surface so it
+   tracks light/dark themes; negatives mirror with --ui-danger.
+   heat-0 is the near-empty cell, heat-4 the saturated peak. */
+.ui-chart-heat-0 { --ui-chart-color: color-mix(in srgb, var(--ui-success) 7%, var(--ui-surface)); }
+.ui-chart-heat-1 { --ui-chart-color: color-mix(in srgb, var(--ui-success) 24%, var(--ui-surface)); }
+.ui-chart-heat-2 { --ui-chart-color: color-mix(in srgb, var(--ui-success) 45%, var(--ui-surface)); }
+.ui-chart-heat-3 { --ui-chart-color: color-mix(in srgb, var(--ui-success) 68%, var(--ui-surface)); }
+.ui-chart-heat-4 { --ui-chart-color: color-mix(in srgb, var(--ui-success) 92%, var(--ui-surface)); }
+.ui-chart-heat-neg-1 { --ui-chart-color: color-mix(in srgb, var(--ui-danger) 38%, var(--ui-surface)); }
+.ui-chart-heat-neg-2 { --ui-chart-color: color-mix(in srgb, var(--ui-danger) 78%, var(--ui-surface)); }
+.ui-chart-heat-0, .ui-chart-heat-1, .ui-chart-heat-2, .ui-chart-heat-3,
+.ui-chart-heat-4, .ui-chart-heat-neg-1, .ui-chart-heat-neg-2 {
+  fill: var(--ui-chart-color);
+  background-color: var(--ui-chart-color);
+}
+
+/* ---------- text roles ---------- */
+.ui-chart-label {
+  fill: var(--ui-text);
+  color: var(--ui-text);
+  font-size: var(--ui-font-caption, 12px);
+  font-weight: 500;
+}
+.ui-chart-value {
+  fill: var(--ui-text);
+  color: var(--ui-text);
+  font-size: var(--ui-font-base, 14px);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.ui-chart-axis {
+  fill: var(--ui-muted);
+  color: var(--ui-muted);
+  font-size: calc(var(--ui-font-caption, 12px) * 0.92);
+  font-variant-numeric: tabular-nums;
+}
+.ui-chart-grid {
+  stroke: var(--ui-chart-grid);
+  stroke-width: 1;
+  fill: none;
+}
+.ui-chart-baseline {
+  stroke: var(--ui-chart-axis-line);
+  stroke-width: 1;
+  fill: none;
+}
+
+/* ---------- marks: hover emphasis ----------
+   Hovering the chart dims siblings; the hovered mark returns
+   to full opacity, brightens and gains a specular-rimmed
+   stroke. Components tag interactive shapes .ui-chart-mark. */
+.ui-chart-mark {
+  transition:
+    opacity var(--ui-fast, 120ms) var(--ui-ease-out, ease),
+    filter var(--ui-fast, 120ms) var(--ui-ease-out, ease),
+    stroke-width var(--ui-fast, 120ms) var(--ui-ease-out, ease);
+}
+@media (hover: hover) {
+  .ui-chart:hover .ui-chart-mark { opacity: 0.5; }
+  .ui-chart .ui-chart-mark:hover {
+    opacity: 1;
+    filter: brightness(1.08)
+      drop-shadow(0 2px 6px color-mix(in srgb, var(--ui-chart-color, var(--ui-accent)) 45%, transparent));
+    stroke: color-mix(in srgb, var(--ui-lg-specular) 55%, var(--ui-chart-color, var(--ui-accent)));
+    stroke-width: 2;
+  }
+}
+.ui-chart-mark[data-dimmed="true"] { opacity: 0.28; }
+.ui-chart-mark[data-active="true"] { opacity: 1; }
+
+/* ---------- keyboard focus ---------- */
+.ui-chart:focus-visible,
+.ui-chart :focus-visible {
+  outline: var(--ui-focus-ring-width, 2px) solid var(--ui-accent);
+  outline-offset: var(--ui-focus-ring-offset, 2px);
+}
+.ui-chart .ui-chart-mark:focus-visible {
+  opacity: 1;
+  stroke: var(--ui-accent);
+  stroke-width: 2.5;
+  filter: drop-shadow(0 0 4px color-mix(in srgb, var(--ui-accent) 60%, transparent));
+}
+
+/* ---------- glass tooltip ----------
+   Absolutely positioned inside .ui-chart; the component sets
+   left/top (or transform) and toggles data-visible. Never
+   intercepts the pointer, so hover tracking stays stable. */
+.ui-chart-tooltip {
+  position: absolute;
+  z-index: 10;
+  pointer-events: none;
+  max-width: min(280px, 90%);
+  padding: 8px 11px;
+  border: 1px solid color-mix(in srgb, var(--ui-lg-edge-light) 55%, transparent);
+  border-radius: calc(var(--ui-lg-radius, 22px) * 0.55);
+  background:
+    linear-gradient(160deg,
+      color-mix(in srgb, var(--ui-lg-specular) 16%, transparent),
+      transparent 45%),
+    var(--ui-lg-fill, color-mix(in srgb, var(--ui-surface) 72%, transparent));
+  backdrop-filter: var(--ui-lg-filter, blur(var(--ui-lg-blur, 22px)));
+  -webkit-backdrop-filter: var(--ui-lg-filter, blur(var(--ui-lg-blur, 22px)));
+  box-shadow: var(--ui-lg-inner-glow), var(--ui-lg-shadow, var(--ui-shadow));
+  color: var(--ui-text);
+  font-size: var(--ui-font-caption, 12px);
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+  opacity: 0;
+  transform: translateY(4px) scale(0.98);
+  transition:
+    opacity var(--ui-fast, 120ms) var(--ui-ease-out, ease),
+    transform var(--ui-fast, 120ms) var(--ui-ease-out, ease);
+}
+.ui-chart-tooltip[data-visible="true"],
+.ui-chart-tooltip.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+.ui-chart-tooltip-title { font-weight: 600; color: var(--ui-text); }
+.ui-chart-tooltip-value { font-weight: 600; font-variant-numeric: tabular-nums; }
+.ui-chart-tooltip-muted { color: var(--ui-muted); }
+@supports not (backdrop-filter: blur(1px)) {
+  .ui-chart-tooltip { background: var(--ui-surface); }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .ui-chart-tooltip {
+    background: var(--ui-surface);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
+
+/* ---------- legend ---------- */
+.ui-chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  align-items: center;
+  font-size: var(--ui-font-caption, 12px);
+  color: var(--ui-muted);
+}
+.ui-chart-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 2px 0;
+  transition: opacity var(--ui-fast, 120ms) var(--ui-ease-out, ease),
+    color var(--ui-fast, 120ms) var(--ui-ease-out, ease);
+}
+button.ui-chart-legend-item { cursor: pointer; }
+.ui-chart-legend-item:hover { color: var(--ui-text); }
+.ui-chart-legend-item[data-dimmed="true"] { opacity: 0.4; }
+.ui-chart-legend-swatch {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  background-color: var(--ui-chart-color, var(--ui-accent));
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--ui-lg-specular) 45%, transparent);
+}
+
+/* ---------- empty state ---------- */
+.ui-chart-empty {
+  display: grid;
+  place-items: center;
+  gap: 6px;
+  min-height: 160px;
+  padding: 24px;
+  text-align: center;
+  color: var(--ui-muted);
+  font-size: var(--ui-font-caption, 12px);
+  background: color-mix(in srgb, var(--ui-soft, var(--ui-surface)) 55%, transparent);
+  border: 1px dashed color-mix(in srgb, var(--ui-border-strong, var(--ui-border)) 75%, transparent);
+  border-radius: var(--ui-radius, 6px);
+}
+
+/* ---------- enter choreography ----------
+   Default: fade + rise. Bars/columns add .ui-chart-enter-grow-y
+   (scaleY from the baseline), horizontal bars -grow-x, dots
+   and petals -pop. Stagger per mark via inline
+   style="--ui-chart-delay: calc(var(--i) * 40ms)" or a literal.
+   transform-box: fill-box makes SVG shapes scale around
+   their own box, not the viewBox origin. */
+@keyframes ui-chart-enter {
+  from { opacity: 0; transform: translateY(6px) scale(0.985); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes ui-chart-grow-y {
+  from { opacity: 0; transform: scaleY(0); }
+  to   { opacity: 1; transform: scaleY(1); }
+}
+@keyframes ui-chart-grow-x {
+  from { opacity: 0; transform: scaleX(0); }
+  to   { opacity: 1; transform: scaleX(1); }
+}
+@keyframes ui-chart-pop {
+  from { opacity: 0; transform: scale(0.4); }
+  to   { opacity: 1; transform: scale(1); }
+}
+.ui-chart-enter {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  animation: ui-chart-enter var(--ui-chart-enter-duration, 528ms)
+    var(--ui-ease-out, ease) var(--ui-chart-delay, 0ms) both;
+}
+.ui-chart-enter-grow-y {
+  transform-origin: 50% 100%;
+  animation-name: ui-chart-grow-y;
+}
+.ui-chart-enter-grow-x {
+  transform-origin: 0% 50%;
+  animation-name: ui-chart-grow-x;
+}
+.ui-chart-enter-pop { animation-name: ui-chart-pop; }
+
+/* ---------- linked micro-interactions ----------
+   State classes the parent toggles from a shared highlightKey:
+   hovering one chart dims/highlights marks in every chart
+   bound to the same key. Pure presentation — components map
+   datum key -> class. */
+.ui-chart-dimmed {
+  opacity: 0.25;
+  filter: saturate(0.6);
+  transition:
+    opacity var(--ui-normal, 200ms) var(--ui-ease-out, ease),
+    filter var(--ui-normal, 200ms) var(--ui-ease-out, ease);
+}
+.ui-chart-highlighted {
+  opacity: 1;
+  filter: brightness(1.1) saturate(1.08)
+    drop-shadow(0 2px 7px color-mix(in srgb, var(--ui-chart-color, var(--ui-accent)) 50%, transparent));
+  stroke: color-mix(in srgb, var(--ui-lg-specular) 55%, var(--ui-chart-color, var(--ui-accent)));
+  stroke-width: 2;
+  transition:
+    opacity var(--ui-fast, 120ms) var(--ui-ease-out, ease),
+    filter var(--ui-fast, 120ms) var(--ui-ease-out, ease),
+    stroke-width var(--ui-fast, 120ms) var(--ui-ease-out, ease);
+}
+/* locked = pinned selection for drill-down. SVG marks get an
+   accent ring; render a .ui-chart-locked-marker dot/pin beside
+   the mark (SVG has no ::after). HTML marks get the dot free. */
+.ui-chart-locked {
+  opacity: 1;
+  stroke: var(--ui-accent);
+  stroke-width: 2.5;
+  filter: drop-shadow(0 0 5px color-mix(in srgb, var(--ui-accent) 55%, transparent));
+}
+.ui-chart-locked-marker {
+  fill: var(--ui-accent);
+  stroke: var(--ui-lg-specular);
+  stroke-width: 1.5;
+  pointer-events: none;
+}
+:where(div, span, button).ui-chart-locked { position: relative; }
+:where(div, span, button).ui-chart-locked::after {
+  content: "";
+  position: absolute;
+  top: -3px;
+  right: -3px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--ui-accent);
+  box-shadow: 0 0 0 1.5px var(--ui-lg-specular);
+  pointer-events: none;
+}
+
+/* dashed crosshair for time/axis tracking; component positions
+   the lines, this layer owns dash, tone and fade */
+.ui-chart-crosshair {
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--ui-fast, 120ms) var(--ui-ease-out, ease);
+}
+.ui-chart-crosshair[data-visible="true"],
+.ui-chart-crosshair.is-visible { opacity: 1; }
+.ui-chart-crosshair line,
+.ui-chart-crosshair path {
+  stroke: color-mix(in srgb, var(--ui-muted) 75%, transparent);
+  stroke-width: 1;
+  stroke-dasharray: 4 4;
+  fill: none;
+}
+.ui-chart-crosshair-dot {
+  fill: var(--ui-surface);
+  stroke: var(--ui-accent);
+  stroke-width: 2;
+  pointer-events: none;
+}
+
+/* tooltip follow mode: component writes --ui-chart-tooltip-x/y
+   on pointermove; @property registration makes the transform
+   interpolate (glide) instead of jumping. Without @property
+   support it still positions correctly, just without glide. */
+@property --ui-chart-tooltip-x {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+@property --ui-chart-tooltip-y {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+.ui-chart-tooltip-follow {
+  left: 0;
+  top: 0;
+  will-change: transform;
+  transform: translate3d(var(--ui-chart-tooltip-x), var(--ui-chart-tooltip-y), 0);
+  transition:
+    opacity var(--ui-fast, 120ms) var(--ui-ease-out, ease),
+    --ui-chart-tooltip-x 90ms var(--ui-ease-out, ease),
+    --ui-chart-tooltip-y 90ms var(--ui-ease-out, ease);
+}
+.ui-chart-tooltip-follow[data-visible="true"],
+.ui-chart-tooltip-follow.is-visible {
+  transform: translate3d(var(--ui-chart-tooltip-x), var(--ui-chart-tooltip-y), 0);
+}
+
+/* stroke draw-in for lines/paths: set pathLength="1" on the
+   path so dash maths is length-independent. Combine with
+   .ui-chart-enter for delay/duration tokens. */
+@keyframes ui-chart-draw {
+  from { stroke-dashoffset: 1; }
+  to   { stroke-dashoffset: 0; }
+}
+.ui-chart-enter-draw {
+  stroke-dasharray: 1;
+  animation-name: ui-chart-draw;
+}
+
+/* data-switch geometry glide: when data changes under the same
+   marks, geometry interpolates instead of snapping. x/y/width/
+   height/cx/cy/r transition where the engine exposes them as
+   CSS properties; d transitions where supported (same command
+   structure required, otherwise it snaps — acceptable). */
+.ui-chart-geometry {
+  transition:
+    transform var(--ui-normal, 200ms) var(--ui-ease-out, ease),
+    opacity var(--ui-normal, 200ms) var(--ui-ease-out, ease),
+    fill var(--ui-normal, 200ms) var(--ui-ease-out, ease),
+    stroke var(--ui-normal, 200ms) var(--ui-ease-out, ease),
+    x var(--ui-normal, 200ms) var(--ui-ease-out, ease),
+    y var(--ui-normal, 200ms) var(--ui-ease-out, ease),
+    width var(--ui-normal, 200ms) var(--ui-ease-out, ease),
+    height var(--ui-normal, 200ms) var(--ui-ease-out, ease),
+    cx var(--ui-normal, 200ms) var(--ui-ease-out, ease),
+    cy var(--ui-normal, 200ms) var(--ui-ease-out, ease),
+    r var(--ui-normal, 200ms) var(--ui-ease-out, ease);
+}
+@supports (d: path("M0 0")) {
+  .ui-chart-geometry {
+    transition:
+      transform var(--ui-normal, 200ms) var(--ui-ease-out, ease),
+      opacity var(--ui-normal, 200ms) var(--ui-ease-out, ease),
+      fill var(--ui-normal, 200ms) var(--ui-ease-out, ease),
+      stroke var(--ui-normal, 200ms) var(--ui-ease-out, ease),
+      d var(--ui-normal, 200ms) var(--ui-ease-out, ease);
+  }
+}
+
+/* legend hover / isolation affordances */
+.ui-chart-legend-swatch {
+  transition: transform var(--ui-fast, 120ms) var(--ui-ease-spring, ease);
+}
+.ui-chart-legend-item:hover .ui-chart-legend-swatch,
+.ui-chart-legend-item:focus-visible .ui-chart-legend-swatch {
+  transform: scale(1.25);
+}
+.ui-chart-legend-item:focus-visible {
+  outline: var(--ui-focus-ring-width, 2px) solid var(--ui-accent);
+  outline-offset: var(--ui-focus-ring-offset, 2px);
+  border-radius: var(--ui-radius, 6px);
+}
+.ui-chart-legend-item[data-isolated="true"] {
+  color: var(--ui-text);
+  font-weight: 600;
+}
+
+/* ---------- motion degrade ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .ui-chart-enter,
+  .ui-chart-mark,
+  .ui-chart-dimmed,
+  .ui-chart-highlighted,
+  .ui-chart-geometry,
+  .ui-chart-crosshair,
+  .ui-chart-tooltip,
+  .ui-chart-legend-item,
+  .ui-chart-legend-swatch {
+    animation: none;
+    transition: none;
+  }
+  .ui-chart-enter { opacity: 1; transform: none; }
+  .ui-chart-tooltip { transform: none; }
+  .ui-chart:hover .ui-chart-mark { opacity: 1; }
+}
+:where(.ui-theme[data-ui-motion="none"]) .ui-chart-enter,
+:where([data-ui-motion="none"]) .ui-chart-enter {
+  animation: none;
+  opacity: 1;
+  transform: none;
+}
+:where(.ui-theme[data-ui-motion="none"]) :is(.ui-chart-mark, .ui-chart-dimmed, .ui-chart-highlighted, .ui-chart-geometry, .ui-chart-crosshair, .ui-chart-tooltip, .ui-chart-legend-item, .ui-chart-legend-swatch),
+:where([data-ui-motion="none"]) :is(.ui-chart-mark, .ui-chart-dimmed, .ui-chart-highlighted, .ui-chart-geometry, .ui-chart-crosshair, .ui-chart-tooltip, .ui-chart-legend-item, .ui-chart-legend-swatch) {
+  transition: none;
+}
+:where(.ui-theme[data-ui-motion="none"]) .ui-chart:hover .ui-chart-mark,
+:where([data-ui-motion="none"]) .ui-chart:hover .ui-chart-mark { opacity: 1; }
+
+/* Component class aliases (Vue draw/grow/morph, React draw/transition) */
+.ui-chart-draw { stroke-dasharray: 1; stroke-dashoffset: 1; animation: ui-chart-draw-in calc(var(--ui-enter, 300ms) * 2.4) var(--ui-ease-out-soft, ease-out) var(--ui-chart-delay, 0ms) forwards; }
+@keyframes ui-chart-draw-in { to { stroke-dashoffset: 0; } }
+.ui-chart-grow { transform-box: fill-box; transform-origin: 50% 100%; animation: ui-chart-grow-in calc(var(--ui-enter, 300ms) * 2) var(--ui-ease-out-soft, ease-out) var(--ui-chart-delay, 0ms) both; }
+@keyframes ui-chart-grow-in { from { transform: scaleY(0.2); opacity: 0; } to { transform: scaleY(1); opacity: 1; } }
+.ui-chart-morph, .ui-chart-transition { transition: opacity var(--ui-normal, 240ms) var(--ui-ease-out-soft, ease-out), transform var(--ui-normal, 240ms) var(--ui-ease-out-soft, ease-out), fill var(--ui-normal, 240ms), stroke var(--ui-normal, 240ms); }
+.ui-chart-svg { width: 100%; height: auto; display: block; }
+.ui-chart-head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--ui-space-3, 12px); }
+.ui-chart-title { color: var(--ui-text); font-weight: 650; }
+@media (prefers-reduced-motion: reduce) {
+  .ui-chart-draw, .ui-chart-grow { animation: none; stroke-dashoffset: 0; }
+  .ui-chart-morph, .ui-chart-transition { transition: none; }
+}
+html[data-ui-motion="none"] .ui-chart-draw,
+html[data-ui-motion="none"] .ui-chart-grow { animation: none; stroke-dashoffset: 0; }

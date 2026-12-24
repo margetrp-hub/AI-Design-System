@@ -1,5 +1,12 @@
 import { observeActivity, clampNumber as clamp } from "./index.js";
 
+// Token exception: artistic effect default tint (the shader parses hex, so
+// it cannot be var(--ui-*)) and the progressive-blur mask ink (mask alpha
+// only; the hue never renders). Named once instead of repeated literals.
+const DITHER_DEFAULT_COLOR = "#60a5fa";
+const DITHER_DEFAULT_RGB = Object.freeze([0x60 / 255, 0xa5 / 255, 0xfa / 255]);
+const PROGRESSIVE_BLUR_MASK_INK = "#000";
+
 const BAYER_4X4 = [
   [0, 8, 2, 10],
   [12, 4, 14, 6],
@@ -23,7 +30,7 @@ export function bayerThreshold8x8(x, y) {
   return (base * 4 + sub + 0.5) / 64;
 }
 
-function parseHexRgb(hex, fallback = [0.38, 0.65, 0.98]) {
+function parseHexRgb(hex, fallback = DITHER_DEFAULT_RGB) {
   if (typeof hex !== "string") return fallback;
   const clean = hex.trim().replace(/^#/, "");
   if (/^[\da-f]{3}$/i.test(clean)) {
@@ -122,7 +129,7 @@ void main() {
 export function mountDitherCanvas(host, initial = {}) {
   let options = {
     mode: "bayer",
-    color: "#60a5fa",
+    color: DITHER_DEFAULT_COLOR,
     intensity: 1,
     paused: false,
     ...initial,
@@ -226,7 +233,7 @@ export function mountDitherCanvas(host, initial = {}) {
       "--ui-dither-color",
       typeof options.color === "string" && options.color.trim()
         ? options.color.trim()
-        : "#60a5fa",
+        : DITHER_DEFAULT_COLOR,
     );
   };
 
@@ -471,8 +478,8 @@ export function computeProgressiveBlurLayers(
     const end = Math.min(100, Math.round(((i + 2.2) / count) * 100));
     const mask =
       i === count - 1
-        ? `linear-gradient(${toDir}, transparent ${start}%, #000 ${peak}%, #000 100%)`
-        : `linear-gradient(${toDir}, transparent ${start}%, #000 ${peak}%, #000 ${end}%)`;
+        ? `linear-gradient(${toDir}, transparent ${start}%, ${PROGRESSIVE_BLUR_MASK_INK} ${peak}%, ${PROGRESSIVE_BLUR_MASK_INK} 100%)`
+        : `linear-gradient(${toDir}, transparent ${start}%, ${PROGRESSIVE_BLUR_MASK_INK} ${peak}%, ${PROGRESSIVE_BLUR_MASK_INK} ${end}%)`;
     layers.push({
       index: i,
       blurPx: radius,

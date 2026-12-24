@@ -2,6 +2,10 @@
 import { computed } from "vue";
 import { encodeQrMatrix, type QrEccLevel } from "@ai-design-system/effects";
 
+// Token exception: QR modules need fixed light/dark contrast to stay
+// scannable in both themes, so they do not follow var(--ui-surface/text).
+const QR_PALETTE = Object.freeze({ background: "#ffffff", foreground: "#0f172a" });
+
 const props = withDefaults(
   defineProps<{
     value: string;
@@ -53,8 +57,8 @@ const qr = computed(() => {
         role="img"
         :aria-label="label"
       >
-        <rect x="0" y="0" :width="qr.total" :height="qr.total" fill="#ffffff" />
-        <path :d="qr.path" fill="#0f172a" />
+        <rect x="0" y="0" :width="qr.total" :height="qr.total" :fill="QR_PALETTE.background" />
+        <path :d="qr.path" :fill="QR_PALETTE.foreground" />
       </svg>
     </div>
     <figcaption v-if="caption" class="ui-qr-caption">{{ caption }}</figcaption>

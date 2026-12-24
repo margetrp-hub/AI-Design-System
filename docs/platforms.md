@@ -9,7 +9,7 @@
 | 设计值与主题预设 | `packages/tokens`（`tokens.json`、`appearance-presets.js`） | **12 套主力视觉语言**、**12 套规范 `THEME_PACKS`**（默认精选 **4 套主风格** `paper`/`liquid`/`frost-gold`/`ink`）、**22 套调色板**（默认精选 **6 颗点缀色** `DEFAULT_PALETTES`）、**9 套字体栈**（默认精选 **3 套** `DEFAULT_FONTS`）、4 语种 i18n、深浅色与双密度；自动同步生成 CSS / JS 与符合 W3C DTCG 规范的 `dtcg.tokens.json` |
 | Web Vue 控件 | `packages/ui` | `1.27.0`：Vue 3 / 原生控件 / Reka UI，**257** 个生产组件（不含 12 套工坊整页样板），按 `core / ai / effects / studio` 分层导出 |
 | Web 共用 CSS | `packages/styles` | `1.27.0`：Vue/React 共用，模块化源文件 `src/` 构建生成 `core / languages / languages/<design>.css / effects / ai / studio`（含 `appearance-picker.css`、原生控件统一层 `native-controls.css`、桌面无边框拖拽、移动端安全区、分层微动效、双向静止自动隐藏滑条及 Tailwind v4 `layered.css`） |
-| Web React 控件 | `packages/react` | `1.27.0`：**240** 个按域模块化组件（共 **497** 跨端导出，仅保留 `@radix-ui/react-slot` 单一外部运行时依赖），全面覆盖 Core 主力原语、编辑级数据可视化套件、AI/Agent 工作台、10 大通用产品域、WebGL2 光学与着色器原语及跨端微交互；Next.js SSR 尚未实跑 |
+| Web React 控件 | `packages/react` | `1.33.0`：**287** 个按域模块化组件（共 **591** 跨端导出，仅保留 `@radix-ui/react-slot` 单一外部运行时依赖），全面覆盖 Core 主力原语、编辑级数据可视化套件、AI/Agent 工作台、10 大通用产品域、WebGL2 光学与着色器原语及跨端微交互；Next.js SSR 尚未实跑 |
 | 桌面端（Desktop） | WebView2 / Electron / Tauri | `1.27.0`：**已支持**，提供 `.ui-window-drag` / `.ui-window-no-drag`、顶栏 `windowDrag`、静止自动隐藏滑条、零闪屏主题切换（`withThemeTransition`）与无边框兼容，已在桌面 WebView2 宿主实际落地；窗口 IPC 仍归宿主 |
 | 移动端（Mobile H5） | 响应式 Web / H5 壳 | `1.27.0`：**已支持**，提供 `.ui-viewport-dvh` (`100dvh`)、`.ui-safe-top/bottom/x` 安全区、`44px` 粗指针触控热区、`UiMobileSheet`、`UiBottomNav` 与无悬停单列主卡置顶 `UiFocusCards` |
 | 共享传输与动效 | `packages/stream`、`packages/effects` | SSE / AG-UI 协议 framing、WebGL2 光学折射与合成器动效生命周期；不等于移动端原生 UI 组件 |

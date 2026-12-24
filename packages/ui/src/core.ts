@@ -274,6 +274,12 @@ export { default as UiFamilyDrawer } from "./shell/UiFamilyDrawer.vue";
 export type { FamilyDrawerViewMeta } from "./shell/UiFamilyDrawer.vue";
 export { default as UiAppearancePicker } from "./shell/UiAppearancePicker.vue";
 export { default as UiLocaleSwitcher } from "./shell/UiLocaleSwitcher.vue";
+export { default as UiAppShell } from "./shell/UiAppShell.vue";
+export { default as UiTopbar } from "./shell/UiTopbar.vue";
+export { default as UiUserMenu } from "./shell/UiUserMenu.vue";
+export type { UserMenuItem } from "./shell/UiUserMenu.vue";
+export { default as UiInstanceSwitcher } from "./shell/UiInstanceSwitcher.vue";
+export type { InstanceOption } from "./shell/UiInstanceSwitcher.vue";
 export {
   ALL_BUNDLES,
   ALL_FONTS,
@@ -364,3 +370,58 @@ export type {
   ButtonFeel,
   MotionPreset,
 } from "@ai-design-system/tokens";
+
+export { default as UiSuccessCheck } from "./motion/UiSuccessCheck.vue";
+export type { SuccessCheckTone } from "./motion/UiSuccessCheck.vue";
+export { default as UiFlipGroup } from "./motion/UiFlipGroup.vue";
+export type { FlipGroupItem } from "./motion/UiFlipGroup.vue";
+export { default as UiSortableList } from "./motion/UiSortableList.vue";
+export type { SortableItem } from "./motion/UiSortableList.vue";
+export { default as UiThemeToggle } from "./motion/UiThemeToggle.vue";
+export type { UiThemeMode } from "./motion/UiThemeToggle.vue";
+export { default as UiContextMenu } from "./motion/UiContextMenu.vue";
+export type { ContextMenuItem } from "./motion/UiContextMenu.vue";
+export { default as UiBackToTop } from "./motion/UiBackToTop.vue";
+export { default as UiReveal } from "./motion/UiReveal.vue";
+export { default as UiScrollProgress } from "./motion/UiScrollProgress.vue";
+export { default as UiIcon } from "./motion/UiIcon.vue";
+export type { UiIconName } from "./motion/UiIcon.vue";
+export {
+  default as UiSharedElement,
+  startSharedTransition,
+} from "./motion/UiSharedElement.vue";
+export { default as UiPullToRefresh } from "./motion/UiPullToRefresh.vue";
+export { default as UiSwipeAction } from "./motion/UiSwipeAction.vue";
+export { default as UiBottomSheet } from "./motion/UiBottomSheet.vue";
+export { default as UiDeltaBadge } from "./motion/UiDeltaBadge.vue";
+export type { DeltaDirection, DeltaTone } from "./motion/UiDeltaBadge.vue";
+export { default as UiSearchField } from "./motion/UiSearchField.vue";
+export { default as UiCoachMark } from "./motion/UiCoachMark.vue";
+export type { CoachMarkStep } from "./motion/UiCoachMark.vue";
+export { haptic, useHaptics } from "./core/haptics";
+export type { HapticLevel } from "./core/haptics";
+export { useTableColumns } from "./core/table-columns";
+export type {
+  TableColumnState,
+  UseTableColumnsOptions,
+  UseTableColumnsReturn,
+  TableHeaderProps,
+  TableResizeHandleProps,
+} from "./core/table-columns";
+export type { SidebarIconMotion } from "./shell/UiSidebarNav.vue";
+export { default as UiSankeyChart } from "./data/UiSankeyChart.vue";
+export type { SankeyNodeDatum, SankeyLinkDatum, SankeyDatum } from "./data/UiSankeyChart.vue";
+export { default as UiHeatmapCalendar } from "./data/UiHeatmapCalendar.vue";
+export type { HeatmapCalendarDatum } from "./data/UiHeatmapCalendar.vue";
+export { default as UiBeeswarmChart } from "./data/UiBeeswarmChart.vue";
+export type { BeeswarmDatum } from "./data/UiBeeswarmChart.vue";
+export { default as UiSlopeChart } from "./data/UiSlopeChart.vue";
+export type { SlopeDatum } from "./data/UiSlopeChart.vue";
+export { default as UiBulletChart } from "./data/UiBulletChart.vue";
+export type { BulletDatum } from "./data/UiBulletChart.vue";
+export { default as UiTreemapChart } from "./data/UiTreemapChart.vue";
+export type { TreemapDatum } from "./data/UiTreemapChart.vue";
+export { default as UiRiverChart } from "./data/UiRiverChart.vue";
+export type { RiverSeriesDatum } from "./data/UiRiverChart.vue";
+export { default as UiRoseChart } from "./data/UiRoseChart.vue";
+export type { RoseDatum } from "./data/UiRoseChart.vue";

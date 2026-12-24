@@ -61,11 +61,17 @@ onBeforeUnmount(() => {
 });
 </script>
 <template>
-  <div v-if="visible" class="ui-skeleton-group" aria-hidden="true">
+  <div
+    v-if="visible"
+    class="ui-skeleton-group ui-skeleton-exit"
+    aria-hidden="true"
+  >
     <span v-if="avatar" class="ui-skeleton ui-skeleton-avatar" />
     <div class="ui-skeleton-lines">
       <span v-for="i in lines" :key="i" class="ui-skeleton" />
     </div>
   </div>
-  <slot v-else />
+  <div v-else class="ui-skeleton-content">
+    <slot />
+  </div>
 </template>

@@ -1,5 +1,38 @@
 import { observeActivity, clampNumber as clamp } from "./index.js";
 
+// Token exception: optical canvas scene palette. Canvas 2D cannot resolve
+// var(--ui-*), and these scenes are fixed light/dark artwork (dock, command
+// bar, vernier, magnifier, morph button, resonator), so their colors are
+// artistic parameters named once here instead of scattered literals.
+// `success` mirrors the canonical light --ui-success value because the
+// complete check/halo sits on the always-light morph capsule; do not
+// substitute a Tailwind green for it.
+const OPTICAL_PALETTE = Object.freeze({
+  ink: "#0f172a",
+  slate: "#475569",
+  muted: "#64748b",
+  fog: "#94a3b8",
+  paper: "#ffffff",
+  dockSurface: "#fafbfc",
+  snow: "#f8fafc",
+  kbdInk: "#cbd5e1",
+  void: "#06070a",
+  vernierBg: "#08090c",
+  commandCard: "#11141b",
+  morphDark: "#0c0e14",
+  morphLight: "#f7f8fa",
+  sky: "#38bdf8",
+  skySoft: "#7dd3fc",
+  skyDeep: "#0ea5e9",
+  skyPale: "#e0f2fe",
+  success: "#176d43",
+});
+
+function opticalAlpha(hex, alpha) {
+  const n = parseInt(hex.slice(1), 16);
+  return `rgba(${(n >> 16) & 255}, ${(n >> 8) & 255}, ${n & 255}, ${alpha})`;
+}
+
 const clamp01 = (v) => clamp(v, 0, 1, 0);
 
 export function quinticEaseOut(t) {
@@ -448,7 +481,7 @@ function drawLinearDockIcon(ctx, id, cx, cy, size, active) {
   ctx.lineWidth = active ? 2.1 : 1.75;
   ctx.lineCap = "round";
   ctx.lineJoin = "round";
-  ctx.strokeStyle = active ? "#0f172a" : "#475569";
+  ctx.strokeStyle = active ? OPTICAL_PALETTE.ink : OPTICAL_PALETTE.slate;
 
   if (id === "home") {
     ctx.beginPath();
@@ -481,7 +514,7 @@ function drawLinearDockIcon(ctx, id, cx, cy, size, active) {
       ctx.moveTo(-s * 0.8, y);
       ctx.lineTo(s * 0.8, y);
       ctx.stroke();
-      ctx.fillStyle = "#ffffff";
+      ctx.fillStyle = OPTICAL_PALETTE.paper;
       ctx.beginPath();
       ctx.arc(knobX, y, s * 0.22, 0, Math.PI * 2);
       ctx.fill();
@@ -598,7 +631,7 @@ export function mountLiquidGlassDock(host, initial = {}) {
 
     const ctx = baseCtx;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    ctx.fillStyle = "#ffffff";
+    ctx.fillStyle = OPTICAL_PALETTE.paper;
     ctx.fillRect(0, 0, w, h);
 
     const dockW = Math.min(w - 32, Math.max(236, items.length * 64 + 24));
@@ -608,16 +641,16 @@ export function mountLiquidGlassDock(host, initial = {}) {
     dockRect = { x: dockX, y: dockY, w: dockW, h: dockH };
 
     ctx.save();
-    ctx.shadowColor = "rgba(15, 23, 42, 0.08)";
+    ctx.shadowColor = opticalAlpha(OPTICAL_PALETTE.ink, 0.08);
     ctx.shadowBlur = 18;
     ctx.shadowOffsetY = 6;
     drawRoundedRectPath(ctx, dockX, dockY, dockW, dockH, dockH * 0.5);
-    ctx.fillStyle = "#fafbfc";
+    ctx.fillStyle = OPTICAL_PALETTE.dockSurface;
     ctx.fill();
     ctx.restore();
 
     drawRoundedRectPath(ctx, dockX, dockY, dockW, dockH, dockH * 0.5);
-    ctx.strokeStyle = "rgba(15, 23, 42, 0.11)";
+    ctx.strokeStyle = opticalAlpha(OPTICAL_PALETTE.ink, 0.11);
     ctx.lineWidth = 1;
     ctx.stroke();
 
@@ -752,9 +785,9 @@ export function mountLiquidGlassDock(host, initial = {}) {
         ctx.drawImage(baseCanvas, 0, 0);
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
         drawRoundedRectPath(ctx, lensX - halfW, lensY - halfH, halfW * 2, halfH * 2, halfH);
-        ctx.fillStyle = "rgba(255,255,255,0.42)";
+        ctx.fillStyle = opticalAlpha(OPTICAL_PALETTE.paper, 0.42);
         ctx.fill();
-        ctx.strokeStyle = "rgba(56,189,248,0.55)";
+        ctx.strokeStyle = opticalAlpha(OPTICAL_PALETTE.sky, 0.55);
         ctx.lineWidth = 1.5;
         ctx.stroke();
       }
@@ -830,11 +863,11 @@ export function mountOpticalCommandBar(host, initial = {}) {
       }
 
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      ctx.fillStyle = "#06070a";
+      ctx.fillStyle = OPTICAL_PALETTE.void;
       ctx.fillRect(0, 0, width, height);
 
       // Subtle dot matrix backdrop
-      ctx.fillStyle = "rgba(148, 163, 184, 0.14)";
+      ctx.fillStyle = opticalAlpha(OPTICAL_PALETTE.fog, 0.14);
       const gap = 18;
       for (let x = gap * 0.5; x < width; x += gap) {
         for (let y = gap * 0.5; y < height; y += gap) {
@@ -853,16 +886,16 @@ export function mountOpticalCommandBar(host, initial = {}) {
       const hx = cardX + head.x;
       const hy = cardY + head.y;
       const glow = ctx.createRadialGradient(hx, hy, 0, hx, hy, 44);
-      glow.addColorStop(0, "rgba(56, 189, 248, 0.28)");
-      glow.addColorStop(1, "rgba(56, 189, 248, 0)");
+      glow.addColorStop(0, opticalAlpha(OPTICAL_PALETTE.sky, 0.28));
+      glow.addColorStop(1, opticalAlpha(OPTICAL_PALETTE.sky, 0));
       ctx.fillStyle = glow;
       ctx.fillRect(cardX - 48, cardY - 48, cardW + 96, cardH + 96);
 
       // Dark glass command bar card + 1px hairline
       drawRoundedRectPath(ctx, cardX, cardY, cardW, cardH, cardR);
-      ctx.fillStyle = "rgba(17, 20, 27, 0.94)";
+      ctx.fillStyle = opticalAlpha(OPTICAL_PALETTE.commandCard, 0.94);
       ctx.fill();
-      ctx.strokeStyle = "rgba(255, 255, 255, 0.12)";
+      ctx.strokeStyle = opticalAlpha(OPTICAL_PALETTE.paper, 0.12);
       ctx.lineWidth = 1;
       ctx.stroke();
 
@@ -881,8 +914,8 @@ export function mountOpticalCommandBar(host, initial = {}) {
         const alpha = f1 * f1 * 0.95;
         ctx.strokeStyle =
           f1 > 0.72
-            ? `rgba(255, 255, 255, ${alpha})`
-            : `rgba(56, 189, 248, ${alpha})`;
+            ? opticalAlpha(OPTICAL_PALETTE.paper, alpha)
+            : opticalAlpha(OPTICAL_PALETTE.sky, alpha);
         ctx.lineWidth = 1.2 + f1 * 1.4;
         ctx.stroke();
       }
@@ -890,7 +923,7 @@ export function mountOpticalCommandBar(host, initial = {}) {
       // Starburst flare at beam head
       ctx.save();
       ctx.translate(hx, hy);
-      ctx.strokeStyle = "rgba(255, 255, 255, 0.85)";
+      ctx.strokeStyle = opticalAlpha(OPTICAL_PALETTE.paper, 0.85);
       ctx.lineWidth = 1;
       ctx.beginPath();
       ctx.moveTo(-7, 0);
@@ -898,7 +931,7 @@ export function mountOpticalCommandBar(host, initial = {}) {
       ctx.moveTo(0, -7);
       ctx.lineTo(0, 7);
       ctx.stroke();
-      ctx.fillStyle = "#ffffff";
+      ctx.fillStyle = OPTICAL_PALETTE.paper;
       ctx.beginPath();
       ctx.arc(0, 0, 2.2, 0, Math.PI * 2);
       ctx.fill();
@@ -909,12 +942,12 @@ export function mountOpticalCommandBar(host, initial = {}) {
       const slideY = (1 - quinticEaseOut(beatFade)) * 6;
       ctx.save();
       ctx.globalAlpha = 0.25 + 0.75 * quinticEaseOut(beatFade);
-      ctx.fillStyle = "#38bdf8";
+      ctx.fillStyle = OPTICAL_PALETTE.sky;
       ctx.beginPath();
       ctx.arc(cardX + 20, cardY + cardH * 0.5, 3, 0, Math.PI * 2);
       ctx.fill();
 
-      ctx.fillStyle = "#f8fafc";
+      ctx.fillStyle = OPTICAL_PALETTE.snow;
       ctx.font = '500 13px "Geist", "Noto Sans SC", system-ui, sans-serif';
       ctx.textBaseline = "middle";
       ctx.textAlign = "left";
@@ -925,12 +958,12 @@ export function mountOpticalCommandBar(host, initial = {}) {
       const kbdX = cardX + cardW - kbdW - 14;
       const kbdY = cardY + (cardH - kbdH) * 0.5;
       drawRoundedRectPath(ctx, kbdX, kbdY, kbdW, kbdH, 7);
-      ctx.fillStyle = "rgba(255, 255, 255, 0.08)";
+      ctx.fillStyle = opticalAlpha(OPTICAL_PALETTE.paper, 0.08);
       ctx.fill();
-      ctx.strokeStyle = "rgba(255, 255, 255, 0.14)";
+      ctx.strokeStyle = opticalAlpha(OPTICAL_PALETTE.paper, 0.14);
       ctx.lineWidth = 1;
       ctx.stroke();
-      ctx.fillStyle = "#cbd5e1";
+      ctx.fillStyle = OPTICAL_PALETTE.kbdInk;
       ctx.font = '500 11px "Geist Mono", "IBM Plex Mono", ui-monospace, monospace';
       ctx.textAlign = "center";
       ctx.fillText(current.kbd, kbdX + kbdW * 0.5, cardY + cardH * 0.5 + 0.5);
@@ -1052,7 +1085,7 @@ export function mountMagneticVernier(host, initial = {}) {
       host.dataset.focalMm = mmText;
 
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      ctx.fillStyle = "#08090c";
+      ctx.fillStyle = OPTICAL_PALETTE.vernierBg;
       ctx.fillRect(0, 0, width, height);
 
       const pad = 28;
@@ -1060,13 +1093,13 @@ export function mountMagneticVernier(host, initial = {}) {
       const baselineY = height * 0.72;
 
       // Monospace focal readout above ticks
-      ctx.fillStyle = "#f8fafc";
+      ctx.fillStyle = OPTICAL_PALETTE.snow;
       ctx.font = '600 22px "Geist Mono", "IBM Plex Mono", ui-monospace, monospace';
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
       ctx.fillText(mmText, width * 0.5, height * 0.28);
 
-      ctx.fillStyle = "rgba(148, 163, 184, 0.72)";
+      ctx.fillStyle = opticalAlpha(OPTICAL_PALETTE.fog, 0.72);
       ctx.font = '500 11px "Geist Mono", "IBM Plex Mono", ui-monospace, monospace';
       ctx.fillText("16.0 — 85.0 MM · MAGNETIC VERNIER", width * 0.5, height * 0.44);
 
@@ -1087,7 +1120,7 @@ export function mountMagneticVernier(host, initial = {}) {
         const b = Math.round(160 + 95 * resp.brightness);
         ctx.strokeStyle =
           resp.weight > 0.42
-            ? `rgba(56, 189, 248, ${0.4 + 0.6 * resp.brightness})`
+            ? opticalAlpha(OPTICAL_PALETTE.sky, 0.4 + 0.6 * resp.brightness)
             : `rgba(${c}, ${c + 8}, ${b}, ${0.25 + 0.65 * resp.brightness})`;
         ctx.lineWidth = resp.weight > 0.65 ? 1.5 : 1;
         ctx.stroke();
@@ -1096,19 +1129,19 @@ export function mountMagneticVernier(host, initial = {}) {
       // Centered / active sky-blue cursor indicator
       const px = pad + currentNorm * trackW;
       const glow = ctx.createRadialGradient(px, baselineY - 22, 0, px, baselineY - 22, 34);
-      glow.addColorStop(0, "rgba(56, 189, 248, 0.28)");
-      glow.addColorStop(1, "rgba(56, 189, 248, 0)");
+      glow.addColorStop(0, opticalAlpha(OPTICAL_PALETTE.sky, 0.28));
+      glow.addColorStop(1, opticalAlpha(OPTICAL_PALETTE.sky, 0));
       ctx.fillStyle = glow;
       ctx.fillRect(px - 36, baselineY - 58, 72, 68);
 
-      ctx.strokeStyle = "#38bdf8";
+      ctx.strokeStyle = OPTICAL_PALETTE.sky;
       ctx.lineWidth = 2;
       ctx.beginPath();
       ctx.moveTo(px, baselineY - 46);
       ctx.lineTo(px, baselineY + 4);
       ctx.stroke();
 
-      ctx.fillStyle = "#38bdf8";
+      ctx.fillStyle = OPTICAL_PALETTE.sky;
       ctx.beginPath();
       ctx.arc(px, baselineY - 48, 3, 0, Math.PI * 2);
       ctx.fill();
@@ -1214,7 +1247,7 @@ export function mountOrbitalMagnifier(host, initial = {}) {
 
     const ctx = baseCtx;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    ctx.fillStyle = "#ffffff";
+    ctx.fillStyle = OPTICAL_PALETTE.paper;
     ctx.fillRect(0, 0, w, h);
 
     // Diffuse sky-blue orb
@@ -1222,16 +1255,16 @@ export function mountOrbitalMagnifier(host, initial = {}) {
     const orbY = h * 0.54;
     const orbR = Math.min(w, h) * 0.42;
     const grad = ctx.createRadialGradient(orbX, orbY, orbR * 0.05, orbX, orbY, orbR);
-    grad.addColorStop(0, "rgba(56, 189, 248, 0.62)");
-    grad.addColorStop(0.5, "rgba(125, 211, 252, 0.28)");
-    grad.addColorStop(1, "rgba(255, 255, 255, 0)");
+    grad.addColorStop(0, opticalAlpha(OPTICAL_PALETTE.sky, 0.62));
+    grad.addColorStop(0.5, opticalAlpha(OPTICAL_PALETTE.skySoft, 0.28));
+    grad.addColorStop(1, opticalAlpha(OPTICAL_PALETTE.paper, 0));
     ctx.fillStyle = grad;
     ctx.beginPath();
     ctx.arc(orbX, orbY, orbR, 0, Math.PI * 2);
     ctx.fill();
 
     // Fine reticle hairline
-    ctx.strokeStyle = "rgba(15, 23, 42, 0.08)";
+    ctx.strokeStyle = opticalAlpha(OPTICAL_PALETTE.ink, 0.08);
     ctx.lineWidth = 1;
     ctx.beginPath();
     ctx.moveTo(24, h * 0.5);
@@ -1239,7 +1272,7 @@ export function mountOrbitalMagnifier(host, initial = {}) {
     ctx.stroke();
 
     // Tight-tracking display title with responsive fit for narrow viewports (e.g. 390px)
-    ctx.fillStyle = "#0f172a";
+    ctx.fillStyle = OPTICAL_PALETTE.ink;
     let fontSize = Math.round(clamp(w * 0.16, 20, 56));
     ctx.font = `600 ${fontSize}px "Geist", "Manrope", system-ui, sans-serif`;
     ctx.textAlign = "center";
@@ -1254,7 +1287,7 @@ export function mountOrbitalMagnifier(host, initial = {}) {
     ctx.fillText(title, w * 0.5, h * 0.49, maxTitleW);
     if ("letterSpacing" in ctx) ctx.letterSpacing = "0px";
 
-    ctx.fillStyle = "#64748b";
+    ctx.fillStyle = OPTICAL_PALETTE.muted;
     const subSize = w < 380 ? 9.5 : 11;
     ctx.font = `500 ${subSize}px "Geist Mono", "IBM Plex Mono", ui-monospace, monospace`;
     ctx.fillText(
@@ -1338,7 +1371,7 @@ export function mountOrbitalMagnifier(host, initial = {}) {
         ctx.translate(-cx, -cy);
         ctx.drawImage(baseCanvas, 0, 0, width, height);
         ctx.restore();
-        ctx.strokeStyle = "rgba(56,189,248,0.6)";
+        ctx.strokeStyle = opticalAlpha(OPTICAL_PALETTE.sky, 0.6);
         ctx.lineWidth = 1.5;
         ctx.beginPath();
         ctx.arc(cx, cy, lensR, 0, Math.PI * 2);
@@ -1569,8 +1602,8 @@ export function mountLiquidMorphButton(host, initial = {}) {
           ctx.lineTo(cx - capW * 0.5, cy + capH * 0.5);
           ctx.closePath();
           const grad = ctx.createLinearGradient(cx - capW * 0.5, cy, cx + capW * 0.5, cy);
-          grad.addColorStop(0, "rgba(56, 189, 248, 0.24)");
-          grad.addColorStop(1, "rgba(14, 165, 233, 0.42)");
+          grad.addColorStop(0, opticalAlpha(OPTICAL_PALETTE.sky, 0.24));
+          grad.addColorStop(1, opticalAlpha(OPTICAL_PALETTE.skyDeep, 0.42));
           ctx.fillStyle = grad;
           ctx.fill();
           ctx.restore();
@@ -1589,13 +1622,13 @@ export function mountLiquidMorphButton(host, initial = {}) {
               capH * ringScale,
               capH * 0.5 * ringScale,
             );
-            ctx.strokeStyle = `rgba(16, 185, 129, ${ringAlpha})`;
+            ctx.strokeStyle = opticalAlpha(OPTICAL_PALETTE.success, ringAlpha);
             ctx.lineWidth = 2;
             ctx.stroke();
           }
         }
 
-        ctx.fillStyle = "#0f172a";
+        ctx.fillStyle = OPTICAL_PALETTE.ink;
         ctx.font = '600 14px "Geist", system-ui, sans-serif';
         ctx.textBaseline = "middle";
         ctx.textAlign = "center";
@@ -1608,7 +1641,7 @@ export function mountLiquidMorphButton(host, initial = {}) {
         } else {
           // Animated check stroke + Complete label
           ctx.save();
-          ctx.strokeStyle = "#059669";
+          ctx.strokeStyle = OPTICAL_PALETTE.success;
           ctx.lineWidth = 2.2;
           ctx.lineCap = "round";
           ctx.lineJoin = "round";
@@ -1649,12 +1682,12 @@ export function mountLiquidMorphButton(host, initial = {}) {
         if (!ctx) return;
         const dark = isHostDark();
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        ctx.fillStyle = dark ? "#0c0e14" : "#f7f8fa";
+        ctx.fillStyle = dark ? OPTICAL_PALETTE.morphDark : OPTICAL_PALETTE.morphLight;
         ctx.fillRect(0, 0, width, height);
         drawRoundedRectPath(ctx, cx - capW * 0.5, cy - capH * 0.5, capW, capH, capH * 0.5);
-        ctx.fillStyle = "#ffffff";
+        ctx.fillStyle = OPTICAL_PALETTE.paper;
         ctx.fill();
-        ctx.strokeStyle = dark ? "rgba(148,163,184,0.32)" : "rgba(15,23,42,0.14)";
+        ctx.strokeStyle = dark ? opticalAlpha(OPTICAL_PALETTE.fog, 0.32) : opticalAlpha(OPTICAL_PALETTE.ink, 0.14);
         ctx.lineWidth = 1;
         ctx.stroke();
         ctx.setTransform(1, 0, 0, 1, 0, 0);
@@ -1750,7 +1783,7 @@ export function mountGyroResonator(host, initial = {}) {
       tiltY += (targetTiltY - tiltY) * easeTilt;
 
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      ctx.fillStyle = "#06070a";
+      ctx.fillStyle = OPTICAL_PALETTE.void;
       ctx.fillRect(0, 0, width, height);
 
       const cx = width * 0.5;
@@ -1765,10 +1798,10 @@ export function mountGyroResonator(host, initial = {}) {
 
       // Core micro-glow orb
       const coreGrad = ctx.createRadialGradient(cx, cy, 0, cx, cy, baseRadius * 0.55);
-      coreGrad.addColorStop(0, "rgba(255, 255, 255, 0.92)");
-      coreGrad.addColorStop(0.18, "rgba(56, 189, 248, 0.65)");
-      coreGrad.addColorStop(0.55, "rgba(56, 189, 248, 0.14)");
-      coreGrad.addColorStop(1, "rgba(6, 7, 10, 0)");
+      coreGrad.addColorStop(0, opticalAlpha(OPTICAL_PALETTE.paper, 0.92));
+      coreGrad.addColorStop(0.18, opticalAlpha(OPTICAL_PALETTE.sky, 0.65));
+      coreGrad.addColorStop(0.55, opticalAlpha(OPTICAL_PALETTE.sky, 0.14));
+      coreGrad.addColorStop(1, opticalAlpha(OPTICAL_PALETTE.void, 0));
       ctx.fillStyle = coreGrad;
       ctx.beginPath();
       ctx.arc(cx, cy, baseRadius * 0.55, 0, Math.PI * 2);
@@ -1800,7 +1833,7 @@ export function mountGyroResonator(host, initial = {}) {
         ctx.beginPath();
         ctx.moveTo(cx + x0b * p0, cy + y0a * p0);
         ctx.lineTo(cx + x1b * p1, cy + y1a * p1);
-        ctx.strokeStyle = `rgba(148, 163, 184, ${fog})`;
+        ctx.strokeStyle = opticalAlpha(OPTICAL_PALETTE.fog, fog);
         ctx.lineWidth = i % 4 === 0 ? 1.3 : 0.85;
         ctx.stroke();
       }
@@ -1855,11 +1888,11 @@ export function mountGyroResonator(host, initial = {}) {
             const a = clamp(depthFactor * (0.3 + 0.7 * tailIntensity), 0.15, 1);
             ctx.strokeStyle =
               tailIntensity > 0.75
-                ? `rgba(224, 242, 254, ${a})`
-                : `rgba(56, 189, 248, ${a})`;
+                ? opticalAlpha(OPTICAL_PALETTE.skyPale, a)
+                : opticalAlpha(OPTICAL_PALETTE.sky, a);
             ctx.lineWidth = 1.2 + tailIntensity * 2.0;
           } else {
-            ctx.strokeStyle = `rgba(148, 163, 184, ${depthFactor * 0.36})`;
+            ctx.strokeStyle = opticalAlpha(OPTICAL_PALETTE.fog, depthFactor * 0.36);
             ctx.lineWidth = 1;
           }
           ctx.stroke();

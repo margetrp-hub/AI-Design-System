@@ -20,6 +20,10 @@ function cx(...parts: Array<string | undefined | false>) {
   return parts.filter(Boolean).join(" ");
 }
 
+// Token exception: QR modules need fixed light/dark contrast to stay
+// scannable in both themes, so they do not follow var(--ui-surface/text).
+const QR_PALETTE = Object.freeze({ background: "#ffffff", foreground: "#0f172a" });
+
 export interface UiQrCodeProps extends ComponentPropsWithoutRef<"figure"> {
   value: string;
   size?: number;
@@ -76,8 +80,8 @@ export function UiQrCode({
           role="img"
           aria-label={label}
         >
-          <rect x={0} y={0} width={qr.total} height={qr.total} fill="#ffffff" />
-          <path d={qr.path} fill="#0f172a" />
+          <rect x={0} y={0} width={qr.total} height={qr.total} fill={QR_PALETTE.background} />
+          <path d={qr.path} fill={QR_PALETTE.foreground} />
         </svg>
       </div>
       {caption ? <figcaption className="ui-qr-caption">{caption}</figcaption> : null}

@@ -15,21 +15,35 @@ export interface ThemeTokenPreset {
   tokens: Record<string, string>;
 }
 
+// Token exception: this editor edits raw hex values (native color inputs
+// cannot take var(--ui-*)), so the default field values and preset swatches
+// below are palette *data*, not component usage colors. Repeated defaults
+// are named once here; every other literal lives in the preset table.
+const THEME_EDITOR_DEFAULTS = Object.freeze({
+  canvas: "#ffffff",
+  sidebar: "#f4f4f5",
+  surface: "#ffffff",
+  text: "#18181b",
+  accent: "#18181b",
+  border: "#e4e4e7",
+});
+const THEME_EDITOR_FALLBACK = THEME_EDITOR_DEFAULTS.accent;
+
 const DEFAULT_FIELDS: ReadonlyArray<ThemeTokenField> = [
-  { key: "canvas", label: "画布底色", cssVar: "--ui-bg", fallback: "#ffffff" },
-  { key: "sidebar", label: "侧栏底色", cssVar: "--ui-soft", fallback: "#f4f4f5" },
-  { key: "surface", label: "卡片表面", cssVar: "--ui-surface", fallback: "#ffffff" },
-  { key: "text", label: "正文文字", cssVar: "--ui-text", fallback: "#18181b" },
-  { key: "accent", label: "强调主色", cssVar: "--ui-primary", fallback: "#18181b" },
-  { key: "border", label: "描边分隔", cssVar: "--ui-border", fallback: "#e4e4e7" },
+  { key: "canvas", label: "画布底色", cssVar: "--ui-bg", fallback: THEME_EDITOR_DEFAULTS.canvas },
+  { key: "sidebar", label: "侧栏底色", cssVar: "--ui-soft", fallback: THEME_EDITOR_DEFAULTS.sidebar },
+  { key: "surface", label: "卡片表面", cssVar: "--ui-surface", fallback: THEME_EDITOR_DEFAULTS.surface },
+  { key: "text", label: "正文文字", cssVar: "--ui-text", fallback: THEME_EDITOR_DEFAULTS.text },
+  { key: "accent", label: "强调主色", cssVar: "--ui-primary", fallback: THEME_EDITOR_DEFAULTS.accent },
+  { key: "border", label: "描边分隔", cssVar: "--ui-border", fallback: THEME_EDITOR_DEFAULTS.border },
 ];
 
 const DEFAULT_PRESETS: ReadonlyArray<ThemeTokenPreset> = [
   {
     id: "ink",
     label: "墨界 Ink",
-    swatch: "#18181b",
-    tokens: { canvas: "#ffffff", sidebar: "#f4f4f5", surface: "#ffffff", text: "#18181b", accent: "#18181b", border: "#e4e4e7" },
+    swatch: THEME_EDITOR_DEFAULTS.accent,
+    tokens: { ...THEME_EDITOR_DEFAULTS },
   },
   {
     id: "paper",
@@ -47,22 +61,22 @@ const DEFAULT_PRESETS: ReadonlyArray<ThemeTokenPreset> = [
     id: "liquid",
     label: "液态晴空",
     swatch: "#0ea5e9",
-    tokens: { canvas: "#f4f8fc", sidebar: "#eaf2fa", surface: "#ffffff", text: "#0f172a", accent: "#0ea5e9", border: "#d6e4f0" },
+    tokens: { canvas: "#f4f8fc", sidebar: "#eaf2fa", surface: THEME_EDITOR_DEFAULTS.surface, text: "#0f172a", accent: "#0ea5e9", border: "#d6e4f0" },
   },
   {
     id: "matcha",
     label: "抹茶竹韵",
     swatch: "#2f6f4e",
-    tokens: { canvas: "#f4f7f4", sidebar: "#e8efe9", surface: "#ffffff", text: "#1c2a22", accent: "#2f6f4e", border: "#d2dfd6" },
+    tokens: { canvas: "#f4f7f4", sidebar: "#e8efe9", surface: THEME_EDITOR_DEFAULTS.surface, text: "#1c2a22", accent: "#2f6f4e", border: "#d2dfd6" },
   },
 ];
 
 function hexContrastInk(hex: string): string {
   const m = /^#?([0-9a-f]{6})$/i.exec((hex || "").trim());
-  if (!m) return "#ffffff";
+  if (!m) return THEME_EDITOR_DEFAULTS.canvas;
   const n = parseInt(m[1], 16);
   const lum = (0.299 * ((n >> 16) & 255) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255)) / 255;
-  return lum > 0.6 ? "#18181b" : "#ffffff";
+  return lum > 0.6 ? THEME_EDITOR_FALLBACK : THEME_EDITOR_DEFAULTS.canvas;
 }
 
 const props = withDefaults(
@@ -113,7 +127,7 @@ const resolvedPresets = computed(() =>
 function buildDefaultTokens(): Record<string, string> {
   const base: Record<string, string> = {};
   for (const field of resolvedFields.value) {
-    base[field.key] = field.fallback || "#18181b";
+    base[field.key] = field.fallback || THEME_EDITOR_FALLBACK;
   }
   return base;
 }
@@ -172,15 +186,15 @@ function handleReset() {
 
 const previewStyle = computed(() => {
   const cur = currentTokens.value;
-  const accent = cur.accent || "#18181b";
+  const accent = cur.accent || THEME_EDITOR_FALLBACK;
   return {
-    "--ui-te-canvas": cur.canvas || "#ffffff",
-    "--ui-te-sidebar": cur.sidebar || "#f4f4f5",
-    "--ui-te-surface": cur.surface || "#ffffff",
-    "--ui-te-text": cur.text || "#18181b",
+    "--ui-te-canvas": cur.canvas || THEME_EDITOR_DEFAULTS.canvas,
+    "--ui-te-sidebar": cur.sidebar || THEME_EDITOR_DEFAULTS.sidebar,
+    "--ui-te-surface": cur.surface || THEME_EDITOR_DEFAULTS.surface,
+    "--ui-te-text": cur.text || THEME_EDITOR_DEFAULTS.text,
     "--ui-te-accent": accent,
     "--ui-te-accent-ink": hexContrastInk(accent),
-    "--ui-te-border": cur.border || "#e4e4e7",
+    "--ui-te-border": cur.border || THEME_EDITOR_DEFAULTS.border,
   } as Record<string, string>;
 });
 </script>
@@ -200,7 +214,7 @@ const previewStyle = computed(() => {
         >
           <span
             class="ui-token-preset-swatch"
-            :style="{ background: preset.swatch || preset.tokens.accent || '#18181b' }"
+            :style="{ background: preset.swatch || preset.tokens.accent || THEME_EDITOR_FALLBACK }"
             aria-hidden="true"
           />
           <span>{{ preset.label }}</span>
@@ -217,12 +231,12 @@ const previewStyle = computed(() => {
         <input
           type="color"
           :aria-label="field.label"
-          :value="currentTokens[field.key] || field.fallback || '#18181b'"
+          :value="currentTokens[field.key] || field.fallback || THEME_EDITOR_FALLBACK"
           @input="updateToken(field.key, ($event.target as HTMLInputElement).value)"
         />
         <span class="ui-token-color-meta">
           <span>{{ field.label }}</span>
-          <code>{{ (currentTokens[field.key] || field.fallback || '#18181b').toUpperCase() }}</code>
+          <code>{{ (currentTokens[field.key] || field.fallback || THEME_EDITOR_FALLBACK).toUpperCase() }}</code>
         </span>
       </label>
     </div>

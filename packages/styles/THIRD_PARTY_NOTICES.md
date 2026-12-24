@@ -23,3 +23,21 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+## Bundled fonts (fonts.css + fonts/)
+
+Self-hosted subsets distributed via Fontsource, each licensed under the
+SIL Open Font License, Version 1.1. The full license text for each family
+ships alongside the font files in `fonts/`:
+
+- **Manrope** (variable, latin + latin-ext subsets, weight 200–800) —
+  Copyright 2019 The Manrope Project Authors
+  (https://github.com/sharanda/manrope). Via
+  `@fontsource-variable/manrope` 5.3.0. License:
+  `fonts/LICENSE-manrope.txt`.
+- **Noto Sans SC** (variable, all unicode-range subsets, weight 100–900) —
+  Google Inc. Via `@fontsource-variable/noto-sans-sc` 5.3.1. License:
+  `fonts/LICENSE-noto-sans-sc.txt`.
+- **IBM Plex Mono** (latin 400/500/600) — Copyright 2017 IBM Corp.
+  Via `@fontsource/ibm-plex-mono` 5.3.0. License:
+  `fonts/LICENSE-ibm-plex-mono.txt`.

@@ -2,6 +2,16 @@
 // Encodes curated PBR studio lighting rigs, optical glass material parameters,
 // and Blender -> glTF-Transform -> R3F/TresJS/SparkJS export profiles aligned with OHLao Craft UI themes.
 
+// Token exception: 3D scene lighting/material palette. These are artistic
+// scene parameters consumed by Three.js/R3F/TresJS (hex strings), not UI
+// usage colors, so they do not follow var(--ui-*). Repeated values are
+// named once; the rest live only in the preset table below.
+const STUDIO_3D_PALETTE = Object.freeze({
+  white: "#ffffff",
+  obsidian: "#0a0c10",
+  quietStudioDark: "#0E1117",
+});
+
 export const STUDIO_3D_LIGHTING_PRESETS = Object.freeze({
   "quiet-studio": Object.freeze({
     id: "quiet-studio",
@@ -14,7 +24,7 @@ export const STUDIO_3D_LIGHTING_PRESETS = Object.freeze({
     lights: Object.freeze([
       Object.freeze({ role: "key", type: "directional", color: "#fffaf2", intensity: 2.2, position: Object.freeze([4.5, 6.0, 5.0]), castShadow: true }),
       Object.freeze({ role: "fill", type: "directional", color: "#e8f1ff", intensity: 0.85, position: Object.freeze([-4.0, 2.5, 3.0]), castShadow: false }),
-      Object.freeze({ role: "rim", type: "directional", color: "#ffffff", intensity: 1.1, position: Object.freeze([0, 4.2, -5.0]), castShadow: false }),
+      Object.freeze({ role: "rim", type: "directional", color: STUDIO_3D_PALETTE.white, intensity: 1.1, position: Object.freeze([0, 4.2, -5.0]), castShadow: false }),
     ]),
     material: Object.freeze({
       roughness: 0.28,
@@ -27,7 +37,7 @@ export const STUDIO_3D_LIGHTING_PRESETS = Object.freeze({
   "obsidian-rim": Object.freeze({
     id: "obsidian-rim",
     themeAlignment: "frost-gold",
-    background: "#0A0C10",
+    background: STUDIO_3D_PALETTE.obsidian,
     toneMapping: "ACESFilmic",
     exposure: 1.12,
     environmentIntensity: 0.65,
@@ -35,7 +45,7 @@ export const STUDIO_3D_LIGHTING_PRESETS = Object.freeze({
     lights: Object.freeze([
       Object.freeze({ role: "key", type: "directional", color: "#f4f7ff", intensity: 1.9, position: Object.freeze([3.8, 5.5, 4.2]), castShadow: true }),
       Object.freeze({ role: "rim", type: "spot", color: "#e8c882", intensity: 3.1, position: Object.freeze([-3.6, 3.8, -4.4]), castShadow: false }),
-      Object.freeze({ role: "fill", type: "hemisphere", color: "#2b3245", groundColor: "#0a0c10", intensity: 0.55 }),
+      Object.freeze({ role: "fill", type: "hemisphere", color: "#2b3245", groundColor: STUDIO_3D_PALETTE.obsidian, intensity: 0.55 }),
     ]),
     material: Object.freeze({
       roughness: 0.22,
@@ -54,7 +64,7 @@ export const STUDIO_3D_LIGHTING_PRESETS = Object.freeze({
     environmentIntensity: 1.15,
     camera: Object.freeze({ fov: 38, near: 0.1, far: 100, position: Object.freeze([0, 0.8, 4.0]), dampingFactor: 0.055 }),
     lights: Object.freeze([
-      Object.freeze({ role: "key", type: "rectArea", color: "#ffffff", intensity: 3.0, position: Object.freeze([0, 4.5, 3.5]), width: 6, height: 3 }),
+      Object.freeze({ role: "key", type: "rectArea", color: STUDIO_3D_PALETTE.white, intensity: 3.0, position: Object.freeze([0, 4.5, 3.5]), width: 6, height: 3 }),
       Object.freeze({ role: "rim", type: "directional", color: "#cce4ff", intensity: 1.4, position: Object.freeze([-3.5, 2.0, -3.5]), castShadow: false }),
     ]),
     material: Object.freeze({
@@ -175,7 +185,7 @@ export function resolveStudio3DSceneConfig(preset = "quiet-studio", options = {}
     typeof options.background === "string" && options.background
       ? options.background
       : options.mode === "dark" && base.id === "quiet-studio"
-        ? "#0E1117"
+        ? STUDIO_3D_PALETTE.quietStudioDark
         : base.background;
 
   return {

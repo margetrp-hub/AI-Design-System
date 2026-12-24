@@ -7,6 +7,27 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.33.0] - 2026-12-24
+
+### Added
+
+- **Roadmap P1+P2 gaps closed** (`docs/shell-and-gaps.md`): 7 symmetric Vue/React components — `UiSharedElement` (+ `startSharedTransition`), `UiPullToRefresh`, `UiSwipeAction`, `UiBottomSheet`, `UiDeltaBadge`, `UiSearchField`, `UiCoachMark` — verified exports **591 (`304 Vue + 287 React`)**.
+- **Self-hosted font subset package**: `@ai-design-system/styles/fonts.css` (also via ui/react `./fonts.css`) — Manrope variable latin, Noto Sans SC unicode-range subsets, IBM Plex Mono latin 400/500/600, `font-display: swap`, zero external requests, OFL licenses included.
+- **Utilities**: `haptic`/`useHaptics` graded vibration tokens, `useTableColumns` column drag-reorder + resize + localStorage memory (keyboard paths included).
+- **UiIcon expanded 20 → 60** semantic part-animated icons on both frameworks.
+- **Eight chart components (Vue+React)**: `UiSankeyChart`, `UiHeatmapCalendar`, `UiBeeswarmChart`, `UiSlopeChart`, `UiBulletChart`, `UiTreemapChart`, `UiRiverChart`, `UiRoseChart` — unified category-token palette, glass follow tooltip, draw-in entrance, cross-chart highlight linking (`highlightKey`), click lock/drill-down, crosshair, legend isolation. See `docs/charts.md`.
+- **Hardcoded-color cleanup**: literal colors 674→492, usage layer 313→139 (rest documented exceptions), status-color variants 26→0; `scripts/audit-colors.mjs --check` gate + `docs/hardcoded-colors-audit.md`.
+- **a11y CI job**: Playwright a11y audit (shell/menus/keyboard paths) runs on every PR.
+
+## [1.32.0] - 2026-12-24
+
+### Added & Changed
+
+- **Daily Micro-interactions Layer (`packages/styles/src/micro-interactions.css`, merged into `core.css`)**: nav icon four states with per-icon hover motions (`swing/rise/twinkle/bounce/wiggle/spin/draw`) and collapsed tooltip, FLIP list enter/leave/move, drag-sort states, success-check stroke draw, error shake, theme sun/moon morph, context menu, badge pop, skeleton-to-content crossfade, toast stacking, command highlight slide, switch/checkbox/radio physics, scroll reveal/back-to-top/progress, empty-state float and presence breath. All ride motion tokens and collapse under `prefers-reduced-motion` / `data-ui-motion="none"`.
+- **9 symmetric Vue 3 & React components** in core entry: `UiSuccessCheck`, `UiFlipGroup`, `UiSortableList`, `UiThemeToggle`, `UiContextMenu`, `UiBackToTop`, `UiReveal`, `UiScrollProgress` — verified exports **561 (`289 Vue + 272 React`)**.
+- **Upgraded existing components (backward compatible)**: `UiSidebarNav` gains `icon`/`iconMotion`/`collapsed`; `UiButton` gains `success` state; `UiBadge` gains `value`/`pop`; `UiInput` shakes once on error; `UiSkeleton` crossfades into content.
+- Docs export counts corrected from stale 497 to 561; see `docs/micro-interactions.md`. Added `tests/micro-interactions.test.mjs`.
+
 ## [1.31.0] - 2026-12-24
 
 ### Added & Changed

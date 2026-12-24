@@ -1,0 +1,91 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const read = (rel) => fs.readFileSync(path.join(root, rel), "utf8");
+
+test("micro-interactions CSS layer ships in core.css with reduced-motion guards", () => {
+  const src = read("packages/styles/src/micro-interactions.css");
+  const core = read("packages/styles/core.css");
+  for (const cls of [
+    ".ui-shake",
+    ".ui-success-check-ring",
+    ".ui-success-check-mark",
+    ".ui-sidebar-icon",
+    ".ui-sidebar-tooltip",
+    ".ui-flip-move",
+    ".ui-sortable-item[data-dragging=\"true\"]",
+    ".ui-theme-toggle",
+    ".ui-context-menu",
+    ".ui-badge[data-pop=\"true\"]",
+    ".ui-skeleton-content",
+    ".ui-back-to-top",
+    ".ui-reveal",
+    ".ui-scroll-progress",
+  ]) {
+    assert.ok(src.includes(cls), `missing ${cls} in micro-interactions.css`);
+    assert.ok(core.includes(cls), `missing ${cls} in generated core.css`);
+  }
+  assert.ok(src.includes("prefers-reduced-motion: reduce"));
+  assert.ok(src.includes('data-ui-motion="none"'));
+  for (const motion of ["swing", "rise", "twinkle", "bounce", "wiggle", "spin", "draw"]) {
+    assert.ok(src.includes(`data-motion="${motion}"`), `missing icon motion ${motion}`);
+  }
+});
+
+test("Vue + React export the daily micro-interaction components", () => {
+  const vueCore = read("packages/ui/src/core.ts");
+  const reactCore = read("packages/react/src/core.ts");
+  for (const name of [
+    "UiSuccessCheck",
+    "UiFlipGroup",
+    "UiSortableList",
+    "UiThemeToggle",
+    "UiContextMenu",
+    "UiBackToTop",
+    "UiReveal",
+    "UiScrollProgress",
+  ]) {
+    assert.ok(vueCore.includes(name), `Vue core missing ${name}`);
+    assert.ok(reactCore.includes(name), `React core missing ${name}`);
+  }
+});
+
+test("UiSidebarNav carries icon + iconMotion + collapsed on both frameworks", () => {
+  const vue = read("packages/ui/src/shell/UiSidebarNav.vue");
+  const react = read("packages/react/src/shell/shell.tsx");
+  for (const src of [vue, react]) {
+    assert.ok(src.includes("iconMotion"));
+    assert.ok(src.includes("collapsed"));
+    assert.ok(src.includes("ui-sidebar-icon"));
+    assert.ok(src.includes("ui-sidebar-tooltip"));
+  }
+});
+
+test("UiIcon semantic parts + liquid glass tokens ship in core.css", () => {
+  const core = read("packages/styles/core.css");
+  for (const cls of [".ui-icon-part-flip", ".ui-icon-part-draw", ".ui-icon-part-page",
+    ".ui-icon-part-sparkle", ".ui-icon-part-gauge", ".ui-liquid-glass",
+    "--ui-lg-filter", "--ui-lg-edge-light", "--ui-lg-inner-glow", "corner-shape: squircle",
+    "prefers-reduced-transparency"]) {
+    assert.ok(core.includes(cls), `missing ${cls}`);
+  }
+  assert.ok(read("packages/ui/src/core.ts").includes("UiIcon"));
+  assert.ok(read("packages/react/src/core.ts").includes("UiIcon"));
+});
+
+test("app shell standard件 export on both frameworks", () => {
+  const vue = read("packages/ui/src/core.ts");
+  const react = read("packages/react/src/core.ts");
+  for (const n of ["UiAppShell", "UiTopbar", "UiUserMenu", "UiInstanceSwitcher"]) {
+    assert.ok(vue.includes(n), `Vue missing ${n}`);
+    assert.ok(react.includes(n), `React missing ${n}`);
+  }
+  const core = read("packages/styles/core.css");
+  for (const cls of [".ui-app-shell", ".ui-topbar", ".ui-user-menu-popover", ".ui-instance-switcher-trigger", ".ui-skip-link"]) {
+    assert.ok(core.includes(cls), `missing ${cls}`);
+  }
+});

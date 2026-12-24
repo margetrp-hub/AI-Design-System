@@ -19,6 +19,15 @@ import {
   UiAsyncState,
   UiMagneticField,
   UiRippleSurface,
+  UiSidebarNav,
+  UiSuccessCheck,
+  UiFlipGroup,
+  UiSortableList,
+  UiThemeToggle,
+  UiContextMenu,
+  UiSwitch,
+  UiCheckbox,
+  UiIcon,
 } from "@ai-design-system/ui";
 import DemoCard from "./DemoCard.vue";
 
@@ -118,6 +127,32 @@ async function load(fail = false) {
   }
 }
 onUnmounted(() => request?.abort());
+const dailyNav = ref("home");
+const dailyCollapsed = ref(false);
+const dailyMode = ref<"light" | "dark">("light");
+const dailyBadge = ref(3);
+const dailyError = ref("");
+const dailyEmail = ref("");
+const dailySuccess = ref(false);
+const dailyItems = ref([
+  { id: "a", label: "工作台" },
+  { id: "b", label: "智能调控" },
+  { id: "c", label: "财务核账" },
+  { id: "d", label: "系统设置" },
+]);
+const dailySort = ref([...dailyItems.value]);
+function shuffleDaily() {
+  dailyItems.value = [...dailyItems.value].reverse();
+}
+function submitDaily() {
+  if (!dailyEmail.value.includes("@")) {
+    dailyError.value = "邮箱格式不正确";
+    dailySuccess.value = false;
+    return;
+  }
+  dailyError.value = "";
+  dailySuccess.value = true;
+}
 </script>
 <template>
   <section class="motion-examples" aria-label="动效演示">
@@ -409,5 +444,51 @@ onUnmounted(() => request?.abort());
         </div>
       </div>
     </details>
+      <DemoCard title="日常微交互" names="UiSidebarNav / UiSuccessCheck / UiFlipGroup / UiSortableList / UiThemeToggle / UiContextMenu" code="UiSidebarNav icon + iconMotion + collapsed">
+        <div style="display:grid;gap:16px">
+          <div style="display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap">
+            <UiSidebarNav v-model:active-id="dailyNav" :collapsed="dailyCollapsed" label="日常导航演示" :items="[
+              { id: 'home', label: '工作台', icon: '◈', iconMotion: 'swing' },
+              { id: 'auto', label: '智能调控', icon: '✦', iconMotion: 'twinkle', badge: dailyBadge },
+              { id: 'chart', label: '经营分析', icon: '↗', iconMotion: 'rise' },
+              { id: 'shield', label: '安全防护', icon: '⛨', iconMotion: 'wiggle' },
+              { id: 'bot', label: '分组运营', icon: '◎', iconMotion: 'bounce' },
+            ]" />
+            <div style="display:grid;gap:10px">
+              <UiButton size="sm" @click="dailyCollapsed = !dailyCollapsed">{{ dailyCollapsed ? "展开侧栏" : "折叠侧栏" }}</UiButton>
+              <UiButton size="sm" @click="dailyBadge++">未读 +1（徽章 pop）</UiButton>
+              <div style="display:flex;gap:8px;align-items:center"><UiThemeToggle v-model="dailyMode" /><span>{{ dailyMode }}</span></div>
+              <UiSuccessCheck :key="String(dailySuccess)" v-if="dailySuccess" />
+            </div>
+          </div>
+          <div style="display:flex;gap:8px;align-items:end;flex-wrap:wrap">
+            <UiInput v-model="dailyEmail" label="邮箱" :error="dailyError" placeholder="you@example.com" />
+            <UiButton variant="primary" :success="dailySuccess" @click="submitDaily">{{ dailySuccess ? "已提交" : "提交" }}</UiButton>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+            <div>
+              <UiButton size="sm" @click="shuffleDaily">反转列表（FLIP）</UiButton>
+              <UiFlipGroup :items="dailyItems" style="display:grid;gap:6px;margin-top:8px">
+                <template #default="{ item }"><div style="padding:8px 10px;border:1px solid var(--ui-border);border-radius:10px;background:var(--ui-surface)">{{ item.label }}</div></template>
+              </UiFlipGroup>
+            </div>
+            <UiSortableList v-model:items="dailySort" label="拖拽排序演示" />
+          </div>
+          <UiContextMenu :items="[{ id: 'open', label: '打开', shortcut: 'Enter' }, { id: 'rename', label: '重命名', shortcut: 'F2' }, { id: 'delete', label: '删除', danger: true }]">
+            <div style="padding:18px;border:1px dashed var(--ui-border);border-radius:12px;text-align:center">在此区域右键试试 UiContextMenu</div>
+          </UiContextMenu>
+          <div style="display:flex;gap:14px;flex-wrap:wrap;align-items:center">
+            <UiIcon v-for="n in ['home','task','book','sparkles','gauge','activity','search','settings','bell','folder','chart','shield','bot','key','layers','receipt','server','grid','message','calendar']" :key="n" :name="n" :size="26" />
+          </div>
+          <div class="ui-liquid-glass" style="padding:20px">
+            <strong>液态玻璃</strong>
+            <p style="margin:6px 0 0;color:var(--ui-muted)">边缘高光 · 折射透色 · 内高光 · 连续圆角 · 柔影（.ui-liquid-glass）</p>
+          </div>
+          <div style="display:flex;gap:18px;align-items:center">
+            <UiSwitch label="弹性开关" />
+            <UiCheckbox label="对勾描出" />
+          </div>
+        </div>
+      </DemoCard>
   </section>
 </template>
