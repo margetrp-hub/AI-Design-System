@@ -117,6 +117,7 @@ test('v1.1.0 style modularity, Tier-1 per-language stylesheets, chart palette, v
   assert.equal(typeof shaders.flutedGlass, 'string')
   assert.ok(shaders.fluid.includes('uniform float progress;'))
   assert.ok(shaders.flutedGlass.includes('uniform float progress;'))
+  assert.match(coreCss, /\.ui-ap-card\s*\{[^}]*border-radius:\s*min\(calc\(var\(--ui-radius/)
   assert.match(coreCss, /scrollbar-width:\s*thin;/)
   assert.match(coreCss, /scrollbar-color:\s*var\(--ui-scrollbar-thumb\)/)
   assert.match(coreCss, /prefers-contrast:\s*more/)

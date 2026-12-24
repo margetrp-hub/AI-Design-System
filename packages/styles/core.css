@@ -7224,7 +7224,7 @@ html[data-ui-scrollbar-autohide="true"]::-webkit-scrollbar-corner,
   flex-direction: column;
   gap: 6px;
   padding: 6px;
-  border-radius: calc(var(--ui-radius, 8px) + 2px);
+  border-radius: min(calc(var(--ui-radius,8px) + 2px),14px);
   border: 1px solid color-mix(in srgb, var(--ui-border, #dedfe4) 88%, transparent);
   background: color-mix(in srgb, var(--ui-soft, #f7f7f8) 55%, var(--ui-surface, #ffffff));
   color: var(--ui-text, inherit);
