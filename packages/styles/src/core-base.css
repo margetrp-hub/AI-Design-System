@@ -6,7 +6,7 @@
 :where(.ui-theme) :where(button, input, select, textarea) {
   font: inherit;
 }
-:where(.ui-theme) {
+.ui-theme {
   --ui-border-subtle: color-mix(in srgb, var(--ui-border) 64%, transparent);
   --ui-border-strong: color-mix(in srgb, var(--ui-input-border) 80%, var(--ui-border));
   --ui-control-track: color-mix(in srgb, var(--ui-muted) 28%, var(--ui-border));
@@ -22,6 +22,19 @@
   --ui-shadow-optical-md: 0 0 0 1px color-mix(in srgb, var(--ui-border) 92%, transparent), 0 1px 1px -0.5px rgba(15, 23, 42, 0.05), 0 3px 3px -1.5px rgba(15, 23, 42, 0.05), 0 6px 6px -3px rgba(15, 23, 42, 0.05), 0 12px 12px -6px rgba(15, 23, 42, 0.04);
   --ui-shadow-optical-lg: 0 0 0 1px color-mix(in srgb, var(--ui-border) 96%, transparent), 0 2px 2px -1px rgba(15, 23, 42, 0.06), 0 6px 6px -3px rgba(15, 23, 42, 0.06), 0 14px 18px -8px rgba(15, 23, 42, 0.08), 0 28px 38px -14px rgba(15, 23, 42, 0.12);
   --ui-corner-shape: squircle;
+  /* Radius ladder derives from --ui-radius: one shape language per theme. */
+  --ui-radius-xs: min(calc(var(--ui-radius)*.5),4px);
+  --ui-radius-sm: min(calc(var(--ui-radius)*.75),6px);
+  --ui-radius-md: min(var(--ui-radius),10px);
+  --ui-radius-lg: min(calc(var(--ui-radius)*1.5),14px);
+  --ui-radius-xl: min(calc(var(--ui-radius)*2),18px);
+  --ui-radius-control: var(--ui-radius);
+  --ui-radius-field: min(var(--ui-radius),12px);
+  --ui-radius-inner: max(0px,calc(min(var(--ui-radius),14px) - 3px));
+  --ui-radius-chip: var(--ui-radius);
+  --ui-border-control: color-mix(in srgb, var(--ui-border) 72%, transparent);
+  --ui-shadow-control: var(--ui-rim-top), 0 1px 2px color-mix(in srgb, var(--ui-text) 5%, transparent);
+  --ui-shadow-track: inset 0 1px 3px color-mix(in srgb, var(--ui-text) 7%, transparent), inset 0 0 0 1px var(--ui-border-control);
   text-autospace: normal;
   font-kerning: normal;
   font-optical-sizing: auto;
@@ -89,10 +102,11 @@
   min-width: 0;
   min-height: var(--ui-control);
   padding: 6px 13px;
-  border: 1px solid var(--ui-border);
-  border-radius: var(--ui-radius);
+  border: 1px solid var(--ui-border-control);
+  border-radius: var(--ui-radius-control);
   color: var(--ui-text);
-  background: var(--ui-surface);
+  background: color-mix(in srgb, var(--ui-soft) 28%, var(--ui-surface));
+  box-shadow: var(--ui-shadow-control);
   font-weight: 500;
   cursor: pointer;
   line-height: 1.35;
@@ -115,9 +129,9 @@
     border-color: var(--ui-border-strong, color-mix(in srgb, var(--ui-input-border) 72%, var(--ui-border)));
   }
   .ui-button[data-variant="primary"]:hover:not(:disabled):not([aria-disabled="true"]) {
-    background: linear-gradient(180deg, color-mix(in srgb, var(--ui-accent) 82%, #ffffff), color-mix(in srgb, var(--ui-accent) 92%, #000000));
+    background: linear-gradient(180deg, color-mix(in srgb, var(--ui-accent) 90%, #ffffff), color-mix(in srgb, var(--ui-accent) 88%, var(--ui-text)));
     transform: translateY(-1px);
-    box-shadow: inset 0 1px 0 color-mix(in srgb, var(--ui-on-accent) 28%, transparent), inset 0 -1px 0 color-mix(in srgb, var(--ui-text) 18%, transparent), 0 8px 20px -6px color-mix(in srgb, var(--ui-accent) 55%, transparent);
+    box-shadow: inset 0 1px 0 color-mix(in srgb, var(--ui-on-accent) 22%, transparent), inset 0 -1px 0 color-mix(in srgb, var(--ui-text) 14%, transparent), 0 6px 16px -6px color-mix(in srgb, var(--ui-accent) 42%, transparent);
   }
   .ui-button[data-variant="primary"]:hover svg { transform: translateX(2px); }
   .ui-button[data-variant="link"]:hover:not(:disabled):not([aria-disabled="true"]) {
@@ -174,15 +188,15 @@
   transition: none;
 }
 .ui-button[data-variant="primary"] {
-  background: linear-gradient(180deg, color-mix(in srgb, var(--ui-accent) 88%, #ffffff), color-mix(in srgb, var(--ui-accent) 94%, #000000));
+  background: linear-gradient(180deg, color-mix(in srgb, var(--ui-accent) 94%, #ffffff), color-mix(in srgb, var(--ui-accent) 90%, var(--ui-text)));
   color: var(--ui-on-accent);
-  border-color: color-mix(in srgb, var(--ui-accent) 78%, #000000);
+  border-color: color-mix(in srgb, var(--ui-accent) 72%, var(--ui-text));
   font-weight: 600;
   letter-spacing: .01em;
   box-shadow:
     inset 0 1px 0 color-mix(in srgb, var(--ui-on-accent) 24%, transparent),
     inset 0 -1px 0 color-mix(in srgb, var(--ui-text) 16%, transparent),
-    0 4px 14px -4px color-mix(in srgb, var(--ui-accent) 48%, transparent);
+    0 3px 10px -4px color-mix(in srgb, var(--ui-accent) 38%, transparent);
 }
 .ui-button[data-variant="primary"] svg { transition: transform var(--ui-fast) var(--ui-ease-out, var(--ui-ease)); }
 .ui-button[data-variant="ghost"] {
@@ -238,11 +252,11 @@
   width: 100%;
   min-width: 0;
   padding: 6px 11px;
-  border: 1px solid color-mix(in srgb, var(--ui-input-border) 68%, var(--ui-border));
-  border-radius: var(--ui-radius);
+  border: 1px solid color-mix(in srgb, var(--ui-input-border) 52%, var(--ui-border));
+  border-radius: var(--ui-radius-field);
   color: var(--ui-text);
   background-color: var(--ui-surface);
-  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.025);
+  box-shadow: inset 0 1px 2px color-mix(in srgb, var(--ui-text) 4%, transparent);
   line-height: 1.35;
   transition:
     border-color var(--ui-fast) var(--ui-ease-smooth, var(--ui-ease)),
@@ -297,7 +311,7 @@ select.ui-input,
   align-items: center;
   gap: 5px;
   padding: 2px 8px;
-  border-radius: 5px;
+  border-radius: var(--ui-radius-chip);
   font-size: 0.82em;
   line-height: 1.7;
   font-weight: 500;
@@ -492,9 +506,9 @@ select.ui-input,
 .ui-switch-track {
   width: 36px;
   height: 20px;
-  border-radius: 999px;
-  background: var(--ui-control-track, color-mix(in srgb, var(--ui-muted) 32%, var(--ui-border)));
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ui-text) 6%, transparent);
+  border-radius: var(--ui-radius-pill);
+  background: var(--ui-control-track);
+  box-shadow: inset 0 1px 3px color-mix(in srgb, var(--ui-text) 14%, transparent), inset 0 0 0 1px color-mix(in srgb, var(--ui-text) 5%, transparent);
   display: flex;
   align-items: center;
   padding: 2px;
@@ -521,7 +535,8 @@ select.ui-input,
   transform: scale(0.94);
 }
 .ui-switch input:checked + .ui-switch-track {
-  background: var(--ui-accent);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--ui-accent) 92%, #ffffff), color-mix(in srgb, var(--ui-accent) 90%, var(--ui-text)));
+  box-shadow: inset 0 1px 2px color-mix(in srgb, var(--ui-text) 18%, transparent), inset 0 0 0 1px color-mix(in srgb, var(--ui-accent) 70%, var(--ui-text));
 }
 .ui-switch input:checked + .ui-switch-track > span {
   transform: translateX(16px);
@@ -606,7 +621,7 @@ select.ui-input,
   max-width: 100%;
   overflow-x: auto;
   border: 1px solid var(--ui-border);
-  border-radius: min(var(--ui-radius), 12px);
+  border-radius: min(var(--ui-radius),12px);
 }
 .ui-table-scroll[data-sticky-header="true"] {
   overflow-y: auto;
@@ -777,7 +792,7 @@ select.ui-input,
     transform var(--ui-fast) var(--ui-ease-snappy, var(--ui-ease));
 }
 .ui-checkbox {
-  border-radius: 5px;
+  border-radius: var(--ui-radius-sm);
 }
 @media (hover: hover) and (pointer: fine) {
   :is(.ui-checkbox, .ui-radio):hover:not(:disabled):not([data-state="checked"]):not([data-state="indeterminate"]):not(:checked) {
@@ -901,7 +916,7 @@ select.ui-input,
   bottom: 0;
   width: 100px;
   height: 2px;
-  border-radius: 999px;
+  border-radius: var(--ui-radius-pill);
   background: var(--ui-accent);
   transform-origin: left center;
   transform: translate3d(var(--ui-tab-indicator-x, 0px), 0, 0)
@@ -1015,7 +1030,7 @@ select.ui-input,
 .ui-tooltip {
   z-index: calc(var(--ui-overlay-z) + 10);
   border: 1px solid var(--ui-border);
-  border-radius: min(var(--ui-radius), 12px);
+  border-radius: min(var(--ui-radius),12px);
   background: var(--ui-raised);
   color: var(--ui-text);
   box-shadow: var(--ui-overlay-shadow);
@@ -1076,7 +1091,7 @@ select.ui-input,
   height: 20px;
   padding: 0 5px;
   border: 1px solid color-mix(in srgb, var(--ui-border) 88%, var(--ui-text));
-  border-radius: 5px;
+  border-radius: var(--ui-radius-sm);
   background: color-mix(in srgb, var(--ui-soft) 72%, var(--ui-surface));
   box-shadow:
     inset 0 1px 0 color-mix(in srgb, #fff 50%, transparent),
@@ -1264,7 +1279,7 @@ select.ui-input,
   gap: 10px;
   padding: 12px 14px;
   border: 1px solid var(--ui-border);
-  border-radius: min(var(--ui-radius), 12px);
+  border-radius: min(var(--ui-radius),12px);
   background: var(--ui-soft);
 }
 .ui-alert:not(:has(p)) {
@@ -1331,7 +1346,7 @@ select.ui-input,
   overflow: hidden;
   display: block;
   height: 12px;
-  border-radius: 4px;
+  border-radius: var(--ui-radius-xs);
   background: var(--ui-soft);
   contain: strict;
 }
@@ -1378,7 +1393,7 @@ select.ui-input,
 .ui-progress-track {
   overflow: hidden;
   height: 7px;
-  border-radius: 7px;
+  border-radius: var(--ui-radius-md);
   background: var(--ui-border);
   contain: strict;
 }
@@ -1738,7 +1753,7 @@ select.ui-input,
   white-space: nowrap;
   background: transparent;
   border: 0;
-  border-radius: 4px;
+  border-radius: var(--ui-radius-xs);
   color: inherit;
   padding: 2px 4px;
   margin: -2px -4px;
@@ -1786,7 +1801,7 @@ select.ui-input,
   position: relative;
   flex: 1;
   height: 4px;
-  border-radius: 999px;
+  border-radius: var(--ui-radius-pill);
   background: color-mix(in srgb, var(--ui-border) 90%, var(--ui-soft));
 }
 .ui-slider-range {
@@ -1835,7 +1850,7 @@ select.ui-input,
   min-height: var(--ui-control);
   padding: 7px;
   border: 1px solid var(--ui-input-border);
-  border-radius: min(var(--ui-radius), 12px);
+  border-radius: min(var(--ui-radius),12px);
   background: var(--ui-surface);
 }
 .ui-tags:focus-within {
@@ -1851,7 +1866,7 @@ select.ui-input,
   align-items: center;
   gap: 6px;
   padding: 2px 7px;
-  border-radius: 4px;
+  border-radius: var(--ui-radius-xs);
   background: var(--ui-accent-soft);
   color: var(--ui-accent);
   font-size: 0.9em;
@@ -1940,7 +1955,7 @@ select.ui-input,
   text-align: center;
   padding: 24px;
   border: 1px dashed var(--ui-input-border);
-  border-radius: min(var(--ui-radius), 12px);
+  border-radius: min(var(--ui-radius),12px);
   background: var(--ui-soft);
 }
 .ui-file-drop strong {
@@ -1994,7 +2009,7 @@ select.ui-input,
 .ui-split-group {
   height: 320px !important;
   border: 1px solid var(--ui-border);
-  border-radius: min(var(--ui-radius), 12px);
+  border-radius: min(var(--ui-radius),12px);
 }
 .ui-split-panel {
   padding: 16px;
@@ -2014,7 +2029,7 @@ select.ui-input,
 .ui-resize-handle > span {
   height: 28px;
   width: 3px;
-  border-radius: 3px;
+  border-radius: var(--ui-radius-xs);
   background: var(--ui-input-border);
 }
 .ui-resize-handle[data-state="drag"],
@@ -2484,7 +2499,7 @@ select.ui-input,
   min-width: 0;
   border: 1px solid var(--ui-border);
   background: var(--ui-surface);
-  border-radius: 10px;
+  border-radius: var(--ui-radius-lg);
   overflow: hidden;
   color: var(--ui-text);
 }
@@ -2503,7 +2518,7 @@ select.ui-input,
   padding: 8px 10px;
   color: var(--ui-muted);
   background: transparent;
-  border-radius: 5px;
+  border-radius: var(--ui-radius-sm);
   font-size: 12px;
 }
 .ui-viewport-frame button[aria-pressed="true"] {
@@ -2544,7 +2559,7 @@ select.ui-input,
   border: 1px solid var(--ui-border);
   background: var(--ui-canvas);
   color: var(--ui-text);
-  border-radius: 4px;
+  border-radius: var(--ui-radius-xs);
   padding: 4px;
 }
 .ui-viewport-stage {
@@ -3045,7 +3060,7 @@ select.ui-input,
   gap: 6px;
   padding: 3px 9px;
   border: 1px solid var(--ui-border);
-  border-radius: 999px;
+  border-radius: var(--ui-radius-pill);
   background: var(--ui-lifecycle-bg);
   color: var(--ui-text);
   font-size: 12px;
@@ -3095,7 +3110,7 @@ select.ui-input,
 }
 .ui-task-lifecycle-evidence {
   padding: 1px 5px;
-  border-radius: 4px;
+  border-radius: var(--ui-radius-xs);
   background: color-mix(in srgb, var(--ui-surface) 75%, transparent);
   color: var(--ui-muted);
   font-family: var(--ui-font-mono);
@@ -3104,7 +3119,7 @@ select.ui-input,
 .ui-task-lifecycle-action {
   padding: 1px 7px;
   border: 1px solid color-mix(in srgb, var(--ui-lifecycle-color) 42%, var(--ui-border));
-  border-radius: 999px;
+  border-radius: var(--ui-radius-pill);
   background: var(--ui-surface);
   color: var(--ui-text);
   font-size: 11px;
@@ -3125,7 +3140,7 @@ select.ui-input,
   background: var(--ui-soft);
 }
 .ui-locale-switcher[data-variant="pill"] {
-  border-radius: 999px;
+  border-radius: var(--ui-radius-pill);
 }
 .ui-locale-switcher-btn {
   display: inline-flex;
@@ -3134,7 +3149,7 @@ select.ui-input,
   min-height: 28px;
   padding: 3px 9px;
   border: 1px solid transparent;
-  border-radius: calc(var(--ui-radius) - 2px);
+  border-radius: var(--ui-radius-inner);
   background: transparent;
   color: var(--ui-muted);
   font-size: 12px;
@@ -3142,7 +3157,7 @@ select.ui-input,
   cursor: pointer;
 }
 .ui-locale-switcher[data-variant="pill"] .ui-locale-switcher-btn {
-  border-radius: 999px;
+  border-radius: var(--ui-radius-pill);
 }
 .ui-locale-switcher-btn[aria-pressed="true"] {
   background: var(--ui-surface);

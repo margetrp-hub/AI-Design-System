@@ -157,26 +157,28 @@ const coreLayers = [
 ]
   .map((file) => read(path.join(srcDir, file)).trimEnd());
 
+// Generated bundles strip source comments (kept in src/) to stay in budget.
+const stripComments = (css) => css.replace(/\/\*[\s\S]*?\*\//g, "");
 const coreOut =
   bannerCore +
-  coreLayers.join("\n\n") +
+  stripComments(coreLayers.join("\n\n")) +
   "\n";
 
 const aiOut =
   bannerAi +
-  read(path.join(srcDir, "ai-base.css")).trimEnd() +
+  stripComments(read(path.join(srcDir, "ai-base.css"))).trimEnd() +
   "\n\n" +
-  read(path.join(srcDir, "agent.css")).trimEnd() +
+  stripComments(read(path.join(srcDir, "agent.css"))).trimEnd() +
   "\n";
 
 const kineticOut =
   bannerKinetic +
-  read(path.join(srcDir, "kinetic.css")).trimEnd() +
+  stripComments(read(path.join(srcDir, "kinetic.css"))).trimEnd() +
   "\n";
 
 const desktopShellOut =
   bannerDesktopShell +
-  read(path.join(srcDir, "desktop-shell.css")).trimEnd() +
+  stripComments(read(path.join(srcDir, "desktop-shell.css"))).trimEnd() +
   "\n";
 
 const languagesCss = read(path.join(stylesDir, "languages.css"));

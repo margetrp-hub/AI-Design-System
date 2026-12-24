@@ -558,7 +558,7 @@
 .ui-bullet-nums,.ui-viz-legend{display:inline-flex;align-items:baseline;gap:var(--ui-space-2);flex-wrap:wrap;font-size:var(--ui-font-caption)}
 .ui-bullet-val{font-weight:600;color:var(--ui-text)}
 .ui-bullet-target,.ui-viz-muted,.ui-mbar-hint{font-size:11.5px;color:var(--ui-muted)}
-.ui-bullet-delta{font-size:var(--ui-font-micro);font-weight:600;padding:1px 5px;border-radius:3px;background:var(--ui-soft);color:var(--ui-muted)}
+.ui-bullet-delta{font-size:var(--ui-font-micro);font-weight:600;padding:1px 5px;border-radius: var(--ui-radius-xs);background:var(--ui-soft);color:var(--ui-muted)}
 .ui-bullet-delta[data-tone="success"]{background:var(--ui-success-soft);color:var(--ui-success)}
 .ui-bullet-delta[data-tone="warning"]{background:var(--ui-warning-soft);color:var(--ui-warning)}
 .ui-bullet-delta[data-tone="danger"]{background:var(--ui-danger-soft);color:var(--ui-danger)}

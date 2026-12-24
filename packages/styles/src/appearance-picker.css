@@ -248,7 +248,7 @@
   flex-direction: column;
   gap: 6px;
   padding: 6px;
-  border-radius: calc(var(--ui-radius, 8px) + 2px);
+  border-radius: min(calc(var(--ui-radius, 8px) + 2px), 14px);
   border: 1px solid color-mix(in srgb, var(--ui-border, #dedfe4) 88%, transparent);
   background: color-mix(in srgb, var(--ui-soft, #f7f7f8) 55%, var(--ui-surface, #ffffff));
   color: var(--ui-text, inherit);
@@ -282,7 +282,7 @@
   right: 8px;
   width: 16px;
   height: 16px;
-  border-radius: 999px;
+  border-radius: var(--ui-radius-pill);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -333,7 +333,7 @@
 .ui-ap-mini-win {
   position: relative;
   height: 46px;
-  border-radius: 7px;
+  border-radius: var(--ui-radius-md);
   overflow: hidden;
   background: var(--ap-bg, var(--ui-canvas, #f4f6fb));
   border: 1px solid var(--ap-border, rgba(128, 128, 128, 0.22));
@@ -361,7 +361,7 @@
 .ui-ap-mini-dot {
   width: 4px;
   height: 4px;
-  border-radius: 999px;
+  border-radius: var(--ui-radius-pill);
   background: var(--ap-accent, var(--ui-accent, #0e63e5));
   opacity: 0.85;
 }
@@ -369,7 +369,7 @@
 .ui-ap-mini-dot-muted {
   width: 4px;
   height: 4px;
-  border-radius: 999px;
+  border-radius: var(--ui-radius-pill);
   background: var(--ap-text, var(--ui-text, #1e293b));
   opacity: 0.28;
 }
@@ -378,7 +378,7 @@
   margin-left: auto;
   width: 18px;
   height: 4px;
-  border-radius: 999px;
+  border-radius: var(--ui-radius-pill);
   background: var(--ap-accent, var(--ui-accent, #0e63e5));
 }
 
@@ -391,13 +391,13 @@
 }
 
 .ui-ap-mini-rail {
-  border-radius: 4px;
+  border-radius: var(--ui-radius-xs);
   background: var(--ap-surface, rgba(255, 255, 255, 0.86));
   opacity: 0.82;
 }
 
 .ui-ap-mini-main {
-  border-radius: 4px;
+  border-radius: var(--ui-radius-xs);
   background: var(--ap-surface, rgba(255, 255, 255, 0.86));
   padding: 4px 5px;
   display: flex;
@@ -408,7 +408,7 @@
 
 .ui-ap-mini-line {
   height: 3.5px;
-  border-radius: 999px;
+  border-radius: var(--ui-radius-pill);
   background: var(--ap-text, var(--ui-text, #1e293b));
   opacity: 0.72;
 }
@@ -416,7 +416,7 @@
 .ui-ap-mini-line-short {
   width: 56%;
   height: 3px;
-  border-radius: 999px;
+  border-radius: var(--ui-radius-pill);
   background: var(--ap-accent, var(--ui-accent, #0e63e5));
   opacity: 0.56;
 }
@@ -439,7 +439,7 @@
 
 /* 1. Paper Ink (温润纸墨) — tactile rice paper + editorial header rule + vermilion stamp */
 .ui-ap-mini-win[data-pack="paper"] {
-  border-radius: 8px;
+  border-radius: var(--ui-radius-md);
   background-color: var(--ap-bg, #f6f2eb);
   background-image:
     radial-gradient(circle at 86% 18%, rgba(184, 56, 40, 0.16), transparent 54%),
@@ -454,12 +454,12 @@
 }
 
 .ui-ap-mini-win[data-pack="paper"] .ui-ap-mini-rail {
-  border-radius: 4px;
+  border-radius: var(--ui-radius-xs);
   border: 1px solid rgba(168, 150, 126, 0.3);
 }
 
 .ui-ap-mini-win[data-pack="paper"] .ui-ap-mini-main {
-  border-radius: 5px;
+  border-radius: var(--ui-radius-sm);
   border: 1px solid rgba(168, 150, 126, 0.34);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), 1px 1px 0 rgba(82, 48, 30, 0.12);
 }
@@ -473,7 +473,7 @@
 
 /* 2. Liquid Glass (液态玻璃) — luminous aurora mesh + specular dual-island squircle glass */
 .ui-ap-mini-win[data-pack="liquid"] {
-  border-radius: 11px;
+  border-radius: var(--ui-radius-lg);
   background:
     radial-gradient(circle at 18% 18%, rgba(56, 189, 248, 0.52), transparent 56%),
     radial-gradient(circle at 86% 84%, rgba(99, 102, 241, 0.4), transparent 58%),
@@ -493,7 +493,7 @@
 
 .ui-ap-mini-win[data-pack="liquid"] .ui-ap-mini-rail,
 .ui-ap-mini-win[data-pack="liquid"] .ui-ap-mini-main {
-  border-radius: 7px;
+  border-radius: var(--ui-radius-md);
   background: rgba(255, 255, 255, 0.66);
   border: 1px solid rgba(255, 255, 255, 0.86);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92), 0 4px 10px rgba(15, 34, 66, 0.1);
@@ -509,13 +509,13 @@
 .ui-ap-mini-win[data-pack="liquid"] .ui-ap-mini-pill {
   width: 22px;
   height: 5px;
-  border-radius: 999px;
+  border-radius: var(--ui-radius-pill);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), 0 2px 6px rgba(0, 122, 255, 0.42);
 }
 
 /* 3. Obsidian Gold (黑金奢曜) — ALWAYS deep obsidian + 24K brushed champagne gold rim */
 .ui-ap-mini-win[data-pack="frost-gold"] {
-  border-radius: 9px;
+  border-radius: var(--ui-radius-lg);
   background:
     radial-gradient(circle at 84% 16%, rgba(226, 190, 104, 0.36), transparent 54%),
     repeating-linear-gradient(135deg, rgba(226, 190, 104, 0.05) 0 1px, transparent 1px 4px),
@@ -554,7 +554,7 @@
 
 /* 4. Minimal Grid (极简工程) — stark coordinate grid + sharp hairline geometry + zero shadow */
 .ui-ap-mini-win[data-pack="ink"] {
-  border-radius: 3px;
+  border-radius: var(--ui-radius-xs);
   background-color: var(--ap-bg, #ffffff);
   background-image:
     linear-gradient(to right, rgba(15, 23, 42, 0.075) 1px, transparent 1px),
@@ -599,7 +599,7 @@
 
 /* Extended pack miniature accents for optional 12-pack drawer */
 .ui-ap-mini-win[data-pack="pop"] {
-  border-radius: 4px;
+  border-radius: var(--ui-radius-xs);
   border: 1.5px solid #111111;
   box-shadow: 2px 2px 0 #111111;
 }
@@ -612,12 +612,12 @@
   border-radius: 0;
 }
 .ui-ap-mini-win[data-pack="obsidian"] {
-  border-radius: 8px;
+  border-radius: var(--ui-radius-md);
   border-color: rgba(167, 139, 250, 0.42);
   background-image: radial-gradient(circle at 82% 16%, rgba(167, 139, 250, 0.28), transparent 56%);
 }
 .ui-ap-mini-win[data-pack="bento"] {
-  border-radius: 10px;
+  border-radius: var(--ui-radius-lg);
 }
 
 /* Optional collapsible "More styles (all 12)" drawer */
@@ -629,7 +629,7 @@
   align-self: flex-start;
   margin-top: 1px;
   padding: 3px 8px;
-  border-radius: 999px;
+  border-radius: var(--ui-radius-pill);
   border: 1px solid color-mix(in srgb, var(--ui-border, #dedfe4) 85%, transparent);
   background: color-mix(in srgb, var(--ui-soft, #f4f5f7) 68%, transparent);
   color: var(--ui-muted, #61636c);
@@ -703,7 +703,7 @@
   width: 30px;
   height: 30px;
   padding: 0;
-  border-radius: 999px;
+  border-radius: var(--ui-radius-pill);
   border: 2px solid color-mix(in srgb, var(--ui-surface, #ffffff) 88%, transparent);
   box-shadow:
     0 0 0 1px color-mix(in srgb, var(--ui-border, #dedfe4) 95%, transparent),
@@ -823,7 +823,7 @@
   font-size: 11px;
   font-weight: 500;
   padding: 2px 6px;
-  border-radius: 5px;
+  border-radius: var(--ui-radius-sm);
   cursor: pointer;
 }
 

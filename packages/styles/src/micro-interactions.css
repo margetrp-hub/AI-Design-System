@@ -1189,7 +1189,7 @@
   padding: 5px;
   list-style: none;
   border: 1px solid var(--ui-border);
-  border-radius: 14px;
+  border-radius: var(--ui-panel-radius);
   background: color-mix(in srgb, var(--ui-raised, var(--ui-surface)) 94%, transparent);
   backdrop-filter: blur(14px) saturate(1.4);
   -webkit-backdrop-filter: blur(14px) saturate(1.4);
@@ -1208,7 +1208,7 @@
   align-items: center;
   gap: 9px;
   padding: 7px var(--ui-space-25);
-  border-radius: 9px;
+  border-radius: var(--ui-radius-lg);
   color: var(--ui-text);
   font-size: 13.5px;
   cursor: pointer;

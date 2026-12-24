@@ -23,7 +23,7 @@ const DEFINITION_FILES = new Set([
 export const BUDGETS = {
   color: 127,
   spacing: 90,
-  radius: 15,
+  radius: 5,
   shadow: 34,
   fontSize: 62,
   duration: 73,
