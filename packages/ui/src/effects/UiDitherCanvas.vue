@@ -6,6 +6,9 @@ import {
   type DitherMode,
 } from "@ai-design-system/effects";
 
+// Token exception: default dither tint is an artistic effect parameter
+// (mirrors the mountDitherCanvas default in @ai-design-system/effects);
+// the shader parses hex, so it cannot default to var(--ui-*).
 const props = withDefaults(
   defineProps<{
     mode?: DitherMode;

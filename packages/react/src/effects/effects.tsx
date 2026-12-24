@@ -25,6 +25,9 @@ export interface UiBackdropProps extends ComponentPropsWithoutRef<"div"> {
   onState?: (state: EffectState) => void;
   retryKey?: number;
 }
+// Token exception: default backdrop tint is an artistic effect parameter
+// (mirrors the mountBackdrop default in @ai-design-system/effects); the
+// shader parses hex, so it cannot default to var(--ui-*).
 export function UiBackdrop({
   kind = "rays",
   paused = false,

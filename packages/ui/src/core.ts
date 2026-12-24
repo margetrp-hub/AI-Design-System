@@ -409,3 +409,19 @@ export type {
   TableResizeHandleProps,
 } from "./core/table-columns";
 export type { SidebarIconMotion } from "./shell/UiSidebarNav.vue";
+export { default as UiSankeyChart } from "./data/UiSankeyChart.vue";
+export type { SankeyNodeDatum, SankeyLinkDatum, SankeyDatum } from "./data/UiSankeyChart.vue";
+export { default as UiHeatmapCalendar } from "./data/UiHeatmapCalendar.vue";
+export type { HeatmapCalendarDatum } from "./data/UiHeatmapCalendar.vue";
+export { default as UiBeeswarmChart } from "./data/UiBeeswarmChart.vue";
+export type { BeeswarmDatum } from "./data/UiBeeswarmChart.vue";
+export { default as UiSlopeChart } from "./data/UiSlopeChart.vue";
+export type { SlopeDatum } from "./data/UiSlopeChart.vue";
+export { default as UiBulletChart } from "./data/UiBulletChart.vue";
+export type { BulletDatum } from "./data/UiBulletChart.vue";
+export { default as UiTreemapChart } from "./data/UiTreemapChart.vue";
+export type { TreemapDatum } from "./data/UiTreemapChart.vue";
+export { default as UiRiverChart } from "./data/UiRiverChart.vue";
+export type { RiverSeriesDatum } from "./data/UiRiverChart.vue";
+export { default as UiRoseChart } from "./data/UiRoseChart.vue";
+export type { RoseDatum } from "./data/UiRoseChart.vue";

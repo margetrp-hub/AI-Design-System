@@ -3371,9 +3371,9 @@ select.ui-input,
 :where(.ui-theme) .ui-task-log :where(input, textarea, select):-webkit-autofill,
 :where(.ui-theme) .ui-task-log :where(input, textarea, select):-webkit-autofill:hover,
 :where(.ui-theme) .ui-task-log :where(input, textarea, select):-webkit-autofill:focus {
-  -webkit-text-fill-color: var(--task-text, #e7e7ed);
-  caret-color: var(--task-text, #e7e7ed);
-  box-shadow: 0 0 0 1000px var(--task-bg, #1e1e22) inset;
+  -webkit-text-fill-color: var(--task-text, var(--ui-surface));
+  caret-color: var(--task-text, var(--ui-surface));
+  box-shadow: 0 0 0 1000px var(--task-bg, var(--ui-text)) inset;
 }
 
 /* P0.3: Search inputs — hide Chromium's default blue cancel button */
@@ -3455,8 +3455,8 @@ select.ui-input,
 }
 
 :where(.ui-theme) .ui-task-toolbar select :where(option, optgroup) {
-  background-color: var(--task-bg, #1e1e22);
-  color: var(--task-text, #e7e7ed);
+  background-color: var(--task-bg, var(--ui-text));
+  color: var(--task-text, var(--ui-surface));
 }
 
 @supports (appearance: base-select) {
@@ -3490,7 +3490,7 @@ select.ui-input,
   }
 
   :where(.ui-theme) .ui-task-toolbar select::picker-icon {
-    background-color: var(--task-muted, #a6a6b6);
+    background-color: var(--task-muted, var(--ui-muted));
   }
 
   :where(.ui-theme) :where(select.ui-input, select.ui-select, .ui-select, .ui-task-toolbar select):open::picker-icon {
@@ -3503,7 +3503,7 @@ select.ui-input,
     border-radius: min(var(--ui-radius, 8px), 12px);
     background: var(--ui-raised, var(--ui-surface));
     color: var(--ui-text);
-    box-shadow: var(--ui-overlay-shadow, 0 12px 32px rgba(15, 23, 42, 0.16));
+    box-shadow: var(--ui-overlay-shadow);
     padding: 4px;
     margin-block: 4px;
     max-height: min(320px, 50vh);
@@ -3511,11 +3511,11 @@ select.ui-input,
   }
 
   :where(.ui-theme) .ui-task-toolbar select::picker(select) {
-    border: 1px solid #ffffff25;
+    border: 1px solid color-mix(in srgb, var(--task-text, var(--ui-surface)) 15%, transparent);
     border-radius: 8px;
-    background: var(--task-bg, #1e1e22);
-    color: var(--task-text, #e7e7ed);
-    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+    background: var(--task-bg, var(--ui-text));
+    color: var(--task-text, var(--ui-surface));
+    box-shadow: var(--ui-overlay-shadow);
     padding: 4px;
     margin-block: 4px;
     max-height: min(280px, 45vh);
@@ -3546,13 +3546,13 @@ select.ui-input,
   }
 
   :where(.ui-theme) .ui-task-toolbar select option:where(:hover, :focus-visible) {
-    background-color: #ffffff14;
+    background-color: color-mix(in srgb, var(--task-text, var(--ui-surface)) 8%, transparent);
     outline: none;
   }
 
   :where(.ui-theme) .ui-task-toolbar select option:checked {
-    background-color: #ffffff1f;
-    color: #ffffff;
+    background-color: color-mix(in srgb, var(--task-text, var(--ui-surface)) 12%, transparent);
+    color: var(--task-text, var(--ui-surface));
     font-weight: 500;
   }
 
@@ -3600,7 +3600,7 @@ select.ui-input,
   border-radius: 999px;
   background: var(--ui-surface);
   border: 2px solid var(--ui-accent);
-  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.2);
+  box-shadow: 0 1px 3px color-mix(in srgb, var(--ui-backdrop) 50%, transparent);
   transition:
     transform var(--ui-fast, 140ms) var(--ui-ease, ease),
     box-shadow var(--ui-fast, 140ms) var(--ui-ease, ease),
@@ -3611,7 +3611,7 @@ select.ui-input,
   transform: scale(1.1);
   box-shadow:
     0 0 0 4px var(--ui-accent-soft),
-    0 1px 4px rgba(15, 23, 42, 0.22);
+    0 1px 4px color-mix(in srgb, var(--ui-backdrop) 55%, transparent);
 }
 
 :where(.ui-theme) :where(input[type="range"]:not(.ui-elastic-slider-input)):not(:disabled):active::-webkit-slider-thumb {
@@ -3638,7 +3638,7 @@ select.ui-input,
   border-radius: 999px;
   background: var(--ui-surface);
   border: 2px solid var(--ui-accent);
-  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.2);
+  box-shadow: 0 1px 3px color-mix(in srgb, var(--ui-backdrop) 50%, transparent);
   transition:
     transform var(--ui-fast, 140ms) var(--ui-ease, ease),
     box-shadow var(--ui-fast, 140ms) var(--ui-ease, ease);
@@ -3710,7 +3710,7 @@ select.ui-input,
   content: "";
   width: 11px;
   height: 11px;
-  background-color: var(--ui-on-accent, #ffffff);
+  background-color: var(--ui-on-accent);
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none'%3E%3Cpath d='M2.5 6.2l2.3 2.3L9.5 3.8' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none'%3E%3Cpath d='M2.5 6.2l2.3 2.3L9.5 3.8' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
 }
@@ -3720,7 +3720,7 @@ select.ui-input,
   width: 8px;
   height: 2px;
   border-radius: 1px;
-  background-color: var(--ui-on-accent, #ffffff);
+  background-color: var(--ui-on-accent);
 }
 
 :where(.ui-theme) :where(input[type="radio"]:not(.ui-radio):not([aria-hidden="true"])) {
@@ -3753,7 +3753,7 @@ select.ui-input,
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background-color: var(--ui-on-accent, #ffffff);
+  background-color: var(--ui-on-accent);
 }
 
 :where(.ui-theme) :where(input[type="checkbox"]:not(.ui-checkbox):not([role="switch"]):not([aria-hidden="true"]), input[type="radio"]:not(.ui-radio):not([aria-hidden="true"])):disabled {
@@ -3800,32 +3800,34 @@ select.ui-input,
   initial-value: 0px;
 }
 
+/* Literal fallbacks below mirror canonical --ui-text/--ui-soft so root-only
+   scrollbar use (no .ui-theme ancestor, hence no tokens) still renders. */
 :root[data-ui-theme="true"],
 :root[data-ui-scrollbar-autohide="true"],
 .ui-theme {
   --ui-scrollbar-size: 7px;
   --ui-scrollbar-size-compact: 5px;
-  --ui-scrollbar-thumb: color-mix(in srgb, var(--ui-text, #242529) 18%, transparent);
-  --ui-scrollbar-thumb-hover: color-mix(in srgb, var(--ui-text, #242529) 34%, transparent);
-  --ui-scrollbar-thumb-active: color-mix(in srgb, var(--ui-text, #242529) 48%, transparent);
+  --ui-scrollbar-thumb: color-mix(in srgb, var(--ui-text, #1c1d21) 18%, transparent);
+  --ui-scrollbar-thumb-hover: color-mix(in srgb, var(--ui-text, #1c1d21) 34%, transparent);
+  --ui-scrollbar-thumb-active: color-mix(in srgb, var(--ui-text, #1c1d21) 48%, transparent);
   --ui-scrollbar-track: transparent;
 }
 
 :root[data-ui-mode="dark"],
 .ui-theme[data-ui-mode="dark"] {
-  --ui-scrollbar-thumb: color-mix(in srgb, var(--ui-text, #f1f3f8) 22%, transparent);
-  --ui-scrollbar-thumb-hover: color-mix(in srgb, var(--ui-text, #f1f3f8) 38%, transparent);
-  --ui-scrollbar-thumb-active: color-mix(in srgb, var(--ui-text, #f1f3f8) 52%, transparent);
+  --ui-scrollbar-thumb: color-mix(in srgb, var(--ui-text, #f2f3f6) 22%, transparent);
+  --ui-scrollbar-thumb-hover: color-mix(in srgb, var(--ui-text, #f2f3f6) 38%, transparent);
+  --ui-scrollbar-thumb-active: color-mix(in srgb, var(--ui-text, #f2f3f6) 52%, transparent);
 }
 
 @media (prefers-contrast: more) {
   :root[data-ui-theme="true"],
   :root[data-ui-scrollbar-autohide="true"],
   .ui-theme {
-    --ui-scrollbar-thumb: color-mix(in srgb, var(--ui-text, #242529) 80%, transparent);
-    --ui-scrollbar-thumb-hover: var(--ui-text, #242529);
-    --ui-scrollbar-thumb-active: var(--ui-text, #242529);
-    --ui-scrollbar-track: var(--ui-soft, #f7f7f8);
+    --ui-scrollbar-thumb: color-mix(in srgb, var(--ui-text, #1c1d21) 80%, transparent);
+    --ui-scrollbar-thumb-hover: var(--ui-text, #1c1d21);
+    --ui-scrollbar-thumb-active: var(--ui-text, #1c1d21);
+    --ui-scrollbar-track: var(--ui-soft, #f2f3f6);
   }
 }
 
@@ -4027,13 +4029,13 @@ html[data-ui-scrollbar-autohide="true"]::-webkit-scrollbar-corner,
 .ui-scroll-y::before {
   inset-block-start: 0;
   margin-block-end: -0.75rem;
-  background: radial-gradient(farthest-side at 50% 0, rgb(0 0 0 / 0.16), transparent);
+  background: radial-gradient(farthest-side at 50% 0, color-mix(in srgb, var(--ui-backdrop) 40%, transparent), transparent);
 }
 
 .ui-scroll-y::after {
   inset-block-end: 0;
   margin-block-start: -0.75rem;
-  background: radial-gradient(farthest-side at 50% 100%, rgb(0 0 0 / 0.16), transparent);
+  background: radial-gradient(farthest-side at 50% 100%, color-mix(in srgb, var(--ui-backdrop) 40%, transparent), transparent);
 }
 
 @container scroll-state(scrollable: block-start) {
@@ -4134,6 +4136,15 @@ html[data-ui-scrollbar-autohide="true"]::-webkit-scrollbar-corner,
 }
 
 /* === Business Stat Card, Filter Bar, Date Range Picker & Bottom Nav === */
+
+:where(.ui-theme) {
+  /* minimal bottom-nav is a fixed dark bar in both modes, not theme-inverted */
+  --ui-bottom-nav-minimal-bg: #14161b;
+  --ui-bottom-nav-minimal-fg: #f1f3f7;
+  --ui-bottom-nav-minimal-border: #2b2f38;
+  --ui-bottom-nav-minimal-muted: #9ca3b0;
+  --ui-bottom-nav-minimal-current: #ffffff;
+}
 
 .ui-stat-card {
   display: grid;
@@ -4423,7 +4434,7 @@ html[data-ui-scrollbar-autohide="true"]::-webkit-scrollbar-corner,
   padding: 0 4px;
   border-radius: 99px;
   background: var(--ui-danger);
-  color: #ffffff;
+  color: var(--ui-on-accent);
   font-size: 10px;
   line-height: 16px;
   font-weight: 700;
@@ -4436,15 +4447,15 @@ html[data-ui-scrollbar-autohide="true"]::-webkit-scrollbar-corner,
   padding: 0;
 }
 .ui-bottom-nav[data-variant="minimal"] {
-  background: #14161b;
-  color: #f1f3f7;
-  border-color: #2b2f38;
+  background: var(--ui-bottom-nav-minimal-bg);
+  color: var(--ui-bottom-nav-minimal-fg);
+  border-color: var(--ui-bottom-nav-minimal-border);
 }
 .ui-bottom-nav[data-variant="minimal"] .ui-bottom-nav-item {
-  color: #9ca3b0;
+  color: var(--ui-bottom-nav-minimal-muted);
 }
 .ui-bottom-nav[data-variant="minimal"] .ui-bottom-nav-item[aria-current="page"] {
-  color: #ffffff;
+  color: var(--ui-bottom-nav-minimal-current);
 }
 .ui-bottom-nav[data-variant="floating"] {
   border-radius: 999px;
@@ -4489,7 +4500,7 @@ html[data-ui-scrollbar-autohide="true"]::-webkit-scrollbar-corner,
   background: linear-gradient(
     110deg,
     color-mix(in srgb, var(--ui-accent) 18%, var(--ui-surface)),
-    color-mix(in srgb, var(--ui-category-amber-solid, #d97706) 14%, var(--ui-surface))
+    color-mix(in srgb, var(--ui-category-amber-solid) 14%, var(--ui-surface))
   );
   backdrop-filter: blur(12px);
 }
@@ -5511,6 +5522,12 @@ html[data-ui-scrollbar-autohide="true"]::-webkit-scrollbar-corner,
 }
 
 /* Batch 2 · Domain 05 (12 Universal Data Platform & Telemetry Screen Components) */
+
+:where(.ui-theme) {
+  /* QR quiet zone must stay white for scanning, independent of theme surface */
+  --ui-qr-quiet-zone: #ffffff;
+}
+
 .ui-entity-banner {
   display: flex;
   align-items: center;
@@ -5735,7 +5752,7 @@ html[data-ui-scrollbar-autohide="true"]::-webkit-scrollbar-corner,
 /* === Cross-Project Absorbed Data & Media Primitives (v1.19.0) === */
 
 .ui-qr-card { display: inline-grid; justify-items: center; gap: 8px; margin: 0; padding: 12px; border: 1px solid var(--ui-border); border-radius: var(--ui-panel-radius); background: var(--ui-surface); }
-.ui-qr-frame { position: relative; display: grid; place-items: center; padding: 6px; border-radius: var(--ui-radius); background: #ffffff; border: 1px solid var(--ui-border); overflow: hidden; }
+.ui-qr-frame { position: relative; display: grid; place-items: center; padding: 6px; border-radius: var(--ui-radius); background: var(--ui-qr-quiet-zone); border: 1px solid var(--ui-border); overflow: hidden; }
 .ui-qr-svg { display: block; width: 100%; height: 100%; }
 .ui-qr-caption { font-size: 12px; color: var(--ui-muted); text-align: center; }
 .ui-qr-corners { position: absolute; inset: 4px; pointer-events: none; border: 1px dashed color-mix(in srgb, var(--ui-accent) 45%, transparent); border-radius: 4px; }
@@ -5792,7 +5809,7 @@ html[data-ui-scrollbar-autohide="true"]::-webkit-scrollbar-corner,
 .ui-dual-compare-tag { position: absolute; top: 8px; left: 8px; z-index: 2; padding: 2px 8px; border-radius: 999px; background: color-mix(in srgb, var(--ui-surface) 88%, transparent); border: 1px solid var(--ui-border); font-size: 11px; font-weight: 600; }
 .ui-dual-compare-tag[data-side="after"] { left: auto; right: 8px; }
 .ui-dual-compare-handle { position: absolute; top: 0; bottom: 0; z-index: 3; width: 2px; padding: 0; border: 0; background: var(--ui-accent); transform: translateX(-50%); cursor: ew-resize; }
-.ui-dual-compare-knob { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--ui-accent); color: #ffffff; font-size: 12px; box-shadow: var(--ui-shadow-sm, 0 2px 6px rgba(0, 0, 0, 0.2)); }
+.ui-dual-compare-knob { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--ui-accent); color: var(--ui-on-accent); font-size: 12px; box-shadow: var(--ui-shadow); }
 
 .ui-uptime-card[data-variant="stepped"] .ui-uptime-bar[data-status="up"] { height: 26px; }
 .ui-uptime-card[data-variant="stepped"] .ui-uptime-bar[data-status="degraded"] { height: 18px; }
@@ -6294,7 +6311,7 @@ html[data-ui-scrollbar-autohide="true"]::-webkit-scrollbar-corner,
   border-radius: 5px;
   background: color-mix(in srgb, var(--ui-soft) 72%, var(--ui-surface));
   box-shadow:
-    inset 0 1px 0 color-mix(in srgb, #fff 55%, transparent),
+    var(--ui-rim-top),
     0 1px 0 color-mix(in srgb, var(--ui-border) 85%, var(--ui-text));
   color: var(--ui-muted);
   font-family: var(--ui-font-mono);
@@ -7859,7 +7876,7 @@ html[data-ui-scrollbar-autohide="true"]::-webkit-scrollbar-corner,
   50% { transform: translateY(-5px); }
 }
 @keyframes ui-presence-breath {
-  0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--ui-success, #16a34a) 45%, transparent); }
+  0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--ui-success) 45%, transparent); }
   50% { box-shadow: 0 0 0 4px transparent; }
 }
 
@@ -7872,15 +7889,15 @@ html[data-ui-scrollbar-autohide="true"]::-webkit-scrollbar-corner,
 }
 .ui-input[aria-invalid="true"],
 .ui-textarea[aria-invalid="true"] {
-  border-color: var(--ui-danger, #dc2626);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ui-danger, #dc2626) 16%, transparent);
+  border-color: var(--ui-danger);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ui-danger) 16%, transparent);
 }
 
 /* ---------- success check draw ---------- */
 .ui-success-check {
   display: inline-grid;
   place-items: center;
-  color: var(--ui-success, #16a34a);
+  color: var(--ui-success);
   flex: none;
 }
 .ui-success-check[data-tone="accent"] { color: var(--ui-accent); }
@@ -8041,7 +8058,7 @@ html[data-ui-scrollbar-autohide="true"]::-webkit-scrollbar-corner,
 .ui-sortable-item[data-dragging="true"] {
   opacity: 0.55;
   transform: scale(1.02) rotate(0.4deg);
-  box-shadow: var(--ui-shadow-optical-md, 0 8px 24px rgba(15, 23, 42, 0.14));
+  box-shadow: var(--ui-shadow-optical-md);
   border-style: dashed;
 }
 .ui-sortable-item[data-drop-target] {
@@ -8110,7 +8127,7 @@ html[data-ui-scrollbar-autohide="true"]::-webkit-scrollbar-corner,
   background: color-mix(in srgb, var(--ui-raised, var(--ui-surface)) 92%, transparent);
   backdrop-filter: blur(14px) saturate(1.4);
   -webkit-backdrop-filter: blur(14px) saturate(1.4);
-  box-shadow: var(--ui-shadow-optical-lg, 0 18px 44px rgba(15, 23, 42, 0.18));
+  box-shadow: var(--ui-shadow-optical-lg);
   transform-origin: top left;
   animation: ui-context-menu-in var(--ui-fast, 140ms) var(--ui-ease-out-soft, ease-out);
 }
@@ -8132,10 +8149,10 @@ html[data-ui-scrollbar-autohide="true"]::-webkit-scrollbar-corner,
 }
 .ui-context-menu-item:hover:not(:disabled),
 .ui-context-menu-item[data-highlighted="true"] { background: var(--ui-accent-soft); }
-.ui-context-menu-item[data-danger="true"] { color: var(--ui-danger, #dc2626); }
+.ui-context-menu-item[data-danger="true"] { color: var(--ui-danger); }
 .ui-context-menu-item[data-danger="true"]:hover:not(:disabled),
 .ui-context-menu-item[data-danger="true"][data-highlighted="true"] {
-  background: color-mix(in srgb, var(--ui-danger, #dc2626) 12%, transparent);
+  background: color-mix(in srgb, var(--ui-danger) 12%, transparent);
 }
 .ui-context-menu-item:disabled { opacity: 0.45; cursor: not-allowed; }
 .ui-context-menu-shortcut { color: var(--ui-muted); font-size: 12px; }
@@ -8149,9 +8166,9 @@ html[data-ui-scrollbar-autohide="true"]::-webkit-scrollbar-corner,
     min-width var(--ui-normal, 200ms) var(--ui-ease-out-soft, ease-out);
 }
 .ui-button[data-success="true"] {
-  background: var(--ui-success, #16a34a);
-  border-color: var(--ui-success, #16a34a);
-  color: #ffffff;
+  background: var(--ui-success);
+  border-color: var(--ui-success);
+  color: var(--ui-on-accent);
 }
 .ui-button .ui-success-check { color: currentColor; }
 
@@ -8248,7 +8265,7 @@ html[data-ui-scrollbar-autohide="true"]::-webkit-scrollbar-corner,
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   color: var(--ui-text);
-  box-shadow: var(--ui-shadow-optical-md, 0 10px 28px rgba(15, 23, 42, 0.14));
+  box-shadow: var(--ui-shadow-optical-md);
   cursor: pointer;
   opacity: 0;
   pointer-events: none;
@@ -8523,7 +8540,7 @@ html[data-ui-scrollbar-autohide="true"]::-webkit-scrollbar-corner,
   border: 1px solid var(--ui-border);
   border-radius: 999px;
   background: color-mix(in srgb, var(--ui-raised, var(--ui-surface)) 92%, transparent);
-  box-shadow: var(--ui-shadow-optical-sm, 0 4px 14px rgba(15, 23, 42, 0.10));
+  box-shadow: var(--ui-shadow-optical-sm);
   font-size: 15px;
   line-height: 1;
   transition: transform var(--ui-normal, 200ms) var(--ui-ease-out-soft, ease-out),
@@ -8591,8 +8608,8 @@ html[data-ui-scrollbar-autohide="true"]::-webkit-scrollbar-corner,
   min-width: 64px;
   padding: 6px 12px;
   border: 0;
-  background: var(--ui-danger, #b32939);
-  color: #ffffff;
+  background: var(--ui-danger);
+  color: var(--ui-on-accent);
   font-size: 13px;
   font-weight: 560;
   cursor: pointer;
@@ -8605,9 +8622,9 @@ html[data-ui-scrollbar-autohide="true"]::-webkit-scrollbar-corner,
 .ui-swipe-action-btn:nth-of-type(3) { right: 144px; }
 .ui-swipe-action[data-side="left"] .ui-swipe-action-btn:nth-of-type(2) { right: auto; left: 72px; }
 .ui-swipe-action[data-side="left"] .ui-swipe-action-btn:nth-of-type(3) { right: auto; left: 144px; }
-.ui-swipe-action-btn[data-tone="accent"] { background: var(--ui-accent); color: var(--ui-on-accent, #ffffff); }
+.ui-swipe-action-btn[data-tone="accent"] { background: var(--ui-accent); color: var(--ui-on-accent); }
 .ui-swipe-action-btn[data-tone="neutral"] { background: var(--ui-soft); color: var(--ui-text); }
-.ui-swipe-action-btn[data-tone="warning"] { background: var(--ui-warning, #815009); color: #ffffff; }
+.ui-swipe-action-btn[data-tone="warning"] { background: var(--ui-warning); color: var(--ui-on-accent); }
 .ui-swipe-action-btn:hover { filter: brightness(1.07); }
 .ui-swipe-action-btn:active { filter: brightness(0.94); }
 .ui-swipe-action-btn:focus-visible {
@@ -8632,7 +8649,7 @@ html[data-ui-scrollbar-autohide="true"]::-webkit-scrollbar-corner,
   display: flex;
   align-items: flex-end;
   justify-content: center;
-  background: var(--ui-backdrop, rgba(17, 19, 28, 0.4));
+  background: var(--ui-backdrop);
   animation: ui-sheet-backdrop-in var(--ui-normal, 220ms) ease-out;
   transition: opacity var(--ui-normal, 200ms) ease-out;
 }
@@ -8657,14 +8674,14 @@ html[data-ui-scrollbar-autohide="true"]::-webkit-scrollbar-corner,
   corner-shape: squircle;
   background:
     linear-gradient(160deg,
-      color-mix(in srgb, #ffffff 14%, transparent),
+      color-mix(in srgb, var(--ui-lg-specular) 14%, transparent),
       transparent 42%,
       color-mix(in srgb, var(--ui-accent) 5%, transparent) 100%),
     var(--ui-lg-fill, color-mix(in srgb, var(--ui-surface) 86%, transparent));
   backdrop-filter: var(--ui-lg-filter, blur(22px) saturate(1.9));
   -webkit-backdrop-filter: var(--ui-lg-filter, blur(22px) saturate(1.9));
-  box-shadow: var(--ui-lg-inner-glow, var(--ui-rim-top, inset 0 1px 0 rgba(255, 255, 255, 0.65))),
-    var(--ui-lg-shadow, var(--ui-shadow-optical-lg, 0 24px 60px rgba(15, 23, 42, 0.22)));
+  box-shadow: var(--ui-lg-inner-glow, var(--ui-rim-top)),
+    var(--ui-lg-shadow, var(--ui-shadow-optical-lg));
   color: var(--ui-text);
   outline: none;
   animation: ui-sheet-in 380ms var(--ui-ease-out-soft, cubic-bezier(0.22, 1, 0.36, 1));
@@ -8807,14 +8824,14 @@ html[data-ui-scrollbar-autohide="true"]::-webkit-scrollbar-corner,
 .ui-delta-badge[data-direction="up"]:not([data-tone]),
 .ui-delta-badge[data-tone="good"],
 .ui-delta-badge[data-tone="positive"] {
-  background: var(--ui-success-soft, color-mix(in srgb, var(--ui-success, #176d43) 13%, transparent));
-  color: var(--ui-success, #176d43);
+  background: var(--ui-success-soft);
+  color: var(--ui-success);
 }
 .ui-delta-badge[data-direction="down"]:not([data-tone]),
 .ui-delta-badge[data-tone="bad"],
 .ui-delta-badge[data-tone="negative"] {
-  background: var(--ui-danger-soft, color-mix(in srgb, var(--ui-danger, #b32939) 12%, transparent));
-  color: var(--ui-danger, #b32939);
+  background: var(--ui-danger-soft);
+  color: var(--ui-danger);
 }
 .ui-delta-badge[data-tone="neutral"] {
   background: var(--ui-soft);
@@ -8837,9 +8854,9 @@ html[data-ui-scrollbar-autohide="true"]::-webkit-scrollbar-corner,
   animation: ui-delta-float 1100ms var(--ui-ease-out-soft, ease-out) forwards;
 }
 .ui-delta-float[data-tone="good"],
-.ui-delta-float[data-tone="positive"] { color: var(--ui-success, #176d43); }
+.ui-delta-float[data-tone="positive"] { color: var(--ui-success); }
 .ui-delta-float[data-tone="bad"],
-.ui-delta-float[data-tone="negative"] { color: var(--ui-danger, #b32939); }
+.ui-delta-float[data-tone="negative"] { color: var(--ui-danger); }
 .ui-delta-float[data-tone="neutral"] { color: var(--ui-muted); }
 @keyframes ui-delta-float {
   0% { opacity: 0; transform: translate(-50%, 4px) scale(0.92); }
@@ -8964,7 +8981,7 @@ html[data-ui-scrollbar-autohide="true"]::-webkit-scrollbar-corner,
   background: color-mix(in srgb, var(--ui-raised, var(--ui-surface)) 94%, transparent);
   backdrop-filter: blur(14px) saturate(1.4);
   -webkit-backdrop-filter: blur(14px) saturate(1.4);
-  box-shadow: var(--ui-shadow-optical-lg, 0 18px 44px rgba(15, 23, 42, 0.18));
+  box-shadow: var(--ui-shadow-optical-lg);
   transform-origin: top center;
   animation: ui-search-suggestions-in var(--ui-fast, 140ms) var(--ui-ease-out-soft, ease-out);
 }
@@ -9035,7 +9052,7 @@ html[data-ui-scrollbar-autohide="true"]::-webkit-scrollbar-corner,
   animation: ui-coach-fade-in var(--ui-normal, 220ms) ease-out;
 }
 .ui-coach-backdrop:not(:has(.ui-coach-highlight, .ui-coach-spotlight)) {
-  background: var(--ui-backdrop, rgba(17, 19, 28, 0.52));
+  background: var(--ui-backdrop);
 }
 @keyframes ui-coach-fade-in {
   from { opacity: 0; }
@@ -9046,7 +9063,7 @@ html[data-ui-scrollbar-autohide="true"]::-webkit-scrollbar-corner,
   position: fixed;
   border: 2px solid var(--ui-accent);
   border-radius: var(--ui-radius, 10px);
-  box-shadow: 0 0 0 9999px var(--ui-backdrop, rgba(17, 19, 28, 0.52));
+  box-shadow: 0 0 0 9999px var(--ui-backdrop);
   pointer-events: none;
   transition:
     top 380ms var(--ui-ease-out-soft, cubic-bezier(0.22, 1, 0.36, 1)),
@@ -9078,7 +9095,7 @@ html[data-ui-scrollbar-autohide="true"]::-webkit-scrollbar-corner,
   border-radius: 16px;
   background: var(--ui-raised, var(--ui-surface));
   color: var(--ui-text);
-  box-shadow: var(--ui-shadow-optical-lg, 0 22px 52px rgba(15, 23, 42, 0.22));
+  box-shadow: var(--ui-shadow-optical-lg);
   outline: none;
   transform: translateX(-50%);
   animation: ui-coach-card-in-center 320ms var(--ui-ease-spring, ease-out);
@@ -9188,7 +9205,7 @@ html[data-ui-scrollbar-autohide="true"]::-webkit-scrollbar-corner,
 .ui-coach-next {
   border: 1px solid var(--ui-accent);
   background: var(--ui-accent);
-  color: var(--ui-on-accent, #ffffff);
+  color: var(--ui-on-accent);
 }
 .ui-coach-next:hover { filter: brightness(1.08); }
 .ui-coach-skip:active,
@@ -9354,6 +9371,8 @@ html[data-ui-scrollbar-autohide="true"]::-webkit-scrollbar-corner,
   --ui-lg-contrast: 1.02;
   --ui-lg-tint: 26%;
   --ui-lg-fill: color-mix(in srgb, var(--ui-surface) var(--ui-lg-tint), transparent);
+  /* specular highlight is white in both modes; usage layers mix this token */
+  --ui-lg-specular: #ffffff;
   --ui-lg-edge-light: rgba(255, 255, 255, 0.85);
   --ui-lg-edge-mid: rgba(255, 255, 255, 0.28);
   --ui-lg-edge-shade: rgba(15, 23, 42, 0.10);
@@ -9405,7 +9424,7 @@ html[data-ui-scrollbar-autohide="true"]::-webkit-scrollbar-corner,
   position: relative;
   background:
     linear-gradient(160deg,
-      color-mix(in srgb, #ffffff 14%, transparent),
+      color-mix(in srgb, var(--ui-lg-specular) 14%, transparent),
       transparent 42%,
       color-mix(in srgb, var(--ui-accent) 5%, transparent) 100%),
     var(--ui-lg-fill);
@@ -9439,9 +9458,9 @@ html[data-ui-scrollbar-autohide="true"]::-webkit-scrollbar-corner,
       transparent 72%,
       var(--ui-lg-edge-mid) 100%),
     linear-gradient(330deg, var(--ui-lg-edge-shade), transparent 40%);
-  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask: linear-gradient(var(--ui-lg-specular) 0 0) content-box, linear-gradient(var(--ui-lg-specular) 0 0);
   -webkit-mask-composite: xor;
-  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask: linear-gradient(var(--ui-lg-specular) 0 0) content-box, linear-gradient(var(--ui-lg-specular) 0 0);
   mask-composite: exclude;
 }
 /* small controls: pill glass */
@@ -9450,12 +9469,12 @@ html[data-ui-scrollbar-autohide="true"]::-webkit-scrollbar-corner,
   .ui-input, .ui-select, .ui-theme-toggle, .ui-back-to-top
 ) {
   background:
-    linear-gradient(165deg, color-mix(in srgb, #ffffff 16%, transparent), transparent 55%),
+    linear-gradient(165deg, color-mix(in srgb, var(--ui-lg-specular) 16%, transparent), transparent 55%),
     color-mix(in srgb, var(--ui-surface) 38%, transparent);
   backdrop-filter: blur(14px) saturate(var(--ui-lg-saturate)) brightness(var(--ui-lg-brightness));
   -webkit-backdrop-filter: blur(14px) saturate(var(--ui-lg-saturate)) brightness(var(--ui-lg-brightness));
   border: 1px solid color-mix(in srgb, var(--ui-lg-edge-light) 55%, transparent);
-  box-shadow: var(--ui-lg-inner-glow), 0 2px 10px -2px rgba(15, 23, 42, 0.10);
+  box-shadow: var(--ui-lg-inner-glow), 0 2px 10px -2px color-mix(in srgb, var(--ui-backdrop) 25%, transparent);
   corner-shape: squircle;
 }
 :where(.ui-theme[data-ui-material="liquid"]) .ui-button:active:not(:disabled) {
@@ -9491,6 +9510,487 @@ html[data-ui-scrollbar-autohide="true"]::-webkit-scrollbar-corner,
   .ui-liquid-glass { background: Canvas; border: 1px solid CanvasText; backdrop-filter: none; }
   .ui-liquid-glass::after { display: none; }
 }
+
+/* ============================================================
+   Charts layer — shared visual language for the eight
+   analytical charts (Sankey / heatmap calendar / beeswarm /
+   slope / bullet / treemap / stream / rose).
+   One palette, one type scale, one glass tooltip, one enter
+   choreography. Components own geometry; this layer owns
+   colour, type, emphasis and motion. Token-only: no literal
+   hex/rgb — white highlights ride --ui-lg-specular.
+   ============================================================ */
+
+.ui-chart {
+  --ui-chart-delay: 0ms;
+  --ui-chart-enter-duration: calc(var(--ui-enter, 240ms) * 2.2);
+  --ui-chart-grid: color-mix(in srgb, var(--ui-border) 55%, transparent);
+  --ui-chart-axis-line: color-mix(in srgb, var(--ui-border-strong, var(--ui-border)) 70%, transparent);
+  position: relative;
+  font-family: inherit;
+  font-variant-numeric: tabular-nums;
+  color: var(--ui-text);
+}
+.ui-chart svg { display: block; max-width: 100%; }
+.ui-chart text { font-family: inherit; }
+
+/* ---------- categorical series palette (fixed order) ----------
+   0 blue · 1 violet · 2 teal · 3 amber · 4 rose · 5 lime.
+   Same index = same colour across every chart and legend. */
+.ui-chart-series-0 { --ui-chart-color: var(--ui-category-blue-solid); }
+.ui-chart-series-1 { --ui-chart-color: var(--ui-category-violet-solid); }
+.ui-chart-series-2 { --ui-chart-color: var(--ui-category-teal-solid); }
+.ui-chart-series-3 { --ui-chart-color: var(--ui-category-amber-solid); }
+.ui-chart-series-4 { --ui-chart-color: var(--ui-category-rose-solid); }
+.ui-chart-series-5 { --ui-chart-color: var(--ui-category-lime-solid); }
+
+.ui-chart-series-0, .ui-chart-series-1, .ui-chart-series-2,
+.ui-chart-series-3, .ui-chart-series-4, .ui-chart-series-5 {
+  color: var(--ui-chart-color);
+  fill: var(--ui-chart-color);
+  stroke: var(--ui-chart-color);
+}
+
+/* ---------- semantic tones ---------- */
+.ui-chart-positive { --ui-chart-color: var(--ui-success); }
+.ui-chart-negative { --ui-chart-color: var(--ui-danger); }
+.ui-chart-warning  { --ui-chart-color: var(--ui-warning); }
+.ui-chart-positive, .ui-chart-negative, .ui-chart-warning {
+  color: var(--ui-chart-color);
+  fill: var(--ui-chart-color);
+  stroke: var(--ui-chart-color);
+}
+
+/* ---------- heat scale ----------
+   Positive ladder mixes --ui-success over the surface so it
+   tracks light/dark themes; negatives mirror with --ui-danger.
+   heat-0 is the near-empty cell, heat-4 the saturated peak. */
+.ui-chart-heat-0 { --ui-chart-color: color-mix(in srgb, var(--ui-success) 7%, var(--ui-surface)); }
+.ui-chart-heat-1 { --ui-chart-color: color-mix(in srgb, var(--ui-success) 24%, var(--ui-surface)); }
+.ui-chart-heat-2 { --ui-chart-color: color-mix(in srgb, var(--ui-success) 45%, var(--ui-surface)); }
+.ui-chart-heat-3 { --ui-chart-color: color-mix(in srgb, var(--ui-success) 68%, var(--ui-surface)); }
+.ui-chart-heat-4 { --ui-chart-color: color-mix(in srgb, var(--ui-success) 92%, var(--ui-surface)); }
+.ui-chart-heat-neg-1 { --ui-chart-color: color-mix(in srgb, var(--ui-danger) 38%, var(--ui-surface)); }
+.ui-chart-heat-neg-2 { --ui-chart-color: color-mix(in srgb, var(--ui-danger) 78%, var(--ui-surface)); }
+.ui-chart-heat-0, .ui-chart-heat-1, .ui-chart-heat-2, .ui-chart-heat-3,
+.ui-chart-heat-4, .ui-chart-heat-neg-1, .ui-chart-heat-neg-2 {
+  fill: var(--ui-chart-color);
+  background-color: var(--ui-chart-color);
+}
+
+/* ---------- text roles ---------- */
+.ui-chart-label {
+  fill: var(--ui-text);
+  color: var(--ui-text);
+  font-size: var(--ui-font-caption, 12px);
+  font-weight: 500;
+}
+.ui-chart-value {
+  fill: var(--ui-text);
+  color: var(--ui-text);
+  font-size: var(--ui-font-base, 14px);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.ui-chart-axis {
+  fill: var(--ui-muted);
+  color: var(--ui-muted);
+  font-size: calc(var(--ui-font-caption, 12px) * 0.92);
+  font-variant-numeric: tabular-nums;
+}
+.ui-chart-grid {
+  stroke: var(--ui-chart-grid);
+  stroke-width: 1;
+  fill: none;
+}
+.ui-chart-baseline {
+  stroke: var(--ui-chart-axis-line);
+  stroke-width: 1;
+  fill: none;
+}
+
+/* ---------- marks: hover emphasis ----------
+   Hovering the chart dims siblings; the hovered mark returns
+   to full opacity, brightens and gains a specular-rimmed
+   stroke. Components tag interactive shapes .ui-chart-mark. */
+.ui-chart-mark {
+  transition:
+    opacity var(--ui-fast, 120ms) var(--ui-ease-out, ease),
+    filter var(--ui-fast, 120ms) var(--ui-ease-out, ease),
+    stroke-width var(--ui-fast, 120ms) var(--ui-ease-out, ease);
+}
+@media (hover: hover) {
+  .ui-chart:hover .ui-chart-mark { opacity: 0.5; }
+  .ui-chart .ui-chart-mark:hover {
+    opacity: 1;
+    filter: brightness(1.08)
+      drop-shadow(0 2px 6px color-mix(in srgb, var(--ui-chart-color, var(--ui-accent)) 45%, transparent));
+    stroke: color-mix(in srgb, var(--ui-lg-specular) 55%, var(--ui-chart-color, var(--ui-accent)));
+    stroke-width: 2;
+  }
+}
+.ui-chart-mark[data-dimmed="true"] { opacity: 0.28; }
+.ui-chart-mark[data-active="true"] { opacity: 1; }
+
+/* ---------- keyboard focus ---------- */
+.ui-chart:focus-visible,
+.ui-chart :focus-visible {
+  outline: var(--ui-focus-ring-width, 2px) solid var(--ui-accent);
+  outline-offset: var(--ui-focus-ring-offset, 2px);
+}
+.ui-chart .ui-chart-mark:focus-visible {
+  opacity: 1;
+  stroke: var(--ui-accent);
+  stroke-width: 2.5;
+  filter: drop-shadow(0 0 4px color-mix(in srgb, var(--ui-accent) 60%, transparent));
+}
+
+/* ---------- glass tooltip ----------
+   Absolutely positioned inside .ui-chart; the component sets
+   left/top (or transform) and toggles data-visible. Never
+   intercepts the pointer, so hover tracking stays stable. */
+.ui-chart-tooltip {
+  position: absolute;
+  z-index: 10;
+  pointer-events: none;
+  max-width: min(280px, 90%);
+  padding: 8px 11px;
+  border: 1px solid color-mix(in srgb, var(--ui-lg-edge-light) 55%, transparent);
+  border-radius: calc(var(--ui-lg-radius, 22px) * 0.55);
+  background:
+    linear-gradient(160deg,
+      color-mix(in srgb, var(--ui-lg-specular) 16%, transparent),
+      transparent 45%),
+    var(--ui-lg-fill, color-mix(in srgb, var(--ui-surface) 72%, transparent));
+  backdrop-filter: var(--ui-lg-filter, blur(var(--ui-lg-blur, 22px)));
+  -webkit-backdrop-filter: var(--ui-lg-filter, blur(var(--ui-lg-blur, 22px)));
+  box-shadow: var(--ui-lg-inner-glow), var(--ui-lg-shadow, var(--ui-shadow));
+  color: var(--ui-text);
+  font-size: var(--ui-font-caption, 12px);
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+  opacity: 0;
+  transform: translateY(4px) scale(0.98);
+  transition:
+    opacity var(--ui-fast, 120ms) var(--ui-ease-out, ease),
+    transform var(--ui-fast, 120ms) var(--ui-ease-out, ease);
+}
+.ui-chart-tooltip[data-visible="true"],
+.ui-chart-tooltip.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+.ui-chart-tooltip-title { font-weight: 600; color: var(--ui-text); }
+.ui-chart-tooltip-value { font-weight: 600; font-variant-numeric: tabular-nums; }
+.ui-chart-tooltip-muted { color: var(--ui-muted); }
+@supports not (backdrop-filter: blur(1px)) {
+  .ui-chart-tooltip { background: var(--ui-surface); }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .ui-chart-tooltip {
+    background: var(--ui-surface);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
+
+/* ---------- legend ---------- */
+.ui-chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  align-items: center;
+  font-size: var(--ui-font-caption, 12px);
+  color: var(--ui-muted);
+}
+.ui-chart-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 2px 0;
+  transition: opacity var(--ui-fast, 120ms) var(--ui-ease-out, ease),
+    color var(--ui-fast, 120ms) var(--ui-ease-out, ease);
+}
+button.ui-chart-legend-item { cursor: pointer; }
+.ui-chart-legend-item:hover { color: var(--ui-text); }
+.ui-chart-legend-item[data-dimmed="true"] { opacity: 0.4; }
+.ui-chart-legend-swatch {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  background-color: var(--ui-chart-color, var(--ui-accent));
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--ui-lg-specular) 45%, transparent);
+}
+
+/* ---------- empty state ---------- */
+.ui-chart-empty {
+  display: grid;
+  place-items: center;
+  gap: 6px;
+  min-height: 160px;
+  padding: 24px;
+  text-align: center;
+  color: var(--ui-muted);
+  font-size: var(--ui-font-caption, 12px);
+  background: color-mix(in srgb, var(--ui-soft, var(--ui-surface)) 55%, transparent);
+  border: 1px dashed color-mix(in srgb, var(--ui-border-strong, var(--ui-border)) 75%, transparent);
+  border-radius: var(--ui-radius, 6px);
+}
+
+/* ---------- enter choreography ----------
+   Default: fade + rise. Bars/columns add .ui-chart-enter-grow-y
+   (scaleY from the baseline), horizontal bars -grow-x, dots
+   and petals -pop. Stagger per mark via inline
+   style="--ui-chart-delay: calc(var(--i) * 40ms)" or a literal.
+   transform-box: fill-box makes SVG shapes scale around
+   their own box, not the viewBox origin. */
+@keyframes ui-chart-enter {
+  from { opacity: 0; transform: translateY(6px) scale(0.985); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes ui-chart-grow-y {
+  from { opacity: 0; transform: scaleY(0); }
+  to   { opacity: 1; transform: scaleY(1); }
+}
+@keyframes ui-chart-grow-x {
+  from { opacity: 0; transform: scaleX(0); }
+  to   { opacity: 1; transform: scaleX(1); }
+}
+@keyframes ui-chart-pop {
+  from { opacity: 0; transform: scale(0.4); }
+  to   { opacity: 1; transform: scale(1); }
+}
+.ui-chart-enter {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  animation: ui-chart-enter var(--ui-chart-enter-duration, 528ms)
+    var(--ui-ease-out, ease) var(--ui-chart-delay, 0ms) both;
+}
+.ui-chart-enter-grow-y {
+  transform-origin: 50% 100%;
+  animation-name: ui-chart-grow-y;
+}
+.ui-chart-enter-grow-x {
+  transform-origin: 0% 50%;
+  animation-name: ui-chart-grow-x;
+}
+.ui-chart-enter-pop { animation-name: ui-chart-pop; }
+
+/* ---------- linked micro-interactions ----------
+   State classes the parent toggles from a shared highlightKey:
+   hovering one chart dims/highlights marks in every chart
+   bound to the same key. Pure presentation — components map
+   datum key -> class. */
+.ui-chart-dimmed {
+  opacity: 0.25;
+  filter: saturate(0.6);
+  transition:
+    opacity var(--ui-normal, 200ms) var(--ui-ease-out, ease),
+    filter var(--ui-normal, 200ms) var(--ui-ease-out, ease);
+}
+.ui-chart-highlighted {
+  opacity: 1;
+  filter: brightness(1.1) saturate(1.08)
+    drop-shadow(0 2px 7px color-mix(in srgb, var(--ui-chart-color, var(--ui-accent)) 50%, transparent));
+  stroke: color-mix(in srgb, var(--ui-lg-specular) 55%, var(--ui-chart-color, var(--ui-accent)));
+  stroke-width: 2;
+  transition:
+    opacity var(--ui-fast, 120ms) var(--ui-ease-out, ease),
+    filter var(--ui-fast, 120ms) var(--ui-ease-out, ease),
+    stroke-width var(--ui-fast, 120ms) var(--ui-ease-out, ease);
+}
+/* locked = pinned selection for drill-down. SVG marks get an
+   accent ring; render a .ui-chart-locked-marker dot/pin beside
+   the mark (SVG has no ::after). HTML marks get the dot free. */
+.ui-chart-locked {
+  opacity: 1;
+  stroke: var(--ui-accent);
+  stroke-width: 2.5;
+  filter: drop-shadow(0 0 5px color-mix(in srgb, var(--ui-accent) 55%, transparent));
+}
+.ui-chart-locked-marker {
+  fill: var(--ui-accent);
+  stroke: var(--ui-lg-specular);
+  stroke-width: 1.5;
+  pointer-events: none;
+}
+:where(div, span, button).ui-chart-locked { position: relative; }
+:where(div, span, button).ui-chart-locked::after {
+  content: "";
+  position: absolute;
+  top: -3px;
+  right: -3px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--ui-accent);
+  box-shadow: 0 0 0 1.5px var(--ui-lg-specular);
+  pointer-events: none;
+}
+
+/* dashed crosshair for time/axis tracking; component positions
+   the lines, this layer owns dash, tone and fade */
+.ui-chart-crosshair {
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--ui-fast, 120ms) var(--ui-ease-out, ease);
+}
+.ui-chart-crosshair[data-visible="true"],
+.ui-chart-crosshair.is-visible { opacity: 1; }
+.ui-chart-crosshair line,
+.ui-chart-crosshair path {
+  stroke: color-mix(in srgb, var(--ui-muted) 75%, transparent);
+  stroke-width: 1;
+  stroke-dasharray: 4 4;
+  fill: none;
+}
+.ui-chart-crosshair-dot {
+  fill: var(--ui-surface);
+  stroke: var(--ui-accent);
+  stroke-width: 2;
+  pointer-events: none;
+}
+
+/* tooltip follow mode: component writes --ui-chart-tooltip-x/y
+   on pointermove; @property registration makes the transform
+   interpolate (glide) instead of jumping. Without @property
+   support it still positions correctly, just without glide. */
+@property --ui-chart-tooltip-x {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+@property --ui-chart-tooltip-y {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+.ui-chart-tooltip-follow {
+  left: 0;
+  top: 0;
+  will-change: transform;
+  transform: translate3d(var(--ui-chart-tooltip-x), var(--ui-chart-tooltip-y), 0);
+  transition:
+    opacity var(--ui-fast, 120ms) var(--ui-ease-out, ease),
+    --ui-chart-tooltip-x 90ms var(--ui-ease-out, ease),
+    --ui-chart-tooltip-y 90ms var(--ui-ease-out, ease);
+}
+.ui-chart-tooltip-follow[data-visible="true"],
+.ui-chart-tooltip-follow.is-visible {
+  transform: translate3d(var(--ui-chart-tooltip-x), var(--ui-chart-tooltip-y), 0);
+}
+
+/* stroke draw-in for lines/paths: set pathLength="1" on the
+   path so dash maths is length-independent. Combine with
+   .ui-chart-enter for delay/duration tokens. */
+@keyframes ui-chart-draw {
+  from { stroke-dashoffset: 1; }
+  to   { stroke-dashoffset: 0; }
+}
+.ui-chart-enter-draw {
+  stroke-dasharray: 1;
+  animation-name: ui-chart-draw;
+}
+
+/* data-switch geometry glide: when data changes under the same
+   marks, geometry interpolates instead of snapping. x/y/width/
+   height/cx/cy/r transition where the engine exposes them as
+   CSS properties; d transitions where supported (same command
+   structure required, otherwise it snaps — acceptable). */
+.ui-chart-geometry {
+  transition:
+    transform var(--ui-normal, 200ms) var(--ui-ease-out, ease),
+    opacity var(--ui-normal, 200ms) var(--ui-ease-out, ease),
+    fill var(--ui-normal, 200ms) var(--ui-ease-out, ease),
+    stroke var(--ui-normal, 200ms) var(--ui-ease-out, ease),
+    x var(--ui-normal, 200ms) var(--ui-ease-out, ease),
+    y var(--ui-normal, 200ms) var(--ui-ease-out, ease),
+    width var(--ui-normal, 200ms) var(--ui-ease-out, ease),
+    height var(--ui-normal, 200ms) var(--ui-ease-out, ease),
+    cx var(--ui-normal, 200ms) var(--ui-ease-out, ease),
+    cy var(--ui-normal, 200ms) var(--ui-ease-out, ease),
+    r var(--ui-normal, 200ms) var(--ui-ease-out, ease);
+}
+@supports (d: path("M0 0")) {
+  .ui-chart-geometry {
+    transition:
+      transform var(--ui-normal, 200ms) var(--ui-ease-out, ease),
+      opacity var(--ui-normal, 200ms) var(--ui-ease-out, ease),
+      fill var(--ui-normal, 200ms) var(--ui-ease-out, ease),
+      stroke var(--ui-normal, 200ms) var(--ui-ease-out, ease),
+      d var(--ui-normal, 200ms) var(--ui-ease-out, ease);
+  }
+}
+
+/* legend hover / isolation affordances */
+.ui-chart-legend-swatch {
+  transition: transform var(--ui-fast, 120ms) var(--ui-ease-spring, ease);
+}
+.ui-chart-legend-item:hover .ui-chart-legend-swatch,
+.ui-chart-legend-item:focus-visible .ui-chart-legend-swatch {
+  transform: scale(1.25);
+}
+.ui-chart-legend-item:focus-visible {
+  outline: var(--ui-focus-ring-width, 2px) solid var(--ui-accent);
+  outline-offset: var(--ui-focus-ring-offset, 2px);
+  border-radius: var(--ui-radius, 6px);
+}
+.ui-chart-legend-item[data-isolated="true"] {
+  color: var(--ui-text);
+  font-weight: 600;
+}
+
+/* ---------- motion degrade ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .ui-chart-enter,
+  .ui-chart-mark,
+  .ui-chart-dimmed,
+  .ui-chart-highlighted,
+  .ui-chart-geometry,
+  .ui-chart-crosshair,
+  .ui-chart-tooltip,
+  .ui-chart-legend-item,
+  .ui-chart-legend-swatch {
+    animation: none;
+    transition: none;
+  }
+  .ui-chart-enter { opacity: 1; transform: none; }
+  .ui-chart-tooltip { transform: none; }
+  .ui-chart:hover .ui-chart-mark { opacity: 1; }
+}
+:where(.ui-theme[data-ui-motion="none"]) .ui-chart-enter,
+:where([data-ui-motion="none"]) .ui-chart-enter {
+  animation: none;
+  opacity: 1;
+  transform: none;
+}
+:where(.ui-theme[data-ui-motion="none"]) :is(.ui-chart-mark, .ui-chart-dimmed, .ui-chart-highlighted, .ui-chart-geometry, .ui-chart-crosshair, .ui-chart-tooltip, .ui-chart-legend-item, .ui-chart-legend-swatch),
+:where([data-ui-motion="none"]) :is(.ui-chart-mark, .ui-chart-dimmed, .ui-chart-highlighted, .ui-chart-geometry, .ui-chart-crosshair, .ui-chart-tooltip, .ui-chart-legend-item, .ui-chart-legend-swatch) {
+  transition: none;
+}
+:where(.ui-theme[data-ui-motion="none"]) .ui-chart:hover .ui-chart-mark,
+:where([data-ui-motion="none"]) .ui-chart:hover .ui-chart-mark { opacity: 1; }
+
+/* Component class aliases (Vue draw/grow/morph, React draw/transition) */
+.ui-chart-draw { stroke-dasharray: 1; stroke-dashoffset: 1; animation: ui-chart-draw-in calc(var(--ui-enter, 300ms) * 2.4) var(--ui-ease-out-soft, ease-out) var(--ui-chart-delay, 0ms) forwards; }
+@keyframes ui-chart-draw-in { to { stroke-dashoffset: 0; } }
+.ui-chart-grow { transform-box: fill-box; transform-origin: 50% 100%; animation: ui-chart-grow-in calc(var(--ui-enter, 300ms) * 2) var(--ui-ease-out-soft, ease-out) var(--ui-chart-delay, 0ms) both; }
+@keyframes ui-chart-grow-in { from { transform: scaleY(0.2); opacity: 0; } to { transform: scaleY(1); opacity: 1; } }
+.ui-chart-morph, .ui-chart-transition { transition: opacity var(--ui-normal, 240ms) var(--ui-ease-out-soft, ease-out), transform var(--ui-normal, 240ms) var(--ui-ease-out-soft, ease-out), fill var(--ui-normal, 240ms), stroke var(--ui-normal, 240ms); }
+.ui-chart-svg { width: 100%; height: auto; display: block; }
+.ui-chart-head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--ui-space-3, 12px); }
+.ui-chart-title { color: var(--ui-text); font-weight: 650; }
+@media (prefers-reduced-motion: reduce) {
+  .ui-chart-draw, .ui-chart-grow { animation: none; stroke-dashoffset: 0; }
+  .ui-chart-morph, .ui-chart-transition { transition: none; }
+}
+html[data-ui-motion="none"] .ui-chart-draw,
+html[data-ui-motion="none"] .ui-chart-grow { animation: none; stroke-dashoffset: 0; }
 
 /* ============================================================
    App shell standard (v1.32.0): UiAppShell / UiTopbar /
@@ -9622,11 +10122,11 @@ html[data-ui-scrollbar-autohide="true"]::-webkit-scrollbar-corner,
   height: 32px;
   border-radius: 999px;
   flex: none;
-  background: linear-gradient(145deg, var(--ui-accent), color-mix(in srgb, var(--ui-accent) 55%, #7dd3fc));
-  color: var(--ui-on-accent, #fff);
+  background: linear-gradient(145deg, var(--ui-accent), color-mix(in srgb, var(--ui-accent) 55%, var(--ui-info-soft)));
+  color: var(--ui-on-accent);
   font-size: 13px;
   font-weight: 700;
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.5), 0 2px 8px -2px color-mix(in srgb, var(--ui-accent) 55%, transparent);
+  box-shadow: var(--ui-rim-top), 0 2px 8px -2px color-mix(in srgb, var(--ui-accent) 55%, transparent);
 }
 .ui-user-menu-meta { display: grid; gap: 0; min-width: 0; flex: 1; }
 .ui-user-menu-meta strong { font-size: 13.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -9659,7 +10159,7 @@ html[data-ui-scrollbar-autohide="true"]::-webkit-scrollbar-corner,
 }
 .ui-user-menu-item:hover:not(:disabled),
 .ui-user-menu-item[data-highlighted="true"] { background: var(--ui-accent-soft); }
-.ui-user-menu-item[data-danger="true"] { color: var(--ui-danger, #dc2626); }
+.ui-user-menu-item[data-danger="true"] { color: var(--ui-danger); }
 .ui-user-menu-item:disabled { opacity: .45; cursor: not-allowed; }
 .ui-user-menu-item .ui-context-menu-shortcut { margin-left: auto; }
 
@@ -9682,9 +10182,9 @@ html[data-ui-scrollbar-autohide="true"]::-webkit-scrollbar-corner,
 .ui-instance-switcher-trigger:hover { border-color: var(--ui-border-strong, var(--ui-border)); }
 .ui-instance-switcher-trigger:active { transform: scale(0.97); }
 .ui-instance-dot { width: 8px; height: 8px; border-radius: 999px; flex: none; background: var(--ui-muted); }
-.ui-instance-dot[data-status="online"] { background: var(--ui-success, #16a34a); animation: ui-presence-breath 2.4s ease-out infinite; }
-.ui-instance-dot[data-status="degraded"] { background: var(--ui-warning, #d97706); }
-.ui-instance-dot[data-status="offline"] { background: var(--ui-danger, #dc2626); }
+.ui-instance-dot[data-status="online"] { background: var(--ui-success); animation: ui-presence-breath 2.4s ease-out infinite; }
+.ui-instance-dot[data-status="degraded"] { background: var(--ui-warning); }
+.ui-instance-dot[data-status="offline"] { background: var(--ui-danger); }
 .ui-instance-menu {
   position: absolute;
   top: calc(100% + 8px);
@@ -9727,9 +10227,9 @@ html[data-ui-scrollbar-autohide="true"]::-webkit-scrollbar-corner,
 .ui-user-menu-head { padding: 10px; border-bottom: 1px solid var(--ui-border); margin-bottom: 4px; display: grid; gap: 1px; }
 .ui-instance-switcher { position: relative; }
 .ui-instance-switcher-status { width: 8px; height: 8px; border-radius: 999px; flex: none; background: var(--ui-muted); }
-.ui-instance-switcher-status[data-status="online"] { background: var(--ui-success, #16a34a); animation: ui-presence-breath 2.4s ease-out infinite; }
-.ui-instance-switcher-status[data-status="degraded"] { background: var(--ui-warning, #d97706); }
-.ui-instance-switcher-status[data-status="offline"] { background: var(--ui-danger, #dc2626); }
+.ui-instance-switcher-status[data-status="online"] { background: var(--ui-success); animation: ui-presence-breath 2.4s ease-out infinite; }
+.ui-instance-switcher-status[data-status="degraded"] { background: var(--ui-warning); }
+.ui-instance-switcher-status[data-status="offline"] { background: var(--ui-danger); }
 .ui-instance-switcher-popover { position: absolute; top: calc(100% + 8px); left: 0; min-width: 240px; padding: 6px; border-radius: 16px; z-index: 80; animation: ui-context-menu-in var(--ui-fast, 150ms) var(--ui-ease-out-soft, ease-out); transform-origin: top left; }
 .ui-instance-switcher-option { display: flex; align-items: center; gap: 10px; width: 100%; padding: 9px 10px; border: 0; border-radius: 10px; background: transparent; color: var(--ui-text); font-size: 13.5px; text-align: left; cursor: pointer; }
 .ui-instance-switcher-option:hover:not(:disabled), .ui-instance-switcher-option[data-highlighted="true"] { background: var(--ui-accent-soft); }
@@ -9739,6 +10239,6 @@ html[data-ui-scrollbar-autohide="true"]::-webkit-scrollbar-corner,
   background: color-mix(in srgb, var(--ui-raised, var(--ui-surface)) 88%, transparent);
   backdrop-filter: blur(20px) saturate(1.8);
   -webkit-backdrop-filter: blur(20px) saturate(1.8);
-  border: 1px solid color-mix(in srgb, var(--ui-lg-edge-light, #fff) 45%, var(--ui-border));
-  box-shadow: var(--ui-lg-inner-glow, inset 0 1px 0 rgba(255,255,255,.5)), var(--ui-lg-shadow, 0 18px 44px rgba(15,23,42,.18));
+  border: 1px solid color-mix(in srgb, var(--ui-lg-edge-light) 45%, var(--ui-border));
+  box-shadow: var(--ui-lg-inner-glow, var(--ui-rim-top)), var(--ui-lg-shadow, var(--ui-shadow-optical-lg));
 }

@@ -1,4 +1,10 @@
 /* Batch 2 · Domain 05 (12 Universal Data Platform & Telemetry Screen Components) */
+
+:where(.ui-theme) {
+  /* QR quiet zone must stay white for scanning, independent of theme surface */
+  --ui-qr-quiet-zone: #ffffff;
+}
+
 .ui-entity-banner {
   display: flex;
   align-items: center;
@@ -223,7 +229,7 @@
 /* === Cross-Project Absorbed Data & Media Primitives (v1.19.0) === */
 
 .ui-qr-card { display: inline-grid; justify-items: center; gap: 8px; margin: 0; padding: 12px; border: 1px solid var(--ui-border); border-radius: var(--ui-panel-radius); background: var(--ui-surface); }
-.ui-qr-frame { position: relative; display: grid; place-items: center; padding: 6px; border-radius: var(--ui-radius); background: #ffffff; border: 1px solid var(--ui-border); overflow: hidden; }
+.ui-qr-frame { position: relative; display: grid; place-items: center; padding: 6px; border-radius: var(--ui-radius); background: var(--ui-qr-quiet-zone); border: 1px solid var(--ui-border); overflow: hidden; }
 .ui-qr-svg { display: block; width: 100%; height: 100%; }
 .ui-qr-caption { font-size: 12px; color: var(--ui-muted); text-align: center; }
 .ui-qr-corners { position: absolute; inset: 4px; pointer-events: none; border: 1px dashed color-mix(in srgb, var(--ui-accent) 45%, transparent); border-radius: 4px; }
@@ -280,7 +286,7 @@
 .ui-dual-compare-tag { position: absolute; top: 8px; left: 8px; z-index: 2; padding: 2px 8px; border-radius: 999px; background: color-mix(in srgb, var(--ui-surface) 88%, transparent); border: 1px solid var(--ui-border); font-size: 11px; font-weight: 600; }
 .ui-dual-compare-tag[data-side="after"] { left: auto; right: 8px; }
 .ui-dual-compare-handle { position: absolute; top: 0; bottom: 0; z-index: 3; width: 2px; padding: 0; border: 0; background: var(--ui-accent); transform: translateX(-50%); cursor: ew-resize; }
-.ui-dual-compare-knob { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--ui-accent); color: #ffffff; font-size: 12px; box-shadow: var(--ui-shadow-sm, 0 2px 6px rgba(0, 0, 0, 0.2)); }
+.ui-dual-compare-knob { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--ui-accent); color: var(--ui-on-accent); font-size: 12px; box-shadow: var(--ui-shadow); }
 
 .ui-uptime-card[data-variant="stepped"] .ui-uptime-bar[data-status="up"] { height: 26px; }
 .ui-uptime-card[data-variant="stepped"] .ui-uptime-bar[data-status="degraded"] { height: 18px; }

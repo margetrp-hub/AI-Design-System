@@ -1,5 +1,14 @@
 /* === Business Stat Card, Filter Bar, Date Range Picker & Bottom Nav === */
 
+:where(.ui-theme) {
+  /* minimal bottom-nav is a fixed dark bar in both modes, not theme-inverted */
+  --ui-bottom-nav-minimal-bg: #14161b;
+  --ui-bottom-nav-minimal-fg: #f1f3f7;
+  --ui-bottom-nav-minimal-border: #2b2f38;
+  --ui-bottom-nav-minimal-muted: #9ca3b0;
+  --ui-bottom-nav-minimal-current: #ffffff;
+}
+
 .ui-stat-card {
   display: grid;
   gap: var(--ui-space-2);
@@ -288,7 +297,7 @@
   padding: 0 4px;
   border-radius: 99px;
   background: var(--ui-danger);
-  color: #ffffff;
+  color: var(--ui-on-accent);
   font-size: 10px;
   line-height: 16px;
   font-weight: 700;
@@ -301,15 +310,15 @@
   padding: 0;
 }
 .ui-bottom-nav[data-variant="minimal"] {
-  background: #14161b;
-  color: #f1f3f7;
-  border-color: #2b2f38;
+  background: var(--ui-bottom-nav-minimal-bg);
+  color: var(--ui-bottom-nav-minimal-fg);
+  border-color: var(--ui-bottom-nav-minimal-border);
 }
 .ui-bottom-nav[data-variant="minimal"] .ui-bottom-nav-item {
-  color: #9ca3b0;
+  color: var(--ui-bottom-nav-minimal-muted);
 }
 .ui-bottom-nav[data-variant="minimal"] .ui-bottom-nav-item[aria-current="page"] {
-  color: #ffffff;
+  color: var(--ui-bottom-nav-minimal-current);
 }
 .ui-bottom-nav[data-variant="floating"] {
   border-radius: 999px;
@@ -354,7 +363,7 @@
   background: linear-gradient(
     110deg,
     color-mix(in srgb, var(--ui-accent) 18%, var(--ui-surface)),
-    color-mix(in srgb, var(--ui-category-amber-solid, #d97706) 14%, var(--ui-surface))
+    color-mix(in srgb, var(--ui-category-amber-solid) 14%, var(--ui-surface))
   );
   backdrop-filter: blur(12px);
 }

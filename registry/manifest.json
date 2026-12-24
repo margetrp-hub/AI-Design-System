@@ -136,9 +136,9 @@
     "apps/catalog/src/cases/templates/ConsumerCases.vue": "e3d27bb43de50f6e2c2e3fec0588d0b7e4459c093d781c5bc041856e8f79911d",
     "apps/catalog/src/cases/templates/ProductCases.vue": "a63f8e60fc3cb75998af9734492278421dfcd74c5d8baacfff622fb4be6640ee",
     "apps/catalog/src/cases/templates/WorkspaceCases.vue": "0e53d4220a75d8d7d16f41ad76c0078314ddc2233a43b21f4e67f33eae4f4875",
-    "apps/catalog/src/catalog-index.json": "87fc1299f6956685a463d222023b1138839536bf20ebe810d168c43ec653410a",
-    "apps/catalog/src/catalog-meta.ts": "c0ca60b993e1e406c69abf1d400c428b6d28212f8468722dc644c5a1e88bc992",
-    "apps/catalog/src/catalog-sources.ts": "5ad1dc042f505dcd43017eca672c21f31b49b2ec6ff257b60faf73f823d934b1",
+    "apps/catalog/src/catalog-index.json": "c8917a20f125c90aa7449890c3d4e95215726f38109100c13ce8492699a35e82",
+    "apps/catalog/src/catalog-meta.ts": "0b286d1cac8a6458fc6ee3848fbff21b7ef10c6b09b9e05ef8b73dc8001a68b8",
+    "apps/catalog/src/catalog-sources.ts": "bf2b2ded8c8bb29647838b2744c6f4b2df253dec2a5ca0703d2be2cda1e6e263",
     "apps/catalog/src/composer.css": "65b9ee584d04b2ad3f45057d7d010fa5f9271b39a9cb07987327695d3ca79db4",
     "apps/catalog/src/examples/AppearanceExamples.vue": "2e3ec9d4b11356e2970cbdf5f006149ba0a5caa5fa073dbe58100280b30e2569",
     "apps/catalog/src/examples/BlocksExamples.vue": "3d6e83992d4aab3991e93a3c2b39b8f7a5adee10809acab84f10e15ce5bc767e",
@@ -181,18 +181,18 @@
     "examples/vue/main.ts": "59d4afd7e1fa41b509cd7893f2ac8c39a9b00fc293b733be74a83d9c1673470d",
     "packages/effects/README.md": "be8ecc93b538a9af421ca3bbcb49ff64c7a09dfd1b7051e3c24d6a5c25c6e2f3",
     "packages/effects/chart-primitives.js": "b400887f17917821cbf042e341ddbe1d542ed1ce0ac66a8fb946d92551219675",
-    "packages/effects/craft.js": "f394899c073b645adeba3493f97e21a4a4f30debca8b1a60ec1051f0561cb5dd",
+    "packages/effects/craft.js": "c1785d54a689f2e2f29645b7e99a5a641e36a266266b551c8818161a75bb9e5c",
     "packages/effects/high-craft.js": "abc4ba36692f81350af2c2bce53ca244f6de47f1328d7099dbcc7139ffc7496e",
     "packages/effects/index.d.ts": "de3c89eb721202c4d822156408acc72d89147050491261d7eaf30c70bbbc0ff2",
-    "packages/effects/index.js": "97f49e96144ae53c299def9907e4b9c7945f4b66deefb87c4a6ef83ab6809471",
+    "packages/effects/index.js": "554d0d4bcba4d56df76ea86d2ff056960e78949faf40519e05893d4f0e9e4271",
     "packages/effects/interaction.js": "eacfd534bfb4922c3e19735e4c746a1050bcc52e5aa9f33841cd0131d46200b8",
     "packages/effects/kinetic.js": "bd19603b7382ed86315488badc8c16c9e944cc5b2848bbf52f0396e6f188cb5a",
-    "packages/effects/optical.js": "93d9f57288969a0088dcdf7bbeaba4185f5c968d2b6efede96f4ddf4fbaaacbb",
+    "packages/effects/optical.js": "23a4238ce36d11b15fafd13108c083527a86868098a78d631d557d9173fcfbd2",
     "packages/effects/package.json": "292b8adcdfde4afc9a9dfaf723247cf75d24b4d50256827afba27465450ca3cb",
     "packages/effects/particle-shapes.js": "349d26541b2dbd0c6aa37581b556f6a3f5c5fc6a58fe158e4af994a8c6f8e3ae",
     "packages/effects/qr.js": "6a4e4c3d5a2336f41deef4e83a8cc95374656d33420d3a98a1431c9e8030e824",
     "packages/effects/shaders.js": "dea7e15751886c2cc14399d6816b9f748035e4cb7cd404ed748fac66ac5e8a66",
-    "packages/effects/studio-3d.js": "c1a98ef97a59dbce6c183187f7a6e6e8a42406422a29ea6c57bb2e8be660a998",
+    "packages/effects/studio-3d.js": "5d617eabca3c4b20ba3e256575135052b1d58b6af254a8efca86fb3be7a0a441",
     "packages/effects/ux-primitives.js": "8d863d5add15bed48e34b06413a6253ebf98921b96c47ff23e44248234a744bd",
     "packages/react/README.md": "b2735d142a5b72c81615457d1b66e9c2eed7b2c9410a31e8e7bb438764bc7d1c",
     "packages/react/ai.css": "f21046b34fa6ef6e16909661a47e8927f9dd4fa1865052d59444436a696ac90c",
@@ -207,7 +207,7 @@
     "packages/react/src/advanced/advanced-extra.tsx": "29699d2186e4cd30d0641c9d4ab2c3bef5ba4b1367bf63324c6a8c3d1f436512",
     "packages/react/src/ai-entry.ts": "b1da8cef5ce48ae60eceae6cc8f754d9ddb7a884de45116e83f7501a6870b24d",
     "packages/react/src/ai/agent.tsx": "54dc98a75c711f29c76661dba08802951706e3a8ec8f7449f1c7578931dd00e8",
-    "packages/react/src/ai/ai.tsx": "d1b2936d72d7f697b36bc846f9652f5361b3f2720ea09ff894933b208a14b91c",
+    "packages/react/src/ai/ai.tsx": "19c4087dc7c6bae5d7f2135a0a603457620c48b814074fa5591dadb77718e50e",
     "packages/react/src/ai/choice-poll.tsx": "c29b8ac470ca5152ba4fd1a40e5be513d5f68af56e54a512cb673bcedfd5e62e",
     "packages/react/src/ai/multi-agent.tsx": "7d6016fd722325a81e3e52726b0a09de1024ae9b2e6d42b846b92c8ee98d9ed7",
     "packages/react/src/ai/multimodal.tsx": "40c1488971ed02a57c0f24e33cfe5508f158947c75960a4c46567374aefbba57",
@@ -215,18 +215,19 @@
     "packages/react/src/ai/task-log.tsx": "2c0f68713f123df0ed7e2f809f2127f7e807611e22a67e56cfb2e8c654872a96",
     "packages/react/src/billing/billing-extra.tsx": "03f8f8b0565e1bbba1f13c431e53f1d149f8aff0ac014a62ceec855ba5d70a94",
     "packages/react/src/billing/billing.tsx": "ca92e061fc294518e8532378f11f52ea7f8d64060e048424983300c260abed5b",
-    "packages/react/src/core.ts": "3dc09132ee958afee115012409885e6876aa6bb723215228414792e58caf6e51",
+    "packages/react/src/core.ts": "b20645b7b873045ced7109d276a2ee06ef40bb8230fba88b3bdb0cd97b70f265",
     "packages/react/src/core/business.tsx": "57dcdffc4ef5647c92e8264c480636f5aac45862223f9242f71a9c5323db44b0",
     "packages/react/src/core/inputs-extra.tsx": "2a15cc7e28208c304a9ca411718e36e8af33e3e3f9bae83f261cbbc930a162a0",
     "packages/react/src/core/kinetic-cards.tsx": "dcd2b05d7ab84985ee03822d37383d7c71d1e408c7dafe7a3e022530549ae67e",
     "packages/react/src/core/kinetic-charts.tsx": "3db4da147c4885e3a1a7bd83ff9b8fa980ed504a591634800fb32147e001363a",
     "packages/react/src/core/precision-charts.tsx": "0daf8f8b00ef0e24a448296f587b7c0e2ac5cb578a9a843cfa211e0b8b3ba2e9",
-    "packages/react/src/core/project-absorbed.tsx": "076b9160e40ababcfe1ebe867f281f05b33e724a73723c6c08b86e5aad6bad52",
+    "packages/react/src/core/project-absorbed.tsx": "4f74b546f1c227418876f1b4f8a4223708f34752887ed55a97938815b6d3315c",
     "packages/react/src/core/table-model.ts": "893ae1b9360e68c291383092b3c3ef4aa2973d792f613d972db1372319bb7f5a",
+    "packages/react/src/data/charts.tsx": "53acba0587bbb4b228077e84250a6cd3f33da6a512c453419bea06956c68ecbf",
     "packages/react/src/data/data.tsx": "3c5151a80c5cf19238cf068ddf36b8b63ba5f02c6cca9c5db9b501ef3ecc0339",
     "packages/react/src/effects-entry.ts": "74fa71ceff7b012d0c9c9b5e73d34ac74230baed949fded58f77030e5a9fa237",
-    "packages/react/src/effects/craft.tsx": "66681d7584254489a32c00ee7681398672f48f8402bb4fd053a969d158ef0526",
-    "packages/react/src/effects/effects.tsx": "bc2dc97966982fa7b18167385a381a88f464c0ac3284f7c9adfc1af16a6cc36a",
+    "packages/react/src/effects/craft.tsx": "dfd7d31352ef68b05d382088ca031ee12985d7e3928031a45ebdda32b648deed",
+    "packages/react/src/effects/effects.tsx": "323c5250f5c984556e5ac5ad1aa3b9dbcca7f8229f103349c8e780e6f1b84306",
     "packages/react/src/effects/interaction.tsx": "f7ce958d1e3c35a33595978faca038290fa0767116c5d305d5c38a07c75b964a",
     "packages/react/src/effects/microinteractions.tsx": "38bc4e32a44ce5d36ba09e2562b707f88c602a8b461b0bdaf4fd39cdf68419de",
     "packages/react/src/effects/optical.tsx": "3aa39b096e5a8209bc33fb57ea497d8b059927b4379fc5ec38ea789a271ac1df",
@@ -273,10 +274,10 @@
     "packages/styles/THIRD_PARTY_NOTICES.md": "e5ec21b99890e744a732a973fa0f89c524d681dda0cff4dbdcdf860a1133aed2",
     "packages/styles/ai.css": "8473da1bae2786812fea1d15b133fa4883af3af232e6f0261d9e452246bdc49f",
     "packages/styles/components.css": "a9229c0f138535580a449060f03ede451684ca972342d5f867e5fbedec3d19a9",
-    "packages/styles/core.css": "def5288c9f7618d64fafb9b6e5be57f5142821d173ec72d48c1591f8e06adb1b",
-    "packages/styles/desktop-shell.css": "6a2991c6da0357397eec86c09a64aaacd73a64a4cffe5b4229d4b3dbaf956dcf",
+    "packages/styles/core.css": "a9bd8c19a3f8f4bc344a22e9c02da8ca6cb2e99213d03f06465a43a36acd438e",
+    "packages/styles/desktop-shell.css": "fc403c18699bbf351820b978248ae0075819195827795bfe5e8c20bc347eb359",
     "packages/styles/effects.css": "c323cc79036908cbf883dbb1b94e13ef3228432d889ee57a11878cd049c8cad4",
-    "packages/styles/fonts.css": "9436c24df1f90565ac4f2f3951190f53126602a90e03e7fb78b2ee03e69c7ad0",
+    "packages/styles/fonts.css": "effb6b05b279b9127c7074645867586eb7a3bf4206e0533704e1f49b3fac1682",
     "packages/styles/kinetic.css": "8b6c97030ea3ad05c51a6b5d5245b27ec8a957fc8527901f64b4874c421c8335",
     "packages/styles/languages.css": "5afe701a232dbef8bd4e1e459b84e1090ef1032259c3c2518333e5969cd5159b",
     "packages/styles/languages/astryx.css": "3ef845baa0e71754556c5248003c233927e799af4279742d13d50a28183d503e",
@@ -292,26 +293,27 @@
     "packages/styles/languages/nexus.css": "71efeeff9c853b583323963ceb44ee7e7e60737d49cd3ef8dda18fcb95a9c681",
     "packages/styles/languages/obsidian.css": "a3b79a28c114973259df0513f62dba2205b1e486f56f355b0870c625eef32802",
     "packages/styles/layered.css": "892dedc2765a992183fab6369742a401672565ef089778e2b2c1100c60ae07d7",
-    "packages/styles/package.json": "8cee19c2d94c7c7495cfb3df4dab4c60d88193e6ff8897143869c5c126f556d6",
-    "packages/styles/src/advanced-inputs.css": "f68534ec71562451b28535731fc577f2c8c1c15fb07f79536a355d55d883e267",
+    "packages/styles/package.json": "3251dc930427dcda6f9109be6da446a94e66cf4e34f308e8bee7a371562453c8",
+    "packages/styles/src/advanced-inputs.css": "061bd2e3332ba41d08d730de4c2ec60ff8cf5e9dfbf6fe7da08d800436064523",
     "packages/styles/src/agent.css": "17feffc641e9de31ee6240cdaa47bb2e798eb7733c9a52773ff7c5c695b3fd8b",
     "packages/styles/src/ai-base.css": "00d23b6f5f94bc1926a9c80296286500dd3eb9070e06b064bbf9b1f21c930041",
-    "packages/styles/src/app-shell.css": "9f69d3668a87718d1bda95ea3db4c06300d871f49251141bbfe4d88325088648",
+    "packages/styles/src/app-shell.css": "2b8f7b3d88862a057b84ecd8088d08f3182ee1c02ab4438eaa1629caa80d0b3a",
     "packages/styles/src/appearance-picker.css": "5719d876c6d6f85778737e81468ba86240d61365c1218dffe692cff5a1379a1d",
     "packages/styles/src/billing.css": "3af37ca80a7058ce27e5316e30b48782510688b6bde73ab937baa4d0e8d7479b",
-    "packages/styles/src/business.css": "395264ba1f0693e1b996dfb7a56eff21f1f9a72515293cbd99d8472a436721a1",
+    "packages/styles/src/business.css": "551d5647c2c7f4c7227746404b0c02fa7ffa91582af41580bc0d863045ae5d9e",
+    "packages/styles/src/charts.css": "2c4add88a46971b196d6820e559ca57785eeebfbc43c852fdf93eafead7fd960",
     "packages/styles/src/core-base.css": "1b44ac5fdba32a1606a039f9aa58c31430debef1662ecec12dc774a1013bd05c",
-    "packages/styles/src/data-platform.css": "5d4c6b5e388f68a50c79214bb84509b2d90485b4d0ef8c34fcd7691c8b7002cf",
-    "packages/styles/src/desktop-shell.css": "9bfa6ba034f8bb5f6562f178b798f2b5065e58941bdaf34b8cebbbec683367d2",
+    "packages/styles/src/data-platform.css": "34268987e28b76ea089d849ad441fcac42b492e623dc4d64fbd5f8d95ae8444e",
+    "packages/styles/src/desktop-shell.css": "db6e8e8624c585037d9faf0076000afd0005977deb6dd8f1235bcba993dfe222",
     "packages/styles/src/governance.css": "822ba276b2bcd96f2b03405d48c96974d4dce714727327266114559f1aa6d7bb",
     "packages/styles/src/kinetic.css": "f652ae05df09817f559fcb3c5cde922152523fe7bff87755c9ceda64adcfcff0",
-    "packages/styles/src/liquid-glass.css": "ab15ef46b1941e83149e95f99844c9f175dd5a8618a4781ee14ebe5fb267fcab",
+    "packages/styles/src/liquid-glass.css": "5b6097900f448d642a819df0a09824082ddb83e7a4fa29a552d13c8db7d4ca5f",
     "packages/styles/src/maas.css": "696ba3bbd54f681e75f1136076501469b3b2bb11c3f3c4ec8d5f69a2e6a71127",
     "packages/styles/src/media.css": "dfdc4c198765f59748313c5ed6b279d12cdce946da018c20f9315f1263a02d47",
-    "packages/styles/src/micro-interactions.css": "fbc5c2dcbf16acf7c76aaf630a5be6b3f01ff84ecb8b44b8b362cec29deffa8b",
-    "packages/styles/src/native-controls.css": "8e4b645716f04406b28b531fb5e26047775fea069415fd4fd1219b50c4a46902",
+    "packages/styles/src/micro-interactions.css": "25335d813469f888f11ab8d1251fa818913223a4a3fe59fb6a33d0d768362a76",
+    "packages/styles/src/native-controls.css": "57aedfdca270179a0a72978fcb7b0ff73c2c335a20c03e6e9692e0ffc2dd1adb",
     "packages/styles/src/ops.css": "cd366649f9fd9d01766d79ad085955af5fe88d684820e2b0b487427d1821303e",
-    "packages/styles/src/scrollbars.css": "cdfd5329f07b83721ca6ef8b085b37b954c8204f84aaa791de1e4579c2a828b6",
+    "packages/styles/src/scrollbars.css": "92f58bc98cbf3a592016be9cf7c9acf9a636d76fdf6ab4967253a4b5ade063e0",
     "packages/styles/src/shell-marketing.css": "ef2e99aad4d33a5a0268323280782793ce1747fda914918db8c5d8ae7aad9338",
     "packages/styles/src/workbench.css": "ba0e9afc09833bcf86c617f9b97379d437c6b04e0ffd36b54fcafe42f8cb56a0",
     "packages/styles/studio.css": "fd6c821218eb06812fc56d0a86da998c15b74d8fe944aac75a6b75b1526194d6",
@@ -377,7 +379,7 @@
     "packages/ui/src/ai/UiPromptVersionList.vue": "19ce77018ae3e4a8ef94fb11e129bdf5887bcd7cfde567f87dba513a3d97d640",
     "packages/ui/src/ai/UiSlashCommandMenu.vue": "f3118ed3d8c78392108b6d4484b09a84228a5e43c71669e4c99e07ca759f2ffa",
     "packages/ui/src/ai/UiTaskLog.vue": "ba1a75cad80eb022c0584c0fe0732b15bcdca253c5bb0c021b79c81f76308915",
-    "packages/ui/src/ai/UiThemeTokenEditor.vue": "c35c0c7cb56d9df6aa6599274dff4d5572e724e55f08a29cd2c2349f3287c7a0",
+    "packages/ui/src/ai/UiThemeTokenEditor.vue": "852d7d1760b388308442bcb26f70dea3b6c44c82d5832542e09cf6f933c2f411",
     "packages/ui/src/ai/UiThinkingBlock.vue": "3101f6f2177ae148dd959cce7439902c1b77ce3f65db73af1c210fa641c4e738",
     "packages/ui/src/ai/UiToolActivity.vue": "77de952217ad57803e2412baf348289a58bd14f8386b77de7c94919f5660f9fa",
     "packages/ui/src/ai/UiToolSchemaPreview.vue": "7e39864476dc9a0c363f9c2cabe3aaa2717892471ede0575beb6382dd9b41f50",
@@ -400,7 +402,7 @@
     "packages/ui/src/billing/UiThresholdRuleRow.vue": "d3534d4e98d3738266fc0e012511dccd8d9cbfc7cf0305af6551d2a4332dcf26",
     "packages/ui/src/components.css": "0fb0749f9bf2d274d1791b14946b82598f48f9e668f9aad2212c0ed3c266f7c7",
     "packages/ui/src/core.css": "68eb74bf2b81d986736e797e49fa714b9a8d0cb019d0dbc5c0e0f20666f5b869",
-    "packages/ui/src/core.ts": "80aecfeaf9cc0dc08eabaa4d77887fd4d2e4b2f71449cc0e76d182b9144a1d9c",
+    "packages/ui/src/core.ts": "2122c42208347fbf0fa119dd3559e1477df684868b9c526f750e687fbb4c202e",
     "packages/ui/src/core/composition.ts": "741befc1a044ddc9b0071d53244bd1d907a59d39f35e4e117f87647c77562e37",
     "packages/ui/src/core/files.ts": "8ef21052178cfe2145f889d5b19dd6f47e120162d88b7c87f33629d41ff8dd2e",
     "packages/ui/src/core/haptics.ts": "83eee27ae9922fe73c2607b63f25aed607a78fb9ffc0151cf06036c44f87dd07",
@@ -413,19 +415,27 @@
     "packages/ui/src/data/UiAlert.vue": "c99f32abf5d7cf0c16c32e0211be0c0f562337ac7a6215bef9c52fcb190960d4",
     "packages/ui/src/data/UiArcGauge.vue": "112496038cb1f8d6d3fbdc338adac4c260f4740668290873f4433a9eeae9fc51",
     "packages/ui/src/data/UiAsyncState.vue": "8ed4e30e213cf11e5a6d4fed9139299c6a9c0f18e05342647c8440b439f25e76",
+    "packages/ui/src/data/UiBeeswarmChart.vue": "7a406873202dcfdcecfa13ba3ba74641f8373b339f9be3e341832b66223c4c32",
     "packages/ui/src/data/UiBulkActionBar.vue": "367bb94ac88867f3c8a9bf557d65ea23a667d214ffe3c9770afa7eca2751453a",
     "packages/ui/src/data/UiBulletBar.vue": "861bf3ea0d5f878d6f951d81a6e9193837ed69eb388da47bc28669ce50a49db8",
+    "packages/ui/src/data/UiBulletChart.vue": "995dba8c0501dfd7157cba53b9611e66da232f05da1f1e1283373bc815149d8a",
     "packages/ui/src/data/UiChartCard.vue": "a6b4304b5661fa5d06dbab6de4045ca4ca079621dcc4bcfc7550e605b5cc7917",
     "packages/ui/src/data/UiDataTable.vue": "b6ed785ec7d36ec10156a211916d4ecf454dca0c78f58b36d021b93377a3881b",
     "packages/ui/src/data/UiEmptyState.vue": "223fe2dcaec33f1bec6f34375c8542fb818ef82e686d5973cc2638448b7173d7",
+    "packages/ui/src/data/UiHeatmapCalendar.vue": "d7e5e5a7f6a3a1560fe8827285a8c495f51f226e913cd084fb69e4f96e3eca43",
     "packages/ui/src/data/UiMetricBarChart.vue": "6187845820e6a85d55f300184ff448782084286a3164a0f60c9e0dcd6452a87e",
     "packages/ui/src/data/UiProgress.vue": "3a0a4f1ee7fbab884f1cfa5c45f4c4f6e83b43e5fad4bc205dff4a9e8330a22f",
     "packages/ui/src/data/UiProportionBar.vue": "9bfedfb6bf7ffbbeb9f5ce616796aed18e159291af37988304e94b35e0a99853",
-    "packages/ui/src/data/UiQrCode.vue": "e2bba224d34b827ed76c7c036292109c93286b585694416357419467feba4c2a",
+    "packages/ui/src/data/UiQrCode.vue": "4f87e8a6c785b310182980dc310d25347631bb7f1aa3d06cbc90736bd91a8751",
+    "packages/ui/src/data/UiRiverChart.vue": "e9e0f8f184b8802e5bc21e3c796fb9145b8027fa7afcda5228289111a85675b9",
+    "packages/ui/src/data/UiRoseChart.vue": "1ce0e95a8b997301b1b7870b2ad8b6b0b653097b838eb40343e5db5949e7e9de",
+    "packages/ui/src/data/UiSankeyChart.vue": "cca9c0944ba49d18a8be51e28453bc32531f1f039768e544c6c0cfd5956f004a",
     "packages/ui/src/data/UiSkeleton.vue": "c1db2804e19ca5d095bfb0751e66d44ca0b44777163940b756a3bb3a07710ffd",
+    "packages/ui/src/data/UiSlopeChart.vue": "5f373c760df6010ae7cf4cb81b911cef219a006372541f5aadeb2e9ef68e64f5",
     "packages/ui/src/data/UiSparkAreaChart.vue": "5877992215dfc2b3f1e5666af19e455afda18429e639a680c600b6ab138f1cce",
     "packages/ui/src/data/UiStatCard.vue": "70aea398cadd56d29e478db82d436a113bba4ecc18812b72ae3431f21356c735",
     "packages/ui/src/data/UiTable.vue": "4dd5c9b8452d962f1e52f4587708221862b687ac85dd3c77e5558ea075518bd7",
+    "packages/ui/src/data/UiTreemapChart.vue": "0b9553a86e434c2a67d92f107b4a92616156218f0ed2dfaa164d3b44247a7f92",
     "packages/ui/src/data/UiTrendChart.vue": "ece5f328b47e41d7eedca2f668e14b46f940bd6ab270f287de2d50e1540f68a0",
     "packages/ui/src/desktop-shell.css": "2633febb418c7dbeb271026d704b1ce0c630280157453c5034861a698d5ec808",
     "packages/ui/src/effects.css": "536e175e474fc088d727569b390f896e139652c0a444c3f142c19b99cda8ccdd",
@@ -434,10 +444,10 @@
     "packages/ui/src/effects/UiAnimatedChecklist.vue": "ce43ad4e0fdde9ecfe98d81453e6c0b927e3ecaaff93445fce434073b313b3d6",
     "packages/ui/src/effects/UiAuthCharacters.vue": "4c5030d4cbef6e8ed75c8b364c7bdd3972a0e4e1563abb28a9322941f34bdd00",
     "packages/ui/src/effects/UiAuthLayout.vue": "9d026405598c5e6e116da2597a8cf90298ecaf97822e99e37713abbb9dadefb4",
-    "packages/ui/src/effects/UiBackdrop.vue": "f9791079071ad429c78b688fa28530ecaf2a7f94564f927a2fb1fb89667df169",
+    "packages/ui/src/effects/UiBackdrop.vue": "ebee51e8b9e9d8cb9997ef2a630eddc9d853c5224d00c4a7a9f4d2cb115de554",
     "packages/ui/src/effects/UiBookmarkToggle.vue": "dc8ff4194cf17f694120f716521b878240360410f9cb39520f6c234f17fd67df",
     "packages/ui/src/effects/UiCommandDock.vue": "e3edccee520e34ed8f169e2686e961704bc12e6ed6f4da1f3f44e21e244694ed",
-    "packages/ui/src/effects/UiDitherCanvas.vue": "5d1820072a223937d061aac61c9b3f6be31bc52e182e7ec9aacbf7d200a9b700",
+    "packages/ui/src/effects/UiDitherCanvas.vue": "d5e1a1959fe50c6442d5fc7fd0f39715b32290a10229ffa46b7b20980c0f412b",
     "packages/ui/src/effects/UiDynamicIsland.vue": "820cbf46152b4699ea3d1248a82a76c4730d8bf8378a912a7d8ee2d5bb22d04e",
     "packages/ui/src/effects/UiElasticSlider.vue": "a66ef9cfa35bc41f59f0a82d16639792d6f7a3d775b9107d59a355185fb1063c",
     "packages/ui/src/effects/UiGlowBorder.vue": "f9fff7d4b3ba37c40022d02c348a5a533495e24be1441f95cb42f1b2f0d8807a",
@@ -644,7 +654,7 @@
     "packages/ui/src/shell/UiWizardShell.vue": "957e24390a4dd1a170ec03ede1cbb8307bb0659b6ec77627421cbf0d9477eaf9",
     "packages/ui/src/studio.css": "4083a3f5053a0a929626518659fdbbea5be300c3701ff2505023a21cb970342a",
     "packages/ui/src/studio.ts": "a68df54268cf85010f3856ed51df0ef0f4daca834ee2377cc044b54a7866b1df",
-    "packages/ui/src/studio/UiStudioAvatar.vue": "ad99aea0baff8bac56408a6b2f8373701ae3ddcfb45e8019b2ede958b9319215",
+    "packages/ui/src/studio/UiStudioAvatar.vue": "27dfd489a7b18e44bdd26663cfde668e9bda87c65b72eee05f4b2ac36cfa3b67",
     "packages/ui/src/studio/UiStudioScene.vue": "5be9c45ee0d32c02c9845163236e1bea9157d1b1e527338aabb76d7800e7ca7a",
     "packages/ui/src/studio/UiStudioWorkbench.vue": "3b56d1a5b28d4a75a7d8532c809aee01b3ff2e160ddbe797fb6a91891b0264d8",
     "packages/ui/src/style.css": "05305cfcc18ffe1ba34889db83aa93f0f206a2029c547894b0c6dfb249b0a839",
@@ -664,7 +674,7 @@
     "packages/ui/tsconfig.json": "0cc7086fe78ec8400d1d373da7470fa39ff7a6ef245127718a9c9861a8b507c5",
     "packages/ui/vite.config.ts": "2b5bec2b29996268038a2b2ddcab11150d1564b6aab909c3d238f89b4ee0c8af",
     "registry/tasks.json": "65df1fba1c147b04ac2f04ce40edd15a7b56ef82ae8914b6f0daa310a9bba5c8",
-    "registry/usage.mjs": "11a700f23d5378548f0822bbe3609e920aa83398936c829489c10711678b283a",
+    "registry/usage.mjs": "11982b2e99c86aad3240162433f559038b50ac0f2cec3d1ba2a19a357cee907b",
     "scripts/build-registry.mjs": "60ded609e65b64ab32a445dc198ac43c55071631901be8bfda264750b3ce76da"
   },
   "items": [
@@ -959,6 +969,18 @@
       "purpose": "BackdropKind"
     },
     {
+      "id": "vue:BeeswarmDatum",
+      "framework": "vue",
+      "name": "BeeswarmDatum",
+      "kind": "type",
+      "package": "@ai-design-system/ui",
+      "version": "1.33.0",
+      "source": "packages/ui/src/index.ts",
+      "declaration": "packages/ui/dist/data/UiBeeswarmChart.vue.d.ts",
+      "signatures": [],
+      "purpose": "BeeswarmDatum"
+    },
+    {
       "id": "vue:BentoTile",
       "framework": "vue",
       "name": "BentoTile",
@@ -993,6 +1015,18 @@
       "declaration": "packages/ui/dist/navigation/UiBottomNav.vue.d.ts",
       "signatures": [],
       "purpose": "BottomNavSecondaryItem"
+    },
+    {
+      "id": "vue:BulletDatum",
+      "framework": "vue",
+      "name": "BulletDatum",
+      "kind": "type",
+      "package": "@ai-design-system/ui",
+      "version": "1.33.0",
+      "source": "packages/ui/src/index.ts",
+      "declaration": "packages/ui/dist/data/UiBulletChart.vue.d.ts",
+      "signatures": [],
+      "purpose": "BulletDatum"
     },
     {
       "id": "vue:ButtonFeel",
@@ -1741,6 +1775,18 @@
       "purpose": "HeartbeatMatrixItem"
     },
     {
+      "id": "vue:HeatmapCalendarDatum",
+      "framework": "vue",
+      "name": "HeatmapCalendarDatum",
+      "kind": "type",
+      "package": "@ai-design-system/ui",
+      "version": "1.33.0",
+      "source": "packages/ui/src/index.ts",
+      "declaration": "packages/ui/dist/data/UiHeatmapCalendar.vue.d.ts",
+      "signatures": [],
+      "purpose": "HeatmapCalendarDatum"
+    },
+    {
       "id": "vue:InstanceOption",
       "framework": "vue",
       "name": "InstanceOption",
@@ -2297,6 +2343,30 @@
       "purpose": "resolveThemePack"
     },
     {
+      "id": "vue:RiverSeriesDatum",
+      "framework": "vue",
+      "name": "RiverSeriesDatum",
+      "kind": "type",
+      "package": "@ai-design-system/ui",
+      "version": "1.33.0",
+      "source": "packages/ui/src/index.ts",
+      "declaration": "packages/ui/dist/data/UiRiverChart.vue.d.ts",
+      "signatures": [],
+      "purpose": "RiverSeriesDatum"
+    },
+    {
+      "id": "vue:RoseDatum",
+      "framework": "vue",
+      "name": "RoseDatum",
+      "kind": "type",
+      "package": "@ai-design-system/ui",
+      "version": "1.33.0",
+      "source": "packages/ui/src/index.ts",
+      "declaration": "packages/ui/dist/data/UiRoseChart.vue.d.ts",
+      "signatures": [],
+      "purpose": "RoseDatum"
+    },
+    {
       "id": "vue:RoutingTarget",
       "framework": "vue",
       "name": "RoutingTarget",
@@ -2343,6 +2413,42 @@
       "declaration": "packages/ui/dist/shell/UiRuntimeStatusPill.vue.d.ts",
       "signatures": [],
       "purpose": "RuntimeStatusState"
+    },
+    {
+      "id": "vue:SankeyDatum",
+      "framework": "vue",
+      "name": "SankeyDatum",
+      "kind": "type",
+      "package": "@ai-design-system/ui",
+      "version": "1.33.0",
+      "source": "packages/ui/src/index.ts",
+      "declaration": "packages/ui/dist/data/UiSankeyChart.vue.d.ts",
+      "signatures": [],
+      "purpose": "SankeyDatum"
+    },
+    {
+      "id": "vue:SankeyLinkDatum",
+      "framework": "vue",
+      "name": "SankeyLinkDatum",
+      "kind": "type",
+      "package": "@ai-design-system/ui",
+      "version": "1.33.0",
+      "source": "packages/ui/src/index.ts",
+      "declaration": "packages/ui/dist/data/UiSankeyChart.vue.d.ts",
+      "signatures": [],
+      "purpose": "SankeyLinkDatum"
+    },
+    {
+      "id": "vue:SankeyNodeDatum",
+      "framework": "vue",
+      "name": "SankeyNodeDatum",
+      "kind": "type",
+      "package": "@ai-design-system/ui",
+      "version": "1.33.0",
+      "source": "packages/ui/src/index.ts",
+      "declaration": "packages/ui/dist/data/UiSankeyChart.vue.d.ts",
+      "signatures": [],
+      "purpose": "SankeyNodeDatum"
     },
     {
       "id": "vue:ScheduleEvent",
@@ -2463,6 +2569,18 @@
       "declaration": "packages/ui/dist/ai/UiSlashCommandMenu.vue.d.ts",
       "signatures": [],
       "purpose": "SlashCommandItem"
+    },
+    {
+      "id": "vue:SlopeDatum",
+      "framework": "vue",
+      "name": "SlopeDatum",
+      "kind": "type",
+      "package": "@ai-design-system/ui",
+      "version": "1.33.0",
+      "source": "packages/ui/src/index.ts",
+      "declaration": "packages/ui/dist/data/UiSlopeChart.vue.d.ts",
+      "signatures": [],
+      "purpose": "SlopeDatum"
     },
     {
       "id": "vue:SortableItem",
@@ -2849,6 +2967,18 @@
       "declaration": "packages/ui/dist/ai/UiToolSchemaPreview.vue.d.ts",
       "signatures": [],
       "purpose": "ToolParam"
+    },
+    {
+      "id": "vue:TreemapDatum",
+      "framework": "vue",
+      "name": "TreemapDatum",
+      "kind": "type",
+      "package": "@ai-design-system/ui",
+      "version": "1.33.0",
+      "source": "packages/ui/src/index.ts",
+      "declaration": "packages/ui/dist/data/UiTreemapChart.vue.d.ts",
+      "signatures": [],
+      "purpose": "TreemapDatum"
     },
     {
       "id": "vue:TreeNode",
@@ -5486,6 +5616,86 @@
       "examples": []
     },
     {
+      "id": "vue:UiBeeswarmChart",
+      "framework": "vue",
+      "name": "UiBeeswarmChart",
+      "kind": "component",
+      "package": "@ai-design-system/ui",
+      "version": "1.33.0",
+      "source": "packages/ui/src/data/UiBeeswarmChart.vue",
+      "declaration": "packages/ui/dist/data/UiBeeswarmChart.vue.d.ts",
+      "layer": "core",
+      "importPath": "@ai-design-system/ui/core",
+      "purpose": "蜂群图：单变量分布与离群点",
+      "keywords": [
+        "beeswarm",
+        "chart",
+        "蜂群",
+        "分布",
+        "图表"
+      ],
+      "props": [
+        {
+          "name": "ariaLabel",
+          "required": false,
+          "type": "string | undefined"
+        },
+        {
+          "name": "emptyText",
+          "required": false,
+          "type": "string | undefined"
+        },
+        {
+          "name": "formatValue",
+          "required": false,
+          "type": "((n: number) => string) | undefined"
+        },
+        {
+          "name": "height",
+          "required": false,
+          "type": "number | undefined"
+        },
+        {
+          "name": "highlightKey",
+          "required": false,
+          "type": "string | null | undefined"
+        },
+        {
+          "name": "lockedKey",
+          "required": false,
+          "type": "string | null | undefined"
+        },
+        {
+          "name": "points",
+          "required": true,
+          "type": "readonly BeeswarmDatum[]"
+        },
+        {
+          "name": "title",
+          "required": false,
+          "type": "string | undefined"
+        }
+      ],
+      "events": [
+        {
+          "name": "highlight",
+          "type": "((key: string | null) => any) | undefined"
+        },
+        {
+          "name": "select",
+          "type": "((item: BeeswarmDatum | null) => any) | undefined"
+        }
+      ],
+      "slots": [],
+      "defaults": {
+        "height": "320",
+        "emptyText": "\"暂无分布数据\""
+      },
+      "models": [],
+      "limits": [],
+      "examples": []
+    },
+    {
       "id": "vue:UiBentoGrid",
       "framework": "vue",
       "name": "UiBentoGrid",
@@ -5983,6 +6193,86 @@
       "limits": [
         "通过 computeBulletLayout 计算达标状态与基准线位置；支持 invert=true 处理越小越优指标（如周转时长）。"
       ],
+      "examples": []
+    },
+    {
+      "id": "vue:UiBulletChart",
+      "framework": "vue",
+      "name": "UiBulletChart",
+      "kind": "component",
+      "package": "@ai-design-system/ui",
+      "version": "1.33.0",
+      "source": "packages/ui/src/data/UiBulletChart.vue",
+      "declaration": "packages/ui/dist/data/UiBulletChart.vue.d.ts",
+      "layer": "core",
+      "importPath": "@ai-design-system/ui/core",
+      "purpose": "子弹图：实际对目标与区间",
+      "keywords": [
+        "bullet",
+        "chart",
+        "子弹",
+        "目标达成",
+        "图表"
+      ],
+      "props": [
+        {
+          "name": "ariaLabel",
+          "required": false,
+          "type": "string | undefined"
+        },
+        {
+          "name": "emptyText",
+          "required": false,
+          "type": "string | undefined"
+        },
+        {
+          "name": "formatValue",
+          "required": false,
+          "type": "((n: number) => string) | undefined"
+        },
+        {
+          "name": "height",
+          "required": false,
+          "type": "number | undefined"
+        },
+        {
+          "name": "highlightKey",
+          "required": false,
+          "type": "string | null | undefined"
+        },
+        {
+          "name": "items",
+          "required": true,
+          "type": "readonly BulletDatum[]"
+        },
+        {
+          "name": "lockedKey",
+          "required": false,
+          "type": "string | null | undefined"
+        },
+        {
+          "name": "title",
+          "required": false,
+          "type": "string | undefined"
+        }
+      ],
+      "events": [
+        {
+          "name": "highlight",
+          "type": "((key: string | null) => any) | undefined"
+        },
+        {
+          "name": "select",
+          "type": "((item: BulletDatum | null) => any) | undefined"
+        }
+      ],
+      "slots": [],
+      "defaults": {
+        "height": "320",
+        "emptyText": "\"暂无指标数据\""
+      },
+      "models": [],
+      "limits": [],
       "examples": []
     },
     {
@@ -11112,6 +11402,86 @@
         "apps/catalog/src/examples/FeedbackExamples.vue",
         "apps/catalog/src/cases/templates/WorkspaceCases.vue"
       ]
+    },
+    {
+      "id": "vue:UiHeatmapCalendar",
+      "framework": "vue",
+      "name": "UiHeatmapCalendar",
+      "kind": "component",
+      "package": "@ai-design-system/ui",
+      "version": "1.33.0",
+      "source": "packages/ui/src/data/UiHeatmapCalendar.vue",
+      "declaration": "packages/ui/dist/data/UiHeatmapCalendar.vue.d.ts",
+      "layer": "core",
+      "importPath": "@ai-design-system/ui/core",
+      "purpose": "热力日历：每日数值强弱与正负",
+      "keywords": [
+        "heatmap",
+        "calendar",
+        "热力",
+        "日历",
+        "图表"
+      ],
+      "props": [
+        {
+          "name": "ariaLabel",
+          "required": false,
+          "type": "string | undefined"
+        },
+        {
+          "name": "emptyText",
+          "required": false,
+          "type": "string | undefined"
+        },
+        {
+          "name": "formatValue",
+          "required": false,
+          "type": "((n: number) => string) | undefined"
+        },
+        {
+          "name": "height",
+          "required": false,
+          "type": "number | undefined"
+        },
+        {
+          "name": "highlightKey",
+          "required": false,
+          "type": "string | null | undefined"
+        },
+        {
+          "name": "lockedKey",
+          "required": false,
+          "type": "string | null | undefined"
+        },
+        {
+          "name": "title",
+          "required": false,
+          "type": "string | undefined"
+        },
+        {
+          "name": "values",
+          "required": true,
+          "type": "readonly HeatmapCalendarDatum[]"
+        }
+      ],
+      "events": [
+        {
+          "name": "highlight",
+          "type": "((key: string | null) => any) | undefined"
+        },
+        {
+          "name": "select",
+          "type": "((item: HeatmapCalendarDatum | null) => any) | undefined"
+        }
+      ],
+      "slots": [],
+      "defaults": {
+        "height": "320",
+        "emptyText": "\"暂无日历数据\""
+      },
+      "models": [],
+      "limits": [],
+      "examples": []
     },
     {
       "id": "vue:UiHoverDetailCard",
@@ -17307,6 +17677,91 @@
       ]
     },
     {
+      "id": "vue:UiRiverChart",
+      "framework": "vue",
+      "name": "UiRiverChart",
+      "kind": "component",
+      "package": "@ai-design-system/ui",
+      "version": "1.33.0",
+      "source": "packages/ui/src/data/UiRiverChart.vue",
+      "declaration": "packages/ui/dist/data/UiRiverChart.vue.d.ts",
+      "layer": "core",
+      "importPath": "@ai-design-system/ui/core",
+      "purpose": "河流图：构成随时间变化",
+      "keywords": [
+        "river",
+        "chart",
+        "河流",
+        "构成时间",
+        "图表"
+      ],
+      "props": [
+        {
+          "name": "ariaLabel",
+          "required": false,
+          "type": "string | undefined"
+        },
+        {
+          "name": "emptyText",
+          "required": false,
+          "type": "string | undefined"
+        },
+        {
+          "name": "formatValue",
+          "required": false,
+          "type": "((n: number) => string) | undefined"
+        },
+        {
+          "name": "height",
+          "required": false,
+          "type": "number | undefined"
+        },
+        {
+          "name": "highlightKey",
+          "required": false,
+          "type": "string | null | undefined"
+        },
+        {
+          "name": "labels",
+          "required": false,
+          "type": "readonly string[] | undefined"
+        },
+        {
+          "name": "lockedKey",
+          "required": false,
+          "type": "string | null | undefined"
+        },
+        {
+          "name": "series",
+          "required": true,
+          "type": "readonly RiverSeriesDatum[]"
+        },
+        {
+          "name": "title",
+          "required": false,
+          "type": "string | undefined"
+        }
+      ],
+      "events": [
+        {
+          "name": "highlight",
+          "type": "((key: string | null) => any) | undefined"
+        },
+        {
+          "name": "select",
+          "type": "((item: RiverSeriesDatum | null) => any) | undefined"
+        }
+      ],
+      "slots": [],
+      "defaults": {
+        "height": "320",
+        "emptyText": "\"暂无流量数据\""
+      },
+      "models": [],
+      "limits": [],
+      "examples": []
+    },
+    {
       "id": "vue:UiRoleBadge",
       "framework": "vue",
       "name": "UiRoleBadge",
@@ -17391,6 +17846,86 @@
       "limits": [
         "按数字槽垂直滚动并保持 tabular-nums，在 prefers-reduced-motion 下瞬时切换终值。"
       ],
+      "examples": []
+    },
+    {
+      "id": "vue:UiRoseChart",
+      "framework": "vue",
+      "name": "UiRoseChart",
+      "kind": "component",
+      "package": "@ai-design-system/ui",
+      "version": "1.33.0",
+      "source": "packages/ui/src/data/UiRoseChart.vue",
+      "declaration": "packages/ui/dist/data/UiRoseChart.vue.d.ts",
+      "layer": "core",
+      "importPath": "@ai-design-system/ui/core",
+      "purpose": "玫瑰图：多维极坐标对比",
+      "keywords": [
+        "rose",
+        "chart",
+        "玫瑰",
+        "极坐标",
+        "图表"
+      ],
+      "props": [
+        {
+          "name": "ariaLabel",
+          "required": false,
+          "type": "string | undefined"
+        },
+        {
+          "name": "emptyText",
+          "required": false,
+          "type": "string | undefined"
+        },
+        {
+          "name": "formatValue",
+          "required": false,
+          "type": "((n: number) => string) | undefined"
+        },
+        {
+          "name": "height",
+          "required": false,
+          "type": "number | undefined"
+        },
+        {
+          "name": "highlightKey",
+          "required": false,
+          "type": "string | null | undefined"
+        },
+        {
+          "name": "items",
+          "required": true,
+          "type": "readonly RoseDatum[]"
+        },
+        {
+          "name": "lockedKey",
+          "required": false,
+          "type": "string | null | undefined"
+        },
+        {
+          "name": "title",
+          "required": false,
+          "type": "string | undefined"
+        }
+      ],
+      "events": [
+        {
+          "name": "highlight",
+          "type": "((key: string | null) => any) | undefined"
+        },
+        {
+          "name": "select",
+          "type": "((item: RoseDatum | null) => any) | undefined"
+        }
+      ],
+      "slots": [],
+      "defaults": {
+        "height": "320",
+        "emptyText": "\"暂无玫瑰图数据\""
+      },
+      "models": [],
+      "limits": [],
       "examples": []
     },
     {
@@ -17716,6 +18251,91 @@
       "limits": [
         "展示内核/连接 LED 指示灯、等宽指标列与可选三档自治分段开关（审批/自动/专注）；实际连接状态与审批执行归宿主。"
       ],
+      "examples": []
+    },
+    {
+      "id": "vue:UiSankeyChart",
+      "framework": "vue",
+      "name": "UiSankeyChart",
+      "kind": "component",
+      "package": "@ai-design-system/ui",
+      "version": "1.33.0",
+      "source": "packages/ui/src/data/UiSankeyChart.vue",
+      "declaration": "packages/ui/dist/data/UiSankeyChart.vue.d.ts",
+      "layer": "core",
+      "importPath": "@ai-design-system/ui/core",
+      "purpose": "桑基图：多列流向与资金/流量去向",
+      "keywords": [
+        "sankey",
+        "chart",
+        "桑基",
+        "流向",
+        "图表"
+      ],
+      "props": [
+        {
+          "name": "ariaLabel",
+          "required": false,
+          "type": "string | undefined"
+        },
+        {
+          "name": "emptyText",
+          "required": false,
+          "type": "string | undefined"
+        },
+        {
+          "name": "formatValue",
+          "required": false,
+          "type": "((n: number) => string) | undefined"
+        },
+        {
+          "name": "height",
+          "required": false,
+          "type": "number | undefined"
+        },
+        {
+          "name": "highlightKey",
+          "required": false,
+          "type": "string | null | undefined"
+        },
+        {
+          "name": "links",
+          "required": true,
+          "type": "readonly SankeyLinkDatum[]"
+        },
+        {
+          "name": "lockedKey",
+          "required": false,
+          "type": "string | null | undefined"
+        },
+        {
+          "name": "nodes",
+          "required": true,
+          "type": "readonly SankeyNodeDatum[]"
+        },
+        {
+          "name": "title",
+          "required": false,
+          "type": "string | undefined"
+        }
+      ],
+      "events": [
+        {
+          "name": "highlight",
+          "type": "((key: string | null) => any) | undefined"
+        },
+        {
+          "name": "select",
+          "type": "((item: SankeyDatum | null) => any) | undefined"
+        }
+      ],
+      "slots": [],
+      "defaults": {
+        "height": "320",
+        "emptyText": "\"暂无流向数据\""
+      },
+      "models": [],
+      "limits": [],
       "examples": []
     },
     {
@@ -19419,6 +20039,98 @@
         "apps/catalog/src/MotionExamples.vue",
         "apps/catalog/src/cases/templates/ProductCases.vue"
       ]
+    },
+    {
+      "id": "vue:UiSlopeChart",
+      "framework": "vue",
+      "name": "UiSlopeChart",
+      "kind": "component",
+      "package": "@ai-design-system/ui",
+      "version": "1.33.0",
+      "source": "packages/ui/src/data/UiSlopeChart.vue",
+      "declaration": "packages/ui/dist/data/UiSlopeChart.vue.d.ts",
+      "layer": "core",
+      "importPath": "@ai-design-system/ui/core",
+      "purpose": "坡度图：两期排名/数值变化",
+      "keywords": [
+        "slope",
+        "chart",
+        "坡度",
+        "排名变化",
+        "图表"
+      ],
+      "props": [
+        {
+          "name": "afterLabel",
+          "required": false,
+          "type": "string | undefined"
+        },
+        {
+          "name": "ariaLabel",
+          "required": false,
+          "type": "string | undefined"
+        },
+        {
+          "name": "beforeLabel",
+          "required": false,
+          "type": "string | undefined"
+        },
+        {
+          "name": "emptyText",
+          "required": false,
+          "type": "string | undefined"
+        },
+        {
+          "name": "formatValue",
+          "required": false,
+          "type": "((n: number) => string) | undefined"
+        },
+        {
+          "name": "height",
+          "required": false,
+          "type": "number | undefined"
+        },
+        {
+          "name": "highlightKey",
+          "required": false,
+          "type": "string | null | undefined"
+        },
+        {
+          "name": "items",
+          "required": true,
+          "type": "readonly SlopeDatum[]"
+        },
+        {
+          "name": "lockedKey",
+          "required": false,
+          "type": "string | null | undefined"
+        },
+        {
+          "name": "title",
+          "required": false,
+          "type": "string | undefined"
+        }
+      ],
+      "events": [
+        {
+          "name": "highlight",
+          "type": "((key: string | null) => any) | undefined"
+        },
+        {
+          "name": "select",
+          "type": "((item: SlopeDatum | null) => any) | undefined"
+        }
+      ],
+      "slots": [],
+      "defaults": {
+        "height": "320",
+        "beforeLabel": "\"之前\"",
+        "afterLabel": "\"之后\"",
+        "emptyText": "\"暂无对比数据\""
+      },
+      "models": [],
+      "limits": [],
+      "examples": []
     },
     {
       "id": "vue:UiSlotCounter",
@@ -22621,6 +23333,86 @@
         "apps/catalog/src/AssetExamples.vue",
         "apps/catalog/src/AiExamples.vue"
       ]
+    },
+    {
+      "id": "vue:UiTreemapChart",
+      "framework": "vue",
+      "name": "UiTreemapChart",
+      "kind": "component",
+      "package": "@ai-design-system/ui",
+      "version": "1.33.0",
+      "source": "packages/ui/src/data/UiTreemapChart.vue",
+      "declaration": "packages/ui/dist/data/UiTreemapChart.vue.d.ts",
+      "layer": "core",
+      "importPath": "@ai-design-system/ui/core",
+      "purpose": "矩形树图：构成占比",
+      "keywords": [
+        "treemap",
+        "chart",
+        "树图",
+        "占比",
+        "图表"
+      ],
+      "props": [
+        {
+          "name": "ariaLabel",
+          "required": false,
+          "type": "string | undefined"
+        },
+        {
+          "name": "emptyText",
+          "required": false,
+          "type": "string | undefined"
+        },
+        {
+          "name": "formatValue",
+          "required": false,
+          "type": "((n: number) => string) | undefined"
+        },
+        {
+          "name": "height",
+          "required": false,
+          "type": "number | undefined"
+        },
+        {
+          "name": "highlightKey",
+          "required": false,
+          "type": "string | null | undefined"
+        },
+        {
+          "name": "items",
+          "required": true,
+          "type": "readonly TreemapDatum[]"
+        },
+        {
+          "name": "lockedKey",
+          "required": false,
+          "type": "string | null | undefined"
+        },
+        {
+          "name": "title",
+          "required": false,
+          "type": "string | undefined"
+        }
+      ],
+      "events": [
+        {
+          "name": "highlight",
+          "type": "((key: string | null) => any) | undefined"
+        },
+        {
+          "name": "select",
+          "type": "((item: TreemapDatum | null) => any) | undefined"
+        }
+      ],
+      "slots": [],
+      "defaults": {
+        "height": "320",
+        "emptyText": "\"暂无占比数据\""
+      },
+      "models": [],
+      "limits": [],
+      "examples": []
     },
     {
       "id": "vue:UiTreeView",
@@ -28947,6 +29739,108 @@
       "purpose": "UiBatchProgressCardProps"
     },
     {
+      "id": "react:UiBeeswarmChart",
+      "framework": "react",
+      "name": "UiBeeswarmChart",
+      "kind": "component",
+      "package": "@ai-design-system/react",
+      "version": "1.33.0",
+      "source": "packages/react/src/data/charts.tsx",
+      "declaration": "packages/react/dist/data/charts.d.ts",
+      "layer": "core",
+      "importPath": "@ai-design-system/react/core",
+      "purpose": "蜂群图：单变量分布与离群点",
+      "keywords": [
+        "beeswarm",
+        "chart",
+        "蜂群",
+        "分布",
+        "图表"
+      ],
+      "props": [
+        {
+          "name": "ariaLabel",
+          "required": false,
+          "type": "string | undefined"
+        },
+        {
+          "name": "className",
+          "required": false,
+          "type": "string | undefined"
+        },
+        {
+          "name": "emptyText",
+          "required": false,
+          "type": "string | undefined"
+        },
+        {
+          "name": "formatValue",
+          "required": false,
+          "type": "UiChartFormatValue | undefined"
+        },
+        {
+          "name": "height",
+          "required": false,
+          "type": "number | undefined"
+        },
+        {
+          "name": "highlightKey",
+          "required": false,
+          "type": "string | null | undefined"
+        },
+        {
+          "name": "onHighlight",
+          "required": false,
+          "type": "((key: string | null) => void) | undefined"
+        },
+        {
+          "name": "onSelect",
+          "required": false,
+          "type": "((item: UiBeeswarmPoint | null) => void) | undefined"
+        },
+        {
+          "name": "points",
+          "required": true,
+          "type": "readonly UiBeeswarmPoint[]"
+        },
+        {
+          "name": "title",
+          "required": false,
+          "type": "string | undefined"
+        }
+      ],
+      "events": [],
+      "slots": [],
+      "defaults": {},
+      "models": [],
+      "limits": [],
+      "examples": []
+    },
+    {
+      "id": "react:UiBeeswarmChartProps",
+      "framework": "react",
+      "name": "UiBeeswarmChartProps",
+      "kind": "type",
+      "package": "@ai-design-system/react",
+      "version": "1.33.0",
+      "source": "packages/react/src/index.tsx",
+      "declaration": "packages/react/dist/data/charts.d.ts",
+      "signatures": [],
+      "purpose": "UiBeeswarmChartProps"
+    },
+    {
+      "id": "react:UiBeeswarmPoint",
+      "framework": "react",
+      "name": "UiBeeswarmPoint",
+      "kind": "type",
+      "package": "@ai-design-system/react",
+      "version": "1.33.0",
+      "source": "packages/react/src/index.tsx",
+      "declaration": "packages/react/dist/data/charts.d.ts",
+      "signatures": [],
+      "purpose": "UiBeeswarmPoint"
+    },
+    {
       "id": "react:UiBentoGrid",
       "framework": "react",
       "name": "UiBentoGrid",
@@ -29530,6 +30424,108 @@
       "purpose": "UiBulletBarProps"
     },
     {
+      "id": "react:UiBulletChart",
+      "framework": "react",
+      "name": "UiBulletChart",
+      "kind": "component",
+      "package": "@ai-design-system/react",
+      "version": "1.33.0",
+      "source": "packages/react/src/data/charts.tsx",
+      "declaration": "packages/react/dist/data/charts.d.ts",
+      "layer": "core",
+      "importPath": "@ai-design-system/react/core",
+      "purpose": "子弹图：实际对目标与区间",
+      "keywords": [
+        "bullet",
+        "chart",
+        "子弹",
+        "目标达成",
+        "图表"
+      ],
+      "props": [
+        {
+          "name": "ariaLabel",
+          "required": false,
+          "type": "string | undefined"
+        },
+        {
+          "name": "className",
+          "required": false,
+          "type": "string | undefined"
+        },
+        {
+          "name": "emptyText",
+          "required": false,
+          "type": "string | undefined"
+        },
+        {
+          "name": "formatValue",
+          "required": false,
+          "type": "UiChartFormatValue | undefined"
+        },
+        {
+          "name": "height",
+          "required": false,
+          "type": "number | undefined"
+        },
+        {
+          "name": "highlightKey",
+          "required": false,
+          "type": "string | null | undefined"
+        },
+        {
+          "name": "items",
+          "required": true,
+          "type": "readonly UiBulletItem[]"
+        },
+        {
+          "name": "onHighlight",
+          "required": false,
+          "type": "((key: string | null) => void) | undefined"
+        },
+        {
+          "name": "onSelect",
+          "required": false,
+          "type": "((item: UiBulletItem | null) => void) | undefined"
+        },
+        {
+          "name": "title",
+          "required": false,
+          "type": "string | undefined"
+        }
+      ],
+      "events": [],
+      "slots": [],
+      "defaults": {},
+      "models": [],
+      "limits": [],
+      "examples": []
+    },
+    {
+      "id": "react:UiBulletChartProps",
+      "framework": "react",
+      "name": "UiBulletChartProps",
+      "kind": "type",
+      "package": "@ai-design-system/react",
+      "version": "1.33.0",
+      "source": "packages/react/src/index.tsx",
+      "declaration": "packages/react/dist/data/charts.d.ts",
+      "signatures": [],
+      "purpose": "UiBulletChartProps"
+    },
+    {
+      "id": "react:UiBulletItem",
+      "framework": "react",
+      "name": "UiBulletItem",
+      "kind": "type",
+      "package": "@ai-design-system/react",
+      "version": "1.33.0",
+      "source": "packages/react/src/index.tsx",
+      "declaration": "packages/react/dist/data/charts.d.ts",
+      "signatures": [],
+      "purpose": "UiBulletItem"
+    },
+    {
       "id": "react:UiButton",
       "framework": "react",
       "name": "UiButton",
@@ -29880,6 +30876,18 @@
       "purpose": "UiChangelogListProps"
     },
     {
+      "id": "react:UiChartBaseProps",
+      "framework": "react",
+      "name": "UiChartBaseProps",
+      "kind": "type",
+      "package": "@ai-design-system/react",
+      "version": "1.33.0",
+      "source": "packages/react/src/index.tsx",
+      "declaration": "packages/react/dist/data/charts.d.ts",
+      "signatures": [],
+      "purpose": "UiChartBaseProps"
+    },
+    {
       "id": "react:UiChartCard",
       "framework": "react",
       "name": "UiChartCard",
@@ -29993,6 +31001,18 @@
       "declaration": "packages/react/dist/core/business.d.ts",
       "signatures": [],
       "purpose": "UiChartCardProps"
+    },
+    {
+      "id": "react:UiChartFormatValue",
+      "framework": "react",
+      "name": "UiChartFormatValue",
+      "kind": "type",
+      "package": "@ai-design-system/react",
+      "version": "1.33.0",
+      "source": "packages/react/src/index.tsx",
+      "declaration": "packages/react/dist/data/charts.d.ts",
+      "signatures": [],
+      "purpose": "UiChartFormatValue"
     },
     {
       "id": "react:UiChatMessage",
@@ -35306,6 +36326,108 @@
       "declaration": "packages/react/dist/core/project-absorbed.d.ts",
       "signatures": [],
       "purpose": "UiHeartbeatMatrixProps"
+    },
+    {
+      "id": "react:UiHeatmapCalendar",
+      "framework": "react",
+      "name": "UiHeatmapCalendar",
+      "kind": "component",
+      "package": "@ai-design-system/react",
+      "version": "1.33.0",
+      "source": "packages/react/src/data/charts.tsx",
+      "declaration": "packages/react/dist/data/charts.d.ts",
+      "layer": "core",
+      "importPath": "@ai-design-system/react/core",
+      "purpose": "热力日历：每日数值强弱与正负",
+      "keywords": [
+        "heatmap",
+        "calendar",
+        "热力",
+        "日历",
+        "图表"
+      ],
+      "props": [
+        {
+          "name": "ariaLabel",
+          "required": false,
+          "type": "string | undefined"
+        },
+        {
+          "name": "className",
+          "required": false,
+          "type": "string | undefined"
+        },
+        {
+          "name": "emptyText",
+          "required": false,
+          "type": "string | undefined"
+        },
+        {
+          "name": "formatValue",
+          "required": false,
+          "type": "UiChartFormatValue | undefined"
+        },
+        {
+          "name": "height",
+          "required": false,
+          "type": "number | undefined"
+        },
+        {
+          "name": "highlightKey",
+          "required": false,
+          "type": "string | null | undefined"
+        },
+        {
+          "name": "onHighlight",
+          "required": false,
+          "type": "((key: string | null) => void) | undefined"
+        },
+        {
+          "name": "onSelect",
+          "required": false,
+          "type": "((item: UiHeatmapValue | null) => void) | undefined"
+        },
+        {
+          "name": "title",
+          "required": false,
+          "type": "string | undefined"
+        },
+        {
+          "name": "values",
+          "required": true,
+          "type": "readonly UiHeatmapValue[]"
+        }
+      ],
+      "events": [],
+      "slots": [],
+      "defaults": {},
+      "models": [],
+      "limits": [],
+      "examples": []
+    },
+    {
+      "id": "react:UiHeatmapCalendarProps",
+      "framework": "react",
+      "name": "UiHeatmapCalendarProps",
+      "kind": "type",
+      "package": "@ai-design-system/react",
+      "version": "1.33.0",
+      "source": "packages/react/src/index.tsx",
+      "declaration": "packages/react/dist/data/charts.d.ts",
+      "signatures": [],
+      "purpose": "UiHeatmapCalendarProps"
+    },
+    {
+      "id": "react:UiHeatmapValue",
+      "framework": "react",
+      "name": "UiHeatmapValue",
+      "kind": "type",
+      "package": "@ai-design-system/react",
+      "version": "1.33.0",
+      "source": "packages/react/src/index.tsx",
+      "declaration": "packages/react/dist/data/charts.d.ts",
+      "signatures": [],
+      "purpose": "UiHeatmapValue"
     },
     {
       "id": "react:UiHoverDetailCard",
@@ -41963,6 +43085,113 @@
       "purpose": "UiRippleSurfaceProps"
     },
     {
+      "id": "react:UiRiverChart",
+      "framework": "react",
+      "name": "UiRiverChart",
+      "kind": "component",
+      "package": "@ai-design-system/react",
+      "version": "1.33.0",
+      "source": "packages/react/src/data/charts.tsx",
+      "declaration": "packages/react/dist/data/charts.d.ts",
+      "layer": "core",
+      "importPath": "@ai-design-system/react/core",
+      "purpose": "河流图：构成随时间变化",
+      "keywords": [
+        "river",
+        "chart",
+        "河流",
+        "构成时间",
+        "图表"
+      ],
+      "props": [
+        {
+          "name": "ariaLabel",
+          "required": false,
+          "type": "string | undefined"
+        },
+        {
+          "name": "className",
+          "required": false,
+          "type": "string | undefined"
+        },
+        {
+          "name": "emptyText",
+          "required": false,
+          "type": "string | undefined"
+        },
+        {
+          "name": "formatValue",
+          "required": false,
+          "type": "UiChartFormatValue | undefined"
+        },
+        {
+          "name": "height",
+          "required": false,
+          "type": "number | undefined"
+        },
+        {
+          "name": "highlightKey",
+          "required": false,
+          "type": "string | null | undefined"
+        },
+        {
+          "name": "labels",
+          "required": false,
+          "type": "readonly string[] | undefined"
+        },
+        {
+          "name": "onHighlight",
+          "required": false,
+          "type": "((key: string | null) => void) | undefined"
+        },
+        {
+          "name": "onSelect",
+          "required": false,
+          "type": "((item: UiRiverSeries | null) => void) | undefined"
+        },
+        {
+          "name": "series",
+          "required": true,
+          "type": "readonly UiRiverSeries[]"
+        },
+        {
+          "name": "title",
+          "required": false,
+          "type": "string | undefined"
+        }
+      ],
+      "events": [],
+      "slots": [],
+      "defaults": {},
+      "models": [],
+      "limits": [],
+      "examples": []
+    },
+    {
+      "id": "react:UiRiverChartProps",
+      "framework": "react",
+      "name": "UiRiverChartProps",
+      "kind": "type",
+      "package": "@ai-design-system/react",
+      "version": "1.33.0",
+      "source": "packages/react/src/index.tsx",
+      "declaration": "packages/react/dist/data/charts.d.ts",
+      "signatures": [],
+      "purpose": "UiRiverChartProps"
+    },
+    {
+      "id": "react:UiRiverSeries",
+      "framework": "react",
+      "name": "UiRiverSeries",
+      "kind": "type",
+      "package": "@ai-design-system/react",
+      "version": "1.33.0",
+      "source": "packages/react/src/index.tsx",
+      "declaration": "packages/react/dist/data/charts.d.ts",
+      "signatures": [],
+      "purpose": "UiRiverSeries"
+    },
+    {
       "id": "react:UiRoleBadge",
       "framework": "react",
       "name": "UiRoleBadge",
@@ -42086,6 +43315,108 @@
       "declaration": "packages/react/dist/core/kinetic-cards.d.ts",
       "signatures": [],
       "purpose": "UiRollingNumberProps"
+    },
+    {
+      "id": "react:UiRoseChart",
+      "framework": "react",
+      "name": "UiRoseChart",
+      "kind": "component",
+      "package": "@ai-design-system/react",
+      "version": "1.33.0",
+      "source": "packages/react/src/data/charts.tsx",
+      "declaration": "packages/react/dist/data/charts.d.ts",
+      "layer": "core",
+      "importPath": "@ai-design-system/react/core",
+      "purpose": "玫瑰图：多维极坐标对比",
+      "keywords": [
+        "rose",
+        "chart",
+        "玫瑰",
+        "极坐标",
+        "图表"
+      ],
+      "props": [
+        {
+          "name": "ariaLabel",
+          "required": false,
+          "type": "string | undefined"
+        },
+        {
+          "name": "className",
+          "required": false,
+          "type": "string | undefined"
+        },
+        {
+          "name": "emptyText",
+          "required": false,
+          "type": "string | undefined"
+        },
+        {
+          "name": "formatValue",
+          "required": false,
+          "type": "UiChartFormatValue | undefined"
+        },
+        {
+          "name": "height",
+          "required": false,
+          "type": "number | undefined"
+        },
+        {
+          "name": "highlightKey",
+          "required": false,
+          "type": "string | null | undefined"
+        },
+        {
+          "name": "items",
+          "required": true,
+          "type": "readonly UiRoseItem[]"
+        },
+        {
+          "name": "onHighlight",
+          "required": false,
+          "type": "((key: string | null) => void) | undefined"
+        },
+        {
+          "name": "onSelect",
+          "required": false,
+          "type": "((item: UiRoseItem | null) => void) | undefined"
+        },
+        {
+          "name": "title",
+          "required": false,
+          "type": "string | undefined"
+        }
+      ],
+      "events": [],
+      "slots": [],
+      "defaults": {},
+      "models": [],
+      "limits": [],
+      "examples": []
+    },
+    {
+      "id": "react:UiRoseChartProps",
+      "framework": "react",
+      "name": "UiRoseChartProps",
+      "kind": "type",
+      "package": "@ai-design-system/react",
+      "version": "1.33.0",
+      "source": "packages/react/src/index.tsx",
+      "declaration": "packages/react/dist/data/charts.d.ts",
+      "signatures": [],
+      "purpose": "UiRoseChartProps"
+    },
+    {
+      "id": "react:UiRoseItem",
+      "framework": "react",
+      "name": "UiRoseItem",
+      "kind": "type",
+      "package": "@ai-design-system/react",
+      "version": "1.33.0",
+      "source": "packages/react/src/index.tsx",
+      "declaration": "packages/react/dist/data/charts.d.ts",
+      "signatures": [],
+      "purpose": "UiRoseItem"
     },
     {
       "id": "react:UiRotaryDial",
@@ -42428,6 +43759,125 @@
       "declaration": "packages/react/dist/shell/desktop-shell.d.ts",
       "signatures": [],
       "purpose": "UiRuntimeStatusPillProps"
+    },
+    {
+      "id": "react:UiSankeyChart",
+      "framework": "react",
+      "name": "UiSankeyChart",
+      "kind": "component",
+      "package": "@ai-design-system/react",
+      "version": "1.33.0",
+      "source": "packages/react/src/data/charts.tsx",
+      "declaration": "packages/react/dist/data/charts.d.ts",
+      "layer": "core",
+      "importPath": "@ai-design-system/react/core",
+      "purpose": "桑基图：多列流向与资金/流量去向",
+      "keywords": [
+        "sankey",
+        "chart",
+        "桑基",
+        "流向",
+        "图表"
+      ],
+      "props": [
+        {
+          "name": "ariaLabel",
+          "required": false,
+          "type": "string | undefined"
+        },
+        {
+          "name": "className",
+          "required": false,
+          "type": "string | undefined"
+        },
+        {
+          "name": "emptyText",
+          "required": false,
+          "type": "string | undefined"
+        },
+        {
+          "name": "formatValue",
+          "required": false,
+          "type": "UiChartFormatValue | undefined"
+        },
+        {
+          "name": "height",
+          "required": false,
+          "type": "number | undefined"
+        },
+        {
+          "name": "highlightKey",
+          "required": false,
+          "type": "string | null | undefined"
+        },
+        {
+          "name": "links",
+          "required": true,
+          "type": "readonly UiSankeyLink[]"
+        },
+        {
+          "name": "nodes",
+          "required": true,
+          "type": "readonly UiSankeyNode[]"
+        },
+        {
+          "name": "onHighlight",
+          "required": false,
+          "type": "((key: string | null) => void) | undefined"
+        },
+        {
+          "name": "onSelect",
+          "required": false,
+          "type": "((item: UiSankeyNode | UiSankeyLink | null) => void) | undefined"
+        },
+        {
+          "name": "title",
+          "required": false,
+          "type": "string | undefined"
+        }
+      ],
+      "events": [],
+      "slots": [],
+      "defaults": {},
+      "models": [],
+      "limits": [],
+      "examples": []
+    },
+    {
+      "id": "react:UiSankeyChartProps",
+      "framework": "react",
+      "name": "UiSankeyChartProps",
+      "kind": "type",
+      "package": "@ai-design-system/react",
+      "version": "1.33.0",
+      "source": "packages/react/src/index.tsx",
+      "declaration": "packages/react/dist/data/charts.d.ts",
+      "signatures": [],
+      "purpose": "UiSankeyChartProps"
+    },
+    {
+      "id": "react:UiSankeyLink",
+      "framework": "react",
+      "name": "UiSankeyLink",
+      "kind": "type",
+      "package": "@ai-design-system/react",
+      "version": "1.33.0",
+      "source": "packages/react/src/index.tsx",
+      "declaration": "packages/react/dist/data/charts.d.ts",
+      "signatures": [],
+      "purpose": "UiSankeyLink"
+    },
+    {
+      "id": "react:UiSankeyNode",
+      "framework": "react",
+      "name": "UiSankeyNode",
+      "kind": "type",
+      "package": "@ai-design-system/react",
+      "version": "1.33.0",
+      "source": "packages/react/src/index.tsx",
+      "declaration": "packages/react/dist/data/charts.d.ts",
+      "signatures": [],
+      "purpose": "UiSankeyNode"
     },
     {
       "id": "react:UiScheduleTimeline",
@@ -44309,6 +45759,118 @@
       "declaration": "packages/react/dist/effects/interaction.d.ts",
       "signatures": [],
       "purpose": "UiSlideToConfirmProps"
+    },
+    {
+      "id": "react:UiSlopeChart",
+      "framework": "react",
+      "name": "UiSlopeChart",
+      "kind": "component",
+      "package": "@ai-design-system/react",
+      "version": "1.33.0",
+      "source": "packages/react/src/data/charts.tsx",
+      "declaration": "packages/react/dist/data/charts.d.ts",
+      "layer": "core",
+      "importPath": "@ai-design-system/react/core",
+      "purpose": "坡度图：两期排名/数值变化",
+      "keywords": [
+        "slope",
+        "chart",
+        "坡度",
+        "排名变化",
+        "图表"
+      ],
+      "props": [
+        {
+          "name": "afterLabel",
+          "required": false,
+          "type": "string | undefined"
+        },
+        {
+          "name": "ariaLabel",
+          "required": false,
+          "type": "string | undefined"
+        },
+        {
+          "name": "beforeLabel",
+          "required": false,
+          "type": "string | undefined"
+        },
+        {
+          "name": "className",
+          "required": false,
+          "type": "string | undefined"
+        },
+        {
+          "name": "emptyText",
+          "required": false,
+          "type": "string | undefined"
+        },
+        {
+          "name": "formatValue",
+          "required": false,
+          "type": "UiChartFormatValue | undefined"
+        },
+        {
+          "name": "height",
+          "required": false,
+          "type": "number | undefined"
+        },
+        {
+          "name": "highlightKey",
+          "required": false,
+          "type": "string | null | undefined"
+        },
+        {
+          "name": "items",
+          "required": true,
+          "type": "readonly UiSlopeItem[]"
+        },
+        {
+          "name": "onHighlight",
+          "required": false,
+          "type": "((key: string | null) => void) | undefined"
+        },
+        {
+          "name": "onSelect",
+          "required": false,
+          "type": "((item: UiSlopeItem | null) => void) | undefined"
+        },
+        {
+          "name": "title",
+          "required": false,
+          "type": "string | undefined"
+        }
+      ],
+      "events": [],
+      "slots": [],
+      "defaults": {},
+      "models": [],
+      "limits": [],
+      "examples": []
+    },
+    {
+      "id": "react:UiSlopeChartProps",
+      "framework": "react",
+      "name": "UiSlopeChartProps",
+      "kind": "type",
+      "package": "@ai-design-system/react",
+      "version": "1.33.0",
+      "source": "packages/react/src/index.tsx",
+      "declaration": "packages/react/dist/data/charts.d.ts",
+      "signatures": [],
+      "purpose": "UiSlopeChartProps"
+    },
+    {
+      "id": "react:UiSlopeItem",
+      "framework": "react",
+      "name": "UiSlopeItem",
+      "kind": "type",
+      "package": "@ai-design-system/react",
+      "version": "1.33.0",
+      "source": "packages/react/src/index.tsx",
+      "declaration": "packages/react/dist/data/charts.d.ts",
+      "signatures": [],
+      "purpose": "UiSlopeItem"
     },
     {
       "id": "react:UiSlotCounter",
@@ -47465,6 +49027,108 @@
       "declaration": "packages/react/dist/shell/app-shell.d.ts",
       "signatures": [],
       "purpose": "UiTopbarProps"
+    },
+    {
+      "id": "react:UiTreemapChart",
+      "framework": "react",
+      "name": "UiTreemapChart",
+      "kind": "component",
+      "package": "@ai-design-system/react",
+      "version": "1.33.0",
+      "source": "packages/react/src/data/charts.tsx",
+      "declaration": "packages/react/dist/data/charts.d.ts",
+      "layer": "core",
+      "importPath": "@ai-design-system/react/core",
+      "purpose": "矩形树图：构成占比",
+      "keywords": [
+        "treemap",
+        "chart",
+        "树图",
+        "占比",
+        "图表"
+      ],
+      "props": [
+        {
+          "name": "ariaLabel",
+          "required": false,
+          "type": "string | undefined"
+        },
+        {
+          "name": "className",
+          "required": false,
+          "type": "string | undefined"
+        },
+        {
+          "name": "emptyText",
+          "required": false,
+          "type": "string | undefined"
+        },
+        {
+          "name": "formatValue",
+          "required": false,
+          "type": "UiChartFormatValue | undefined"
+        },
+        {
+          "name": "height",
+          "required": false,
+          "type": "number | undefined"
+        },
+        {
+          "name": "highlightKey",
+          "required": false,
+          "type": "string | null | undefined"
+        },
+        {
+          "name": "items",
+          "required": true,
+          "type": "readonly UiTreemapItem[]"
+        },
+        {
+          "name": "onHighlight",
+          "required": false,
+          "type": "((key: string | null) => void) | undefined"
+        },
+        {
+          "name": "onSelect",
+          "required": false,
+          "type": "((item: UiTreemapItem | null) => void) | undefined"
+        },
+        {
+          "name": "title",
+          "required": false,
+          "type": "string | undefined"
+        }
+      ],
+      "events": [],
+      "slots": [],
+      "defaults": {},
+      "models": [],
+      "limits": [],
+      "examples": []
+    },
+    {
+      "id": "react:UiTreemapChartProps",
+      "framework": "react",
+      "name": "UiTreemapChartProps",
+      "kind": "type",
+      "package": "@ai-design-system/react",
+      "version": "1.33.0",
+      "source": "packages/react/src/index.tsx",
+      "declaration": "packages/react/dist/data/charts.d.ts",
+      "signatures": [],
+      "purpose": "UiTreemapChartProps"
+    },
+    {
+      "id": "react:UiTreemapItem",
+      "framework": "react",
+      "name": "UiTreemapItem",
+      "kind": "type",
+      "package": "@ai-design-system/react",
+      "version": "1.33.0",
+      "source": "packages/react/src/index.tsx",
+      "declaration": "packages/react/dist/data/charts.d.ts",
+      "signatures": [],
+      "purpose": "UiTreemapItem"
     },
     {
       "id": "react:UiTreeView",

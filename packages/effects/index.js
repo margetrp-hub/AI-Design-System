@@ -8,6 +8,23 @@ import {
   flutedGlass,
 } from "./shaders.js";
 import { createParticleShapes } from "./particle-shapes.js";
+// Token exception: artistic effect defaults / fixed contrast ink for sampled
+// backgrounds. Canvas and shader code parse hex, so these cannot be
+// var(--ui-*); they are named once here instead of repeated at call sites.
+const BACKDROP_DEFAULT_COLOR = "#579eff";
+const HEADER_CONTRAST_PALETTE = Object.freeze({
+  dark: Object.freeze({
+    foreground: "#ffffff",
+    muted: "rgba(255, 255, 255, 0.86)",
+    border: "rgba(255, 255, 255, 0.2)",
+  }),
+  light: Object.freeze({
+    foreground: "#0f172a",
+    muted: "rgba(15, 23, 42, 0.78)",
+    border: "rgba(15, 23, 42, 0.14)",
+  }),
+});
+
 export const clampNumber = (v, a, b, fallback = a) =>
   Number.isFinite(v) ? Math.min(b, Math.max(a, v)) : fallback;
 const clamp = clampNumber;
@@ -137,7 +154,7 @@ export function mountBackdrop(host, initial = {}) {
     paused: false,
     intensity: 1,
     speed: 1,
-    color: "#579eff",
+    color: BACKDROP_DEFAULT_COLOR,
     progress: 0,
     ...initial,
   };
@@ -283,7 +300,7 @@ export function mountBackdrop(host, initial = {}) {
     host.dataset.kind = options.kind;
     host.style.setProperty(
       "--ui-effect-color",
-      /^#[\da-f]{6}$/i.test(options.color) ? options.color : "#579eff",
+      /^#[\da-f]{6}$/i.test(options.color) ? options.color : BACKDROP_DEFAULT_COLOR,
     );
     host.style.setProperty(
       "--ui-effect-intensity",
@@ -312,7 +329,7 @@ export function mountBackdrop(host, initial = {}) {
           ctx.clearRect(0, 0, w, h);
           const tint = /^#[\da-f]{6}$/i.test(options.color)
             ? options.color
-            : "#579eff";
+            : BACKDROP_DEFAULT_COLOR;
           ctx.fillStyle = tint;
           ctx.shadowColor = tint;
           ctx.shadowBlur = 12;
@@ -429,7 +446,7 @@ export function mountBackdrop(host, initial = {}) {
         drawFrame = (t) => {
           const hex = /^#[\da-f]{6}$/i.test(options.color)
             ? options.color
-            : "#579eff";
+            : BACKDROP_DEFAULT_COLOR;
           gl.useProgram(program);
           gl.uniform1f(uniforms.time, t);
           gl.uniform2f(uniforms.resolution, canvas.width, canvas.height);
@@ -485,7 +502,7 @@ export function mountBackdrop(host, initial = {}) {
       else {
         host.style.setProperty(
           "--ui-effect-color",
-          /^#[\da-f]{6}$/i.test(options.color) ? options.color : "#579eff",
+          /^#[\da-f]{6}$/i.test(options.color) ? options.color : BACKDROP_DEFAULT_COLOR,
         );
         host.style.setProperty(
           "--ui-effect-intensity",
@@ -903,21 +920,9 @@ export function resolveHeaderContrast(color, threshold = 0.35) {
   if (luminance === null) return null;
   const limit = clamp(threshold, 0, 1, 0.35);
   if (luminance < limit) {
-    return {
-      luminance,
-      tone: "dark",
-      foreground: "#ffffff",
-      muted: "rgba(255, 255, 255, 0.86)",
-      border: "rgba(255, 255, 255, 0.2)",
-    };
+    return { luminance, tone: "dark", ...HEADER_CONTRAST_PALETTE.dark };
   }
-  return {
-    luminance,
-    tone: "light",
-    foreground: "#0f172a",
-    muted: "rgba(15, 23, 42, 0.78)",
-    border: "rgba(15, 23, 42, 0.14)",
-  };
+  return { luminance, tone: "light", ...HEADER_CONTRAST_PALETTE.light };
 }
 
 export function sampleElementTint(source) {

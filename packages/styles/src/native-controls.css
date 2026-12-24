@@ -33,9 +33,9 @@
 :where(.ui-theme) .ui-task-log :where(input, textarea, select):-webkit-autofill,
 :where(.ui-theme) .ui-task-log :where(input, textarea, select):-webkit-autofill:hover,
 :where(.ui-theme) .ui-task-log :where(input, textarea, select):-webkit-autofill:focus {
-  -webkit-text-fill-color: var(--task-text, #e7e7ed);
-  caret-color: var(--task-text, #e7e7ed);
-  box-shadow: 0 0 0 1000px var(--task-bg, #1e1e22) inset;
+  -webkit-text-fill-color: var(--task-text, var(--ui-surface));
+  caret-color: var(--task-text, var(--ui-surface));
+  box-shadow: 0 0 0 1000px var(--task-bg, var(--ui-text)) inset;
 }
 
 /* P0.3: Search inputs — hide Chromium's default blue cancel button */
@@ -117,8 +117,8 @@
 }
 
 :where(.ui-theme) .ui-task-toolbar select :where(option, optgroup) {
-  background-color: var(--task-bg, #1e1e22);
-  color: var(--task-text, #e7e7ed);
+  background-color: var(--task-bg, var(--ui-text));
+  color: var(--task-text, var(--ui-surface));
 }
 
 @supports (appearance: base-select) {
@@ -152,7 +152,7 @@
   }
 
   :where(.ui-theme) .ui-task-toolbar select::picker-icon {
-    background-color: var(--task-muted, #a6a6b6);
+    background-color: var(--task-muted, var(--ui-muted));
   }
 
   :where(.ui-theme) :where(select.ui-input, select.ui-select, .ui-select, .ui-task-toolbar select):open::picker-icon {
@@ -165,7 +165,7 @@
     border-radius: min(var(--ui-radius, 8px), 12px);
     background: var(--ui-raised, var(--ui-surface));
     color: var(--ui-text);
-    box-shadow: var(--ui-overlay-shadow, 0 12px 32px rgba(15, 23, 42, 0.16));
+    box-shadow: var(--ui-overlay-shadow);
     padding: 4px;
     margin-block: 4px;
     max-height: min(320px, 50vh);
@@ -173,11 +173,11 @@
   }
 
   :where(.ui-theme) .ui-task-toolbar select::picker(select) {
-    border: 1px solid #ffffff25;
+    border: 1px solid color-mix(in srgb, var(--task-text, var(--ui-surface)) 15%, transparent);
     border-radius: 8px;
-    background: var(--task-bg, #1e1e22);
-    color: var(--task-text, #e7e7ed);
-    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+    background: var(--task-bg, var(--ui-text));
+    color: var(--task-text, var(--ui-surface));
+    box-shadow: var(--ui-overlay-shadow);
     padding: 4px;
     margin-block: 4px;
     max-height: min(280px, 45vh);
@@ -208,13 +208,13 @@
   }
 
   :where(.ui-theme) .ui-task-toolbar select option:where(:hover, :focus-visible) {
-    background-color: #ffffff14;
+    background-color: color-mix(in srgb, var(--task-text, var(--ui-surface)) 8%, transparent);
     outline: none;
   }
 
   :where(.ui-theme) .ui-task-toolbar select option:checked {
-    background-color: #ffffff1f;
-    color: #ffffff;
+    background-color: color-mix(in srgb, var(--task-text, var(--ui-surface)) 12%, transparent);
+    color: var(--task-text, var(--ui-surface));
     font-weight: 500;
   }
 
@@ -262,7 +262,7 @@
   border-radius: 999px;
   background: var(--ui-surface);
   border: 2px solid var(--ui-accent);
-  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.2);
+  box-shadow: 0 1px 3px color-mix(in srgb, var(--ui-backdrop) 50%, transparent);
   transition:
     transform var(--ui-fast, 140ms) var(--ui-ease, ease),
     box-shadow var(--ui-fast, 140ms) var(--ui-ease, ease),
@@ -273,7 +273,7 @@
   transform: scale(1.1);
   box-shadow:
     0 0 0 4px var(--ui-accent-soft),
-    0 1px 4px rgba(15, 23, 42, 0.22);
+    0 1px 4px color-mix(in srgb, var(--ui-backdrop) 55%, transparent);
 }
 
 :where(.ui-theme) :where(input[type="range"]:not(.ui-elastic-slider-input)):not(:disabled):active::-webkit-slider-thumb {
@@ -300,7 +300,7 @@
   border-radius: 999px;
   background: var(--ui-surface);
   border: 2px solid var(--ui-accent);
-  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.2);
+  box-shadow: 0 1px 3px color-mix(in srgb, var(--ui-backdrop) 50%, transparent);
   transition:
     transform var(--ui-fast, 140ms) var(--ui-ease, ease),
     box-shadow var(--ui-fast, 140ms) var(--ui-ease, ease);
@@ -372,7 +372,7 @@
   content: "";
   width: 11px;
   height: 11px;
-  background-color: var(--ui-on-accent, #ffffff);
+  background-color: var(--ui-on-accent);
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none'%3E%3Cpath d='M2.5 6.2l2.3 2.3L9.5 3.8' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none'%3E%3Cpath d='M2.5 6.2l2.3 2.3L9.5 3.8' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
 }
@@ -382,7 +382,7 @@
   width: 8px;
   height: 2px;
   border-radius: 1px;
-  background-color: var(--ui-on-accent, #ffffff);
+  background-color: var(--ui-on-accent);
 }
 
 :where(.ui-theme) :where(input[type="radio"]:not(.ui-radio):not([aria-hidden="true"])) {
@@ -415,7 +415,7 @@
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background-color: var(--ui-on-accent, #ffffff);
+  background-color: var(--ui-on-accent);
 }
 
 :where(.ui-theme) :where(input[type="checkbox"]:not(.ui-checkbox):not([role="switch"]):not([aria-hidden="true"]), input[type="radio"]:not(.ui-radio):not([aria-hidden="true"])):disabled {

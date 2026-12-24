@@ -536,19 +536,19 @@
   height: 7px;
   border-radius: 999px;
   flex: none;
-  background: var(--ui-success, #16a34a);
+  background: var(--ui-success);
 }
 
 .ui-desktop-runtime-pill[data-status="syncing"] .ui-desktop-runtime-led {
-  background: var(--ui-warning, #d97706);
+  background: var(--ui-warning);
 }
 
 .ui-desktop-runtime-pill[data-status="degraded"] .ui-desktop-runtime-led {
-  background: var(--ui-warning, #d97706);
+  background: var(--ui-warning);
 }
 
 .ui-desktop-runtime-pill[data-status="offline"] .ui-desktop-runtime-led {
-  background: var(--ui-danger, #dc2626);
+  background: var(--ui-danger);
 }
 
 .ui-desktop-runtime-status {
@@ -618,7 +618,7 @@
 
 .ui-desktop-autonomy-btn[data-mode="auto"][aria-pressed="true"],
 .ui-desktop-autonomy-btn[data-mode="solo"][aria-pressed="true"] {
-  color: var(--ui-warning, #b45309);
+  color: var(--ui-warning);
 }
 
 /* Human-in-the-Loop Approval Intercept Bar */
@@ -629,8 +629,8 @@
   gap: 10px;
   padding: 8px 10px;
   border-radius: 8px;
-  border: 1px solid color-mix(in srgb, var(--ui-warning, #d97706) 36%, var(--ui-desk-hairline));
-  background: color-mix(in srgb, var(--ui-warning, #d97706) 8%, var(--ui-desk-raised));
+  border: 1px solid color-mix(in srgb, var(--ui-warning) 36%, var(--ui-desk-hairline));
+  background: color-mix(in srgb, var(--ui-warning) 8%, var(--ui-desk-raised));
   font-size: 12.5px;
 }
 
@@ -828,11 +828,11 @@ body[data-ui-resizing="true"] {
 }
 
 .ui-sidepanel-delta .is-add {
-  color: var(--ui-success, #16a34a);
+  color: var(--ui-success);
 }
 
 .ui-sidepanel-delta .is-del {
-  color: var(--ui-danger, #dc2626);
+  color: var(--ui-danger);
 }
 
 .ui-sidepanel-count {

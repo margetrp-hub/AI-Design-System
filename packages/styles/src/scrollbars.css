@@ -11,32 +11,34 @@
   initial-value: 0px;
 }
 
+/* Literal fallbacks below mirror canonical --ui-text/--ui-soft so root-only
+   scrollbar use (no .ui-theme ancestor, hence no tokens) still renders. */
 :root[data-ui-theme="true"],
 :root[data-ui-scrollbar-autohide="true"],
 .ui-theme {
   --ui-scrollbar-size: 7px;
   --ui-scrollbar-size-compact: 5px;
-  --ui-scrollbar-thumb: color-mix(in srgb, var(--ui-text, #242529) 18%, transparent);
-  --ui-scrollbar-thumb-hover: color-mix(in srgb, var(--ui-text, #242529) 34%, transparent);
-  --ui-scrollbar-thumb-active: color-mix(in srgb, var(--ui-text, #242529) 48%, transparent);
+  --ui-scrollbar-thumb: color-mix(in srgb, var(--ui-text, #1c1d21) 18%, transparent);
+  --ui-scrollbar-thumb-hover: color-mix(in srgb, var(--ui-text, #1c1d21) 34%, transparent);
+  --ui-scrollbar-thumb-active: color-mix(in srgb, var(--ui-text, #1c1d21) 48%, transparent);
   --ui-scrollbar-track: transparent;
 }
 
 :root[data-ui-mode="dark"],
 .ui-theme[data-ui-mode="dark"] {
-  --ui-scrollbar-thumb: color-mix(in srgb, var(--ui-text, #f1f3f8) 22%, transparent);
-  --ui-scrollbar-thumb-hover: color-mix(in srgb, var(--ui-text, #f1f3f8) 38%, transparent);
-  --ui-scrollbar-thumb-active: color-mix(in srgb, var(--ui-text, #f1f3f8) 52%, transparent);
+  --ui-scrollbar-thumb: color-mix(in srgb, var(--ui-text, #f2f3f6) 22%, transparent);
+  --ui-scrollbar-thumb-hover: color-mix(in srgb, var(--ui-text, #f2f3f6) 38%, transparent);
+  --ui-scrollbar-thumb-active: color-mix(in srgb, var(--ui-text, #f2f3f6) 52%, transparent);
 }
 
 @media (prefers-contrast: more) {
   :root[data-ui-theme="true"],
   :root[data-ui-scrollbar-autohide="true"],
   .ui-theme {
-    --ui-scrollbar-thumb: color-mix(in srgb, var(--ui-text, #242529) 80%, transparent);
-    --ui-scrollbar-thumb-hover: var(--ui-text, #242529);
-    --ui-scrollbar-thumb-active: var(--ui-text, #242529);
-    --ui-scrollbar-track: var(--ui-soft, #f7f7f8);
+    --ui-scrollbar-thumb: color-mix(in srgb, var(--ui-text, #1c1d21) 80%, transparent);
+    --ui-scrollbar-thumb-hover: var(--ui-text, #1c1d21);
+    --ui-scrollbar-thumb-active: var(--ui-text, #1c1d21);
+    --ui-scrollbar-track: var(--ui-soft, #f2f3f6);
   }
 }
 
@@ -238,13 +240,13 @@ html[data-ui-scrollbar-autohide="true"]::-webkit-scrollbar-corner,
 .ui-scroll-y::before {
   inset-block-start: 0;
   margin-block-end: -0.75rem;
-  background: radial-gradient(farthest-side at 50% 0, rgb(0 0 0 / 0.16), transparent);
+  background: radial-gradient(farthest-side at 50% 0, color-mix(in srgb, var(--ui-backdrop) 40%, transparent), transparent);
 }
 
 .ui-scroll-y::after {
   inset-block-end: 0;
   margin-block-start: -0.75rem;
-  background: radial-gradient(farthest-side at 50% 100%, rgb(0 0 0 / 0.16), transparent);
+  background: radial-gradient(farthest-side at 50% 100%, color-mix(in srgb, var(--ui-backdrop) 40%, transparent), transparent);
 }
 
 @container scroll-state(scrollable: block-start) {

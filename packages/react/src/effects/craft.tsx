@@ -44,6 +44,9 @@ export interface UiDitherCanvasProps extends ComponentPropsWithoutRef<"div"> {
   children?: ReactNode;
 }
 
+// Token exception: default dither tint is an artistic effect parameter
+// (mirrors the mountDitherCanvas default in @ai-design-system/effects);
+// the shader parses hex, so it cannot default to var(--ui-*).
 export function UiDitherCanvas({
   mode = "bayer",
   color = "#60a5fa",

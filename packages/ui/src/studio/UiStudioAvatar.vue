@@ -1,4 +1,8 @@
 <script setup lang="ts">
+// Token exception: character colors. The body/ink follow the --studio-*
+// variables; the eye/detail highlights sit on those fixed character fills,
+// so they stay literal instead of flipping with the UI theme.
+const AVATAR_PALETTE = Object.freeze({ eyes: "#f8ffef", detail: "#fff" });
 withDefaults(
   defineProps<{
     name: string;
@@ -55,7 +59,7 @@ withDefaults(
         rx="9"
         fill="var(--studio-ink)"
       />
-      <g class="studio-eyes" fill="#f8ffef">
+      <g class="studio-eyes" :fill="AVATAR_PALETTE.eyes">
         <rect x="39" y="33" width="4" height="9" rx="2" />
         <rect x="57" y="33" width="4" height="9" rx="2" />
       </g>
@@ -69,7 +73,7 @@ withDefaults(
       />
       <path
         d="M39 64H61M43 69H57"
-        stroke="#fff"
+        :stroke="AVATAR_PALETTE.detail"
         stroke-opacity=".55"
         stroke-width="2"
         stroke-linecap="round"
