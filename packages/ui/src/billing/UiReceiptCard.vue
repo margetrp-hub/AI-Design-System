@@ -23,7 +23,7 @@ const emit = defineEmits<{ print: [] }>();
       <span>时间：{{ paidAt }}</span>
       <span v-if="method">渠道：{{ method }}</span>
     </div>
-    <footer class="ui-endpoint-head" style="border-top: 1px dashed var(--ui-border); padding-top: 8px">
+    <footer class="ui-endpoint-head" style="border-top: 1px dashed var(--ui-border); padding-top: var(--ui-space-2)">
       <strong style="font-family: var(--ui-font-mono)">实付 {{ amount }}</strong>
       <UiButton size="sm" variant="ghost" @click="emit('print')">导出回执</UiButton>
     </footer>

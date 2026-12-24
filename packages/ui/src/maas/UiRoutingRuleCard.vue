@@ -32,7 +32,7 @@ const emit = defineEmits<{ toggle: []; edit: [] }>();
         {{ enabled ? "启用" : "停用" }}
       </span>
     </header>
-    <ul style="margin: 0; padding-left: 16px; display: grid; gap: 4px; font-size: var(--ui-font-caption)">
+    <ul style="margin: 0; padding-left: var(--ui-space-4); display: grid; gap: var(--ui-space-1); font-size: var(--ui-font-caption)">
       <li v-for="target in targets" :key="target.id">
         {{ target.name }} · 权重 {{ target.weight }}%
         <span v-if="target.fallback" class="ui-badge" data-tone="warning">备援</span>

@@ -1,0 +1,128 @@
+#!/usr/bin/env node
+// Hardcoded-value audit across all token categories (docs/ops-sync-plan.md).
+// Categories: color / spacing / radius / shadow / fontSize / duration.
+// Usage layer = everything except token/theme definition files and
+// custom-property definition spans. --check enforces per-category budgets
+// (ratchet: budgets only go down as cleanup lands).
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const SCAN_ROOTS = ["packages/styles/src", "packages/ui/src", "packages/react/src", "packages/effects"];
+const EXTS = new Set([".css", ".vue", ".ts", ".tsx", ".js", ".mjs"]);
+const DEFINITION_FILES = new Set([
+  "packages/styles/src/appearance-picker.css",
+  "packages/styles/src/core-base.css",
+  "packages/styles/src/ai-base.css",
+  "packages/styles/src/desktop-shell.css",
+  "packages/styles/src/kinetic.css",
+]);
+
+// Ratchet budgets for the usage layer. Lower these as cleanup lands; never raise.
+export const BUDGETS = {
+  color: 127,
+  spacing: 90,
+  radius: 15,
+  shadow: 34,
+  fontSize: 62,
+  duration: 73,
+};
+
+const COLOR_RE = /#[0-9a-fA-F]{3,8}\b|\brgba?\([^()]*\)|\bhsla?\([^()]*\)/g;
+const DECL_RES = {
+  spacing: /(?:^|[;{]\s*)(?:padding|margin|gap|row-gap|column-gap|inset|top|right|bottom|left)(?:-[a-z]+)?\s*:\s*([^;{}]+)/g,
+  radius: /(?:^|[;{]\s*)border(?:-[a-z]+)*-radius\s*:\s*([^;{}]+)/g,
+  shadow: /(?:^|[;{]\s*)(?:box-shadow|text-shadow)\s*:\s*([^;{}]+)/g,
+  fontSize: /(?:^|[;{]\s*)font-size\s*:\s*([^;{}]+)/g,
+  duration: /(?:^|[;{]\s*)(?:transition|animation)(?:-[a-z]+)?\s*:\s*([^;{}]+)/g,
+};
+const LENGTH_RE = /(?<![\w.-])-?\d+(?:\.\d+)?(?:px|rem|em)\b/g;
+const TIME_RE = /(?<![\w.-])\d+(?:\.\d+)?(?:ms|s)\b/g;
+
+function* walk(dir) {
+  for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+    if (e.name === "node_modules" || e.name === "dist") continue;
+    const p = path.join(dir, e.name);
+    if (e.isDirectory()) yield* walk(p);
+    else if (EXTS.has(path.extname(e.name)) && !e.name.endsWith(".d.ts")) yield p;
+  }
+}
+
+// Blank out comments, strings' contents keep (inline styles live in strings),
+// and custom-property definitions (--x: ...;) which are the definition layer.
+function blankDefinitions(src) {
+  return src
+    .replace(/\/\*[\s\S]*?\*\//g, (m) => " ".repeat(m.length))
+    .replace(/(^|[;{]\s*)--[a-zA-Z0-9-]+\s*:[^;{}]+/g, (m, pre) => pre + " ".repeat(m.length - pre.length));
+}
+
+export function audit() {
+  const totals = {}; const usage = {}; const byFile = {};
+  for (const cat of Object.keys(BUDGETS)) { totals[cat] = 0; usage[cat] = 0; }
+  const topValues = {};
+  for (const rel of SCAN_ROOTS) {
+    for (const file of walk(path.join(root, rel))) {
+      const relFile = path.relative(root, file);
+      const isDef = DEFINITION_FILES.has(relFile);
+      const src = blankDefinitions(fs.readFileSync(file, "utf8"));
+      const counts = {};
+      const bump = (cat, n, values = []) => {
+        if (!n) return;
+        counts[cat] = (counts[cat] ?? 0) + n;
+        totals[cat] += n;
+        if (!isDef) usage[cat] += n;
+        for (const v of values) {
+          topValues[cat] ??= {};
+          topValues[cat][v] = (topValues[cat][v] ?? 0) + 1;
+        }
+      };
+      const colors = [...src.matchAll(COLOR_RE)].map((m) => m[0].toLowerCase());
+      bump("color", colors.length, colors);
+      for (const [cat, re] of Object.entries(DECL_RES)) {
+        let n = 0; const vals = [];
+        for (const m of src.matchAll(re)) {
+          const value = m[1].replace(/var\([^()]*(\([^()]*\))?[^()]*\)/g, " ");
+          if (cat === "shadow") {
+            if (!/^\s*(none|inherit|initial)\s*$/.test(value) && value.trim()) { n++; vals.push(value.trim().slice(0, 40)); }
+          } else if (cat === "duration") {
+            const hits = [...value.matchAll(TIME_RE)].map((h) => h[0]);
+            n += hits.length; vals.push(...hits);
+          } else {
+            const hits = [...value.matchAll(LENGTH_RE)].map((h) => h[0]).filter((v) => v !== "0px" && v !== "0rem");
+            n += hits.length; vals.push(...hits);
+          }
+        }
+        bump(cat, n, vals);
+      }
+      if (Object.keys(counts).length) byFile[relFile] = { definition: isDef, ...counts };
+    }
+  }
+  for (const cat of Object.keys(topValues)) {
+    topValues[cat] = Object.entries(topValues[cat]).sort((a, b) => b[1] - a[1]).slice(0, 15);
+  }
+  return { totals, usage, budgets: BUDGETS, byFile, topValues };
+}
+
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  const report = audit();
+  if (process.argv.includes("--json")) {
+    console.log(JSON.stringify(report, null, 2));
+  } else {
+    console.log("category   total  usage  budget");
+    for (const cat of Object.keys(BUDGETS)) {
+      console.log(`${cat.padEnd(10)} ${String(report.totals[cat]).padStart(5)}  ${String(report.usage[cat]).padStart(5)}  ${BUDGETS[cat]}`);
+    }
+    for (const [cat, vals] of Object.entries(report.topValues)) {
+      console.log(`\n${cat} top: ${vals.map(([v, n]) => `${v}×${n}`).join("  ")}`);
+    }
+  }
+  if (process.argv.includes("--check")) {
+    const over = Object.keys(BUDGETS).filter((c) => report.usage[c] > BUDGETS[c]);
+    if (over.length) {
+      console.error(`\nFAIL: usage over budget: ${over.map((c) => `${c} ${report.usage[c]}>${BUDGETS[c]}`).join(", ")}`);
+      process.exit(1);
+    }
+    console.log("\nOK: all categories within budget");
+  }
+}

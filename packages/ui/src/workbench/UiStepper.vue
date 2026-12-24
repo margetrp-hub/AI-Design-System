@@ -42,7 +42,7 @@ function resolveStatus(step: StepperItem, index: number) {
       <span class="ui-stepper-marker" aria-hidden="true">
         {{ resolveStatus(step, idx) === "done" ? "✓" : resolveStatus(step, idx) === "error" ? "!" : idx + 1 }}
       </span>
-      <div style="display: grid; gap: 2px">
+      <div style="display: grid; gap: var(--ui-space-05)">
         <button
           v-if="clickable"
           type="button"

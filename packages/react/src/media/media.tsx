@@ -93,14 +93,14 @@ export function UiImageCompareSlider({
       <div className="ui-compare-stage">
         <div className="ui-compare-before">
           <strong>{beforeLabel}</strong>
-          <p style={{ margin: "4px 0 0", fontSize: 12 }}>{beforeText}</p>
+          <p style={{ margin: "var(--ui-space-1) 0 0", fontSize: 12 }}>{beforeText}</p>
         </div>
         <div
           className="ui-compare-after"
           style={{ clipPath: `inset(0 ${100 - current}% 0 0)` }}
         >
           <strong>{afterLabel}</strong>
-          <p style={{ margin: "4px 0 0", fontSize: 12 }}>{afterText}</p>
+          <p style={{ margin: "var(--ui-space-1) 0 0", fontSize: 12 }}>{afterText}</p>
         </div>
       </div>
       <input

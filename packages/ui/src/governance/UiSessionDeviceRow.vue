@@ -15,7 +15,7 @@ const emit = defineEmits<{ revoke: [id: string] }>();
 
 <template>
   <article class="ui-session-row" :aria-label="device">
-    <div style="display: grid; gap: 2px">
+    <div style="display: grid; gap: var(--ui-space-05)">
       <div class="ui-actions">
         <strong>{{ device }}</strong>
         <span v-if="current" class="ui-badge" data-tone="success">当前会话</span>

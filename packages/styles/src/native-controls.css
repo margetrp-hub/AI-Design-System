@@ -63,7 +63,7 @@
 /* P1.2: Date / Time / Datetime picker indicators */
 :where(.ui-theme) :where(input[type="date"], input[type="time"], input[type="datetime-local"], input[type="month"], input[type="week"])::-webkit-calendar-picker-indicator {
   cursor: pointer;
-  border-radius: 4px;
+  border-radius: var(--ui-radius-sm);
   padding: 3px;
   opacity: 0.65;
   transition:
@@ -131,7 +131,7 @@
     background-image: none;
     padding-inline-end: 10px;
     align-items: center;
-    gap: 6px;
+    gap: var(--ui-space-15);
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -162,35 +162,35 @@
 
   :where(.ui-theme) :where(select.ui-input, select.ui-select, .ui-select)::picker(select) {
     border: 1px solid var(--ui-border);
-    border-radius: min(var(--ui-radius, 8px), 12px);
+    border-radius: min(var(--ui-radius, 8px), var(--ui-panel-radius));
     background: var(--ui-raised, var(--ui-surface));
     color: var(--ui-text);
     box-shadow: var(--ui-overlay-shadow);
-    padding: 4px;
-    margin-block: 4px;
+    padding: var(--ui-space-1);
+    margin-block: var(--ui-space-1);
     max-height: min(320px, 50vh);
     overflow-y: auto;
   }
 
   :where(.ui-theme) .ui-task-toolbar select::picker(select) {
     border: 1px solid color-mix(in srgb, var(--task-text, var(--ui-surface)) 15%, transparent);
-    border-radius: 8px;
+    border-radius: var(--ui-radius-md);
     background: var(--task-bg, var(--ui-text));
     color: var(--task-text, var(--ui-surface));
     box-shadow: var(--ui-overlay-shadow);
-    padding: 4px;
-    margin-block: 4px;
+    padding: var(--ui-space-1);
+    margin-block: var(--ui-space-1);
     max-height: min(280px, 45vh);
     overflow-y: auto;
   }
 
   :where(.ui-theme) :where(select.ui-input, select.ui-select, .ui-select, .ui-task-toolbar select) option {
-    padding: 6px 10px;
-    border-radius: min(calc(var(--ui-radius, 8px) - 2px), 8px);
+    padding: var(--ui-space-15) var(--ui-space-25);
+    border-radius: min(calc(var(--ui-radius, 8px) - var(--ui-radius-bar)), var(--ui-radius-md));
     background-color: transparent;
     color: inherit;
     cursor: pointer;
-    gap: 8px;
+    gap: var(--ui-space-2);
     line-height: 1.4;
     white-space: nowrap;
     transition: background-color var(--ui-fast, 120ms) var(--ui-ease-out, var(--ui-ease, ease));
@@ -248,7 +248,7 @@
 
 :where(.ui-theme) :where(input[type="range"]:not(.ui-elastic-slider-input))::-webkit-slider-runnable-track {
   height: 6px;
-  border-radius: 999px;
+  border-radius: var(--ui-radius-pill);
   background: color-mix(in srgb, var(--ui-text) 14%, var(--ui-soft));
   box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ui-border) 80%, transparent);
 }
@@ -259,7 +259,7 @@
   width: 16px;
   height: 16px;
   margin-top: -5px;
-  border-radius: 999px;
+  border-radius: var(--ui-radius-pill);
   background: var(--ui-surface);
   border: 2px solid var(--ui-accent);
   box-shadow: 0 1px 3px color-mix(in srgb, var(--ui-backdrop) 50%, transparent);
@@ -283,21 +283,21 @@
 
 :where(.ui-theme) :where(input[type="range"]:not(.ui-elastic-slider-input))::-moz-range-track {
   height: 6px;
-  border-radius: 999px;
+  border-radius: var(--ui-radius-pill);
   background: color-mix(in srgb, var(--ui-text) 14%, var(--ui-soft));
   box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ui-border) 80%, transparent);
 }
 
 :where(.ui-theme) :where(input[type="range"]:not(.ui-elastic-slider-input))::-moz-range-progress {
   height: 6px;
-  border-radius: 999px;
+  border-radius: var(--ui-radius-pill);
   background: var(--ui-accent);
 }
 
 :where(.ui-theme) :where(input[type="range"]:not(.ui-elastic-slider-input))::-moz-range-thumb {
   width: 16px;
   height: 16px;
-  border-radius: 999px;
+  border-radius: var(--ui-radius-pill);
   background: var(--ui-surface);
   border: 2px solid var(--ui-accent);
   box-shadow: 0 1px 3px color-mix(in srgb, var(--ui-backdrop) 50%, transparent);
@@ -315,7 +315,7 @@
 :where(.ui-theme) :where(details:not(.ui-thinking-block)) > summary {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--ui-space-15);
   cursor: pointer;
   list-style: none;
 }
@@ -354,7 +354,7 @@
   height: 16px;
   margin: 0;
   vertical-align: middle;
-  border-radius: 4px;
+  border-radius: var(--ui-radius-sm);
   border: 1px solid var(--ui-input-border);
   background-color: var(--ui-surface);
   cursor: pointer;

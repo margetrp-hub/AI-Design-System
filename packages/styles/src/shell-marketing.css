@@ -4,13 +4,13 @@
   align-items: flex-start;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 12px;
-  padding-bottom: 12px;
+  gap: var(--ui-space-3);
+  padding-bottom: var(--ui-space-3);
   border-bottom: 1px solid var(--ui-border);
 }
 .ui-page-header-meta {
   display: grid;
-  gap: 4px;
+  gap: var(--ui-space-1);
   min-width: 0;
 }
 .ui-page-header-eyebrow {
@@ -32,7 +32,7 @@
   position: sticky;
   top: 0;
   z-index: 30;
-  padding-block: 12px;
+  padding-block: var(--ui-space-3);
   transition:
     background-color var(--ui-normal) var(--ui-ease-out, var(--ui-ease)),
     box-shadow var(--ui-normal) var(--ui-ease-out, var(--ui-ease)),
@@ -52,7 +52,7 @@
   line-height: 1.18;
 }
 .ui-page-header[data-collapsible="true"][data-collapsed="true"] {
-  padding-block: 8px;
+  padding-block: var(--ui-space-2);
   background: var(--ui-header-tint, var(--ui-surface));
   box-shadow: var(--ui-shadow);
 }
@@ -64,7 +64,7 @@
   margin: 0;
 }
 .ui-page-header[data-tinted="true"] {
-  padding: 12px 16px;
+  padding: var(--ui-space-3) var(--ui-space-4);
   border-radius: var(--ui-radius);
   background: var(--ui-header-tint, var(--ui-accent-soft));
   color: var(--ui-header-fg, var(--ui-text));
@@ -89,8 +89,8 @@
 
 .ui-sidebar-nav {
   display: grid;
-  gap: 4px;
-  padding: 8px;
+  gap: var(--ui-space-1);
+  padding: var(--ui-space-2);
   border: 1px solid var(--ui-border);
   border-radius: var(--ui-panel-radius);
   background: var(--ui-surface);
@@ -99,9 +99,9 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  gap: var(--ui-space-2);
   width: 100%;
-  padding: 8px 10px;
+  padding: var(--ui-space-2) var(--ui-space-25);
   border: 0;
   border-radius: var(--ui-radius);
   background: transparent;
@@ -127,8 +127,8 @@
   inset-block-end: 0;
   z-index: 55;
   display: grid;
-  gap: 10px;
-  padding: 16px 16px max(16px, env(safe-area-inset-bottom));
+  gap: var(--ui-space-25);
+  padding: var(--ui-space-4) var(--ui-space-4) max(var(--ui-space-4), env(safe-area-inset-bottom));
   border-top: 1px solid var(--ui-border);
   border-radius: var(--ui-panel-radius) var(--ui-panel-radius) 0 0;
   background: var(--ui-raised);
@@ -144,7 +144,7 @@
 .ui-shortcut-dialog,
 .ui-wizard-shell {
   display: grid;
-  gap: 10px;
+  gap: var(--ui-space-25);
   padding: var(--ui-inset);
   border: 1px solid var(--ui-border);
   border-radius: var(--ui-panel-radius);
@@ -154,11 +154,11 @@
 .ui-bento-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 12px;
+  gap: var(--ui-space-3);
 }
 .ui-bento-tile {
   display: grid;
-  gap: 6px;
+  gap: var(--ui-space-15);
   padding: var(--ui-inset);
   border: 1px solid var(--ui-border);
   border-radius: var(--ui-panel-radius);
@@ -172,7 +172,7 @@
 }
 .ui-feature-table th,
 .ui-feature-table td {
-  padding: 8px 10px;
+  padding: var(--ui-space-2) var(--ui-space-25);
   border-bottom: 1px solid var(--ui-border);
   text-align: left;
 }
@@ -187,12 +187,12 @@
 .ui-expandable-search {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
+  gap: var(--ui-space-1);
   width: var(--ui-control);
   height: var(--ui-control);
-  padding: 0 2px;
+  padding: 0 var(--ui-space-05);
   border: 1px solid var(--ui-border);
-  border-radius: 999px;
+  border-radius: var(--ui-radius-pill);
   background: var(--ui-surface);
   color: var(--ui-text);
   overflow: hidden;
@@ -204,7 +204,7 @@
 }
 .ui-expandable-search[data-open="true"] {
   width: min(100%, var(--ui-search-expanded-width, 240px));
-  padding-inline: 6px 8px;
+  padding-inline: var(--ui-space-15) var(--ui-space-2);
   border-color: var(--ui-accent);
 }
 .ui-expandable-search-trigger,
@@ -216,7 +216,7 @@
   width: calc(var(--ui-control) - 6px);
   height: calc(var(--ui-control) - 6px);
   border: 0;
-  border-radius: 999px;
+  border-radius: var(--ui-radius-pill);
   background: transparent;
   color: var(--ui-muted);
   cursor: pointer;
@@ -265,11 +265,11 @@
 .ui-focus-cards {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 12px;
+  gap: var(--ui-space-3);
 }
 .ui-focus-card {
   display: grid;
-  gap: 8px;
+  gap: var(--ui-space-2);
   align-content: space-between;
   padding: var(--ui-inset);
   border: 1px solid var(--ui-border);
@@ -279,7 +279,7 @@
   text-align: left;
   cursor: pointer;
   transition:
-    transform 200ms var(--ui-ease),
+    transform var(--ui-normal) var(--ui-ease),
     filter 300ms var(--ui-ease),
     opacity 300ms var(--ui-ease),
     border-color var(--ui-fast) var(--ui-ease);

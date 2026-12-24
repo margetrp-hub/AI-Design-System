@@ -116,7 +116,7 @@ onBeforeUnmount(() => {
 
 <template>
   <div class="ui-waffle" :data-feel="feel">
-    <div v-if="layout.total <= 0" style="width: 100%; padding: 24px 0; text-align: center; font-size: 12px; color: var(--ui-muted)">
+    <div v-if="layout.total <= 0" style="width: 100%; padding: var(--ui-space-6) 0; text-align: center; font-size: var(--ui-font-caption); color: var(--ui-muted)">
       {{ emptyText }}
     </div>
     <template v-else>
@@ -166,12 +166,12 @@ onBeforeUnmount(() => {
             @pointerleave="hoveredCat = null"
             @click="lockedCat = lockedCat === idx ? null : idx"
           >
-            <span style="display: inline-flex; align-items: center; gap: 8px; min-width: 0">
+            <span style="display: inline-flex; align-items: center; gap: var(--ui-space-2); min-width: 0">
               <span :style="{ width: '8px', height: '8px', borderRadius: '2px', background: cat.color, flexShrink: 0 }" />
               <span style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{ cat.label }}</span>
             </span>
             <span style="font-family: var(--ui-font-mono, ui-monospace, monospace); font-variant-numeric: tabular-nums; flex-shrink: 0">
-              {{ formatValue(cat.value) }}<span style="color: var(--ui-muted); margin-left: 6px">{{ cat.pct.toFixed(1) }}%</span>
+              {{ formatValue(cat.value) }}<span style="color: var(--ui-muted); margin-left: var(--ui-space-15)">{{ cat.pct.toFixed(1) }}%</span>
             </span>
           </button>
         </div>

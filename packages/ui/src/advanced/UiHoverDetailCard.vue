@@ -114,12 +114,12 @@ onBeforeUnmount(() => {
       @pointerleave="onCardLeave"
     >
       <strong style="font-size: var(--ui-font-caption)">{{ title }}</strong>
-      <p style="margin: 4px 0 0; font-size: 12px; color: var(--ui-muted)">
+      <p style="margin: 4px 0 0; font-size: var(--ui-font-caption); color: var(--ui-muted)">
         {{ description }}
       </p>
       <small
         v-if="meta"
-        style="display: block; margin-top: 6px; color: var(--ui-muted)"
+        style="display: block; margin-top: var(--ui-space-15); color: var(--ui-muted)"
       >
         {{ meta }}
       </small>

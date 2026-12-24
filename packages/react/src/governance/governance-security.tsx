@@ -30,7 +30,7 @@ export function UiAuditDiffRow({
       <div className="ui-audit-values">
         <div
           style={{
-            padding: "6px 8px",
+            padding: "var(--ui-space-15) var(--ui-space-2)",
             borderRadius: "var(--ui-radius)",
             background: "var(--ui-danger-soft)",
           }}
@@ -39,7 +39,7 @@ export function UiAuditDiffRow({
         </div>
         <div
           style={{
-            padding: "6px 8px",
+            padding: "var(--ui-space-15) var(--ui-space-2)",
             borderRadius: "var(--ui-radius)",
             background: "var(--ui-success-soft)",
           }}

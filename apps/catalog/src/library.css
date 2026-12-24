@@ -2695,3 +2695,11 @@
     padding-bottom: 2px;
   }
 }
+
+/* 一组件一页：只显示目标 demo 卡 */
+.catalog-stage-view.is-single-component .demo-card { display: none; }
+.catalog-stage-view.is-single-component .demo-card.demo-card-flash,
+.catalog-stage-view.is-single-component .demo-card[data-single-visible="true"] { display: block; }
+.single-component-head { display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:16px; }
+.single-component-head h2 { margin:0; font-size:1.4em; }
+.single-component-head span { color:var(--ui-muted); font-size:.9em; }

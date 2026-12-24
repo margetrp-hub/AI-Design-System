@@ -22,7 +22,7 @@ withDefaults(
 
 <template>
   <section class="ui-entity-banner" :aria-label="title">
-    <div style="display: grid; gap: 4px">
+    <div style="display: grid; gap: var(--ui-space-1)">
       <div class="ui-actions">
         <strong>{{ title }}</strong>
         <span v-if="identifier" class="ui-badge" data-tone="neutral">{{ identifier }}</span>

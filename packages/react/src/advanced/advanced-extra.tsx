@@ -239,7 +239,7 @@ export function UiHoverDetailCard({
           onPointerLeave={() => controllerRef.current?.onLeaveContent()}
         >
           <strong style={{ fontSize: "var(--ui-font-caption)" }}>{title}</strong>
-          <p style={{ margin: "4px 0 0", fontSize: 12, color: "var(--ui-muted)" }}>
+          <p style={{ margin: "var(--ui-space-1) 0 0", fontSize: 12, color: "var(--ui-muted)" }}>
             {description}
           </p>
           {meta ? (

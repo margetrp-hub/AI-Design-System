@@ -22,7 +22,7 @@ const emit = defineEmits<{ action: [id: string]; signOut: [] }>();
 
 <template>
   <section class="ui-account-menu" :aria-label="name">
-    <div style="display: grid; gap: 2px; border-bottom: 1px solid var(--ui-border); padding-bottom: 8px">
+    <div style="display: grid; gap: var(--ui-space-05); border-bottom: 1px solid var(--ui-border); padding-bottom: var(--ui-space-2)">
       <div class="ui-actions">
         <strong>{{ name }}</strong>
         <span v-if="role" class="ui-badge" data-tone="neutral">{{ role }}</span>

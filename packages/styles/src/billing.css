@@ -7,7 +7,7 @@
 .ui-cost-bar,
 .ui-receipt-card {
   display: grid;
-  gap: 8px;
+  gap: var(--ui-space-2);
   padding: var(--ui-inset);
   border: 1px solid var(--ui-border);
   border-radius: var(--ui-panel-radius);
@@ -30,8 +30,8 @@
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 10px;
-  padding: 10px 12px;
+  gap: var(--ui-space-25);
+  padding: var(--ui-space-25) var(--ui-space-3);
   border: 1px solid var(--ui-border);
   border-radius: var(--ui-radius);
   background: var(--ui-surface);
@@ -44,8 +44,8 @@
 .ui-currency-input {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 0 10px;
+  gap: var(--ui-space-15);
+  padding: 0 var(--ui-space-25);
   min-height: var(--ui-control);
   border: 1px solid var(--ui-input-border);
   border-radius: var(--ui-radius);
@@ -65,8 +65,8 @@
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 8px;
-  padding: 10px 12px;
+  gap: var(--ui-space-2);
+  padding: var(--ui-space-25) var(--ui-space-3);
   border: 1px solid var(--ui-border);
   border-radius: var(--ui-panel-radius);
   background: var(--ui-surface);

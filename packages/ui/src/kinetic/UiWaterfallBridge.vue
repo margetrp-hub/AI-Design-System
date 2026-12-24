@@ -31,7 +31,7 @@ const layout = computed(() => computeWaterfallLayout(props.steps, { width: 520, 
 
 <template>
   <div class="ui-waterfall" :data-feel="feel" @pointerleave="hoveredId = null">
-    <div v-if="layout.bars.length === 0" style="padding: 24px 0; text-align: center; font-size: 12px; color: var(--ui-muted)">
+    <div v-if="layout.bars.length === 0" style="padding: 24px 0; text-align: center; font-size: var(--ui-font-caption); color: var(--ui-muted)">
       {{ emptyText }}
     </div>
     <svg v-else :viewBox="`0 0 ${layout.width} ${layout.height}`" class="ui-waterfall-svg" role="img" aria-label="财务流向瀑布桥">

@@ -38,7 +38,7 @@ const emit = defineEmits<{ download: [] }>();
       <span style="color: var(--ui-muted)">{{ line.label }}</span>
       <span style="font-family: var(--ui-font-mono)">{{ line.amount }}</span>
     </div>
-    <footer class="ui-endpoint-head" style="border-top: 1px solid var(--ui-border); padding-top: 8px">
+    <footer class="ui-endpoint-head" style="border-top: 1px solid var(--ui-border); padding-top: var(--ui-space-2)">
       <strong>应付合计 {{ total }}</strong>
       <UiButton size="sm" variant="secondary" @click="emit('download')">下载账单</UiButton>
     </footer>

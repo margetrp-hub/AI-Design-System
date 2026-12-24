@@ -23,7 +23,7 @@ withDefaults(
       <slot />
     </div>
     <aside v-if="inspectorOpen" class="ui-split-aside" :aria-label="inspectorTitle">
-      <header class="ui-actions" style="justify-content: space-between; margin-bottom: 10px">
+      <header class="ui-actions" style="justify-content: space-between; margin-bottom: var(--ui-space-25)">
         <strong style="font-size: var(--ui-font-caption)">{{ inspectorTitle }}</strong>
         <UiButton
           v-if="collapsible"

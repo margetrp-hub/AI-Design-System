@@ -52,17 +52,17 @@ function tickTransform(idx: number, total: number) {
 
 <template>
   <div class="ui-dumbbell" :data-feel="feel" @pointerleave="hoveredId = null">
-    <div v-if="layout.rows.length === 0" style="padding: 28px 0; text-align: center; font-size: 12px; color: var(--ui-muted)">
+    <div v-if="layout.rows.length === 0" style="padding: 28px 0; text-align: center; font-size: var(--ui-font-caption); color: var(--ui-muted)">
       {{ emptyText }}
     </div>
     <template v-else>
       <div class="ui-dumbbell-legend">
-        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 14px">
-          <span style="display: inline-flex; align-items: center; gap: 6px"><span style="width: 9px; height: 9px; border-radius: 999px; border: 2px solid var(--ui-muted)" />{{ baselineLabel }}</span>
-          <span style="display: inline-flex; align-items: center; gap: 6px"><span style="width: 9px; height: 9px; border-radius: 999px; background: var(--ui-accent)" />{{ actualLabel }}</span>
-          <span style="display: inline-flex; align-items: center; gap: 6px; color: var(--ui-danger)"><span style="width: 12px; height: 3px; border-radius: 999px; background: var(--ui-danger)" />{{ inversionLabel }}</span>
+        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: var(--ui-space-35)">
+          <span style="display: inline-flex; align-items: center; gap: var(--ui-space-15)"><span style="width: 9px; height: 9px; border-radius: var(--ui-radius-pill); border: 2px solid var(--ui-muted)" />{{ baselineLabel }}</span>
+          <span style="display: inline-flex; align-items: center; gap: var(--ui-space-15)"><span style="width: 9px; height: 9px; border-radius: var(--ui-radius-pill); background: var(--ui-accent)" />{{ actualLabel }}</span>
+          <span style="display: inline-flex; align-items: center; gap: var(--ui-space-15); color: var(--ui-danger)"><span style="width: 12px; height: 3px; border-radius: var(--ui-radius-pill); background: var(--ui-danger)" />{{ inversionLabel }}</span>
         </div>
-        <span style="font-family: var(--ui-font-mono, ui-monospace, monospace); font-size: 11px">上限 {{ formatAxis(layout.max) }}</span>
+        <span style="font-family: var(--ui-font-mono, ui-monospace, monospace); font-size: var(--ui-font-micro)">上限 {{ formatAxis(layout.max) }}</span>
       </div>
 
       <div class="ui-dumbbell-ruler">

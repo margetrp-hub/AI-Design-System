@@ -296,7 +296,7 @@ export function UiSectionNav({
       {title ? (
         <strong
           style={{
-            padding: "4px 10px",
+            padding: "var(--ui-space-1) var(--ui-space-25)",
             fontSize: 11,
             color: "var(--ui-muted)",
             textTransform: "uppercase",
