@@ -6,6 +6,8 @@ import {
   useRef,
   useState,
   type ComponentPropsWithoutRef,
+  type MouseEvent as ReactMouseEvent,
+  type PointerEvent as ReactPointerEvent,
   type ReactNode,
 } from "react";
 import { classes } from "../primitives/primitives.js";
@@ -15,6 +17,7 @@ export interface UiOption {
   label: string;
   description?: string;
   disabled?: boolean;
+  badge?: string | number;
 }
 
 export interface UiFieldContext {
@@ -354,27 +357,31 @@ export function UiCheckbox({
 
 export interface UiSwitchProps {
   label: string;
-  description?: string;
-  size?: "sm" | "md" | "lg";
-  showGlyphs?: boolean;
   checked?: boolean;
   defaultChecked?: boolean;
   onCheckedChange?: (checked: boolean) => void;
   disabled?: boolean;
   name?: string;
+  size?: "sm" | "md" | "lg";
+  showState?: boolean;
+  onLabel?: string;
+  offLabel?: string;
+  hideLabel?: boolean;
   className?: string;
 }
 
 export function UiSwitch({
   label,
-  description,
-  size = "md",
-  showGlyphs = true,
   checked,
   defaultChecked = false,
   onCheckedChange,
   disabled = false,
   name,
+  size = "md",
+  showState = false,
+  onLabel = "开",
+  offLabel = "关",
+  hideLabel = false,
   className,
 }: UiSwitchProps) {
   const [internal, setInternal] = useState(defaultChecked);
@@ -387,6 +394,7 @@ export function UiSwitch({
         name={name}
         checked={current}
         disabled={disabled}
+        aria-label={hideLabel ? label : undefined}
         onChange={(event) => {
           const next = event.target.checked;
           if (checked === undefined) setInternal(next);
@@ -394,22 +402,19 @@ export function UiSwitch({
         }}
       />
       <span className="ui-switch-track" aria-hidden="true">
-        {showGlyphs ? (
-          <>
-            <i className="ui-switch-glyph ui-switch-glyph-on" />
-            <i className="ui-switch-glyph ui-switch-glyph-off" />
-          </>
+        {showState ? (
+          <i className="ui-switch-state" data-on="">
+            {onLabel}
+          </i>
         ) : null}
-        <span className="ui-switch-knob" />
+        {showState ? (
+          <i className="ui-switch-state" data-off="">
+            {offLabel}
+          </i>
+        ) : null}
+        <span className="ui-switch-thumb" />
       </span>
-      {description ? (
-        <span className="ui-switch-text">
-          <span>{label}</span>
-          <span className="ui-switch-desc">{description}</span>
-        </span>
-      ) : (
-        <span>{label}</span>
-      )}
+      {hideLabel ? null : <span className="ui-switch-label">{label}</span>}
     </label>
   );
 }
@@ -534,6 +539,7 @@ export interface UiNumberInputProps {
   disabled?: boolean;
   readOnly?: boolean;
   required?: boolean;
+  size?: "sm" | "md" | "lg";
   className?: string;
 }
 
@@ -572,6 +578,7 @@ export function UiNumberInput({
   disabled = false,
   readOnly = false,
   required = false,
+  size = "md",
   className,
 }: UiNumberInputProps) {
   const [internal, setInternal] = useState<number | undefined>(defaultValue);
@@ -580,23 +587,6 @@ export function UiNumberInput({
   const [draft, setDraft] = useState(
     current === undefined ? "" : String(current),
   );
-  const [stepDir, setStepDir] = useState<"" | "up" | "down">("");
-  const stepTimerRef = useRef<number | undefined>(undefined);
-
-  useEffect(() => {
-    return () => {
-      if (stepTimerRef.current) window.clearTimeout(stepTimerRef.current);
-    };
-  }, []);
-
-  function triggerStepKick(dir: "up" | "down") {
-    setStepDir("");
-    if (stepTimerRef.current) window.clearTimeout(stepTimerRef.current);
-    requestAnimationFrame(() => {
-      setStepDir(dir);
-      stepTimerRef.current = window.setTimeout(() => setStepDir(""), 240);
-    });
-  }
 
   function commitNumber(next: number | undefined) {
     if (value === undefined) setInternal(next);
@@ -623,9 +613,6 @@ export function UiNumberInput({
     if (disabled || readOnly) return;
     const origin = current ?? min ?? 0;
     const clamped = snapAndClampNumber(origin + delta, min, max, step);
-    if (clamped !== current) {
-      triggerStepKick(delta > 0 ? "up" : "down");
-    }
     commitNumber(clamped);
     if (focused) setDraft(clamped === undefined ? "" : String(clamped));
   }
@@ -635,14 +622,60 @@ export function UiNumberInput({
       ? ""
       : new Intl.NumberFormat(locale, formatOptions).format(current);
 
+  const [roll, setRoll] = useState<"up" | "down" | undefined>(undefined);
+  const prevValueRef = useRef<number | undefined>(current);
+  const rollTimerRef = useRef<number | undefined>(undefined);
+  useEffect(() => {
+    const prev = prevValueRef.current;
+    prevValueRef.current = current;
+    if (current === undefined || prev === undefined || current === prev) return;
+    setRoll(current > prev ? "up" : "down");
+    window.clearTimeout(rollTimerRef.current);
+    rollTimerRef.current = window.setTimeout(() => setRoll(undefined), 420);
+  }, [current]);
+
+  // 长按连发：按下先走一步，380ms 后以 70ms 间隔连发，松开/离开即停。
+  const holdTimersRef = useRef<{ delay?: number; repeat?: number }>({});
+  const stepByRef = useRef(stepBy);
+  stepByRef.current = stepBy;
+  function stopHold() {
+    window.clearTimeout(holdTimersRef.current.delay);
+    window.clearInterval(holdTimersRef.current.repeat);
+    holdTimersRef.current = {};
+  }
+  useEffect(() => stopHold, []);
+  function holdProps(delta: number) {
+    return {
+      onPointerDown: (event: ReactPointerEvent<HTMLButtonElement>) => {
+        if (event.button !== 0) return;
+        stepBy(delta);
+        stopHold();
+        holdTimersRef.current.delay = window.setTimeout(() => {
+          holdTimersRef.current.repeat = window.setInterval(
+            () => stepByRef.current(delta),
+            70,
+          );
+        }, 380);
+      },
+      onPointerUp: stopHold,
+      onPointerLeave: stopHold,
+      onPointerCancel: stopHold,
+      onClick: (event: ReactMouseEvent<HTMLButtonElement>) => {
+        // 指针路径已在 pointerdown 步进；仅键盘触发（detail=0）走 click。
+        if (event.detail === 0) stepBy(delta);
+      },
+    };
+  }
+
   return (
     <UiField label={label} hint={hint} error={error} required={required}>
       {(field) => (
         <div
           className={classes("ui-number-input", className)}
+          data-size={size}
+          data-roll={roll}
           data-invalid={field.invalid || undefined}
           data-disabled={disabled || undefined}
-          data-step-dir={stepDir || undefined}
         >
           <button
             type="button"
@@ -653,11 +686,9 @@ export function UiNumberInput({
               readOnly ||
               (min !== undefined && current !== undefined && current <= min)
             }
-            onClick={() => stepBy(-step)}
+            {...holdProps(-step)}
           >
-            <svg viewBox="0 0 14 14" width="13" height="13" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" aria-hidden="true">
-              <path d="M3 7h8" />
-            </svg>
+            −
           </button>
           <input
             id={field.id}
@@ -718,11 +749,9 @@ export function UiNumberInput({
               readOnly ||
               (max !== undefined && current !== undefined && current >= max)
             }
-            onClick={() => stepBy(step)}
+            {...holdProps(step)}
           >
-            <svg viewBox="0 0 14 14" width="13" height="13" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" aria-hidden="true">
-              <path d="M7 3v8M3 7h8" />
-            </svg>
+            +
           </button>
         </div>
       )}

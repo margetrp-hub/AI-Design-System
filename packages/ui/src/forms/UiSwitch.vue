@@ -3,13 +3,18 @@ const model = defineModel<boolean>({ default: false });
 withDefaults(
   defineProps<{
     label: string;
-    description?: string;
-    size?: "sm" | "md" | "lg";
-    showGlyphs?: boolean;
     disabled?: boolean;
+    name?: string;
+    size?: "sm" | "md" | "lg";
+    /** 轨道内显示开/关状态字，纯白滑块遮住另一侧。 */
+    showState?: boolean;
+    onLabel?: string;
+    offLabel?: string;
+    hideLabel?: boolean;
   }>(),
-  { size: "md", showGlyphs: true },
+  { size: "md", onLabel: "开", offLabel: "关" },
 );
+const emit = defineEmits<{ change: [value: boolean] }>();
 </script>
 <template>
   <label class="ui-switch" :data-size="size">
@@ -17,17 +22,16 @@ withDefaults(
       type="checkbox"
       role="switch"
       v-model="model"
+      :name="name"
       :disabled="disabled"
+      :aria-label="hideLabel ? label : undefined"
+      @change="emit('change', model)"
     />
     <span class="ui-switch-track" aria-hidden="true">
-      <i v-if="showGlyphs" class="ui-switch-glyph ui-switch-glyph-on" />
-      <i v-if="showGlyphs" class="ui-switch-glyph ui-switch-glyph-off" />
-      <span class="ui-switch-knob" />
+      <i v-if="showState" class="ui-switch-state" data-on>{{ onLabel }}</i>
+      <i v-if="showState" class="ui-switch-state" data-off>{{ offLabel }}</i>
+      <span class="ui-switch-thumb" />
     </span>
-    <span v-if="description" class="ui-switch-text">
-      <span>{{ label }}</span>
-      <span class="ui-switch-desc">{{ description }}</span>
-    </span>
-    <span v-else>{{ label }}</span>
+    <span v-if="!hideLabel" class="ui-switch-label">{{ label }}</span>
   </label>
 </template>

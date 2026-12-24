@@ -15,8 +15,18 @@ const props = withDefaults(
     edgeFade?: boolean;
     fadeSize?: string;
     hidePanels?: boolean;
+    size?: "sm" | "md";
+    /** 分段控件撑满容器、等宽分布。 */
+    block?: boolean;
   }>(),
-  { variant: "line", activationMode: "automatic", elastic: true, edgeFade: true, hidePanels: false },
+  {
+    variant: "line",
+    activationMode: "automatic",
+    elastic: true,
+    edgeFade: true,
+    hidePanels: false,
+    size: "md",
+  },
 );
 
 const listRef = ref<HTMLElement | { $el?: HTMLElement } | null>(null);
@@ -38,7 +48,7 @@ onMounted(() => {
 });
 
 watch(
-  [() => props.elastic, () => props.variant, () => props.items],
+  [() => props.elastic, () => props.variant, () => props.items, () => props.block, () => props.size],
   () => {
     void nextTick(syncIndicator);
   },
@@ -57,32 +67,41 @@ onBeforeUnmount(() => {
     :activation-mode="activationMode"
     class="ui-tabs"
     :data-variant="variant"
-    ><TabsList
+    :data-size="size"
+    :data-block="block ? 'true' : undefined"
+  >
+    <TabsList
       ref="listRef"
       :class="['ui-tabs-list', edgeFade && 'ui-scroll-x']"
       :data-edge-fade="edgeFade ? 'true' : undefined"
       :style="fadeSize ? { '--ui-tabs-fade-size': fadeSize } : undefined"
       :aria-label="label"
-      ><TabsTrigger
+    >
+      <TabsTrigger
         v-for="item in items"
         :key="item.value"
         class="ui-tab"
         :value="item.value"
         :disabled="item.disabled"
-        >{{ item.label }}</TabsTrigger
-      ><span
-        v-if="elastic"
-        class="ui-tabs-indicator"
-        aria-hidden="true"
-    /></TabsList
-    ><template v-if="!hidePanels"
-      ><TabsContent
+      >
+        {{ item.label }}
+        <span v-if="item.badge !== undefined" class="ui-tab-badge">{{
+          item.badge
+        }}</span>
+      </TabsTrigger>
+      <span v-if="elastic" class="ui-tabs-indicator" aria-hidden="true" />
+    </TabsList>
+    <template v-if="!hidePanels">
+      <TabsContent
         v-for="item in items"
         :key="item.value"
         :value="item.value"
         class="ui-tab-content"
-        ><slot :name="item.value" :value="item.value"
-          ><slot :value="item.value" /></slot></TabsContent
-    ></template
-  ></TabsRoot>
+      >
+        <slot :name="item.value" :value="item.value">
+          <slot :value="item.value" />
+        </slot>
+      </TabsContent>
+    </template>
+  </TabsRoot>
 </template>

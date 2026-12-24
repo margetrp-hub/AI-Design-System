@@ -21,10 +21,6 @@ import * as Effects from "../packages/effects/index.js";
 test("React subpath exports expose all 289 components without overlap errors", () => {
   const names = Object.keys(ReactAll).filter((key) => /^Ui[A-Z]/.test(key));
   assert.equal(names.length, 289, `Expected 289 Ui* exports, got ${names.length}: ${names.join(", ")}`);
-  assert.ok("UiPinInput" in ReactCore);
-  assert.ok("UiCarousel" in ReactCore);
-  assert.ok("UiSegmentedControl" in ReactCore);
-  assert.ok("UiRangeSlider" in ReactCore);
   assert.ok("UiDesktopShell" in ReactCore);
   assert.ok("UiPaneResizer" in ReactCore);
   assert.ok("UiAutonomySwitch" in ReactCore);
@@ -624,7 +620,7 @@ test("React themeAttributes, AI className forwarding and layered CSS exports wor
   assert.match(b3Html, /class="ui-invoice-summary"/);
   assert.match(b3Html, /class="ui-log-stream"/);
   assert.match(b3Html, /class="ui-spark-card"/);
-  assert.match(b3Html, /class="ui-range-slider"/);
+  assert.match(b3Html, /class="[^"]*\bui-range-slider\b/);
   assert.match(b3Html, /class="ui-json-editor"/);
 
   const b4Html = renderToStaticMarkup(

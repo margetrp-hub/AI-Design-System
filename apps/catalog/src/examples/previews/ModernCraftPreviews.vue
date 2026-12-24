@@ -8,7 +8,6 @@ export const HANDLED_NAMES = [
   "UiBottomSheet",
   "UiBulletBar",
   "UiBulletChart",
-  "UiCarousel",
   "UiChoicePoll",
   "UiCoachMark",
   "UiContextMenu",
@@ -74,7 +73,6 @@ import {
   UiBulletBar,
   UiBulletChart,
   UiButton,
-  UiCarousel,
   UiCoachMark,
   UiContextMenu,
   UiCraftCard,
@@ -209,12 +207,6 @@ const roseItems = [
 
 // Kinetic & Interactive state
 const rollingVal = ref(1642.8);
-const carouselIdx = ref(0);
-const carouselSlides = [
-  { id: "c1", badge: "01 · 视觉重量", title: "五阶表面与深色锚点", subtitle: "一套派生令牌贯穿 13 套主题包的明暗态", accent: "#0ea5e9" },
-  { id: "c2", badge: "02 · 精工六件套", title: "硬件级触感输入控件", subtitle: "开关、分段滑块、精密刻度尺、步进器、标签与 OTP 格", accent: "#10b981" },
-  { id: "c3", badge: "03 · 八大图表", title: "超越柱状图的经营洞察", subtitle: "桑基、热力、蜂群、坡度、子弹、树图、河流与玫瑰图", accent: "#f59e0b" },
-];
 const triageResolved = ref(false);
 const pollChoice = ref<string[]>(["paper"]);
 const tokenDraft = ref<Record<string, string>>({
@@ -228,7 +220,7 @@ const dirTab = ref("preview");
 const familyOpen = ref(false);
 const familyView = ref("root");
 const activeInstance = ref("prod");
-const morphTexts = ["OHLao Craft UI", "591 Dual Exports", "13 Theme Packs"];
+const morphTexts = ["OHLao Craft UI", "593 Dual Exports", "13 Theme Packs"];
 const morphIdx = ref(0);
 const checkKey = ref(0);
 const revealKey = ref(0);
@@ -345,13 +337,6 @@ function triggerPullRefresh() {
       :items="roseItems"
       :height="210"
       title="网关六维健康度"
-    />
-
-    <UiCarousel
-      v-else-if="name === 'UiCarousel'"
-      v-model="carouselIdx"
-      label="旗舰特性轮播"
-      :slides="carouselSlides"
     />
 
     <!-- 4 Editorial Charts -->
@@ -528,7 +513,7 @@ function triggerPullRefresh() {
         { id: 'tag', label: '发布 Tag', status: 'pending' },
       ]"
       :summary-metrics="[
-        { label: '双端导出', value: '591' },
+        { label: '双端导出', value: '593' },
         { label: '主题包', value: '13' },
       ]"
     />
@@ -653,7 +638,7 @@ function triggerPullRefresh() {
         { id: 'i1', label: 'Core 30 主力件', badge: 30, active: true },
         { id: 'i2', label: '8 大经营图表', deltaAdd: 8 },
       ]"
-      :stats="[{ id: 's1', label: '总导出', count: 591 }]"
+      :stats="[{ id: 's1', label: '总导出', count: 593 }]"
       @update:panel-open="sidePanelOpen = $event"
     />
 
@@ -664,7 +649,7 @@ function triggerPullRefresh() {
       status="online"
       status-label="运行中"
       :metrics="[
-        { label: '组件', value: 591 },
+        { label: '组件', value: 593 },
         { label: '预算', value: 'PASS' },
       ]"
       show-autonomy

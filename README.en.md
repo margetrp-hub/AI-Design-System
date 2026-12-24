@@ -2,7 +2,7 @@
 
 **Reusable design craft as verified code assets for humans and AI.**
 
-Cross-project **Vue 3 and React 18/19** design system and source component foundation (repo `margetrp-hub/AI-Design-System` · npm scope `@ai-design-system/*` · baseline **`v1.35.0`**).
+Cross-project **Vue 3 and React 18/19** design system and source component foundation (repo `margetrp-hub/AI-Design-System` · npm scope `@ai-design-system/*` · baseline **`v1.34.0`**).
 
 > **Scope Boundary**: This repository (`OHLao Craft UI` / `@ai-design-system/*`) ships cross-framework Vue/React components, W3C DTCG tokens, layered CSS, and native AI tooling; **`craft.ohlao.cfd`** (OHLao Craft Workshop) is the separate cloud hub for desktop/agent online skin packs.
 
@@ -10,11 +10,11 @@ Cross-project **Vue 3 and React 18/19** design system and source component found
 
 ![Original studio scene](docs/screenshots/studio.png)
 
-## What Ships in `v1.35.0`
+## What Ships in `v1.34.0`
 
 | Dimension | Verified Scale & Architecture |
 | --- | --- |
-| **Vue & React Parity** | **591 verified exports** (`304 Vue + 287 React`); `@ai-design-system/react` keeps `@radix-ui/react-slot` as its sole external dependency |
+| **Vue & React Parity** | **593 verified exports** (`304 Vue + 289 React`); `@ai-design-system/react` keeps `@radix-ui/react-slot` as its sole external dependency |
 | **Curated Theme Layer** | Zero-tab single-screen `UiAppearancePicker` with **4 primary styles** (`paper`, `liquid`, `frost-gold`, `ink`), **6 accent dots**, **3 fonts**, and `light / dark / system` modes |
 | **Full Customization** | **12 `THEME_PACKS`** ↔ **12 `languages/<design>.css` slices**, **22 palettes**, **9 font stacks**, **7 surface textures**, and W3C DTCG `dtcg.tokens.json` |
 | **Skeletons & Cases** | **14 Vue `UiLayout` skeletons** + **12 interactive page templates** decoupled in `apps/catalog/src/cases/` (zero consumer bundle bloat) |
@@ -47,7 +47,7 @@ Cross-project **Vue 3 and React 18/19** design system and source component found
 ![Centered administrator login](docs/screenshots/admin-login.png)
 ![Five-shape particle homepage](docs/screenshots/particle-home.png)
 
-## Quick Start & Consumption (`v1.35.0`)
+## Quick Start & Consumption (`v1.34.0`)
 
 Requires Node.js `22.12+`:
 
