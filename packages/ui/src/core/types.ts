@@ -3,6 +3,7 @@ export interface UiOption {
   label: string;
   description?: string;
   disabled?: boolean;
+  badge?: string | number;
 }
 export interface UiMenuItem {
   id: string;
@@ -19,6 +20,7 @@ export interface UiTab {
   value: string;
   label: string;
   disabled?: boolean;
+  badge?: string | number;
 }
 export interface UiAccordionItem {
   value: string;

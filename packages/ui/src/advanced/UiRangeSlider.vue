@@ -1,6 +1,6 @@
 <script setup lang="ts">
 /**
- * @deprecated 推荐直接使用支持多端点的 `<UiSlider v-model="[start, end]" />`，本组件作为兼容薄壳保留。
+ * 双端区间滑块薄壳；亦可直接用 `<UiSlider v-model="[start, end]" />`。
  */
 import { computed } from "vue";
 import UiSlider from "../forms/UiSlider.vue";
@@ -15,13 +15,11 @@ const props = withDefaults(
     max?: number;
     step?: number;
     unit?: string;
+    disabled?: boolean;
+    ticks?: boolean | number;
+    bubble?: boolean;
   }>(),
-  {
-    min: 0,
-    max: 100,
-    step: 1,
-    unit: "",
-  },
+  { min: 0, max: 100, step: 1, unit: "", bubble: true },
 );
 
 const rangeModel = computed<number[]>({
@@ -40,7 +38,6 @@ const rangeModel = computed<number[]>({
 </script>
 
 <template>
-  <!-- @deprecated 推荐直接使用 <UiSlider /> -->
   <UiSlider
     v-model="rangeModel"
     :label="props.label"
@@ -48,5 +45,8 @@ const rangeModel = computed<number[]>({
     :max="props.max"
     :step="props.step"
     :unit="props.unit"
+    :disabled="props.disabled"
+    :ticks="props.ticks"
+    :bubble="props.bubble"
   />
 </template>

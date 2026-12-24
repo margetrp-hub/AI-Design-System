@@ -10,18 +10,18 @@ import * as ReactCore from "../packages/react/dist/core.js";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const read = (p) => readFileSync(path.join(root, p), "utf8");
 
-test("tactile hardware craft CSS ships in core.css for all 6 input controls", () => {
+test("tactile hardware craft CSS ships in core.css for all 6 input controls and carousel", () => {
   const coreCss = read("packages/styles/core.css");
   for (const needle of [
-    ".ui-switch-knob",
-    ".ui-switch-glyph-on",
-    ".ui-seg-thumb",
+    ".ui-switch-thumb",
+    ".ui-switch-state",
+    ".ui-seg-indicator",
     ".ui-slider-bubble",
     ".ui-slider-ticks",
-    ".ui-number-input[data-step-dir=",
-    ".ui-tags-counter",
+    ".ui-number-input[data-roll=",
+    ".ui-tags-count",
     ".ui-pin-sep",
-    "ui-pin-wave",
+    "ui-pin-pop",
     ".ui-carousel-track",
     ".ui-carousel-dot[data-active=\"true\"]",
   ]) {
@@ -29,14 +29,14 @@ test("tactile hardware craft CSS ships in core.css for all 6 input controls", ()
   }
 });
 
-test("all 6 tactile input controls render cleanly on React SSR with symmetric hardware markup", () => {
+test("all 6 tactile input controls and carousel render cleanly on React SSR with symmetric hardware markup", () => {
   const html = renderToStaticMarkup(
     h("div", null, [
       h(ReactCore.UiSwitch, {
         key: "sw",
         label: "开启光学折射",
-        description: "按压液态拉伸",
         size: "lg",
+        showState: true,
         defaultChecked: true,
       }),
       h(ReactCore.UiSegmentedControl, {
@@ -49,6 +49,15 @@ test("all 6 tactile input controls render cleanly on React SSR with symmetric ha
           { value: "month", label: "本月" },
         ],
       }),
+      h(ReactCore.UiSlider, {
+        key: "sld",
+        label: "采样温度",
+        min: 0,
+        max: 100,
+        defaultValue: [20, 80],
+        unit: "%",
+        ticks: 5,
+      }),
       h(ReactCore.UiRangeSlider, {
         key: "rng",
         label: "安全区间",
@@ -56,8 +65,6 @@ test("all 6 tactile input controls render cleanly on React SSR with symmetric ha
         max: 100,
         defaultStart: 20,
         defaultEnd: 80,
-        unit: "%",
-        showTicks: true,
       }),
       h(ReactCore.UiNumberInput, {
         key: "num",
@@ -77,6 +84,7 @@ test("all 6 tactile input controls render cleanly on React SSR with symmetric ha
         key: "pin",
         label: "安全验证码",
         length: 6,
+        separatorAfter: 3,
         defaultValue: ["4", "8", "2", "9", "1", "6"],
       }),
       h(ReactCore.UiCarousel, {
@@ -90,14 +98,15 @@ test("all 6 tactile input controls render cleanly on React SSR with symmetric ha
     ]),
   );
 
-  assert.ok(html.includes("ui-switch-glyph-on"), "UiSwitch missing engraved glyph");
-  assert.ok(html.includes("ui-seg-thumb"), "UiSegmentedControl missing gliding thumb");
-  assert.ok(html.includes("ui-slider-ticks"), "UiRangeSlider missing precision ticks");
-  assert.ok(html.includes("ui-slider-bubble"), "UiRangeSlider missing floating value bubble");
+  assert.ok(html.includes("ui-switch-thumb"), "UiSwitch missing pure-white thumb");
+  assert.ok(html.includes("ui-switch-state"), "UiSwitch missing state label");
+  assert.ok(html.includes("ui-seg-indicator"), "UiSegmentedControl missing gliding indicator");
+  assert.ok(html.includes("ui-slider-ticks"), "UiSlider missing precision ticks");
+  assert.ok(html.includes("ui-slider-bubble"), "UiSlider missing floating value bubble");
+  assert.ok(html.includes("ui-range-slider"), "UiRangeSlider missing shell class");
   assert.ok(html.includes("ui-number-step"), "UiNumberInput missing tactile step buttons");
-  assert.ok(html.includes("ui-tags-counter"), "UiTagsInput missing capacity counter");
-  assert.ok(html.includes("ui-pin-sep"), "UiPinInput missing 3-3 group separator");
-  assert.ok(html.includes('data-complete="true"'), "UiPinInput missing completion wave state");
+  assert.ok(html.includes("ui-tags-count"), "UiTagsInput missing capacity count");
+  assert.ok(html.includes("ui-pin-separator"), "UiPinInput missing group separator");
   assert.ok(html.includes("ui-carousel-track"), "UiCarousel missing scroll-snap track");
   assert.ok(html.includes("ui-carousel-dot"), "UiCarousel missing pill indicator dots");
 });

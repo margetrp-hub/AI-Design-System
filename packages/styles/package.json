@@ -1,6 +1,6 @@
 {
   "name": "@ai-design-system/styles",
-  "version": "1.36.1",
+  "version": "1.37.0",
   "private": true,
   "type": "module",
   "description": "Shared web component CSS for the owned Vue and React adapters",
@@ -28,7 +28,7 @@
     "LICENSE"
   ],
   "dependencies": {
-    "@ai-design-system/tokens": "1.36.1",
+    "@ai-design-system/tokens": "1.37.0",
     "@fontsource-variable/manrope": "5.3.0",
     "@fontsource-variable/noto-sans-sc": "5.3.1",
     "@fontsource/ibm-plex-mono": "5.3.0"

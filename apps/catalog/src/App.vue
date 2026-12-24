@@ -816,6 +816,7 @@ const icons = {
   cases: Layers,
   overview: Component,
   forms: TextCursorInput,
+  controls: SlidersHorizontal,
   navigation: ListFilter,
   overlays: PanelRight,
   feedback: Bell,

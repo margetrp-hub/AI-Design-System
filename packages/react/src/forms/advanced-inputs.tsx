@@ -1,5 +1,16 @@
 "use client";
-import { useEffect, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
+import {
+  useCallback,
+  useEffect,
+  useId,
+  useMemo,
+  useRef,
+  useState,
+  type CSSProperties,
+  type ClipboardEvent as ReactClipboardEvent,
+  type KeyboardEvent as ReactKeyboardEvent,
+  type PointerEvent as ReactPointerEvent,
+} from "react";
 import { classes, UiButton } from "../primitives/primitives.js";
 import type { UiOption } from "./forms.js";
 
@@ -34,9 +45,143 @@ export function UiStackedTags({
   );
 }
 
+interface SegItem {
+  key: string;
+  label: string;
+  badge?: string | number;
+  disabled?: boolean;
+}
+
+/** 分段外壳：无灰底衬、选中白浮起、FLIP 滑动指示器、方向键导航、溢出滚动。 */
+function SegmentedShell({
+  items,
+  currentKey,
+  onChoose,
+  label,
+  size = "md",
+  block = false,
+  rootClass,
+  className,
+}: {
+  items: SegItem[];
+  currentKey: string;
+  onChoose: (key: string) => void;
+  label: string;
+  size?: "sm" | "md";
+  block?: boolean;
+  rootClass: string;
+  className?: string;
+}) {
+  const hostRef = useRef<HTMLDivElement>(null);
+  const btnRefs = useRef(new Map<string, HTMLButtonElement>());
+  const [indicator, setIndicator] = useState<{
+    x: number;
+    w: number;
+    y: number;
+    h: number;
+    ready: boolean;
+  }>({ x: 0, w: 0, y: 0, h: 0, ready: false });
+
+  const measure = useCallback(() => {
+    const btn = btnRefs.current.get(currentKey);
+    if (!btn) {
+      setIndicator((prev) => ({ ...prev, ready: false }));
+      return;
+    }
+    setIndicator({
+      x: btn.offsetLeft,
+      w: btn.offsetWidth,
+      y: btn.offsetTop,
+      h: btn.offsetHeight,
+      ready: true,
+    });
+  }, [currentKey]);
+
+  useEffect(() => {
+    measure();
+    const host = hostRef.current;
+    if (!host || typeof ResizeObserver === "undefined") return;
+    const observer = new ResizeObserver(measure);
+    observer.observe(host);
+    return () => observer.disconnect();
+  }, [measure, items, size, block]);
+
+  const enabled = items.filter((item) => !item.disabled);
+  const tabbableKey =
+    enabled.find((item) => item.key === currentKey)?.key ?? enabled[0]?.key;
+
+  function onKeyDown(event: ReactKeyboardEvent<HTMLDivElement>) {
+    if (!["ArrowRight", "ArrowLeft", "Home", "End"].includes(event.key)) return;
+    if (!enabled.length) return;
+    event.preventDefault();
+    const current = enabled.findIndex((item) => item.key === currentKey);
+    const next =
+      event.key === "Home"
+        ? enabled[0]
+        : event.key === "End"
+          ? enabled[enabled.length - 1]
+          : enabled[
+              (current + (event.key === "ArrowRight" ? 1 : -1) + enabled.length) %
+                enabled.length
+            ];
+    onChoose(next.key);
+    btnRefs.current.get(next.key)?.focus();
+    btnRefs.current
+      .get(next.key)
+      ?.scrollIntoView({ block: "nearest", inline: "nearest" });
+  }
+
+  return (
+    <div
+      ref={hostRef}
+      className={classes(rootClass, className)}
+      role="group"
+      aria-label={label}
+      data-size={size}
+      data-block={block || undefined}
+      data-flip="css"
+      data-indicator-ready={indicator.ready || undefined}
+      onKeyDown={onKeyDown}
+      style={
+        {
+          "--ui-tab-indicator-x": `${indicator.x}px`,
+          "--ui-tab-indicator-w": `${indicator.w}px`,
+          "--ui-tab-indicator-y": `${indicator.y}px`,
+          "--ui-tab-indicator-h": `${indicator.h}px`,
+          "--ui-tab-indicator-opacity": indicator.ready ? "1" : "0",
+        } as CSSProperties
+      }
+    >
+      {items.map((item) => (
+        <button
+          key={item.key}
+          ref={(el) => {
+            if (el) btnRefs.current.set(item.key, el);
+            else btnRefs.current.delete(item.key);
+          }}
+          type="button"
+          className="ui-seg-btn"
+          aria-pressed={currentKey === item.key}
+          disabled={item.disabled}
+          tabIndex={tabbableKey === item.key ? 0 : -1}
+          onClick={() => onChoose(item.key)}
+        >
+          {item.label}
+          {item.badge !== undefined ? (
+            <span className="ui-tab-badge">{item.badge}</span>
+          ) : null}
+        </button>
+      ))}
+      <span className="ui-seg-indicator" aria-hidden="true" />
+    </div>
+  );
+}
+
 export interface ViewOption {
   id: string;
   label: string;
+  badge?: string | number;
+  disabled?: boolean;
 }
 
 export interface UiViewSwitcherProps {
@@ -45,6 +190,8 @@ export interface UiViewSwitcherProps {
   defaultValue?: string;
   onValueChange?: (id: string) => void;
   label?: string;
+  size?: "sm" | "md";
+  block?: boolean;
   className?: string;
 }
 
@@ -54,32 +201,34 @@ export function UiViewSwitcher({
   defaultValue = "",
   onValueChange,
   label = "视图切换",
+  size = "md",
+  block = false,
   className,
 }: UiViewSwitcherProps) {
   const [internal, setInternal] = useState(defaultValue);
   const current = value !== undefined ? value : internal;
-
-  const choose = (id: string) => {
-    if (value === undefined) setInternal(id);
-    onValueChange?.(id);
-  };
-
   return (
-    <div className={classes("ui-view-switcher", className)} role="group" aria-label={label}>
-      {views.map((item) => (
-        <button
-          key={item.id}
-          type="button"
-          className="ui-seg-btn"
-          aria-pressed={current === item.id}
-          onClick={() => choose(item.id)}
-        >
-          {item.label}
-        </button>
-      ))}
-    </div>
+    <SegmentedShell
+      rootClass="ui-view-switcher"
+      className={className}
+      label={label}
+      size={size}
+      block={block}
+      currentKey={current}
+      items={views.map((view) => ({
+        key: view.id,
+        label: view.label,
+        badge: view.badge,
+        disabled: view.disabled,
+      }))}
+      onChoose={(id) => {
+        if (value === undefined) setInternal(id);
+        onValueChange?.(id);
+      }}
+    />
   );
 }
+
 
 export interface UiSearchCommandBarProps {
   query?: string;
@@ -183,240 +332,6 @@ export function UiMultiSelect({
             {opt.label}
           </button>
         ))}
-      </div>
-    </section>
-  );
-}
-
-export interface UiRangeSliderProps {
-  label: string;
-  min?: number;
-  max?: number;
-  step?: number;
-  unit?: string;
-  start?: number;
-  end?: number;
-  defaultStart?: number;
-  defaultEnd?: number;
-  showTicks?: boolean;
-  tickCount?: number;
-  alwaysShowValue?: boolean;
-  disabled?: boolean;
-  onRangeChange?: (start: number, end: number) => void;
-  className?: string;
-}
-
-export function UiRangeSlider({
-  label,
-  min = 0,
-  max = 100,
-  step = 1,
-  unit = "",
-  start,
-  end,
-  defaultStart = 20,
-  defaultEnd = 80,
-  showTicks = true,
-  tickCount = 21,
-  alwaysShowValue = false,
-  disabled = false,
-  onRangeChange,
-  className,
-}: UiRangeSliderProps) {
-  const [intStart, setIntStart] = useState(defaultStart);
-  const [intEnd, setIntEnd] = useState(defaultEnd);
-  const [dragging, setDragging] = useState<null | "start" | "end">(null);
-  const trackRef = useRef<HTMLDivElement>(null);
-
-  const curStart = Math.max(min, Math.min(max, start !== undefined ? start : intStart));
-  const curEnd = Math.max(curStart, Math.min(max, end !== undefined ? end : intEnd));
-  const span = Math.max(1e-6, max - min);
-  const startPct = ((curStart - min) / span) * 100;
-  const endPct = ((curEnd - min) / span) * 100;
-
-  function snap(raw: number) {
-    const safeStep = step > 0 ? step : 1;
-    const snapped = min + Math.round((raw - min) / safeStep) * safeStep;
-    const decimals = String(safeStep).includes(".") ? String(safeStep).split(".")[1].length : 0;
-    const clamped = Math.max(min, Math.min(max, snapped));
-    return decimals > 0 ? Number(clamped.toFixed(decimals)) : clamped;
-  }
-
-  function emitRange(nextStart: number, nextEnd: number) {
-    if (start === undefined) setIntStart(nextStart);
-    if (end === undefined) setIntEnd(nextEnd);
-    onRangeChange?.(nextStart, nextEnd);
-  }
-
-  function valueFromClientX(clientX: number) {
-    const rect = trackRef.current?.getBoundingClientRect();
-    if (!rect || rect.width <= 0) return curStart;
-    const ratio = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
-    return snap(min + ratio * span);
-  }
-
-  function updateThumb(which: "start" | "end", nextVal: number) {
-    if (which === "start") {
-      emitRange(Math.min(nextVal, curEnd), curEnd);
-    } else {
-      emitRange(curStart, Math.max(nextVal, curStart));
-    }
-  }
-
-  function onTrackPointerDown(event: PointerEvent<HTMLDivElement>) {
-    if (disabled) return;
-    const val = valueFromClientX(event.clientX);
-    const which: "start" | "end" =
-      Math.abs(val - curStart) <= Math.abs(val - curEnd) ? "start" : "end";
-    setDragging(which);
-    event.currentTarget.setPointerCapture?.(event.pointerId);
-    updateThumb(which, val);
-  }
-
-  function onTrackPointerMove(event: PointerEvent<HTMLDivElement>) {
-    if (!dragging || disabled) return;
-    updateThumb(dragging, valueFromClientX(event.clientX));
-  }
-
-  function onTrackPointerUp(event: PointerEvent<HTMLDivElement>) {
-    if (!dragging) return;
-    setDragging(null);
-    event.currentTarget.releasePointerCapture?.(event.pointerId);
-  }
-
-  function onThumbKeyDown(which: "start" | "end", event: KeyboardEvent<HTMLDivElement>) {
-    if (disabled) return;
-    const cur = which === "start" ? curStart : curEnd;
-    const page = step * 10;
-    let next: number | null = null;
-    if (event.key === "ArrowRight" || event.key === "ArrowUp") next = snap(cur + step);
-    else if (event.key === "ArrowLeft" || event.key === "ArrowDown") next = snap(cur - step);
-    else if (event.key === "PageUp") next = snap(cur + page);
-    else if (event.key === "PageDown") next = snap(cur - page);
-    else if (event.key === "Home") next = min;
-    else if (event.key === "End") next = max;
-    if (next === null) return;
-    event.preventDefault();
-    updateThumb(which, next);
-  }
-
-  const ticks = useMemo(() => {
-    const count = Math.max(5, Math.min(41, Math.floor(tickCount) || 21));
-    const majorEvery = Math.max(1, Math.round((count - 1) / 4));
-    return Array.from({ length: count }, (_, idx) => {
-      const val = min + (span * idx) / (count - 1);
-      return {
-        idx,
-        major: idx === 0 || idx === count - 1 || idx % majorEvery === 0,
-        inRange: val >= curStart - 1e-6 && val <= curEnd + 1e-6,
-      };
-    });
-  }, [curEnd, curStart, min, span, tickCount]);
-
-  return (
-    <section className={classes("ui-range-slider", className)} aria-label={label}>
-      <div className="ui-progress-label">
-        <span>{label}</span>
-        <output>
-          {curStart}
-          {unit} – {curEnd}
-          {unit}
-        </output>
-      </div>
-      <div className="ui-slider-wrap">
-        <div
-          ref={trackRef}
-          className="ui-slider"
-          data-disabled={disabled || undefined}
-          data-always-bubble={alwaysShowValue || undefined}
-          onPointerDown={onTrackPointerDown}
-          onPointerMove={onTrackPointerMove}
-          onPointerUp={onTrackPointerUp}
-          onPointerCancel={onTrackPointerUp}
-        >
-          <div className="ui-slider-track">
-            <div
-              className="ui-slider-range"
-              style={{ left: `${startPct}%`, width: `${Math.max(0, endPct - startPct)}%` }}
-            />
-          </div>
-          <div
-            role="slider"
-            tabIndex={disabled ? -1 : 0}
-            aria-label={`${label} 下限`}
-            aria-valuemin={min}
-            aria-valuemax={curEnd}
-            aria-valuenow={curStart}
-            aria-valuetext={`${curStart}${unit}`}
-            className="ui-slider-thumb ui-slider-react-thumb"
-            data-dragging={dragging === "start" || undefined}
-            style={{ left: `${startPct}%` }}
-            onPointerDown={(e) => {
-              if (disabled) return;
-              e.stopPropagation();
-              setDragging("start");
-              trackRef.current?.setPointerCapture?.(e.pointerId);
-            }}
-            onKeyDown={(e) => onThumbKeyDown("start", e)}
-          >
-            <span className="ui-slider-bubble" aria-hidden="true">
-              {curStart}
-              {unit}
-            </span>
-          </div>
-          <div
-            role="slider"
-            tabIndex={disabled ? -1 : 0}
-            aria-label={`${label} 上限`}
-            aria-valuemin={curStart}
-            aria-valuemax={max}
-            aria-valuenow={curEnd}
-            aria-valuetext={`${curEnd}${unit}`}
-            className="ui-slider-thumb ui-slider-react-thumb"
-            data-dragging={dragging === "end" || undefined}
-            style={{ left: `${endPct}%` }}
-            onPointerDown={(e) => {
-              if (disabled) return;
-              e.stopPropagation();
-              setDragging("end");
-              trackRef.current?.setPointerCapture?.(e.pointerId);
-            }}
-            onKeyDown={(e) => onThumbKeyDown("end", e)}
-          >
-            <span className="ui-slider-bubble" aria-hidden="true">
-              {curEnd}
-              {unit}
-            </span>
-          </div>
-        </div>
-        {showTicks ? (
-          <>
-            <div className="ui-slider-ticks" aria-hidden="true">
-              {ticks.map((tk) => (
-                <span
-                  key={tk.idx}
-                  className="ui-slider-tick"
-                  data-major={tk.major || undefined}
-                  data-in-range={tk.inRange || undefined}
-                />
-              ))}
-            </div>
-            <div className="ui-slider-scale-labels" aria-hidden="true">
-              <span>
-                {min}
-                {unit}
-              </span>
-              <span>
-                {Math.round((min + max) / 2)}
-                {unit}
-              </span>
-              <span>
-                {max}
-                {unit}
-              </span>
-            </div>
-          </>
-        ) : null}
       </div>
     </section>
   );
@@ -541,7 +456,478 @@ export function UiJsonEditorField({
   );
 }
 
-export interface UiSegmentedOption extends UiOption {
+export interface UiSliderProps {
+  label: string;
+  value?: ReadonlyArray<number>;
+  defaultValue?: ReadonlyArray<number>;
+  onValueChange?: (value: number[]) => void;
+  onCommit?: (value: number[]) => void;
+  min?: number;
+  max?: number;
+  step?: number;
+  unit?: string;
+  disabled?: boolean;
+  name?: string;
+  ticks?: boolean | number;
+  tickLabels?: boolean;
+  showScale?: boolean;
+  bubble?: boolean;
+  formatValue?: (value: number) => string;
+  className?: string;
+}
+
+function snapSliderValue(raw: number, min: number, max: number, step: number) {
+  const safeStep = step > 0 ? step : 1;
+  const snapped = min + Math.round((raw - min) / safeStep) * safeStep;
+  const decimals = String(safeStep).includes(".")
+    ? String(safeStep).split(".")[1].length
+    : 0;
+  const fixed = decimals ? Number(snapped.toFixed(decimals)) : snapped;
+  return Math.min(max, Math.max(min, fixed));
+}
+
+/** 单/双端点滑块：纯白滑块、深渐变填充、刻度吸附、值气泡、键盘步进。 */
+export function UiSlider({
+  label,
+  value,
+  defaultValue = [50],
+  onValueChange,
+  onCommit,
+  min = 0,
+  max = 100,
+  step = 1,
+  unit = "",
+  disabled = false,
+  name,
+  ticks,
+  tickLabels = false,
+  showScale = false,
+  bubble = true,
+  formatValue,
+  className,
+}: UiSliderProps) {
+  const [internal, setInternal] = useState<number[]>([...defaultValue]);
+  const values = value !== undefined ? [...value] : internal;
+  const trackRef = useRef<HTMLDivElement>(null);
+  const [dragging, setDragging] = useState<number | null>(null);
+  const format = (v: number) => (formatValue ? formatValue(v) : `${v}${unit}`);
+  const pct = (v: number) => ((v - min) / (max - min || 1)) * 100;
+
+  function commit(next: number[], final = false) {
+    if (value === undefined) setInternal(next);
+    onValueChange?.(next);
+    if (final) onCommit?.(next);
+  }
+  function setThumb(index: number, raw: number, final = false) {
+    const snapped = snapSliderValue(raw, min, max, step);
+    const next = [...values];
+    const low = index > 0 ? next[index - 1] : min;
+    const high = index < next.length - 1 ? next[index + 1] : max;
+    next[index] = Math.min(high, Math.max(low, snapped));
+    commit(next, final);
+    return next;
+  }
+  function valueFromPointer(clientX: number) {
+    const rect = trackRef.current?.getBoundingClientRect();
+    if (!rect || rect.width === 0) return min;
+    const ratio = Math.min(1, Math.max(0, (clientX - rect.left) / rect.width));
+    return min + ratio * (max - min);
+  }
+  function nearestThumb(raw: number) {
+    let best = 0;
+    values.forEach((v, i) => {
+      if (Math.abs(v - raw) < Math.abs(values[best] - raw)) best = i;
+    });
+    return best;
+  }
+  function onPointerDown(event: ReactPointerEvent<HTMLDivElement>) {
+    if (disabled || event.button !== 0) return;
+    const raw = valueFromPointer(event.clientX);
+    const thumbEl = (event.target as HTMLElement).closest<HTMLElement>(
+      "[data-thumb-index]",
+    );
+    const index = thumbEl
+      ? Number(thumbEl.dataset.thumbIndex)
+      : nearestThumb(raw);
+    event.currentTarget.setPointerCapture(event.pointerId);
+    setDragging(index);
+    setThumb(index, raw);
+    thumbEl?.focus();
+  }
+  function onPointerMove(event: ReactPointerEvent<HTMLDivElement>) {
+    if (dragging === null || disabled) return;
+    setThumb(dragging, valueFromPointer(event.clientX));
+  }
+  function onPointerUp(event: ReactPointerEvent<HTMLDivElement>) {
+    if (dragging === null) return;
+    const next = setThumb(dragging, valueFromPointer(event.clientX), true);
+    void next;
+    setDragging(null);
+  }
+  function onThumbKeyDown(
+    event: ReactKeyboardEvent<HTMLSpanElement>,
+    index: number,
+  ) {
+    if (disabled) return;
+    const page = Math.max(step * 10, (max - min) / 10);
+    const moves: Record<string, number> = {
+      ArrowRight: values[index] + step,
+      ArrowUp: values[index] + step,
+      ArrowLeft: values[index] - step,
+      ArrowDown: values[index] - step,
+      PageUp: values[index] + page,
+      PageDown: values[index] - page,
+      Home: min,
+      End: max,
+    };
+    if (!(event.key in moves)) return;
+    event.preventDefault();
+    setThumb(index, moves[event.key], true);
+  }
+
+  const tickValues = useMemo<number[]>(() => {
+    if (!ticks) return [];
+    const span = max - min;
+    if (!(span > 0)) return [];
+    const segments =
+      typeof ticks === "number"
+        ? Math.max(1, Math.min(40, Math.floor(ticks)))
+        : Math.max(1, Math.min(20, step > 0 ? Math.round(span / step) : 10));
+    return Array.from({ length: segments + 1 }, (_, i) =>
+      Number((min + (span * i) / segments).toFixed(6)),
+    );
+  }, [ticks, min, max, step]);
+  const rangeLeft = values.length > 1 ? pct(Math.min(...values)) : 0;
+  const rangeWidth =
+    values.length > 1
+      ? pct(Math.max(...values)) - rangeLeft
+      : pct(values[0] ?? min);
+
+  return (
+    <div className={classes("ui-field ui-slider-field", className)}>
+      <div className="ui-progress-label">
+        <span>{label}</span>
+        <output>{values.map(format).join(" – ")}</output>
+      </div>
+      <div className="ui-slider-wrap">
+        <div
+          className="ui-slider"
+          data-disabled={disabled || undefined}
+          onPointerDown={onPointerDown}
+          onPointerMove={onPointerMove}
+          onPointerUp={onPointerUp}
+          onPointerCancel={() => setDragging(null)}
+        >
+          <div ref={trackRef} className="ui-slider-track">
+            <div
+              className="ui-slider-range"
+              style={{ left: `${rangeLeft}%`, width: `${rangeWidth}%` }}
+            />
+          </div>
+          {values.map((v, i) => (
+            <span
+              key={i}
+              role="slider"
+              data-thumb-index={i}
+              data-dragging={dragging === i || undefined}
+              className="ui-slider-thumb"
+              tabIndex={disabled ? -1 : 0}
+              aria-label={
+                values.length > 2
+                  ? `${label} 第${i + 1}个值`
+                  : values.length > 1
+                    ? `${label} ${i === 0 ? "下限" : "上限"}`
+                    : label
+              }
+              aria-valuemin={min}
+              aria-valuemax={max}
+              aria-valuenow={v}
+              aria-valuetext={format(v)}
+              aria-disabled={disabled || undefined}
+              style={{
+                position: "absolute",
+                left: `calc(${pct(v)}% - 11px)`,
+              }}
+              onKeyDown={(event) => onThumbKeyDown(event, i)}
+            >
+              {bubble ? (
+                <span className="ui-slider-bubble" aria-hidden="true">
+                  {format(v)}
+                </span>
+              ) : null}
+            </span>
+          ))}
+        </div>
+        {tickValues.length ? (
+          <div className="ui-slider-ticks" aria-hidden="true">
+            {tickValues.map((tick) => (
+              <span key={tick}>
+                <span
+                  className="ui-slider-tick"
+                  data-active={
+                    tick >= Math.min(...values) && tick <= Math.max(...values)
+                      ? "true"
+                      : undefined
+                  }
+                  style={{ left: `${pct(tick)}%` }}
+                />
+                {tickLabels ? (
+                  <span
+                    className="ui-slider-tick-label"
+                    style={{ left: `${pct(tick)}%` }}
+                  >
+                    {format(tick)}
+                  </span>
+                ) : null}
+              </span>
+            ))}
+          </div>
+        ) : showScale ? (
+          <div className="ui-slider-scale" aria-hidden="true">
+            <span>{format(min)}</span>
+            <span>{format(max)}</span>
+          </div>
+        ) : null}
+        {name
+          ? values.map((v, i) => (
+              <input key={i} type="hidden" name={name} value={v} />
+            ))
+          : null}
+      </div>
+    </div>
+  );
+}
+
+export interface UiRangeSliderProps {
+  label: string;
+  min?: number;
+  max?: number;
+  step?: number;
+  unit?: string;
+  start?: number;
+  end?: number;
+  defaultStart?: number;
+  defaultEnd?: number;
+  onRangeChange?: (start: number, end: number) => void;
+  disabled?: boolean;
+  ticks?: boolean | number;
+  bubble?: boolean;
+  className?: string;
+}
+
+/** 双端区间滑块薄壳；亦可直接用 UiSlider 双端点。 */
+export function UiRangeSlider({
+  label,
+  min = 0,
+  max = 100,
+  step = 1,
+  unit = "",
+  start,
+  end,
+  defaultStart = 0,
+  defaultEnd = 100,
+  onRangeChange,
+  disabled = false,
+  ticks,
+  bubble = true,
+  className,
+}: UiRangeSliderProps) {
+  const [internal, setInternal] = useState<[number, number]>([
+    defaultStart,
+    defaultEnd,
+  ]);
+  const curStart = start !== undefined ? start : internal[0];
+  const curEnd = end !== undefined ? end : internal[1];
+  return (
+    <UiSlider
+      label={label}
+      className={classes("ui-range-slider", className)}
+      min={min}
+      max={max}
+      step={step}
+      unit={unit}
+      disabled={disabled}
+      ticks={ticks}
+      bubble={bubble}
+      value={[Math.min(curStart, curEnd), Math.max(curStart, curEnd)]}
+      onValueChange={(next) => {
+        const [nextStart, nextEnd] = [Math.min(next[0], next[1]), Math.max(next[0], next[1])];
+        if (start === undefined || end === undefined) {
+          setInternal([
+            start === undefined ? nextStart : internal[0],
+            end === undefined ? nextEnd : internal[1],
+          ]);
+        }
+        onRangeChange?.(nextStart, nextEnd);
+      }}
+    />
+  );
+}
+
+export interface UiPinInputProps {
+  label: string;
+  value?: ReadonlyArray<string>;
+  defaultValue?: ReadonlyArray<string>;
+  onValueChange?: (value: string[]) => void;
+  onComplete?: (value: string) => void;
+  length?: number;
+  disabled?: boolean;
+  mask?: boolean;
+  name?: string;
+  error?: string;
+  hint?: string;
+  size?: "sm" | "md" | "lg";
+  separatorAfter?: number;
+  className?: string;
+}
+
+/** OTP 分格验证码：自动前进/退格回退、粘贴整串、完成回调、错误抖动。 */
+export function UiPinInput({
+  label,
+  value,
+  defaultValue = [],
+  onValueChange,
+  onComplete,
+  length = 6,
+  disabled = false,
+  mask = false,
+  name,
+  error,
+  hint,
+  size = "md",
+  separatorAfter,
+  className,
+}: UiPinInputProps) {
+  const id = useId();
+  const count = Math.max(1, Math.min(12, Math.floor(length) || 6));
+  const [internal, setInternal] = useState<string[]>([...defaultValue]);
+  const digits = value !== undefined ? value : internal;
+  const inputRefs = useRef(new Map<number, HTMLInputElement>());
+  const [shaking, setShaking] = useState(false);
+  const prevErrorRef = useRef<string | undefined>(undefined);
+
+  useEffect(() => {
+    const prev = prevErrorRef.current;
+    prevErrorRef.current = error;
+    if (!error || error === prev) return;
+    setShaking(true);
+    const timer = window.setTimeout(() => setShaking(false), 460);
+    return () => window.clearTimeout(timer);
+  }, [error]);
+
+  function commit(next: string[]) {
+    const padded = Array.from({ length: count }, (_, i) => next[i] ?? "");
+    if (value === undefined) setInternal(padded);
+    onValueChange?.(padded);
+    if (padded.every(Boolean)) onComplete?.(padded.join(""));
+  }
+  function focusAt(index: number) {
+    const target = inputRefs.current.get(
+      Math.min(count - 1, Math.max(0, index)),
+    );
+    target?.focus();
+    target?.select();
+  }
+  function onChange(index: number, raw: string) {
+    const digit = raw.replace(/\D/g, "").slice(-1);
+    const next = Array.from({ length: count }, (_, i) => digits[i] ?? "");
+    next[index] = digit;
+    commit(next);
+    if (digit && index < count - 1) focusAt(index + 1);
+  }
+  function onKeyDown(
+    event: ReactKeyboardEvent<HTMLInputElement>,
+    index: number,
+  ) {
+    if (event.key === "Backspace" && !digits[index] && index > 0) {
+      event.preventDefault();
+      const next = Array.from({ length: count }, (_, i) => digits[i] ?? "");
+      next[index - 1] = "";
+      commit(next);
+      focusAt(index - 1);
+    } else if (event.key === "ArrowLeft" && index > 0) {
+      event.preventDefault();
+      focusAt(index - 1);
+    } else if (event.key === "ArrowRight" && index < count - 1) {
+      event.preventDefault();
+      focusAt(index + 1);
+    }
+  }
+  function onPaste(event: ReactClipboardEvent<HTMLInputElement>, index: number) {
+    const text = event.clipboardData?.getData("text") || "";
+    const pasted = text.replace(/\D/g, "");
+    if (!pasted) return;
+    event.preventDefault();
+    const next = Array.from({ length: count }, (_, i) => digits[i] ?? "");
+    pasted
+      .slice(0, count - index)
+      .split("")
+      .forEach((digit, offset) => {
+        next[index + offset] = digit;
+      });
+    commit(next);
+    focusAt(Math.min(count - 1, index + pasted.length));
+  }
+
+  return (
+    <div className={classes("ui-field", className)}>
+      <label htmlFor={`${id}-pin-0`}>{label}</label>
+      <div
+        className={classes("ui-pin-input", shaking && "ui-shake")}
+        data-size={size}
+        data-invalid={error ? "true" : undefined}
+        data-disabled={disabled || undefined}
+      >
+        {Array.from({ length: count }, (_, i) => (
+          <span key={i} style={{ display: "contents" }}>
+            <input
+              ref={(el) => {
+                if (el) inputRefs.current.set(i, el);
+                else inputRefs.current.delete(i);
+              }}
+              id={`${id}-pin-${i}`}
+              className="ui-input ui-pin-digit"
+              data-filled={digits[i] ? "true" : undefined}
+              type={mask ? "password" : "text"}
+              inputMode="numeric"
+              autoComplete={i === 0 ? "one-time-code" : "off"}
+              maxLength={1}
+              value={digits[i] ?? ""}
+              disabled={disabled}
+              aria-label={`${label}，第${i + 1}位`}
+              aria-invalid={error ? true : undefined}
+              aria-describedby={
+                error ? `${id}-error` : hint ? `${id}-hint` : undefined
+              }
+              onChange={(event) => onChange(i, event.target.value)}
+              onKeyDown={(event) => onKeyDown(event, i)}
+              onPaste={(event) => onPaste(event, i)}
+              onFocus={(event) => event.target.select()}
+            />
+            {separatorAfter === i + 1 && i < count - 1 ? (
+              <span className="ui-pin-separator" aria-hidden="true" />
+            ) : null}
+          </span>
+        ))}
+        {name ? (
+          <input type="hidden" name={name} value={digits.join("")} />
+        ) : null}
+      </div>
+      {error ? (
+        <small id={`${id}-error`} className="ui-error" role="alert">
+          {error}
+        </small>
+      ) : hint ? (
+        <small id={`${id}-hint`}>{hint}</small>
+      ) : null}
+    </div>
+  );
+}
+
+export interface UiSegmentedOption {
+  value: string | number;
+  label: string;
+  disabled?: boolean;
   badge?: string | number;
 }
 
@@ -551,12 +937,13 @@ export interface UiSegmentedControlProps {
   defaultValue?: string | number;
   onValueChange?: (val: string | number) => void;
   label?: string;
-  size?: "sm" | "md" | "lg";
-  fullWidth?: boolean;
+  size?: "sm" | "md";
+  block?: boolean;
   disabled?: boolean;
   className?: string;
 }
 
+/** 分段控件：无灰底衬、选中白浮起、FLIP 指示器、徽章计数、溢出收纳滚动。 */
 export function UiSegmentedControl({
   options,
   value,
@@ -564,118 +951,32 @@ export function UiSegmentedControl({
   onValueChange,
   label = "分段选择",
   size = "md",
-  fullWidth = false,
+  block = false,
   disabled = false,
   className,
 }: UiSegmentedControlProps) {
   const [internal, setInternal] = useState<string | number>(defaultValue);
   const current = value !== undefined ? value : internal;
-  const rootRef = useRef<HTMLDivElement>(null);
-  const [thumb, setThumb] = useState({ x: 0, w: 0, ready: false, animated: false });
-
-  const choose = (val: string | number) => {
-    if (disabled) return;
-    if (value === undefined) setInternal(val);
-    onValueChange?.(val);
-  };
-
-  const measure = (animate: boolean) => {
-    const root = rootRef.current;
-    if (!root) return;
-    const active = root.querySelector<HTMLElement>('.ui-seg-btn[data-active="true"]');
-    if (!active || active.offsetWidth <= 0) {
-      setThumb((prev) => (prev.ready ? { ...prev, ready: false } : prev));
-      return;
-    }
-    setThumb((prev) => ({
-      x: active.offsetLeft,
-      w: active.offsetWidth,
-      ready: true,
-      animated: prev.ready ? animate : false,
-    }));
-  };
-
-  useLayoutEffect(() => {
-    measure(true);
-  }, [current, options, size, fullWidth]);
-
-  useEffect(() => {
-    const root = rootRef.current;
-    if (!root || typeof ResizeObserver === "undefined") return;
-    const ro = new ResizeObserver(() => measure(false));
-    ro.observe(root);
-    return () => ro.disconnect();
-  }, [current, options]);
-
-  const onKeyDown = (event: KeyboardEvent<HTMLButtonElement>, idx: number) => {
-    const enabledIndices = options
-      .map((o, i) => (!disabled && !o.disabled ? i : -1))
-      .filter((i) => i >= 0);
-    if (!enabledIndices.length) return;
-    const pos = enabledIndices.indexOf(idx);
-    let targetIdx: number | undefined;
-    if (event.key === "ArrowRight" || event.key === "ArrowDown") {
-      event.preventDefault();
-      targetIdx = enabledIndices[(pos + 1) % enabledIndices.length];
-    } else if (event.key === "ArrowLeft" || event.key === "ArrowUp") {
-      event.preventDefault();
-      targetIdx = enabledIndices[(pos - 1 + enabledIndices.length) % enabledIndices.length];
-    } else if (event.key === "Home") {
-      event.preventDefault();
-      targetIdx = enabledIndices[0];
-    } else if (event.key === "End") {
-      event.preventDefault();
-      targetIdx = enabledIndices[enabledIndices.length - 1];
-    }
-    if (targetIdx !== undefined) {
-      choose(options[targetIdx].value);
-      const btns = rootRef.current?.querySelectorAll<HTMLButtonElement>(".ui-seg-btn");
-      btns?.[targetIdx]?.focus();
-    }
-  };
-
   return (
-    <div
-      ref={rootRef}
-      className={classes("ui-segmented-ctrl", className)}
-      role="radiogroup"
-      aria-label={label}
-      data-size={size}
-      data-full-width={fullWidth || undefined}
-      data-thumb-ready={thumb.ready || undefined}
-    >
-      <span
-        className="ui-seg-thumb"
-        aria-hidden="true"
-        data-ready={thumb.ready || undefined}
-        data-animated={thumb.animated || undefined}
-        style={{
-          width: `${thumb.w}px`,
-          transform: `translate3d(${thumb.x}px, 0, 0)`,
-        }}
-      />
-      {options.map((opt, idx) => {
-        const active = String(current) === String(opt.value);
-        return (
-          <button
-            key={String(opt.value)}
-            type="button"
-            role="radio"
-            className="ui-seg-btn"
-            aria-checked={active}
-            data-active={active || undefined}
-            tabIndex={active ? 0 : -1}
-            disabled={disabled || opt.disabled}
-            onClick={() => choose(opt.value)}
-            onKeyDown={(e) => onKeyDown(e, idx)}
-          >
-            <span>{opt.label}</span>
-            {opt.badge !== undefined ? (
-              <span className="ui-seg-badge">{opt.badge}</span>
-            ) : null}
-          </button>
-        );
-      })}
-    </div>
+    <SegmentedShell
+      rootClass="ui-segmented-ctrl"
+      className={className}
+      label={label}
+      size={size}
+      block={block}
+      currentKey={String(current)}
+      items={options.map((opt) => ({
+        key: String(opt.value),
+        label: opt.label,
+        badge: opt.badge,
+        disabled: disabled || opt.disabled,
+      }))}
+      onChoose={(key) => {
+        const matched = options.find((opt) => String(opt.value) === key);
+        const next = matched ? matched.value : key;
+        if (value === undefined) setInternal(next);
+        onValueChange?.(next);
+      }}
+    />
   );
 }

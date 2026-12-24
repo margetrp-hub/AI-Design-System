@@ -1,17 +1,17 @@
 # OHLao Craft UI 组件接口 · 1.27.0
 
-Vue 入口 `@ai-design-system/ui`（支持 `/core`、`/ai`、`/effects`、`/studio` 子路径），React 入口 `@ai-design-system/react`（支持 `/core`、`/ai`、`/effects` 子路径），共用 `@ai-design-system/tokens`（含 W3C DTCG 标准 `dtcg.tokens.json`、`appearance-presets.js` 与 4 语种 `i18n`）与 `@ai-design-system/styles` 的分层样式（`core.css / languages.css / 12 套单语言按需 languages/<design>.css / effects.css / ai.css / studio.css`、`layered.css` 或全量 `style.css`）。当前已验证 **304 个 Vue、287 个 React 生产组件（共 591 导出）**；API 表和可操作示例见[在线工坊](https://margetrp-hub.github.io/AI-Design-System/)（注意：本仓 `OHLao Craft UI` 为源码组件与令牌底座，客户端在线皮肤包分发站为独立的 `craft.ohlao.cfd`）。源码按 **L1 核心基础 / L2 光学动效 / L3 业务区块** 维护在 `packages/ui/src/<domain>/` 与 `packages/react/src/`，**12 套整页工坊样板**（含 8 套旗舰品牌吸收母版 + 4 套扩展行业样板）归属工坊 `apps/catalog/src/cases/`。`v1.2.0`–`v1.27.0` 完整建立 **默认精选 4 套主风格（`paper` / `liquid` / `frost-gold` / `ink`）+ 完整扩展 12 套 `THEME_PACKS` / 12 套视觉语言切片**、跨全站实战组件吸收（见 [project-absorption-ledger.md](project-absorption-ledger.md)）及微交互四问状态机图鉴（见 [microinteractions-catalog.md](microinteractions-catalog.md)）。
+Vue 入口 `@ai-design-system/ui`（支持 `/core`、`/ai`、`/effects`、`/studio` 子路径），React 入口 `@ai-design-system/react`（支持 `/core`、`/ai`、`/effects` 子路径），共用 `@ai-design-system/tokens`（含 W3C DTCG 标准 `dtcg.tokens.json`、`appearance-presets.js` 与 4 语种 `i18n`）与 `@ai-design-system/styles` 的分层样式（`core.css / languages.css / 12 套单语言按需 languages/<design>.css / effects.css / ai.css / studio.css`、`layered.css` 或全量 `style.css`）。当前已验证 **305 个 Vue、290 个 React 生产组件（共 595 导出）**；API 表和可操作示例见[在线工坊](https://margetrp-hub.github.io/AI-Design-System/)（注意：本仓 `OHLao Craft UI` 为源码组件与令牌底座，客户端在线皮肤包分发站为独立的 `craft.ohlao.cfd`）。源码按 **L1 核心基础 / L2 光学动效 / L3 业务区块** 维护在 `packages/ui/src/<domain>/` 与 `packages/react/src/`，**12 套整页工坊样板**（含 8 套旗舰品牌吸收母版 + 4 套扩展行业样板）归属工坊 `apps/catalog/src/cases/`。`v1.2.0`–`v1.27.0` 完整建立 **默认精选 4 套主风格（`paper` / `liquid` / `frost-gold` / `ink`）+ 完整扩展 12 套 `THEME_PACKS` / 12 套视觉语言切片**、跨全站实战组件吸收（见 [project-absorption-ledger.md](project-absorption-ledger.md)）及微交互四问状态机图鉴（见 [microinteractions-catalog.md](microinteractions-catalog.md)）。
 
 日常微交互（导航四态/FLIP/拖拽排序/对勾/抖动/主题 morph 等）见 [micro-interactions.md](micro-interactions.md)。
 
-## 组件三级使用指南与薄壳收敛入口（591 导出零破坏性兼容）
+## 组件三级使用指南与薄壳收敛入口（595 导出零破坏性兼容）
 
 | 选型层级 / 代码分层 | 范围与推荐入口 |
 | --- | --- |
 | **第一级：Core 主力基础件（L1 · 日常 90% 必用）** | `UiTheme`（支持 12 套 `theme` 预设键）、`UiAppearancePicker`（默认单屏零标签精选 4 套主风格 + 6 颗点缀色 + 3 字体）、`UiSurface`（支持 `lensDepth`/`lensBend`/`lensDispersion`）、`UiButton`、`UiInput`、`UiTextarea`、`UiSelect`、`UiSwitch`、`UiCheckbox`、`UiRadioGroup`、`UiSlider`、`UiTabs`、`UiTable`、`UiDataTable`、`UiDialog`、`UiDrawer`、`UiPopover`、`UiPopconfirm`、`UiDropdownMenu`、`UiTooltip`、`UiBadge`、`UiAlert`、`UiToastProvider`、`UiEmptyState`、`UiLayout`（Vue）等核心原语 |
 | **第二级：AI 与工作台套件（L3 AI / Workbench）** | `UiAgentShell`、`UiChatMessage`、`UiThinkingBlock`、`UiApprovalCard`、`UiCritiqueCard`、`UiPreviewBanner`、`UiThemeTokenEditor`、`UiCitationList`、`UiAiComposer`、`UiSlashCommandMenu`、`UiAgentPlanBar`、`UiTaskLog`、`UiLogStreamPanel`、`UiKanbanBoard`、`UiStatCard`、`UiFilterBar`、`UiPageHeader`、`UiCommand`、`UiExpandableSearch` |
 | **第三级：行业积木与光学/着色器实验室（L2 / 垂直域 · 按需选用）** | 垂直业务控件（`UiQrCode`、`UiSparkAreaChart`、`UiArcGauge`、`UiHeartbeatMatrix`、`UiDualCompare` 等）与光学/物理微交互（`UiLens`、`UiBackdrop`、`UiLiquidGlassDock`、`UiOpticalCommandBar`、`UiMagneticVernier`、`UiOrbitalMagnifier`、`UiLiquidMorphButton`、`UiGyroResonator`、`UiDitherCanvas`、`UiProgressiveBlur`、`UiMorphPopover`、`UiSlotCounter`、`UiRotaryDial`、`UiTaglineReveal`、`UiPullCordSwitch`、`UiElasticSlider`、`UiWaveLoader`、`UiMotionSurface`、`UiSlideToConfirm`、`UiLiquidActionButton`、`UiDynamicIsland`、`UiPaymentSeal`、`UiMagneticField`、`UiActionFeedbackButton`、`UiBookmarkToggle`、`UiNotificationBell`、`UiAnimatedChecklist`、`UiPaginationDots`、`UiRippleSurface`、原创「栖间」空间组件） |
-| **历史薄壳收敛（`@deprecated` 100% 兼容）** | `UiSegmentedControl` → 推荐 `<UiTabs variant="segment" />`；`UiRangeSlider` → 推荐 `<UiSlider v-model="[start, end]" />`；`UiIncidentBanner` / `UiQuotaAlertStrip` / `UiRuleAlertBanner` → 推荐 `<UiAlert>` 搭配 `tone` / `compact` / `live` / `#action` |
+| **历史薄壳收敛（`@deprecated` 100% 兼容）** | `UiSegmentedControl`（正式分段控件，内部复用 `UiTabs variant="segment"` 弹性指示器，支持徽章/尺寸/等宽）；`UiRangeSlider`（双端薄壳，内部复用 `UiSlider`）；`UiIncidentBanner` / `UiQuotaAlertStrip` / `UiRuleAlertBanner` → 推荐 `<UiAlert>` 搭配 `tone` / `compact` / `live` / `#action` |
 
 ## 1.19.0 跨项目吸收与微交互四问状态机组件（Vue & React 双端齐平）
 
@@ -108,7 +108,7 @@ Vue 与 React 的 `UiTheme` / `themeAttrs` / `themeAttributes` 均支持一行�
 
 | 导出 | 接口与边界 |
 | --- | --- |
-| UiNumberInput | `v-model: number \| undefined`，`label/hint/error/required`，`min/max/step`，`unit/locale/formatOptions`，`name/disabled/readonly`；Reka NumberField 提供键盘和步进语义。输入在失焦或 Enter 时解析、夹到上下限并对齐步长；清空保留 undefined。滚轮不修改值。单位纳入可访问描述；应用仍负责业务校验。 |
+| UiNumberInput | 数值步进器 Stepper（与流程 `UiStepper` 区分）：`v-model: number \| undefined`，`label/hint/error/required`，`min/max/step`，`unit/locale/formatOptions`，`size: sm/md/lg`，`name/disabled/readonly`；Reka NumberField 提供键盘、长按连发与步进语义，数字变化带滚动动画。输入在失焦或 Enter 时解析、夹到上下限并对齐步长；清空保留 undefined。滚轮不修改值。单位纳入可访问描述；应用仍负责业务校验。 |
 | UiRadioGroup | 新增 `variant="cards"` 和 `variant="segment"`，默认 `list` 不变。卡片整面可选，方向键选择并跳过禁用项，沿用原生 radio/name/required；分段用于选值，切换内容页继续用 UiTabs。 |
 | UiMetadataList | `label`、`items: {id,label,value}[]`、`emptyText`（默认未提供）；语义 dl/dt/dd，0 显示为 0，null/undefined/空字符串显示占位。以 item.id 命名的插槽可放 Badge、链接等；窄容器改为上下排列。 |
 
@@ -158,7 +158,7 @@ conversation 的默认桌面高度为680px，可在布局元素覆盖 `--ui-layo
 | UiSelect | v-model: string；label；options: {value,label}[]；placeholder；hint；error；required | 原生 select；支持占位、提示/错误关联与原生属性透传 |
 | UiCheckbox | v-model: boolean / indeterminate；label；hideLabel；name；value；required；disabled | 半选、键盘、表单隐藏输入 |
 | UiRadioGroup | v-model: string；label；options: UiOption[]；name；required；disabled | 原生同组 radio，方向键、禁用跳过、表单提交 |
-| UiSwitch | v-model: boolean；label；disabled | 布尔选择；保存策略由宿主决定 |
+| UiSwitch | v-model: boolean；label；disabled；size: sm/md/lg；showState + onLabel/offLabel；hideLabel；name；@change | 纯白滑块、按压拉伸、轨道内嵌影、开启深渐变无光晕；触摸热区 ≥40px；保存策略由宿主决定 |
 | UiCopyButton | text；label；@copied；@error | 成功回执后反馈、错误重试、切换内容或卸载清理过时结果 |
 
 ## 选择与导航
@@ -167,7 +167,7 @@ conversation 的默认桌面高度为680px，可在布局元素覆盖 `--ui-layo
 | --- | --- | --- |
 | UiCombobox | v-model: string；label；options；loading；error；remote；@search；@retry | 本地按 label/description 筛选；remote 时仅展示宿主结果；搜索不直接保存业务 |
 | UiDropdownMenu | items: UiMenuItem[]；label；@select(id)；默认 slot 为触发器 | 禁用、分隔、危险项、键盘与焦点返回；shortcut 仅展示，不注册全局快捷键 |
-| UiTabs | v-model: string；items: UiTab[]；label；variant: line / segment；activationMode；elastic；edgeFade；hidePanels | 具名 slot 对应 value；默认 slot 收到 {value}；隐藏面板退出焦点顺序；`variant="segment"` 为分段切换统一入口（替代 `UiSegmentedControl`） |
+| UiTabs | v-model: string；items: UiTab[]；label；variant: line / segment；activationMode；elastic；edgeFade；hidePanels | 具名 slot 对应 value；默认 slot 收到 {value}；隐藏面板退出焦点顺序；`variant="segment"` 为分段切换统一入口：无灰底衬、选中白浮起、同心圆角、弹性滑动指示器；`UiTab.badge` 徽章计数，`size/block` 可选（`UiSegmentedControl` 为其正式封装） |
 | UiAccordion | v-model: string[]；items: UiAccordionItem[] | 多项展开，具名 slot 对应 value；展开高度与减少动态 |
 | UiBreadcrumbs | items: {label,href?}[]；label | 前级原生链接，末级 aria-current；路由拦截由宿主维护 |
 | UiSeparator | label? | 普通分隔或带文字分隔 |
@@ -205,9 +205,9 @@ conversation 的默认桌面高度为680px，可在布局元素覆盖 `--ui-layo
 
 | 导出 | 接口 | 已实现边界 |
 | --- | --- | --- |
-| UiSlider | v-model: number[]；label；min / max / step；unit；@commit | 单值或区间统一入口（替代 `UiRangeSlider`），键盘、指针与提交事件；支持数组中的多个滑块 |
-| UiPinInput | v-model: string[]；label；length；mask；disabled；name；error；@complete(string) | 数字分格、粘贴、前导零与中间空位；填满只发 complete，验证请求归宿主 |
-| UiTagsInput | v-model: string[]；label；max；disabled；name | Enter/逗号添加，粘贴、去重、删除与数量限制；重复/超量显示错误 |
+| UiSlider | v-model: number[]；label；min / max / step；unit；ticks / tickLabels / showScale；bubble；formatValue；disabled；name；@commit | 单值或区间统一入口（`UiRangeSlider` 为双端薄壳），深渐变填充、纯白滑块、值气泡、刻度吸附，键盘/指针/提交事件；支持多个滑块。React 端同名同 API |
+| UiPinInput | v-model: string[]；label；length；mask；disabled；name；error；hint；size；separatorAfter；@complete(string) | OTP 验证码格：自动前进/退格回退、整串粘贴、错误抖动、焦点格高亮，`inputmode=numeric` + `autocomplete=one-time-code`；填满只发 complete，验证请求归宿主。React 端同名同 API |
+| UiTagsInput | v-model: string[]；label；max；disabled；name；hint；size；delimiter；addOnBlur | 标签进出动画、Enter/逗号添加、粘贴拆分、空输入退格删末、去重/超量提示与计数、删除钮 hover |
 | UiCommand | v-model:open；items: UiMenuItem[]；title；description；@select(id) | 搜索、空结果、键盘与焦点返回；宿主绑定快捷键与执行动作 |
 | UiFilePicker | v-model: File[]；label；accept；maxBytes；maxFiles；multiple；disabled；@reject | 选择/拖放/移除、类型与大小/数量校验、去重；整个失败批次保留原选择，可重选；不调用上传接口 |
 | UiResizable | label；defaultSize；minSize；direction；@resize；first / second slots；ref.reset() | 双栏拖动、键盘调整、按钮/双击重置；窄容器上下堆叠且保留内容；非虚拟布局引擎 |

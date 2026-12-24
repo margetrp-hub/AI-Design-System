@@ -84,6 +84,9 @@ const BlocksExamples = defineAsyncComponent(
 const WorkbenchExamples = defineAsyncComponent(
   () => import("./examples/WorkbenchExamples.vue"),
 );
+const ControlsPremiumExamples = defineAsyncComponent(
+  () => import("./examples/ControlsPremiumExamples.vue"),
+);
 const AdditionalExamples = defineAsyncComponent(
   () => import("./AdditionalExamples.vue"),
 );
@@ -96,6 +99,7 @@ const AdditionalExamples = defineAsyncComponent(
       @navigate="emit('navigate', $event)"
     />
     <FormsExamples v-else-if="view === 'forms'" v-model:tab="formsTab" />
+    <ControlsPremiumExamples v-else-if="view === 'controls'" />
     <NavigationExamples v-else-if="view === 'navigation'" />
     <OverlaysExamples v-else-if="view === 'overlays'" />
     <FeedbackExamples

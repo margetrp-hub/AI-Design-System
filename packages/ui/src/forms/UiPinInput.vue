@@ -1,7 +1,6 @@
 <script setup lang="ts">
-import { computed, onBeforeUnmount, ref, useId, watch } from "vue";
+import { computed, ref, useId, watch } from "vue";
 import { PinInputRoot, PinInputInput } from "reka-ui";
-
 const model = defineModel<string[]>({ default: () => [] });
 const props = withDefaults(
   defineProps<{
@@ -11,27 +10,18 @@ const props = withDefaults(
     mask?: boolean;
     name?: string;
     error?: string;
-    separator?: boolean;
+    hint?: string;
+    size?: "sm" | "md" | "lg";
+    /** 在第 N 位后插入分隔符，如 6 位码 separator-after=3。 */
+    separatorAfter?: number;
   }>(),
-  { length: 6, separator: true },
+  { length: 6, size: "md" },
 );
 const emit = defineEmits<{ complete: [value: string] }>();
 const id = useId();
-const focusedIndex = ref<number | null>(null);
-const shaking = ref(false);
-let shakeTimer: ReturnType<typeof setTimeout> | undefined;
-
 const count = computed(() =>
   Math.max(1, Math.min(12, Math.floor(props.length) || 6)),
 );
-
-const splitAfter = computed(() => {
-  if (!props.separator) return -1;
-  if (count.value === 6) return 3;
-  if (count.value === 8) return 4;
-  return -1;
-});
-
 const digits = computed({
   get: () =>
     model.value.map((value) => (value === "" ? undefined : Number(value))),
@@ -41,32 +31,17 @@ const digits = computed({
     );
   },
 });
-
-const isComplete = computed(
-  () =>
-    !props.error &&
-    model.value.length >= count.value &&
-    model.value.slice(0, count.value).every((v) => v !== undefined && v !== ""),
-);
-
+const shaking = ref(false);
 watch(
   () => props.error,
-  (next, prev) => {
-    if (!next || next === prev) return;
+  (error, prev) => {
+    if (!error || error === prev) return;
     shaking.value = false;
-    clearTimeout(shakeTimer);
     requestAnimationFrame(() => {
       shaking.value = true;
-      shakeTimer = setTimeout(() => {
-        shaking.value = false;
-      }, 450);
     });
   },
 );
-
-onBeforeUnmount(() => {
-  clearTimeout(shakeTimer);
-});
 </script>
 <template>
   <div class="ui-field">
@@ -80,34 +55,35 @@ onBeforeUnmount(() => {
       :name="name"
       class="ui-pin-input"
       :class="{ 'ui-shake': shaking }"
-      :data-complete="isComplete || undefined"
-      :data-invalid="!!error || undefined"
+      :data-size="size"
+      :data-invalid="error ? 'true' : undefined"
       @complete="emit('complete', $event.join(''))"
+      @animationend="shaking = false"
     >
       <template v-for="i in count" :key="i">
+        <PinInputInput
+          :id="id + '-pin-' + (i - 1)"
+          :index="i - 1"
+          class="ui-input ui-pin-digit"
+          :data-filled="model[i - 1] ? 'true' : undefined"
+          inputmode="numeric"
+          :autocomplete="i === 1 ? 'one-time-code' : 'off'"
+          :aria-label="label + '，第' + i + '位'"
+          :aria-invalid="!!error"
+          :aria-describedby="
+            error ? id + '-error' : hint ? id + '-hint' : undefined
+          "
+        />
         <span
-          class="ui-pin-slot"
-          :data-filled="(model[i - 1] !== undefined && model[i - 1] !== '') || undefined"
-          :data-active="focusedIndex === i - 1 || undefined"
-        >
-          <PinInputInput
-            :id="id + '-pin-' + (i - 1)"
-            :index="i - 1"
-            class="ui-input ui-pin-digit"
-            :style="{ '--pin-i': i - 1 }"
-            :data-filled="(model[i - 1] !== undefined && model[i - 1] !== '') || undefined"
-            :aria-label="label + '，第' + i + '位'"
-            :aria-invalid="!!error"
-            :aria-describedby="error ? id + '-error' : undefined"
-            @focus="focusedIndex = i - 1"
-            @blur="focusedIndex = focusedIndex === i - 1 ? null : focusedIndex"
-          />
-        </span>
-        <span v-if="i === splitAfter" class="ui-pin-sep" aria-hidden="true" />
+          v-if="separatorAfter === i && i < count"
+          class="ui-pin-separator"
+          aria-hidden="true"
+        />
       </template>
     </PinInputRoot>
-    <small v-if="error" :id="id + '-error'" class="ui-error ui-error-enter">{{
+    <small v-if="error" :id="id + '-error'" class="ui-error" role="alert">{{
       error
     }}</small>
+    <small v-else-if="hint" :id="id + '-hint'">{{ hint }}</small>
   </div>
 </template>

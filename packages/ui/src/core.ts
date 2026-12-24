@@ -208,6 +208,7 @@ export { default as UiRangeSlider } from "./advanced/UiRangeSlider.vue";
 export { default as UiTimePicker } from "./advanced/UiTimePicker.vue";
 export { default as UiJsonEditorField } from "./advanced/UiJsonEditorField.vue";
 export { default as UiSegmentedControl } from "./advanced/UiSegmentedControl.vue";
+export type { UiSegmentedOption } from "./advanced/UiSegmentedControl.vue";
 export { default as UiRatingInput } from "./advanced/UiRatingInput.vue";
 export { default as UiInlineEditableText } from "./advanced/UiInlineEditableText.vue";
 export { default as UiShortcutKey } from "./advanced/UiShortcutKey.vue";

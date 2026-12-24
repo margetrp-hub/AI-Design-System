@@ -100,10 +100,8 @@ export {
 
 export {
   UiTagsInput,
-  UiPinInput,
   UiFilePicker,
   type UiTagsInputProps,
-  type UiPinInputProps,
   type UiFilePickerProps,
 } from "./core/inputs-extra.js";
 
@@ -391,6 +389,8 @@ export {
   UiSearchCommandBar,
   UiMultiSelect,
   UiRangeSlider,
+  UiSlider,
+  UiPinInput,
   UiTimePicker,
   UiJsonEditorField,
   UiSegmentedControl,
@@ -400,9 +400,12 @@ export {
   type UiSearchCommandBarProps,
   type UiMultiSelectProps,
   type UiRangeSliderProps,
+  type UiSliderProps,
+  type UiPinInputProps,
   type UiTimePickerProps,
   type UiJsonEditorFieldProps,
   type UiSegmentedControlProps,
+  type UiSegmentedOption,
 } from "./forms/advanced-inputs.js";
 
 export {
