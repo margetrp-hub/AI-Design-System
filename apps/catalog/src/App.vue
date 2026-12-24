@@ -605,7 +605,9 @@ function focusComponentCard(name: string) {
         .filter(Boolean);
       return list.includes(name);
     });
+    document.querySelectorAll("[data-single-visible]").forEach((el) => el.removeAttribute("data-single-visible"));
     if (target) {
+      target.setAttribute("data-single-visible", "true");
       const reduced = window.matchMedia?.(
         "(prefers-reduced-motion: reduce)",
       ).matches;
@@ -1303,7 +1305,12 @@ watch(view, (next, prev) => {
             class="component-stage"
             :class="{ 'ui-scene': view !== 'compose' }"
           >
-            <div :key="view" class="catalog-stage-view">
+            <div :key="view" class="catalog-stage-view" :class="{ 'is-single-component': focusedDemoTarget }">
+              <div v-if="focusedDemoTarget" class="single-component-head">
+                <UiButton size="sm" variant="ghost" @click="navigateView(view)">← 返回目录</UiButton>
+                <h2>{{ focusedDemoTarget.component }}</h2>
+                <span>单组件页 · 主题在外观面板切换 · 接口见右上导出</span>
+              </div>
               <CaseExamples v-if="view === 'cases'" />
               <DesignComposer
                 v-else-if="view === 'compose'"

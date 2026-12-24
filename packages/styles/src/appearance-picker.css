@@ -242,6 +242,8 @@
 
 .ui-ap-card {
   position: relative;
+  overflow: clip;
+  background-clip: padding-box;
   display: flex;
   flex-direction: column;
   gap: 6px;
@@ -271,13 +273,13 @@
 .ui-ap-card[data-active="true"] {
   border-color: var(--ui-accent, #0e63e5);
   background: color-mix(in srgb, var(--ui-accent, #0e63e5) 8%, var(--ui-surface, #ffffff));
-  box-shadow: 0 0 0 1px color-mix(in srgb, var(--ui-accent, #0e63e5) 45%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ui-accent, #0e63e5) 45%, transparent);
 }
 
 .ui-ap-check {
   position: absolute;
-  top: 5px;
-  right: 5px;
+  top: 8px;
+  right: 8px;
   width: 16px;
   height: 16px;
   border-radius: 999px;
