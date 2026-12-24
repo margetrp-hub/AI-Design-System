@@ -1,20 +1,27 @@
 <script setup lang="ts">
-import { ref, useId, watch, type Component } from "vue";
-import { ChevronDown } from "@lucide/vue";
+import { computed, onMounted, ref, useId, watch, type Component } from "vue";
+import { ChevronDown, Search } from "@lucide/vue";
 import { groups, navigationTiers, type NavigationHubItem, type NavigationTier } from "./library";
+import { prefetchCatalogIndex } from "./GlobalCommandPalette.vue";
 
 const props = defineProps<{
   active: string;
+  activeComponent?: string;
   icons: Record<string, Component>;
   colors: Record<string, string>;
 }>();
 
 const emit = defineEmits<{
   navigate: [view?: string];
+  selectComponent: [name: string];
 }>();
 
 const install = groups.find((group) => group.id === "install")!;
 const navId = useId();
+const allComponentNames = ref<Array<{ name: string; domain: string }>>([]);
+const sidebarCompQuery = ref("");
+
+const COMPONENTS_GROUP_KEY = "__components__";
 
 function initialExpanded(): Set<string> {
   const open = new Set<string>();
@@ -22,6 +29,9 @@ function initialExpanded(): Set<string> {
     if (tier.defaultExpanded || tier.hubs.some((h) => h.ids.includes(props.active))) {
       open.add(tier.label);
     }
+  }
+  if (props.active === "component") {
+    open.add(COMPONENTS_GROUP_KEY);
   }
   return open;
 }
@@ -35,8 +45,34 @@ watch(
       t.hubs.some((h) => h.ids.includes(active)),
     );
     if (tier) expanded.value.add(tier.label);
+    if (active === "component") {
+      expanded.value.add(COMPONENTS_GROUP_KEY);
+    }
   },
 );
+
+onMounted(async () => {
+  const index = await prefetchCatalogIndex();
+  const seen = new Set<string>();
+  const list: Array<{ name: string; domain: string }> = [];
+  for (const item of index) {
+    if (item.framework !== "vue" || seen.has(item.name)) continue;
+    seen.add(item.name);
+    list.push({ name: item.name, domain: item.domain });
+  }
+  list.sort((a, b) => a.name.localeCompare(b.name));
+  allComponentNames.value = list;
+});
+
+const filteredSidebarComponents = computed(() => {
+  const q = sidebarCompQuery.value.trim().toLocaleLowerCase();
+  if (!q) return allComponentNames.value;
+  return allComponentNames.value.filter(
+    (c) =>
+      c.name.toLocaleLowerCase().includes(q) ||
+      c.domain.toLocaleLowerCase().includes(q),
+  );
+});
 
 function toggle(label: string) {
   const next = new Set(expanded.value);
@@ -66,6 +102,21 @@ function handleHubClick(event: MouseEvent, targetId: string) {
   }
   event.preventDefault();
   emit("navigate", targetId);
+}
+
+function handleCompClick(event: MouseEvent, name: string) {
+  if (
+    event.defaultPrevented ||
+    event.button !== 0 ||
+    event.metaKey ||
+    event.ctrlKey ||
+    event.shiftKey ||
+    event.altKey
+  ) {
+    return;
+  }
+  event.preventDefault();
+  emit("selectComponent", name);
 }
 </script>
 
@@ -131,6 +182,64 @@ function handleHubClick(event: MouseEvent, targetId: string) {
               aria-hidden="true"
             >{{ hub.ids.length }}</small>
           </a>
+        </div>
+      </div>
+
+      <!-- Aceternity-style direct component browser -->
+      <div
+        class="catalog-nav-group"
+        data-tier="components-index"
+        role="group"
+        aria-label="全部组件独立页"
+      >
+        <h2>
+          <button
+            type="button"
+            class="catalog-group-toggle"
+            :aria-expanded="expanded.has(COMPONENTS_GROUP_KEY)"
+            :aria-controls="navId + '-components'"
+            :data-active="active === 'component' ? 'true' : undefined"
+            @click="toggle(COMPONENTS_GROUP_KEY)"
+          >
+            <span>全部组件</span>
+            <small
+              v-if="active === 'component' && !expanded.has(COMPONENTS_GROUP_KEY)"
+            >当前</small>
+            <span
+              v-else
+              class="catalog-group-count"
+              aria-hidden="true"
+            >{{ allComponentNames.length || 304 }}</span>
+            <ChevronDown aria-hidden="true" />
+          </button>
+        </h2>
+        <div
+          :id="navId + '-components'"
+          v-show="expanded.has(COMPONENTS_GROUP_KEY)"
+          class="catalog-nav-comp-drawer"
+        >
+          <label class="sidebar-comp-filter">
+            <Search :size="12" aria-hidden="true" />
+            <input
+              v-model="sidebarCompQuery"
+              type="search"
+              placeholder="筛选组件名…"
+              aria-label="按名称筛选左侧组件列表"
+            />
+          </label>
+          <div class="catalog-nav-comp-list">
+            <a
+              v-for="comp in filteredSidebarComponents"
+              :key="comp.name"
+              :href="`#component/${encodeURIComponent(comp.name)}`"
+              class="catalog-nav-comp-link"
+              :aria-current="active === 'component' && activeComponent === comp.name ? 'page' : undefined"
+              :data-active="active === 'component' && activeComponent === comp.name ? 'true' : undefined"
+              @click="handleCompClick($event, comp.name)"
+            >
+              <span>{{ comp.name }}</span>
+            </a>
+          </div>
         </div>
       </div>
     </div>

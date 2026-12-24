@@ -5,11 +5,16 @@ All notable changes to **OHLao Craft UI** (`@ai-design-system/*`) are documented
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [1.34.0] - 2026-12-24
 
-### Added
+### Added & Changed
 
-- **Visual weight system** (`docs/visual-weight.md`): surface ladder (`--ui-surface-sunken/canvas/panel/raised/inverse/inverse-raised`), emphasis text ladder (`--ui-text-strong/default/muted/faint` + weight tokens), number weight (`--ui-number-weight/-strong`, sizes, tracking), and status ink/fill/border triples — all `color-mix` derivations of each theme's own tokens in `tokens.json` base/dark, so all 14 theme packs follow in light and dark with no per-theme literals. `UiPanel` gains `emphasis="raised|inverse"` (inverse = dark anchor card), `UiStatCard` gains `emphasis="inverse"` and tokenized number weight, sidebar/topbar default rail sinks one rung (`--ui-surface-sunken`, glass/soft-rail designs keep their character), `UiBadge`/delta pills use status ink on fill with border, and `UiButton` primary/secondary/outline/ghost form an explicit weight ladder. Overview gains a 视觉重量 showcase section; `tests/visual-weight.test.mjs` gates token derivation and contrast (status ink/fill ≥ 4.5:1 in every skin × palette × mode).
+- **Visual weight system** (`docs/visual-weight.md`): surface ladder (`--ui-surface-sunken/canvas/panel/raised/inverse/inverse-raised`), emphasis text ladder (`--ui-text-strong/default/muted/faint` + weight tokens), number weight (`--ui-number-weight/-strong`, sizes, tracking), and status ink/fill/border triples — all `color-mix` derivations of each theme's own tokens in `tokens.json` base/dark, so all 13/14 theme packs follow in light and dark with no per-theme literals. `UiPanel` gains `emphasis="raised|inverse"` (inverse = dark anchor card), `UiStatCard` gains `emphasis="inverse"` and tokenized number weight, sidebar/topbar default rail sinks one rung (`--ui-surface-sunken`), `UiBadge`/delta pills use status ink on fill with border, and `UiButton` primary/secondary/outline/ghost form an explicit weight ladder. `tests/visual-weight.test.mjs` gates token derivation and contrast (status ink/fill ≥ 4.5:1 in every skin × palette × mode).
+- **CSS cascade-layer audit & `!important` gate** (`docs/css-layer-audit.md`, `scripts/check-css-layers.mjs`, `tests/css-layers.test.mjs`): aligned `packages/styles/layered.css` with full Tailwind CSS v4 layer order (`@layer reset, theme, base, components, languages, effects, utilities;`), added missing `studio.css` layered import, removed 2 redundant outline `!important` overrides (`31 → 29`, preserving PR #12's `--ui-radius-*` ladder intact), and enforced cross-platform `fileURLToPath` CI gate.
+- **Catalog Workshop Homepage Gallery & Dedicated Single-Component Pages (`apps/catalog/`)**:
+  - Redesigned `#overview` into a visual-first component gallery with 3-column framed miniature preview cards (`ComponentThumbnail.vue`), category tabs (`精选推荐`, `8 大图表`, `Core 30`, `灵动卡片`, `AI & Agent`, `桌面与工作台`, `动效交互`, `全部组件`), and zero card hover scale/translate jump.
+  - Added dedicated per-component routes (`#component/<ComponentName>`) via `ComponentDetailPage.vue` with live interactive preview (`自适应` / `390px`), synced `Vue 3` / `React 19` code & layered CSS snippets, Props/Events reference table, AI Markdown copy, prev/next & related component cards, plus direct component browsing in the left sidebar (`CatalogNavigation.vue`) and `⌘K` palette.
+  - Added `ModernCraftPreviews.vue` covering all 56 remaining v1.25–v1.33 components (8 charts, 4 editorial charts, 10 kinetic cards/charts, desktop islands, AI & motion primitives), achieving **304/304 (100%)** exact live interactive preview coverage gated by `tests/catalog-detail.test.mjs`.
 
 ## [1.33.0] - 2026-12-24
 

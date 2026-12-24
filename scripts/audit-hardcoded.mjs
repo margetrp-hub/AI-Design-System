@@ -63,7 +63,7 @@ export function audit() {
   const topValues = {};
   for (const rel of SCAN_ROOTS) {
     for (const file of walk(path.join(root, rel))) {
-      const relFile = path.relative(root, file);
+      const relFile = path.relative(root, file).replace(/\\/g, "/");
       const isDef = DEFINITION_FILES.has(relFile);
       const src = blankDefinitions(fs.readFileSync(file, "utf8"));
       const counts = {};

@@ -417,3 +417,40 @@ test("stage-first DemoCard, CatalogSearchPanel, Ctrl+K, and InstallGuide copy fr
   );
   expect(installAiMd).toContain(`ai-design-system-react-${reactPackage.version}.tgz`);
 });
+
+test("homepage gallery cards open dedicated #component/<Name> pages with live preview, code, API, and sidebar browsing", async ({
+  page,
+}) => {
+  await page.goto("/#overview");
+  await expect(page.getByRole("heading", { name: "组件展厅", exact: true })).toBeVisible();
+
+  // Filter to 8 new charts and click UiSankeyChart card -> dedicated page
+  await page.getByRole("button", { name: "8 大图表 (8)", exact: true }).click();
+  const sankeyCard = page.locator(".gallery-card", { hasText: "UiSankeyChart" }).first();
+  await expect(sankeyCard).toBeVisible();
+  await sankeyCard.click();
+
+  await expect(page).toHaveURL(/#component\/UiSankeyChart$/);
+  await expect(page.getByRole("heading", { name: "UiSankeyChart", level: 1 })).toBeVisible();
+  await expect(page.locator(".comp-detail-preview-canvas svg").first()).toBeVisible();
+
+  // Switch between 代码示例, 接口, and back to 实时预览
+  await page.getByRole("tab", { name: /代码示例/ }).click();
+  await expect(page.locator(".comp-detail-code-pane")).toContainText("UiSankeyChart");
+  await expect(page.locator(".comp-detail-code-pane")).toContainText("@ai-design-system/styles/layered.css");
+
+  await page.getByRole("tab", { name: /接口/ }).click();
+  await expect(page.locator(".comp-detail-api-pane")).toContainText("packages/ui/src/data/UiSankeyChart.vue");
+
+  // Direct jump via left sidebar "全部组件" browser
+  const compFilter = page.getByRole("searchbox", { name: "按名称筛选左侧组件列表" });
+  await expect(compFilter).toBeVisible();
+  await compFilter.fill("UiCraftCard");
+  await page.locator(".catalog-nav-comp-link", { hasText: "UiCraftCard" }).first().click();
+  await expect(page).toHaveURL(/#component\/UiCraftCard$/);
+  await expect(page.getByRole("heading", { name: "UiCraftCard", level: 1 })).toBeVisible();
+
+  // Return to homepage cleanly
+  await page.getByRole("button", { name: /返回首页/ }).click();
+  await expect(page.getByRole("heading", { name: "总览与精选", exact: true })).toBeVisible();
+});

@@ -95,7 +95,7 @@ export interface PreviewComponentItem {
   events: string[];
 }
 
-const props = defineProps<{ item: PreviewComponentItem }>();
+const props = defineProps<{ item: PreviewComponentItem; hideHeader?: boolean }>();
 const emit = defineEmits<{
   openDemo: [];
   coverage: [payload: { exact: number; ready: boolean }];
@@ -290,6 +290,9 @@ const EnterpriseDomainPreviews = defineAsyncComponent(
 const AiEffectsStudioPreviews = defineAsyncComponent(
   () => import("./previews/AiEffectsStudioPreviews.vue"),
 );
+const ModernCraftPreviews = defineAsyncComponent(
+  () => import("./previews/ModernCraftPreviews.vue"),
+);
 
 type PreviewModule = { HANDLED_NAMES?: readonly string[] };
 
@@ -297,6 +300,7 @@ const coreHandled = ref<ReadonlySet<string>>(new Set());
 const workbenchHandled = ref<ReadonlySet<string>>(new Set());
 const enterpriseHandled = ref<ReadonlySet<string>>(new Set());
 const aiEffectsHandled = ref<ReadonlySet<string>>(new Set());
+const modernCraftHandled = ref<ReadonlySet<string>>(new Set());
 const previewsReady = ref(false);
 
 let modulesLoadPromise: Promise<void> | null = null;
@@ -307,11 +311,13 @@ function loadPreviewRegistries() {
       import("./previews/WorkbenchMaasPreviews.vue") as Promise<PreviewModule>,
       import("./previews/EnterpriseDomainPreviews.vue") as Promise<PreviewModule>,
       import("./previews/AiEffectsStudioPreviews.vue") as Promise<PreviewModule>,
-    ]).then(([coreMod, workbenchMod, enterpriseMod, aiEffectsMod]) => {
+      import("./previews/ModernCraftPreviews.vue") as Promise<PreviewModule>,
+    ]).then(([coreMod, workbenchMod, enterpriseMod, aiEffectsMod, modernMod]) => {
       coreHandled.value = new Set(coreMod.HANDLED_NAMES ?? []);
       workbenchHandled.value = new Set(workbenchMod.HANDLED_NAMES ?? []);
       enterpriseHandled.value = new Set(enterpriseMod.HANDLED_NAMES ?? []);
       aiEffectsHandled.value = new Set(aiEffectsMod.HANDLED_NAMES ?? []);
+      modernCraftHandled.value = new Set(modernMod.HANDLED_NAMES ?? []);
       previewsReady.value = true;
     });
   }
@@ -326,6 +332,7 @@ const allExactHandled = computed(() => {
   for (const n of workbenchHandled.value) merged.add(n);
   for (const n of enterpriseHandled.value) merged.add(n);
   for (const n of aiEffectsHandled.value) merged.add(n);
+  for (const n of modernCraftHandled.value) merged.add(n);
   return merged;
 });
 
@@ -341,7 +348,7 @@ watchEffect(() => {
 
 <template>
   <div class="catalog-preview-stage" :aria-label="`${item.name} 实时效果预览`">
-    <div class="catalog-preview-head">
+    <div v-if="!hideHeader" class="catalog-preview-head">
       <div class="ui-actions" style="gap: 6px">
         <span class="small muted">实时效果预览</span>
         <UiBadge :tone="isExactPreview ? 'success' : 'neutral'">
@@ -980,6 +987,10 @@ watchEffect(() => {
       />
       <AiEffectsStudioPreviews
         v-else-if="aiEffectsHandled.has(item.name)"
+        :name="item.name"
+      />
+      <ModernCraftPreviews
+        v-else-if="modernCraftHandled.has(item.name)"
         :name="item.name"
       />
 

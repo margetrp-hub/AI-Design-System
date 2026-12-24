@@ -1902,7 +1902,7 @@ select.ui-input,
   border: 0;
   background: transparent;
   color: var(--ui-text);
-  outline: none !important;
+  outline: none;
 }
 .ui-command-list {
   max-height: 320px;

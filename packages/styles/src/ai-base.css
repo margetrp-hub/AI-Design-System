@@ -440,7 +440,7 @@
   overflow: auto;
   overscroll-behavior: contain;
   padding: 16px 18px;
-  outline-offset: -3px !important;
+  outline-offset: -3px;
 }
 .ui-task-row {
   display: grid;

@@ -20,7 +20,7 @@ const props = defineProps<{
   focusTarget?: { component: string; seq: number } | null;
 }>();
 const emit = defineEmits<{
-  navigate: [target: string | { view: string; component?: string }];
+  navigate: [target: string | { view: string; component?: string; page?: boolean }];
 }>();
 const formsTab = ref<"all" | "inputs" | "choices" | "advanced">("all");
 const dataTab = ref<"all" | "table" | "focus">("all");

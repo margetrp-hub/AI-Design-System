@@ -30,6 +30,11 @@ const llmsHref = getLlmsTxtHref();
 const activeView = inject<Ref<string> | undefined>("activeCatalogView", undefined);
 const activeDesign = inject<Ref<DesignStyle> | undefined>("activeVisualLanguage", undefined);
 const applyDesign = inject<((design: DesignStyle) => void) | undefined>("applyVisualLanguage", undefined);
+const openComponentPage = inject<((name: string) => void) | undefined>("openComponentPage", undefined);
+
+const primaryComponentName = computed(
+  () => props.names.split(/[·,\s]+/).find((n) => n.startsWith("Ui")) || "",
+);
 
 onBeforeUnmount(() => {
   clearTimeout(linkTimer);
@@ -143,6 +148,15 @@ const DESIGN_SHORT_LABELS: Record<DesignStyle, string> = {
             {{ DESIGN_SHORT_LABELS[design] || design }}
           </button>
         </div>
+        <a
+          v-if="primaryComponentName && openComponentPage"
+          :href="`#component/${encodeURIComponent(primaryComponentName)}`"
+          class="demo-open-page-link"
+          :title="`打开 ${primaryComponentName} 独立组件页`"
+          @click.exact.prevent="openComponentPage(primaryComponentName)"
+        >
+          独立页 ↗
+        </a>
         <UiButton
           size="sm"
           variant="ghost"

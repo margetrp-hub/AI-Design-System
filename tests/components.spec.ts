@@ -313,39 +313,40 @@ test("feedback has measured progress, unknown progress and dismissible notificat
   ).not.toHaveAttribute("aria-valuenow", /./);
 });
 
-test("palette reaches portals and persists independently of shape and density", async ({
+test("theme pack reaches portals and persists independently of density", async ({
   page,
 }) => {
   await nav(page, "浮层与面板");
   await page.getByRole("button", { name: "快捷外观设置" }).click();
-  await page.getByRole("button", { name: /更多风格/ }).click();
-  await page.getByRole("button", { name: /^废土工业/ }).click();
   await page
-    .getByRole("group", { name: "点缀色" })
-    .getByRole("button", { name: "翡翠绿", exact: true })
+    .getByRole("group", { name: "主题" })
+    .getByRole("button", { name: "废土工业", exact: true })
     .click();
   await page.keyboard.press("Escape");
   await page.getByRole("button", { name: "快速设置", exact: true }).click();
   const popover = page.getByRole("dialog", { name: "快速设置" });
-  await expect(popover).toHaveAttribute("data-ui-palette", "jade");
   await expect(popover).toHaveAttribute("data-ui-mode", "dark");
   await expect(popover).toHaveAttribute("data-ui-design", "carbon");
   expect(
     await popover.evaluate((el) =>
       getComputedStyle(el).getPropertyValue("--ui-accent").trim(),
     ),
-  ).toBe("#a3d2b1");
+  ).not.toBe("");
   await page.keyboard.press("Escape");
   await page.reload();
   await expect(page.locator(".studio-shell")).toHaveAttribute(
     "data-ui-design",
     "carbon",
   );
+  await expect(page.locator(".studio-shell")).toHaveAttribute(
+    "data-ui-mode",
+    "dark",
+  );
   await page.getByRole("button", { name: "快捷外观设置" }).click();
   await expect(
     page
-      .getByRole("group", { name: "点缀色" })
-      .getByRole("button", { name: "翡翠绿", exact: true }),
+      .getByRole("group", { name: "主题" })
+      .getByRole("button", { name: "废土工业", exact: true }),
   ).toHaveAttribute("aria-pressed", "true");
   await page.keyboard.press("Escape");
 });

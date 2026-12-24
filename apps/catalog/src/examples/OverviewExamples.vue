@@ -1,22 +1,11 @@
 <script setup lang="ts">
-import { computed, inject, ref, type Ref } from "vue";
+import { computed, inject, onMounted, ref, type Ref } from "vue";
 import {
+  UiAvatar,
   UiPanel,
-  UiInput,
-  UiCombobox,
-  UiSelect,
-  UiSwitch,
-  UiCheckbox,
-  UiSlider,
-  UiSeparator,
   UiButton,
   UiBadge,
-  UiAvatar,
-  UiProgress,
-  UiTabs,
-  UiTable,
   UiStatCard,
-  useToast,
   type DesignStyle,
   type ThemePackName,
 } from "@ai-design-system/ui";
@@ -31,34 +20,23 @@ import {
 import { catalogCounts } from "../catalog-meta";
 import {
   CORE_30_COMPONENTS,
-  CORE_COMPONENT_PILLARS,
   curatedFlagshipThemes,
   groups,
   navigationTiers,
-  type CoreComponentPillar,
 } from "../library";
 import {
   WORKSHOP_INTENTS,
   getLlmsTxtHref,
   type WorkshopIntentRecipe,
 } from "../workshop-context";
-import CatalogSearchPanel from "./CatalogSearchPanel.vue";
-import {
-  demoName,
-  demoScope,
-  demoEnabled,
-  demoFieldError,
-  demoSavedMessage,
-  demoProgress,
-  demoOptions,
-  saveDemoSettings,
-} from "./demo-state";
+import { prefetchCatalogIndex } from "../GlobalCommandPalette.vue";
+import CatalogSearchPanel, { type CatalogIndexItem } from "./CatalogSearchPanel.vue";
+import ComponentThumbnail from "./ComponentThumbnail.vue";
 
 const emit = defineEmits<{
-  navigate: [target: string | { view: string; component?: string }];
+  navigate: [target: string | { view: string; component?: string; page?: boolean }];
 }>();
 
-const toast = useToast();
 const activePack = inject<Ref<string>>("activeThemePack", ref(""));
 const activeDesign = inject<Ref<DesignStyle>>("activeVisualLanguage", ref("base"));
 const activeMode = inject<Ref<"light" | "dark">>("activeThemeMode", ref("light"));
@@ -75,40 +53,213 @@ const isMac =
   typeof navigator !== "undefined" &&
   /Mac|iPhone|iPad|iPod/i.test(navigator.platform || navigator.userAgent);
 
-const activePillar = ref<"all" | CoreComponentPillar>("all");
-const coreExpanded = ref(false);
-const selection = ref("team");
-const segment = ref("month");
-const holdResult = ref("");
-const deLang = ref(false);
-const autoSync = ref(true);
-const matrixThreshold = ref([68]);
 const vueCount = catalogCounts.vue;
 const reactCount = catalogCounts.react;
 const totalCount = catalogCounts.total;
 const llmsHref = getLlmsTxtHref();
 
-const filteredCoreComponents = computed(() =>
-  activePillar.value === "all"
-    ? CORE_30_COMPONENTS
-    : CORE_30_COMPONENTS.filter((item) => item.pillar === activePillar.value),
-);
+type GalleryTab =
+  | "featured"
+  | "charts"
+  | "core30"
+  | "kinetic"
+  | "ai"
+  | "shell"
+  | "motion"
+  | "all";
 
-const displayedCoreComponents = computed(() =>
-  activePillar.value !== "all" || coreExpanded.value
-    ? filteredCoreComponents.value
-    : filteredCoreComponents.value.slice(0, 10),
-);
+interface GalleryCardItem {
+  name: string;
+  domain: string;
+  layer: string;
+  summary: string;
+  tag: string;
+  hasReact: boolean;
+}
 
-const pillarLabels: Record<CoreComponentPillar, string> = {
-  inputs: "输入",
-  choices: "选择",
-  navigation: "导航",
-  overlays: "浮层",
-  data: "数据",
-};
+const CHART_8_NAMES = [
+  "UiSankeyChart",
+  "UiHeatmapCalendar",
+  "UiBeeswarmChart",
+  "UiSlopeChart",
+  "UiBulletChart",
+  "UiTreemapChart",
+  "UiRiverChart",
+  "UiRoseChart",
+] as const;
 
-function isFlagshipActive(id: ThemePackName, design: DesignStyle, mode: "light" | "dark"): boolean {
+const KINETIC_10_NAMES = [
+  "UiCraftCard",
+  "UiMetricBentoCard",
+  "UiStackedDeckCard",
+  "UiActionTriageCard",
+  "UiLiveSpreadChart",
+  "UiTactileDumbbell",
+  "UiKineticRing",
+  "UiMagneticWaffle",
+  "UiWaterfallBridge",
+  "UiRollingNumber",
+] as const;
+
+const FEATURED_24_NAMES = [
+  "UiSankeyChart",
+  "UiHeatmapCalendar",
+  "UiBeeswarmChart",
+  "UiSlopeChart",
+  "UiBulletChart",
+  "UiTreemapChart",
+  "UiRiverChart",
+  "UiRoseChart",
+  "UiMetricBentoCard",
+  "UiLiveSpreadChart",
+  "UiTactileDumbbell",
+  "UiWaterfallBridge",
+  "UiReleasePipelineCard",
+  "UiCraftCard",
+  "UiButton",
+  "UiDataTable",
+  "UiCommand",
+  "UiDialog",
+  "UiTabs",
+  "UiAppearancePicker",
+  "UiAgentShell",
+  "UiDesktopShell",
+  "UiLiquidGlassDock",
+  "UiAuthLayout",
+] as const;
+
+const CORE_30_SET = new Set(CORE_30_COMPONENTS.map((c) => c.name));
+const CORE_30_MAP = new Map(CORE_30_COMPONENTS.map((c) => [c.name, c.summary]));
+
+const activeGalleryTab = ref<GalleryTab>("featured");
+const galleryExpanded = ref(false);
+const indexItems = ref<CatalogIndexItem[]>([]);
+
+onMounted(async () => {
+  indexItems.value = (await prefetchCatalogIndex()) as CatalogIndexItem[];
+});
+
+const reactNameSet = computed(() => {
+  const set = new Set<string>();
+  for (const item of indexItems.value) {
+    if (item.framework === "react") set.add(item.name);
+  }
+  return set;
+});
+
+const allUniqueVueComponents = computed<GalleryCardItem[]>(() => {
+  const seen = new Set<string>();
+  const list: GalleryCardItem[] = [];
+  for (const item of indexItems.value) {
+    if (item.framework !== "vue" || seen.has(item.name)) continue;
+    seen.add(item.name);
+    const hasReact = reactNameSet.value.has(item.name);
+    list.push({
+      name: item.name,
+      domain: item.domain,
+      layer: item.layer,
+      summary: CORE_30_MAP.get(item.name) || item.purpose,
+      tag: hasReact ? "Vue · React" : "Vue 3",
+      hasReact,
+    });
+  }
+  return list;
+});
+
+const vueComponentMap = computed(() => {
+  const map = new Map<string, GalleryCardItem>();
+  for (const item of allUniqueVueComponents.value) {
+    map.set(item.name, item);
+  }
+  return map;
+});
+
+const FALLBACK_FEATURED: GalleryCardItem[] = FEATURED_24_NAMES.map((name) => ({
+  name,
+  domain: name.includes("Chart") ? "data" : "primitives",
+  layer: name.includes("Agent") ? "ai" : "core",
+  summary: CORE_30_MAP.get(name) || "点击进入独立组件页查看实时预览与双端代码",
+  tag: "Vue · React",
+  hasReact: true,
+}));
+
+const galleryTabs = computed<Array<{ id: GalleryTab; label: string }>>(() => [
+  { id: "featured", label: "精选推荐 (24)" },
+  { id: "charts", label: "8 大图表 (8)" },
+  { id: "core30", label: "Core 30 (30)" },
+  { id: "kinetic", label: "灵动卡片 (10)" },
+  { id: "ai", label: "AI & Agent" },
+  { id: "shell", label: "桌面与工作台" },
+  { id: "motion", label: "动效交互" },
+  { id: "all", label: `全部组件 (${vueCount})` },
+]);
+
+const filteredGallery = computed<GalleryCardItem[]>(() => {
+  const all = allUniqueVueComponents.value;
+  if (!all.length) return FALLBACK_FEATURED;
+  const pickByOrder = (names: readonly string[]) =>
+    names
+      .map((n) => vueComponentMap.value.get(n))
+      .filter((x): x is GalleryCardItem => Boolean(x));
+
+  switch (activeGalleryTab.value) {
+    case "featured":
+      return pickByOrder(FEATURED_24_NAMES);
+    case "charts":
+      return pickByOrder(CHART_8_NAMES);
+    case "core30":
+      return CORE_30_COMPONENTS.map(
+        (c) =>
+          vueComponentMap.value.get(c.name) ?? {
+            name: c.name,
+            domain: "forms",
+            layer: "core",
+            summary: c.summary,
+            tag: "Vue · React",
+            hasReact: true,
+          },
+      );
+    case "kinetic":
+      return pickByOrder(KINETIC_10_NAMES);
+    case "ai":
+      return all.filter((c) => c.layer === "ai" || c.domain === "ai");
+    case "shell":
+      return all.filter((c) =>
+        ["shell", "layout", "workbench", "ops", "maas", "billing", "governance", "platform"].includes(
+          c.domain,
+        ),
+      );
+    case "motion":
+      return all.filter(
+        (c) => c.layer === "effects" || c.domain === "motion" || c.domain === "effects",
+      );
+    case "all":
+    default:
+      return all;
+  }
+});
+
+const visibleGallery = computed(() => {
+  if (galleryExpanded.value || filteredGallery.value.length <= 24) {
+    return filteredGallery.value;
+  }
+  return filteredGallery.value.slice(0, 24);
+});
+
+function selectGalleryTab(tab: GalleryTab) {
+  activeGalleryTab.value = tab;
+  galleryExpanded.value = false;
+}
+
+function openComponentPage(name: string) {
+  emit("navigate", { view: "component", component: name, page: true });
+}
+
+function isFlagshipActive(
+  id: ThemePackName,
+  design: DesignStyle,
+  mode: "light" | "dark",
+): boolean {
   if (activePack.value) return activePack.value === id;
   if (id === "frost-gold") {
     return activeDesign.value === "glass" && activeMode.value === "dark";
@@ -125,20 +276,14 @@ function triggerIntent(intent: WorkshopIntentRecipe) {
     applyThemePack?.(intent.pack);
     return;
   }
-  if (intent.view && intent.component) {
-    emit("navigate", { view: intent.view, component: intent.component });
+  if (intent.component) {
+    emit("navigate", { view: "component", component: intent.component, page: true });
     return;
   }
   if (intent.view) {
     emit("navigate", intent.view);
   }
 }
-
-const matrixRows = [
-  { module: "Button / Switch", spec: "胶囊 · 阻尼", state: "对齐", ratio: "100%" },
-  { module: "Input / Select", spec: "1px · 焦点环", state: "同步", ratio: "100%" },
-  { module: "DataTable / Tabs", spec: "等宽 · 弹性轨", state: "稳态", ratio: "98%" },
-];
 
 const directoryTiers = computed(() =>
   navigationTiers.map((tier) => ({
@@ -168,10 +313,14 @@ const directoryTiers = computed(() =>
 
 <template>
   <div class="overview-exhibition">
+    <!-- 1. Hero + Curated Flagship Theme Switcher -->
     <section class="overview-hero-showcase" aria-label="设计系统导览与旗舰主风格">
       <div class="overview-hero-lead">
         <div class="overview-hero-copy">
-          <span class="overview-kicker">OHLao Craft UI</span>
+          <div class="profile-row" style="gap: 8px; margin-bottom: 4px">
+            <UiAvatar name="OHLAO" fallback="OHLAO" size="sm" color="blue" />
+            <span class="overview-kicker" style="margin: 0">OHLao Craft UI</span>
+          </div>
           <h2>先定风格，再取组件</h2>
           <div class="ui-actions overview-hero-actions">
             <UiButton variant="primary" @click="emit('navigate', 'compose')">
@@ -185,7 +334,8 @@ const directoryTiers = computed(() =>
               variant="ghost"
               @click="openCommandPalette"
             >
-              <Search :size="14" /> 指令 <kbd class="topbar-kbd">{{ isMac ? "⌘K" : "Ctrl K" }}</kbd>
+              <Search :size="14" /> 指令
+              <kbd class="topbar-kbd">{{ isMac ? "⌘K" : "Ctrl K" }}</kbd>
             </UiButton>
             <a
               class="demo-llms-link"
@@ -198,12 +348,12 @@ const directoryTiers = computed(() =>
         </div>
         <dl class="overview-telemetry" aria-label="系统核心规模">
           <div>
-            <dt>主风格</dt>
-            <dd>4<span>/ 12</span></dd>
+            <dt>主题包</dt>
+            <dd>4<span>/ 13 精选</span></dd>
           </div>
           <div>
-            <dt>主力件</dt>
-            <dd>30<span>Core</span></dd>
+            <dt>组件独立页</dt>
+            <dd>{{ vueCount }}<span>100% 真机</span></dd>
           </div>
           <div>
             <dt>总导出</dt>
@@ -240,7 +390,7 @@ const directoryTiers = computed(() =>
           class="overview-inline-link"
           @click.exact.prevent="emit('navigate', 'compose')"
         >
-          全部 12 套风格 <ArrowUpRight :size="13" />
+          全部 13 套主题包 <ArrowUpRight :size="13" />
         </a>
       </div>
 
@@ -255,11 +405,7 @@ const directoryTiers = computed(() =>
           :aria-pressed="isFlagshipActive(pack.id, pack.design, pack.mode)"
           @click="selectFlagship(pack.id)"
         >
-          <div
-            class="flagship-specimen"
-            :data-pack="pack.id"
-            aria-hidden="true"
-          >
+          <div class="flagship-specimen" :data-pack="pack.id" aria-hidden="true">
             <div class="flagship-specimen-chrome">
               <span class="flagship-specimen-dots">
                 <i :style="{ background: pack.swatches[1] }" />
@@ -297,12 +443,74 @@ const directoryTiers = computed(() =>
       </div>
     </section>
 
+    <!-- 2. Aceternity-Style Visual Component Gallery (Click any card -> Dedicated Component Page) -->
+    <section class="overview-gallery-section" aria-label="组件展厅首页卡片">
+      <div class="overview-section-head">
+        <div>
+          <h2>组件展厅</h2>
+          <p>每个组件独立成页，点击卡片进入真机交互预览、Vue / React 双端代码与接口文档。</p>
+        </div>
+        <div class="core30-pillars" role="group" aria-label="按分类浏览组件卡片">
+          <button
+            v-for="tab in galleryTabs"
+            :key="tab.id"
+            type="button"
+            class="core30-pillar-btn"
+            :data-active="activeGalleryTab === tab.id ? 'true' : undefined"
+            :aria-pressed="activeGalleryTab === tab.id"
+            @click="selectGalleryTab(tab.id)"
+          >
+            {{ tab.label }}
+          </button>
+        </div>
+      </div>
 
+      <div class="gallery-card-grid">
+        <a
+          v-for="comp in visibleGallery"
+          :key="comp.name"
+          :href="`#component/${encodeURIComponent(comp.name)}`"
+          class="gallery-card"
+          @click.exact.prevent="openComponentPage(comp.name)"
+        >
+          <ComponentThumbnail
+            :name="comp.name"
+            :domain="comp.domain"
+            :layer="comp.layer"
+          />
+          <div class="gallery-card-body">
+            <div class="gallery-card-head">
+              <strong>{{ comp.name }}</strong>
+              <span class="gallery-card-pill">
+                {{ CORE_30_SET.has(comp.name) ? "Core 30" : comp.tag }}
+              </span>
+            </div>
+            <p>{{ comp.summary }}</p>
+          </div>
+        </a>
+      </div>
+
+      <div v-if="filteredGallery.length > 24" class="catalog-more-row">
+        <UiButton
+          size="sm"
+          variant="secondary"
+          @click="galleryExpanded = !galleryExpanded"
+        >
+          {{
+            galleryExpanded
+              ? "收起（仅看前 24 项）"
+              : `展开全部 ${filteredGallery.length} 个组件卡片`
+          }}
+        </UiButton>
+      </div>
+    </section>
+
+    <!-- 3. Visual Weight System Ladder (Required Showcase) -->
     <section class="overview-weight-section" aria-label="视觉重量阶梯示范">
       <div class="overview-section-head">
         <div>
           <h2>视觉重量</h2>
-          <p>surface 五阶 + inverse 锚点，一页一个重心；切换上方风格/深浅色，阶梯由主题 token 派生跟随。</p>
+          <p>surface 五阶 + inverse 锚点，一页一个重心；切换上方主题包自动派生跟随。</p>
         </div>
         <div class="overview-weight-badges" aria-label="状态色">
           <UiBadge tone="success">已对齐</UiBadge>
@@ -336,10 +544,30 @@ const directoryTiers = computed(() =>
       </div>
 
       <div class="overview-weight-grid">
-        <UiStatCard label="本月调用" value="128,430" delta="+12.4%" delta-tone="success" hint="默认档：panel + 数字权重" />
-        <UiStatCard label="活跃工作区" value="42" emphasis="primary" delta="+3" delta-tone="success" hint="primary：raised + 数字强档" />
-        <UiStatCard label="待处理告警" value="3" emphasis="inverse" delta="-2" delta-tone="warning" hint="inverse 锚点：全页唯一重心" />
-        <UiPanel title="锚点卡" description="emphasis=&quot;inverse&quot;" emphasis="inverse">
+        <UiStatCard
+          label="本月调用"
+          value="128,430"
+          delta="+12.4%"
+          delta-tone="success"
+          hint="默认档：panel + 数字权重"
+        />
+        <UiStatCard
+          label="活跃工作区"
+          value="42"
+          emphasis="primary"
+          delta="+3"
+          delta-tone="success"
+          hint="primary：raised + 数字强档"
+        />
+        <UiStatCard
+          label="待处理告警"
+          value="3"
+          emphasis="inverse"
+          delta="-2"
+          delta-tone="warning"
+          hint="inverse 锚点：全页唯一重心"
+        />
+        <UiPanel title="锚点卡" description='emphasis="inverse"' emphasis="inverse">
           <p class="ui-text-muted">深色锚点承载全页最重要的结论，其余内容退回 panel / canvas。</p>
           <p class="ui-number" data-emphasis="strong">98.6%</p>
         </UiPanel>
@@ -361,212 +589,18 @@ const directoryTiers = computed(() =>
       </div>
     </section>
 
-    <section class="overview-core30-section" aria-label="Core 30 日常主力组件精选速览">
-      <div class="overview-section-head">
-        <h2>Core 30 主力件</h2>
-        <div class="core30-pillars" role="group" aria-label="按职责筛选主力组件">
-          <button
-            v-for="pillar in CORE_COMPONENT_PILLARS"
-            :key="pillar.id"
-            type="button"
-            class="core30-pillar-btn"
-            :data-active="activePillar === pillar.id ? 'true' : undefined"
-            :aria-pressed="activePillar === pillar.id"
-            @click="activePillar = pillar.id"
-          >
-            {{ pillar.label }}
-          </button>
-        </div>
-      </div>
-
-      <div class="core30-grid">
-        <a
-          v-for="comp in displayedCoreComponents"
-          :key="comp.name"
-          :href="`#${comp.view}?demo=${encodeURIComponent(comp.name)}`"
-          class="core30-card"
-          @click.exact.prevent="emit('navigate', { view: comp.view, component: comp.name })"
-        >
-          <div class="core30-card-top">
-            <code>{{ comp.name }}</code>
-            <span class="core30-tag">{{ pillarLabels[comp.pillar] }}</span>
-          </div>
-          <p>{{ comp.summary }}</p>
-        </a>
-      </div>
-      <div v-if="activePillar === 'all'" class="catalog-more-row">
-        <UiButton
-          size="sm"
-          variant="ghost"
-          @click="coreExpanded = !coreExpanded"
-        >
-          {{ coreExpanded ? "收起（仅看前 10 项）" : "展开全部 30 项主力组件" }}
-        </UiButton>
-      </div>
-    </section>
-
-    <section class="overview-live-section" aria-label="核心交互实时联动">
-      <div class="overview-section-head">
-        <h2>实时工作台</h2>
-      </div>
-
+    <!-- 4. Full Component Search & AI Spec Inspector -->
+    <section class="overview-live-section" aria-label="全量组件检索与接口速查">
       <div class="overview-grid">
-        <UiPanel title="空间配置">
-          <div class="form-stack">
-            <div class="profile-row">
-              <UiAvatar name="OHLAO" fallback="OHLAO" size="sm" color="blue" />
-              <div>
-                <strong>OHLao Design Studio</strong>
-              </div>
-              <UiBadge tone="success">已对齐</UiBadge>
-            </div>
-            <UiInput v-model="demoName" label="工作空间名称" :error="demoFieldError" />
-            <div class="two-fields">
-              <UiCombobox
-                v-model="selection"
-                label="空间类型"
-                :options="demoOptions"
-              />
-              <UiSelect
-                v-model="demoScope"
-                label="访问范围"
-                :options="[
-                  { value: 'private', label: '仅成员' },
-                  { value: 'public', label: '公开可见' },
-                ]"
-              />
-            </div>
-            <UiSlider
-              v-model="matrixThreshold"
-              label="采样精度阈值"
-              :min="0"
-              :max="100"
-              unit="%"
-            />
-            <div class="overview-toggle-row">
-              <UiSwitch v-model="demoEnabled" label="启用活动提醒" />
-              <UiCheckbox v-model="autoSync" label="同步主题令牌" />
-            </div>
-            <UiSeparator />
-            <div class="ui-actions">
-              <UiButton variant="primary" @click="saveDemoSettings">
-                保存设置 <ArrowRight />
-              </UiButton>
-              <UiButton variant="secondary" @click="emit('navigate', 'forms')">表单</UiButton>
-              <UiButton variant="ghost" @click="emit('navigate', 'compose')">组合器</UiButton>
-            </div>
-            <p v-if="demoSavedMessage" class="demo-result" role="status">
-              {{ demoSavedMessage }}
-            </p>
-          </div>
-        </UiPanel>
-
-        <UiPanel title="指标与状态">
-          <div class="metric-row" style="margin-top: 0">
-            <span class="metric-number">{{ vueCount }}<span>Vue</span></span>
-            <div class="overview-badges">
-              <UiBadge>React {{ reactCount }}</UiBadge>
-              <UiBadge>AA 对比</UiBadge>
-            </div>
-          </div>
-          <UiTabs
-            v-model="segment"
-            label="用量时段"
-            variant="segment"
-            :items="[
-              { value: 'week', label: '本周' },
-              { value: 'month', label: '本月' },
-              { value: 'year', label: '本年' },
-            ]"
-          >
-            <template #default="{ value }">
-              <div class="overview-mini-flat">
-                <div class="overview-mini-card-head">
-                  <span class="muted small">
-                    {{ value === "week" ? "本周" : value === "month" ? "本月" : "本年" }}采纳率
-                  </span>
-                  <div class="ui-actions">
-                    <UiButton
-                      size="sm"
-                      variant="ghost"
-                      @click="
-                        toast.notify({
-                          title: '令牌已同步',
-                          tone: 'success',
-                        })
-                      "
-                    >
-                      触发通知
-                    </UiButton>
-                    <UiButton size="sm" variant="ghost" @click="emit('navigate', 'overlays')">
-                      弹层 <ArrowUpRight />
-                    </UiButton>
-                  </div>
-                </div>
-                <UiProgress label="令牌覆盖率" :value="value === 'week' ? 48 : value === 'month' ? demoProgress : 88" />
-              </div>
-            </template>
-          </UiTabs>
-          <UiSeparator />
-          <UiTable caption="主题控件状态矩阵" class="overview-mini-table">
-            <template #head>
-              <tr>
-                <th scope="col">控件簇</th>
-                <th scope="col">特征</th>
-                <th scope="col">状态</th>
-                <th scope="col">覆盖</th>
-              </tr>
-            </template>
-            <tr v-for="row in matrixRows" :key="row.module">
-              <td><strong>{{ row.module }}</strong></td>
-              <td class="muted">{{ row.spec }}</td>
-              <td><UiBadge>{{ row.state }}</UiBadge></td>
-              <td class="overview-num-cell">{{ row.ratio }}</td>
-            </tr>
-          </UiTable>
-        </UiPanel>
-
-        <UiPanel
-          style="grid-column: 1 / -1"
-          title="多语言折行与长按防误触"
-        >
-          <div class="ui-actions" style="justify-content: space-between; flex-wrap: wrap">
-            <div class="ui-actions">
-              <UiButton
-                variant="secondary"
-                size="sm"
-                @click="deLang = !deLang"
-              >
-                {{ deLang ? "切换中文标签" : "切换德语长译文" }}
-              </UiButton>
-              <UiButton
-                variant="primary"
-                @click="holdResult = deLang ? 'Herunterladen und lokale Einstellungen synchronisieren' : '已同步当前设计变量'"
-              >
-                {{ deLang ? "Herunterladen und lokale Einstellungen synchronisieren" : "邀请成员协同" }}
-              </UiButton>
-              <UiButton
-                variant="danger"
-                :hold-duration="1200"
-                @hold-confirm="holdResult = '已完成长按确认重置。'"
-              >
-                按住 1.2 秒清空草稿
-              </UiButton>
-            </div>
-            <p v-if="holdResult" class="demo-result" role="status">
-              {{ holdResult }}
-            </p>
-          </div>
-        </UiPanel>
-
         <CatalogSearchPanel @navigate="emit('navigate', $event)" />
       </div>
     </section>
 
+    <!-- 5. Collapsible Full Channel Directory -->
     <details class="overview-disclosure">
       <summary class="overview-disclosure-summary">
-        <span>频道全索引 (9)</span>
-        <small>按需展开全部工作台与实验室入口</small>
+        <span>按场景频道浏览 (9)</span>
+        <small>查看整页组合演示与实验室合集</small>
       </summary>
       <div class="overview-tier-columns" style="margin-top: 12px">
         <div

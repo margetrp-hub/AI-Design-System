@@ -93,7 +93,7 @@ const props = defineProps<{
 }>();
 
 const emit = defineEmits<{
-  navigate: [target: string | { view: string; component?: string }];
+  navigate: [target: string | { view: string; component?: string; page?: boolean }];
   toggleMode: [];
   toggleDensity: [];
   selectDesign: [design: DesignStyle];
@@ -322,14 +322,13 @@ const componentItems = computed<CommandItem[]>(() => {
     const hay = `${item.name} ${item.purpose} ${item.domain} ${item.keywords.join(" ")}`.toLocaleLowerCase();
     if (!terms.every((t) => hay.includes(t))) continue;
     seen.add(item.name);
-    const { view } = resolveComponentRoute(item.name, item.domain, item.layer);
     matches.push({
       key: `comp:${item.name}`,
       group: "components",
       title: item.name,
       subtitle: item.purpose,
       badge: `${item.framework.toUpperCase()} · ${item.layer}`,
-      run: () => emit("navigate", { view, component: item.name }),
+      run: () => emit("navigate", { view: "component", component: item.name, page: true }),
     });
     if (matches.length >= 12) break;
   }

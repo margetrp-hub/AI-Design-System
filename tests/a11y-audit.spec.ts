@@ -124,6 +124,7 @@ test("automated a11y audit passes across overview, cases, and motion routes on d
 
   for (const hash of [
     "/#overview",
+    "/#component/UiSankeyChart",
     "/#forms",
     "/#navigation",
     "/#data",

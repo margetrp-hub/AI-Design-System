@@ -124,6 +124,9 @@ const InstallGuide = defineAsyncComponent(() => import("./InstallGuide.vue"));
 const AppearanceExamples = defineAsyncComponent(
   () => import("./examples/AppearanceExamples.vue"),
 );
+const ComponentDetailPage = defineAsyncComponent(
+  () => import("./examples/ComponentDetailPage.vue"),
+);
 import { components, palettes, groups, navigationTiers, skins } from "./library";
 import release from "../../../package.json";
 import { catalogCounts } from "./catalog-meta";
@@ -134,10 +137,21 @@ const nonDefaultPalettes = computed(() =>
   palettes.filter((p) => p.value !== "default"),
 );
 
-const initialView = () => {
-  const path = location.hash.slice(1).split(/[/?]/)[0];
-  return groups.some((g) => g.id === path) ? path : "overview";
+const initialRoute = (): { view: string; componentPage: string } => {
+  const raw = location.hash.slice(1);
+  if (raw.startsWith("component/")) {
+    const rawName = raw.slice("component/".length).split(/[/?#]/)[0];
+    if (rawName) {
+      return { view: "component", componentPage: decodeURIComponent(rawName) };
+    }
+  }
+  const path = raw.split(/[/?]/)[0];
+  return {
+    view: groups.some((g) => g.id === path) ? path : "overview",
+    componentPage: "",
+  };
 };
+const initialView = () => initialRoute().view;
 const initialDemoTarget = () => {
   const qs = location.hash.split("?")[1] || "";
   return new URLSearchParams(qs).get("demo") || "";
@@ -164,7 +178,9 @@ function focusMain() {
   document.getElementById("main-content")?.focus();
 }
 
-const view = ref(initialView()),
+const initRoute = initialRoute();
+const view = ref(initRoute.view),
+  selectedComponentPage = ref<string>(initRoute.componentPage),
   skin = ref<Skin>("console"),
   palette = ref<Palette>("default"),
   mode = ref<Mode>("light"),
@@ -579,12 +595,20 @@ async function switchViewFast(next: string, animated = false) {
 }
 
 const readHash = () => {
-  const nextView = initialView();
+  const nextRoute = initialRoute();
+  if (nextRoute.view === "component" && nextRoute.componentPage) {
+    selectedComponentPage.value = nextRoute.componentPage;
+    focusedDemoTarget.value = null;
+    void switchViewFast("component", false);
+    window.scrollTo({ top: 0 });
+    return;
+  }
+  selectedComponentPage.value = "";
   const demo = initialDemoTarget();
   if (demo) {
-    handleNavigate({ view: nextView, component: demo });
+    handleNavigate({ view: nextRoute.view, component: demo });
   } else {
-    void switchViewFast(nextView, false);
+    void switchViewFast(nextRoute.view, false);
   }
 };
 
@@ -631,12 +655,37 @@ function focusComponentCard(name: string) {
   void nextTick(tryScroll);
 }
 
-function handleNavigate(target: string | { view: string; component?: string }) {
+function openComponentPage(name: string) {
+  navigationOpen.value = false;
+  focusedDemoTarget.value = null;
+  pendingScrollFocus = null;
+  selectedComponentPage.value = name;
+  const nextHash = `#component/${encodeURIComponent(name)}`;
+  if (location.hash !== nextHash) {
+    location.hash = nextHash;
+  }
+  void switchViewFast("component", true);
+  window.scrollTo({ top: 0 });
+}
+
+function handleNavigate(
+  target: string | { view: string; component?: string; page?: boolean },
+) {
   if (typeof target === "string") {
+    if (target.startsWith("component/")) {
+      openComponentPage(decodeURIComponent(target.slice("component/".length)));
+      return;
+    }
+    selectedComponentPage.value = "";
     focusedDemoTarget.value = null;
     void switchViewFast(target, true);
     return;
   }
+  if ((target.view === "component" || target.page) && target.component) {
+    openComponentPage(target.component);
+    return;
+  }
+  selectedComponentPage.value = "";
   pendingScrollFocus = target.component ?? null;
   focusedDemoTarget.value = target.component
     ? { component: target.component, seq: ++focusSeq }
@@ -659,6 +708,7 @@ function handleNavigate(target: string | { view: string; component?: string }) {
 function navigateView(next?: string) {
   navigationOpen.value = false;
   if (!next) return;
+  selectedComponentPage.value = "";
   focusedDemoTarget.value = null;
   void switchViewFast(next, true);
 }
@@ -799,7 +849,11 @@ const groupColors: Record<string, string> = {
   optical: "blue",
 };
 
-const currentGroup = computed(() => groups.find((g) => g.id === view.value)!);
+const currentGroup = computed(
+  () =>
+    groups.find((g) => g.id === view.value) ??
+    groups.find((g) => g.id === "overview")!,
+);
 const currentHub = computed(() => {
   for (const tier of navigationTiers) {
     const hub = tier.hubs.find((h) => h.ids.includes(view.value));
@@ -856,6 +910,13 @@ watch(
 );
 
 const breadcrumbItems = computed(() => {
+  if (view.value === "component" && selectedComponentPage.value) {
+    return [
+      { label: "OHLao Craft UI", href: "#overview" },
+      { label: "组件展厅", href: "#overview" },
+      { label: selectedComponentPage.value },
+    ];
+  }
   if (currentHub.value && currentHub.value.views.length > 1) {
     return [
       { label: "OHLao Craft UI", href: "#overview" },
@@ -870,11 +931,16 @@ const breadcrumbItems = computed(() => {
 });
 
 provide("activeCatalogView", view);
+provide("openComponentPage", openComponentPage);
 
 watch(
-  currentGroup,
-  (group) => {
-    if (group && view.value !== "cases") {
+  [currentGroup, view, selectedComponentPage],
+  ([group, curView, compName]) => {
+    if (curView === "component" && compName) {
+      document.title = `${compName} · OHLao Craft UI`;
+      return;
+    }
+    if (group && curView !== "cases") {
       document.title = `${group.label} · OHLao Craft UI`;
     }
   },
@@ -1049,11 +1115,18 @@ watch(view, (next, prev) => {
   if (prev && prev !== next) {
     scrollRestore.save(prev);
   }
-  if (initialView() !== next) location.hash = next;
+  if (next === "component" && selectedComponentPage.value) {
+    const targetHash = `#component/${encodeURIComponent(selectedComponentPage.value)}`;
+    if (location.hash !== targetHash) location.hash = targetHash;
+  } else if (initialView() !== next) {
+    location.hash = next;
+  }
   navigationOpen.value = false;
   apiDrawerOpen.value = false;
   themesTab.value = "semantic";
-  if (!pendingScrollFocus) {
+  if (next === "component") {
+    window.scrollTo({ top: 0 });
+  } else if (!pendingScrollFocus) {
     const restored = scrollRestore.restore(next);
     if (!restored) {
       window.scrollTo({ top: 0 });
@@ -1108,9 +1181,11 @@ watch(view, (next, prev) => {
         </button>
         <CatalogNavigation
           :active="view"
+          :active-component="selectedComponentPage"
           :icons="icons"
           :colors="groupColors"
           @navigate="navigateView"
+          @select-component="openComponentPage"
         />
         <div class="sidebar-bottom">
           <span><kbd class="topbar-kbd">/</kbd> 搜索 · <kbd class="topbar-kbd">{{ isMac ? "⌘K" : "^K" }}</kbd> 指令</span>
@@ -1125,9 +1200,11 @@ watch(view, (next, prev) => {
         <CatalogNavigation
           class="catalog-mobile-nav ui-safe-bottom"
           :active="view"
+          :active-component="selectedComponentPage"
           :icons="icons"
           :colors="groupColors"
           @navigate="navigateView"
+          @select-component="openComponentPage"
         />
       </UiDrawer>
       <div class="studio-body">
@@ -1230,7 +1307,7 @@ watch(view, (next, prev) => {
           />
         </header>
         <main id="main-content" tabindex="-1">
-          <div v-if="view !== 'cases'" class="page-heading">
+          <div v-if="view !== 'cases' && view !== 'component'" class="page-heading">
             <div class="page-heading-title">
               <h1>{{ currentGroup.title }}</h1>
               <span class="page-heading-tag">{{ currentGroup.short }}</span>
@@ -1311,7 +1388,12 @@ watch(view, (next, prev) => {
                 <h2>{{ focusedDemoTarget.component }}</h2>
                 <span>单组件页 · 主题在外观面板切换 · 接口见右上导出</span>
               </div>
-              <CaseExamples v-if="view === 'cases'" />
+              <ComponentDetailPage
+                v-if="view === 'component'"
+                :component-name="selectedComponentPage"
+                @navigate="handleNavigate"
+              />
+              <CaseExamples v-else-if="view === 'cases'" />
               <DesignComposer
                 v-else-if="view === 'compose'"
                 @apply="applyAppearance"

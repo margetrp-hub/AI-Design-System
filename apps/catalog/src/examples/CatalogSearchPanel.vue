@@ -91,7 +91,7 @@ const domainLabels: Record<string, string> = {
 };
 
 const emit = defineEmits<{
-  navigate: [target: string | { view: string; component?: string }];
+  navigate: [target: string | { view: string; component?: string; page?: boolean }];
 }>();
 
 const applyThemePack = inject<((packId: ThemePackName) => void) | undefined>(
@@ -245,8 +245,7 @@ watch(filtered, (list) => {
 });
 
 function openComponentDemo(item: CatalogIndexItem) {
-  const { view } = resolveComponentRoute(item.name, item.domain, item.layer);
-  emit("navigate", { view, component: item.name });
+  emit("navigate", { view: "component", component: item.name, page: true });
 }
 
 const effectiveSnippetFramework = computed<"vue" | "react">(() => {
@@ -641,9 +640,18 @@ function onSearchInputKeyDown(event: KeyboardEvent) {
                 <span class="eyebrow">{{ selectedItem.id }}</span>
                 <h3>{{ selectedItem.name }}</h3>
               </div>
-              <UiBadge color="blue">
-                {{ domainLabels[selectedItem.domain] || selectedItem.domain }}
-              </UiBadge>
+              <div class="ui-actions" style="gap: 6px">
+                <UiBadge color="blue">
+                  {{ domainLabels[selectedItem.domain] || selectedItem.domain }}
+                </UiBadge>
+                <UiButton
+                  size="sm"
+                  variant="primary"
+                  @click="openComponentDemo(selectedItem)"
+                >
+                  独立页 ↗
+                </UiButton>
+              </div>
             </div>
             <p class="muted small">{{ selectedItem.purpose }}</p>
             <CatalogComponentPreview
