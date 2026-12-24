@@ -209,7 +209,7 @@ button.ui-chart-legend-item { cursor: pointer; }
   flex: none;
   width: 10px;
   height: 10px;
-  border-radius: 3px;
+  border-radius: var(--ui-radius-xs);
   background-color: var(--ui-chart-color, var(--ui-accent));
   box-shadow: inset 0 1px 0 color-mix(in srgb, var(--ui-lg-specular) 45%, transparent);
 }

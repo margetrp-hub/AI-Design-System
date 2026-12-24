@@ -12,14 +12,15 @@
   align-items: center;
   gap: var(--ui-space-1);
   padding: 3px;
-  border: 1px solid var(--ui-border);
-  border-radius: var(--ui-radius);
+  border: 0;
+  border-radius: var(--ui-radius-control);
   background: var(--ui-soft);
+  box-shadow: var(--ui-shadow-track);
 }
 .ui-seg-btn {
   border: 0;
   padding: 5px var(--ui-space-25);
-  border-radius: calc(var(--ui-radius) - var(--ui-radius-bar));
+  border-radius: var(--ui-radius-inner);
   background: transparent;
   color: var(--ui-muted);
   cursor: pointer;
@@ -29,7 +30,7 @@
   background: var(--ui-surface);
   color: var(--ui-text);
   font-weight: 600;
-  box-shadow: var(--ui-shadow);
+  box-shadow: var(--ui-shadow-control);
 }
 
 .ui-search-cmdbar {
@@ -150,7 +151,7 @@
   height: 20px;
   padding: 0 5.5px;
   border: 1px solid color-mix(in srgb, var(--ui-border) 88%, var(--ui-text));
-  border-radius: 5px;
+  border-radius: var(--ui-radius-sm);
   background: color-mix(in srgb, var(--ui-soft) 72%, var(--ui-surface));
   box-shadow:
     var(--ui-rim-top),

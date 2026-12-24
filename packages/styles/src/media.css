@@ -22,7 +22,7 @@
 .ui-media-thumb {
   width: 100%;
   aspect-ratio: 16 / 10;
-  border-radius: calc(var(--ui-radius) - var(--ui-radius-bar));
+  border-radius: var(--ui-radius-inner);
   background: var(--ui-soft);
   object-fit: cover;
   display: grid;

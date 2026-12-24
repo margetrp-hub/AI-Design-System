@@ -213,7 +213,7 @@
 }
 .ui-chat-bubble {
   padding: 9px var(--ui-space-35);
-  border-radius: 14px;
+  border-radius: var(--ui-panel-radius);
   border: 1px solid color-mix(in srgb, var(--ui-border) 55%, transparent);
   background: var(--ui-soft);
   color: var(--ui-text);
@@ -1012,7 +1012,7 @@ a.ui-citation-link:hover {
   background: transparent;
 }
 .ui-choice-poll[data-multiple="true"] .ui-choice-poll-indicator {
-  border-radius: 5px;
+  border-radius: var(--ui-radius-sm);
 }
 .ui-choice-poll-option[data-selected="true"] .ui-choice-poll-indicator {
   border-color: var(--ui-accent);
