@@ -1,0 +1,116 @@
+/* Visual weight system (docs/visual-weight.md).
+   Tokens live in packages/tokens/tokens.json (base = light derivations,
+   dark = direction flips) and are all color-mix derivations of each
+   theme's own canvas/surface/text/accent/status tokens, so every
+   design x palette x mode follows without per-theme values.
+   This layer only spends those tokens: surface ladder, emphasis text,
+   number weight, status ink/fill, and the inverse anchor. */
+
+/* --- Surface ladder utilities: any block can take a rung --- */
+:where(.ui-theme) [data-ui-weight="sunken"] {
+  background: var(--ui-surface-sunken);
+  color: var(--ui-text-default);
+}
+:where(.ui-theme) [data-ui-weight="panel"] {
+  background: var(--ui-surface-panel);
+  color: var(--ui-text-default);
+}
+:where(.ui-theme) [data-ui-weight="raised"] {
+  background: var(--ui-surface-raised);
+  color: var(--ui-text-default);
+  box-shadow: var(--ui-shadow-raised);
+}
+:where(.ui-theme) [data-ui-weight="inverse"] {
+  background: var(--ui-surface-inverse);
+  color: var(--ui-text-on-inverse);
+  box-shadow: var(--ui-shadow-inverse);
+}
+:where(.ui-theme) [data-ui-weight="inverse-raised"] {
+  background: var(--ui-surface-inverse-raised);
+  color: var(--ui-text-on-inverse);
+}
+
+/* --- Emphasis text ladder --- */
+:where(.ui-theme) .ui-text-strong {
+  color: var(--ui-text-strong);
+  font-weight: var(--ui-weight-strong);
+}
+:where(.ui-theme) .ui-text-default { color: var(--ui-text-default); }
+:where(.ui-theme) .ui-text-muted { color: var(--ui-text-muted); }
+:where(.ui-theme) .ui-text-faint { color: var(--ui-text-faint); }
+:where(.ui-theme) .ui-number {
+  font-family: var(--ui-font-heading, var(--ui-font-sans));
+  font-size: var(--ui-number-size);
+  font-weight: var(--ui-number-weight);
+  letter-spacing: var(--ui-number-tracking);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.15;
+  color: var(--ui-text-strong);
+}
+:where(.ui-theme) .ui-number[data-emphasis="strong"] {
+  font-size: var(--ui-number-size-strong);
+  font-weight: var(--ui-number-weight-strong);
+}
+
+/* --- Panel/Card emphasis: default panel, raised, inverse anchor ---
+   --ui-panel-fill is set as well so per-design language rules that paint
+   background: var(--ui-panel-fill) resolve to the anchor; the doubled
+   selector outranks design-scoped panel rules for direct backgrounds. */
+.ui-panel[data-emphasis="raised"],
+.ui-theme[data-ui-design] .ui-panel[data-emphasis="raised"] {
+  --ui-panel-fill: var(--ui-surface-raised);
+  background: var(--ui-surface-raised);
+  border-color: var(--ui-border-panel);
+  box-shadow: var(--ui-shadow-raised);
+}
+.ui-panel[data-emphasis="inverse"],
+.ui-theme[data-ui-design] .ui-panel[data-emphasis="inverse"] {
+  --ui-panel-fill: var(--ui-surface-inverse);
+  --ui-frame: var(--ui-border-inverse);
+  background: var(--ui-surface-inverse);
+  border-color: var(--ui-border-inverse);
+  color: var(--ui-text-on-inverse);
+  box-shadow: var(--ui-shadow-inverse);
+}
+.ui-panel[data-emphasis="inverse"] .ui-panel-header {
+  border-bottom-color: var(--ui-border-inverse);
+}
+.ui-panel[data-emphasis="inverse"] .ui-panel-header h3 {
+  color: var(--ui-text-on-inverse);
+  font-weight: var(--ui-weight-strong);
+}
+.ui-panel[data-emphasis="inverse"] .ui-panel-header p {
+  color: var(--ui-text-on-inverse-muted);
+}
+.ui-panel[data-emphasis="inverse"] :where(.ui-text-muted, .ui-text-faint) {
+  color: var(--ui-text-on-inverse-muted);
+}
+.ui-panel[data-emphasis="inverse"] .ui-number { color: var(--ui-text-on-inverse); }
+
+/* --- Stat/KPI emphasis: primary lifts, inverse anchors --- */
+.ui-stat-card[data-emphasis="primary"] .ui-stat-value {
+  font-size: var(--ui-number-size-strong);
+  font-weight: var(--ui-number-weight-strong);
+}
+.ui-stat-card[data-emphasis="inverse"],
+.ui-theme[data-ui-design] .ui-stat-card[data-emphasis="inverse"] {
+  background: var(--ui-surface-inverse);
+  border-color: var(--ui-border-inverse);
+  color: var(--ui-text-on-inverse);
+  box-shadow: var(--ui-shadow-inverse);
+}
+.ui-stat-card[data-emphasis="inverse"] .ui-stat-label,
+.ui-stat-card[data-emphasis="inverse"] .ui-stat-period,
+.ui-stat-card[data-emphasis="inverse"] .ui-stat-unit,
+.ui-stat-card[data-emphasis="inverse"] .ui-stat-hint {
+  color: var(--ui-text-on-inverse-muted);
+}
+.ui-stat-card[data-emphasis="inverse"] .ui-stat-value {
+  color: var(--ui-text-on-inverse);
+  font-size: var(--ui-number-size-strong);
+  font-weight: var(--ui-number-weight-strong);
+}
+.ui-stat-card[data-emphasis="inverse"] .ui-stat-delta[data-tone="neutral"] {
+  background: var(--ui-surface-inverse-raised);
+  color: var(--ui-text-on-inverse);
+}

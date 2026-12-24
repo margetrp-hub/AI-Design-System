@@ -25,7 +25,7 @@ export const BUDGETS = {
   spacing: 90,
   radius: 5,
   shadow: 34,
-  fontSize: 62,
+  fontSize: 60,
   duration: 73,
 };
 

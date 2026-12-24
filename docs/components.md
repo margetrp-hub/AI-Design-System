@@ -229,7 +229,7 @@ conversation 的默认桌面高度为680px，可在布局元素覆盖 `--ui-layo
 | UiTable | caption；head / default slots | 原生比较表面、局部横滚 |
 | UiPagination | v-model: number；v-model:pageSize；total；pageSizes；disabled | 页码从 1 开始；总量变化时夹取有效页；每页变化回第一页 |
 | UiDataTable | rows；columns；rowKey；caption；searchable；selectable；stickyHeader；maxHeight；virtual；rowHeight；overscan；loading；error；@retry | 本地搜索、排序、分页、虚拟行滚动与左右固定列（`pinned`）、稳定 ID 跨页选择、错误恢复 |
-| UiPanel | title；description；color?: CategoryColor；actions / default slots | 连续工作面、统一内边距；保留 `color` 分类语义兼容（不自动绘制彩色顶线或标题底色） |
+| UiPanel | title；description；color?: CategoryColor；emphasis?: default/raised/inverse（视觉重量档，见 docs/visual-weight.md）；actions / default slots | 连续工作面、统一内边距；保留 `color` 分类语义兼容（不自动绘制彩色顶线或标题底色） |
 | UiTheme | theme；design；palette；mode；density；scale；material；glassVariant；decoration；font；headingFont；buttonFeel；motion | 双端一键 12 套规范主题预设（及兼容别名）与局部单属性覆盖、浮层自动继承；不污染宿主全局 reset |
 
 ### DataTable 接入

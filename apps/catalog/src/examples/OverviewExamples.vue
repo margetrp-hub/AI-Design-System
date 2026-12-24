@@ -15,6 +15,7 @@ import {
   UiProgress,
   UiTabs,
   UiTable,
+  UiStatCard,
   useToast,
   type DesignStyle,
   type ThemePackName,
@@ -293,6 +294,70 @@ const directoryTiers = computed(() =>
             <p>{{ pack.craftNote }}</p>
           </div>
         </button>
+      </div>
+    </section>
+
+
+    <section class="overview-weight-section" aria-label="视觉重量阶梯示范">
+      <div class="overview-section-head">
+        <div>
+          <h2>视觉重量</h2>
+          <p>surface 五阶 + inverse 锚点，一页一个重心；切换上方风格/深浅色，阶梯由主题 token 派生跟随。</p>
+        </div>
+        <div class="overview-weight-badges" aria-label="状态色">
+          <UiBadge tone="success">已对齐</UiBadge>
+          <UiBadge tone="warning">待确认</UiBadge>
+          <UiBadge tone="danger">已阻断</UiBadge>
+          <UiBadge tone="info">同步中</UiBadge>
+        </div>
+      </div>
+
+      <div class="overview-weight-ladder" role="list" aria-label="surface 阶梯色板">
+        <div class="overview-weight-rung" role="listitem" data-rung="sunken">
+          <strong>sunken</strong><span>侧栏 / 顶栏锚点档</span>
+          <code>--ui-surface-sunken</code>
+        </div>
+        <div class="overview-weight-rung" role="listitem" data-rung="canvas">
+          <strong>canvas</strong><span>页面底</span>
+          <code>--ui-surface-canvas</code>
+        </div>
+        <div class="overview-weight-rung" role="listitem" data-rung="panel">
+          <strong>panel</strong><span>默认卡片</span>
+          <code>--ui-surface-panel</code>
+        </div>
+        <div class="overview-weight-rung" role="listitem" data-rung="raised">
+          <strong>raised</strong><span>抬升 / 主指标</span>
+          <code>--ui-surface-raised</code>
+        </div>
+        <div class="overview-weight-rung" role="listitem" data-rung="inverse">
+          <strong>inverse</strong><span>深色锚点 · 一页一个</span>
+          <code>--ui-surface-inverse</code>
+        </div>
+      </div>
+
+      <div class="overview-weight-grid">
+        <UiStatCard label="本月调用" value="128,430" delta="+12.4%" delta-tone="success" hint="默认档：panel + 数字权重" />
+        <UiStatCard label="活跃工作区" value="42" emphasis="primary" delta="+3" delta-tone="success" hint="primary：raised + 数字强档" />
+        <UiStatCard label="待处理告警" value="3" emphasis="inverse" delta="-2" delta-tone="warning" hint="inverse 锚点：全页唯一重心" />
+        <UiPanel title="锚点卡" description="emphasis=&quot;inverse&quot;" emphasis="inverse">
+          <p class="ui-text-muted">深色锚点承载全页最重要的结论，其余内容退回 panel / canvas。</p>
+          <p class="ui-number" data-emphasis="strong">98.6%</p>
+        </UiPanel>
+      </div>
+
+      <div class="overview-weight-row">
+        <div class="overview-weight-text" aria-label="emphasis 文字阶梯">
+          <span class="ui-text-strong">strong 标题与结论</span>
+          <span class="ui-text-default">default 正文</span>
+          <span class="ui-text-muted">muted 次级说明</span>
+          <span class="ui-text-faint">faint 占位与装饰</span>
+        </div>
+        <div class="ui-actions" aria-label="按钮重量阶梯">
+          <UiButton variant="primary">主操作</UiButton>
+          <UiButton variant="secondary">次操作</UiButton>
+          <UiButton variant="outline">描边</UiButton>
+          <UiButton variant="ghost">幽灵</UiButton>
+        </div>
       </div>
     </section>
 

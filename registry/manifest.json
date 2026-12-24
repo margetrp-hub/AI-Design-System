@@ -136,7 +136,7 @@
     "apps/catalog/src/cases/templates/ConsumerCases.vue": "e3d27bb43de50f6e2c2e3fec0588d0b7e4459c093d781c5bc041856e8f79911d",
     "apps/catalog/src/cases/templates/ProductCases.vue": "a63f8e60fc3cb75998af9734492278421dfcd74c5d8baacfff622fb4be6640ee",
     "apps/catalog/src/cases/templates/WorkspaceCases.vue": "0e53d4220a75d8d7d16f41ad76c0078314ddc2233a43b21f4e67f33eae4f4875",
-    "apps/catalog/src/catalog-index.json": "c8917a20f125c90aa7449890c3d4e95215726f38109100c13ce8492699a35e82",
+    "apps/catalog/src/catalog-index.json": "51099a901f3fa2b943fe92621b1bc9f68e670f086dd70ea0e71a09fc256a8a3e",
     "apps/catalog/src/catalog-meta.ts": "0b286d1cac8a6458fc6ee3848fbff21b7ef10c6b09b9e05ef8b73dc8001a68b8",
     "apps/catalog/src/catalog-sources.ts": "bf2b2ded8c8bb29647838b2744c6f4b2df253dec2a5ca0703d2be2cda1e6e263",
     "apps/catalog/src/composer.css": "65b9ee584d04b2ad3f45057d7d010fa5f9271b39a9cb07987327695d3ca79db4",
@@ -151,7 +151,7 @@
     "apps/catalog/src/examples/NavigationExamples.vue": "0af959c91e5608d8ce4a6f405109abad0a2a479337f9c77559e131684c48b9fd",
     "apps/catalog/src/examples/OpticalExamples.vue": "a22a253024025bf9691df2366896808947459352dc2694ef7c283c2ccc3f4b91",
     "apps/catalog/src/examples/OverlaysExamples.vue": "95edeca7d7e602473167788a874e8b110617372422d5b68ea8c5b55d04713d8f",
-    "apps/catalog/src/examples/OverviewExamples.vue": "8eeda6df080fb497310e0f42c0abe0f13dd038b678a907b75512867fb53d51ac",
+    "apps/catalog/src/examples/OverviewExamples.vue": "1ef8628c24cadd715fcd4c15d613f5eed3e8a58684ce6a8ac4f45536b3c91b05",
     "apps/catalog/src/examples/WorkbenchExamples.vue": "408505a01b1a47d268b0138cebd783c3241eb4fbc6a5579547f2382abcd18572",
     "apps/catalog/src/examples/component-routes.ts": "0d246460cef99faf4e36d1a77d88f91861471fef8f6bafda70c3012f56a3d078",
     "apps/catalog/src/examples/demo-state.ts": "90d7dd72020c18820b8f3d6eafdbeb65636694d83f6ef754ff938b021acf2957",
@@ -160,7 +160,7 @@
     "apps/catalog/src/examples/previews/EnterpriseDomainPreviews.vue": "8d0af5a8171a3af156343dbc470219d006d962d4b4ac733604e2c2095ed49772",
     "apps/catalog/src/examples/previews/WorkbenchMaasPreviews.vue": "e275a6db8d6227b5d777c257831f65b61bcf6a4c06ff897743489f0de31856d8",
     "apps/catalog/src/fonts.css": "0dd1e41656a735a58f5e21d8af0b77109a08e899834e823465cb447b5c4d59e0",
-    "apps/catalog/src/library.css": "52137c92ded20692c1d8d4bc80fc14ab1212ee586e2cca0fdada2687c5144bd3",
+    "apps/catalog/src/library.css": "4892b504621db3639f78a5767532315b1203719c94263994b22f284fbb2c40b6",
     "apps/catalog/src/library.ts": "a0cd1ce96220ed027da02f5b9e0cf4bbe1f2f3d551f9597e79af5cc21aaecd68",
     "apps/catalog/src/main.ts": "bcc3bdf01697dd27c3edb4bd8165d253a8fa916013531773a7a5257a55cc6f19",
     "apps/catalog/src/settings.css": "d3b278fb663cda5113aa414ec29b7b1514469570e0a6988989e9672272fbf96b",
@@ -216,7 +216,7 @@
     "packages/react/src/billing/billing-extra.tsx": "03f8f8b0565e1bbba1f13c431e53f1d149f8aff0ac014a62ceec855ba5d70a94",
     "packages/react/src/billing/billing.tsx": "ca92e061fc294518e8532378f11f52ea7f8d64060e048424983300c260abed5b",
     "packages/react/src/core.ts": "b20645b7b873045ced7109d276a2ee06ef40bb8230fba88b3bdb0cd97b70f265",
-    "packages/react/src/core/business.tsx": "57dcdffc4ef5647c92e8264c480636f5aac45862223f9242f71a9c5323db44b0",
+    "packages/react/src/core/business.tsx": "86d5c79547538e12e40f120cbcded2614555c649631731af4aad43ddced70ad6",
     "packages/react/src/core/inputs-extra.tsx": "2a15cc7e28208c304a9ca411718e36e8af33e3e3f9bae83f261cbbc930a162a0",
     "packages/react/src/core/kinetic-cards.tsx": "dcd2b05d7ab84985ee03822d37383d7c71d1e408c7dafe7a3e022530549ae67e",
     "packages/react/src/core/kinetic-charts.tsx": "412a12ea50b76580236fb4714a04bb87f5341349d4e033e5df1e538b11f27352",
@@ -251,7 +251,7 @@
     "packages/react/src/platform/platform-screen.tsx": "316d5e194104eba4dc5e0487f47150a52ee5eb856b2ad794836444e09986f99a",
     "packages/react/src/platform/platform.tsx": "cce3e83bb6478c7a2701fd970997f9a843574df30f852c58389ad379b20c97fc",
     "packages/react/src/primitives/feedback.tsx": "473a197ff3616211b0ab501a23018d8d88bc64662c57a11c9240ca15c39e8ec1",
-    "packages/react/src/primitives/primitives.tsx": "c7f8665bdb8254fedd4aa8504b5ba1bcc8d38089bb83e55af2fe8b82919c3b21",
+    "packages/react/src/primitives/primitives.tsx": "aecfc9b594206612361cc9fd8a681acb99eb96f16a76ecf60d0321a46bd63114",
     "packages/react/src/shell/app-shell.tsx": "61320f39c8ec01335e60e86687a027df71e74cbdbe89dd334a1f49ee45f265f8",
     "packages/react/src/shell/appearance-picker.tsx": "73ba072a8f03be025918e70215a58e8f7f6cb09dc946c1dc1557b61c53baf532",
     "packages/react/src/shell/desktop-shell.tsx": "a240fb7b15848b5835133a96d3d32318e25c65f413a97cafd1f034bc07d9cac4",
@@ -274,35 +274,35 @@
     "packages/styles/THIRD_PARTY_NOTICES.md": "e5ec21b99890e744a732a973fa0f89c524d681dda0cff4dbdcdf860a1133aed2",
     "packages/styles/ai.css": "3342fc4daf6f3aad48c56ab5aac19f6cfb77c59c5c3c4dd48d3d95059a69e1ba",
     "packages/styles/components.css": "a9229c0f138535580a449060f03ede451684ca972342d5f867e5fbedec3d19a9",
-    "packages/styles/core.css": "d5831a03aabed8afbd6d99d0586489765878f7ee020675e7412361dd02d2a79d",
+    "packages/styles/core.css": "f35e6ed8d3a18f32584ca770e33f7fd41af6df4ed701228da70c7352d9b4e9fa",
     "packages/styles/desktop-shell.css": "24421469699f213c493d15b4b9262a68228bc85fb7ad4592a6378271704f7e75",
     "packages/styles/effects.css": "c323cc79036908cbf883dbb1b94e13ef3228432d889ee57a11878cd049c8cad4",
     "packages/styles/fonts.css": "effb6b05b279b9127c7074645867586eb7a3bf4206e0533704e1f49b3fac1682",
     "packages/styles/kinetic.css": "285537003cdb1ef253bd7fc0f5b9d51d7c1978a168ef7713f4c216a7639cd862",
-    "packages/styles/languages.css": "cf5e36c26ab12c3c3fc1d4983ad84a70b3cc02cc9cfa4620b294a75c4d2998aa",
-    "packages/styles/languages/astryx.css": "24f958b2adc4e577255674091e88d569608317db6139346c80df7b7eb5b64c21",
-    "packages/styles/languages/atelier.css": "e21524529cd702e92f41aab16af0d33aff745571a1413ce71ccfd70b15414e54",
-    "packages/styles/languages/base.css": "f5cf04f4c1ba6e8037863991c3eaffb1148dcdd03391d7f389de81059478fce5",
-    "packages/styles/languages/bento.css": "3e0102af338a47cf551cd1bfecb12b12cf88a95219df8a0f58c58981391f537c",
-    "packages/styles/languages/brutal.css": "80ef61c19c6e30722c9eaf9cc9c334d364710c25c493e3e06b139a09e8f794aa",
-    "packages/styles/languages/carbon.css": "2dcbf5fdb10a3274fb267120fd6483ff2baaac27b5fd2bd1d94faf955775c6da",
-    "packages/styles/languages/geist.css": "a74526dce139381fd38eb7f973b98fa6e89cfaff0c8b3edfd0cccfe7676dbbc2",
-    "packages/styles/languages/glass.css": "9f1ddc24c8727d3b2397af6b153f8fade8118f0d71788131b0de0a349a0ee45b",
-    "packages/styles/languages/ios.css": "f9f37d0f91562bc18b8ec1813811d25f5f5c84e4ff5f14b04937876eb8fd96b9",
-    "packages/styles/languages/material.css": "4f1ee93a596a37e8050881c14532c1e12cbf125b9495aba72bb1f1b19b349b4a",
-    "packages/styles/languages/nexus.css": "538e4a164ac01f5d7f23f72e90c1ccaf2b9f7c05e86090b214459e44dc660120",
-    "packages/styles/languages/obsidian.css": "98b263a5715308f892827883266efd069518882948332dcb6f94b56f1c2c27f6",
+    "packages/styles/languages.css": "92af65b7824741fd1b27cf6aa187bf95ef8b51c845a7a469fb65845c3a2ed53f",
+    "packages/styles/languages/astryx.css": "72d43541d8abc427549da43aa92e0d48f20b9fe633eb537c30fe73449ee9961f",
+    "packages/styles/languages/atelier.css": "73ccde5597bbdd34676f06549de3387a77f40ee3e6de7dfeb8fc11fe6192bf03",
+    "packages/styles/languages/base.css": "9d3bef00ffb4dcd108eacd56ef7d7b3ccc59bd923c6a639a44d3dd9ba682524d",
+    "packages/styles/languages/bento.css": "7638054a4562888b669e467c0bb33e9a58b6cc4aec91c24b69e937aa0064fd34",
+    "packages/styles/languages/brutal.css": "66c78115e6ad71f49fef81d256910d0f8e1af2d1efcd2584ff8e87047a192450",
+    "packages/styles/languages/carbon.css": "a0fa2606057485d61327f94fa4d5ecf56de7096cef7a719f15531e6eaff89fb7",
+    "packages/styles/languages/geist.css": "92e3eae14828605b70ff6d9a36d6e485541ccf757967d9aaa0a630047eea064f",
+    "packages/styles/languages/glass.css": "02342fba392465835b5ce4ab0b5035e26467c2c7786af5e829c1a2220b209f5f",
+    "packages/styles/languages/ios.css": "570ec58b89435a1d48f844f4a4ca57a1fb349402f29d650de82fecf4d3119a18",
+    "packages/styles/languages/material.css": "2b8c49c7630daebeaba87ea0b378516fb4c880b5f0df74e93496be83ea4bcae9",
+    "packages/styles/languages/nexus.css": "dd352e3ba85174a41d537c5b90b40f9aac048f7a88eebc1c34d902f8e7dcac80",
+    "packages/styles/languages/obsidian.css": "34cec26f80adab66d77551ce03f80f48032dd006e26a0e9f1d50f6a39edf4c3f",
     "packages/styles/layered.css": "892dedc2765a992183fab6369742a401672565ef089778e2b2c1100c60ae07d7",
     "packages/styles/package.json": "3251dc930427dcda6f9109be6da446a94e66cf4e34f308e8bee7a371562453c8",
     "packages/styles/src/advanced-inputs.css": "6612a8157d59c661fe7f2b44820deb436ec6a57e275730d14106407c03d373c4",
     "packages/styles/src/agent.css": "f1c6f0ef68b76de8a3d58c6967eadc4a9d9c58d283da32a58dd6ad069272a6b0",
     "packages/styles/src/ai-base.css": "a528c2d06c168ca6cd079abc131210b5d8766f05d6c894fbf8d43bae8c123dcf",
-    "packages/styles/src/app-shell.css": "d6899daab7ab0fac6a5bd3c493ffd2582e7a1f2e96bed6c6a571667f5a73e8f9",
+    "packages/styles/src/app-shell.css": "71322073cad480e5572bceee56ebde4443981b37c69f478ac6917084ceba06cd",
     "packages/styles/src/appearance-picker.css": "fe1ae6a6ec74528bc449a0bf473f5853c91aff85aa6f506b307055ffe8a84384",
     "packages/styles/src/billing.css": "da465457c06db23d0131ed958b938814a76b016f2f37294c7e2935b704e6fc70",
-    "packages/styles/src/business.css": "fa3f6da78177029fcfed80d7a7180240d3e60cfc856932a302bc22768f8a7a50",
+    "packages/styles/src/business.css": "8b64a9416f119d37a420f54fb5687dcb851791573c99adb691369e4bcb3791a5",
     "packages/styles/src/charts.css": "fa4f46698437ace9d7f26019ec29a77c06e147b45ceda6f5d3f0679e78073fa1",
-    "packages/styles/src/core-base.css": "b9d0e86ad678667f84e7d5997077427b6d78f083fc13d6bad7dccf64ee411af8",
+    "packages/styles/src/core-base.css": "018345b1e2b5a9f0370b615c9edcf47621ecded38b6a92e0998214f1185b3933",
     "packages/styles/src/data-platform.css": "670f9480475287f36a65571de41d68da66d9668c71e66f07c4787aff742b4b5f",
     "packages/styles/src/desktop-shell.css": "b919ce9585e7122119054bdf7eb39f8f2a71eabdf7d9183c1cbf2f20c4398c8b",
     "packages/styles/src/governance.css": "566b299b4a9ab3ec84ef31b466038f2dd7b7502ec8a8e5fa657316c39fca089b",
@@ -314,8 +314,9 @@
     "packages/styles/src/native-controls.css": "1a446a1e59250ffd04cb83339c83ea897db694ae612a6f2aa6115b9cf64e54f1",
     "packages/styles/src/ops.css": "00f70d5f1e4c6531afab7f04c3c3e3cc9b79e3f1b7aaf824a9902d01fbd93cdd",
     "packages/styles/src/scrollbars.css": "bfa5dabb30b3707d793e4163718f80295a1ac18c95d4f90ef0a5ead8d86bfe91",
-    "packages/styles/src/shell-marketing.css": "6d0d7fc68ec538f40545d7d074619ccb9c312ff2ed130e88e3bb27f389d4749d",
+    "packages/styles/src/shell-marketing.css": "b2a2a1dcd4a97a63cc0f728bc9ed2b22e65580520419de6d023385e757f00f78",
     "packages/styles/src/theme-foundation.css": "a0d27ae364a9f84ae1fa0c9ba6b937ce15d35ebe573ce84e4e05abaab20bf756",
+    "packages/styles/src/visual-weight.css": "6335927666f6bc6c7ca948361b39f5198b3c0d5a538d527b81ffa8c66033216d",
     "packages/styles/src/workbench.css": "57f0aeb7ec7bd9f17f4a9dac84431447491817824661d34c80cd5f024be68d77",
     "packages/styles/studio.css": "fd6c821218eb06812fc56d0a86da998c15b74d8fe944aac75a6b75b1526194d6",
     "packages/styles/style.css": "0e87a34fc55f9e2c6b685765af2e1843666bef43c12e701046743330f527e326",
@@ -323,7 +324,7 @@
     "packages/tokens/README.md": "f6e4b98a6c89231c27084af5d7bfe1830c502cb8542606705c78839babfd9fa6",
     "packages/tokens/appearance-presets.d.ts": "11392be6b9376dbcc61b5d4b2c6c7b6d862adae24b0f89582c5f7273d6d3b04a",
     "packages/tokens/appearance-presets.js": "4abf54b29ba636a17ff4e6f12329397cade02e635cf13cd37170666e81b8bc6c",
-    "packages/tokens/definitions.js": "d03282b056f2cea083181a5e33453e0d1c0ad47dfd8f4f76be6719acffabe620",
+    "packages/tokens/definitions.js": "b4f141cb5be97e8c396a3c078c701cc4e2fb270d470f70db8fb68656eeee0cd2",
     "packages/tokens/desktop-shell.d.ts": "3c0eec667353f0dc4c1bfb09f43536bea9846869404b87acb1fb6d5dddb5fff2",
     "packages/tokens/desktop-shell.js": "02471be107a34eee4528e0edea69f289afc772d5a8f5da639c1a4f499bf4b178",
     "packages/tokens/dtcg.tokens.json": "7b593ffc9926fc4dea6377fc2312ee0fe8ab7837c2a9c2280b7b0855bf451855",
@@ -336,8 +337,8 @@
     "packages/tokens/runtime.js": "1d10cdaba5c6a83d37e15488f869799c8a5efa8d245f64c1f3f496ace0f7de63",
     "packages/tokens/table-model.d.ts": "a9f2ebeef78e464af9cbfcfe72b05515ef174b291f5cd13538a19cb3ea460896",
     "packages/tokens/table-model.js": "f8ace9d2e4b1c4012b153e696174d20188c4aab28c66fca13eae834079e37744",
-    "packages/tokens/tokens.css": "8a7eebbde85d4e4b7224b5e88cc00961627f6d3ff397f7f66612bd8643168ba6",
-    "packages/tokens/tokens.json": "c56d8a13b84dc845082ce4d635acd012d3c769eba3aef21b4931fb2f4b7685b8",
+    "packages/tokens/tokens.css": "e39b3b6ed02544565a8f969f9756a9dc7b34b02a5e9e25509e9bab7717fe01a8",
+    "packages/tokens/tokens.json": "0a4e8e41693141987a115ba78729ecd97b894ca3e3b21d47b68b03919c1c5535",
     "packages/ui/README.md": "b3045f91f6abc202d69b3cb38deb1a12e0fa4b62787cbe1dc765eb3d4f979651",
     "packages/ui/THIRD_PARTY_NOTICES.md": "f90a28fca32295fd73921ff1fb62c92a0d778f2b5111b070b985bccae4c8cc14",
     "packages/ui/package.json": "93e1d46b532919dc5da9cf3b3cd7138329f4afaf0ecf89a02dc988edb9b1018f",
@@ -434,7 +435,7 @@
     "packages/ui/src/data/UiSkeleton.vue": "c1db2804e19ca5d095bfb0751e66d44ca0b44777163940b756a3bb3a07710ffd",
     "packages/ui/src/data/UiSlopeChart.vue": "5f373c760df6010ae7cf4cb81b911cef219a006372541f5aadeb2e9ef68e64f5",
     "packages/ui/src/data/UiSparkAreaChart.vue": "5877992215dfc2b3f1e5666af19e455afda18429e639a680c600b6ab138f1cce",
-    "packages/ui/src/data/UiStatCard.vue": "70aea398cadd56d29e478db82d436a113bba4ecc18812b72ae3431f21356c735",
+    "packages/ui/src/data/UiStatCard.vue": "43d700c79e996e4ebfa0a4c7171691133a8db10cd6d6ad780c4f99ad5856b4b0",
     "packages/ui/src/data/UiTable.vue": "4dd5c9b8452d962f1e52f4587708221862b687ac85dd3c77e5558ea075518bd7",
     "packages/ui/src/data/UiTreemapChart.vue": "0b9553a86e434c2a67d92f107b4a92616156218f0ed2dfaa164d3b44247a7f92",
     "packages/ui/src/data/UiTrendChart.vue": "ece5f328b47e41d7eedca2f668e14b46f940bd6ab270f287de2d50e1540f68a0",
@@ -621,7 +622,7 @@
     "packages/ui/src/primitives/UiCtaBand.vue": "35a7a653464ebc97f3cc3040f00146b77273419c3eda6d59ab99272c0a2d9e05",
     "packages/ui/src/primitives/UiFoldedNote.vue": "e359aa6417a0564fe1c2a25cf1238983afc907df7a065cf00466daac3e150685",
     "packages/ui/src/primitives/UiMetadataList.vue": "41ae52878583bb15a915f1bcb04fac9bddc6b876f01d9af6c654efb46551e6e3",
-    "packages/ui/src/primitives/UiPanel.vue": "0cd349a88c2ee83b5454173244ca228c6302656d7e306f62a6077a4d96e53c41",
+    "packages/ui/src/primitives/UiPanel.vue": "ac3cfc1829785ee78d9728866e0b079fce8cedbb49a81f4e7d662e0ef1cb2416",
     "packages/ui/src/primitives/UiSeparator.vue": "87225edc75b71436ee25fbd9cb7bd2a9cf96921173ca5bf22a209d513b326385",
     "packages/ui/src/primitives/UiSiteFooter.vue": "57d2d95f0390bbabe4519b40683b09b6cb6be7e59c2dd7d8b2b1c0e936b4390b",
     "packages/ui/src/primitives/UiSurface.vue": "6a140de6d4e79280709559370d8dd0c670d37b9abad4270ea8703dc798f5425d",
@@ -15055,6 +15056,11 @@
           "type": "string | undefined"
         },
         {
+          "name": "emphasis",
+          "required": false,
+          "type": "\"default\" | \"raised\" | \"inverse\" | undefined"
+        },
+        {
           "name": "title",
           "required": false,
           "type": "string | undefined"
@@ -15073,7 +15079,9 @@
           "type": "((props: {}) => any) | undefined"
         }
       ],
-      "defaults": {},
+      "defaults": {
+        "emphasis": "\"default\""
+      },
       "models": [],
       "limits": [],
       "examples": [
@@ -20651,7 +20659,7 @@
         {
           "name": "emphasis",
           "required": false,
-          "type": "\"primary\" | \"default\" | undefined"
+          "type": "\"primary\" | \"default\" | \"inverse\" | undefined"
         },
         {
           "name": "hint",
@@ -20712,7 +20720,9 @@
       "limits": [
         "支持 tabular-nums 等宽主数值与 loading 骨架屏，不做趋势预测计算。"
       ],
-      "examples": []
+      "examples": [
+        "apps/catalog/src/examples/OverviewExamples.vue"
+      ]
     },
     {
       "id": "vue:UiStatusIsland",
@@ -40234,6 +40244,11 @@
           "type": "string | undefined"
         },
         {
+          "name": "emphasis",
+          "required": false,
+          "type": "\"default\" | \"raised\" | \"inverse\" | undefined"
+        },
+        {
           "name": "title",
           "required": false,
           "type": "string | undefined"
@@ -46415,7 +46430,7 @@
         {
           "name": "emphasis",
           "required": false,
-          "type": "\"default\" | \"primary\" | undefined"
+          "type": "\"default\" | \"primary\" | \"inverse\" | undefined"
         },
         {
           "name": "hint",

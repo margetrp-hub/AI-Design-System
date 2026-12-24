@@ -1,9 +1,18 @@
 <script setup lang="ts">
 import type { CategoryColor } from "@ai-design-system/tokens";
-defineProps<{ title?: string; description?: string; color?: CategoryColor }>();
+withDefaults(
+  defineProps<{
+    title?: string;
+    description?: string;
+    color?: CategoryColor;
+    /** Visual weight rung: panel (default), raised, or the inverse anchor. One anchor per view. */
+    emphasis?: "default" | "raised" | "inverse";
+  }>(),
+  { emphasis: "default" },
+);
 </script>
 <template>
-  <section class="ui-panel" :data-ui-color="color">
+  <section class="ui-panel" :data-ui-color="color" :data-emphasis="emphasis">
     <header v-if="title || $slots.actions" class="ui-panel-header">
       <div>
         <h3 v-if="title">{{ title }}</h3>

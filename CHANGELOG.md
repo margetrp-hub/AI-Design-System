@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- **Visual weight system** (`docs/visual-weight.md`): surface ladder (`--ui-surface-sunken/canvas/panel/raised/inverse/inverse-raised`), emphasis text ladder (`--ui-text-strong/default/muted/faint` + weight tokens), number weight (`--ui-number-weight/-strong`, sizes, tracking), and status ink/fill/border triples — all `color-mix` derivations of each theme's own tokens in `tokens.json` base/dark, so all 14 theme packs follow in light and dark with no per-theme literals. `UiPanel` gains `emphasis="raised|inverse"` (inverse = dark anchor card), `UiStatCard` gains `emphasis="inverse"` and tokenized number weight, sidebar/topbar default rail sinks one rung (`--ui-surface-sunken`, glass/soft-rail designs keep their character), `UiBadge`/delta pills use status ink on fill with border, and `UiButton` primary/secondary/outline/ghost form an explicit weight ladder. Overview gains a 视觉重量 showcase section; `tests/visual-weight.test.mjs` gates token derivation and contrast (status ink/fill ≥ 4.5:1 in every skin × palette × mode).
+
 ## [1.33.0] - 2026-12-24
 
 ### Added

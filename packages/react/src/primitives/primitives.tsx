@@ -1012,6 +1012,8 @@ export interface UiPanelProps extends ComponentPropsWithoutRef<"section"> {
   title?: string;
   description?: string;
   color?: CategoryColor;
+  /** Visual weight rung: panel (default), raised, or the inverse anchor. One anchor per view. */
+  emphasis?: "default" | "raised" | "inverse";
   actions?: ReactNode;
 }
 
@@ -1019,6 +1021,7 @@ export function UiPanel({
   title,
   description,
   color,
+  emphasis = "default",
   actions,
   className,
   children,
@@ -1029,6 +1032,7 @@ export function UiPanel({
       {...props}
       className={classes("ui-panel", className)}
       data-ui-color={color}
+      data-emphasis={emphasis}
     >
       {(title || actions) && (
         <header className="ui-panel-header">

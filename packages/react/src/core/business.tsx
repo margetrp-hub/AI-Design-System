@@ -14,7 +14,7 @@ export interface UiStatCardProps {
   deltaTone?: "neutral" | "success" | "warning" | "danger";
   hint?: string;
   loading?: boolean;
-  emphasis?: "default" | "primary";
+  emphasis?: "default" | "primary" | "inverse";
   variant?: "card" | "strip";
   sparkline?: ReadonlyArray<number>;
   color?: CategoryColor;
