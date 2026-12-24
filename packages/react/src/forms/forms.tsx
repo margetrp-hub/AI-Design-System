@@ -354,6 +354,9 @@ export function UiCheckbox({
 
 export interface UiSwitchProps {
   label: string;
+  description?: string;
+  size?: "sm" | "md" | "lg";
+  showGlyphs?: boolean;
   checked?: boolean;
   defaultChecked?: boolean;
   onCheckedChange?: (checked: boolean) => void;
@@ -364,6 +367,9 @@ export interface UiSwitchProps {
 
 export function UiSwitch({
   label,
+  description,
+  size = "md",
+  showGlyphs = true,
   checked,
   defaultChecked = false,
   onCheckedChange,
@@ -374,7 +380,7 @@ export function UiSwitch({
   const [internal, setInternal] = useState(defaultChecked);
   const current = checked !== undefined ? checked : internal;
   return (
-    <label className={classes("ui-switch", className)}>
+    <label className={classes("ui-switch", className)} data-size={size}>
       <input
         type="checkbox"
         role="switch"
@@ -388,9 +394,22 @@ export function UiSwitch({
         }}
       />
       <span className="ui-switch-track" aria-hidden="true">
-        <span />
+        {showGlyphs ? (
+          <>
+            <i className="ui-switch-glyph ui-switch-glyph-on" />
+            <i className="ui-switch-glyph ui-switch-glyph-off" />
+          </>
+        ) : null}
+        <span className="ui-switch-knob" />
       </span>
-      <span>{label}</span>
+      {description ? (
+        <span className="ui-switch-text">
+          <span>{label}</span>
+          <span className="ui-switch-desc">{description}</span>
+        </span>
+      ) : (
+        <span>{label}</span>
+      )}
     </label>
   );
 }
@@ -561,6 +580,23 @@ export function UiNumberInput({
   const [draft, setDraft] = useState(
     current === undefined ? "" : String(current),
   );
+  const [stepDir, setStepDir] = useState<"" | "up" | "down">("");
+  const stepTimerRef = useRef<number | undefined>(undefined);
+
+  useEffect(() => {
+    return () => {
+      if (stepTimerRef.current) window.clearTimeout(stepTimerRef.current);
+    };
+  }, []);
+
+  function triggerStepKick(dir: "up" | "down") {
+    setStepDir("");
+    if (stepTimerRef.current) window.clearTimeout(stepTimerRef.current);
+    requestAnimationFrame(() => {
+      setStepDir(dir);
+      stepTimerRef.current = window.setTimeout(() => setStepDir(""), 240);
+    });
+  }
 
   function commitNumber(next: number | undefined) {
     if (value === undefined) setInternal(next);
@@ -587,6 +623,9 @@ export function UiNumberInput({
     if (disabled || readOnly) return;
     const origin = current ?? min ?? 0;
     const clamped = snapAndClampNumber(origin + delta, min, max, step);
+    if (clamped !== current) {
+      triggerStepKick(delta > 0 ? "up" : "down");
+    }
     commitNumber(clamped);
     if (focused) setDraft(clamped === undefined ? "" : String(clamped));
   }
@@ -603,6 +642,7 @@ export function UiNumberInput({
           className={classes("ui-number-input", className)}
           data-invalid={field.invalid || undefined}
           data-disabled={disabled || undefined}
+          data-step-dir={stepDir || undefined}
         >
           <button
             type="button"
@@ -615,7 +655,9 @@ export function UiNumberInput({
             }
             onClick={() => stepBy(-step)}
           >
-            −
+            <svg viewBox="0 0 14 14" width="13" height="13" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" aria-hidden="true">
+              <path d="M3 7h8" />
+            </svg>
           </button>
           <input
             id={field.id}
@@ -678,7 +720,9 @@ export function UiNumberInput({
             }
             onClick={() => stepBy(step)}
           >
-            +
+            <svg viewBox="0 0 14 14" width="13" height="13" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" aria-hidden="true">
+              <path d="M7 3v8M3 7h8" />
+            </svg>
           </button>
         </div>
       )}

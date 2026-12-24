@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { onBeforeUnmount, ref, watch } from "vue";
 import {
   NumberFieldRoot,
   NumberFieldInput,
@@ -6,6 +7,7 @@ import {
   NumberFieldDecrement,
 } from "reka-ui";
 import UiField from "./UiField.vue";
+
 defineOptions({ inheritAttrs: false });
 const model = defineModel<number | undefined>();
 withDefaults(
@@ -26,6 +28,25 @@ withDefaults(
   }>(),
   { step: 1, locale: "zh-CN" },
 );
+
+const stepDir = ref<"" | "up" | "down">("");
+let stepTimer: ReturnType<typeof setTimeout> | undefined;
+
+watch(model, (next, prev) => {
+  if (typeof next !== "number" || typeof prev !== "number" || next === prev) return;
+  stepDir.value = "";
+  clearTimeout(stepTimer);
+  requestAnimationFrame(() => {
+    stepDir.value = next > prev ? "up" : "down";
+    stepTimer = setTimeout(() => {
+      stepDir.value = "";
+    }, 240);
+  });
+});
+
+onBeforeUnmount(() => {
+  clearTimeout(stepTimer);
+});
 </script>
 <template>
   <UiField
@@ -49,10 +70,13 @@ withDefaults(
       :disable-wheel-change="true"
       class="ui-number-input"
       :data-invalid="field.invalid || undefined"
+      :data-step-dir="stepDir || undefined"
     >
-      <NumberFieldDecrement class="ui-number-step" :aria-label="'减少' + label"
-        >−</NumberFieldDecrement
-      >
+      <NumberFieldDecrement class="ui-number-step" :aria-label="'减少' + label">
+        <svg viewBox="0 0 14 14" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">
+          <path d="M3 7h8" />
+        </svg>
+      </NumberFieldDecrement>
       <NumberFieldInput
         v-bind="$attrs"
         class="ui-number-value"
@@ -68,9 +92,11 @@ withDefaults(
       <span v-if="unit" :id="field.id + '-unit'" class="ui-number-unit">{{
         unit
       }}</span>
-      <NumberFieldIncrement class="ui-number-step" :aria-label="'增加' + label"
-        >+</NumberFieldIncrement
-      >
+      <NumberFieldIncrement class="ui-number-step" :aria-label="'增加' + label">
+        <svg viewBox="0 0 14 14" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">
+          <path d="M7 3v8M3 7h8" />
+        </svg>
+      </NumberFieldIncrement>
     </NumberFieldRoot>
   </UiField>
 </template>

@@ -100,8 +100,10 @@ export {
 
 export {
   UiTagsInput,
+  UiPinInput,
   UiFilePicker,
   type UiTagsInputProps,
+  type UiPinInputProps,
   type UiFilePickerProps,
 } from "./core/inputs-extra.js";
 
@@ -422,6 +424,7 @@ export {
   UiAspectRatioPicker,
   UiColorSwatchPicker,
   UiCanvasToolbar,
+  UiCarousel,
   type MediaGalleryItem,
   type UiMediaGalleryGridProps,
   type UiImageCompareSliderProps,
@@ -432,6 +435,8 @@ export {
   type SwatchOption,
   type UiColorSwatchPickerProps,
   type UiCanvasToolbarProps,
+  type UiCarouselSlide,
+  type UiCarouselProps,
 } from "./media/media.js";
 
 export {

@@ -25,6 +25,13 @@ type VisualKind =
   | "pipeline"
   | "deck"
   | "triage"
+  | "switch"
+  | "segmented"
+  | "slider"
+  | "stepper"
+  | "tags"
+  | "otp"
+  | "carousel"
   | "table"
   | "form"
   | "button"
@@ -56,6 +63,13 @@ const kind = computed<VisualKind>(() => {
   if (n === "UiStackedDeckCard") return "deck";
   if (n === "UiActionTriageCard") return "triage";
   if (n === "UiMetricBentoCard" || n === "UiCraftCard" || n === "UiBentoGrid" || n === "UiStatCard" || n === "UiRollingNumber") return "bento";
+  if (n === "UiSwitch" || n === "UiAutonomySwitch" || n === "UiThemeToggle") return "switch";
+  if (n === "UiSegmentedControl" || n === "UiDirectionTabs") return "segmented";
+  if (n === "UiSlider" || n === "UiRangeSlider" || n === "UiElasticSlider") return "slider";
+  if (n === "UiNumberInput") return "stepper";
+  if (n === "UiTagsInput" || n === "UiStackedTags") return "tags";
+  if (n === "UiPinInput" || n === "UiVerificationCodeCard") return "otp";
+  if (n === "UiCarousel") return "carousel";
   if (/Table|Ledger|Kanban|Data|Metadata|FeatureCompare/.test(n)) return "table";
   if (/Command|Search|Palette/.test(n)) return "command";
   if (/Dialog|Drawer|Popover|Popconfirm|BottomSheet|Modal|Sheet|Tooltip|CoachMark/.test(n)) return "dialog";
@@ -250,6 +264,92 @@ const kind = computed<VisualKind>(() => {
       <rect x="36" y="48" width="86" height="16" rx="4" fill="var(--ui-text)" fill-opacity="0.82" />
       <rect x="158" y="34" width="44" height="16" rx="8" fill="var(--ui-success, #16a34a)" fill-opacity="0.2" />
       <path d="M36 94 L68 84 L96 89 L132 72 L166 78 L202 64" stroke="var(--ui-accent)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+    </svg>
+
+    <!-- Toggle Switch -->
+    <svg v-else-if="kind === 'switch'" class="comp-thumb-svg" viewBox="0 0 240 130" fill="none">
+      <rect x="64" y="34" width="112" height="62" rx="31" fill="var(--ui-accent)" />
+      <rect x="65" y="35" width="110" height="60" rx="30" stroke="var(--ui-surface)" stroke-opacity="0.22" stroke-width="1.5" />
+      <line x1="94" y1="53" x2="94" y2="77" stroke="var(--ui-surface)" stroke-opacity="0.82" stroke-width="3.5" stroke-linecap="round" />
+      <circle cx="145" cy="65" r="24" fill="var(--ui-surface)" />
+      <circle cx="145" cy="65" r="23" stroke="var(--ui-border)" stroke-opacity="0.35" stroke-width="1" />
+    </svg>
+
+    <!-- Segmented Control -->
+    <svg v-else-if="kind === 'segmented'" class="comp-thumb-svg" viewBox="0 0 240 130" fill="none">
+      <rect x="20" y="42" width="200" height="46" rx="13" fill="var(--ui-soft)" stroke="var(--ui-border)" stroke-width="1.2" />
+      <rect x="25" y="47" width="64" height="36" rx="9" fill="var(--ui-surface)" stroke="var(--ui-border)" />
+      <rect x="41" y="62" width="32" height="6" rx="3" fill="var(--ui-text)" fill-opacity="0.86" />
+      <rect x="104" y="62" width="32" height="6" rx="3" fill="var(--ui-muted)" fill-opacity="0.55" />
+      <line x1="154" y1="56" x2="154" y2="74" stroke="var(--ui-border)" stroke-width="1.2" />
+      <rect x="168" y="62" width="32" height="6" rx="3" fill="var(--ui-muted)" fill-opacity="0.55" />
+    </svg>
+
+    <!-- Tactile Range Slider -->
+    <svg v-else-if="kind === 'slider'" class="comp-thumb-svg" viewBox="0 0 240 130" fill="none">
+      <rect x="52" y="24" width="34" height="20" rx="6" fill="var(--ui-text)" />
+      <rect x="61" y="32" width="16" height="4" rx="2" fill="var(--ui-surface)" />
+      <rect x="150" y="24" width="34" height="20" rx="6" fill="var(--ui-text)" />
+      <rect x="159" y="32" width="16" height="4" rx="2" fill="var(--ui-surface)" />
+      <rect x="26" y="60" width="188" height="8" rx="4" fill="var(--ui-border)" fill-opacity="0.55" />
+      <rect x="69" y="60" width="98" height="8" rx="4" fill="var(--ui-accent)" />
+      <circle cx="69" cy="64" r="11" fill="var(--ui-surface)" stroke="var(--ui-accent)" stroke-width="2.2" />
+      <circle cx="69" cy="64" r="3" fill="var(--ui-accent)" />
+      <circle cx="167" cy="64" r="11" fill="var(--ui-surface)" stroke="var(--ui-accent)" stroke-width="2.2" />
+      <circle cx="167" cy="64" r="3" fill="var(--ui-accent)" />
+      <g transform="translate(30, 84)">
+        <rect v-for="t in 13" :key="t" :x="(t - 1) * 15" y="0" width="2" :height="t % 3 === 1 ? 11 : 6" rx="1" :fill="t >= 4 && t <= 10 ? 'var(--ui-accent)' : 'var(--ui-muted)'" :fill-opacity="t >= 4 && t <= 10 ? 0.9 : 0.4" />
+      </g>
+    </svg>
+
+    <!-- Elastic Stepper -->
+    <svg v-else-if="kind === 'stepper'" class="comp-thumb-svg" viewBox="0 0 240 130" fill="none">
+      <rect x="34" y="40" width="172" height="50" rx="13" fill="var(--ui-soft)" stroke="var(--ui-border)" stroke-width="1.2" />
+      <rect x="40" y="46" width="38" height="38" rx="9" fill="var(--ui-surface)" stroke="var(--ui-border)" />
+      <line x1="53" y1="65" x2="65" y2="65" stroke="var(--ui-text)" stroke-width="2.2" stroke-linecap="round" />
+      <rect x="162" y="46" width="38" height="38" rx="9" fill="var(--ui-surface)" stroke="var(--ui-accent)" stroke-opacity="0.65" />
+      <line x1="175" y1="65" x2="187" y2="65" stroke="var(--ui-accent)" stroke-width="2.2" stroke-linecap="round" />
+      <line x1="181" y1="59" x2="181" y2="71" stroke="var(--ui-accent)" stroke-width="2.2" stroke-linecap="round" />
+      <text x="120" y="72" text-anchor="middle" font-size="22" font-weight="650" fill="var(--ui-text)" font-family="ui-monospace, monospace">24</text>
+    </svg>
+
+    <!-- Tag Input -->
+    <svg v-else-if="kind === 'tags'" class="comp-thumb-svg" viewBox="0 0 240 130" fill="none">
+      <rect x="22" y="34" width="196" height="62" rx="12" fill="var(--ui-surface)" stroke="var(--ui-accent)" stroke-width="1.4" />
+      <rect x="32" y="46" width="54" height="24" rx="7" fill="var(--ui-accent)" fill-opacity="0.16" stroke="var(--ui-accent)" stroke-opacity="0.4" />
+      <rect x="41" y="55" width="24" height="6" rx="3" fill="var(--ui-accent)" />
+      <circle cx="76" cy="58" r="5" fill="var(--ui-accent)" fill-opacity="0.22" />
+      <rect x="92" y="46" width="60" height="24" rx="7" fill="var(--ui-soft)" stroke="var(--ui-border)" />
+      <rect x="101" y="55" width="30" height="6" rx="3" fill="var(--ui-text)" fill-opacity="0.72" />
+      <circle cx="142" cy="58" r="5" fill="var(--ui-muted)" fill-opacity="0.22" />
+      <rect x="160" y="52" width="2" height="14" rx="1" fill="var(--ui-accent)" />
+    </svg>
+
+    <!-- OTP Pin Input -->
+    <svg v-else-if="kind === 'otp'" class="comp-thumb-svg" viewBox="0 0 240 130" fill="none">
+      <rect x="18" y="42" width="28" height="46" rx="8" fill="var(--ui-surface)" stroke="var(--ui-accent)" stroke-opacity="0.55" stroke-width="1.4" />
+      <rect x="52" y="42" width="28" height="46" rx="8" fill="var(--ui-surface)" stroke="var(--ui-accent)" stroke-opacity="0.55" stroke-width="1.4" />
+      <rect x="86" y="42" width="28" height="46" rx="8" fill="var(--ui-surface)" stroke="var(--ui-accent)" stroke-width="1.8" />
+      <line x1="119" y1="65" x2="127" y2="65" stroke="var(--ui-muted)" stroke-width="2" stroke-linecap="round" />
+      <rect x="132" y="42" width="28" height="46" rx="8" fill="var(--ui-soft)" stroke="var(--ui-border)" />
+      <rect x="166" y="42" width="28" height="46" rx="8" fill="var(--ui-soft)" stroke="var(--ui-border)" />
+      <rect x="200" y="42" width="24" height="46" rx="8" fill="var(--ui-soft)" stroke="var(--ui-border)" />
+      <text x="32" y="72" text-anchor="middle" font-size="18" font-weight="650" fill="var(--ui-text)" font-family="ui-monospace, monospace">4</text>
+      <text x="66" y="72" text-anchor="middle" font-size="18" font-weight="650" fill="var(--ui-text)" font-family="ui-monospace, monospace">8</text>
+      <rect x="94" y="78" width="12" height="2.2" rx="1.1" fill="var(--ui-accent)" />
+    </svg>
+
+    <!-- Carousel -->
+    <svg v-else-if="kind === 'carousel'" class="comp-thumb-svg" viewBox="0 0 240 130" fill="none">
+      <rect x="24" y="18" width="192" height="82" rx="12" fill="var(--ui-surface)" stroke="var(--ui-border)" />
+      <rect x="32" y="26" width="176" height="66" rx="8" fill="var(--ui-accent)" fill-opacity="0.16" />
+      <circle cx="44" cy="59" r="10" fill="var(--ui-surface)" fill-opacity="0.88" stroke="var(--ui-border)" />
+      <path d="M46 55 42 59 46 63" stroke="var(--ui-text)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+      <circle cx="196" cy="59" r="10" fill="var(--ui-surface)" fill-opacity="0.88" stroke="var(--ui-border)" />
+      <path d="M194 55 198 59 194 63" stroke="var(--ui-text)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+      <rect x="96" y="108" width="22" height="6" rx="3" fill="var(--ui-accent)" />
+      <circle cx="126" cy="111" r="3" fill="var(--ui-muted)" fill-opacity="0.45" />
+      <circle cx="138" cy="111" r="3" fill="var(--ui-muted)" fill-opacity="0.45" />
     </svg>
 
     <!-- Table / Data -->

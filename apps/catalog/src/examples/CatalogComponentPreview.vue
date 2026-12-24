@@ -114,14 +114,19 @@ const textareaText = ref("支持 10 套视觉语言与双端对齐。");
 const numberVal = ref<number | undefined>(24);
 const selectVal = ref("production");
 const switchVal = ref(true);
+const switchCompact = ref(false);
+const switchLarge = ref(true);
 const checkboxVal = ref(true);
 const radioVal = ref("liquid");
-const sliderVal = ref([64]);
+const sliderVal = ref([24, 78]);
+const singleSliderVal = ref([64]);
 const elasticVal = ref(58);
 const dialVal = ref(42);
 const pullSwitchVal = ref(true);
-const pinVal = ref(["4", "2", "0", "9"]);
-const tagsVal = ref(["Vue 3", "React 19", "Tokens"]);
+const pinVal = ref(["4", "8", "", "", "", ""]);
+const pinMask = ref(false);
+const pinErr = ref("");
+const tagsVal = ref(["Vue 3", "React 19", "Tactile"]);
 const comboVal = ref("ios");
 const tabsVal = ref("overview");
 const accordionVal = ref(["a1"]);
@@ -536,7 +541,7 @@ watchEffect(() => {
       </div>
 
       <div v-else-if="item.name === 'UiNumberInput'" class="catalog-preview-stack">
-        <UiNumberInput v-model="numberVal" label="并发配额" :min="1" :max="128" unit="路" />
+        <UiNumberInput v-model="numberVal" label="并发通道" :min="1" :max="64" unit="路" />
       </div>
 
       <div v-else-if="item.name === 'UiSelect'" class="catalog-preview-stack">
@@ -563,9 +568,10 @@ watchEffect(() => {
         />
       </div>
 
-      <div v-else-if="item.name === 'UiSwitch'" class="ui-actions">
-        <UiSwitch v-model="switchVal" label="开启实时光学折射" />
-        <UiBadge :tone="switchVal ? 'success' : 'neutral'">{{ switchVal ? "已开启" : "已关闭" }}</UiBadge>
+      <div v-else-if="item.name === 'UiSwitch'" class="ui-actions" style="gap: 18px; flex-wrap: wrap">
+        <UiSwitch v-model="switchCompact" size="sm" label="紧凑" />
+        <UiSwitch v-model="switchVal" size="md" label="光学折射" />
+        <UiSwitch v-model="switchLarge" size="lg" label="大号" />
       </div>
 
       <div v-else-if="item.name === 'UiCheckbox'" class="ui-actions">
@@ -586,7 +592,8 @@ watchEffect(() => {
       </div>
 
       <div v-else-if="item.name === 'UiSlider'" class="catalog-preview-stack">
-        <UiSlider v-model="sliderVal" label="玻璃透明度" :min="0" :max="100" unit="%" />
+        <UiSlider v-model="sliderVal" label="安全区间" :min="0" :max="100" unit="%" show-ticks />
+        <UiSlider v-model="singleSliderVal" label="折射强度" :min="0" :max="100" unit="%" show-ticks />
       </div>
 
       <div v-else-if="item.name === 'UiElasticSlider'" class="catalog-preview-stack">
@@ -602,11 +609,39 @@ watchEffect(() => {
       </div>
 
       <div v-else-if="item.name === 'UiPinInput'" class="catalog-preview-stack">
-        <UiPinInput v-model="pinVal" label="安全验证码" :length="4" />
+        <UiPinInput
+          v-model="pinVal"
+          label="验证码"
+          :length="6"
+          :mask="pinMask"
+          :error="pinErr || undefined"
+        />
+        <div class="ui-actions" style="flex-wrap: wrap">
+          <UiButton
+            size="sm"
+            variant="secondary"
+            @click="pinErr = ''; pinVal = ['4', '8', '2', '9', '1', '6']"
+          >
+            填满
+          </UiButton>
+          <UiButton size="sm" variant="ghost" @click="pinErr = ''; pinVal = ['', '', '', '', '', '']">
+            清空
+          </UiButton>
+          <UiButton size="sm" variant="ghost" @click="pinMask = !pinMask">
+            {{ pinMask ? "明文" : "掩码" }}
+          </UiButton>
+          <UiButton
+            size="sm"
+            variant="ghost"
+            @click="pinErr = pinErr ? '' : '验证码无效'"
+          >
+            {{ pinErr ? "清除错误" : "错误态" }}
+          </UiButton>
+        </div>
       </div>
 
       <div v-else-if="item.name === 'UiTagsInput'" class="catalog-preview-stack">
-        <UiTagsInput v-model="tagsVal" label="标签列表（回车新增）" :max="5" />
+        <UiTagsInput v-model="tagsVal" label="项目标签" :max="6" />
       </div>
 
       <!-- 3. 导航、反馈与交互反馈 -->

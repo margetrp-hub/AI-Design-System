@@ -384,17 +384,7 @@
 }
 .ui-button .ui-success-check { color: currentColor; }
 
-/* ---------- switch / checkbox / radio physics ---------- */
-.ui-switch-track > span {
-  transition:
-    transform 320ms var(--ui-ease-spring, cubic-bezier(0.34, 1.56, 0.64, 1)),
-    width var(--ui-fast, 120ms) ease-out,
-    background-color var(--ui-fast, 120ms) ease-out;
-}
-.ui-switch:active:not(:has(input:disabled)) .ui-switch-track > span { width: 21px; }
-.ui-switch:active:not(:has(input:disabled)) input:checked + .ui-switch-track > span {
-  transform: translateX(11px);
-}
+/* ---------- checkbox / radio physics (switch physics live in core-base.css via --ui-sw-* tokens) ---------- */
 .ui-checkbox svg path {
   stroke-dasharray: 16;
   stroke-dashoffset: 16;

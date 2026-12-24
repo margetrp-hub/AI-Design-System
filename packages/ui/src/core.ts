@@ -425,3 +425,5 @@ export { default as UiRiverChart } from "./data/UiRiverChart.vue";
 export type { RiverSeriesDatum } from "./data/UiRiverChart.vue";
 export { default as UiRoseChart } from "./data/UiRoseChart.vue";
 export type { RoseDatum } from "./data/UiRoseChart.vue";
+export { default as UiCarousel } from "./media/UiCarousel.vue";
+export type { UiCarouselSlide } from "./media/UiCarousel.vue";

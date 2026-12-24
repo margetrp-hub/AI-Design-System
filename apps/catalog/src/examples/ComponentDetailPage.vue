@@ -197,8 +197,7 @@ const importSnippet = computed(() => {
     `import '${pkgPrefix}/tokens.css'`,
     `import '${pkgPrefix}/${cssLayerFile.value}'`,
     `import '${pkgPrefix}/languages.css'`,
-    `// 若使用 Tailwind CSS v4，推荐改用层叠入口：`,
-    `// import '@ai-design-system/styles/layered.css'`,
+    `// Tailwind v4: import '@ai-design-system/styles/layered.css'`,
   ].join("\n");
 });
 
@@ -355,7 +354,6 @@ function openComponent(name: string) {
             <UiBadge v-if="reactEntry" tone="accent">React 19</UiBadge>
           </div>
           <h1>{{ activeEntry.name }}</h1>
-          <p class="comp-detail-purpose">{{ activeEntry.purpose }}</p>
         </div>
         <div class="comp-detail-actions">
           <UiButton
@@ -563,7 +561,6 @@ function openComponent(name: string) {
                 <strong>{{ rel.name }}</strong>
                 <span class="gallery-card-pill">{{ rel.layer }}</span>
               </div>
-              <p>{{ rel.purpose }}</p>
             </div>
           </a>
         </div>

@@ -1,5 +1,5 @@
 "use client";
-import { useId, useRef, useState, type KeyboardEvent } from "react";
+import { useEffect, useId, useRef, useState, type CSSProperties, type ClipboardEvent, type KeyboardEvent } from "react";
 import { classes, UiButton } from "../primitives/primitives.js";
 
 export interface UiTagsInputProps {
@@ -29,7 +29,25 @@ export function UiTagsInput({
   const [internal, setInternal] = useState<string[]>([...defaultValue]);
   const [draft, setDraft] = useState("");
   const [invalid, setInvalid] = useState(false);
+  const [shaking, setShaking] = useState(false);
+  const [armed, setArmed] = useState(false);
+  const shakeTimerRef = useRef<number | undefined>(undefined);
   const tags = value !== undefined ? value : internal;
+
+  useEffect(() => {
+    return () => {
+      if (shakeTimerRef.current) window.clearTimeout(shakeTimerRef.current);
+    };
+  }, []);
+
+  function triggerShake() {
+    setShaking(false);
+    if (shakeTimerRef.current) window.clearTimeout(shakeTimerRef.current);
+    requestAnimationFrame(() => {
+      setShaking(true);
+      shakeTimerRef.current = window.setTimeout(() => setShaking(false), 450);
+    });
+  }
 
   function commit(next: string[]) {
     if (value === undefined) setInternal(next);
@@ -52,7 +70,10 @@ export function UiTagsInput({
       }
       next.push(part);
     }
-    setInvalid(hitLimitOrDup && next.length === tags.length);
+    const isRejected = hitLimitOrDup && next.length === tags.length;
+    setInvalid(isRejected);
+    setArmed(false);
+    if (isRejected) triggerShake();
     if (next.length !== tags.length) commit(next);
     setDraft("");
   }
@@ -64,17 +85,38 @@ export function UiTagsInput({
         addRaw(draft);
       }
     } else if (event.key === "Backspace" && !draft && tags.length) {
-      commit(tags.slice(0, -1));
-      setInvalid(false);
+      event.preventDefault();
+      if (!armed) {
+        setArmed(true);
+      } else {
+        commit(tags.slice(0, -1));
+        setArmed(false);
+        setInvalid(false);
+      }
+    } else if (armed) {
+      setArmed(false);
     }
   }
 
   return (
     <div className={classes("ui-field", className)}>
-      <label htmlFor={id}>{label}</label>
-      <div className="ui-tags" data-disabled={disabled || undefined}>
-        {tags.map((tag) => (
-          <span key={tag} className="ui-tag">
+      <div className="ui-tags-header">
+        <label htmlFor={id}>{label}</label>
+        <span className="ui-tags-counter" data-full={tags.length >= max || undefined} aria-hidden="true">
+          {tags.length} / {max}
+        </span>
+      </div>
+      <div
+        className={classes("ui-tags", shaking && "ui-shake")}
+        data-invalid={invalid || undefined}
+        data-disabled={disabled || undefined}
+      >
+        {tags.map((tag, idx) => (
+          <span
+            key={tag}
+            className="ui-tag"
+            data-armed={(armed && idx === tags.length - 1) || undefined}
+          >
             <span>{tag}</span>
             <button
               type="button"
@@ -83,10 +125,13 @@ export function UiTagsInput({
               disabled={disabled}
               onClick={() => {
                 commit(tags.filter((t) => t !== tag));
+                setArmed(false);
                 setInvalid(false);
               }}
             >
-              ×
+              <svg viewBox="0 0 12 12" width="10" height="10" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" aria-hidden="true">
+                <path d="M3 3l6 6M9 3l-6 6" />
+              </svg>
             </button>
           </span>
         ))}
@@ -100,8 +145,10 @@ export function UiTagsInput({
           aria-describedby={`${id}-hint`}
           onChange={(e) => {
             setDraft(e.target.value);
+            setArmed(false);
             setInvalid(false);
           }}
+          onBlur={() => setArmed(false)}
           onKeyDown={onKeyDown}
           onPaste={(e) => {
             const text = e.clipboardData?.getData("text") || "";
@@ -120,6 +167,166 @@ export function UiTagsInput({
       <p id={`${id}-hint`} className="ui-hint" data-invalid={invalid || undefined}>
         {invalid ? "标签重复或已达数量上限" : `最多 ${max} 个标签，按 Enter 或逗号确认`}
       </p>
+    </div>
+  );
+}
+
+export interface UiPinInputProps {
+  label: string;
+  length?: number;
+  value?: ReadonlyArray<string>;
+  defaultValue?: ReadonlyArray<string>;
+  onValueChange?: (digits: string[]) => void;
+  onComplete?: (code: string) => void;
+  disabled?: boolean;
+  mask?: boolean;
+  name?: string;
+  error?: string;
+  separator?: boolean;
+  className?: string;
+}
+
+export function UiPinInput({
+  label,
+  length = 6,
+  value,
+  defaultValue = [],
+  onValueChange,
+  onComplete,
+  disabled = false,
+  mask = false,
+  name,
+  error,
+  separator = true,
+  className,
+}: UiPinInputProps) {
+  const id = useId();
+  const count = Math.max(1, Math.min(12, Math.floor(length) || 6));
+  const splitAfter = separator ? (count === 6 ? 3 : count === 8 ? 4 : -1) : -1;
+  const [internal, setInternal] = useState<string[]>(() =>
+    Array.from({ length: count }, (_, i) => defaultValue[i] ?? ""),
+  );
+  const [focusedIndex, setFocusedIndex] = useState<number | null>(null);
+  const [shaking, setShaking] = useState(false);
+  const prevErrorRef = useRef<string | undefined>(undefined);
+  const refs = useRef<Array<HTMLInputElement | null>>([]);
+
+  const digits = Array.from({ length: count }, (_, i) =>
+    (value !== undefined ? value[i] : internal[i]) ?? "",
+  );
+  const isComplete = !error && digits.every((d) => d !== "");
+
+  useEffect(() => {
+    const prev = prevErrorRef.current;
+    prevErrorRef.current = error;
+    if (!error || error === prev) return;
+    setShaking(true);
+    const timer = window.setTimeout(() => setShaking(false), 450);
+    return () => window.clearTimeout(timer);
+  }, [error]);
+
+  function commit(next: string[]) {
+    if (value === undefined) setInternal(next);
+    onValueChange?.(next);
+    if (next.every((d) => d !== "")) {
+      onComplete?.(next.join(""));
+    }
+  }
+
+  function setAt(index: number, raw: string) {
+    const cleaned = raw.replace(/\D/g, "");
+    const next = [...digits];
+    if (!cleaned) {
+      next[index] = "";
+      commit(next);
+      return;
+    }
+    for (let k = 0; k < cleaned.length && index + k < count; k++) {
+      next[index + k] = cleaned[k];
+    }
+    commit(next);
+    const nextFocus = Math.min(count - 1, index + cleaned.length);
+    refs.current[nextFocus]?.focus();
+  }
+
+  function handleKeyDown(index: number, event: KeyboardEvent<HTMLInputElement>) {
+    if (event.key === "Backspace") {
+      event.preventDefault();
+      const next = [...digits];
+      if (next[index]) {
+        next[index] = "";
+        commit(next);
+      } else if (index > 0) {
+        next[index - 1] = "";
+        commit(next);
+        refs.current[index - 1]?.focus();
+      }
+    } else if (event.key === "ArrowLeft" && index > 0) {
+      event.preventDefault();
+      refs.current[index - 1]?.focus();
+    } else if (event.key === "ArrowRight" && index < count - 1) {
+      event.preventDefault();
+      refs.current[index + 1]?.focus();
+    }
+  }
+
+  function handlePaste(index: number, event: ClipboardEvent<HTMLInputElement>) {
+    const text = event.clipboardData?.getData("text") || "";
+    const cleaned = text.replace(/\D/g, "");
+    if (!cleaned) return;
+    event.preventDefault();
+    setAt(index, cleaned);
+  }
+
+  return (
+    <div className={classes("ui-field", className)}>
+      <label htmlFor={`${id}-pin-0`}>{label}</label>
+      <div
+        className={classes("ui-pin-input", shaking && "ui-shake")}
+        data-complete={isComplete || undefined}
+        data-invalid={Boolean(error) || undefined}
+      >
+        {digits.map((digit, i) => (
+          <span key={i} style={{ display: "contents" }}>
+            <span
+              className="ui-pin-slot"
+              data-filled={Boolean(digit) || undefined}
+              data-active={focusedIndex === i || undefined}
+            >
+              <input
+                ref={(el) => {
+                  refs.current[i] = el;
+                }}
+                id={`${id}-pin-${i}`}
+                type={mask ? "password" : "text"}
+                inputMode="numeric"
+                autoComplete={i === 0 ? "one-time-code" : "off"}
+                maxLength={1}
+                value={digit}
+                disabled={disabled}
+                className="ui-input ui-pin-digit"
+                style={{ "--pin-i": i } as CSSProperties}
+                data-filled={Boolean(digit) || undefined}
+                aria-label={`${label}，第${i + 1}位`}
+                aria-invalid={Boolean(error) || undefined}
+                aria-describedby={error ? `${id}-error` : undefined}
+                onFocus={() => setFocusedIndex(i)}
+                onBlur={() => setFocusedIndex((cur) => (cur === i ? null : cur))}
+                onChange={(e) => setAt(i, e.target.value)}
+                onKeyDown={(e) => handleKeyDown(i, e)}
+                onPaste={(e) => handlePaste(i, e)}
+              />
+            </span>
+            {i + 1 === splitAfter ? <span className="ui-pin-sep" aria-hidden="true" /> : null}
+          </span>
+        ))}
+        {name ? <input type="hidden" name={name} value={digits.join("")} /> : null}
+      </div>
+      {error ? (
+        <small id={`${id}-error`} className="ui-error ui-error-enter">
+          {error}
+        </small>
+      ) : null}
     </div>
   );
 }

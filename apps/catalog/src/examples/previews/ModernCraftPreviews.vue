@@ -8,6 +8,7 @@ export const HANDLED_NAMES = [
   "UiBottomSheet",
   "UiBulletBar",
   "UiBulletChart",
+  "UiCarousel",
   "UiChoicePoll",
   "UiCoachMark",
   "UiContextMenu",
@@ -73,6 +74,7 @@ import {
   UiBulletBar,
   UiBulletChart,
   UiButton,
+  UiCarousel,
   UiCoachMark,
   UiContextMenu,
   UiCraftCard,
@@ -207,6 +209,12 @@ const roseItems = [
 
 // Kinetic & Interactive state
 const rollingVal = ref(1642.8);
+const carouselIdx = ref(0);
+const carouselSlides = [
+  { id: "c1", badge: "01 · 视觉重量", title: "五阶表面与深色锚点", subtitle: "一套派生令牌贯穿 13 套主题包的明暗态", accent: "#0ea5e9" },
+  { id: "c2", badge: "02 · 精工六件套", title: "硬件级触感输入控件", subtitle: "开关、分段滑块、精密刻度尺、步进器、标签与 OTP 格", accent: "#10b981" },
+  { id: "c3", badge: "03 · 八大图表", title: "超越柱状图的经营洞察", subtitle: "桑基、热力、蜂群、坡度、子弹、树图、河流与玫瑰图", accent: "#f59e0b" },
+];
 const triageResolved = ref(false);
 const pollChoice = ref<string[]>(["paper"]);
 const tokenDraft = ref<Record<string, string>>({
@@ -337,6 +345,13 @@ function triggerPullRefresh() {
       :items="roseItems"
       :height="210"
       title="网关六维健康度"
+    />
+
+    <UiCarousel
+      v-else-if="name === 'UiCarousel'"
+      v-model="carouselIdx"
+      label="旗舰特性轮播"
+      :slides="carouselSlides"
     />
 
     <!-- 4 Editorial Charts -->

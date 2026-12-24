@@ -46,6 +46,8 @@ import {
 const toast = useToast();
 const buttonLocale = ref("de");
 const compactActions = ref(false);
+const deLang = ref(false);
+const holdResult = ref("");
 const actionFeedback = ref("");
 const agreed = ref<boolean | "indeterminate">(true);
 const duration = ref<number | undefined>(1.5);
@@ -319,6 +321,32 @@ const plans = [{ value: "personal", label: "个人" }, { value: "team", label: "
         </div>
         <span v-if="actionFeedback" class="small muted" role="status">
           {{ actionFeedback }}
+        </span>
+        <UiSeparator label="长译文与长按确认" />
+        <div class="ui-actions" style="flex-wrap: wrap">
+          <UiButton
+            variant="secondary"
+            size="sm"
+            @click="deLang = !deLang"
+          >
+            {{ deLang ? "切换中文标签" : "切换德语长译文" }}
+          </UiButton>
+          <UiButton
+            variant="primary"
+            @click="holdResult = deLang ? 'Herunterladen und lokale Einstellungen synchronisieren' : '已同步'"
+          >
+            {{ deLang ? "Herunterladen und lokale Einstellungen synchronisieren" : "邀请成员协同" }}
+          </UiButton>
+          <UiButton
+            variant="danger"
+            :hold-duration="1200"
+            @hold-confirm="holdResult = '已完成长按确认重置。'"
+          >
+            按住 1.2 秒清空草稿
+          </UiButton>
+        </div>
+        <span v-if="holdResult" class="small muted" role="status">
+          {{ holdResult }}
         </span>
       </div>
     </DemoCard>

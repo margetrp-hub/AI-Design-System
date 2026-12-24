@@ -5,6 +5,20 @@ All notable changes to **OHLao Craft UI** (`@ai-design-system/*`) are documented
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.35.0] - 2026-12-24
+
+### Added & Changed
+
+- **Tactile Hardware-Grade Six-Piece Input Suite (`Vue 3` + `React 19` + `core.css`, clean-room physical craft inspired by `komako-workshop/stringers` MIT)**:
+  - **`UiSwitch` (Toggle 开关)**: Machined recessed track (`sm / md / lg`), engraved ON/OFF state glyphs (`I` / `○`), specular ceramic thumb with elastic press stretch, optional description text, and theme-adaptive ambient glow.
+  - **`UiSegmentedControl` (Segmented Control 分段选择)**: Machined sunken tray + `ResizeObserver`-measured GPU spring-gliding elevated thumb (`.ui-seg-thumb`), auto-fading adjacent dividers, optional item badges, `sm / md / lg` sizes, `fullWidth`, and roving keyboard `radiogroup`.
+  - **`UiSlider` & `UiRangeSlider` (Range Slider 范围滑块)**: Machined recessed rail, interactive precision ruler tick scale (`showTicks`, live in-range accent illumination), floating inverse live value bubbles above thumbs, jewel-machined circular thumbs with center dimple; React `UiRangeSlider` upgraded from stacked native `<input type="range">` to a single-rail pointer-capturing dual-thumb tactile slider.
+  - **`UiNumberInput` (Stepper 步进器)**: Recessed hardware chassis with crisp 1.8px SVG `−/+` detent buttons and directional elastic digit kick (`data-step-dir="up|down"`).
+  - **`UiTagsInput` (Tag Input 标签输入)**: Header live `count / max` capacity counter pill, spring pop-in jewel tag chips, circular SVG close buttons, 2-step Backspace safety arming (`data-armed` / `data-state="active"`), and invalid shake.
+  - **`UiPinInput` (OTP Input 验证码格子 — now symmetric on Vue 3 & React 19)**: Sculpted ceramic digit tiles, automatic `3 — 3` / `4 — 4` group dash separator, active breathing bottom caret, spring digit pop-in, full paste support, staggered left-to-right completion wave (`data-complete="true"`), `mask`, and error shake.
+- **Zero-Dependency Symmetric `UiCarousel` (`Vue 3` + `React 19`, bringing verified exports to 594 = 305 Vue + 289 React)**: Native CSS `scroll-snap` carousel with frosted circular `<` / `>` controls, expanding pill active indicator dot, keyboard arrows, and hover/focus/reduced-motion autoplay pause — completing 10/10 native dual-framework coverage of the 10-library everyday UI benchmark (`sonner`/`cmdk`/`input-otp`/`number-flow`/`embla-carousel`/`dnd-kit`/`react-day-picker`/`react-dropzone`/`TanStack Table`/`floating-ui`).
+- **Catalog Showcase (`apps/catalog/`)**: Streamlined homepage into clean functional category tabs (`精选`, `输入与表单`, `数据与图表`, `AI & Agent`, `工作台与布局`, `动效与媒体`, `全部`), zero-prose visual cards, and rich interactive `#component/<Name>` pages (305/305 = 100% live coverage); added `tests/tactile-controls.test.mjs`.
+
 ## [1.34.0] - 2026-12-24
 
 ### Added & Changed

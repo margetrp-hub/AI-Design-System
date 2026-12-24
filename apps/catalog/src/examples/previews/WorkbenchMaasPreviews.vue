@@ -573,8 +573,16 @@ function addWorkspaceTab() {
   </div>
 
   <div v-else-if="name === 'UiSegmentedControl'" class="catalog-preview-stack">
-    <UiSegmentedControl v-model="segmentedVal" label="工作区视图切换" :options="segmentedOptions" />
-    <span class="small muted">当前分段值：{{ segmentedVal }}</span>
+    <UiSegmentedControl
+      v-model="segmentedVal"
+      label="视图切换"
+      :options="[
+        { value: 'overview', label: '概览', badge: 6 },
+        { value: 'analytics', label: '经营分析' },
+        { value: 'alerts', label: '告警', badge: 2 },
+        { value: 'settings', label: '配置' },
+      ]"
+    />
   </div>
 
   <div v-else-if="name === 'UiShortcutKey'" class="catalog-preview-stack">

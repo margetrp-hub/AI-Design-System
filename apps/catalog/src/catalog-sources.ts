@@ -45,6 +45,7 @@ export const vueSourceMap: Record<string, string> = {
   "UiButton": "packages/ui/src/primitives/UiButton.vue",
   "UiCalendarMonth": "packages/ui/src/workbench/UiCalendarMonth.vue",
   "UiCanvasToolbar": "packages/ui/src/media/UiCanvasToolbar.vue",
+  "UiCarousel": "packages/ui/src/media/UiCarousel.vue",
   "UiChangelogList": "packages/ui/src/shell/UiChangelogList.vue",
   "UiChartCard": "packages/ui/src/data/UiChartCard.vue",
   "UiChatMessage": "packages/ui/src/ai/UiChatMessage.vue",

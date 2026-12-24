@@ -9,26 +9,10 @@ import {
   type DesignStyle,
   type ThemePackName,
 } from "@ai-design-system/ui";
-import {
-  ArrowRight,
-  ArrowUpRight,
-  Check,
-  Compass,
-  Search,
-  Sparkles,
-} from "@lucide/vue";
+import { ArrowRight, ArrowUpRight, Check, Search } from "@lucide/vue";
 import { catalogCounts } from "../catalog-meta";
-import {
-  CORE_30_COMPONENTS,
-  curatedFlagshipThemes,
-  groups,
-  navigationTiers,
-} from "../library";
-import {
-  WORKSHOP_INTENTS,
-  getLlmsTxtHref,
-  type WorkshopIntentRecipe,
-} from "../workshop-context";
+import { CORE_30_COMPONENTS, curatedFlagshipThemes } from "../library";
+import { getLlmsTxtHref } from "../workshop-context";
 import { prefetchCatalogIndex } from "../GlobalCommandPalette.vue";
 import CatalogSearchPanel, { type CatalogIndexItem } from "./CatalogSearchPanel.vue";
 import ComponentThumbnail from "./ComponentThumbnail.vue";
@@ -54,15 +38,12 @@ const isMac =
   /Mac|iPhone|iPad|iPod/i.test(navigator.platform || navigator.userAgent);
 
 const vueCount = catalogCounts.vue;
-const reactCount = catalogCounts.react;
-const totalCount = catalogCounts.total;
 const llmsHref = getLlmsTxtHref();
 
 type GalleryTab =
   | "featured"
+  | "inputs"
   | "charts"
-  | "core30"
-  | "kinetic"
   | "ai"
   | "shell"
   | "motion"
@@ -72,12 +53,16 @@ interface GalleryCardItem {
   name: string;
   domain: string;
   layer: string;
-  summary: string;
   tag: string;
-  hasReact: boolean;
 }
 
-const CHART_8_NAMES = [
+const FEATURED_NAMES = [
+  "UiSwitch",
+  "UiSegmentedControl",
+  "UiSlider",
+  "UiNumberInput",
+  "UiTagsInput",
+  "UiPinInput",
   "UiSankeyChart",
   "UiHeatmapCalendar",
   "UiBeeswarmChart",
@@ -86,50 +71,19 @@ const CHART_8_NAMES = [
   "UiTreemapChart",
   "UiRiverChart",
   "UiRoseChart",
-] as const;
-
-const KINETIC_10_NAMES = [
-  "UiCraftCard",
-  "UiMetricBentoCard",
-  "UiStackedDeckCard",
-  "UiActionTriageCard",
-  "UiLiveSpreadChart",
-  "UiTactileDumbbell",
-  "UiKineticRing",
-  "UiMagneticWaffle",
-  "UiWaterfallBridge",
-  "UiRollingNumber",
-] as const;
-
-const FEATURED_24_NAMES = [
-  "UiSankeyChart",
-  "UiHeatmapCalendar",
-  "UiBeeswarmChart",
-  "UiSlopeChart",
-  "UiBulletChart",
-  "UiTreemapChart",
-  "UiRiverChart",
-  "UiRoseChart",
+  "UiCarousel",
   "UiMetricBentoCard",
   "UiLiveSpreadChart",
   "UiTactileDumbbell",
   "UiWaterfallBridge",
   "UiReleasePipelineCard",
-  "UiCraftCard",
-  "UiButton",
   "UiDataTable",
   "UiCommand",
-  "UiDialog",
-  "UiTabs",
-  "UiAppearancePicker",
   "UiAgentShell",
   "UiDesktopShell",
-  "UiLiquidGlassDock",
-  "UiAuthLayout",
 ] as const;
 
 const CORE_30_SET = new Set(CORE_30_COMPONENTS.map((c) => c.name));
-const CORE_30_MAP = new Map(CORE_30_COMPONENTS.map((c) => [c.name, c.summary]));
 
 const activeGalleryTab = ref<GalleryTab>("featured");
 const galleryExpanded = ref(false);
@@ -158,9 +112,7 @@ const allUniqueVueComponents = computed<GalleryCardItem[]>(() => {
       name: item.name,
       domain: item.domain,
       layer: item.layer,
-      summary: CORE_30_MAP.get(item.name) || item.purpose,
-      tag: hasReact ? "Vue · React" : "Vue 3",
-      hasReact,
+      tag: CORE_30_SET.has(item.name) ? "Core" : hasReact ? "Vue · React" : "Vue",
     });
   }
   return list;
@@ -174,24 +126,21 @@ const vueComponentMap = computed(() => {
   return map;
 });
 
-const FALLBACK_FEATURED: GalleryCardItem[] = FEATURED_24_NAMES.map((name) => ({
+const FALLBACK_FEATURED: GalleryCardItem[] = FEATURED_NAMES.map((name) => ({
   name,
   domain: name.includes("Chart") ? "data" : "primitives",
   layer: name.includes("Agent") ? "ai" : "core",
-  summary: CORE_30_MAP.get(name) || "点击进入独立组件页查看实时预览与双端代码",
-  tag: "Vue · React",
-  hasReact: true,
+  tag: CORE_30_SET.has(name) ? "Core" : "Vue · React",
 }));
 
 const galleryTabs = computed<Array<{ id: GalleryTab; label: string }>>(() => [
-  { id: "featured", label: "精选推荐 (24)" },
-  { id: "charts", label: "8 大图表 (8)" },
-  { id: "core30", label: "Core 30 (30)" },
-  { id: "kinetic", label: "灵动卡片 (10)" },
+  { id: "featured", label: "精选" },
+  { id: "inputs", label: "输入与表单" },
+  { id: "charts", label: "数据与图表" },
   { id: "ai", label: "AI & Agent" },
-  { id: "shell", label: "桌面与工作台" },
-  { id: "motion", label: "动效交互" },
-  { id: "all", label: `全部组件 (${vueCount})` },
+  { id: "shell", label: "工作台与布局" },
+  { id: "motion", label: "动效与媒体" },
+  { id: "all", label: `全部 (${vueCount})` },
 ]);
 
 const filteredGallery = computed<GalleryCardItem[]>(() => {
@@ -202,25 +151,61 @@ const filteredGallery = computed<GalleryCardItem[]>(() => {
       .map((n) => vueComponentMap.value.get(n))
       .filter((x): x is GalleryCardItem => Boolean(x));
 
+  const prioritize = (
+    items: GalleryCardItem[],
+    priorityNames: readonly string[],
+  ) => {
+    const rank = new Map(priorityNames.map((n, i) => [n, i]));
+    return [...items].sort((a, b) => {
+      const ra = rank.get(a.name) ?? 999;
+      const rb = rank.get(b.name) ?? 999;
+      return ra !== rb ? ra - rb : a.name.localeCompare(b.name);
+    });
+  };
+
   switch (activeGalleryTab.value) {
     case "featured":
-      return pickByOrder(FEATURED_24_NAMES);
-    case "charts":
-      return pickByOrder(CHART_8_NAMES);
-    case "core30":
-      return CORE_30_COMPONENTS.map(
-        (c) =>
-          vueComponentMap.value.get(c.name) ?? {
-            name: c.name,
-            domain: "forms",
-            layer: "core",
-            summary: c.summary,
-            tag: "Vue · React",
-            hasReact: true,
-          },
+      return pickByOrder(FEATURED_NAMES);
+    case "inputs":
+      return prioritize(
+        all.filter((c) => ["forms", "advanced", "navigation"].includes(c.domain)),
+        [
+          "UiSwitch",
+          "UiSegmentedControl",
+          "UiSlider",
+          "UiNumberInput",
+          "UiTagsInput",
+          "UiPinInput",
+          "UiButton",
+          "UiInput",
+          "UiSelect",
+          "UiCombobox",
+          "UiDateRangePicker",
+          "UiFilePicker",
+          "UiCommand",
+        ],
       );
-    case "kinetic":
-      return pickByOrder(KINETIC_10_NAMES);
+    case "charts":
+      return prioritize(
+        all.filter((c) => ["data", "kinetic"].includes(c.domain)),
+        [
+          "UiSankeyChart",
+          "UiHeatmapCalendar",
+          "UiBeeswarmChart",
+          "UiSlopeChart",
+          "UiBulletChart",
+          "UiTreemapChart",
+          "UiRiverChart",
+          "UiRoseChart",
+          "UiLiveSpreadChart",
+          "UiTactileDumbbell",
+          "UiKineticRing",
+          "UiMagneticWaffle",
+          "UiWaterfallBridge",
+          "UiMetricBentoCard",
+          "UiDataTable",
+        ],
+      );
     case "ai":
       return all.filter((c) => c.layer === "ai" || c.domain === "ai");
     case "shell":
@@ -231,7 +216,9 @@ const filteredGallery = computed<GalleryCardItem[]>(() => {
       );
     case "motion":
       return all.filter(
-        (c) => c.layer === "effects" || c.domain === "motion" || c.domain === "effects",
+        (c) =>
+          c.layer === "effects" ||
+          ["motion", "effects", "media", "studio"].includes(c.domain),
       );
     case "all":
     default:
@@ -270,131 +257,51 @@ function isFlagshipActive(
 function selectFlagship(id: ThemePackName) {
   applyThemePack?.(id);
 }
-
-function triggerIntent(intent: WorkshopIntentRecipe) {
-  if (intent.pack) {
-    applyThemePack?.(intent.pack);
-    return;
-  }
-  if (intent.component) {
-    emit("navigate", { view: "component", component: intent.component, page: true });
-    return;
-  }
-  if (intent.view) {
-    emit("navigate", intent.view);
-  }
-}
-
-const directoryTiers = computed(() =>
-  navigationTiers.map((tier) => ({
-    ...tier,
-    items: tier.hubs
-      .filter((h) => h.primaryId !== "overview")
-      .map((hub) => {
-        const subGroups = hub.ids
-          .map((id) => groups.find((g) => g.id === id))
-          .filter(Boolean);
-        const totalDemos = subGroups.reduce((acc, g) => acc + (g?.count ?? 0), 0);
-        const subtitle =
-          subGroups.length > 1
-            ? subGroups.map((g) => g!.label).join(" · ")
-            : subGroups[0]?.short || "";
-        return {
-          id: hub.id,
-          primaryId: hub.primaryId,
-          label: hub.label,
-          subtitle,
-          count: totalDemos,
-        };
-      }),
-  })),
-);
 </script>
 
 <template>
   <div class="overview-exhibition">
-    <!-- 1. Hero + Curated Flagship Theme Switcher -->
-    <section class="overview-hero-showcase" aria-label="设计系统导览与旗舰主风格">
-      <div class="overview-hero-lead">
-        <div class="overview-hero-copy">
-          <div class="profile-row" style="gap: 8px; margin-bottom: 4px">
-            <UiAvatar name="OHLAO" fallback="OHLAO" size="sm" color="blue" />
-            <span class="overview-kicker" style="margin: 0">OHLao Craft UI</span>
-          </div>
-          <h2>先定风格，再取组件</h2>
-          <div class="ui-actions overview-hero-actions">
-            <UiButton variant="primary" @click="emit('navigate', 'compose')">
-              组合器 <ArrowRight :size="15" />
-            </UiButton>
-            <UiButton variant="secondary" @click="emit('navigate', 'cases')">
-              样板 12
-            </UiButton>
-            <UiButton
-              v-if="openCommandPalette"
-              variant="ghost"
-              @click="openCommandPalette"
-            >
-              <Search :size="14" /> 指令
-              <kbd class="topbar-kbd">{{ isMac ? "⌘K" : "Ctrl K" }}</kbd>
-            </UiButton>
-            <a
-              class="demo-llms-link"
-              :href="llmsHref"
-              target="_blank"
-              rel="noopener"
-              >llms.txt ↗</a
-            >
-          </div>
+    <!-- 1. Clean Hero + 4 Flagship Themes -->
+    <section class="overview-hero-showcase" aria-label="主题切换">
+      <div class="overview-hero-clean-top">
+        <div class="profile-row" style="gap: 10px">
+          <UiAvatar name="OHLAO" fallback="OHLAO" size="sm" color="blue" />
+          <h2 style="margin: 0">先定风格，再取组件</h2>
         </div>
-        <dl class="overview-telemetry" aria-label="系统核心规模">
-          <div>
-            <dt>主题包</dt>
-            <dd>4<span>/ 13 精选</span></dd>
-          </div>
-          <div>
-            <dt>组件独立页</dt>
-            <dd>{{ vueCount }}<span>100% 真机</span></dd>
-          </div>
-          <div>
-            <dt>总导出</dt>
-            <dd>{{ totalCount }}<span>{{ vueCount }}V · {{ reactCount }}R</span></dd>
-          </div>
-        </dl>
-      </div>
-
-      <div class="overview-intent-bar" role="group" aria-label="按任务意图直达">
-        <span class="overview-intent-label">
-          <Compass :size="13" aria-hidden="true" /> 意图直达
-        </span>
-        <div class="overview-intent-pills">
-          <button
-            v-for="intent in WORKSHOP_INTENTS"
-            :key="intent.id"
-            type="button"
-            class="overview-intent-chip"
-            @click="triggerIntent(intent)"
+        <div class="ui-actions overview-hero-actions">
+          <UiButton size="sm" variant="primary" @click="emit('navigate', 'compose')">
+            组合器 <ArrowRight :size="14" />
+          </UiButton>
+          <UiButton size="sm" variant="secondary" @click="emit('navigate', 'cases')">
+            样板 12
+          </UiButton>
+          <UiButton
+            v-if="openCommandPalette"
+            size="sm"
+            variant="ghost"
+            @click="openCommandPalette"
           >
-            <strong>{{ intent.label }}</strong>
-            <small>{{ intent.meta }}</small>
-          </button>
+            <Search :size="13" />
+            <kbd class="topbar-kbd">{{ isMac ? "⌘K" : "Ctrl K" }}</kbd>
+          </UiButton>
+          <a
+            class="demo-llms-link"
+            :href="llmsHref"
+            target="_blank"
+            rel="noopener"
+            >llms.txt ↗</a
+          >
+          <a
+            href="#compose"
+            class="overview-inline-link"
+            @click.exact.prevent="emit('navigate', 'compose')"
+          >
+            13 套主题 <ArrowUpRight :size="13" />
+          </a>
         </div>
       </div>
 
-      <div class="overview-flagship-header">
-        <div class="overview-flagship-title">
-          <Sparkles :size="14" aria-hidden="true" />
-          <span>精选主风格</span>
-        </div>
-        <a
-          href="#compose"
-          class="overview-inline-link"
-          @click.exact.prevent="emit('navigate', 'compose')"
-        >
-          全部 13 套主题包 <ArrowUpRight :size="13" />
-        </a>
-      </div>
-
-      <div class="overview-flagship-grid" role="group" aria-label="精选旗舰主风格体验卡">
+      <div class="overview-flagship-grid" role="group" aria-label="精选主题">
         <button
           v-for="pack in curatedFlagshipThemes"
           :key="pack.id"
@@ -437,20 +344,16 @@ const directoryTiers = computed(() =>
                 {{ isFlagshipActive(pack.id, pack.design, pack.mode) ? "当前" : "切换" }}
               </span>
             </div>
-            <p>{{ pack.craftNote }}</p>
           </div>
         </button>
       </div>
     </section>
 
-    <!-- 2. Aceternity-Style Visual Component Gallery (Click any card -> Dedicated Component Page) -->
-    <section class="overview-gallery-section" aria-label="组件展厅首页卡片">
+    <!-- 2. Clean Visual Component Gallery -->
+    <section class="overview-gallery-section" aria-label="组件展厅">
       <div class="overview-section-head">
-        <div>
-          <h2>组件展厅</h2>
-          <p>每个组件独立成页，点击卡片进入真机交互预览、Vue / React 双端代码与接口文档。</p>
-        </div>
-        <div class="core30-pillars" role="group" aria-label="按分类浏览组件卡片">
+        <h2>组件展厅</h2>
+        <div class="core30-pillars" role="group" aria-label="组件分类">
           <button
             v-for="tab in galleryTabs"
             :key="tab.id"
@@ -481,11 +384,8 @@ const directoryTiers = computed(() =>
           <div class="gallery-card-body">
             <div class="gallery-card-head">
               <strong>{{ comp.name }}</strong>
-              <span class="gallery-card-pill">
-                {{ CORE_30_SET.has(comp.name) ? "Core 30" : comp.tag }}
-              </span>
+              <span class="gallery-card-pill">{{ comp.tag }}</span>
             </div>
-            <p>{{ comp.summary }}</p>
           </div>
         </a>
       </div>
@@ -498,20 +398,17 @@ const directoryTiers = computed(() =>
         >
           {{
             galleryExpanded
-              ? "收起（仅看前 24 项）"
-              : `展开全部 ${filteredGallery.length} 个组件卡片`
+              ? "收起"
+              : `展开全部 (${filteredGallery.length})`
           }}
         </UiButton>
       </div>
     </section>
 
-    <!-- 3. Visual Weight System Ladder (Required Showcase) -->
-    <section class="overview-weight-section" aria-label="视觉重量阶梯示范">
+    <!-- 3. Visual Weight System (Zero-prose specimen) -->
+    <section class="overview-weight-section" aria-label="视觉重量">
       <div class="overview-section-head">
-        <div>
-          <h2>视觉重量</h2>
-          <p>surface 五阶 + inverse 锚点，一页一个重心；切换上方主题包自动派生跟随。</p>
-        </div>
+        <h2>视觉重量</h2>
         <div class="overview-weight-badges" aria-label="状态色">
           <UiBadge tone="success">已对齐</UiBadge>
           <UiBadge tone="warning">待确认</UiBadge>
@@ -520,118 +417,44 @@ const directoryTiers = computed(() =>
         </div>
       </div>
 
-      <div class="overview-weight-ladder" role="list" aria-label="surface 阶梯色板">
+      <div class="overview-weight-ladder" role="list" aria-label="surface 阶梯">
         <div class="overview-weight-rung" role="listitem" data-rung="sunken">
-          <strong>sunken</strong><span>侧栏 / 顶栏锚点档</span>
+          <strong>sunken</strong>
           <code>--ui-surface-sunken</code>
         </div>
         <div class="overview-weight-rung" role="listitem" data-rung="canvas">
-          <strong>canvas</strong><span>页面底</span>
+          <strong>canvas</strong>
           <code>--ui-surface-canvas</code>
         </div>
         <div class="overview-weight-rung" role="listitem" data-rung="panel">
-          <strong>panel</strong><span>默认卡片</span>
+          <strong>panel</strong>
           <code>--ui-surface-panel</code>
         </div>
         <div class="overview-weight-rung" role="listitem" data-rung="raised">
-          <strong>raised</strong><span>抬升 / 主指标</span>
+          <strong>raised</strong>
           <code>--ui-surface-raised</code>
         </div>
         <div class="overview-weight-rung" role="listitem" data-rung="inverse">
-          <strong>inverse</strong><span>深色锚点 · 一页一个</span>
+          <strong>inverse</strong>
           <code>--ui-surface-inverse</code>
         </div>
       </div>
 
       <div class="overview-weight-grid">
-        <UiStatCard
-          label="本月调用"
-          value="128,430"
-          delta="+12.4%"
-          delta-tone="success"
-          hint="默认档：panel + 数字权重"
-        />
-        <UiStatCard
-          label="活跃工作区"
-          value="42"
-          emphasis="primary"
-          delta="+3"
-          delta-tone="success"
-          hint="primary：raised + 数字强档"
-        />
-        <UiStatCard
-          label="待处理告警"
-          value="3"
-          emphasis="inverse"
-          delta="-2"
-          delta-tone="warning"
-          hint="inverse 锚点：全页唯一重心"
-        />
-        <UiPanel title="锚点卡" description='emphasis="inverse"' emphasis="inverse">
-          <p class="ui-text-muted">深色锚点承载全页最重要的结论，其余内容退回 panel / canvas。</p>
+        <UiStatCard label="本月调用" value="128,430" delta="+12.4%" delta-tone="success" />
+        <UiStatCard label="活跃工作区" value="42" emphasis="primary" delta="+3" delta-tone="success" />
+        <UiStatCard label="待处理告警" value="3" emphasis="inverse" delta="-2" delta-tone="warning" />
+        <UiPanel title="达成率" emphasis="inverse">
           <p class="ui-number" data-emphasis="strong">98.6%</p>
         </UiPanel>
       </div>
-
-      <div class="overview-weight-row">
-        <div class="overview-weight-text" aria-label="emphasis 文字阶梯">
-          <span class="ui-text-strong">strong 标题与结论</span>
-          <span class="ui-text-default">default 正文</span>
-          <span class="ui-text-muted">muted 次级说明</span>
-          <span class="ui-text-faint">faint 占位与装饰</span>
-        </div>
-        <div class="ui-actions" aria-label="按钮重量阶梯">
-          <UiButton variant="primary">主操作</UiButton>
-          <UiButton variant="secondary">次操作</UiButton>
-          <UiButton variant="outline">描边</UiButton>
-          <UiButton variant="ghost">幽灵</UiButton>
-        </div>
-      </div>
     </section>
 
-    <!-- 4. Full Component Search & AI Spec Inspector -->
-    <section class="overview-live-section" aria-label="全量组件检索与接口速查">
+    <!-- 4. Component Search & Inspector -->
+    <section class="overview-live-section" aria-label="组件检索">
       <div class="overview-grid">
         <CatalogSearchPanel @navigate="emit('navigate', $event)" />
       </div>
     </section>
-
-    <!-- 5. Collapsible Full Channel Directory -->
-    <details class="overview-disclosure">
-      <summary class="overview-disclosure-summary">
-        <span>按场景频道浏览 (9)</span>
-        <small>查看整页组合演示与实验室合集</small>
-      </summary>
-      <div class="overview-tier-columns" style="margin-top: 12px">
-        <div
-          v-for="tier in directoryTiers"
-          :key="tier.id"
-          class="overview-tier-card"
-        >
-          <div class="overview-tier-head">
-            <strong>{{ tier.label }}</strong>
-            <span>{{ tier.items.length }} 组</span>
-          </div>
-          <div class="overview-tier-links">
-            <a
-              v-for="item in tier.items"
-              :key="item.id"
-              :href="'#' + item.primaryId"
-              class="overview-tier-link"
-              @click.exact.prevent="emit('navigate', item.primaryId)"
-            >
-              <div>
-                <strong>{{ item.label }}</strong>
-                <small>{{ item.subtitle }}</small>
-              </div>
-              <span class="overview-tier-count">
-                <template v-if="item.count">{{ item.count }}</template>
-                <ArrowUpRight :size="13" aria-hidden="true" />
-              </span>
-            </a>
-          </div>
-        </div>
-      </div>
-    </details>
   </div>
 </template>

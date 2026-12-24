@@ -424,8 +424,8 @@ test("homepage gallery cards open dedicated #component/<Name> pages with live pr
   await page.goto("/#overview");
   await expect(page.getByRole("heading", { name: "组件展厅", exact: true })).toBeVisible();
 
-  // Filter to 8 new charts and click UiSankeyChart card -> dedicated page
-  await page.getByRole("button", { name: "8 大图表 (8)", exact: true }).click();
+  // Filter to 数据与图表 and click UiSankeyChart card -> dedicated page
+  await page.getByRole("button", { name: "数据与图表", exact: true }).click();
   const sankeyCard = page.locator(".gallery-card", { hasText: "UiSankeyChart" }).first();
   await expect(sankeyCard).toBeVisible();
   await sankeyCard.click();

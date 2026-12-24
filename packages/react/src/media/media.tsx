@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent as ReactKeyboardEvent, type ReactNode } from "react";
 import { classes, UiButton, useUiLocale } from "../primitives/primitives.js";
 
 export interface MediaGalleryItem {
@@ -407,5 +407,209 @@ export function UiCanvasToolbar({
 
       {children ? <div className="ui-canvas-toolbar-group">{children}</div> : null}
     </div>
+  );
+}
+
+export interface UiCarouselSlide {
+  id: string;
+  title: string;
+  subtitle?: string;
+  badge?: string;
+  imageUrl?: string;
+  accent?: string;
+}
+
+export interface UiCarouselProps {
+  slides: ReadonlyArray<UiCarouselSlide>;
+  index?: number;
+  defaultIndex?: number;
+  onIndexChange?: (index: number) => void;
+  renderSlide?: (slide: UiCarouselSlide, index: number, active: boolean) => ReactNode;
+  label?: string;
+  loop?: boolean;
+  showArrows?: boolean;
+  showDots?: boolean;
+  autoPlayMs?: number;
+  aspectRatio?: string;
+  className?: string;
+}
+
+export function UiCarousel({
+  slides,
+  index,
+  defaultIndex = 0,
+  onIndexChange,
+  renderSlide,
+  label = "轮播展示",
+  loop = true,
+  showArrows = true,
+  showDots = true,
+  autoPlayMs = 0,
+  aspectRatio = "16 / 9",
+  className,
+}: UiCarouselProps) {
+  const [internal, setInternal] = useState(defaultIndex);
+  const [paused, setPaused] = useState(false);
+  const trackRef = useRef<HTMLDivElement>(null);
+  const lockRef = useRef(false);
+  const lockTimerRef = useRef<number | undefined>(undefined);
+
+  const total = slides.length;
+  const rawIndex = index !== undefined ? index : internal;
+  const safeIndex = total > 0 ? ((rawIndex % total) + total) % total : 0;
+  const canPrev = total > 1 && (loop || safeIndex > 0);
+  const canNext = total > 1 && (loop || safeIndex < total - 1);
+
+  function goTo(next: number, smooth = true) {
+    if (!total) return;
+    const clamped = loop
+      ? ((next % total) + total) % total
+      : Math.max(0, Math.min(total - 1, next));
+    if (index === undefined) setInternal(clamped);
+    onIndexChange?.(clamped);
+    const el = trackRef.current;
+    if (!el) return;
+    const reduced =
+      typeof window !== "undefined" &&
+      window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    lockRef.current = true;
+    if (lockTimerRef.current) window.clearTimeout(lockTimerRef.current);
+    el.scrollTo({
+      left: clamped * el.clientWidth,
+      behavior: smooth && !reduced ? "smooth" : "auto",
+    });
+    lockTimerRef.current = window.setTimeout(() => {
+      lockRef.current = false;
+    }, 360);
+  }
+
+  useEffect(() => {
+    if (!autoPlayMs || autoPlayMs < 1000 || total < 2 || paused) return;
+    if (
+      typeof window !== "undefined" &&
+      window.matchMedia?.("(prefers-reduced-motion: reduce)").matches
+    ) {
+      return;
+    }
+    const id = window.setInterval(() => goTo(safeIndex + 1), autoPlayMs);
+    return () => window.clearInterval(id);
+  }, [autoPlayMs, paused, safeIndex, total]);
+
+  useEffect(() => {
+    return () => {
+      if (lockTimerRef.current) window.clearTimeout(lockTimerRef.current);
+    };
+  }, []);
+
+  function onKeyDown(event: ReactKeyboardEvent<HTMLElement>) {
+    if (event.key === "ArrowLeft" && canPrev) {
+      event.preventDefault();
+      goTo(safeIndex - 1);
+    } else if (event.key === "ArrowRight" && canNext) {
+      event.preventDefault();
+      goTo(safeIndex + 1);
+    }
+  }
+
+  return (
+    <section
+      className={classes("ui-carousel", className)}
+      role="region"
+      aria-roledescription="carousel"
+      aria-label={label}
+      tabIndex={0}
+      onKeyDown={onKeyDown}
+      onPointerEnter={() => setPaused(true)}
+      onPointerLeave={() => setPaused(false)}
+      onFocus={() => setPaused(true)}
+      onBlur={() => setPaused(false)}
+    >
+      <div className="ui-carousel-stage" style={{ aspectRatio }}>
+        <div
+          ref={trackRef}
+          className="ui-carousel-track"
+          onScroll={() => {
+            if (lockRef.current) return;
+            const el = trackRef.current;
+            if (!el || el.clientWidth <= 0) return;
+            const idx = Math.round(el.scrollLeft / el.clientWidth);
+            if (idx >= 0 && idx < total && idx !== safeIndex) {
+              if (index === undefined) setInternal(idx);
+              onIndexChange?.(idx);
+            }
+          }}
+        >
+          {slides.map((slide, idx) => (
+            <div
+              key={slide.id}
+              className="ui-carousel-slide"
+              role="group"
+              aria-roledescription="slide"
+              aria-label={`${idx + 1} / ${total}: ${slide.title}`}
+              style={slide.accent ? ({ "--ui-carousel-accent": slide.accent } as CSSProperties) : undefined}
+            >
+              {renderSlide ? (
+                renderSlide(slide, idx, idx === safeIndex)
+              ) : (
+                <>
+                  {slide.imageUrl ? (
+                    <img src={slide.imageUrl} alt={slide.title} className="ui-carousel-img" loading="lazy" />
+                  ) : (
+                    <div className="ui-carousel-art" aria-hidden="true" />
+                  )}
+                  <div className="ui-carousel-caption">
+                    {slide.badge ? <span className="ui-carousel-badge">{slide.badge}</span> : null}
+                    <strong>{slide.title}</strong>
+                    {slide.subtitle ? <p>{slide.subtitle}</p> : null}
+                  </div>
+                </>
+              )}
+            </div>
+          ))}
+        </div>
+        {showArrows && total > 1 ? (
+          <>
+            <button
+              type="button"
+              className="ui-carousel-nav ui-carousel-prev"
+              aria-label="上一张"
+              disabled={!canPrev}
+              onClick={() => goTo(safeIndex - 1)}
+            >
+              <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M10 3.5 5.5 8 10 12.5" />
+              </svg>
+            </button>
+            <button
+              type="button"
+              className="ui-carousel-nav ui-carousel-next"
+              aria-label="下一张"
+              disabled={!canNext}
+              onClick={() => goTo(safeIndex + 1)}
+            >
+              <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M6 3.5 10.5 8 6 12.5" />
+              </svg>
+            </button>
+          </>
+        ) : null}
+      </div>
+      {showDots && total > 1 ? (
+        <div className="ui-carousel-dots" role="tablist" aria-label={`${label} 指示器`}>
+          {slides.map((slide, idx) => (
+            <button
+              key={slide.id}
+              type="button"
+              role="tab"
+              className="ui-carousel-dot"
+              aria-selected={idx === safeIndex}
+              data-active={idx === safeIndex || undefined}
+              aria-label={`切换到第 ${idx + 1} 张：${slide.title}`}
+              onClick={() => goTo(idx)}
+            />
+          ))}
+        </div>
+      ) : null}
+    </section>
   );
 }

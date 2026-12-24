@@ -158,6 +158,18 @@ UiWordSwitch 和 UiFoldedNote 分别吸收文字切换、纸张折角与渐进�
 ### 5. 2026-12-24（`v1.30.0`）桌面端 Islands 工作台母版与侧栏运行状态胶囊（净室吸收）
 
 - **原生级桌面工作台母版（方法论参考 `daedlock/hyperbox`，GPL-3.0 严格零源码拷贝、100% 净室 MIT 自研）**：提炼现代原生桌面客户端的核心工程质感——4 阶中性明度表面阶梯（`shell` → `island` → `subtle` → `raised`）、`islands / classic / inverted` 三态工作区布局、`13px` 桌面密度与 `34px` 单行列表、`2px` 左侧垂直聚焦条、无糊紧凑 `Ctrl+K` 指令面板（`440px` / `11vh` / 独立拆分 `<kbd>` 键帽 / 底部 `mask-image` 渐隐）、`system / full / reduced` 三态动效开关与防浏览器泄漏守卫（`installDesktopNativeGuards`），以及用于宿主窗口防闪烁的 `resolveDesktopHostBackground()`。
+
+### 6. 2026-12-24（`v1.35.0`）精工输入六件套与触感物理吸收（`komako-workshop/stringers`）
+
+- **触感硬件级输入六件套（方法论参考 [`komako-workshop/stringers`](https://github.com/komako-workshop/stringers) MIT 60fps 动效库与 `craft-floor.md` 工艺底线，100% Web CSS/Vue/React 原生令牌自研）**：
+  - **`UiSwitch`（Toggle 开关）**：凹槽机械轨道 + 内嵌 `I / ○` 微蚀刻态 + 陶瓷高光旋钮 + 按压液态拉伸回弹（`sm / md / lg`）。
+  - **`UiSegmentedControl`（分段选择）**：深切凹槽底座 + `ResizeObserver` 实测 GPU 弹簧滑块（`.ui-seg-thumb`）+ 相邻态智能隐显分隔细线 + Roving 键盘焦点。
+  - **`UiSlider` & `UiRangeSlider`（范围滑块）**：精工凹槽轨 + 实时随区间点亮的精密刻度尺（参考 `spring-numeric-scale-slider`）+ 拖动手柄顶部的反色悬浮读数气泡；React 端 `UiRangeSlider` 彻底淘汰双原生 `<input type="range">`，升级为单轨双柄指针捕获自定义滑块。
+  - **`UiNumberInput`（Stepper 步进器）**：机械质感底座 + 矢量 `−/+` 按压阻尼键 + 方向感知弹性数字跃动（参考 `elastic-quantity-stepper`）。
+  - **`UiTagsInput`（标签输入）**：顶部实时 `N / max` 容量胶囊 + 弹簧入场芯片 + Backspace 二段预武装防误删 + 越界轻抖动。
+  - **`UiPinInput`（OTP 验证码格子，补齐 React 双端齐平）**：独立陶瓷数字格 + `3 — 3` / `4 — 4` 自动分组短横 + 聚焦呼吸光标 + 填满后左至右交错完成波纹（参考 `soft-violet-keypad-pulse`）。
+- **高频十件套 10/10 原生双端齐平对照（零外部重依赖，参考 `@awe0_io` 10 库清单，新增双端 `UiCarousel` 补齐最后缺口）**：
+  - `sonner` → `UiToastProvider` · `cmdk` → `UiCommand`/`UiSearchField` · `input-otp` → `UiPinInput` · `number-flow` → `UiRollingNumber`/`UiSlotCounter`/`UiNumberInput` · `embla-carousel` → `UiCarousel` · `dnd-kit` → `UiSortableList`/`UiFlipGroup` · `react-day-picker` → `UiDateRangePicker` · `react-dropzone` → `UiFilePicker` · `TanStack Table` → `UiDataTable`/`useTableColumns` · `floating-ui` → `UiTooltip`/`UiPopover`/`UiPopconfirm`。
 - **侧栏运行状态胶囊与三档自治模式（参考 `yushui2022/Moltskin-Browser`，MIT）**：在 Vue 与 React `/core` 双端新增 **`UiDesktopShell`** 与 **`UiRuntimeStatusPill`**（总导出增至 **523 = 270 Vue + 253 React**），为 AI 桌面客户端提供不污染主画布的侧栏遥测胶囊、三档自治开关（`审批 / 自动 / 专注`）与琥珀色审批拦截条（`.ui-desktop-approval-bar`），并升级 `UiCommand` 支持 `variant="desktop"`。
 
 ### 4. 2026-12-21（`v1.29.0`）静奢 10 组色阶、长虹折射与发布流水线变形卡吸收

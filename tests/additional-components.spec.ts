@@ -210,7 +210,7 @@ test("UiPopconfirm confirms inline and UiButton requires full hold duration", as
   await pop.getByRole("button", { name: "移除权限" }).click();
   await expect(page.getByText("已就近确认移除协作者权限。")).toBeVisible();
 
-  await nav(page, "资产总览");
+  await nav(page, "按钮与表单");
   await page.getByRole("button", { name: "切换德语长译文" }).click();
   const blockBtn = page.getByRole("button", {
     name: /Herunterladen und lokale/,
