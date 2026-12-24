@@ -223,7 +223,7 @@
   display: grid;
   place-items: center;
   border: 1px solid var(--ui-border);
-  border-radius: var(--ui-radius-md);
+  border-radius: 8px;
   font-size: 16px;
   color: var(--ui-muted);
   flex: none;
@@ -296,7 +296,7 @@
   }
 }
 
-
+/* === Task Log === */
 
 .ui-task-log {
   --task-bg: #1e1e22;
@@ -306,7 +306,7 @@
   color: var(--task-text);
   background: var(--task-bg);
   border: 1px solid #ffffff24;
-  border-radius: var(--ui-panel-radius);
+  border-radius: 13px;
   box-shadow:
     0 2px 4px #00000012,
     0 18px 48px #00000022;
@@ -356,7 +356,7 @@
   background: #28c840;
 }
 .ui-task-log[data-shell="windows"] {
-  border-radius: var(--ui-radius-md);
+  border-radius: 8px;
   --task-bg: #0d1117;
   --task-text: #dce5f3;
   --task-muted: #9daec4;
@@ -374,7 +374,7 @@
   padding: 6px 16px;
   flex: 0 1 260px;
   text-align: left;
-  border-radius: var(--ui-radius-md) 7px 0 0;
+  border-radius: 7px 7px 0 0;
 }
 .ui-task-tab-mark {
   align-self: center;
@@ -401,7 +401,7 @@
   color: var(--task-text);
   background-color: #ffffff08;
   border: 1px solid #ffffff25;
-  border-radius: var(--ui-radius-sm);
+  border-radius: 5px;
   padding: 5px 8px;
   font: inherit;
   min-width: 0;
@@ -415,7 +415,7 @@
   color: var(--task-text);
   background: #ffffff09;
   border: 1px solid #ffffff25;
-  border-radius: var(--ui-radius-sm);
+  border-radius: 5px;
   padding: 4px 8px;
   cursor: pointer;
   white-space: nowrap;
@@ -441,7 +441,7 @@
   overflow: auto;
   overscroll-behavior: contain;
   padding: 16px 18px;
-  outline-offset: -3px !important;
+  outline-offset: -3px;
 }
 .ui-task-row {
   display: grid;
@@ -581,7 +581,7 @@
   gap: 8px;
   padding: 5px 12px 5px 7px;
   border: 1px solid var(--ui-border);
-  border-radius: var(--ui-radius-pill);
+  border-radius: 999px;
   background: var(--ui-surface);
   color: var(--ui-text);
   font-size: 12px;
@@ -734,7 +734,7 @@
   min-height: 30px;
   padding: 4px 10px;
   border: 1px solid var(--ui-border);
-  border-radius: var(--ui-radius-pill);
+  border-radius: 999px;
   background: var(--ui-raised);
   color: var(--ui-text);
   font-size: 12px;
@@ -755,7 +755,7 @@
   gap: 10px;
   padding: 8px 12px;
   border: 1px solid var(--ui-border);
-  border-radius: var(--ui-radius-pill);
+  border-radius: 999px;
   background: var(--ui-surface);
   box-shadow: var(--ui-shadow);
 }
@@ -848,7 +848,7 @@
   background: #ffffff18;
 }
 
-
+/* 幽灵文本行内补全输入（Ghost Text Input） */
 .ui-ghost-input-wrap {
   display: grid;
   gap: 5px;
@@ -933,7 +933,7 @@
   gap: 4px;
   padding: 2px 7px;
   border: 1px solid var(--ui-border);
-  border-radius: var(--ui-radius-sm);
+  border-radius: 5px;
   background: var(--ui-soft);
   color: var(--ui-muted);
   font-family: var(--ui-font-mono);
@@ -956,7 +956,7 @@
   }
 }
 
-
+/* 受约束生成式 UI 渲染器（Generative UI View） */
 .ui-generative-view {
   display: grid;
   gap: 12px;
@@ -1134,7 +1134,7 @@
   }
 }
 
-
+/* ==================== UiCritiqueCard (image-sub2api-studio) ==================== */
 .ui-critique-card {
   display: grid;
   gap: 10px;
@@ -1173,7 +1173,7 @@
   min-width: 26px;
   height: 22px;
   padding: 0 7px;
-  border-radius: var(--ui-radius-pill);
+  border-radius: 999px;
   background: var(--ui-soft);
   border: 1px solid var(--ui-border);
   font-family: var(--ui-font-mono);
@@ -1204,7 +1204,7 @@
 }
 .ui-critique-list-block {
   padding: 8px 10px;
-  border-radius: var(--ui-radius-inner);
+  border-radius: calc(var(--ui-radius) - 2px);
   border: 1px solid var(--ui-border);
   background: var(--ui-soft);
 }
@@ -1230,7 +1230,7 @@
 .ui-critique-diff-box {
   margin: 0;
   padding: 10px 12px;
-  border-radius: var(--ui-radius-inner);
+  border-radius: calc(var(--ui-radius) - 2px);
   border: 1px solid var(--ui-border);
   background: var(--ui-soft);
   font-size: 12.5px;
@@ -1241,14 +1241,14 @@
 .ui-critique-diff-add {
   text-decoration: none;
   padding: 0 2px;
-  border-radius: var(--ui-radius-xs);
+  border-radius: 3px;
   background: color-mix(in srgb, var(--ui-success) 18%, transparent);
   color: var(--ui-text);
 }
 .ui-critique-diff-del {
   text-decoration: line-through;
   padding: 0 2px;
-  border-radius: var(--ui-radius-xs);
+  border-radius: 3px;
   background: color-mix(in srgb, var(--ui-danger) 16%, transparent);
   color: var(--ui-muted);
 }
@@ -1256,7 +1256,7 @@
   justify-content: flex-end;
 }
 
-
+/* ==================== UiPreviewBanner (craft-workshop) ==================== */
 .ui-preview-banner {
   display: flex;
   align-items: center;
@@ -1298,7 +1298,7 @@
 .ui-preview-banner-dot {
   width: 7px;
   height: 7px;
-  border-radius: var(--ui-radius-pill);
+  border-radius: 999px;
   background: currentColor;
   flex-shrink: 0;
 }
@@ -1307,7 +1307,7 @@
 }
 .ui-preview-banner-badge {
   padding: 1px 7px;
-  border-radius: var(--ui-radius-pill);
+  border-radius: 999px;
   font-size: 11px;
   background: color-mix(in srgb, currentColor 14%, transparent);
 }
@@ -1317,7 +1317,7 @@
   gap: 5px;
   height: 27px;
   padding: 0 10px;
-  border-radius: var(--ui-radius-inner);
+  border-radius: calc(var(--ui-radius) - 2px);
   border: 1px solid color-mix(in srgb, currentColor 28%, transparent);
   background: color-mix(in srgb, currentColor 10%, transparent);
   color: inherit;
@@ -1344,13 +1344,13 @@
 }
 .ui-preview-banner-kbd {
   padding: 1px 4px;
-  border-radius: var(--ui-radius-xs);
+  border-radius: 4px;
   border: 1px solid color-mix(in srgb, currentColor 26%, transparent);
   font-family: var(--ui-font-mono);
   font-size: 10px;
 }
 
-
+/* ==================== UiThemeTokenEditor (craft-workshop) ==================== */
 .ui-token-editor {
   display: grid;
   gap: 12px;
@@ -1383,7 +1383,7 @@
   gap: 5px;
   height: 26px;
   padding: 0 9px;
-  border-radius: var(--ui-radius-pill);
+  border-radius: 999px;
   border: 1px solid var(--ui-border);
   background: var(--ui-surface);
   color: var(--ui-text);
@@ -1400,7 +1400,7 @@
 .ui-token-preset-swatch {
   width: 9px;
   height: 9px;
-  border-radius: var(--ui-radius-pill);
+  border-radius: 999px;
   border: 1px solid color-mix(in srgb, var(--ui-text) 22%, transparent);
   flex-shrink: 0;
 }
@@ -1414,7 +1414,7 @@
   align-items: center;
   gap: 8px;
   padding: 6px 8px;
-  border-radius: var(--ui-radius-inner);
+  border-radius: calc(var(--ui-radius) - 2px);
   border: 1px solid var(--ui-border);
   background: var(--ui-surface);
   min-width: 0;
@@ -1425,7 +1425,7 @@
   height: 24px;
   padding: 0;
   border: 1px solid var(--ui-border);
-  border-radius: var(--ui-radius-sm);
+  border-radius: 5px;
   background: transparent;
   cursor: pointer;
   flex-shrink: 0;
@@ -1451,7 +1451,7 @@
   display: grid;
   grid-template-columns: 52px minmax(0, 1fr);
   overflow: hidden;
-  border-radius: var(--ui-radius-inner);
+  border-radius: calc(var(--ui-radius) - 2px);
   border: 1px solid var(--ui-te-border, var(--ui-border));
   background: var(--ui-te-canvas, var(--ui-bg));
   color: var(--ui-te-text, var(--ui-text));
@@ -1466,7 +1466,7 @@
 }
 .ui-token-preview-rail span {
   height: 6px;
-  border-radius: var(--ui-radius-pill);
+  border-radius: 999px;
   background: color-mix(in srgb, var(--ui-te-text, var(--ui-text)) 22%, transparent);
 }
 .ui-token-preview-rail span:first-child {
@@ -1479,7 +1479,7 @@
   display: grid;
   gap: 6px;
   padding: 10px 12px;
-  border-radius: var(--ui-radius-inner);
+  border-radius: calc(var(--ui-radius) - 3px);
   border: 1px solid var(--ui-te-border, var(--ui-border));
   background: var(--ui-te-surface, var(--ui-surface));
 }
@@ -1501,7 +1501,7 @@
 }
 .ui-token-preview-pill {
   padding: 2px 8px;
-  border-radius: var(--ui-radius-pill);
+  border-radius: 999px;
   font-size: 11px;
   font-weight: 600;
   background: var(--ui-te-accent, var(--ui-primary));
@@ -1514,7 +1514,7 @@
   gap: 5px;
   height: 28px;
   padding: 0 10px;
-  border-radius: var(--ui-radius-inner);
+  border-radius: calc(var(--ui-radius) - 2px);
   border: 1px solid var(--ui-border);
   background: var(--ui-surface);
   color: var(--ui-text);
@@ -1551,7 +1551,7 @@
   }
 }
 
-
+/* === Agent Tri-Mode Workspace, Chat Message, Thinking, Approval & Citations === */
 
 .ui-agent-shell {
   display: grid;
@@ -1766,7 +1766,7 @@
 }
 .ui-chat-bubble {
   padding: 9px var(--ui-space-35);
-  border-radius: var(--ui-panel-radius);
+  border-radius: 14px;
   border: 1px solid color-mix(in srgb, var(--ui-border) 55%, transparent);
   background: var(--ui-soft);
   color: var(--ui-text);
@@ -2010,7 +2010,7 @@ a.ui-citation-link:hover {
   line-height: 1.45;
 }
 
-
+/* v1.1.0 Agent UI 进阶：代码块、/ 斜杠命令、计划条与回答反馈 */
 .ui-code-block {
   display: grid;
   border: 1px solid color-mix(in srgb, var(--ui-border) 75%, transparent);
@@ -2292,7 +2292,7 @@ a.ui-citation-link:hover {
     border-top: 1px solid var(--ui-border);
   }
 }
-
+/* Batch 1–4 · Multi-Agent, Orchestration & Multimodal Surfaces */
 .ui-context-meter,
 .ui-agent-queue,
 .ui-prompt-compare-col,
@@ -2407,7 +2407,7 @@ a.ui-citation-link:hover {
   background: color-mix(in srgb, var(--ui-accent-soft) 35%, var(--ui-surface));
 }
 
-
+/* Batch 2 · Domain 04 AI Orchestration, Eval & Memory (6) */
 .ui-var-chip {
   display: inline-flex;
   align-items: center;
@@ -2465,7 +2465,7 @@ a.ui-citation-link:hover {
   background: var(--ui-accent);
 }
 
-
+/* Inline AI Decision / Choice Poll (clean-room Cult-UI-inspired) */
 .ui-choice-poll {
   display: grid;
   gap: var(--ui-space-25);
@@ -2565,7 +2565,7 @@ a.ui-citation-link:hover {
   background: transparent;
 }
 .ui-choice-poll[data-multiple="true"] .ui-choice-poll-indicator {
-  border-radius: var(--ui-radius-sm);
+  border-radius: 5px;
 }
 .ui-choice-poll-option[data-selected="true"] .ui-choice-poll-indicator {
   border-color: var(--ui-accent);

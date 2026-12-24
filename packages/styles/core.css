@@ -7,7 +7,7 @@
 :where(.ui-theme) :where(button, input, select, textarea) {
   font: inherit;
 }
-.ui-theme {
+:where(.ui-theme) {
   --ui-border-subtle: color-mix(in srgb, var(--ui-border) 64%, transparent);
   --ui-border-strong: color-mix(in srgb, var(--ui-input-border) 80%, var(--ui-border));
   --ui-control-track: color-mix(in srgb, var(--ui-muted) 28%, var(--ui-border));
@@ -17,25 +17,12 @@
   --ui-control-thumb-shadow: 0 0 0 0.5px rgba(15, 23, 42, 0.08), 0 1px 2px rgba(15, 23, 42, 0.15), 0 2px 5px rgba(15, 23, 42, 0.07);
   --ui-ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
   --ui-ease-snappy: cubic-bezier(0.2, 0.9, 0.3, 1.06);
-  
+  /* 4-Step Optical Layered Elevation & Top Specular Rim (2026 Quiet-Luxury Craft) */
   --ui-rim-top: inset 0 1px 0 color-mix(in srgb, #ffffff 72%, transparent);
   --ui-shadow-optical-sm: 0 0 0 1px color-mix(in srgb, var(--ui-border) 88%, transparent), 0 1px 1px -0.5px rgba(15, 23, 42, 0.04), 0 3px 3px -1.5px rgba(15, 23, 42, 0.04);
   --ui-shadow-optical-md: 0 0 0 1px color-mix(in srgb, var(--ui-border) 92%, transparent), 0 1px 1px -0.5px rgba(15, 23, 42, 0.05), 0 3px 3px -1.5px rgba(15, 23, 42, 0.05), 0 6px 6px -3px rgba(15, 23, 42, 0.05), 0 12px 12px -6px rgba(15, 23, 42, 0.04);
   --ui-shadow-optical-lg: 0 0 0 1px color-mix(in srgb, var(--ui-border) 96%, transparent), 0 2px 2px -1px rgba(15, 23, 42, 0.06), 0 6px 6px -3px rgba(15, 23, 42, 0.06), 0 14px 18px -8px rgba(15, 23, 42, 0.08), 0 28px 38px -14px rgba(15, 23, 42, 0.12);
   --ui-corner-shape: squircle;
-  
-  --ui-radius-xs: min(calc(var(--ui-radius)*.5),4px);
-  --ui-radius-sm: min(calc(var(--ui-radius)*.75),6px);
-  --ui-radius-md: min(var(--ui-radius),10px);
-  --ui-radius-lg: min(calc(var(--ui-radius)*1.5),14px);
-  --ui-radius-xl: min(calc(var(--ui-radius)*2),18px);
-  --ui-radius-control: var(--ui-radius);
-  --ui-radius-field: min(var(--ui-radius),12px);
-  --ui-radius-inner: max(0px,calc(min(var(--ui-radius),14px) - 3px));
-  --ui-radius-chip: var(--ui-radius);
-  --ui-border-control: color-mix(in srgb, var(--ui-border) 72%, transparent);
-  --ui-shadow-control: var(--ui-rim-top), 0 1px 2px color-mix(in srgb, var(--ui-text) 5%, transparent);
-  --ui-shadow-track: inset 0 1px 3px color-mix(in srgb, var(--ui-text) 7%, transparent), inset 0 0 0 1px var(--ui-border-control);
   text-autospace: normal;
   font-kerning: normal;
   font-optical-sizing: auto;
@@ -103,11 +90,10 @@
   min-width: 0;
   min-height: var(--ui-control);
   padding: 6px 13px;
-  border: 1px solid var(--ui-border-control);
-  border-radius: var(--ui-radius-control);
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-radius);
   color: var(--ui-text);
-  background: color-mix(in srgb, var(--ui-soft) 28%, var(--ui-surface));
-  box-shadow: var(--ui-shadow-control);
+  background: var(--ui-surface);
   font-weight: 500;
   cursor: pointer;
   line-height: 1.35;
@@ -130,9 +116,9 @@
     border-color: var(--ui-border-strong, color-mix(in srgb, var(--ui-input-border) 72%, var(--ui-border)));
   }
   .ui-button[data-variant="primary"]:hover:not(:disabled):not([aria-disabled="true"]) {
-    background: linear-gradient(180deg, color-mix(in srgb, var(--ui-accent) 90%, #ffffff), color-mix(in srgb, var(--ui-accent) 88%, var(--ui-text)));
+    background: linear-gradient(180deg, color-mix(in srgb, var(--ui-accent) 82%, #ffffff), color-mix(in srgb, var(--ui-accent) 92%, #000000));
     transform: translateY(-1px);
-    box-shadow: inset 0 1px 0 color-mix(in srgb, var(--ui-on-accent) 22%, transparent), inset 0 -1px 0 color-mix(in srgb, var(--ui-text) 14%, transparent), 0 6px 16px -6px color-mix(in srgb, var(--ui-accent) 42%, transparent);
+    box-shadow: inset 0 1px 0 color-mix(in srgb, var(--ui-on-accent) 28%, transparent), inset 0 -1px 0 color-mix(in srgb, var(--ui-text) 18%, transparent), 0 8px 20px -6px color-mix(in srgb, var(--ui-accent) 55%, transparent);
   }
   .ui-button[data-variant="primary"]:hover svg { transform: translateX(2px); }
   .ui-button[data-variant="link"]:hover:not(:disabled):not([aria-disabled="true"]) {
@@ -189,15 +175,15 @@
   transition: none;
 }
 .ui-button[data-variant="primary"] {
-  background: linear-gradient(180deg, color-mix(in srgb, var(--ui-accent) 94%, #ffffff), color-mix(in srgb, var(--ui-accent) 90%, var(--ui-text)));
+  background: linear-gradient(180deg, color-mix(in srgb, var(--ui-accent) 88%, #ffffff), color-mix(in srgb, var(--ui-accent) 94%, #000000));
   color: var(--ui-on-accent);
-  border-color: color-mix(in srgb, var(--ui-accent) 72%, var(--ui-text));
+  border-color: color-mix(in srgb, var(--ui-accent) 78%, #000000);
   font-weight: 600;
   letter-spacing: .01em;
   box-shadow:
     inset 0 1px 0 color-mix(in srgb, var(--ui-on-accent) 24%, transparent),
     inset 0 -1px 0 color-mix(in srgb, var(--ui-text) 16%, transparent),
-    0 3px 10px -4px color-mix(in srgb, var(--ui-accent) 38%, transparent);
+    0 4px 14px -4px color-mix(in srgb, var(--ui-accent) 48%, transparent);
 }
 .ui-button[data-variant="primary"] svg { transition: transform var(--ui-fast) var(--ui-ease-out, var(--ui-ease)); }
 .ui-button[data-variant="ghost"] {
@@ -253,11 +239,11 @@
   width: 100%;
   min-width: 0;
   padding: 6px 11px;
-  border: 1px solid color-mix(in srgb, var(--ui-input-border) 52%, var(--ui-border));
-  border-radius: var(--ui-radius-field);
+  border: 1px solid color-mix(in srgb, var(--ui-input-border) 68%, var(--ui-border));
+  border-radius: var(--ui-radius);
   color: var(--ui-text);
   background-color: var(--ui-surface);
-  box-shadow: inset 0 1px 2px color-mix(in srgb, var(--ui-text) 4%, transparent);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.025);
   line-height: 1.35;
   transition:
     border-color var(--ui-fast) var(--ui-ease-smooth, var(--ui-ease)),
@@ -312,7 +298,7 @@ select.ui-input,
   align-items: center;
   gap: 5px;
   padding: 2px 8px;
-  border-radius: var(--ui-radius-chip);
+  border-radius: 5px;
   font-size: 0.82em;
   line-height: 1.7;
   font-weight: 500;
@@ -507,9 +493,9 @@ select.ui-input,
 .ui-switch-track {
   width: 36px;
   height: 20px;
-  border-radius: var(--ui-radius-pill);
-  background: var(--ui-control-track);
-  box-shadow: inset 0 1px 3px color-mix(in srgb, var(--ui-text) 14%, transparent), inset 0 0 0 1px color-mix(in srgb, var(--ui-text) 5%, transparent);
+  border-radius: 999px;
+  background: var(--ui-control-track, color-mix(in srgb, var(--ui-muted) 32%, var(--ui-border)));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ui-text) 6%, transparent);
   display: flex;
   align-items: center;
   padding: 2px;
@@ -536,8 +522,7 @@ select.ui-input,
   transform: scale(0.94);
 }
 .ui-switch input:checked + .ui-switch-track {
-  background: linear-gradient(180deg, color-mix(in srgb, var(--ui-accent) 92%, #ffffff), color-mix(in srgb, var(--ui-accent) 90%, var(--ui-text)));
-  box-shadow: inset 0 1px 2px color-mix(in srgb, var(--ui-text) 18%, transparent), inset 0 0 0 1px color-mix(in srgb, var(--ui-accent) 70%, var(--ui-text));
+  background: var(--ui-accent);
 }
 .ui-switch input:checked + .ui-switch-track > span {
   transform: translateX(16px);
@@ -622,7 +607,7 @@ select.ui-input,
   max-width: 100%;
   overflow-x: auto;
   border: 1px solid var(--ui-border);
-  border-radius: min(var(--ui-radius),12px);
+  border-radius: min(var(--ui-radius), 12px);
 }
 .ui-table-scroll[data-sticky-header="true"] {
   overflow-y: auto;
@@ -793,7 +778,7 @@ select.ui-input,
     transform var(--ui-fast) var(--ui-ease-snappy, var(--ui-ease));
 }
 .ui-checkbox {
-  border-radius: var(--ui-radius-sm);
+  border-radius: 5px;
 }
 @media (hover: hover) and (pointer: fine) {
   :is(.ui-checkbox, .ui-radio):hover:not(:disabled):not([data-state="checked"]):not([data-state="indeterminate"]):not(:checked) {
@@ -917,7 +902,7 @@ select.ui-input,
   bottom: 0;
   width: 100px;
   height: 2px;
-  border-radius: var(--ui-radius-pill);
+  border-radius: 999px;
   background: var(--ui-accent);
   transform-origin: left center;
   transform: translate3d(var(--ui-tab-indicator-x, 0px), 0, 0)
@@ -1031,7 +1016,7 @@ select.ui-input,
 .ui-tooltip {
   z-index: calc(var(--ui-overlay-z) + 10);
   border: 1px solid var(--ui-border);
-  border-radius: min(var(--ui-radius),12px);
+  border-radius: min(var(--ui-radius), 12px);
   background: var(--ui-raised);
   color: var(--ui-text);
   box-shadow: var(--ui-overlay-shadow);
@@ -1092,7 +1077,7 @@ select.ui-input,
   height: 20px;
   padding: 0 5px;
   border: 1px solid color-mix(in srgb, var(--ui-border) 88%, var(--ui-text));
-  border-radius: var(--ui-radius-sm);
+  border-radius: 5px;
   background: color-mix(in srgb, var(--ui-soft) 72%, var(--ui-surface));
   box-shadow:
     inset 0 1px 0 color-mix(in srgb, #fff 50%, transparent),
@@ -1280,7 +1265,7 @@ select.ui-input,
   gap: 10px;
   padding: 12px 14px;
   border: 1px solid var(--ui-border);
-  border-radius: min(var(--ui-radius),12px);
+  border-radius: min(var(--ui-radius), 12px);
   background: var(--ui-soft);
 }
 .ui-alert:not(:has(p)) {
@@ -1347,7 +1332,7 @@ select.ui-input,
   overflow: hidden;
   display: block;
   height: 12px;
-  border-radius: var(--ui-radius-xs);
+  border-radius: 4px;
   background: var(--ui-soft);
   contain: strict;
 }
@@ -1394,7 +1379,7 @@ select.ui-input,
 .ui-progress-track {
   overflow: hidden;
   height: 7px;
-  border-radius: var(--ui-radius-md);
+  border-radius: 7px;
   background: var(--ui-border);
   contain: strict;
 }
@@ -1754,7 +1739,7 @@ select.ui-input,
   white-space: nowrap;
   background: transparent;
   border: 0;
-  border-radius: var(--ui-radius-xs);
+  border-radius: 4px;
   color: inherit;
   padding: 2px 4px;
   margin: -2px -4px;
@@ -1802,7 +1787,7 @@ select.ui-input,
   position: relative;
   flex: 1;
   height: 4px;
-  border-radius: var(--ui-radius-pill);
+  border-radius: 999px;
   background: color-mix(in srgb, var(--ui-border) 90%, var(--ui-soft));
 }
 .ui-slider-range {
@@ -1851,7 +1836,7 @@ select.ui-input,
   min-height: var(--ui-control);
   padding: 7px;
   border: 1px solid var(--ui-input-border);
-  border-radius: min(var(--ui-radius),12px);
+  border-radius: min(var(--ui-radius), 12px);
   background: var(--ui-surface);
 }
 .ui-tags:focus-within {
@@ -1867,7 +1852,7 @@ select.ui-input,
   align-items: center;
   gap: 6px;
   padding: 2px 7px;
-  border-radius: var(--ui-radius-xs);
+  border-radius: 4px;
   background: var(--ui-accent-soft);
   color: var(--ui-accent);
   font-size: 0.9em;
@@ -1891,7 +1876,7 @@ select.ui-input,
   border: 0;
   background: transparent;
   color: var(--ui-text);
-  outline: none !important;
+  outline: none;
 }
 .ui-command-list {
   max-height: 320px;
@@ -1956,7 +1941,7 @@ select.ui-input,
   text-align: center;
   padding: 24px;
   border: 1px dashed var(--ui-input-border);
-  border-radius: min(var(--ui-radius),12px);
+  border-radius: min(var(--ui-radius), 12px);
   background: var(--ui-soft);
 }
 .ui-file-drop strong {
@@ -2010,7 +1995,7 @@ select.ui-input,
 .ui-split-group {
   height: 320px !important;
   border: 1px solid var(--ui-border);
-  border-radius: min(var(--ui-radius),12px);
+  border-radius: min(var(--ui-radius), 12px);
 }
 .ui-split-panel {
   padding: 16px;
@@ -2030,7 +2015,7 @@ select.ui-input,
 .ui-resize-handle > span {
   height: 28px;
   width: 3px;
-  border-radius: var(--ui-radius-xs);
+  border-radius: 3px;
   background: var(--ui-input-border);
 }
 .ui-resize-handle[data-state="drag"],
@@ -2227,9 +2212,9 @@ select.ui-input,
   }
 }
 
+/* === Choice Controls === */
 
-
-
+/* Numeric, choice and metadata primitives work with every visual language. */
 .ui-number-input {
   display: inline-flex;
   align-items: center;
@@ -2419,9 +2404,9 @@ select.ui-input,
   }
 }
 
+/* === Settings & Viewport Preview === */
 
-
-
+/* One continuous settings surface, grouped by decision rather than by control. */
 .ui-settings-section {
   container: settings-section / inline-size;
   padding: 26px 0;
@@ -2500,7 +2485,7 @@ select.ui-input,
   min-width: 0;
   border: 1px solid var(--ui-border);
   background: var(--ui-surface);
-  border-radius: var(--ui-radius-lg);
+  border-radius: 10px;
   overflow: hidden;
   color: var(--ui-text);
 }
@@ -2519,7 +2504,7 @@ select.ui-input,
   padding: 8px 10px;
   color: var(--ui-muted);
   background: transparent;
-  border-radius: var(--ui-radius-sm);
+  border-radius: 5px;
   font-size: 12px;
 }
 .ui-viewport-frame button[aria-pressed="true"] {
@@ -2560,7 +2545,7 @@ select.ui-input,
   border: 1px solid var(--ui-border);
   background: var(--ui-canvas);
   color: var(--ui-text);
-  border-radius: var(--ui-radius-xs);
+  border-radius: 4px;
   padding: 4px;
 }
 .ui-viewport-stage {
@@ -2624,7 +2609,7 @@ select.ui-input,
   accent-color: var(--ui-accent);
 }
 
-
+/* === Refero Craft Utilities (Typography Balance & Media Slot) === */
 
 .ui-panel-title,
 .ui-dialog-title,
@@ -2673,7 +2658,7 @@ select.ui-input,
   line-height: 1.5;
 }
 
-
+/* === Conversion CTA Band & Site Footer === */
 
 .ui-cta-band {
   display: grid;
@@ -2884,7 +2869,7 @@ select.ui-input,
   text-overflow: ellipsis;
 }
 
-
+/* Instant synchronized theme transitions without staggered white/dark flash */
 [data-ui-theme-switching="true"],
 [data-ui-theme-switching="true"] *,
 [data-ui-theme-switching="true"] *::before,
@@ -2897,7 +2882,7 @@ select.ui-input,
   animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-
+/* Desktop frameless window regions (Electron / WebView2 / Tauri) */
 .ui-window-drag {
   -webkit-app-region: drag;
   app-region: drag;
@@ -2909,7 +2894,7 @@ select.ui-input,
   app-region: no-drag;
 }
 
-
+/* Mobile viewport & hardware safe-area utilities */
 .ui-viewport-dvh {
   min-height: 100vh;
   min-height: 100dvh;
@@ -2925,7 +2910,7 @@ select.ui-input,
   padding-right: env(safe-area-inset-right, 0px);
 }
 
-
+/* Restrained tiered motion & ambient surface primitives */
 .ui-bounce-in {
   animation: ui-bounce-in 700ms cubic-bezier(0.22, 1.15, 0.36, 1) both;
 }
@@ -3061,7 +3046,7 @@ select.ui-input,
   gap: 6px;
   padding: 3px 9px;
   border: 1px solid var(--ui-border);
-  border-radius: var(--ui-radius-pill);
+  border-radius: 999px;
   background: var(--ui-lifecycle-bg);
   color: var(--ui-text);
   font-size: 12px;
@@ -3111,7 +3096,7 @@ select.ui-input,
 }
 .ui-task-lifecycle-evidence {
   padding: 1px 5px;
-  border-radius: var(--ui-radius-xs);
+  border-radius: 4px;
   background: color-mix(in srgb, var(--ui-surface) 75%, transparent);
   color: var(--ui-muted);
   font-family: var(--ui-font-mono);
@@ -3120,7 +3105,7 @@ select.ui-input,
 .ui-task-lifecycle-action {
   padding: 1px 7px;
   border: 1px solid color-mix(in srgb, var(--ui-lifecycle-color) 42%, var(--ui-border));
-  border-radius: var(--ui-radius-pill);
+  border-radius: 999px;
   background: var(--ui-surface);
   color: var(--ui-text);
   font-size: 11px;
@@ -3141,7 +3126,7 @@ select.ui-input,
   background: var(--ui-soft);
 }
 .ui-locale-switcher[data-variant="pill"] {
-  border-radius: var(--ui-radius-pill);
+  border-radius: 999px;
 }
 .ui-locale-switcher-btn {
   display: inline-flex;
@@ -3150,7 +3135,7 @@ select.ui-input,
   min-height: 28px;
   padding: 3px 9px;
   border: 1px solid transparent;
-  border-radius: var(--ui-radius-inner);
+  border-radius: calc(var(--ui-radius) - 2px);
   background: transparent;
   color: var(--ui-muted);
   font-size: 12px;
@@ -3158,7 +3143,7 @@ select.ui-input,
   cursor: pointer;
 }
 .ui-locale-switcher[data-variant="pill"] .ui-locale-switcher-btn {
-  border-radius: var(--ui-radius-pill);
+  border-radius: 999px;
 }
 .ui-locale-switcher-btn[aria-pressed="true"] {
   background: var(--ui-surface);
@@ -3176,7 +3161,7 @@ select.ui-input,
   direction: rtl;
 }
 
-
+/* Pixel-level visual grammar & ScrollArea fade */
 .ui-surface-block {
   border: 0;
   background: var(--ui-soft);
@@ -3228,7 +3213,7 @@ select.ui-input,
   );
 }
 
-
+/* Container-query adaptive primitives */
 .ui-adaptive-container {
   container: ui-adaptive / inline-size;
   width: min(100%, var(--ui-container-max, 1360px));
@@ -3274,7 +3259,7 @@ select.ui-input,
   }
 }
 
-
+/* 高阶微手感、热区扩展、滚动吸附与锚定原语 */
 .ui-hit-expand {
   position: relative;
 }
@@ -3360,9 +3345,12 @@ select.ui-input,
   }
 }
 
+/* Theme-pack full-effect layer: font + motion dimensions of a pack must
+   actually land, not just set data attributes. Shared token structure,
+   per-pack values arrive via data-ui-font / data-ui-heading-font /
+   data-ui-motion set by UiTheme / applyAppearanceToRoot. */
 
-
-
+/* Body font stacks (pack.font) */
 .ui-theme[data-ui-font="geist"] { --ui-font-sans: "Geist Variable", "Noto Sans SC Variable", "PingFang SC", sans-serif; }
 .ui-theme[data-ui-font="system"] { --ui-font-sans: "Segoe UI", "PingFang SC", "Microsoft YaHei UI", sans-serif; }
 .ui-theme[data-ui-font="manrope"] { --ui-font-sans: "Manrope Variable", "Noto Sans SC Variable", "PingFang SC", sans-serif; }
@@ -3377,7 +3365,7 @@ select.ui-input,
 }
 .ui-theme { font-family: var(--ui-font-sans); }
 
-
+/* Display font stacks (pack.headingFont) */
 .ui-theme[data-ui-heading-font="geist"] { --ui-font-heading: "Geist Variable", "Noto Sans SC Variable", sans-serif; }
 .ui-theme[data-ui-heading-font="system"] { --ui-font-heading: "Segoe UI", "PingFang SC", "Microsoft YaHei UI", sans-serif; }
 .ui-theme[data-ui-heading-font="manrope"] { --ui-font-heading: "Manrope Variable", "Noto Sans SC Variable", sans-serif; }
@@ -3388,7 +3376,8 @@ select.ui-input,
 .ui-theme[data-ui-heading-font="fraunces"] { --ui-font-heading: "Fraunces Variable", "Noto Serif SC Variable", serif; }
 .ui-theme[data-ui-heading-font="plex-mono"] { --ui-font-heading: "IBM Plex Mono", "Noto Sans SC Variable", monospace; }
 
-
+/* Motion tempo (pack.motion): speed multiplier + flourish + duration scale.
+   Calm/soft packs run slower with no overshoot; crisp packs run fast. */
 .ui-theme[data-ui-motion="soft"] {
   --ui-motion-speed: 1.35;
   --ui-motion-flourish: 0.35;
@@ -3424,9 +3413,9 @@ select.ui-input,
   }
 }
 
+/* Native Browser Controls & Pseudo-Elements Unification (P0 / P1 / P2) */
 
-
-
+/* P0.1: Theme-scoped system color-scheme so native popups/icons follow mode */
 .ui-theme {
   color-scheme: light;
 }
@@ -3435,7 +3424,7 @@ select.ui-input,
   color-scheme: dark;
 }
 
-
+/* P2.1: Branded text selection & caret color */
 :where(.ui-theme) ::selection {
   background: color-mix(in srgb, var(--ui-accent) 22%, transparent);
   color: var(--ui-text);
@@ -3445,7 +3434,7 @@ select.ui-input,
   caret-color: var(--ui-accent);
 }
 
-
+/* P0.2: Browser autofill takeover (prevents glaring blue/yellow blocks in dark & branded themes) */
 :where(.ui-theme) :where(input, textarea, select):-webkit-autofill,
 :where(.ui-theme) :where(input, textarea, select):-webkit-autofill:hover,
 :where(.ui-theme) :where(input, textarea, select):-webkit-autofill:focus,
@@ -3464,7 +3453,7 @@ select.ui-input,
   box-shadow: 0 0 0 1000px var(--task-bg, var(--ui-text)) inset;
 }
 
-
+/* P0.3: Search inputs — hide Chromium's default blue cancel button */
 :where(.ui-theme) input[type="search"]::-webkit-search-decoration,
 :where(.ui-theme) input[type="search"]::-webkit-search-cancel-button,
 :where(.ui-theme) input[type="search"]::-webkit-search-results-button,
@@ -3474,7 +3463,7 @@ select.ui-input,
   display: none;
 }
 
-
+/* P1.1: Number inputs — hide native spinner arrows (dedicated UiNumberField provides steppers) */
 :where(.ui-theme) input[type="number"]::-webkit-inner-spin-button,
 :where(.ui-theme) input[type="number"]::-webkit-outer-spin-button {
   -webkit-appearance: none;
@@ -3486,7 +3475,7 @@ select.ui-input,
   appearance: textfield;
 }
 
-
+/* P1.2: Date / Time / Datetime picker indicators */
 :where(.ui-theme) :where(input[type="date"], input[type="time"], input[type="datetime-local"], input[type="month"], input[type="week"])::-webkit-calendar-picker-indicator {
   cursor: pointer;
   border-radius: var(--ui-radius-sm);
@@ -3502,7 +3491,7 @@ select.ui-input,
   background-color: var(--ui-soft);
 }
 
-
+/* P1.3: Textarea resize corner handle */
 :where(.ui-theme) textarea::-webkit-resizer {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M10 2L2 10M10 6L6 10' stroke='%239ca3af' stroke-width='1.35' stroke-linecap='round'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
@@ -3513,7 +3502,7 @@ select.ui-input,
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M10 2L2 10M10 6L6 10' stroke='%2371717a' stroke-width='1.35' stroke-linecap='round'/%3E%3C/svg%3E");
 }
 
-
+/* P0.4: Native <select> — cross-browser fallback + progressive Chromium base-select */
 :where(.ui-theme) :where(select.ui-input, select.ui-select, .ui-select, .ui-task-toolbar select) {
   -webkit-appearance: none;
   appearance: none;
@@ -3657,7 +3646,7 @@ select.ui-input,
   }
 }
 
-
+/* P1.4: Native <input type="range"> slider unification (excludes bespoke AppearancePicker & ElasticSlider) */
 :where(.ui-theme) :where(input[type="range"]:not(.ui-elastic-slider-input)) {
   -webkit-appearance: none;
   appearance: none;
@@ -3737,7 +3726,7 @@ select.ui-input,
   box-shadow: 0 0 0 4px var(--ui-accent-soft);
 }
 
-
+/* P1.5: Native <details>/<summary> custom rotatable chevron marker */
 :where(.ui-theme) :where(details:not(.ui-thinking-block)) > summary {
   display: flex;
   align-items: center;
@@ -3768,7 +3757,7 @@ select.ui-input,
   background-color: var(--ui-text, currentColor);
 }
 
-
+/* P2.2: Bare native checkboxes & radios (excludes .ui-checkbox, .ui-radio, switches, and hidden inputs) */
 :where(.ui-theme) :where(input[type="checkbox"]:not(.ui-checkbox):not([role="switch"]):not([aria-hidden="true"])) {
   -webkit-appearance: none;
   appearance: none;
@@ -3849,7 +3838,7 @@ select.ui-input,
   cursor: not-allowed;
 }
 
-
+/* Reduced motion & Forced Colors fallbacks */
 @media (prefers-reduced-motion: reduce) {
   :where(.ui-theme) :where(details:not(.ui-thinking-block)) > summary::before,
   :where(.ui-theme) :where(input[type="range"]:not(.ui-elastic-slider-input))::-webkit-slider-thumb,
@@ -3875,7 +3864,7 @@ select.ui-input,
   }
 }
 
-
+/* Cross-browser bidirectional scrollbar polish & scroll affordance hints */
 @property --ui-fade-start {
   syntax: "<length>";
   inherits: false;
@@ -3888,7 +3877,8 @@ select.ui-input,
   initial-value: 0px;
 }
 
-
+/* Literal fallbacks below mirror canonical --ui-text/--ui-soft so root-only
+   scrollbar use (no .ui-theme ancestor, hence no tokens) still renders. */
 :root[data-ui-theme="true"],
 :root[data-ui-scrollbar-autohide="true"],
 .ui-theme {
@@ -3918,7 +3908,7 @@ select.ui-input,
   }
 }
 
-
+/* Global bidirectional WebKit/Blink scrollbar (root viewport + all themed descendants) */
 html[data-ui-theme="true"]::-webkit-scrollbar,
 html[data-ui-scrollbar-autohide="true"]::-webkit-scrollbar,
 :where(.ui-theme)::-webkit-scrollbar,
@@ -4015,7 +4005,7 @@ html[data-ui-scrollbar-autohide="true"]::-webkit-scrollbar-corner,
   height: var(--ui-scrollbar-size-compact);
 }
 
-
+/* Standard properties scoped strictly to Firefox so Chromium keeps ::-webkit-scrollbar active */
 @supports (-moz-appearance: none) {
   :where(:root[data-ui-theme="true"], :root[data-ui-scrollbar-autohide="true"], .ui-theme, .ui-theme *) {
     scrollbar-width: thin;
@@ -4164,7 +4154,7 @@ html[data-ui-scrollbar-autohide="true"]::-webkit-scrollbar-corner,
   overflow: auto;
 }
 
-
+/* Optional idle auto-hide mode activated by enableAutoHideScrollbars() */
 :root[data-ui-scrollbar-autohide="true"]::-webkit-scrollbar-thumb,
 :root[data-ui-scrollbar-autohide="true"] *::-webkit-scrollbar-thumb,
 :where(.ui-theme[data-ui-scrollbar-autohide="true"])::-webkit-scrollbar-thumb,
@@ -4222,10 +4212,10 @@ html[data-ui-scrollbar-autohide="true"]::-webkit-scrollbar-corner,
   }
 }
 
-
+/* === Business Stat Card, Filter Bar, Date Range Picker & Bottom Nav === */
 
 :where(.ui-theme) {
-  
+  /* minimal bottom-nav is a fixed dark bar in both modes, not theme-inverted */
   --ui-bottom-nav-minimal-bg: #14161b;
   --ui-bottom-nav-minimal-fg: #f1f3f7;
   --ui-bottom-nav-minimal-border: #2b2f38;
@@ -4619,7 +4609,7 @@ html[data-ui-scrollbar-autohide="true"]::-webkit-scrollbar-corner,
   box-shadow: var(--ui-overlay-shadow);
 }
 
-
+/* v1.1.0 业务图表外壳、键值对编辑器、批量栏与空态几何插画 */
 .ui-chart-card {
   display: grid;
   gap: var(--ui-space-3);
@@ -4774,7 +4764,7 @@ html[data-ui-scrollbar-autohide="true"]::-webkit-scrollbar-corner,
   }
 }
 
-
+/* === Editorial Precision Data-Viz Suite (UiBulletBar / UiProportionBar / UiMetricBarChart / UiTrendChart) === */
 .ui-bullet,.ui-proportion,.ui-mbar,.ui-trend{display:grid;gap:var(--ui-space-2);min-width:0;color:var(--ui-text);font-variant-numeric:tabular-nums}
 .ui-bullet[data-compact="true"]{gap:5px}
 .ui-bullet-head,.ui-viz-head,.ui-mbar-row-head{display:flex;align-items:baseline;justify-content:space-between;gap:var(--ui-space-2);min-width:0;flex-wrap:wrap}
@@ -4782,7 +4772,7 @@ html[data-ui-scrollbar-autohide="true"]::-webkit-scrollbar-corner,
 .ui-bullet-nums,.ui-viz-legend{display:inline-flex;align-items:baseline;gap:var(--ui-space-2);flex-wrap:wrap;font-size:var(--ui-font-caption)}
 .ui-bullet-val{font-weight:600;color:var(--ui-text)}
 .ui-bullet-target,.ui-viz-muted,.ui-mbar-hint{font-size:11.5px;color:var(--ui-muted)}
-.ui-bullet-delta{font-size:var(--ui-font-micro);font-weight:600;padding:1px 5px;border-radius: var(--ui-radius-xs);background:var(--ui-soft);color:var(--ui-muted)}
+.ui-bullet-delta{font-size:var(--ui-font-micro);font-weight:600;padding:1px 5px;border-radius:3px;background:var(--ui-soft);color:var(--ui-muted)}
 .ui-bullet-delta[data-tone="success"]{background:var(--ui-success-soft);color:var(--ui-success)}
 .ui-bullet-delta[data-tone="warning"]{background:var(--ui-warning-soft);color:var(--ui-warning)}
 .ui-bullet-delta[data-tone="danger"]{background:var(--ui-danger-soft);color:var(--ui-danger)}
@@ -4818,7 +4808,7 @@ html[data-ui-scrollbar-autohide="true"]::-webkit-scrollbar-corner,
 .ui-viz-empty{padding:18px var(--ui-space-3);text-align:center;font-size:var(--ui-font-caption);color:var(--ui-muted);border:1px dashed var(--ui-border);border-radius:var(--ui-radius)}
 @media (prefers-reduced-motion:reduce){.ui-bullet-fill,.ui-mbar-fill,.ui-prop-seg,.ui-prop-row{transition:none}}
 
-
+/* Batch 1 · Domain 01: Professional Workbench & Scheduling (12 components) */
 .ui-tree,
 .ui-timeline-grid {
   display: grid;
@@ -5004,7 +4994,7 @@ html[data-ui-scrollbar-autohide="true"]::-webkit-scrollbar-corner,
   bottom: var(--ui-space-1);
   padding: 0 var(--ui-space-2);
   border: 0;
-  border-radius: var(--ui-radius-inner);
+  border-radius: calc(var(--ui-radius) - 1px);
   background: var(--ui-accent-soft);
   color: var(--ui-text);
   font-size: 11.5px;
@@ -5062,7 +5052,7 @@ html[data-ui-scrollbar-autohide="true"]::-webkit-scrollbar-corner,
 .ui-diff-line {
   display: block;
   padding: 1px var(--ui-space-15);
-  border-radius: var(--ui-radius-xs);
+  border-radius: 3px;
   white-space: pre-wrap;
 }
 .ui-timeline-bar[data-tone="success"],
@@ -5326,7 +5316,7 @@ html[data-ui-scrollbar-autohide="true"]::-webkit-scrollbar-corner,
   }
 }
 
-
+/* Batch 1 · Domain 02 (12 MaaS/Gateway) + Uptime & Status Island */
 .ui-model-selector,
 .ui-pricing-matrix,
 .ui-uptime-card {
@@ -5558,7 +5548,7 @@ html[data-ui-scrollbar-autohide="true"]::-webkit-scrollbar-corner,
 .ui-uptime-bar {
   height: 26px;
   border: 0;
-  border-radius: var(--ui-radius-xs);
+  border-radius: 3px;
   background: var(--ui-border);
   cursor: pointer;
 }
@@ -5608,10 +5598,10 @@ html[data-ui-scrollbar-autohide="true"]::-webkit-scrollbar-corner,
   color: var(--ui-muted);
 }
 
-
+/* Batch 2 · Domain 05 (12 Universal Data Platform & Telemetry Screen Components) */
 
 :where(.ui-theme) {
-  
+  /* QR quiet zone must stay white for scanning, independent of theme surface */
   --ui-qr-quiet-zone: #ffffff;
 }
 
@@ -5836,7 +5826,7 @@ html[data-ui-scrollbar-autohide="true"]::-webkit-scrollbar-corner,
   border-left-color: var(--ui-accent);
 }
 
-
+/* === Cross-Project Absorbed Data & Media Primitives (v1.19.0) === */
 
 .ui-qr-card { display: inline-grid; justify-items: center; gap: var(--ui-space-2); margin: 0; padding: var(--ui-space-3); border: 1px solid var(--ui-border); border-radius: var(--ui-panel-radius); background: var(--ui-surface); }
 .ui-qr-frame { position: relative; display: grid; place-items: center; padding: var(--ui-space-15); border-radius: var(--ui-radius); background: var(--ui-qr-quiet-zone); border: 1px solid var(--ui-border); overflow: hidden; }
@@ -5902,7 +5892,7 @@ html[data-ui-scrollbar-autohide="true"]::-webkit-scrollbar-corner,
 .ui-uptime-card[data-variant="stepped"] .ui-uptime-bar[data-status="degraded"] { height: 18px; }
 .ui-uptime-card[data-variant="stepped"] .ui-uptime-bar[data-status="down"] { height: 10px; }
 
-
+/* Batch 2 · Domain 07 (12 Access Governance, Multi-Tenant & Security Components) */
 .ui-perm-matrix,
 .ui-share-invite,
 .ui-two-factor {
@@ -6057,7 +6047,7 @@ html[data-ui-scrollbar-autohide="true"]::-webkit-scrollbar-corner,
   box-shadow: var(--ui-overlay-shadow);
 }
 
-
+/* Batch 3 · Domain 03 (12 Billing, Reconciliation & Finance Components) */
 .ui-reconcile-diff,
 .ui-invoice-summary,
 .ui-balance-card,
@@ -6131,7 +6121,7 @@ html[data-ui-scrollbar-autohide="true"]::-webkit-scrollbar-corner,
   background: var(--ui-surface);
 }
 
-
+/* Batch 3 · Domain 06 (10 Monitoring, Pipeline & Health Components) */
 .ui-log-stream {
   display: grid;
   gap: var(--ui-space-1);
@@ -6243,7 +6233,7 @@ html[data-ui-scrollbar-autohide="true"]::-webkit-scrollbar-corner,
   font-size: var(--ui-font-caption);
 }
 
-
+/* Batch 3 & 4 · Domain 09 (Advanced Inputs, Range Slider & Interaction Controls) */
 .ui-stacked-tags {
   display: flex;
   flex-wrap: wrap;
@@ -6257,15 +6247,14 @@ html[data-ui-scrollbar-autohide="true"]::-webkit-scrollbar-corner,
   align-items: center;
   gap: var(--ui-space-1);
   padding: 3px;
-  border: 0;
-  border-radius: var(--ui-radius-control);
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-radius);
   background: var(--ui-soft);
-  box-shadow: var(--ui-shadow-track);
 }
 .ui-seg-btn {
   border: 0;
   padding: 5px var(--ui-space-25);
-  border-radius: var(--ui-radius-inner);
+  border-radius: calc(var(--ui-radius) - var(--ui-radius-bar));
   background: transparent;
   color: var(--ui-muted);
   cursor: pointer;
@@ -6275,7 +6264,7 @@ html[data-ui-scrollbar-autohide="true"]::-webkit-scrollbar-corner,
   background: var(--ui-surface);
   color: var(--ui-text);
   font-weight: 600;
-  box-shadow: var(--ui-shadow-control);
+  box-shadow: var(--ui-shadow);
 }
 
 .ui-search-cmdbar {
@@ -6316,7 +6305,7 @@ html[data-ui-scrollbar-autohide="true"]::-webkit-scrollbar-corner,
   gap: var(--ui-space-15);
 }
 
-
+/* Range Slider with accessible 44px touch area, visible track and crisp thumb */
 .ui-range-slider {
   display: grid;
   gap: var(--ui-space-15);
@@ -6396,7 +6385,7 @@ html[data-ui-scrollbar-autohide="true"]::-webkit-scrollbar-corner,
   height: 20px;
   padding: 0 5.5px;
   border: 1px solid color-mix(in srgb, var(--ui-border) 88%, var(--ui-text));
-  border-radius: var(--ui-radius-sm);
+  border-radius: 5px;
   background: color-mix(in srgb, var(--ui-soft) 72%, var(--ui-surface));
   box-shadow:
     var(--ui-rim-top),
@@ -6449,7 +6438,7 @@ html[data-ui-scrollbar-autohide="true"]::-webkit-scrollbar-corner,
   }
 }
 
-
+/* Batch 4 · Domain 08 (12 Multimodal, Assets & Inbox Components) */
 .ui-media-gallery {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
@@ -6473,7 +6462,7 @@ html[data-ui-scrollbar-autohide="true"]::-webkit-scrollbar-corner,
 .ui-media-thumb {
   width: 100%;
   aspect-ratio: 16 / 10;
-  border-radius: var(--ui-radius-inner);
+  border-radius: calc(var(--ui-radius) - var(--ui-radius-bar));
   background: var(--ui-soft);
   object-fit: cover;
   display: grid;
@@ -6657,7 +6646,7 @@ html[data-ui-scrollbar-autohide="true"]::-webkit-scrollbar-corner,
   }
 }
 
-
+/* Batch 4 · Domain 10 (12 App Shell, Marketing & Fallback Components) */
 .ui-page-header {
   display: flex;
   align-items: flex-start;
@@ -6920,7 +6909,7 @@ html[data-ui-scrollbar-autohide="true"]::-webkit-scrollbar-corner,
   }
 }
 
-
+/* Asymmetric priority-first Focus Cards (1 primary + 2 secondary on desktop; stacked on mobile) */
 .ui-focus-cards {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -6985,7 +6974,7 @@ html[data-ui-scrollbar-autohide="true"]::-webkit-scrollbar-corner,
   }
 }
 
-
+/* UiAppearancePicker — visual theme cards & font-size range slider */
 .ui-ap-anchor {
   display: inline-flex;
   position: relative;
@@ -7166,7 +7155,7 @@ html[data-ui-scrollbar-autohide="true"]::-webkit-scrollbar-corner,
   font-variant-numeric: tabular-nums;
 }
 
-
+/* Compact icon-only Light / Dark segmented toggle */
 .ui-ap-mode-icons {
   display: inline-flex;
   align-items: center;
@@ -7235,7 +7224,7 @@ html[data-ui-scrollbar-autohide="true"]::-webkit-scrollbar-corner,
   flex-direction: column;
   gap: 6px;
   padding: 6px;
-  border-radius: min(calc(var(--ui-radius, 8px) + 2px), 14px);
+  border-radius: calc(var(--ui-radius, 8px) + 2px);
   border: 1px solid color-mix(in srgb, var(--ui-border, #dedfe4) 88%, transparent);
   background: color-mix(in srgb, var(--ui-soft, #f7f7f8) 55%, var(--ui-surface, #ffffff));
   color: var(--ui-text, inherit);
@@ -7269,7 +7258,7 @@ html[data-ui-scrollbar-autohide="true"]::-webkit-scrollbar-corner,
   right: 8px;
   width: 16px;
   height: 16px;
-  border-radius: var(--ui-radius-pill);
+  border-radius: 999px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -7316,11 +7305,11 @@ html[data-ui-scrollbar-autohide="true"]::-webkit-scrollbar-corner,
   white-space: nowrap;
 }
 
-
+/* Miniature theme window preview */
 .ui-ap-mini-win {
   position: relative;
   height: 46px;
-  border-radius: var(--ui-radius-md);
+  border-radius: 7px;
   overflow: hidden;
   background: var(--ap-bg, var(--ui-canvas, #f4f6fb));
   border: 1px solid var(--ap-border, rgba(128, 128, 128, 0.22));
@@ -7348,7 +7337,7 @@ html[data-ui-scrollbar-autohide="true"]::-webkit-scrollbar-corner,
 .ui-ap-mini-dot {
   width: 4px;
   height: 4px;
-  border-radius: var(--ui-radius-pill);
+  border-radius: 999px;
   background: var(--ap-accent, var(--ui-accent, #0e63e5));
   opacity: 0.85;
 }
@@ -7356,7 +7345,7 @@ html[data-ui-scrollbar-autohide="true"]::-webkit-scrollbar-corner,
 .ui-ap-mini-dot-muted {
   width: 4px;
   height: 4px;
-  border-radius: var(--ui-radius-pill);
+  border-radius: 999px;
   background: var(--ap-text, var(--ui-text, #1e293b));
   opacity: 0.28;
 }
@@ -7365,7 +7354,7 @@ html[data-ui-scrollbar-autohide="true"]::-webkit-scrollbar-corner,
   margin-left: auto;
   width: 18px;
   height: 4px;
-  border-radius: var(--ui-radius-pill);
+  border-radius: 999px;
   background: var(--ap-accent, var(--ui-accent, #0e63e5));
 }
 
@@ -7378,13 +7367,13 @@ html[data-ui-scrollbar-autohide="true"]::-webkit-scrollbar-corner,
 }
 
 .ui-ap-mini-rail {
-  border-radius: var(--ui-radius-xs);
+  border-radius: 4px;
   background: var(--ap-surface, rgba(255, 255, 255, 0.86));
   opacity: 0.82;
 }
 
 .ui-ap-mini-main {
-  border-radius: var(--ui-radius-xs);
+  border-radius: 4px;
   background: var(--ap-surface, rgba(255, 255, 255, 0.86));
   padding: 4px 5px;
   display: flex;
@@ -7395,7 +7384,7 @@ html[data-ui-scrollbar-autohide="true"]::-webkit-scrollbar-corner,
 
 .ui-ap-mini-line {
   height: 3.5px;
-  border-radius: var(--ui-radius-pill);
+  border-radius: 999px;
   background: var(--ap-text, var(--ui-text, #1e293b));
   opacity: 0.72;
 }
@@ -7403,12 +7392,12 @@ html[data-ui-scrollbar-autohide="true"]::-webkit-scrollbar-corner,
 .ui-ap-mini-line-short {
   width: 56%;
   height: 3px;
-  border-radius: var(--ui-radius-pill);
+  border-radius: 999px;
   background: var(--ap-accent, var(--ui-accent, #0e63e5));
   opacity: 0.56;
 }
 
-
+/* Bespoke structural miniature previews per theme pack (v1.23.0) */
 .ui-ap-bundle-grid .ui-ap-mini-win {
   height: 54px;
   padding: 6px;
@@ -7424,9 +7413,9 @@ html[data-ui-scrollbar-autohide="true"]::-webkit-scrollbar-corner,
   opacity: 0.78;
 }
 
-
+/* 1. Paper Ink (温润纸墨) — tactile rice paper + editorial header rule + vermilion stamp */
 .ui-ap-mini-win[data-pack="paper"] {
-  border-radius: var(--ui-radius-md);
+  border-radius: 8px;
   background-color: var(--ap-bg, #f6f2eb);
   background-image:
     radial-gradient(circle at 86% 18%, rgba(184, 56, 40, 0.16), transparent 54%),
@@ -7441,12 +7430,12 @@ html[data-ui-scrollbar-autohide="true"]::-webkit-scrollbar-corner,
 }
 
 .ui-ap-mini-win[data-pack="paper"] .ui-ap-mini-rail {
-  border-radius: var(--ui-radius-xs);
+  border-radius: 4px;
   border: 1px solid rgba(168, 150, 126, 0.3);
 }
 
 .ui-ap-mini-win[data-pack="paper"] .ui-ap-mini-main {
-  border-radius: var(--ui-radius-sm);
+  border-radius: 5px;
   border: 1px solid rgba(168, 150, 126, 0.34);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), 1px 1px 0 rgba(82, 48, 30, 0.12);
 }
@@ -7458,9 +7447,9 @@ html[data-ui-scrollbar-autohide="true"]::-webkit-scrollbar-corner,
   box-shadow: 1px 1px 0 rgba(39, 31, 26, 0.45);
 }
 
-
+/* 2. Liquid Glass (液态玻璃) — luminous aurora mesh + specular dual-island squircle glass */
 .ui-ap-mini-win[data-pack="liquid"] {
-  border-radius: var(--ui-radius-lg);
+  border-radius: 11px;
   background:
     radial-gradient(circle at 18% 18%, rgba(56, 189, 248, 0.52), transparent 56%),
     radial-gradient(circle at 86% 84%, rgba(99, 102, 241, 0.4), transparent 58%),
@@ -7480,7 +7469,7 @@ html[data-ui-scrollbar-autohide="true"]::-webkit-scrollbar-corner,
 
 .ui-ap-mini-win[data-pack="liquid"] .ui-ap-mini-rail,
 .ui-ap-mini-win[data-pack="liquid"] .ui-ap-mini-main {
-  border-radius: var(--ui-radius-md);
+  border-radius: 7px;
   background: rgba(255, 255, 255, 0.66);
   border: 1px solid rgba(255, 255, 255, 0.86);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92), 0 4px 10px rgba(15, 34, 66, 0.1);
@@ -7496,13 +7485,13 @@ html[data-ui-scrollbar-autohide="true"]::-webkit-scrollbar-corner,
 .ui-ap-mini-win[data-pack="liquid"] .ui-ap-mini-pill {
   width: 22px;
   height: 5px;
-  border-radius: var(--ui-radius-pill);
+  border-radius: 999px;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), 0 2px 6px rgba(0, 122, 255, 0.42);
 }
 
-
+/* 3. Obsidian Gold (黑金奢曜) — ALWAYS deep obsidian + 24K brushed champagne gold rim */
 .ui-ap-mini-win[data-pack="frost-gold"] {
-  border-radius: var(--ui-radius-lg);
+  border-radius: 9px;
   background:
     radial-gradient(circle at 84% 16%, rgba(226, 190, 104, 0.36), transparent 54%),
     repeating-linear-gradient(135deg, rgba(226, 190, 104, 0.05) 0 1px, transparent 1px 4px),
@@ -7539,9 +7528,9 @@ html[data-ui-scrollbar-autohide="true"]::-webkit-scrollbar-corner,
   opacity: 0.84;
 }
 
-
+/* 4. Minimal Grid (极简工程) — stark coordinate grid + sharp hairline geometry + zero shadow */
 .ui-ap-mini-win[data-pack="ink"] {
-  border-radius: var(--ui-radius-xs);
+  border-radius: 3px;
   background-color: var(--ap-bg, #ffffff);
   background-image:
     linear-gradient(to right, rgba(15, 23, 42, 0.075) 1px, transparent 1px),
@@ -7584,9 +7573,9 @@ html[data-ui-scrollbar-autohide="true"]::-webkit-scrollbar-corner,
   border-radius: 1px;
 }
 
-
+/* Extended pack miniature accents for optional 12-pack drawer */
 .ui-ap-mini-win[data-pack="pop"] {
-  border-radius: var(--ui-radius-xs);
+  border-radius: 4px;
   border: 1.5px solid #111111;
   box-shadow: 2px 2px 0 #111111;
 }
@@ -7599,15 +7588,15 @@ html[data-ui-scrollbar-autohide="true"]::-webkit-scrollbar-corner,
   border-radius: 0;
 }
 .ui-ap-mini-win[data-pack="obsidian"] {
-  border-radius: var(--ui-radius-md);
+  border-radius: 8px;
   border-color: rgba(167, 139, 250, 0.42);
   background-image: radial-gradient(circle at 82% 16%, rgba(167, 139, 250, 0.28), transparent 56%);
 }
 .ui-ap-mini-win[data-pack="bento"] {
-  border-radius: var(--ui-radius-lg);
+  border-radius: 10px;
 }
 
-
+/* Optional collapsible "More styles (all 12)" drawer */
 .ui-ap-more-toggle {
   display: inline-flex;
   align-items: center;
@@ -7616,7 +7605,7 @@ html[data-ui-scrollbar-autohide="true"]::-webkit-scrollbar-corner,
   align-self: flex-start;
   margin-top: 1px;
   padding: 3px 8px;
-  border-radius: var(--ui-radius-pill);
+  border-radius: 999px;
   border: 1px solid color-mix(in srgb, var(--ui-border, #dedfe4) 85%, transparent);
   background: color-mix(in srgb, var(--ui-soft, #f4f5f7) 68%, transparent);
   color: var(--ui-muted, #61636c);
@@ -7662,7 +7651,7 @@ html[data-ui-scrollbar-autohide="true"]::-webkit-scrollbar-corner,
   margin: -2px;
 }
 
-
+/* Bundles 3-column visual cards (2-column when count is 2 or 4 to avoid orphan row) */
 .ui-ap-bundle-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -7673,7 +7662,7 @@ html[data-ui-scrollbar-autohide="true"]::-webkit-scrollbar-corner,
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
-
+/* Single-screen compact swatch dots & segmented control rows (v1.22.0) */
 .ui-ap-swatch-row {
   display: flex;
   align-items: center;
@@ -7690,7 +7679,7 @@ html[data-ui-scrollbar-autohide="true"]::-webkit-scrollbar-corner,
   width: 30px;
   height: 30px;
   padding: 0;
-  border-radius: var(--ui-radius-pill);
+  border-radius: 999px;
   border: 2px solid color-mix(in srgb, var(--ui-surface, #ffffff) 88%, transparent);
   box-shadow:
     0 0 0 1px color-mix(in srgb, var(--ui-border, #dedfe4) 95%, transparent),
@@ -7790,7 +7779,7 @@ html[data-ui-scrollbar-autohide="true"]::-webkit-scrollbar-corner,
   color: var(--ui-text, #f4f4f6);
 }
 
-
+/* Footer summary bar */
 .ui-ap-foot {
   display: flex;
   align-items: center;
@@ -7810,7 +7799,7 @@ html[data-ui-scrollbar-autohide="true"]::-webkit-scrollbar-corner,
   font-size: 11px;
   font-weight: 500;
   padding: 2px 6px;
-  border-radius: var(--ui-radius-sm);
+  border-radius: 5px;
   cursor: pointer;
 }
 
@@ -7876,14 +7865,22 @@ html[data-ui-scrollbar-autohide="true"]::-webkit-scrollbar-corner,
   }
 }
 
-
+/* ============================================================
+   Micro-interactions layer (v1.32.0)
+   Daily-use motion: nav icon four states, FLIP lists, drag sort,
+   success check draw, error shake, theme morph, context menu,
+   badge pop, skeleton crossfade, scroll reveal / back-to-top,
+   switch & checkbox physics, command palette highlight.
+   All durations ride the motion tokens (--ui-fast/normal/enter)
+   and collapse under prefers-reduced-motion / data-ui-motion=none.
+   ============================================================ */
 
 :where(.ui-theme) {
   --ui-ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
   --ui-ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-
+/* ---------- keyframes ---------- */
 @keyframes ui-shake {
   0%, 100% { transform: translateX(0); }
   20% { transform: translateX(-4px); }
@@ -7962,7 +7959,7 @@ html[data-ui-scrollbar-autohide="true"]::-webkit-scrollbar-corner,
   50% { box-shadow: 0 0 0 4px transparent; }
 }
 
-
+/* ---------- error shake / field feedback ---------- */
 .ui-shake {
   animation: ui-shake 420ms var(--ui-ease-out-soft, ease-out);
 }
@@ -7975,7 +7972,7 @@ html[data-ui-scrollbar-autohide="true"]::-webkit-scrollbar-corner,
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--ui-danger) 16%, transparent);
 }
 
-
+/* ---------- success check draw ---------- */
 .ui-success-check {
   display: inline-grid;
   place-items: center;
@@ -8006,14 +8003,14 @@ html[data-ui-scrollbar-autohide="true"]::-webkit-scrollbar-corner,
   animation: ui-success-mark 340ms var(--ui-ease-out-soft, ease-out) 340ms forwards;
 }
 
-
+/* ---------- badge / red-dot pop ---------- */
 .ui-badge[data-pop="true"],
 .ui-sidebar-badge[data-pop="true"],
 .ui-bottom-nav-badge[data-pop="true"] {
   animation: ui-badge-pop 360ms var(--ui-ease-spring, ease-out);
 }
 
-
+/* ---------- sidebar nav: icon four states + collapsed tooltip ---------- */
 .ui-sidebar-link {
   position: relative;
   justify-content: flex-start;
@@ -8071,7 +8068,7 @@ html[data-ui-scrollbar-autohide="true"]::-webkit-scrollbar-corner,
   opacity: 1;
   transform: translateY(-50%) translateX(0);
 }
-
+/* per-icon hover motions (one-shot on hover/focus) */
 .ui-sidebar-link:hover .ui-sidebar-icon[data-motion="swing"],
 .ui-sidebar-link:focus-visible .ui-sidebar-icon[data-motion="swing"],
 .ui-bottom-nav-item:hover [data-motion="swing"] { animation: ui-icon-swing 480ms var(--ui-ease-out-soft, ease-out); }
@@ -8097,7 +8094,7 @@ html[data-ui-scrollbar-autohide="true"]::-webkit-scrollbar-corner,
   animation: ui-success-mark 620ms var(--ui-ease-out-soft, ease-out) forwards;
 }
 
-
+/* ---------- FLIP list ---------- */
 .ui-flip-group { position: relative; }
 .ui-flip-item { will-change: transform; }
 .ui-flip-move {
@@ -8116,7 +8113,7 @@ html[data-ui-scrollbar-autohide="true"]::-webkit-scrollbar-corner,
 }
 .ui-flip-leave-to { opacity: 0; transform: translateY(-6px) scale(0.98); }
 
-
+/* ---------- sortable list ---------- */
 .ui-sortable { display: grid; gap: var(--ui-space-15); }
 .ui-sortable-item {
   display: flex;
@@ -8160,7 +8157,7 @@ html[data-ui-scrollbar-autohide="true"]::-webkit-scrollbar-corner,
 .ui-sortable-item[data-disabled="true"] { opacity: 0.5; }
 .ui-sortable-item[data-disabled="true"] .ui-sortable-handle { cursor: not-allowed; }
 
-
+/* ---------- theme toggle morph ---------- */
 .ui-theme-toggle {
   position: relative;
   display: inline-grid;
@@ -8197,7 +8194,7 @@ html[data-ui-scrollbar-autohide="true"]::-webkit-scrollbar-corner,
   animation-timing-function: var(--ui-ease-out-soft, ease-out);
 }
 
-
+/* ---------- context menu ---------- */
 .ui-context-menu-area { min-height: 0; }
 .ui-context-menu {
   position: fixed;
@@ -8239,7 +8236,7 @@ html[data-ui-scrollbar-autohide="true"]::-webkit-scrollbar-corner,
 .ui-context-menu-item:disabled { opacity: 0.45; cursor: not-allowed; }
 .ui-context-menu-shortcut { color: var(--ui-muted); font-size: var(--ui-font-caption); }
 
-
+/* ---------- button success state ---------- */
 .ui-button {
   transition:
     background-color var(--ui-fast, 120ms) ease-out,
@@ -8254,7 +8251,7 @@ html[data-ui-scrollbar-autohide="true"]::-webkit-scrollbar-corner,
 }
 .ui-button .ui-success-check { color: currentColor; }
 
-
+/* ---------- switch / checkbox / radio physics ---------- */
 .ui-switch-track > span {
   transition:
     transform 320ms var(--ui-ease-spring, cubic-bezier(0.34, 1.56, 0.64, 1)),
@@ -8278,7 +8275,7 @@ html[data-ui-scrollbar-autohide="true"]::-webkit-scrollbar-corner,
   animation: ui-badge-pop 300ms var(--ui-ease-spring, ease-out);
 }
 
-
+/* ---------- skeleton -> content crossfade / blur-up ---------- */
 .ui-skeleton-content {
   animation: ui-skeleton-content-in var(--ui-enter, 320ms) var(--ui-ease-out-soft, ease-out);
 }
@@ -8291,7 +8288,7 @@ html[data-ui-scrollbar-autohide="true"]::-webkit-scrollbar-corner,
 }
 .ui-image-blur-up[data-loaded="true"] { filter: blur(0); transform: scale(1); }
 
-
+/* ---------- toast stack (hover expand) ---------- */
 .ui-toast-viewport { perspective: 900px; }
 .ui-toast-viewport .ui-toast {
   transition:
@@ -8312,7 +8309,7 @@ html[data-ui-scrollbar-autohide="true"]::-webkit-scrollbar-corner,
   pointer-events: none;
 }
 
-
+/* ---------- command palette highlight slide ---------- */
 .ui-command-item,
 .ui-command [role="option"] {
   transition: background-color 110ms ease-out, transform 110ms var(--ui-ease-out-soft, ease-out);
@@ -8323,7 +8320,7 @@ html[data-ui-scrollbar-autohide="true"]::-webkit-scrollbar-corner,
   transform: translateX(2px);
 }
 
-
+/* ---------- scroll: reveal / back-to-top / progress ---------- */
 .ui-reveal {
   opacity: 0;
   transform: translateY(14px);
@@ -8382,7 +8379,7 @@ html[data-ui-scrollbar-autohide="true"]::-webkit-scrollbar-corner,
   transform: scaleX(0);
 }
 
-
+/* ---------- empty state / presence / avatar stack ---------- */
 .ui-empty-state [data-empty-illustration],
 .ui-empty-illustration {
   animation: ui-empty-float 3.6s ease-in-out infinite;
@@ -8395,7 +8392,7 @@ html[data-ui-scrollbar-autohide="true"]::-webkit-scrollbar-corner,
 }
 .ui-avatar-stack:hover > *:not(:first-child) { transform: translateX(5px); }
 
-
+/* ---------- reduced motion ---------- */
 @media (prefers-reduced-motion: reduce) {
   .ui-shake,
   .ui-error-enter,
@@ -8434,7 +8431,10 @@ html[data-ui-scrollbar-autohide="true"]::-webkit-scrollbar-corner,
 :where(.ui-theme[data-ui-motion="none"]) .ui-success-check-mark { stroke-dashoffset: 0; }
 :where(.ui-theme[data-ui-motion="none"]) .ui-reveal { opacity: 1; transform: none; transition: none; }
 
-
+/* ---------- semantic nav icons (UiIcon): part-level motion ----------
+   Each icon's parts animate by meaning on hover/focus of the icon
+   itself or its nav/button parent. Restrained, sequenced with
+   --ui-icon-stagger. Reference feel: Muse sidebar icons. */
 :where(.ui-theme) {
   --ui-icon-dur: 560ms;
   --ui-icon-stagger: 70ms;
@@ -8483,13 +8483,34 @@ html[data-ui-scrollbar-autohide="true"]::-webkit-scrollbar-corner,
   .ui-icon [class*="ui-icon-part"] { animation: none !important; }
 }
 
-
+/* ============================================================
+   Micro-interactions II — gesture & guidance surfaces
+   Shared-element view transitions, pull-to-refresh, swipe
+   actions, bottom sheet (liquid glass), delta badge / float,
+   expanding search field, coach marks, table column drag /
+   resize, haptic pattern tokens.
+   Contract matches the Vue/React motion components: JS owns
+   gesture math (inline transform / height / --ui-pull-distance,
+   data-state / data-open / data-dragging), CSS owns the look.
+   Every animation collapses under prefers-reduced-motion and
+   data-ui-motion="none" (degrade block at the end).
+   ============================================================ */
 
 :root,
 :where(.ui-theme) {
-  
+  /* Shared-element morph duration. Declared on :root too because
+     ::view-transition-* pseudos live on the root element, outside
+     .ui-theme, and must still resolve the token. */
   --ui-shared-dur: 340ms;
-  
+  /* Haptic patterns (ms) for navigator.vibrate(); mirror
+     haptics.ts PATTERNS. From CSS-only code read via
+     getComputedStyle(el).getPropertyValue('--ui-haptic-light')
+     then split(',').map(Number).
+     light   = 10                (selection change, toggle)
+     medium  = 20                (snap / threshold crossed)
+     heavy   = 40                (destructive confirm)
+     success = 12, 60 gap, 24    (task completed)
+     error   = 40, 60, 40, 60, 40 (validation failed) */
   --ui-haptic-light: 10;
   --ui-haptic-medium: 20;
   --ui-haptic-heavy: 40;
@@ -8497,9 +8518,14 @@ html[data-ui-scrollbar-autohide="true"]::-webkit-scrollbar-corner,
   --ui-haptic-error: 40, 60, 40, 60, 40;
 }
 
-
+/* ---------- shared-element view transition ----------
+   .ui-shared-element marks the morphing node; the unique
+   view-transition-name is set inline per element (UiSharedElement
+   `name` prop), never from a shared class. Root cross-fade stays
+   restrained so the shared element carries the motion. (Refines
+   the theme-toggle root rule above.) */
 .ui-shared-element {
-  
+  /* Marker hook only: view-transition-name is inline per element. */
 }
 ::view-transition-group(*) {
   animation-duration: var(--ui-shared-dur, 340ms);
@@ -8528,17 +8554,24 @@ html[data-ui-scrollbar-autohide="true"]::-webkit-scrollbar-corner,
   to { opacity: 1; }
 }
 
-
+/* ---------- pull-to-refresh ----------
+   Root carries data-state="idle|pulling|ready|refreshing" and
+   --ui-pull-distance (px). The indicator is an in-flow strip
+   whose height tracks the pull (React sets height/opacity
+   inline, Vue via the custom property), pushing .ui-pull-content
+   down; content itself is not translated. */
 .ui-pull-to-refresh {
   position: relative;
   overflow-y: auto;
   overscroll-behavior-y: contain;
   -webkit-overflow-scrolling: touch;
-  
+  /* Keep native vertical scrolling; at scrollTop 0 the contained
+     overscroll leaves the downward pull to the pointer handlers
+     instead of the browser's own pull-to-refresh. */
   touch-action: pan-y;
 }
 .ui-pull-content { min-height: 0; }
-
+/* Alias of .ui-sr-only (core-base) for the motion components. */
 .ui-visually-hidden {
   position: absolute;
   width: 1px;
@@ -8569,7 +8602,8 @@ html[data-ui-scrollbar-autohide="true"]::-webkit-scrollbar-corner,
 .ui-pull-indicator[data-state="refreshing"] {
   opacity: 1;
 }
-
+/* Settle animation only when the finger is off (idle/refreshing);
+   while pulling the height must track the pointer 1:1. */
 .ui-pull-to-refresh[data-state="idle"] .ui-pull-indicator,
 .ui-pull-to-refresh[data-state="refreshing"] .ui-pull-indicator {
   transition:
@@ -8610,7 +8644,14 @@ html[data-ui-scrollbar-autohide="true"]::-webkit-scrollbar-corner,
   to { transform: rotate(360deg); }
 }
 
-
+/* ---------- swipe actions ----------
+   .ui-swipe-action > .ui-swipe-action-btn (revealed underneath,
+   width set inline) + .ui-swipe-action-content (inline
+   translateX). data-open / data-dragging mark the gesture phase;
+   the settle transition runs whenever the finger is off. The
+   default action is destructive (删除), so the button defaults
+   to the danger tone; override with data-tone. Buttons stay
+   keyboard-focusable while covered — focus reveals them. */
 .ui-swipe-action {
   position: relative;
   overflow: hidden;
@@ -8622,7 +8663,9 @@ html[data-ui-scrollbar-autohide="true"]::-webkit-scrollbar-corner,
   position: relative;
   z-index: 1;
   background: var(--ui-surface);
-  
+  /* --ui-swipe-offset (px revealed) is set on the container;
+     the components also write the same transform inline, which
+     wins. This keeps CSS-only usage working. */
   transform: translateX(calc(var(--ui-swipe-offset, 0px) * -1));
 }
 .ui-swipe-action[data-side="left"] .ui-swipe-action-content {
@@ -8652,7 +8695,8 @@ html[data-ui-scrollbar-autohide="true"]::-webkit-scrollbar-corner,
   transition: filter var(--ui-fast, 120ms) ease-out;
 }
 .ui-swipe-action[data-side="left"] .ui-swipe-action-btn { right: auto; left: 0; }
-
+/* Extra buttons stack inward from the reveal edge (72px steps;
+   inline width on the first button wins for the common case). */
 .ui-swipe-action-btn:nth-of-type(2) { right: 72px; }
 .ui-swipe-action-btn:nth-of-type(3) { right: 144px; }
 .ui-swipe-action[data-side="left"] .ui-swipe-action-btn:nth-of-type(2) { right: auto; left: 72px; }
@@ -8670,7 +8714,13 @@ html[data-ui-scrollbar-autohide="true"]::-webkit-scrollbar-corner,
 .ui-swipe-action-btn:disabled { opacity: 0.5; cursor: not-allowed; }
 .ui-swipe-action[data-disabled="true"] .ui-swipe-action-content { opacity: 0.6; }
 
-
+/* ---------- bottom sheet (liquid glass) ----------
+   Rendered only while open (v-if / conditional), height and drag
+   transform inline; data-dragging while the handle is held.
+   Enter is a keyframe slide-up; data-state="closed" is also
+   supported for keep-mounted usage. Material reuses the
+   liquid-glass tokens (--ui-lg-*) with opaque fallbacks, so it
+   reads as glass in light and dark alike. */
 .ui-bottom-sheet-backdrop {
   position: fixed;
   inset: 0;
@@ -8729,7 +8779,8 @@ html[data-ui-scrollbar-autohide="true"]::-webkit-scrollbar-corner,
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .ui-bottom-sheet { background: var(--ui-raised, var(--ui-surface)); }
 }
-
+/* Handle is a full-width button (large hit area); the pill is
+   ::before, or the .ui-bottom-sheet-grip span when rendered. */
 .ui-bottom-sheet-handle {
   display: flex;
   align-items: center;
@@ -8807,7 +8858,12 @@ html[data-ui-scrollbar-autohide="true"]::-webkit-scrollbar-corner,
   overscroll-behavior: contain;
 }
 
-
+/* ---------- delta badge / floating delta ----------
+   data-direction="up|down|flat" and data-tone. Vue emits
+   good|bad|neutral, React positive|negative|neutral — both
+   vocabularies are styled. Without a tone, up reads positive
+   and down negative. The arrow is the .ui-delta-arrow glyph;
+   bare badges (no arrow span) get a CSS triangle instead. */
 .ui-delta-badge {
   position: relative;
   display: inline-flex;
@@ -8860,7 +8916,9 @@ html[data-ui-scrollbar-autohide="true"]::-webkit-scrollbar-corner,
   background: var(--ui-soft);
   color: var(--ui-muted);
 }
-
+/* One-shot "+1.2%" that floats up from the badge and fades;
+   the component removes it on animationend. Colour inherits
+   the badge tone unless data-tone is set on the float itself. */
 .ui-delta-float {
   position: absolute;
   left: 50%;
@@ -8886,7 +8944,11 @@ html[data-ui-scrollbar-autohide="true"]::-webkit-scrollbar-corner,
   100% { opacity: 0; transform: translate(-50%, -26px) scale(0.98); }
 }
 
-
+/* ---------- expanding search field ----------
+   Width grows on :focus-within (or data-focused / data-expanded);
+   override via --ui-search-width / --ui-search-expanded-width.
+   Clear button, shortcut hint and the suggestion list are
+   mounted by the component only when relevant. */
 .ui-search-field {
   --ui-search-width: 200px;
   --ui-search-width-expanded: var(--ui-search-expanded-width, 320px);
@@ -8994,7 +9056,7 @@ html[data-ui-scrollbar-autohide="true"]::-webkit-scrollbar-corner,
   padding: 5px;
   list-style: none;
   border: 1px solid var(--ui-border);
-  border-radius: var(--ui-panel-radius);
+  border-radius: 14px;
   background: color-mix(in srgb, var(--ui-raised, var(--ui-surface)) 94%, transparent);
   backdrop-filter: blur(14px) saturate(1.4);
   -webkit-backdrop-filter: blur(14px) saturate(1.4);
@@ -9013,7 +9075,7 @@ html[data-ui-scrollbar-autohide="true"]::-webkit-scrollbar-corner,
   align-items: center;
   gap: 9px;
   padding: 7px var(--ui-space-25);
-  border-radius: var(--ui-radius-lg);
+  border-radius: 9px;
   color: var(--ui-text);
   font-size: 13.5px;
   cursor: pointer;
@@ -9054,7 +9116,13 @@ html[data-ui-scrollbar-autohide="true"]::-webkit-scrollbar-corner,
 .ui-search-suggestion.ui-search-loading:hover,
 .ui-search-suggestion.ui-search-empty:hover { background: transparent; }
 
-
+/* ---------- coach marks ----------
+   The highlight (.ui-coach-highlight in Vue, .ui-coach-spotlight
+   in React) is placed by JS over the target rect and punches the
+   spotlight via a giant shadow; without a target the backdrop
+   dims the page and the card sits bottom-center. Anchored cards
+   get inline top/left (data-placement="anchored" /
+   data-has-target="true"). */
 .ui-coach-backdrop {
   position: fixed;
   inset: 0;
@@ -9229,7 +9297,11 @@ html[data-ui-scrollbar-autohide="true"]::-webkit-scrollbar-corner,
   outline-offset: var(--ui-focus-ring-offset, 2px);
 }
 
-
+/* ---------- table column drag / resize ----------
+   useTableColumns marks headers draggable with data-column-key
+   and renders the grip as .ui-table-resize-handle (alias of the
+   task-level .ui-col-resize-handle). .ui-col-dragging /
+   data-drop are available for richer drag feedback. */
 .ui-table th[draggable="true"] { cursor: grab; }
 .ui-table th[draggable="true"]:active { cursor: grabbing; }
 .ui-table th.ui-col-dragging,
@@ -9293,7 +9365,11 @@ html[data-ui-scrollbar-autohide="true"]::-webkit-scrollbar-corner,
   user-select: none;
 }
 
-
+/* ---------- degrade: reduced motion / data-ui-motion="none" ----------
+   View-transition pseudos cannot see data-ui-motion (they live
+   on the root), so JS must skip startViewTransition when motion
+   is off; the media query still neutralises them for
+   prefers-reduced-motion. */
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-group(*),
   ::view-transition-old(*),
@@ -9358,7 +9434,23 @@ html[data-ui-scrollbar-autohide="true"]::-webkit-scrollbar-corner,
 }
 :where(.ui-theme[data-ui-motion="none"]) .ui-delta-float { opacity: 1; }
 
+/* ============================================================
+   Liquid Glass material (Apple-grade) — v1.32.0
+   Specular edge highlight, refraction tint, inner glow,
+   continuous (squircle) corners, layered soft shadow.
+   Consume via data-ui-material="liquid" / data-ui-design="glass"
+   on UiTheme, or .ui-liquid-glass on any surface. Projects get
+   the texture by consuming tokens — no per-project CSS.
 
+   DISCIPLINE (ops sync 2026-12-24, docs/ops-sync-plan.md):
+   glass goes on CONTROLS only (capsules, round buttons, tabs,
+   toast, floating topbar). Panels/cards/sidebar/dialog/menu/
+   popover/command stay opaque neutral with edge highlight only —
+   whole-panel translucency reads as fog and kills contrast.
+   Hover is glass language (light sweep, lift, press deform),
+   never whole-row tint. data-ui-design="glass" remains the
+   artistic all-glass theme exception.
+   ============================================================ */
 
 :where(.ui-theme) {
   --ui-lg-blur: 22px;
@@ -9367,7 +9459,7 @@ html[data-ui-scrollbar-autohide="true"]::-webkit-scrollbar-corner,
   --ui-lg-contrast: 1.02;
   --ui-lg-tint: 26%;
   --ui-lg-fill: color-mix(in srgb, var(--ui-surface) var(--ui-lg-tint), transparent);
-  
+  /* specular highlight is white in both modes; usage layers mix this token */
   --ui-lg-specular: #ffffff;
   --ui-lg-edge-light: rgba(255, 255, 255, 0.85);
   --ui-lg-edge-mid: rgba(255, 255, 255, 0.28);
@@ -9399,7 +9491,7 @@ html[data-ui-scrollbar-autohide="true"]::-webkit-scrollbar-corner,
     0 6px 18px -4px rgba(0, 0, 0, 0.45),
     0 22px 52px -14px rgba(0, 0, 0, 0.62);
 }
-
+/* clear variant: thinner, more refraction (Apple "clear" glass) */
 :where(.ui-theme[data-ui-glass="clear"]) {
   --ui-lg-blur: 8px;
   --ui-lg-tint: 12%;
@@ -9407,7 +9499,7 @@ html[data-ui-scrollbar-autohide="true"]::-webkit-scrollbar-corner,
   --ui-lg-brightness: 1.08;
 }
 
-
+/* core glass surface recipe */
 .ui-liquid-glass,
 :where(.ui-theme[data-ui-material="liquid"]) :is(
   .ui-toast, .ui-layout-header, .ui-layout-navigation
@@ -9429,7 +9521,7 @@ html[data-ui-scrollbar-autohide="true"]::-webkit-scrollbar-corner,
   corner-shape: squircle;
   box-shadow: var(--ui-lg-inner-glow), var(--ui-lg-shadow);
 }
-
+/* specular edge: bright top-left rim fading to shade bottom-right */
 .ui-liquid-glass::after,
 :where(.ui-theme[data-ui-material="liquid"]) :is(
   .ui-toast, .ui-layout-header, .ui-layout-navigation
@@ -9456,7 +9548,7 @@ html[data-ui-scrollbar-autohide="true"]::-webkit-scrollbar-corner,
   mask: linear-gradient(var(--ui-lg-specular) 0 0) content-box, linear-gradient(var(--ui-lg-specular) 0 0);
   mask-composite: exclude;
 }
-
+/* small controls: pill glass */
 :where(.ui-theme[data-ui-material="liquid"]) :is(
   .ui-button[data-variant="secondary"], .ui-button[data-variant="outline"],
   .ui-input, .ui-select, .ui-theme-toggle, .ui-back-to-top
@@ -9474,7 +9566,7 @@ html[data-ui-scrollbar-autohide="true"]::-webkit-scrollbar-corner,
   transform: scale(0.97);
   filter: brightness(1.05);
 }
-
+/* UiSurface liquid lens upgrade */
 .ui-surface[data-material="liquid"] .ui-lens {
   backdrop-filter: var(--ui-lg-filter);
   -webkit-backdrop-filter: var(--ui-lg-filter);
@@ -9483,7 +9575,7 @@ html[data-ui-scrollbar-autohide="true"]::-webkit-scrollbar-corner,
 }
 .ui-surface[data-material="liquid"] { corner-shape: squircle; }
 
-
+/* fallbacks */
 @supports not (backdrop-filter: blur(1px)) {
   .ui-liquid-glass,
   :where(.ui-theme[data-ui-material="liquid"]) :is(.ui-toast, .ui-layout-header, .ui-layout-navigation) {
@@ -9504,7 +9596,7 @@ html[data-ui-scrollbar-autohide="true"]::-webkit-scrollbar-corner,
   .ui-liquid-glass::after { display: none; }
 }
 
-
+/* ---- ops sync: state / overlay / base tokens (definition layer) ---- */
 :where(.ui-theme) {
   --ui-overlay-surface: color-mix(in srgb, var(--ui-surface) 98.6%, var(--ui-text));
   --ui-overlay-backdrop: rgba(9, 11, 16, 0.62);
@@ -9520,7 +9612,7 @@ html[data-ui-scrollbar-autohide="true"]::-webkit-scrollbar-corner,
   --ui-overlay-backdrop: rgba(9, 11, 16, 0.74);
   --ui-overlay-muted: color-mix(in srgb, var(--ui-text) 80%, transparent);
 }
-
+/* overlays: neutral opaque, no brand tint, edge highlight only */
 :where(.ui-theme) :is(.ui-dialog, .ui-popover, .ui-menu, .ui-command, .ui-context-menu) {
   background: var(--ui-overlay-surface);
   color: var(--ui-text);
@@ -9529,7 +9621,7 @@ html[data-ui-scrollbar-autohide="true"]::-webkit-scrollbar-corner,
 :where(.ui-theme) :is(.ui-dialog, .ui-popover, .ui-menu, .ui-command) :is(.ui-muted, [data-muted]) {
   color: var(--ui-overlay-muted);
 }
-
+/* capsule topbar: floating glass pill, tools as round glass buttons */
 .ui-topbar-capsule {
   border-radius: var(--ui-radius-pill);
   background: linear-gradient(165deg, color-mix(in srgb, var(--ui-lg-specular) 16%, transparent), transparent 55%), color-mix(in srgb, var(--ui-surface) 55%, transparent);
@@ -9541,7 +9633,7 @@ html[data-ui-scrollbar-autohide="true"]::-webkit-scrollbar-corner,
 @media (prefers-reduced-transparency: reduce) {
   .ui-topbar-capsule { background: var(--ui-surface); backdrop-filter: none; -webkit-backdrop-filter: none; }
 }
-
+/* base colorways: A warm neutral / B cool de-blued / C ambient mesh */
 :where(.ui-theme[data-ui-base="warm"]) { --ui-canvas: #f4f1ec; --ui-surface: #fffefa; --ui-soft: #faf7f1; }
 :where(.ui-theme[data-ui-base="cool"]) { --ui-canvas: #eef0f3; --ui-surface: #ffffff; --ui-soft: #f2f3f6; }
 :where(.ui-theme[data-ui-base="ambient"]) {
@@ -9557,7 +9649,15 @@ html[data-ui-scrollbar-autohide="true"]::-webkit-scrollbar-corner,
 :where(.ui-theme[data-ui-mode="dark"][data-ui-base="cool"]) { --ui-canvas: #121418; }
 :where(.ui-theme[data-ui-mode="dark"][data-ui-base="ambient"]) { --ui-canvas: #131318; }
 
-
+/* ============================================================
+   Charts layer — shared visual language for the eight
+   analytical charts (Sankey / heatmap calendar / beeswarm /
+   slope / bullet / treemap / stream / rose).
+   One palette, one type scale, one glass tooltip, one enter
+   choreography. Components own geometry; this layer owns
+   colour, type, emphasis and motion. Token-only: no literal
+   hex/rgb — white highlights ride --ui-lg-specular.
+   ============================================================ */
 
 .ui-chart {
   --ui-chart-delay: 0ms;
@@ -9572,7 +9672,9 @@ html[data-ui-scrollbar-autohide="true"]::-webkit-scrollbar-corner,
 .ui-chart svg { display: block; max-width: 100%; }
 .ui-chart text { font-family: inherit; }
 
-
+/* ---------- categorical series palette (fixed order) ----------
+   0 blue · 1 violet · 2 teal · 3 amber · 4 rose · 5 lime.
+   Same index = same colour across every chart and legend. */
 .ui-chart-series-0 { --ui-chart-color: var(--ui-category-blue-solid); }
 .ui-chart-series-1 { --ui-chart-color: var(--ui-category-violet-solid); }
 .ui-chart-series-2 { --ui-chart-color: var(--ui-category-teal-solid); }
@@ -9587,7 +9689,7 @@ html[data-ui-scrollbar-autohide="true"]::-webkit-scrollbar-corner,
   stroke: var(--ui-chart-color);
 }
 
-
+/* ---------- semantic tones ---------- */
 .ui-chart-positive { --ui-chart-color: var(--ui-success); }
 .ui-chart-negative { --ui-chart-color: var(--ui-danger); }
 .ui-chart-warning  { --ui-chart-color: var(--ui-warning); }
@@ -9597,7 +9699,10 @@ html[data-ui-scrollbar-autohide="true"]::-webkit-scrollbar-corner,
   stroke: var(--ui-chart-color);
 }
 
-
+/* ---------- heat scale ----------
+   Positive ladder mixes --ui-success over the surface so it
+   tracks light/dark themes; negatives mirror with --ui-danger.
+   heat-0 is the near-empty cell, heat-4 the saturated peak. */
 .ui-chart-heat-0 { --ui-chart-color: color-mix(in srgb, var(--ui-success) 7%, var(--ui-surface)); }
 .ui-chart-heat-1 { --ui-chart-color: color-mix(in srgb, var(--ui-success) 24%, var(--ui-surface)); }
 .ui-chart-heat-2 { --ui-chart-color: color-mix(in srgb, var(--ui-success) 45%, var(--ui-surface)); }
@@ -9611,7 +9716,7 @@ html[data-ui-scrollbar-autohide="true"]::-webkit-scrollbar-corner,
   background-color: var(--ui-chart-color);
 }
 
-
+/* ---------- text roles ---------- */
 .ui-chart-label {
   fill: var(--ui-text);
   color: var(--ui-text);
@@ -9642,7 +9747,10 @@ html[data-ui-scrollbar-autohide="true"]::-webkit-scrollbar-corner,
   fill: none;
 }
 
-
+/* ---------- marks: hover emphasis ----------
+   Hovering the chart dims siblings; the hovered mark returns
+   to full opacity, brightens and gains a specular-rimmed
+   stroke. Components tag interactive shapes .ui-chart-mark. */
 .ui-chart-mark {
   transition:
     opacity var(--ui-fast, 120ms) var(--ui-ease-out, ease),
@@ -9662,7 +9770,7 @@ html[data-ui-scrollbar-autohide="true"]::-webkit-scrollbar-corner,
 .ui-chart-mark[data-dimmed="true"] { opacity: 0.28; }
 .ui-chart-mark[data-active="true"] { opacity: 1; }
 
-
+/* ---------- keyboard focus ---------- */
 .ui-chart:focus-visible,
 .ui-chart :focus-visible {
   outline: var(--ui-focus-ring-width, 2px) solid var(--ui-accent);
@@ -9675,7 +9783,10 @@ html[data-ui-scrollbar-autohide="true"]::-webkit-scrollbar-corner,
   filter: drop-shadow(0 0 4px color-mix(in srgb, var(--ui-accent) 60%, transparent));
 }
 
-
+/* ---------- glass tooltip ----------
+   Absolutely positioned inside .ui-chart; the component sets
+   left/top (or transform) and toggles data-visible. Never
+   intercepts the pointer, so hover tracking stays stable. */
 .ui-chart-tooltip {
   position: absolute;
   z-index: 10;
@@ -9721,7 +9832,7 @@ html[data-ui-scrollbar-autohide="true"]::-webkit-scrollbar-corner,
   }
 }
 
-
+/* ---------- legend ---------- */
 .ui-chart-legend {
   display: flex;
   flex-wrap: wrap;
@@ -9749,12 +9860,12 @@ button.ui-chart-legend-item { cursor: pointer; }
   flex: none;
   width: 10px;
   height: 10px;
-  border-radius: var(--ui-radius-xs);
+  border-radius: 3px;
   background-color: var(--ui-chart-color, var(--ui-accent));
   box-shadow: inset 0 1px 0 color-mix(in srgb, var(--ui-lg-specular) 45%, transparent);
 }
 
-
+/* ---------- empty state ---------- */
 .ui-chart-empty {
   display: grid;
   place-items: center;
@@ -9769,7 +9880,13 @@ button.ui-chart-legend-item { cursor: pointer; }
   border-radius: var(--ui-radius, 6px);
 }
 
-
+/* ---------- enter choreography ----------
+   Default: fade + rise. Bars/columns add .ui-chart-enter-grow-y
+   (scaleY from the baseline), horizontal bars -grow-x, dots
+   and petals -pop. Stagger per mark via inline
+   style="--ui-chart-delay: calc(var(--i) * 40ms)" or a literal.
+   transform-box: fill-box makes SVG shapes scale around
+   their own box, not the viewBox origin. */
 @keyframes ui-chart-enter {
   from { opacity: 0; transform: translateY(6px) scale(0.985); }
   to   { opacity: 1; transform: translateY(0) scale(1); }
@@ -9802,7 +9919,11 @@ button.ui-chart-legend-item { cursor: pointer; }
 }
 .ui-chart-enter-pop { animation-name: ui-chart-pop; }
 
-
+/* ---------- linked micro-interactions ----------
+   State classes the parent toggles from a shared highlightKey:
+   hovering one chart dims/highlights marks in every chart
+   bound to the same key. Pure presentation — components map
+   datum key -> class. */
 .ui-chart-dimmed {
   opacity: 0.25;
   filter: saturate(0.6);
@@ -9821,7 +9942,9 @@ button.ui-chart-legend-item { cursor: pointer; }
     filter var(--ui-fast, 120ms) var(--ui-ease-out, ease),
     stroke-width var(--ui-fast, 120ms) var(--ui-ease-out, ease);
 }
-
+/* locked = pinned selection for drill-down. SVG marks get an
+   accent ring; render a .ui-chart-locked-marker dot/pin beside
+   the mark (SVG has no ::after). HTML marks get the dot free. */
 .ui-chart-locked {
   opacity: 1;
   stroke: var(--ui-accent);
@@ -9848,7 +9971,8 @@ button.ui-chart-legend-item { cursor: pointer; }
   pointer-events: none;
 }
 
-
+/* dashed crosshair for time/axis tracking; component positions
+   the lines, this layer owns dash, tone and fade */
 .ui-chart-crosshair {
   pointer-events: none;
   opacity: 0;
@@ -9870,7 +9994,10 @@ button.ui-chart-legend-item { cursor: pointer; }
   pointer-events: none;
 }
 
-
+/* tooltip follow mode: component writes --ui-chart-tooltip-x/y
+   on pointermove; @property registration makes the transform
+   interpolate (glide) instead of jumping. Without @property
+   support it still positions correctly, just without glide. */
 @property --ui-chart-tooltip-x {
   syntax: "<length>";
   inherits: false;
@@ -9896,7 +10023,9 @@ button.ui-chart-legend-item { cursor: pointer; }
   transform: translate3d(var(--ui-chart-tooltip-x), var(--ui-chart-tooltip-y), 0);
 }
 
-
+/* stroke draw-in for lines/paths: set pathLength="1" on the
+   path so dash maths is length-independent. Combine with
+   .ui-chart-enter for delay/duration tokens. */
 @keyframes ui-chart-draw {
   from { stroke-dashoffset: 1; }
   to   { stroke-dashoffset: 0; }
@@ -9906,7 +10035,11 @@ button.ui-chart-legend-item { cursor: pointer; }
   animation-name: ui-chart-draw;
 }
 
-
+/* data-switch geometry glide: when data changes under the same
+   marks, geometry interpolates instead of snapping. x/y/width/
+   height/cx/cy/r transition where the engine exposes them as
+   CSS properties; d transitions where supported (same command
+   structure required, otherwise it snaps — acceptable). */
 .ui-chart-geometry {
   transition:
     transform var(--ui-normal, 200ms) var(--ui-ease-out, ease),
@@ -9932,7 +10065,7 @@ button.ui-chart-legend-item { cursor: pointer; }
   }
 }
 
-
+/* legend hover / isolation affordances */
 .ui-chart-legend-swatch {
   transition: transform var(--ui-fast, 120ms) var(--ui-ease-spring, ease);
 }
@@ -9950,7 +10083,7 @@ button.ui-chart-legend-item { cursor: pointer; }
   font-weight: 600;
 }
 
-
+/* ---------- motion degrade ---------- */
 @media (prefers-reduced-motion: reduce) {
   .ui-chart-enter,
   .ui-chart-mark,
@@ -9981,7 +10114,7 @@ button.ui-chart-legend-item { cursor: pointer; }
 :where(.ui-theme[data-ui-motion="none"]) .ui-chart:hover .ui-chart-mark,
 :where([data-ui-motion="none"]) .ui-chart:hover .ui-chart-mark { opacity: 1; }
 
-
+/* Component class aliases (Vue draw/grow/morph, React draw/transition) */
 .ui-chart-draw { stroke-dasharray: 1; stroke-dashoffset: 1; animation: ui-chart-draw-in calc(var(--ui-enter, 300ms) * 2.4) var(--ui-ease-out-soft, ease-out) var(--ui-chart-delay, 0ms) forwards; }
 @keyframes ui-chart-draw-in { to { stroke-dashoffset: 0; } }
 .ui-chart-grow { transform-box: fill-box; transform-origin: 50% 100%; animation: ui-chart-grow-in calc(var(--ui-enter, 300ms) * 2) var(--ui-ease-out-soft, ease-out) var(--ui-chart-delay, 0ms) both; }
@@ -9997,7 +10130,11 @@ button.ui-chart-legend-item { cursor: pointer; }
 html[data-ui-motion="none"] .ui-chart-draw,
 html[data-ui-motion="none"] .ui-chart-grow { animation: none; stroke-dashoffset: 0; }
 
-
+/* ============================================================
+   App shell standard (v1.32.0): UiAppShell / UiTopbar /
+   UiUserMenu (bottom-left收纳) / UiInstanceSwitcher.
+   Projects consume the shell; they do not hand-roll sidebars.
+   ============================================================ */
 
 .ui-skip-link {
   position: absolute;
@@ -10053,7 +10190,7 @@ html[data-ui-motion="none"] .ui-chart-grow { animation: none; stroke-dashoffset:
   }
 }
 
-
+/* topbar */
 .ui-topbar {
   display: flex;
   align-items: center;
@@ -10098,7 +10235,7 @@ html[data-ui-motion="none"] .ui-chart-grow { animation: none; stroke-dashoffset:
 }
 @media (max-width: 640px) { .ui-topbar-search { min-width: 0; } .ui-topbar-search-label { display: none; } }
 
-
+/* user menu: bottom-left收纳 (Muse-style) */
 .ui-user-menu { position: relative; margin-top: auto; }
 .ui-user-menu-trigger {
   display: flex;
@@ -10164,7 +10301,7 @@ html[data-ui-motion="none"] .ui-chart-grow { animation: none; stroke-dashoffset:
 .ui-user-menu-item:disabled { opacity: .45; cursor: not-allowed; }
 .ui-user-menu-item .ui-context-menu-shortcut { margin-left: auto; }
 
-
+/* instance switcher (ops 主站/副站/纯上游) */
 .ui-instance-switcher { position: relative; }
 .ui-instance-switcher-trigger {
   display: inline-flex;
@@ -10221,7 +10358,7 @@ html[data-ui-motion="none"] .ui-chart-grow { animation: none; stroke-dashoffset:
   .ui-app-shell-sidebar { transition: none; }
 }
 
-
+/* React/Vue alias alignment */
 .ui-app-shell { grid-template-columns: var(--ui-app-sidebar-width, var(--ui-app-sidebar-w, 248px)) minmax(0, 1fr); }
 .ui-topbar-heading { display: grid; gap: 1px; min-width: 0; }
 .ui-topbar-search-shortcut { margin-left: auto; padding: 1px var(--ui-space-15); border: 1px solid var(--ui-border); border-bottom-width: 2px; border-radius: var(--ui-radius); font-size: var(--ui-font-micro); color: var(--ui-muted); background: var(--ui-surface); }
