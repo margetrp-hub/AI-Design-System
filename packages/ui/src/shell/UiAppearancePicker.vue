@@ -37,7 +37,7 @@ export {
 } from "@ai-design-system/tokens/appearance-presets";
 </script>
 <script setup lang="ts">
-import { computed, getCurrentInstance, ref, useId, useSlots } from "vue";
+import { computed, getCurrentInstance, onMounted, ref, useId, useSlots } from "vue";
 import {
   ALL_BUNDLES,
   ALL_FONTS,
@@ -121,15 +121,17 @@ const props = withDefaults(
     font: "geist",
     fontSize: 15,
     density: "comfortable",
-    bundles: () => DEFAULT_BUNDLES,
+    // Theme pack is the sole style entry (ops-proven): all packs shown,
+    // accent/font layers are opt-in via explicit props only.
+    bundles: () => ALL_BUNDLES,
     moreBundles: undefined,
     showMoreBundles: false,
     defaultMoreOpen: false,
     transition: true,
     designs: () => DEFAULT_DESIGNS,
-    palettes: () => DEFAULT_PALETTES,
+    palettes: () => [],
     decorations: undefined,
-    fonts: () => DEFAULT_FONTS,
+    fonts: () => [],
     densities: () => DEFAULT_DENSITIES,
     fontSizeStops: () => DEFAULT_FONT_STOPS,
     minFontSize: 13,
@@ -403,6 +405,12 @@ function setFontSize(next: number) {
 }
 
 const moreToggleRef = ref<HTMLButtonElement | null>(null);
+const panelRef = ref<HTMLElement | null>(null);
+onMounted(() => {
+  panelRef.value
+    ?.querySelector('.ui-ap-card[data-active="true"]')
+    ?.scrollIntoView({ block: "nearest" });
+});
 
 function rovingTabIndex(isActive: boolean, index: number, hasAnyActive: boolean): number {
   return isActive || (!hasAnyActive && index === 0) ? 0 : -1;
@@ -475,6 +483,7 @@ function handlePanelKeyDown(event: KeyboardEvent) {
 <template>
   <div
     v-if="inline"
+    ref="panelRef"
     class="ui-ap-panel"
     role="region"
     :aria-labelledby="titleId"

@@ -51,7 +51,8 @@ export type ThemePresetName =
   | "clarity"
   | "frost"
   | "frost-gold"
-  | "grid";
+  | "grid"
+  | "base";
 
 export type ThemePreset = Partial<Theme> & {
   design: DesignStyle;
@@ -78,6 +79,7 @@ function packToPreset(pack: (typeof THEME_PACKS)[keyof typeof THEME_PACKS]): The
     headingFont: pack.headingFont as FontFamily,
     buttonFeel: pack.buttonFeel as ButtonFeel,
     motion: pack.motion as MotionPreset,
+    density: pack.density,
   };
 }
 
@@ -96,6 +98,7 @@ export const THEME_PRESETS: Readonly<Record<ThemePresetName, ThemePreset>> = Obj
   frost: packToPreset(THEME_PACKS.frost),
   "frost-gold": packToPreset(THEME_PACKS["frost-gold"]),
   grid: packToPreset(THEME_PACKS.wasteland),
+  base: packToPreset(THEME_PACKS.base),
 });
 
 export function resolveThemePreset(

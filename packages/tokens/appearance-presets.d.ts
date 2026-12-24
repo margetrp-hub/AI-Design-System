@@ -27,6 +27,7 @@ export interface AppearanceBundleOption {
   headingFont?: string;
   buttonFeel?: string;
   motion?: string;
+  density?: "comfortable" | "compact";
   preview?: AppearanceBundlePreview;
   swatches?: readonly string[];
 }
@@ -136,7 +137,8 @@ export type ThemePackName =
   | "pop"
   | "nexus"
   | "bento"
-  | "obsidian";
+  | "obsidian"
+  | "base";
 
 export interface ThemePackOption {
   readonly id: ThemePackName;
@@ -155,6 +157,7 @@ export interface ThemePackOption {
   readonly headingFont: string;
   readonly buttonFeel: string;
   readonly motion: string;
+  readonly density?: "comfortable" | "compact";
   readonly swatches?: readonly string[];
 }
 

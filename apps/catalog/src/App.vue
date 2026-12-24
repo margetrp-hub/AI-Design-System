@@ -30,7 +30,7 @@ import {
   UiCopyButton,
   UiAppearancePicker,
   UiToastProvider,
-  DEFAULT_BUNDLES,
+  ALL_BUNDLES,
   THEME_PACKS,
   type AppearanceBundleOption,
   type ButtonFeel,
@@ -348,7 +348,7 @@ const forceGlassPreview = computed(
 );
 
 const topbarPickerOpen = ref(false);
-const topbarBundles = DEFAULT_BUNDLES;
+const topbarBundles = ALL_BUNDLES;
 const pickerFont = computed<string>({
   get: () => {
     const hFont = appearance.value.headingFont;

@@ -259,14 +259,14 @@ export function UiAppearancePicker({
   font = "geist",
   fontSize = 15,
   density = "comfortable",
-  bundles = DEFAULT_BUNDLES,
+  bundles = ALL_BUNDLES,
   moreBundles,
   showMoreBundles = false,
   defaultMoreOpen = false,
   moreSlot,
   transition = true,
-  palettes = DEFAULT_PALETTES,
-  fonts = DEFAULT_FONTS,
+  palettes = [],
+  fonts = [],
   densities = DEFAULT_DENSITIES,
   fontSizeStops = DEFAULT_FONT_SIZE_STOPS,
   minFontSize = 13,
@@ -481,6 +481,9 @@ export function UiAppearancePicker({
     syncPosition();
     const raf = requestAnimationFrame(() => {
       panelRef.current?.focus();
+      panelRef.current
+        ?.querySelector('.ui-ap-card[data-active="true"]')
+        ?.scrollIntoView({ block: "nearest" });
     });
     const onKeyDown = (event: globalThis.KeyboardEvent) => {
       if (event.key === "Escape") {

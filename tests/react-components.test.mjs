@@ -807,7 +807,7 @@ test("React UiAppearancePicker SSR renders single-screen curated themes, swatch 
   assert.match(html, /data-slot="appearance-picker"/);
   assert.match(html, /ui-ap-mini-win/);
   assert.match(html, /黑金流光/);
-  assert.match(html, /ui-ap-swatch-row/);
+  assert.doesNotMatch(html, /ui-ap-swatch-row/); // accent layer deleted by default: theme pack is sole entry
   assert.match(html, /ui-ap-seg-group/);
   assert.match(html, /17px/);
   assert.doesNotMatch(html, /role="tablist"/);
@@ -1126,7 +1126,7 @@ test("v1.24 9-standards primitives: undo normalization, 0-CLS async stage, conci
   assert.match(edgeHtml, /placeholder="搜索或输入指令…"/);
   assert.match(edgeHtml, /aria-label="打开命令面板"/);
   assert.doesNotMatch(edgeHtml, /宣纸衬线|曜石鎏金/);
-  assert.match(edgeHtml, /inert=""/);
+  assert.doesNotMatch(edgeHtml, /ui-ap-more-drawer/); // all packs shown, no more-fold
 
   const loadingBtnHtml = renderToStaticMarkup(
     h(ReactCore.UiButton, { loading: true }, "保存中"),

@@ -71,7 +71,8 @@ export type ThemePresetName =
   | "clarity"
   | "frost"
   | "frost-gold"
-  | "grid";
+  | "grid"
+  | "base";
 
 export type ThemePreset = UiThemeOptions & {
   design: NonNullable<TokenOptions["design"]>;
@@ -100,6 +101,7 @@ function packToReactPreset(
     headingFont: pack.headingFont as ThemePreset["headingFont"],
     buttonFeel: pack.buttonFeel as ThemePreset["buttonFeel"],
     motion: pack.motion as ThemePreset["motion"],
+    density: pack.density,
   };
 }
 
@@ -119,6 +121,7 @@ export const THEME_PRESETS: Readonly<Record<ThemePresetName, ThemePreset>> =
     frost: packToReactPreset(THEME_PACKS.frost),
     "frost-gold": packToReactPreset(THEME_PACKS["frost-gold"]),
     grid: packToReactPreset(THEME_PACKS.wasteland),
+    base: packToReactPreset(THEME_PACKS.base),
   });
 
 function pickDefined<T extends object>(obj: T): Partial<T> {
