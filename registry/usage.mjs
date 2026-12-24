@@ -1,6 +1,19 @@
 // Human-owned purpose/limits only. Exports and API types come from the built declarations.
 export const usage = Object.fromEntries(
   [
+    ["UiAppShell", "应用外壳：侧栏岛+顶栏+内容+移动底导航", "app shell 外壳 侧栏 顶栏 布局"],
+    ["UiTopbar", "顶栏：标题+搜索命令入口+右侧动作", "topbar 顶栏 搜索 命令"],
+    ["UiUserMenu", "左下角头像收纳菜单", "user menu 头像 菜单 收纳 设置"],
+    ["UiInstanceSwitcher", "实例切换器，含锁定态与状态点", "instance switcher 实例 切换 主站 副站"],
+    ["UiIcon", "语义部件级动画导航图标（翻面/描出/翻页/星闪/指针扫/波形）", "icon 导航 图标 语义动画 micro-interaction"],
+    ["UiSuccessCheck", "成功对勾逐笔描出与圆环闭合", "success check 对勾 成功 提交反馈 micro-interaction"],
+    ["UiFlipGroup", "列表新增删除重排 FLIP 动画", "flip list 列表 动画 重排 micro-interaction"],
+    ["UiSortableList", "拖拽排序列表，键盘 Alt 方向键可达", "sortable drag 拖拽 排序 micro-interaction"],
+    ["UiThemeToggle", "明暗切换太阳月亮 morph", "theme toggle 明暗 切换 morph micro-interaction"],
+    ["UiContextMenu", "右键上下文菜单，键盘导航", "context menu 右键 菜单 micro-interaction"],
+    ["UiBackToTop", "回到顶部浮钮", "back to top 回到顶部 滚动 micro-interaction"],
+    ["UiReveal", "滚动入场显现", "reveal scroll 入场 滚动 micro-interaction"],
+    ["UiScrollProgress", "顶部阅读进度条", "scroll progress 进度条 阅读 micro-interaction"],
     ["UiNumberInput", "带步进、上下限和本地化格式的数值输入", "number stepper 数值 数量 席位 额度 小数 Astryx 素构"],
     ["UiMetadataList", "资源、订单或 AI 结果的语义信息摘要", "metadata 摘要 信息 键值 属性 Astryx 素构"],
     ["UiCtaBand", "高转化行动号召与订阅收口区块，支持分栏、居中与横幅", "cta conversion banner subscribe pricing 转化 行动号召 订阅 官网 横幅"],

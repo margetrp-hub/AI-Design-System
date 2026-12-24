@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, onUnmounted, ref, useAttrs } from "vue";
+import UiSuccessCheck from "../motion/UiSuccessCheck.vue";
 
 defineOptions({ inheritAttrs: false });
 
@@ -14,6 +15,7 @@ const props = withDefaults(
       | "link";
     size?: "sm" | "md" | "lg" | "icon" | "icon-sm" | "icon-lg";
     loading?: boolean;
+    success?: boolean;
     disabled?: boolean;
     block?: boolean;
     holdDuration?: number;
@@ -28,6 +30,13 @@ const forwardedAttrs = computed(() => {
   const { onClick: _onClick, ...rest } = attrs;
   return rest;
 });
+const successCheckSize = computed(() =>
+  props.size === "sm" || props.size === "icon-sm"
+    ? 14
+    : props.size === "lg" || props.size === "icon-lg"
+      ? 18
+      : 16,
+);
 const btnEl = ref<HTMLButtonElement>();
 let rafId: number | null = null;
 let startTime = 0;
@@ -131,6 +140,8 @@ onUnmounted(cancelHold);
     :data-size="size"
     :data-block="block || undefined"
     :data-loading="loading ? 'true' : undefined"
+    :data-success="!loading && success ? 'true' : undefined"
+    :aria-live="!loading && success ? 'polite' : undefined"
     :data-hold="holdDuration && holdDuration > 0 ? 'true' : undefined"
     :style="
       holdDuration && holdDuration > 0
@@ -155,6 +166,11 @@ onUnmounted(cancelHold);
       class="ui-button-hold-bar"
       aria-hidden="true"
     />
-    <span v-if="loading" class="ui-spinner" aria-hidden="true" /><slot />
+    <span v-if="loading" class="ui-spinner" aria-hidden="true" /><span
+      v-else-if="success"
+      class="ui-button-success-check"
+      aria-hidden="true"
+      ><UiSuccessCheck :size="successCheckSize" label="" /></span
+    ><slot />
   </button>
 </template>

@@ -1,7 +1,9 @@
 "use client";
 import {
   forwardRef,
+  useEffect,
   useId,
+  useRef,
   useState,
   type ComponentPropsWithoutRef,
   type ReactNode,
@@ -54,7 +56,11 @@ export function UiField({
         ? children({ id, describedby, invalid })
         : children}
       {(error || hint) && (
-        <small id={describedby} className={error ? "ui-error" : undefined}>
+        <small
+          key={error ?? "hint"}
+          id={describedby}
+          className={error ? "ui-error ui-error-enter" : undefined}
+        >
           {error || hint}
         </small>
       )}
@@ -71,7 +77,17 @@ export interface UiInputProps extends ComponentPropsWithoutRef<"input"> {
 
 export const UiInput = forwardRef<HTMLInputElement, UiInputProps>(
   function UiInput(
-    { className, label, hint, error, id, onValueChange, onChange, ...props },
+    {
+      className,
+      label,
+      hint,
+      error,
+      id,
+      onValueChange,
+      onChange,
+      onAnimationEnd,
+      ...props
+    },
     ref,
   ) {
     const generatedId = useId();
@@ -79,12 +95,28 @@ export const UiInput = forwardRef<HTMLInputElement, UiInputProps>(
     const describedby =
       props["aria-describedby"] ??
       (label && (error || hint) ? `${inputId}-help` : undefined);
+    // Shake once when an error appears or changes. The input element itself
+    // is never remounted, so focus and selection are preserved.
+    const [shaking, setShaking] = useState(false);
+    const prevErrorRef = useRef<string | undefined>(undefined);
+    useEffect(() => {
+      const prev = prevErrorRef.current;
+      prevErrorRef.current = error;
+      if (!error || error === prev) return;
+      setShaking(true);
+      const timer = window.setTimeout(() => setShaking(false), 500);
+      return () => window.clearTimeout(timer);
+    }, [error]);
     const inputEl = (
       <input
         {...props}
         ref={ref}
         id={label ? inputId : id}
-        className={classes("ui-input", className)}
+        className={classes("ui-input", shaking && "ui-shake", className)}
+        onAnimationEnd={(event) => {
+          setShaking(false);
+          onAnimationEnd?.(event);
+        }}
         aria-describedby={describedby}
         aria-invalid={props["aria-invalid"] ?? (error ? true : undefined)}
         onChange={(event) => {

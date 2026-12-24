@@ -1,6 +1,6 @@
 # MCP Server 接入与主动优化指南（`OHLao Craft UI` · `v1.27.0`）
 
-**`OHLao Craft UI`**（`margetrp-hub/AI-Design-System` · `@ai-design-system/*`）内置**零外部依赖**原生 stdio MCP Server（配置名 `ohlao-craft-ui`），直连 **497 个已验证导出**（`257 Vue + 240 React`）、W3C DTCG 令牌、`DESIGN.md` **9 大交互标准契约**，以及 `design_audit` / `design_optimize` 双门禁。
+**`OHLao Craft UI`**（`margetrp-hub/AI-Design-System` · `@ai-design-system/*`）内置**零外部依赖**原生 stdio MCP Server（配置名 `ohlao-craft-ui`），直连 **561 个已验证导出**（`289 Vue + 272 React`）、W3C DTCG 令牌、`DESIGN.md` **9 大交互标准契约**，以及 `design_audit` / `design_optimize` 双门禁。
 
 > **职责分工**：自有项目统一以 `ohlao-craft-ui` MCP + `ai-design-system` Skill 为默认设计主权（优先 4 套主风格 `paper / liquid / frost-gold / ink` + Core 30 主力件 + 9 大交互标准）；`craft.ohlao.cfd` 独立负责在线皮肤包分发。
 
@@ -131,7 +131,7 @@ Grok Build 支持标准 `stdio` MCP 接入（自动兼容 NDJSON 与 `Content-Le
 
 | Tool 名称 | 参数签名 | 功能与返回要点 |
 | --- | --- | --- |
-| `design_doctor` | `{}` | 检查 `registry/manifest.json` 新鲜度、已验证组件计数（Vue `257` / React `240`，共 `497`）、6 个工作区包版本一致性及核心构建产物体积预算（`bundleBudgets`）。 |
+| `design_doctor` | `{}` | 检查 `registry/manifest.json` 新鲜度、已验证组件计数（Vue `289` / React `272`，共 `561`）、6 个工作区包版本一致性及核心构建产物体积预算（`bundleBudgets`）。 |
 | `design_find` | `{ framework: "vue" \| "react", query: string, layer?: "core" \| "ai" \| "effects" \| "studio" }` | 支持**任务意图词**（如 `撤销`/`undo`、`键盘指令`/`快捷键`、`渐进披露`、`空状态`/`容错`）、关键词与外部动效别名检索，按 Tier 1 → Tier 2 → Tier 3 排序返回。 |
 | `design_show` | `{ framework: "vue" \| "react", query: string, layer?: "core" \| "ai" \| "effects" \| "studio", markdown?: boolean, raw?: boolean }` | 查询单个组件完整类型化 API；传入 `markdown: true` 时直出单组件纯净 AI Markdown 规格（Props 表、`--ui-*` 变量、键盘/无障碍与 `prefers-reduced-motion` 契约）。 |
 | `design_list` | `{ framework: "vue" \| "react", layer?: "core" \| "ai" \| "effects" \| "studio" }` | 列出目标框架（及可选子包分层）下的全部已导出组件清单。 |

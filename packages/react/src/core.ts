@@ -465,6 +465,7 @@ export {
   type FocusCardItem,
   type UiFocusCardsProps,
   type SidebarNavItem,
+  type SidebarNavIconMotion,
   type UiSidebarNavProps,
   type UiMobileSheetProps,
   type NotificationEntry,
@@ -517,6 +518,19 @@ export {
   type FamilyDrawerView,
   type UiFamilyDrawerProps,
 } from "./shell/desktop-shell.js";
+
+export {
+  UiAppShell,
+  UiTopbar,
+  UiUserMenu,
+  UiInstanceSwitcher,
+  type UiAppShellProps,
+  type UiTopbarProps,
+  type UiUserMenuItem,
+  type UiUserMenuProps,
+  type UiInstanceOption,
+  type UiInstanceSwitcherProps,
+} from "./shell/app-shell.js";
 
 export {
   UiAppearancePicker,
@@ -610,3 +624,29 @@ export {
   type UiMagneticWaffleProps,
   type UiWaterfallBridgeProps,
 } from "./core/kinetic-charts.js";
+
+export {
+  UiSuccessCheck,
+  UiFlipGroup,
+  UiSortableList,
+  UiThemeToggle,
+  UiContextMenu,
+  UiBackToTop,
+  UiReveal,
+  UiScrollProgress,
+  UiIcon,
+  type UiIconName,
+  type UiIconProps,
+  type UiSuccessCheckProps,
+  type UiFlipItem,
+  type UiFlipGroupProps,
+  type UiSortableItem,
+  type UiSortableListProps,
+  type UiThemeMode,
+  type UiThemeToggleProps,
+  type UiContextMenuItem,
+  type UiContextMenuProps,
+  type UiBackToTopProps,
+  type UiRevealProps,
+  type UiScrollProgressProps,
+} from "./motion/micro.js";

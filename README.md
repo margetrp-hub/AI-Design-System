@@ -14,7 +14,7 @@
 
 | 维度 | 现行规模与工程特性 |
 | --- | --- |
-| **双端生产组件** | **497 个已验证导出**（`257 Vue + 240 React`）；React 仅保留 `@radix-ui/react-slot` 单一外部依赖 |
+| **双端生产组件** | **561 个已验证导出**（`289 Vue + 272 React`）；React 仅保留 `@radix-ui/react-slot` 单一外部依赖 |
 | **默认精选主题** | 单屏零标签 `UiAppearancePicker` 直出 **4 套主风格**（`paper` / `liquid` / `frost-gold` / `ink`）+ **6 颗点缀色** + **3 套字体** + 明暗/系统三态 |
 | **完整定制矩阵** | **12 套 `THEME_PACKS`** ↔ **12 套 `languages/<design>.css` 切片**、**22 套色板**、**9 套字体**、**7 种肌理**，同步构建 W3C DTCG 令牌 |
 | **页面骨架与样板** | **14 种 `UiLayout` 页面骨架** + **12 套整页工坊样板**（解耦于 `apps/catalog/src/cases/`，零打入消费包） |

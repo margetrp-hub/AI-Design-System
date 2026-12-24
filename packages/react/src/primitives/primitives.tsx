@@ -29,6 +29,7 @@ import type {
   Material,
   TokenOptions,
 } from "@ai-design-system/tokens";
+import { UiSuccessCheck } from "../motion/micro.js";
 import {
   DEFAULT_LOCALE,
   getLocaleDirection,
@@ -308,6 +309,7 @@ export interface UiButtonProps extends ComponentPropsWithoutRef<"button"> {
   variant?: "primary" | "secondary" | "outline" | "ghost" | "danger" | "link";
   size?: "default" | "sm" | "lg" | "icon" | "icon-sm" | "icon-lg";
   loading?: boolean;
+  success?: boolean;
   block?: boolean;
   holdDuration?: number;
   onHoldConfirm?: () => void;
@@ -321,6 +323,7 @@ export const UiButton = forwardRef<HTMLButtonElement, UiButtonProps>(
       variant = "secondary",
       size = "default",
       loading = false,
+      success = false,
       disabled = false,
       block = false,
       holdDuration = 0,
@@ -442,6 +445,7 @@ export const UiButton = forwardRef<HTMLButtonElement, UiButtonProps>(
           data-size={size}
           data-block={block || undefined}
           data-loading={loading ? "true" : undefined}
+          data-success={success && !loading ? "true" : undefined}
           data-hold={isHold ? "true" : undefined}
           aria-disabled={disabled || loading || undefined}
           aria-busy={loading || undefined}
@@ -462,10 +466,12 @@ export const UiButton = forwardRef<HTMLButtonElement, UiButtonProps>(
         data-size={size}
         data-block={block || undefined}
         data-loading={loading ? "true" : undefined}
+        data-success={success && !loading ? "true" : undefined}
         data-hold={isHold ? "true" : undefined}
         disabled={disabled || undefined}
         aria-disabled={disabled || loading || undefined}
         aria-busy={loading || undefined}
+        aria-live={success && !loading ? "polite" : undefined}
         style={
           isHold
             ? ({ ...style, "--ui-hold-progress": "0" } as CSSProperties)
@@ -520,6 +526,14 @@ export const UiButton = forwardRef<HTMLButtonElement, UiButtonProps>(
       >
         {isHold ? <span className="ui-button-hold-bar" aria-hidden="true" /> : null}
         {loading ? <span className="ui-spinner" aria-hidden="true" /> : null}
+        {success && !loading ? (
+          <span className="ui-button-success-check" aria-hidden="true">
+            <UiSuccessCheck
+              size={size === "sm" || size === "icon-sm" ? 14 : size === "lg" || size === "icon-lg" ? 18 : 16}
+              label=""
+            />
+          </span>
+        ) : null}
         {children}
       </button>
     );
@@ -947,23 +961,46 @@ export const UiSurface = forwardRef<HTMLDivElement, UiSurfaceProps>(
 export interface UiBadgeProps extends ComponentPropsWithoutRef<"span"> {
   tone?: "neutral" | "accent" | "info" | "success" | "warning" | "danger";
   color?: CategoryColor;
+  value?: string | number;
+  /** Replay the pop animation when `value` changes. Defaults to true. */
+  pop?: boolean;
 }
 
 export function UiBadge({
   tone = "neutral",
   color,
+  value,
+  pop = true,
   className,
   children,
+  onAnimationEnd,
   ...props
 }: UiBadgeProps) {
+  const [popping, setPopping] = useState(false);
+  const prevValueRef = useRef(value);
+
+  useEffect(() => {
+    const prev = prevValueRef.current;
+    prevValueRef.current = value;
+    if (!pop || prev === undefined || prev === value) return;
+    setPopping(true);
+    const timer = window.setTimeout(() => setPopping(false), 500);
+    return () => window.clearTimeout(timer);
+  }, [value, pop]);
+
   return (
     <span
       {...props}
       className={classes("ui-badge", className)}
       data-tone={tone}
       data-ui-color={tone === "neutral" ? color : undefined}
+      data-pop={popping ? "true" : undefined}
+      onAnimationEnd={(event) => {
+        setPopping(false);
+        onAnimationEnd?.(event);
+      }}
     >
-      {children}
+      {value ?? children}
     </span>
   );
 }

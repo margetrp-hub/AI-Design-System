@@ -533,7 +533,8 @@ export function UiSkeleton({
   }, [loading, delayMs]);
 
   if (!visible) {
-    return <>{children}</>;
+    if (children === undefined || children === null) return null;
+    return <div className="ui-skeleton-content">{children}</div>;
   }
 
   const count = Math.max(0, Math.floor(lines));

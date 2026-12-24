@@ -274,6 +274,12 @@ export { default as UiFamilyDrawer } from "./shell/UiFamilyDrawer.vue";
 export type { FamilyDrawerViewMeta } from "./shell/UiFamilyDrawer.vue";
 export { default as UiAppearancePicker } from "./shell/UiAppearancePicker.vue";
 export { default as UiLocaleSwitcher } from "./shell/UiLocaleSwitcher.vue";
+export { default as UiAppShell } from "./shell/UiAppShell.vue";
+export { default as UiTopbar } from "./shell/UiTopbar.vue";
+export { default as UiUserMenu } from "./shell/UiUserMenu.vue";
+export type { UserMenuItem } from "./shell/UiUserMenu.vue";
+export { default as UiInstanceSwitcher } from "./shell/UiInstanceSwitcher.vue";
+export type { InstanceOption } from "./shell/UiInstanceSwitcher.vue";
 export {
   ALL_BUNDLES,
   ALL_FONTS,
@@ -364,3 +370,20 @@ export type {
   ButtonFeel,
   MotionPreset,
 } from "@ai-design-system/tokens";
+
+export { default as UiSuccessCheck } from "./motion/UiSuccessCheck.vue";
+export type { SuccessCheckTone } from "./motion/UiSuccessCheck.vue";
+export { default as UiFlipGroup } from "./motion/UiFlipGroup.vue";
+export type { FlipGroupItem } from "./motion/UiFlipGroup.vue";
+export { default as UiSortableList } from "./motion/UiSortableList.vue";
+export type { SortableItem } from "./motion/UiSortableList.vue";
+export { default as UiThemeToggle } from "./motion/UiThemeToggle.vue";
+export type { UiThemeMode } from "./motion/UiThemeToggle.vue";
+export { default as UiContextMenu } from "./motion/UiContextMenu.vue";
+export type { ContextMenuItem } from "./motion/UiContextMenu.vue";
+export { default as UiBackToTop } from "./motion/UiBackToTop.vue";
+export { default as UiReveal } from "./motion/UiReveal.vue";
+export { default as UiScrollProgress } from "./motion/UiScrollProgress.vue";
+export { default as UiIcon } from "./motion/UiIcon.vue";
+export type { UiIconName } from "./motion/UiIcon.vue";
+export type { SidebarIconMotion } from "./shell/UiSidebarNav.vue";

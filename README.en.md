@@ -14,7 +14,7 @@ Cross-project **Vue 3 and React 18/19** design system and source component found
 
 | Dimension | Verified Scale & Architecture |
 | --- | --- |
-| **Vue & React Parity** | **497 verified exports** (`257 Vue + 240 React`); `@ai-design-system/react` keeps `@radix-ui/react-slot` as its sole external dependency |
+| **Vue & React Parity** | **561 verified exports** (`257 Vue + 240 React`); `@ai-design-system/react` keeps `@radix-ui/react-slot` as its sole external dependency |
 | **Curated Theme Layer** | Zero-tab single-screen `UiAppearancePicker` with **4 primary styles** (`paper`, `liquid`, `frost-gold`, `ink`), **6 accent dots**, **3 fonts**, and `light / dark / system` modes |
 | **Full Customization** | **12 `THEME_PACKS`** ↔ **12 `languages/<design>.css` slices**, **22 palettes**, **9 font stacks**, **7 surface textures**, and W3C DTCG `dtcg.tokens.json` |
 | **Skeletons & Cases** | **14 Vue `UiLayout` skeletons** + **12 interactive page templates** decoupled in `apps/catalog/src/cases/` (zero consumer bundle bloat) |
