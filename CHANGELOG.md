@@ -5,6 +5,12 @@ All notable changes to **OHLao Craft UI** (`@ai-design-system/*`) are documented
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.36.1] - 2026-12-24
+
+### Fixed
+
+- Moved `--ui-presence-ring-*`, `--ui-drop-line-*`, and `--ui-tour-backdrop-ring` custom properties out of `@keyframes ui-empty-float` into `:where(.ui-theme)` in `packages/styles/src/micro-interactions.css`, eliminating CSS minifier warnings and restoring presence/drop-line/tour ring token resolution.
+
 ## [1.36.0] - 2026-12-24
 
 ### Added & Changed
