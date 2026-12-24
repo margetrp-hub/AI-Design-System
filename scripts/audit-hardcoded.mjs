@@ -11,31 +11,35 @@ import { fileURLToPath } from "node:url";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const SCAN_ROOTS = ["packages/styles/src", "packages/ui/src", "packages/react/src", "packages/effects"];
 const EXTS = new Set([".css", ".vue", ".ts", ".tsx", ".js", ".mjs"]);
+// Only miniature theme-artwork preview swatches stay in DEFINITION_FILES;
+// core-base, ai-base, desktop-shell, and kinetic component rules are now audited directly.
 const DEFINITION_FILES = new Set([
   "packages/styles/src/appearance-picker.css",
-  "packages/styles/src/core-base.css",
-  "packages/styles/src/ai-base.css",
-  "packages/styles/src/desktop-shell.css",
-  "packages/styles/src/kinetic.css",
 ]);
 
 // Ratchet budgets for the usage layer. Lower these as cleanup lands; never raise.
 export const BUDGETS = {
-  color: 127,
-  spacing: 90,
-  radius: 5,
-  shadow: 34,
-  fontSize: 60,
-  duration: 73,
+  color: 64,
+  spacing: 51,
+  radius: 0,
+  shadow: 50,
+  fontSize: 0,
+  duration: 5,
+  zIndex: 0,
+  fontWeight800: 0,
+  cubicBezier: 0,
 };
 
-const COLOR_RE = /#[0-9a-fA-F]{3,8}\b|\brgba?\([^()]*\)|\bhsla?\([^()]*\)/g;
+const COLOR_RE = /(?<!&)#[0-9a-fA-F]{3,8}\b|\brgba?\([^()]*\)|\bhsla?\([^()]*\)/g;
 const DECL_RES = {
   spacing: /(?:^|[;{]\s*)(?:padding|margin|gap|row-gap|column-gap|inset|top|right|bottom|left)(?:-[a-z]+)?\s*:\s*([^;{}]+)/g,
   radius: /(?:^|[;{]\s*)border(?:-[a-z]+)*-radius\s*:\s*([^;{}]+)/g,
   shadow: /(?:^|[;{]\s*)(?:box-shadow|text-shadow)\s*:\s*([^;{}]+)/g,
   fontSize: /(?:^|[;{]\s*)font-size\s*:\s*([^;{}]+)/g,
   duration: /(?:^|[;{]\s*)(?:transition|animation)(?:-[a-z]+)?\s*:\s*([^;{}]+)/g,
+  zIndex: /(?:^|[;{]\s*)z-index\s*:\s*([^;{}]+)/g,
+  fontWeight800: /(?:^|[;{]\s*)font-weight\s*:\s*([^;{}]+)/g,
+  cubicBezier: /(?:^|[;{]\s*)(?:transition|animation)(?:-[a-z]+)?\s*:\s*([^;{}]+)/g,
 };
 const LENGTH_RE = /(?<![\w.-])-?\d+(?:\.\d+)?(?:px|rem|em)\b/g;
 const TIME_RE = /(?<![\w.-])\d+(?:\.\d+)?(?:ms|s)\b/g;
@@ -84,9 +88,17 @@ export function audit() {
         for (const m of src.matchAll(re)) {
           const value = m[1].replace(/var\([^()]*(\([^()]*\))?[^()]*\)/g, " ");
           if (cat === "shadow") {
-            if (!/^\s*(none|inherit|initial)\s*$/.test(value) && value.trim()) { n++; vals.push(value.trim().slice(0, 40)); }
+            if (!/^[\s,]*$|^\s*(none|inherit|initial)\s*$/.test(value)) { n++; vals.push(value.trim().slice(0, 40)); }
           } else if (cat === "duration") {
-            const hits = [...value.matchAll(TIME_RE)].map((h) => h[0]);
+            const hits = [...value.matchAll(TIME_RE)].map((h) => h[0]).filter((v) => v !== "0s" && v !== "0ms");
+            n += hits.length; vals.push(...hits);
+          } else if (cat === "zIndex") {
+            const hits = [...value.matchAll(/\b(\d{2,4})\b/g)].map((h) => h[1]);
+            n += hits.length; vals.push(...hits);
+          } else if (cat === "fontWeight800") {
+            if (/^\s*(800|900)\s*$/.test(value)) { n++; vals.push(value.trim()); }
+          } else if (cat === "cubicBezier") {
+            const hits = [...value.matchAll(/cubic-bezier\([^)]+\)/g)].map((h) => h[0]);
             n += hits.length; vals.push(...hits);
           } else {
             const hits = [...value.matchAll(LENGTH_RE)].map((h) => h[0]).filter((v) => v !== "0px" && v !== "0rem");

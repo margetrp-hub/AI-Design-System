@@ -26,7 +26,7 @@ const emit = defineEmits<{ pin: [id: string]; forget: [id: string] }>();
       </div>
       <small v-if="updatedAt" style="color: var(--ui-muted)">{{ updatedAt }}</small>
     </header>
-    <p style="margin: 0; font-size: 0.92em">{{ content }}</p>
+    <p style="margin: 0; font-size: var(--ui-font-small)">{{ content }}</p>
     <div class="ui-actions">
       <UiButton size="sm" variant="ghost" @click="emit('pin', id)">置顶保留</UiButton>
       <UiButton size="sm" variant="danger" @click="emit('forget', id)">遗忘删除</UiButton>

@@ -19,6 +19,6 @@ withDefaults(
         <span class="ui-badge" data-tone="accent">相似度 {{ Math.round(similarity * 100) }}%</span>
       </div>
     </header>
-    <p style="margin: 0; font-size: 0.9em; color: var(--ui-muted)">{{ snippet }}</p>
+    <p style="margin: 0; font-size: var(--ui-font-small); color: var(--ui-muted)">{{ snippet }}</p>
   </article>
 </template>

@@ -83,7 +83,7 @@
   display: inline-flex;
   align-items: center;
   gap: var(--ui-space-15);
-  padding: var(--ui-space-05) 9px;
+  padding: var(--ui-space-05) var(--ui-space-25);
   border: 1px solid var(--ui-border);
   border-radius: var(--ui-radius-pill);
   background: var(--ui-soft);

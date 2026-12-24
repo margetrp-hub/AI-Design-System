@@ -34,7 +34,7 @@ const polylinePoints = computed(() => {
       <span v-if="delta" class="ui-badge" :data-tone="tone">{{ delta }}</span>
     </div>
     <div class="ui-endpoint-head">
-      <strong style="font-family: var(--ui-font-mono); font-size: 1.3rem">{{ value }}</strong>
+      <strong style="font-family: var(--ui-font-mono); font-size: var(--ui-font-xl)">{{ value }}</strong>
       <svg width="120" height="28" viewBox="0 0 120 28" aria-hidden="true">
         <polyline
           fill="none"

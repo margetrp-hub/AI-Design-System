@@ -5,6 +5,16 @@ All notable changes to **OHLao Craft UI** (`@ai-design-system/*`) are documented
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.36.0] - 2026-12-24
+
+### Added & Changed
+
+- **Wave A + Wave B Hardcoded Tokenization & Expanded CI Ratchet Gates (`packages/tokens`, `packages/styles`, `packages/ui`, `packages/react`, `scripts/audit-hardcoded.mjs`)**:
+  - Expanded `@ai-design-system/tokens` (`tokens.json` → `tokens.css` / `dtcg.tokens.json`) with complete semantic scales for **blur** (`--ui-blur-xs/sm/md/lg/xl`), **z-index stacking** (`--ui-z-base/raised/header/drawer/popover/modal/floating`), **motion durations & curves** (`--ui-dur-base/medium/deliberate/pulse/ambient`, `--ui-ease-out-soft/spring-soft`, all zeroed under `prefers-reduced-motion`), **typography** (`--ui-font-xs/lg/xl/2xl`), **spacing** (`--ui-space-7/12`), and **shadows** (`--ui-shadow-sm/md/lg/focus/danger/accent-inset/accent-glow`), plus unified **`THEME_EDITOR_DEFAULTS`** & **`THEME_EDITOR_PRESETS`** exported from `@ai-design-system/tokens` (eliminating 64 duplicated preset hex literals across Vue & React `UiThemeTokenEditor`).
+  - Tokenized all 16 usage-layer CSS stylesheets (`micro-interactions.css`, `agent.css`, `business.css`, `app-shell.css`, `native-controls.css`, `data-platform.css`, `liquid-glass.css`, `shell-marketing.css`, `advanced-inputs.css`, `workbench.css`, `charts.css`, `maas.css`, `media.css`, `billing.css`, `governance.css`, `scrollbars.css`) **and** all 4 core component CSS files (`core-base.css`, `ai-base.css`, `kinetic.css`, `desktop-shell.css`), removing those 4 files from `DEFINITION_FILES` exemption so they are permanently guarded by CI.
+  - Upgraded `scripts/audit-hardcoded.mjs` with HTML-entity (`&#123;`) and multi-`var()` shadow false-positive fixes, tightened all ratchet budgets (`radius: 0`, `fontSize: 0`, `duration: 5`, `spacing: 51`, `color: 64`, `shadow: 50` across all 20 stylesheets), and added 3 new zero-tolerance gates: **`zIndex: 0`**, **`fontWeight800: 0`**, and **`cubicBezier: 0`**.
+  - Added safe line-compaction to `scripts/build-styles.mjs` keeping generated `core.css` (~320 KB raw / ~49 KB gzip) and all 11 bundle budgets green.
+
 ## [1.35.0] - 2026-12-24
 
 ### Added & Changed

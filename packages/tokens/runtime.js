@@ -19,6 +19,10 @@ export {
   applyDesktopShellPreferences,
   installDesktopNativeGuards,
 } from './desktop-shell.js'
+export {
+  THEME_EDITOR_DEFAULTS,
+  THEME_EDITOR_PRESETS,
+} from './appearance-presets.js'
 export const colorRecipes = definitions.colorRecipes
 export const BREAKPOINTS = Object.freeze(
   Object.fromEntries(

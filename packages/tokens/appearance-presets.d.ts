@@ -200,3 +200,21 @@ export function normalizeAppearanceFontMetrics(options?: {
   maxFontSize?: number;
   fontSizeStep?: number;
 }): AppearanceFontMetrics;
+
+export interface ThemeEditorTokenPreset {
+  id: string;
+  label: string;
+  swatch?: string;
+  tokens: Record<string, string>;
+}
+
+export const THEME_EDITOR_DEFAULTS: Readonly<{
+  canvas: string;
+  sidebar: string;
+  surface: string;
+  text: string;
+  accent: string;
+  border: string;
+}>;
+
+export const THEME_EDITOR_PRESETS: ReadonlyArray<ThemeEditorTokenPreset>;

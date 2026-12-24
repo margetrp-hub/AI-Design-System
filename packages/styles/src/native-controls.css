@@ -19,6 +19,16 @@
   caret-color: var(--ui-accent);
 }
 
+:where(.ui-theme) {
+  --ui-autofill-shadow: 0 0 0 1000px var(--ui-surface) inset;
+  --ui-autofill-task-shadow: 0 0 0 1000px var(--task-bg, var(--ui-text)) inset;
+  --ui-nc-track-ring: inset 0 0 0 1px color-mix(in srgb, var(--ui-border) 80%, transparent);
+  --ui-nc-thumb-shadow: 0 1px 3px color-mix(in srgb, var(--ui-backdrop) 50%, transparent);
+  --ui-nc-thumb-hover-shadow:
+    0 0 0 4px var(--ui-accent-soft),
+    0 1px 4px color-mix(in srgb, var(--ui-backdrop) 55%, transparent);
+}
+
 /* P0.2: Browser autofill takeover (prevents glaring blue/yellow blocks in dark & branded themes) */
 :where(.ui-theme) :where(input, textarea, select):-webkit-autofill,
 :where(.ui-theme) :where(input, textarea, select):-webkit-autofill:hover,
@@ -26,8 +36,8 @@
 :where(.ui-theme) :where(input, textarea, select):-webkit-autofill:active {
   -webkit-text-fill-color: var(--ui-text);
   caret-color: var(--ui-accent);
-  box-shadow: 0 0 0 1000px var(--ui-surface) inset;
-  transition: background-color 99999s ease-out 0s;
+  box-shadow: var(--ui-autofill-shadow);
+  transition: background-color var(--ui-dur-ambient) ease-out;
 }
 
 :where(.ui-theme) .ui-task-log :where(input, textarea, select):-webkit-autofill,
@@ -35,7 +45,7 @@
 :where(.ui-theme) .ui-task-log :where(input, textarea, select):-webkit-autofill:focus {
   -webkit-text-fill-color: var(--task-text, var(--ui-surface));
   caret-color: var(--task-text, var(--ui-surface));
-  box-shadow: 0 0 0 1000px var(--task-bg, var(--ui-text)) inset;
+  box-shadow: var(--ui-autofill-task-shadow);
 }
 
 /* P0.3: Search inputs — hide Chromium's default blue cancel button */
@@ -64,7 +74,7 @@
 :where(.ui-theme) :where(input[type="date"], input[type="time"], input[type="datetime-local"], input[type="month"], input[type="week"])::-webkit-calendar-picker-indicator {
   cursor: pointer;
   border-radius: var(--ui-radius-sm);
-  padding: 3px;
+  padding: var(--ui-space-1);
   opacity: 0.65;
   transition:
     opacity var(--ui-fast, 140ms) var(--ui-ease-out, var(--ui-ease, ease)),
@@ -220,13 +230,13 @@
 
   :where(.ui-theme) :where(select.ui-input, select.ui-select, .ui-select, .ui-task-toolbar select) option::checkmark {
     color: var(--ui-accent);
-    font-size: 0.85em;
+    font-size: var(--ui-font-caption);
   }
 
   :where(.ui-theme) :where(select.ui-input, select.ui-select, .ui-select, .ui-task-toolbar select) optgroup {
     background-color: transparent;
     color: var(--ui-muted);
-    font-size: 0.85em;
+    font-size: var(--ui-font-caption);
     font-weight: 600;
   }
 }
@@ -250,7 +260,7 @@
   height: 6px;
   border-radius: var(--ui-radius-pill);
   background: color-mix(in srgb, var(--ui-text) 14%, var(--ui-soft));
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ui-border) 80%, transparent);
+  box-shadow: var(--ui-nc-track-ring);
 }
 
 :where(.ui-theme) :where(input[type="range"]:not(.ui-elastic-slider-input))::-webkit-slider-thumb {
@@ -258,11 +268,11 @@
   appearance: none;
   width: 16px;
   height: 16px;
-  margin-top: -5px;
+  margin-top: calc(var(--ui-space-15) * -1);
   border-radius: var(--ui-radius-pill);
   background: var(--ui-surface);
   border: 2px solid var(--ui-accent);
-  box-shadow: 0 1px 3px color-mix(in srgb, var(--ui-backdrop) 50%, transparent);
+  box-shadow: var(--ui-nc-thumb-shadow);
   transition:
     transform var(--ui-fast, 140ms) var(--ui-ease, ease),
     box-shadow var(--ui-fast, 140ms) var(--ui-ease, ease),
@@ -271,9 +281,7 @@
 
 :where(.ui-theme) :where(input[type="range"]:not(.ui-elastic-slider-input)):not(:disabled):hover::-webkit-slider-thumb {
   transform: scale(1.1);
-  box-shadow:
-    0 0 0 4px var(--ui-accent-soft),
-    0 1px 4px color-mix(in srgb, var(--ui-backdrop) 55%, transparent);
+  box-shadow: var(--ui-nc-thumb-hover-shadow);
 }
 
 :where(.ui-theme) :where(input[type="range"]:not(.ui-elastic-slider-input)):not(:disabled):active::-webkit-slider-thumb {
@@ -285,7 +293,7 @@
   height: 6px;
   border-radius: var(--ui-radius-pill);
   background: color-mix(in srgb, var(--ui-text) 14%, var(--ui-soft));
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ui-border) 80%, transparent);
+  box-shadow: var(--ui-nc-track-ring);
 }
 
 :where(.ui-theme) :where(input[type="range"]:not(.ui-elastic-slider-input))::-moz-range-progress {
@@ -300,7 +308,7 @@
   border-radius: var(--ui-radius-pill);
   background: var(--ui-surface);
   border: 2px solid var(--ui-accent);
-  box-shadow: 0 1px 3px color-mix(in srgb, var(--ui-backdrop) 50%, transparent);
+  box-shadow: var(--ui-nc-thumb-shadow);
   transition:
     transform var(--ui-fast, 140ms) var(--ui-ease, ease),
     box-shadow var(--ui-fast, 140ms) var(--ui-ease, ease);
@@ -308,7 +316,7 @@
 
 :where(.ui-theme) :where(input[type="range"]:not(.ui-elastic-slider-input)):not(:disabled):hover::-moz-range-thumb {
   transform: scale(1.1);
-  box-shadow: 0 0 0 4px var(--ui-accent-soft);
+  box-shadow: var(--ui-shadow-focus);
 }
 
 /* P1.5: Native <details>/<summary> custom rotatable chevron marker */
@@ -381,7 +389,7 @@
   content: "";
   width: 8px;
   height: 2px;
-  border-radius: 1px;
+  border-radius: var(--ui-radius-bar);
   background-color: var(--ui-on-accent);
 }
 

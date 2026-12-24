@@ -79,7 +79,7 @@ for (const [font, values] of Object.entries(data.fonts)) {
 for (const [motion, values] of Object.entries(data.motions))
   css += rule(`.ui-theme[data-ui-motion='${motion}']`, values);
 css +=
-  "@media(pointer:coarse) { .ui-theme { --ui-control:44px; } }\n@media(prefers-reduced-motion:reduce) { .ui-theme { --ui-fast:0ms; --ui-normal:0ms; --ui-enter:0ms; --ui-ease-spring:linear; } }\n";
+  "@media(pointer:coarse) { .ui-theme { --ui-control:44px; } }\n@media(prefers-reduced-motion:reduce) { .ui-theme { --ui-fast:0ms; --ui-normal:0ms; --ui-enter:0ms; --ui-dur-instant:0ms; --ui-dur-quick:0ms; --ui-dur-base:0ms; --ui-dur-medium:0ms; --ui-dur-slow:0ms; --ui-dur-deliberate:0ms; --ui-ease-spring:linear; --ui-ease-spring-soft:linear; } }\n";
 const definitions = `// Generated from tokens.json. Do not edit.\nexport const definitions = ${JSON.stringify(data, null, 2)};\n`;
 
 function parseCubicBezier(raw) {

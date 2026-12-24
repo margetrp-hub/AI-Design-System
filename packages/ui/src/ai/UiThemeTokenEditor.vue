@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, ref, watch } from "vue";
+import { THEME_EDITOR_DEFAULTS, THEME_EDITOR_PRESETS } from "@ai-design-system/tokens";
 
 export interface ThemeTokenField {
   key: string;
@@ -15,18 +16,6 @@ export interface ThemeTokenPreset {
   tokens: Record<string, string>;
 }
 
-// Token exception: this editor edits raw hex values (native color inputs
-// cannot take var(--ui-*)), so the default field values and preset swatches
-// below are palette *data*, not component usage colors. Repeated defaults
-// are named once here; every other literal lives in the preset table.
-const THEME_EDITOR_DEFAULTS = Object.freeze({
-  canvas: "#ffffff",
-  sidebar: "#f4f4f5",
-  surface: "#ffffff",
-  text: "#18181b",
-  accent: "#18181b",
-  border: "#e4e4e7",
-});
 const THEME_EDITOR_FALLBACK = THEME_EDITOR_DEFAULTS.accent;
 
 const DEFAULT_FIELDS: ReadonlyArray<ThemeTokenField> = [
@@ -38,38 +27,7 @@ const DEFAULT_FIELDS: ReadonlyArray<ThemeTokenField> = [
   { key: "border", label: "描边分隔", cssVar: "--ui-border", fallback: THEME_EDITOR_DEFAULTS.border },
 ];
 
-const DEFAULT_PRESETS: ReadonlyArray<ThemeTokenPreset> = [
-  {
-    id: "ink",
-    label: "墨界 Ink",
-    swatch: THEME_EDITOR_DEFAULTS.accent,
-    tokens: { ...THEME_EDITOR_DEFAULTS },
-  },
-  {
-    id: "paper",
-    label: "宣纸 Paper",
-    swatch: "#8c6d46",
-    tokens: { canvas: "#f8f5ef", sidebar: "#efe9de", surface: "#fffdf9", text: "#2c241b", accent: "#8c6d46", border: "#e2d8c8" },
-  },
-  {
-    id: "frost-gold",
-    label: "霜降黑金",
-    swatch: "#d9b65b",
-    tokens: { canvas: "#0d1016", sidebar: "#131722", surface: "#181d2b", text: "#eef2f8", accent: "#d9b65b", border: "#2a3142" },
-  },
-  {
-    id: "liquid",
-    label: "液态晴空",
-    swatch: "#0ea5e9",
-    tokens: { canvas: "#f4f8fc", sidebar: "#eaf2fa", surface: THEME_EDITOR_DEFAULTS.surface, text: "#0f172a", accent: "#0ea5e9", border: "#d6e4f0" },
-  },
-  {
-    id: "matcha",
-    label: "抹茶竹韵",
-    swatch: "#2f6f4e",
-    tokens: { canvas: "#f4f7f4", sidebar: "#e8efe9", surface: THEME_EDITOR_DEFAULTS.surface, text: "#1c2a22", accent: "#2f6f4e", border: "#d2dfd6" },
-  },
-];
+const DEFAULT_PRESETS: ReadonlyArray<ThemeTokenPreset> = THEME_EDITOR_PRESETS;
 
 function hexContrastInk(hex: string): string {
   const m = /^#?([0-9a-f]{6})$/i.exec((hex || "").trim());

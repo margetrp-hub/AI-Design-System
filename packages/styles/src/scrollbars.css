@@ -234,7 +234,7 @@ html[data-ui-scrollbar-autohide="true"]::-webkit-scrollbar-corner,
   z-index: 1;
   pointer-events: none;
   opacity: 0;
-  transition: opacity 0.2s;
+  transition: opacity var(--ui-normal);
 }
 
 .ui-scroll-y::before {

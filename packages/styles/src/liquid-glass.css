@@ -120,10 +120,10 @@
   background:
     linear-gradient(165deg, color-mix(in srgb, var(--ui-lg-specular) 16%, transparent), transparent 55%),
     color-mix(in srgb, var(--ui-surface) 38%, transparent);
-  backdrop-filter: blur(14px) saturate(var(--ui-lg-saturate)) brightness(var(--ui-lg-brightness));
-  -webkit-backdrop-filter: blur(14px) saturate(var(--ui-lg-saturate)) brightness(var(--ui-lg-brightness));
+  backdrop-filter: blur(var(--ui-blur-md)) saturate(var(--ui-lg-saturate)) brightness(var(--ui-lg-brightness));
+  -webkit-backdrop-filter: blur(var(--ui-blur-md)) saturate(var(--ui-lg-saturate)) brightness(var(--ui-lg-brightness));
   border: 1px solid color-mix(in srgb, var(--ui-lg-edge-light) 55%, transparent);
-  box-shadow: var(--ui-lg-inner-glow), 0 2px 10px -2px color-mix(in srgb, var(--ui-backdrop) 25%, transparent);
+  box-shadow: var(--ui-lg-inner-glow), var(--ui-shadow-md);
   corner-shape: squircle;
 }
 :where(.ui-theme[data-ui-material="liquid"]) .ui-button:active:not(:disabled) {
@@ -189,8 +189,8 @@
 .ui-topbar-capsule {
   border-radius: var(--ui-radius-pill);
   background: linear-gradient(165deg, color-mix(in srgb, var(--ui-lg-specular) 16%, transparent), transparent 55%), color-mix(in srgb, var(--ui-surface) 55%, transparent);
-  backdrop-filter: blur(18px) saturate(var(--ui-lg-saturate)) brightness(var(--ui-lg-brightness));
-  -webkit-backdrop-filter: blur(18px) saturate(var(--ui-lg-saturate)) brightness(var(--ui-lg-brightness));
+  backdrop-filter: blur(var(--ui-blur-lg)) saturate(var(--ui-lg-saturate)) brightness(var(--ui-lg-brightness));
+  -webkit-backdrop-filter: blur(var(--ui-blur-lg)) saturate(var(--ui-lg-saturate)) brightness(var(--ui-lg-brightness));
   border: 1px solid color-mix(in srgb, var(--ui-lg-edge-light) 55%, transparent);
   box-shadow: var(--ui-lg-inner-glow), var(--ui-lg-shadow);
 }
@@ -202,12 +202,13 @@
 :where(.ui-theme[data-ui-base="cool"]) { --ui-canvas: #eef0f3; --ui-surface: #ffffff; --ui-soft: #f2f3f6; }
 :where(.ui-theme[data-ui-base="ambient"]) {
   --ui-canvas: #f3f1ee;
-  background:
+  --ui-ambient-mesh:
     radial-gradient(60% 50% at 15% 10%, rgba(244, 194, 163, 0.35), transparent 70%),
     radial-gradient(55% 45% at 85% 15%, rgba(163, 205, 244, 0.32), transparent 70%),
     radial-gradient(50% 55% at 80% 90%, rgba(178, 230, 205, 0.30), transparent 70%),
     radial-gradient(45% 40% at 10% 85%, rgba(205, 190, 240, 0.28), transparent 70%),
     var(--ui-canvas);
+  background: var(--ui-ambient-mesh);
 }
 :where(.ui-theme[data-ui-mode="dark"][data-ui-base="warm"]) { --ui-canvas: #171512; }
 :where(.ui-theme[data-ui-mode="dark"][data-ui-base="cool"]) { --ui-canvas: #121418; }

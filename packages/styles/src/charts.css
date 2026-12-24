@@ -138,10 +138,10 @@
    intercepts the pointer, so hover tracking stays stable. */
 .ui-chart-tooltip {
   position: absolute;
-  z-index: 10;
+  z-index: var(--ui-z-sticky);
   pointer-events: none;
   max-width: min(280px, 90%);
-  padding: var(--ui-space-2) 11px;
+  padding: var(--ui-space-2) var(--ui-space-3);
   border: 1px solid color-mix(in srgb, var(--ui-lg-edge-light) 55%, transparent);
   border-radius: calc(var(--ui-lg-radius, 22px) * 0.55);
   background:
@@ -211,7 +211,8 @@ button.ui-chart-legend-item { cursor: pointer; }
   height: 10px;
   border-radius: var(--ui-radius-xs);
   background-color: var(--ui-chart-color, var(--ui-accent));
-  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--ui-lg-specular) 45%, transparent);
+  --ui-chart-cell-rim: inset 0 1px 0 color-mix(in srgb, var(--ui-lg-specular) 45%, transparent);
+  box-shadow: var(--ui-chart-cell-rim);
 }
 
 /* ---------- empty state ---------- */
@@ -310,13 +311,14 @@ button.ui-chart-legend-item { cursor: pointer; }
 :where(div, span, button).ui-chart-locked::after {
   content: "";
   position: absolute;
-  top: -3px;
-  right: -3px;
+  top: calc(var(--ui-space-1) * -1);
+  right: calc(var(--ui-space-1) * -1);
   width: 7px;
   height: 7px;
   border-radius: 50%;
   background: var(--ui-accent);
-  box-shadow: 0 0 0 1.5px var(--ui-lg-specular);
+  --ui-chart-dot-ring: 0 0 0 1.5px var(--ui-lg-specular);
+  box-shadow: var(--ui-chart-dot-ring);
   pointer-events: none;
 }
 

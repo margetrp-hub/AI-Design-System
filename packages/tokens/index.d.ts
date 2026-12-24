@@ -171,3 +171,8 @@ export {
   type DesktopShellPreferences,
   type DesktopNativeGuardOptions,
 } from "./desktop-shell";
+export {
+  THEME_EDITOR_DEFAULTS,
+  THEME_EDITOR_PRESETS,
+  type ThemeEditorTokenPreset,
+} from "./appearance-presets";

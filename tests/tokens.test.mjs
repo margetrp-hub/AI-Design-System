@@ -133,7 +133,7 @@ test('v1.1.0 style modularity, Tier-1 per-language stylesheets, chart palette, v
   assert.match(coreCss, /\.ui-code-block-pre\b/)
   assert.match(coreCss, /\.ui-tabs-indicator\b/)
   assert.match(coreCss, /\[data-frosted="true"\]/)
-  assert.match(coreCss, /blur\(24px\)/)
+  assert.match(coreCss, /blur\((?:24px|var\(--ui-blur-xl\))\)/)
   assert.match(coreCss, /\.ui-expandable-search\b/)
   assert.match(coreCss, /\.ui-focus-cards\b/)
   assert.match(coreCss, /\.ui-window-drag\b/)

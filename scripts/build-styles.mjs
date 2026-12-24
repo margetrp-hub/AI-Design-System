@@ -158,8 +158,15 @@ const coreLayers = [
 ]
   .map((file) => read(path.join(srcDir, file)).trimEnd());
 
-// Generated bundles strip source comments (kept in src/) to stay in budget.
-const stripComments = (css) => css.replace(/\/\*[\s\S]*?\*\//g, "");
+// Generated bundles strip source comments and redundant line indentation/blank lines
+// (preserved verbatim in src/) to stay well within raw size budgets as token references grow.
+const stripComments = (css) =>
+  css
+    .replace(/\/\*[\s\S]*?\*\//g, "")
+    .split("\n")
+    .map((line) => line.trim())
+    .filter(Boolean)
+    .join("\n");
 const coreOut =
   bannerCore +
   stripComments(coreLayers.join("\n\n")) +

@@ -34,7 +34,7 @@ withDefaults(
           <strong>{{ item.title }}</strong>
           <span v-if="item.model" class="ui-badge" data-tone="neutral">{{ item.model }}</span>
         </header>
-        <p style="margin: 0; white-space: pre-wrap; font-size: 0.92em">{{ item.output }}</p>
+        <p style="margin: 0; white-space: pre-wrap; font-size: var(--ui-font-small)">{{ item.output }}</p>
         <div class="ui-model-meta">
           <span v-if="item.latencyMs !== undefined">耗时 {{ item.latencyMs }} ms</span>
           <span v-if="item.tokens !== undefined">{{ item.tokens }} tokens</span>
