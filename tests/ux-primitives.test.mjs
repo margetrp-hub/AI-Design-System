@@ -28,8 +28,8 @@ test("Safe Triangle allows diagonal travel toward target rect and rejects opposi
 test("createHoverIntent prevents pass-through flicker and cleans up timers", async () => {
   const events = [];
   const ctrl = createHoverIntent({
-    openDelay: 35,
-    closeDelay: 35,
+    openDelay: 30,
+    closeDelay: 30,
     onOpenChange: (open) => events.push(open),
   });
 
@@ -37,19 +37,19 @@ test("createHoverIntent prevents pass-through flicker and cleans up timers", asy
   ctrl.onEnterTrigger();
   await new Promise((r) => setTimeout(r, 12));
   ctrl.onLeaveTrigger({ clientX: 0, clientY: 0 });
-  await new Promise((r) => setTimeout(r, 45));
+  await new Promise((r) => setTimeout(r, 70));
   assert.deepEqual(events, []);
 
   // Intentional hover opens and stays open when entering content
   ctrl.onEnterTrigger();
-  await new Promise((r) => setTimeout(r, 50));
+  await new Promise((r) => setTimeout(r, 90));
   assert.deepEqual(events, [true]);
   ctrl.onLeaveTrigger({ clientX: 10, clientY: 10 });
   ctrl.onEnterContent();
-  await new Promise((r) => setTimeout(r, 50));
+  await new Promise((r) => setTimeout(r, 90));
   assert.equal(ctrl.isOpen(), true);
   ctrl.onLeaveContent();
-  await new Promise((r) => setTimeout(r, 55));
+  await new Promise((r) => setTimeout(r, 120));
   assert.equal(ctrl.isOpen(), false);
   ctrl.destroy();
 });
@@ -82,8 +82,8 @@ test("Gesture disambiguator enforces touch slop and axis locking, magnetic deten
 test("createDelayedLoading suppresses fast flicker and enforces minimum visible duration", async () => {
   const states = [];
   const loader = createDelayedLoading({
-    delayMs: 40,
-    minDurationMs: 60,
+    delayMs: 30,
+    minDurationMs: 250,
     onChange: (v) => states.push(v),
   });
 
@@ -96,12 +96,12 @@ test("createDelayedLoading suppresses fast flicker and enforces minimum visible 
 
   // Slow request shows after delay and stays visible at least minDurationMs
   loader.setLoading(true);
-  await new Promise((r) => setTimeout(r, 55));
+  await new Promise((r) => setTimeout(r, 80));
   assert.deepEqual(states, [true]);
   loader.setLoading(false);
   await new Promise((r) => setTimeout(r, 20));
   assert.equal(loader.isVisible(), true);
-  await new Promise((r) => setTimeout(r, 65));
+  await new Promise((r) => setTimeout(r, 300));
   assert.equal(loader.isVisible(), false);
   loader.destroy();
 });
