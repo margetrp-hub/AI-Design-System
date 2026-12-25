@@ -13,6 +13,8 @@ import {
   isEditableUndoTarget,
   isUndoHotkeyEvent,
   computeWordDiff,
+  createScrollRestoration,
+  observeScrollPause,
 } from "../packages/effects/index.js";
 
 test("Safe Triangle allows diagonal travel toward target rect and rejects opposite travel", () => {
@@ -215,4 +217,56 @@ test("computeWordDiff computes CJK + Latin token diffs and safely falls back on 
   assert.equal(fallback.length, 2);
   assert.equal(fallback[0].type, "removed");
   assert.equal(fallback[1].type, "added");
+});
+
+test("createScrollRestoration supports debounced persistence and observeScrollPause toggles data-ui-scrolling", async () => {
+  const store = new Map();
+  let setCount = 0;
+  const origStorage = globalThis.sessionStorage;
+  globalThis.sessionStorage = {
+    getItem: (k) => (store.has(k) ? store.get(k) : null),
+    setItem: (k, v) => {
+      setCount += 1;
+      store.set(k, String(v));
+    },
+  };
+  try {
+    const ctrl = createScrollRestoration({ storageKey: "test-scroll", persistDebounceMs: 40 });
+    ctrl.save("route-a", { scrollLeft: 0, scrollTop: 120 });
+    ctrl.save("route-a", { scrollLeft: 0, scrollTop: 240 });
+    assert.equal(setCount, 0, "debounced save must not write synchronously on every frame");
+    assert.deepEqual(ctrl.get("route-a"), { x: 0, y: 240 });
+    await new Promise((r) => setTimeout(r, 70));
+    assert.equal(setCount, 1, "debounced save writes once after settle");
+    ctrl.save("route-a", { scrollLeft: 0, scrollTop: 360 });
+    ctrl.flush();
+    assert.equal(setCount, 2, "flush persists immediately");
+    ctrl.destroy();
+  } finally {
+    globalThis.sessionStorage = origStorage;
+  }
+
+  const attrs = new Map();
+  const listeners = new Map();
+  const origDoc = globalThis.document;
+  globalThis.document = {
+    documentElement: {
+      setAttribute: (k, v) => attrs.set(k, v),
+      removeAttribute: (k) => attrs.delete(k),
+    },
+  };
+  const fakeTarget = {
+    addEventListener: (ev, fn) => listeners.set(ev, fn),
+    removeEventListener: (ev) => listeners.delete(ev),
+  };
+  try {
+    const stop = observeScrollPause(fakeTarget, { idleMs: 40 });
+    listeners.get("scroll")?.();
+    assert.equal(attrs.get("data-ui-scrolling"), "true");
+    await new Promise((r) => setTimeout(r, 70));
+    assert.equal(attrs.has("data-ui-scrolling"), false);
+    stop();
+  } finally {
+    globalThis.document = origDoc;
+  }
 });

@@ -643,12 +643,24 @@ export interface ScrollRestorationController {
   save(key: string, target?: Window | HTMLElement | null): void;
   get(key: string): { x: number; y: number } | null;
   restore(key: string, target?: Window | HTMLElement | null): boolean;
+  flush(): void;
   clear(key?: string): void;
+  destroy(): void;
 }
 
 export function createScrollRestoration(options?: {
   storageKey?: string;
+  persistDebounceMs?: number;
 }): ScrollRestorationController;
+
+export function observeScrollPause(
+  target?: Window | HTMLElement | null,
+  options?: {
+    rootElement?: HTMLElement | null;
+    attribute?: string;
+    idleMs?: number;
+  },
+): () => void;
 
 export function normalizeForgivingInput(
   raw: string,

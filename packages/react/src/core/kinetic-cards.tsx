@@ -136,6 +136,7 @@ export function UiCraftCard({
   const handlePointerMove = useCallback(
     (e: ReactPointerEvent<HTMLDivElement>) => {
       if (surface !== "porcelain" || e.pointerType === "touch") return;
+      if (typeof document !== "undefined" && document.documentElement.dataset.uiScrolling === "true") return;
       const st = ptrRef.current;
       if (st.el !== e.currentTarget || !st.rect) {
         st.el = e.currentTarget;

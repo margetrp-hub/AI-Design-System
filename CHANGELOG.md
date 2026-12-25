@@ -5,6 +5,16 @@ All notable changes to **OHLao Craft UI** (`@ai-design-system/*`) are documented
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.38.0] - 2026-12-25
+
+### Added & Improved
+
+- **Cool Obsidian Dark Craft, Multi-Spectral Aurora Backdrop & Scroll-Safe Primitives** (backported from `ohlao-ops` `v2.5.13`–`v2.5.14`):
+  - **Unified Cool Obsidian Dark Surface Ladder (`packages/tokens/tokens.json` → `tokens.css` / `definitions.js` / `dtcg.tokens.json`)**: Aligned default `dark` (`#0c1018` canvas → `#131924` surface → `#1b2333` raised → `#161d2b` soft, `#252f42` hairline border) and `palettes.ios.dark` (`#0a0e16` → `#121824` → `#1a2233`) into a cohesive cool slate-obsidian tonal ladder with Apple/Linear dual-bevel elevation (`8.5%` top rim + `1px` dark outer bevel + deep diffuse shadow), eliminating warm-card vs cool-sidebar tone splits.
+  - **Anti-Plastic Dark Wireframes & Matte Controls (`packages/styles/src/core-base.css`, `liquid-glass.css`, `kinetic.css`, `packages/styles/languages.css`)**: Replaced chalk-white dark borders (`#ffffff26`, `#ffffff2e`, `#7dd3fc47`) across `ios`, `glass`, `liquid-glass`, and `UiCraftCard` with crisp `7.5%` hairlines + `8.5%` top rim highlights; removed heavy `backdrop-filter` from scrolling `ios` dark panels while preserving frosted floating chrome; refined dark switch/slider thumbs to a matte cool off-white without glossy white rim halos.
+  - **Token-Driven Multi-Spectral Aurora & Inset Tile (`packages/tokens`, `packages/styles/src/liquid-glass.css`, `visual-weight.css`)**: Added `--ui-aurora-1..4`, `--ui-dur-aurora`, `--ui-inset-bg`, `--ui-inset-border`, `.ui-inset-tile`, and scroll-safe `[data-ui-decoration="aurora"]` / `[data-ui-mode="dark"][data-ui-base="ambient"]` / `.ui-aurora-backdrop` (pure GPU `opacity` breathing, `contain: strict`, auto-paused on `[data-ui-scrolling="true"]` and `prefers-reduced-motion: reduce`).
+  - **Scroll-Safe Effects (`packages/effects/ux-primitives.js`, `packages/react/src/core/kinetic-cards.tsx`)**: Added `persistDebounceMs`, `flush()`, and `destroy()` to `createScrollRestoration`; added `observeScrollPause()` helper to drive `data-ui-scrolling="true"`; updated `UiCraftCard` to skip pointer-glow layout reads while scrolling.
+
 ## [1.37.1] - 2026-12-25
 
 ### Fixed & Hardened

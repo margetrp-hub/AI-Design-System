@@ -54,7 +54,7 @@ export type FontFamily =
   | "fraunces"
   | "wenkai";
 export type Material = "solid" | "frosted" | "glass" | "liquid";
-export type Decoration = "none" | "gradient" | "fluted" | "grid" | "paper" | "brushed" | "halftone";
+export type Decoration = "none" | "gradient" | "fluted" | "grid" | "paper" | "brushed" | "halftone" | "aurora";
 export type ButtonFeel = "standard" | "tactile" | "flat" | "stamp";
 export type MotionPreset = "standard" | "crisp" | "soft" | "none";
 export interface TokenOptions {

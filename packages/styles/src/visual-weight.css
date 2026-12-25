@@ -29,6 +29,11 @@
   background: var(--ui-surface-inverse-raised);
   color: var(--ui-text-on-inverse);
 }
+:where(.ui-theme) .ui-inset-tile {
+  border-radius: var(--ui-radius-inner);
+  border: 1px solid var(--ui-inset-border);
+  background: var(--ui-inset-bg);
+}
 
 /* --- Emphasis text ladder --- */
 :where(.ui-theme) .ui-text-strong {

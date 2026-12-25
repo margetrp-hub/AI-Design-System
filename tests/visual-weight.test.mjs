@@ -125,3 +125,25 @@ test("components spend the weight tokens (panel/stat/badge/button/shell)", () =>
   assert.ok(read("apps/catalog/src/examples/OverviewExamples.vue").includes("overview-weight-section"));
   assert.ok(read("docs/visual-weight.md").includes("--ui-surface-inverse"));
 });
+
+test("cool obsidian dark craft: unified dark ladder, aurora breathing tokens, inset tile & anti-plastic hairlines", () => {
+  const darkBase = resolveTokens({ mode: "dark" });
+  assert.equal(darkBase.canvas, "#0c1018");
+  assert.equal(darkBase.surface, "#131924");
+  assert.equal(darkBase.raised, "#1b2333");
+  assert.ok(darkBase["aurora-1"] && darkBase["aurora-4"], "aurora tokens exist in dark mode");
+  assert.ok(darkBase["inset-bg"] && darkBase["inset-border"], "inset tile tokens exist in dark mode");
+
+  const iosDark = resolveTokens({ mode: "dark", palette: "ios" });
+  assert.equal(iosDark.canvas, "#0a0e16");
+  assert.equal(iosDark.surface, "#121824");
+
+  const coreCss = read("packages/styles/core.css");
+  assert.ok(coreCss.includes(".ui-inset-tile"), "core.css includes .ui-inset-tile");
+  assert.ok(coreCss.includes("@keyframes ui-aurora-breathe"), "core.css includes aurora breathing keyframes");
+  assert.ok(coreCss.includes('data-ui-scrolling="true"'), "core.css pauses aurora during scroll");
+
+  const iosLangCss = read("packages/styles/languages/ios.css");
+  assert.ok(!iosLangCss.includes("--ib:#ffffff26"), "ios dark mode must not use chalk-white #ffffff26 wireframe border");
+  assert.ok(iosLangCss.includes("--ui-content-filter:none"), "ios dark mode disables heavy backdrop-filter on scrolling panels");
+});

@@ -42,18 +42,17 @@
 :where(.ui-theme[data-ui-mode="dark"]),
 :where([data-ui-mode="dark"] .ui-theme) {
   --ui-lg-tint: 34%;
-  --ui-lg-brightness: 1.12;
-  --ui-lg-saturate: 1.7;
-  --ui-lg-edge-light: rgba(255, 255, 255, 0.38);
-  --ui-lg-edge-mid: rgba(255, 255, 255, 0.14);
-  --ui-lg-edge-shade: rgba(0, 0, 0, 0.45);
-  --ui-lg-inner-glow: inset 0 1px 0 rgba(255, 255, 255, 0.30),
-    inset 0 -1px 0 rgba(255, 255, 255, 0.06),
-    inset 1px 0 0 rgba(255, 255, 255, 0.10),
-    inset -1px 0 0 rgba(255, 255, 255, 0.04);
-  --ui-lg-shadow: 0 1px 2px rgba(0, 0, 0, 0.35),
-    0 6px 18px -4px rgba(0, 0, 0, 0.45),
-    0 22px 52px -14px rgba(0, 0, 0, 0.62);
+  --ui-lg-brightness: 1.06;
+  --ui-lg-saturate: 1.6;
+  --ui-lg-edge-light: rgba(255, 255, 255, 0.16);
+  --ui-lg-edge-mid: rgba(255, 255, 255, 0.075);
+  --ui-lg-edge-shade: rgba(0, 0, 0, 0.55);
+  --ui-lg-inner-glow: inset 0 1px 0 rgba(255, 255, 255, 0.095),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.32),
+    0 0 0 1px rgba(0, 0, 0, 0.42);
+  --ui-lg-shadow: 0 1px 2px rgba(0, 0, 0, 0.45),
+    0 10px 26px -8px rgba(0, 0, 0, 0.62),
+    0 24px 56px -14px rgba(0, 0, 0, 0.78);
 }
 /* clear variant: thinner, more refraction (Apple "clear" glass) */
 :where(.ui-theme[data-ui-glass="clear"]) {
@@ -211,5 +210,50 @@
   background: var(--ui-ambient-mesh);
 }
 :where(.ui-theme[data-ui-mode="dark"][data-ui-base="warm"]) { --ui-canvas: #171512; }
-:where(.ui-theme[data-ui-mode="dark"][data-ui-base="cool"]) { --ui-canvas: #121418; }
-:where(.ui-theme[data-ui-mode="dark"][data-ui-base="ambient"]) { --ui-canvas: #131318; }
+:where(.ui-theme[data-ui-mode="dark"][data-ui-base="cool"]) { --ui-canvas: #0c1018; }
+:where(.ui-theme[data-ui-mode="dark"][data-ui-base="ambient"]) { --ui-canvas: #0b0f17; }
+
+/* Scroll-safe multi-spectral aurora breathing backdrop (pure GPU opacity, pauses while scrolling) */
+@keyframes ui-aurora-breathe {
+  0%, 100% { opacity: 0.76; }
+  50% { opacity: 1; }
+}
+:where(.ui-theme[data-ui-mode="dark"][data-ui-base="ambient"]),
+:where(.ui-theme[data-ui-decoration="aurora"]) {
+  position: relative;
+  isolation: isolate;
+  background: var(--ui-canvas);
+}
+:where(.ui-theme[data-ui-mode="dark"][data-ui-base="ambient"])::before,
+:where(.ui-theme[data-ui-decoration="aurora"])::before,
+.ui-aurora-backdrop {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  contain: strict;
+  transform: translateZ(0);
+  will-change: opacity;
+  background:
+    radial-gradient(50rem 30rem at 18% 8%, var(--ui-aurora-1), transparent 64%),
+    radial-gradient(46rem 28rem at 82% 10%, var(--ui-aurora-2), transparent 64%),
+    radial-gradient(46rem 26rem at 60% 94%, var(--ui-aurora-3), transparent 66%),
+    radial-gradient(36rem 24rem at 24% 86%, var(--ui-aurora-4), transparent 64%);
+  animation: ui-aurora-breathe var(--ui-dur-aurora) var(--ui-ease-in-out) infinite;
+}
+:where([data-ui-scrolling="true"]) :where(.ui-theme[data-ui-mode="dark"][data-ui-base="ambient"])::before,
+:where([data-ui-scrolling="true"]) :where(.ui-theme[data-ui-decoration="aurora"])::before,
+:where(.ui-theme[data-ui-scrolling="true"][data-ui-mode="dark"][data-ui-base="ambient"])::before,
+:where(.ui-theme[data-ui-scrolling="true"][data-ui-decoration="aurora"])::before,
+:where([data-ui-scrolling="true"]) .ui-aurora-backdrop {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  :where(.ui-theme[data-ui-mode="dark"][data-ui-base="ambient"])::before,
+  :where(.ui-theme[data-ui-decoration="aurora"])::before,
+  .ui-aurora-backdrop {
+    animation: none;
+    opacity: 0.9;
+  }
+}

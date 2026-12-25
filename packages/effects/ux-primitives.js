@@ -493,7 +493,9 @@ export function createRovingTabindex(container, options = {}) {
  */
 export function createScrollRestoration(options = {}) {
   const storageKey = options.storageKey || "";
+  const persistDebounceMs = clampNumber(options.persistDebounceMs, 0, 2000, 0);
   const positions = new Map();
+  let persistTimer = null;
 
   if (storageKey && typeof sessionStorage !== "undefined") {
     try {
@@ -510,7 +512,11 @@ export function createScrollRestoration(options = {}) {
     }
   }
 
-  const persist = () => {
+  const persistNow = () => {
+    if (persistTimer !== null) {
+      clearTimeout(persistTimer);
+      persistTimer = null;
+    }
     if (!storageKey || typeof sessionStorage === "undefined") return;
     try {
       sessionStorage.setItem(
@@ -520,6 +526,16 @@ export function createScrollRestoration(options = {}) {
     } catch {
       // ignore storage errors
     }
+  };
+
+  const schedulePersist = () => {
+    if (!storageKey || typeof sessionStorage === "undefined") return;
+    if (persistDebounceMs <= 0) {
+      persistNow();
+      return;
+    }
+    if (persistTimer !== null) clearTimeout(persistTimer);
+    persistTimer = setTimeout(persistNow, persistDebounceMs);
   };
 
   return {
@@ -538,7 +554,7 @@ export function createScrollRestoration(options = {}) {
           : 0
         : target.scrollTop || 0;
       positions.set(String(key), { x, y });
-      persist();
+      schedulePersist();
     },
     get(key) {
       return positions.get(String(key)) || null;
@@ -562,14 +578,59 @@ export function createScrollRestoration(options = {}) {
       }
       return true;
     },
+    flush() {
+      persistNow();
+    },
     clear(key) {
       if (key === undefined) {
         positions.clear();
       } else {
         positions.delete(String(key));
       }
-      persist();
+      persistNow();
     },
+    destroy() {
+      persistNow();
+    },
+  };
+}
+
+/**
+ * Sets `data-ui-scrolling="true"` on the root element while scrolling and clears
+ * it after `idleMs` so GPU aurora backdrops and pointer-glow tracking pause cleanly.
+ */
+export function observeScrollPause(target, options = {}) {
+  if (typeof document === "undefined") return () => {};
+  const scrollTarget = target || (typeof window !== "undefined" ? window : null);
+  if (!scrollTarget || typeof scrollTarget.addEventListener !== "function") return () => {};
+  const rootEl = options.rootElement || document.documentElement;
+  const attr = options.attribute || "data-ui-scrolling";
+  const idleMs = clampNumber(options.idleMs, 40, 1000, 140);
+  let timer = null;
+  let active = false;
+
+  const clear = () => {
+    timer = null;
+    if (active) {
+      active = false;
+      rootEl.removeAttribute(attr);
+    }
+  };
+
+  const onScroll = () => {
+    if (!active) {
+      active = true;
+      rootEl.setAttribute(attr, "true");
+    }
+    if (timer !== null) clearTimeout(timer);
+    timer = setTimeout(clear, idleMs);
+  };
+
+  scrollTarget.addEventListener("scroll", onScroll, { passive: true });
+  return () => {
+    scrollTarget.removeEventListener("scroll", onScroll);
+    if (timer !== null) clearTimeout(timer);
+    clear();
   };
 }
 
