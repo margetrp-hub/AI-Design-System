@@ -317,11 +317,94 @@ export function UiAppearancePicker({
     glassVariant ?? "clear",
   );
   const [localTransparency, setLocalTransparency] = useState<number>(transparency ?? 56);
+  const [isDraggingTransparency, setIsDraggingTransparency] = useState(false);
+  const isDraggingRef = useRef(false);
+  const transparencyRafRef = useRef(0);
+  const pendingTransparencyRef = useRef<number | null>(null);
+  const dragThemeScopeRef = useRef<HTMLElement | null>(null);
+  const detachDragListenersRef = useRef<(() => void) | null>(null);
+  const onTransparencyChangeRef = useRef(onTransparencyChange);
+  onTransparencyChangeRef.current = onTransparencyChange;
+
+  const applyGlassTintFast = useCallback((value: number, scopeEl?: HTMLElement | null) => {
+    if (typeof document === "undefined") return;
+    const tint = `${100 - value}%`;
+    document.documentElement.style.setProperty("--ui-glass-tint", tint);
+    if (scopeEl && scopeEl !== document.documentElement) {
+      scopeEl.style.setProperty("--ui-glass-tint", tint);
+    }
+  }, []);
+
+  const scheduleGlassTintFast = useCallback((value: number, scopeEl?: HTMLElement | null) => {
+    pendingTransparencyRef.current = value;
+    if (typeof window === "undefined" || typeof window.requestAnimationFrame !== "function") {
+      applyGlassTintFast(value, scopeEl);
+      return;
+    }
+    if (transparencyRafRef.current) return;
+    transparencyRafRef.current = window.requestAnimationFrame(() => {
+      transparencyRafRef.current = 0;
+      if (pendingTransparencyRef.current !== null) {
+        applyGlassTintFast(pendingTransparencyRef.current, scopeEl);
+      }
+    });
+  }, [applyGlassTintFast]);
+
+  const endTransparencyDrag = useCallback((commit: boolean) => {
+    if (detachDragListenersRef.current) {
+      detachDragListenersRef.current();
+      detachDragListenersRef.current = null;
+    }
+    if (transparencyRafRef.current && typeof window !== "undefined") {
+      window.cancelAnimationFrame(transparencyRafRef.current);
+      transparencyRafRef.current = 0;
+    }
+    const wasDragging = isDraggingRef.current;
+    isDraggingRef.current = false;
+    setIsDraggingTransparency(false);
+    if (typeof document !== "undefined") {
+      document.documentElement.removeAttribute("data-ui-glass-dragging");
+    }
+    const finalVal = pendingTransparencyRef.current;
+    pendingTransparencyRef.current = null;
+    const scopeEl = dragThemeScopeRef.current;
+    dragThemeScopeRef.current = null;
+    if (!wasDragging || finalVal === null) return;
+    applyGlassTintFast(finalVal, scopeEl);
+    if (commit) {
+      if (onTransparencyChangeRef.current) onTransparencyChangeRef.current(finalVal);
+      else applyAppearanceToRoot({ transparency: finalVal });
+    }
+  }, [applyGlassTintFast]);
+
+  const handleTransparencyPointerDown = useCallback((target: HTMLElement | null) => {
+    isDraggingRef.current = true;
+    setIsDraggingTransparency(true);
+    dragThemeScopeRef.current = (target?.closest?.(".ui-theme") as HTMLElement | null) ?? null;
+    if (typeof document !== "undefined") {
+      document.documentElement.setAttribute("data-ui-glass-dragging", "true");
+    }
+    if (typeof window !== "undefined") {
+      if (detachDragListenersRef.current) detachDragListenersRef.current();
+      const onEnd = () => endTransparencyDrag(true);
+      window.addEventListener("pointerup", onEnd, { once: true });
+      window.addEventListener("pointercancel", onEnd, { once: true });
+      detachDragListenersRef.current = () => {
+        window.removeEventListener("pointerup", onEnd);
+        window.removeEventListener("pointercancel", onEnd);
+      };
+    }
+  }, [endTransparencyDrag]);
+
+  useEffect(() => {
+    return () => endTransparencyDrag(false);
+  }, [endTransparencyDrag]);
+
   useEffect(() => {
     if (glassVariant) setLocalGlassVariant(glassVariant);
   }, [glassVariant]);
   useEffect(() => {
-    if (transparency !== undefined && Number.isFinite(transparency)) {
+    if (!isDraggingRef.current && transparency !== undefined && Number.isFinite(transparency)) {
       setLocalTransparency(Math.max(20, Math.min(85, Math.round(transparency))));
     }
   }, [transparency]);
@@ -383,7 +466,14 @@ export function UiAppearancePicker({
   const activeGlassVariant: "clear" | "regular" | "tinted" = glassVariant ?? localGlassVariant;
   const activeTransparency = Math.max(
     20,
-    Math.min(85, Math.round(Number.isFinite(transparency ?? localTransparency) ? (transparency ?? localTransparency) : 56)),
+    Math.min(
+      85,
+      Math.round(
+        Number.isFinite(isDraggingTransparency ? localTransparency : (transparency ?? localTransparency))
+          ? (isDraggingTransparency ? localTransparency : (transparency ?? localTransparency))
+          : 56,
+      ),
+    ),
   );
   const glassFillPct = `${(((activeTransparency - 20) / 65) * 100).toFixed(1)}%`;
   const isLiquidGlassActive =
@@ -407,15 +497,22 @@ export function UiAppearancePicker({
     else applyAppearanceToRoot({ glassVariant: next });
   };
 
-  const handleTransparencyChange = (raw: number) => {
+  const handleTransparencyChange = (raw: number, target?: HTMLElement | null) => {
     if (!Number.isFinite(raw)) return;
     const clamped = Math.max(20, Math.min(85, Math.round(raw)));
     setLocalTransparency(clamped);
+    const scopeEl = dragThemeScopeRef.current ?? ((target?.closest?.(".ui-theme") as HTMLElement | null) ?? null);
+    if (isDraggingRef.current) {
+      scheduleGlassTintFast(clamped, scopeEl);
+      return;
+    }
+    applyGlassTintFast(clamped, scopeEl);
     if (onTransparencyChange) onTransparencyChange(clamped);
     else applyAppearanceToRoot({ transparency: clamped });
   };
 
   const handleReset = () => {
+    endTransparencyDrag(false);
     guardThemeSwitch();
     setLocalGlassVariant("clear");
     setLocalTransparency(56);
@@ -911,7 +1008,10 @@ export function UiAppearancePicker({
                   aria-label={msg.glassTransparencyLabel}
                   aria-valuetext={`${activeTransparency}%`}
                   style={{ "--ap-fill": glassFillPct } as CSSProperties}
-                  onChange={(e) => handleTransparencyChange(Number(e.target.value))}
+                  onPointerDown={(e) => handleTransparencyPointerDown(e.currentTarget)}
+                  onPointerUp={() => endTransparencyDrag(true)}
+                  onPointerCancel={() => endTransparencyDrag(true)}
+                  onChange={(e) => handleTransparencyChange(Number(e.target.value), e.currentTarget)}
                 />
                 <span className="ui-ap-glass-val">{activeTransparency}%</span>
               </div>

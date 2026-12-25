@@ -54,20 +54,9 @@
     0 10px 26px -8px rgba(0, 0, 0, 0.62),
     0 24px 56px -14px rgba(0, 0, 0, 0.78);
 }
-/* clear variant: thinner, more refraction (Apple "clear" glass) */
-:where(.ui-theme[data-ui-glass="clear"]) {
-  --ui-lg-blur: 6px;
-  --ui-lg-tint: 14%;
-  --ui-lg-saturate: 2.1;
-  --ui-lg-brightness: 1.08;
-}
-/* tinted variant: higher contrast legibility floor (iOS 26.1 Tinted) */
-:where(.ui-theme[data-ui-glass="tinted"]) {
-  --ui-lg-blur: 18px;
-  --ui-lg-tint: 72%;
-  --ui-lg-saturate: 1.35;
-  --ui-lg-brightness: 1.01;
-}
+:where(.ui-theme[data-ui-glass="clear"]){--ui-lg-blur:3px;--ui-lg-tint:clamp(10%,calc(var(--ui-glass-tint,44%)*0.52),68%);--ui-lg-saturate:2.05;--ui-lg-brightness:1.07}
+:where(.ui-theme[data-ui-glass="regular"]){--ui-lg-blur:16px;--ui-lg-tint:clamp(22%,var(--ui-glass-tint,44%),88%);--ui-lg-saturate:1.7;--ui-lg-brightness:1.03}
+:where(.ui-theme[data-ui-glass="tinted"]){--ui-lg-blur:18px;--ui-lg-tint:max(var(--ui-glass-tint,44%),76%);--ui-lg-saturate:1.35;--ui-lg-brightness:1.01}
 
 /* core glass surface recipe */
 .ui-liquid-glass,

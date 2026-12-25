@@ -5,6 +5,15 @@ All notable changes to **OHLao Craft UI** (`@ai-design-system/*`) are documented
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.40.1] - 2026-12-25
+
+### Fixed & Improved
+
+- **120fps Liquid Glass Slider & Crystal-Clear Optical Parity (`UiAppearancePicker`, `appearance-picker.css`, `liquid-glass.css`, `kinetic.css`, `languages.css`)**:
+  - Added pointer-drag `requestAnimationFrame` fast path in Vue & React `UiAppearancePicker`: dragging the transparency slider writes only `--ui-glass-tint` (with `data-ui-glass-dragging="true"` pausing competing CSS transitions) and commits state/persistence once on pointer release — eliminating per-pixel store/localStorage/DOM thrash while preserving immediate emission for keyboard & programmatic events.
+  - Replaced hardcoded `90%`/`92%` opaque `.ui-ap-panel` backgrounds in Liquid Glass mode with live crystal-clear optics tied to `--ui-glass-tint`, `--ui-glass-blur`, `--ui-glass-saturation`, `--ui-glass-brightness`, diagonal sheen, and specular rim highlights.
+  - Tuned `[data-ui-glass="clear"]` tint scaling (`0.56×` multiplier, `2px` crisp blur, `2.0×` saturation, `1.07` brightness) and connected `liquid-glass.css` & `kinetic.css` (`UiCraftCard`) live to the transparency slider for true homepage-grade Apple Liquid Glass translucency in light & dark modes.
+
 ## [1.40.0] - 2026-12-25
 
 ### Added & Improved
