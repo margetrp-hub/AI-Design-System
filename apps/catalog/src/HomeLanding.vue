@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, inject, onMounted, ref, type Ref } from "vue";
 import {
+  THEME_PACKS,
   UiBadge,
   UiButton,
   UiCopyButton,
@@ -18,7 +19,7 @@ import {
 import { Check, Moon, Sun } from "@lucide/vue";
 import release from "../../../package.json";
 import { catalogCounts } from "./catalog-meta";
-import { CORE_30_COMPONENTS, curatedFlagshipThemes } from "./library";
+import { CORE_30_COMPONENTS, curatedFlagshipThemes, groups } from "./library";
 import { getLlmsTxtHref, workshopFramework } from "./workshop-context";
 import { prefetchCatalogIndex } from "./GlobalCommandPalette.vue";
 import type { CatalogIndexItem } from "./examples/CatalogSearchPanel.vue";
@@ -45,6 +46,11 @@ const isMac =
 const vueCount = catalogCounts.vue;
 const reactCount = catalogCounts.react;
 const totalCount = catalogCounts.total;
+const themePackCount = Object.keys(THEME_PACKS).length;
+const templateCount = groups.find((g) => g.id === "cases")?.count ?? 12;
+const isGlassTheme = computed(
+  () => activeDesign.value === "ios" || activeDesign.value === "glass",
+);
 const llmsHref = getLlmsTxtHref();
 
 const cliCommand = computed(
@@ -356,6 +362,14 @@ function openComponentPage(name: string) {
 
 <template>
   <div class="home-page">
+    <!-- Ambient Refractive Light Orbs for Liquid Glass / Frost Glass Themes -->
+    <div v-if="isGlassTheme" class="home-liquid-orbs" aria-hidden="true">
+      <span class="home-liquid-orb is-a" />
+      <span class="home-liquid-orb is-b" />
+      <span class="home-liquid-orb is-c" />
+      <span class="home-liquid-orb is-d" />
+    </div>
+
     <!-- Band 1: Asymmetric Editorial Hero + Live Interactive Craft Stage -->
     <section class="home-hero" aria-label="OHLao Craft UI 首页">
       <div class="home-hero-grid-bg" aria-hidden="true" />
@@ -419,11 +433,11 @@ function openComponentPage(name: string) {
             </div>
             <div class="home-metric-item">
               <dt>主题皮肤</dt>
-              <dd>12</dd>
+              <dd>{{ themePackCount }}</dd>
             </div>
             <div class="home-metric-item">
               <dt>整页样板</dt>
-              <dd>12</dd>
+              <dd>{{ templateCount }}</dd>
             </div>
           </dl>
         </div>
@@ -586,7 +600,7 @@ function openComponentPage(name: string) {
             class="home-band-link"
             @click.exact.prevent="emit('navigate', 'compose')"
           >
-            全部 12 套主题
+            全部 {{ themePackCount }} 套主题
           </a>
         </div>
 
@@ -711,7 +725,7 @@ function openComponentPage(name: string) {
             class="home-band-link"
             @click.exact.prevent="emit('navigate', 'cases')"
           >
-            全部 12 套样板
+            全部 {{ templateCount }} 套样板
           </a>
         </div>
 
