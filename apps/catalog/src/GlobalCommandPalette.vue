@@ -284,7 +284,17 @@ const quickActions = computed<CommandItem[]>(() => {
 
 const pageItems = computed<CommandItem[]>(() => {
   const q = query.value.trim().toLocaleLowerCase();
-  return groups
+  const homeEntry: CommandItem = {
+    key: "page:home",
+    group: "pages",
+    title: "品牌首页",
+    subtitle: "OHLao Craft UI 官网首页与活组件舞台",
+    badge: props.activeView === "home" ? "当前" : undefined,
+    icon: Compass,
+    run: () => emit("navigate", "home"),
+  };
+  const showHome = !q || "首页 home landing 品牌首页 官网".includes(q);
+  const mapped = groups
     .filter((g) => {
       if (!q) return true;
       return `${g.label} ${g.title} ${g.id} ${g.short}`
@@ -301,6 +311,7 @@ const pageItems = computed<CommandItem[]>(() => {
       icon: props.icons[g.id],
       run: () => emit("navigate", g.id),
     }));
+  return showHome ? [homeEntry, ...mapped] : mapped;
 });
 
 const componentItems = computed<CommandItem[]>(() => {

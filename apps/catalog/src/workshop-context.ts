@@ -141,6 +141,7 @@ export interface WorkshopUndoEntry {
 const undoStack = ref<WorkshopUndoEntry[]>([]);
 let undoSeq = 0;
 let boundToast: ToastApi | null = null;
+let activeUndoToastId: string | undefined;
 
 export function bindWorkshopToast(toast: ToastApi | null) {
   boundToast = toast;
@@ -397,6 +398,9 @@ export function pushWorkshopUndo(options: {
   };
   undoStack.value = [...undoStack.value.slice(-19), entry];
   if (boundToast) {
+    if (activeUndoToastId) {
+      boundToast.dismiss(activeUndoToastId);
+    }
     entry.toastId = boundToast.notify({
       title: options.title,
       description: options.description,
@@ -410,6 +414,7 @@ export function pushWorkshopUndo(options: {
         },
       },
     });
+    activeUndoToastId = entry.toastId;
   }
   return entry;
 }

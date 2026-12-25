@@ -1,6 +1,6 @@
 import { test, expect } from "@playwright/test";
 test.beforeEach(async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/#overview");
   const navigation = page.getByRole("navigation", { name: "组件库导航" });
   await navigation
     .getByRole("button", { name: /^专项扩展与实验室/ })

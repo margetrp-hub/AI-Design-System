@@ -268,37 +268,28 @@ const kind = computed<VisualKind>(() => {
 
     <!-- Toggle Switch -->
     <svg v-else-if="kind === 'switch'" class="comp-thumb-svg" viewBox="0 0 240 130" fill="none">
-      <rect x="64" y="34" width="112" height="62" rx="31" fill="var(--ui-accent)" />
-      <rect x="65" y="35" width="110" height="60" rx="30" stroke="var(--ui-surface)" stroke-opacity="0.22" stroke-width="1.5" />
-      <line x1="94" y1="53" x2="94" y2="77" stroke="var(--ui-surface)" stroke-opacity="0.82" stroke-width="3.5" stroke-linecap="round" />
-      <circle cx="145" cy="65" r="24" fill="var(--ui-surface)" />
-      <circle cx="145" cy="65" r="23" stroke="var(--ui-border)" stroke-opacity="0.35" stroke-width="1" />
+      <rect x="74" y="42" width="92" height="46" rx="23" fill="var(--ui-accent)" />
+      <circle cx="143" cy="65" r="17" fill="var(--ui-on-accent, var(--ui-surface))" />
     </svg>
 
     <!-- Segmented Control -->
     <svg v-else-if="kind === 'segmented'" class="comp-thumb-svg" viewBox="0 0 240 130" fill="none">
-      <rect x="20" y="42" width="200" height="46" rx="13" fill="var(--ui-soft)" stroke="var(--ui-border)" stroke-width="1.2" />
-      <rect x="25" y="47" width="64" height="36" rx="9" fill="var(--ui-surface)" stroke="var(--ui-border)" />
-      <rect x="41" y="62" width="32" height="6" rx="3" fill="var(--ui-text)" fill-opacity="0.86" />
-      <rect x="104" y="62" width="32" height="6" rx="3" fill="var(--ui-muted)" fill-opacity="0.55" />
+      <rect x="20" y="42" width="200" height="46" rx="12" fill="var(--ui-soft)" stroke="var(--ui-border)" stroke-width="1.4" />
+      <rect x="25" y="47" width="64" height="36" rx="8" fill="var(--ui-surface)" stroke="var(--ui-border)" stroke-width="1.2" />
+      <rect x="41" y="62" width="32" height="6" rx="3" fill="var(--ui-text)" fill-opacity="0.88" />
+      <rect x="104" y="62" width="32" height="6" rx="3" fill="var(--ui-text)" fill-opacity="0.42" />
       <line x1="154" y1="56" x2="154" y2="74" stroke="var(--ui-border)" stroke-width="1.2" />
-      <rect x="168" y="62" width="32" height="6" rx="3" fill="var(--ui-muted)" fill-opacity="0.55" />
+      <rect x="168" y="62" width="32" height="6" rx="3" fill="var(--ui-text)" fill-opacity="0.42" />
     </svg>
 
     <!-- Tactile Range Slider -->
     <svg v-else-if="kind === 'slider'" class="comp-thumb-svg" viewBox="0 0 240 130" fill="none">
-      <rect x="52" y="24" width="34" height="20" rx="6" fill="var(--ui-text)" />
-      <rect x="61" y="32" width="16" height="4" rx="2" fill="var(--ui-surface)" />
-      <rect x="150" y="24" width="34" height="20" rx="6" fill="var(--ui-text)" />
-      <rect x="159" y="32" width="16" height="4" rx="2" fill="var(--ui-surface)" />
-      <rect x="26" y="60" width="188" height="8" rx="4" fill="var(--ui-border)" fill-opacity="0.55" />
-      <rect x="69" y="60" width="98" height="8" rx="4" fill="var(--ui-accent)" />
-      <circle cx="69" cy="64" r="11" fill="var(--ui-surface)" stroke="var(--ui-accent)" stroke-width="2.2" />
-      <circle cx="69" cy="64" r="3" fill="var(--ui-accent)" />
-      <circle cx="167" cy="64" r="11" fill="var(--ui-surface)" stroke="var(--ui-accent)" stroke-width="2.2" />
-      <circle cx="167" cy="64" r="3" fill="var(--ui-accent)" />
-      <g transform="translate(30, 84)">
-        <rect v-for="t in 13" :key="t" :x="(t - 1) * 15" y="0" width="2" :height="t % 3 === 1 ? 11 : 6" rx="1" :fill="t >= 4 && t <= 10 ? 'var(--ui-accent)' : 'var(--ui-muted)'" :fill-opacity="t >= 4 && t <= 10 ? 0.9 : 0.4" />
+      <rect x="26" y="54" width="188" height="7" rx="3.5" fill="var(--ui-border)" fill-opacity="0.7" />
+      <rect x="26" y="54" width="124" height="7" rx="3.5" fill="var(--ui-accent)" />
+      <circle cx="150" cy="57.5" r="11" fill="var(--ui-surface)" stroke="var(--ui-accent)" stroke-width="2.2" />
+      <circle cx="150" cy="57.5" r="3" fill="var(--ui-accent)" />
+      <g transform="translate(30, 76)">
+        <rect v-for="t in 13" :key="t" :x="(t - 1) * 15" y="0" width="2" :height="t % 3 === 1 ? 10 : 5" rx="1" :fill="t <= 9 ? 'var(--ui-accent)' : 'var(--ui-muted)'" :fill-opacity="t <= 9 ? 0.85 : 0.45" />
       </g>
     </svg>
 
@@ -327,15 +318,15 @@ const kind = computed<VisualKind>(() => {
 
     <!-- OTP Pin Input -->
     <svg v-else-if="kind === 'otp'" class="comp-thumb-svg" viewBox="0 0 240 130" fill="none">
-      <rect x="18" y="42" width="28" height="46" rx="8" fill="var(--ui-surface)" stroke="var(--ui-accent)" stroke-opacity="0.55" stroke-width="1.4" />
-      <rect x="52" y="42" width="28" height="46" rx="8" fill="var(--ui-surface)" stroke="var(--ui-accent)" stroke-opacity="0.55" stroke-width="1.4" />
+      <rect x="18" y="42" width="28" height="46" rx="8" fill="var(--ui-surface)" stroke="var(--ui-accent)" stroke-opacity="0.65" stroke-width="1.5" />
+      <rect x="52" y="42" width="28" height="46" rx="8" fill="var(--ui-surface)" stroke="var(--ui-accent)" stroke-opacity="0.65" stroke-width="1.5" />
       <rect x="86" y="42" width="28" height="46" rx="8" fill="var(--ui-surface)" stroke="var(--ui-accent)" stroke-width="1.8" />
       <line x1="119" y1="65" x2="127" y2="65" stroke="var(--ui-muted)" stroke-width="2" stroke-linecap="round" />
-      <rect x="132" y="42" width="28" height="46" rx="8" fill="var(--ui-soft)" stroke="var(--ui-border)" />
-      <rect x="166" y="42" width="28" height="46" rx="8" fill="var(--ui-soft)" stroke="var(--ui-border)" />
-      <rect x="200" y="42" width="24" height="46" rx="8" fill="var(--ui-soft)" stroke="var(--ui-border)" />
-      <text x="32" y="72" text-anchor="middle" font-size="18" font-weight="650" fill="var(--ui-text)" font-family="ui-monospace, monospace">4</text>
-      <text x="66" y="72" text-anchor="middle" font-size="18" font-weight="650" fill="var(--ui-text)" font-family="ui-monospace, monospace">8</text>
+      <rect x="132" y="42" width="28" height="46" rx="8" fill="var(--ui-surface)" stroke="var(--ui-border)" stroke-width="1.4" />
+      <rect x="166" y="42" width="28" height="46" rx="8" fill="var(--ui-surface)" stroke="var(--ui-border)" stroke-width="1.4" />
+      <rect x="200" y="42" width="24" height="46" rx="8" fill="var(--ui-surface)" stroke="var(--ui-border)" stroke-width="1.4" />
+      <text x="32" y="72" text-anchor="middle" font-size="18" font-weight="600" fill="var(--ui-text)" font-family="ui-monospace, monospace">4</text>
+      <text x="66" y="72" text-anchor="middle" font-size="18" font-weight="600" fill="var(--ui-text)" font-family="ui-monospace, monospace">8</text>
       <rect x="94" y="78" width="12" height="2.2" rx="1.1" fill="var(--ui-accent)" />
     </svg>
 
@@ -387,14 +378,14 @@ const kind = computed<VisualKind>(() => {
 
     <!-- Command / Search -->
     <svg v-else-if="kind === 'command'" class="comp-thumb-svg" viewBox="0 0 240 130" fill="none">
-      <rect x="30" y="20" width="180" height="90" rx="10" fill="var(--ui-surface)" stroke="var(--ui-border)" />
-      <rect x="42" y="30" width="156" height="20" rx="6" fill="var(--ui-soft)" />
-      <circle cx="53" cy="40" r="4" stroke="var(--ui-muted)" stroke-width="1.5" />
-      <rect x="64" y="37" width="68" height="6" rx="3" fill="var(--ui-text)" fill-opacity="0.6" />
+      <rect x="30" y="20" width="180" height="90" rx="10" fill="var(--ui-surface)" stroke="var(--ui-border)" stroke-width="1.4" />
+      <rect x="42" y="30" width="156" height="20" rx="6" fill="var(--ui-soft)" stroke="var(--ui-border)" />
+      <circle cx="53" cy="40" r="4" stroke="var(--ui-text)" stroke-opacity="0.6" stroke-width="1.5" />
+      <rect x="64" y="37" width="68" height="6" rx="3" fill="var(--ui-text)" fill-opacity="0.72" />
       <rect x="172" y="34" width="20" height="12" rx="3" fill="var(--ui-surface)" stroke="var(--ui-border)" />
-      <rect x="42" y="58" width="156" height="18" rx="5" fill="var(--ui-accent)" fill-opacity="0.16" />
+      <rect x="42" y="58" width="156" height="18" rx="5" fill="var(--ui-accent)" fill-opacity="0.2" />
       <rect x="52" y="64" width="82" height="6" rx="3" fill="var(--ui-accent)" />
-      <rect x="52" y="86" width="66" height="6" rx="3" fill="var(--ui-muted)" fill-opacity="0.45" />
+      <rect x="52" y="86" width="66" height="6" rx="3" fill="var(--ui-text)" fill-opacity="0.38" />
     </svg>
 
     <!-- Dialog / Overlay -->
@@ -431,13 +422,13 @@ const kind = computed<VisualKind>(() => {
 
     <!-- AI & Agent -->
     <svg v-else-if="kind === 'agent'" class="comp-thumb-svg" viewBox="0 0 240 130" fill="none">
-      <rect x="26" y="22" width="128" height="34" rx="9" fill="var(--ui-surface)" stroke="var(--ui-border)" />
+      <rect x="26" y="22" width="132" height="34" rx="9" fill="var(--ui-surface)" stroke="var(--ui-border)" stroke-width="1.4" />
       <circle cx="42" cy="39" r="6" fill="var(--ui-accent)" />
-      <rect x="56" y="34" width="76" height="5" rx="2.5" fill="var(--ui-text)" fill-opacity="0.7" />
-      <rect x="56" y="43" width="52" height="4" rx="2" fill="var(--ui-muted)" fill-opacity="0.45" />
-      <rect x="86" y="66" width="128" height="40" rx="9" fill="var(--ui-accent)" fill-opacity="0.14" stroke="var(--ui-accent)" stroke-opacity="0.4" />
-      <rect x="100" y="78" width="92" height="5" rx="2.5" fill="var(--ui-accent)" />
-      <rect x="100" y="88" width="64" height="5" rx="2.5" fill="var(--ui-accent)" fill-opacity="0.55" />
+      <rect x="56" y="34" width="76" height="5" rx="2.5" fill="var(--ui-text)" fill-opacity="0.78" />
+      <rect x="56" y="43" width="52" height="4" rx="2" fill="var(--ui-text)" fill-opacity="0.42" />
+      <rect x="82" y="66" width="132" height="40" rx="9" fill="var(--ui-accent)" fill-opacity="0.18" stroke="var(--ui-accent)" stroke-opacity="0.55" stroke-width="1.4" />
+      <rect x="96" y="78" width="92" height="5" rx="2.5" fill="var(--ui-accent)" />
+      <rect x="96" y="88" width="64" height="5" rx="2.5" fill="var(--ui-accent)" fill-opacity="0.65" />
     </svg>
 
     <!-- Optical / Effects -->

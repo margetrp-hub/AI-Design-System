@@ -33,7 +33,7 @@ const nav = async (page: Page, name: string) => {
   }
 };
 test.beforeEach(async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/#overview");
   await expect(
     page.getByRole("heading", { name: "总览与精选", exact: true }),
   ).toBeVisible({ timeout: 15000 });

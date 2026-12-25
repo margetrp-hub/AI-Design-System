@@ -9,6 +9,7 @@ const read = (p) => readFileSync(path.join(root, p), "utf8");
 
 test("catalog routes dedicated #component/<Name> pages and covers 100% of Vue components with live previews", () => {
   const appVue = read("apps/catalog/src/App.vue");
+  assert.ok(appVue.includes("HomeLanding"), "App.vue must render HomeLanding for brand homepage");
   assert.ok(appVue.includes("ComponentDetailPage"), "App.vue must render ComponentDetailPage");
   assert.ok(appVue.includes('raw.startsWith("component/")'), "App.vue must parse #component/<Name> routes");
 

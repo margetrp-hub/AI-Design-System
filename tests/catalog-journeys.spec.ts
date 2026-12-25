@@ -454,3 +454,42 @@ test("homepage gallery cards open dedicated #component/<Name> pages with live pr
   await page.getByRole("button", { name: /返回首页/ }).click();
   await expect(page.getByRole("heading", { name: "总览与精选", exact: true })).toBeVisible();
 });
+
+test("standalone brand homepage renders full-bleed live craft stage, switches themes live, and enters component pages cleanly", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/");
+
+  // Full-bleed home shell: no sidebar, sticky brand navbar, H1 display heading
+  await expect(page.locator(".studio-shell.is-home")).toBeVisible();
+  await expect(page.locator(".studio-sidebar")).toHaveCount(0);
+  await expect(page.locator(".home-navbar")).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("精工界面系统");
+
+  // Live Hero stage interactions: +128 increments rolling metric; clicking 黑金 switches full site theme
+  const rolling = page.locator(".home-rolling-value .ui-rolling-num");
+  const beforeLabel = await rolling.getAttribute("aria-label");
+  await page.getByRole("button", { name: "增加演示吞吐量" }).click();
+  await expect(rolling).not.toHaveAttribute("aria-label", beforeLabel ?? "");
+
+  await page.getByRole("group", { name: "舞台快捷换肤" }).getByRole("button", { name: "黑金" }).click();
+  await expect(page.locator(".studio-shell")).toHaveAttribute("data-ui-design", "glass");
+  await expect(page.locator(".studio-shell")).toHaveAttribute("data-ui-mode", "dark");
+  await page.keyboard.press("Control+z");
+  await expect(page.locator(".studio-shell")).toHaveAttribute("data-ui-design", "base");
+  await expect(page.locator(".studio-shell")).toHaveAttribute("data-ui-mode", "light");
+
+  // Click a component card on homepage -> enters sidebar component detail page
+  const switchCard = page.locator(".home-gallery-card", { hasText: "UiSwitch" }).first();
+  await expect(switchCard).toBeVisible();
+  await switchCard.click();
+  await expect(page).toHaveURL(/#component\/UiSwitch$/);
+  await expect(page.locator(".studio-sidebar")).toBeVisible();
+  await expect(page.getByRole("heading", { name: "UiSwitch", level: 1 })).toBeVisible();
+
+  // Click top-left OC OHLao Craft UI brand badge -> returns to full-bleed brand homepage
+  await page.locator(".studio-sidebar .studio-brand").click();
+  await expect(page.locator(".studio-shell.is-home")).toBeVisible();
+  await expect(page.locator(".studio-sidebar")).toHaveCount(0);
+});

@@ -120,6 +120,7 @@ const StudioExamples = defineAsyncComponent(
 import DemoCard from "./DemoCard.vue";
 import CatalogNavigation from "./CatalogNavigation.vue";
 import GlobalCommandPalette from "./GlobalCommandPalette.vue";
+import HomeLanding from "./HomeLanding.vue";
 const InstallGuide = defineAsyncComponent(() => import("./InstallGuide.vue"));
 const AppearanceExamples = defineAsyncComponent(
   () => import("./examples/AppearanceExamples.vue"),
@@ -146,8 +147,11 @@ const initialRoute = (): { view: string; componentPage: string } => {
     }
   }
   const path = raw.split(/[/?]/)[0];
+  if (!path || path === "home") {
+    return { view: "home", componentPage: "" };
+  }
   return {
-    view: groups.some((g) => g.id === path) ? path : "overview",
+    view: groups.some((g) => g.id === path) ? path : "home",
     componentPage: "",
   };
 };
@@ -913,20 +917,20 @@ watch(
 const breadcrumbItems = computed(() => {
   if (view.value === "component" && selectedComponentPage.value) {
     return [
-      { label: "OHLao Craft UI", href: "#overview" },
+      { label: "OHLao Craft UI", href: "#home" },
       { label: "组件展厅", href: "#overview" },
       { label: selectedComponentPage.value },
     ];
   }
   if (currentHub.value && currentHub.value.views.length > 1) {
     return [
-      { label: "OHLao Craft UI", href: "#overview" },
+      { label: "OHLao Craft UI", href: "#home" },
       { label: currentHub.value.label, href: "#" + currentHub.value.primaryId },
       { label: currentGroup.value.label },
     ];
   }
   return [
-    { label: "OHLao Craft UI", href: "#overview" },
+    { label: "OHLao Craft UI", href: "#home" },
     { label: currentGroup.value.label },
   ];
 });
@@ -937,6 +941,10 @@ provide("openComponentPage", openComponentPage);
 watch(
   [currentGroup, view, selectedComponentPage],
   ([group, curView, compName]) => {
+    if (curView === "home") {
+      document.title = "OHLao Craft UI · 跨端精工设计系统";
+      return;
+    }
     if (curView === "component" && compName) {
       document.title = `${compName} · OHLao Craft UI`;
       return;
@@ -1155,16 +1163,17 @@ watch(view, (next, prev) => {
     :scale="fontScale"
     :data-ui-force-glass="forceGlassPreview ? 'true' : undefined"
     class="studio-shell"
+    :class="{ 'is-home': view === 'home' }"
   >
     <UiToastProvider ref="globalToast">
       <a href="#main-content" class="catalog-skip" @click.prevent="focusMain"
         >跳至内容</a
       >
-      <aside class="studio-sidebar">
+      <aside v-if="view !== 'home'" class="studio-sidebar">
         <a
           class="studio-brand"
-          href="#overview"
-          @click.prevent="navigateView('overview')"
+          href="#home"
+          @click.prevent="navigateView('home')"
         >
           <span class="brand-mark">OC</span>
           <span>
@@ -1210,6 +1219,110 @@ watch(view, (next, prev) => {
       </UiDrawer>
       <div class="studio-body">
         <header
+          v-if="view === 'home'"
+          class="home-navbar"
+          :data-scrolled="isScrolledCompact ? 'true' : undefined"
+        >
+          <div class="home-navbar-inner">
+            <a
+              class="home-brand"
+              href="#home"
+              @click.prevent="scrollToTop"
+            >
+              <span class="brand-mark">OC</span>
+              <strong>OHLao Craft UI</strong>
+              <span class="home-version-pill">v{{ release.version }}</span>
+            </a>
+            <nav class="home-nav" aria-label="主导航">
+              <a href="#overview" @click.exact.prevent="navigateView('overview')">组件</a>
+              <a href="#cases" @click.exact.prevent="navigateView('cases')">样板</a>
+              <a href="#compose" @click.exact.prevent="navigateView('compose')">组合器</a>
+              <a href="#install" @click.exact.prevent="navigateView('install')">接入</a>
+            </nav>
+            <div class="home-navbar-right">
+              <div class="topbar-fw-switch" role="group" aria-label="代码框架视角">
+                <button
+                  type="button"
+                  class="topbar-fw-btn"
+                  :aria-pressed="workshopFramework === 'vue'"
+                  @click="setWorkshopFramework('vue')"
+                >
+                  Vue
+                </button>
+                <button
+                  type="button"
+                  class="topbar-fw-btn"
+                  :aria-pressed="workshopFramework === 'react'"
+                  @click="setWorkshopFramework('react')"
+                >
+                  React
+                </button>
+              </div>
+              <button
+                type="button"
+                class="topbar-cmd-trigger"
+                aria-label="打开全局命令面板"
+                @pointerenter="prefetchCommandIndex"
+                @focus="prefetchCommandIndex"
+                @click="commandOpen = true"
+              >
+                <Search :size="13" aria-hidden="true" />
+                <span>指令与检索</span>
+                <kbd class="topbar-kbd">{{ isMac ? "⌘K" : "Ctrl K" }}</kbd>
+              </button>
+              <UiAppearancePicker
+                v-model:open="topbarPickerOpen"
+                :mode="mode"
+                :design="visualLanguage"
+                :palette="palette === 'default' ? 'neutral-black' : palette"
+                :pack="activePackId || undefined"
+                :font="pickerFont"
+                :font-size="fontSize"
+                :density="density"
+                :bundles="topbarBundles"
+                show-more-bundles
+                label="快捷外观设置"
+                show-reset
+                @update:mode="handlePickerMode"
+                @update:design="visualLanguage = $event as DesignStyle"
+                @update:palette="handlePickerPalette"
+                @update:font="pickerFont = $event"
+                @update:font-size="fontSize = $event"
+                @update:density="density = $event"
+                @select-bundle="handlePickerBundle"
+                @reset="resetWorkshopAppearance"
+              />
+              <UiTooltip :text="mode === 'light' ? '切换深色 (Alt+D)' : '切换浅色 (Alt+D)'">
+                <button
+                  type="button"
+                  class="topbar-mode-btn ui-hit-expand"
+                  :aria-label="mode === 'light' ? '切换深色' : '切换浅色'"
+                  @click="toggleModeQuick(true)"
+                >
+                  <Moon v-if="mode === 'light'" :size="15" aria-hidden="true" />
+                  <Sun v-else :size="15" aria-hidden="true" />
+                </button>
+              </UiTooltip>
+              <button
+                type="button"
+                class="catalog-menu-toggle home-mobile-menu"
+                aria-label="打开导航"
+                :aria-expanded="navigationOpen"
+                @click="navigationOpen = true"
+              >
+                <Menu :size="16" />导航
+              </button>
+            </div>
+          </div>
+          <span
+            class="topbar-progress"
+            :data-visible="readProgress > 0 ? 'true' : undefined"
+            :style="{ transform: `scaleX(${readProgress})` }"
+            aria-hidden="true"
+          />
+        </header>
+        <header
+          v-else
           class="studio-topbar"
           :data-scrolled="isScrolledCompact ? 'true' : undefined"
         >
@@ -1308,6 +1421,13 @@ watch(view, (next, prev) => {
           />
         </header>
         <main id="main-content" tabindex="-1">
+          <HomeLanding
+            v-if="view === 'home'"
+            @navigate="handleNavigate"
+            @toggle-mode="toggleModeQuick(true)"
+            @reset-appearance="resetWorkshopAppearance"
+          />
+          <template v-else>
           <div v-if="view !== 'cases' && view !== 'component'" class="page-heading">
             <div class="page-heading-title">
               <h1>{{ currentGroup.title }}</h1>
@@ -1550,6 +1670,7 @@ watch(view, (next, prev) => {
               <a class="demo-llms-link" :href="llmsHref" target="_blank" rel="noopener">llms.txt ↗</a>
             </span>
           </footer>
+          </template>
         </main>
       </div>
       <GlobalCommandPalette

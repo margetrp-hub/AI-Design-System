@@ -3,7 +3,7 @@ import { test, expect } from "@playwright/test";
 test("component color recipes preserve object labels, status meaning and dark portal colors", async ({
   page,
 }) => {
-  await page.goto("/");
+  await page.goto("/#overview");
   await page
     .getByRole("navigation", { name: "组件库导航" })
     .getByRole("link", { name: /^主题与组合器/ })
