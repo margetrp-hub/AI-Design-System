@@ -61,6 +61,22 @@ test("kinetic effects: spread ribbon, dumbbell, ring, waffle (sum=100), and wate
   assert.ok(spread.bandPath.includes("Z"));
   assert.ok(spread.aboveSecondaryClip.includes("Z"));
 
+  // Dense 60-point time series: terminal tick must not collide with penultimate tick
+  const densePts = Array.from({ length: 61 }, (_, i) => ({
+    label: `${String(14 + Math.floor(i / 12)).padStart(2, "0")}:${String((i % 12) * 5).padStart(2, "0")}`,
+    primary: (i % 7) * 0.05,
+    secondary: 0.01,
+  }));
+  const denseSpread = computeSpreadRibbonLayout(densePts, { width: 760, height: 240 });
+  assert.equal(denseSpread.xTicks[0].index, 0);
+  assert.equal(denseSpread.xTicks[denseSpread.xTicks.length - 1].index, densePts.length - 1);
+  for (let i = 1; i < denseSpread.xTicks.length; i += 1) {
+    assert.ok(
+      denseSpread.xTicks[i].x - denseSpread.xTicks[i - 1].x >= 56,
+      `Expected non-colliding X ticks, got gap ${denseSpread.xTicks[i].x - denseSpread.xTicks[i - 1].x}`,
+    );
+  }
+
   const db = computeDumbbellLayout([
     { label: "麻豆", actual: 65.84, baseline: 48.12 },
     { label: "SIX", actual: 35.13, baseline: 40.24 },

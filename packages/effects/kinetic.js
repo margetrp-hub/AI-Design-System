@@ -83,7 +83,7 @@ export function sampleSmoothSeries(values = [], u = 0) {
 export function computeSpreadRibbonLayout(points = [], options = {}) {
   const width = options.width ?? 760;
   const height = options.height ?? 240;
-  const pad = { top: 18, right: 16, bottom: 28, left: 50, ...(options.pad ?? {}) };
+  const pad = { top: 18, right: 18, bottom: 34, left: 54, ...(options.pad ?? {}) };
   const plotW = Math.max(40, width - pad.left - pad.right);
   const plotH = Math.max(40, height - pad.top - pad.bottom);
 
@@ -152,9 +152,25 @@ export function computeSpreadRibbonLayout(points = [], options = {}) {
   const yTicks = axis.ticks.map((value) => ({ value, y: sy(value) }));
   const maxXLabels = options.maxXLabels ?? 7;
   const step = Math.max(1, Math.ceil(safePoints.length / maxXLabels));
-  const xTicks = safePoints
+  const rawXTicks = safePoints
     .map((pt, index) => ({ index, label: pt.label, x: sx(index) }))
     .filter((_, idx) => idx % step === 0 || idx === safePoints.length - 1);
+  // Prevent the forced terminal tick from colliding with the penultimate tick.
+  const minTickGap = Math.max(56, plotW / (maxXLabels + 1.5));
+  const xTicks = [];
+  for (let i = 0; i < rawXTicks.length; i++) {
+    const tick = rawXTicks[i];
+    const isLast = i === rawXTicks.length - 1;
+    if (isLast && xTicks.length > 0 && tick.x - xTicks[xTicks.length - 1].x < minTickGap) {
+      if (xTicks.length > 1) {
+        xTicks[xTicks.length - 1] = tick;
+      } else {
+        xTicks.push(tick);
+      }
+    } else {
+      xTicks.push(tick);
+    }
+  }
 
   const avgPrimary = safePoints.reduce((s, p) => s + p.primary, 0) / safePoints.length;
   const avgSecondary = safePoints.reduce((s, p) => s + p.secondary, 0) / safePoints.length;

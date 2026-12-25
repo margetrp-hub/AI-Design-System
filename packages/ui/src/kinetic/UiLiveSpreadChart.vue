@@ -195,7 +195,16 @@ onBeforeUnmount(onStageLeave);
             <circle :cx="activeReadout.x" :cy="activeReadout.py" r="4.8" :fill="isNeg ? 'var(--ui-danger)' : 'var(--ui-accent)'" stroke="var(--ui-surface)" stroke-width="2" />
           </g>
 
-          <text v-for="xt in layout.xTicks" :key="xt.index" :x="xt.x" :y="layout.height - 6" text-anchor="middle" font-size="11" font-family="var(--ui-font-mono, ui-monospace, monospace)" fill="var(--ui-muted)">{{ xt.label }}</text>
+          <text
+            v-for="(xt, xi) in layout.xTicks"
+            :key="xt.index"
+            :x="xt.x"
+            :y="layout.height - 8"
+            :text-anchor="xi === 0 ? 'start' : xi === layout.xTicks.length - 1 ? 'end' : 'middle'"
+            font-size="11"
+            font-family="var(--ui-font-mono, ui-monospace, monospace)"
+            fill="var(--ui-muted)"
+          >{{ xt.label }}</text>
         </svg>
       </div>
     </template>

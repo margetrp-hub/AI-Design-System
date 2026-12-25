@@ -345,12 +345,12 @@ export function UiLiveSpreadChart({
             </g>
           ) : null}
 
-          {layout.xTicks.map((xt) => (
+          {layout.xTicks.map((xt, xi) => (
             <text
               key={xt.index}
               x={xt.x}
-              y={layout.height - 6}
-              textAnchor="middle"
+              y={layout.height - 8}
+              textAnchor={xi === 0 ? "start" : xi === layout.xTicks.length - 1 ? "end" : "middle"}
               fontSize="11"
               fontFamily="var(--ui-font-mono, ui-monospace, monospace)"
               fill="var(--ui-muted)"
