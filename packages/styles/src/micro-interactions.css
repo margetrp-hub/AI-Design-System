@@ -577,9 +577,10 @@
    itself or its nav/button parent. Restrained, sequenced with
    --ui-icon-stagger. Reference feel: Muse sidebar icons. */
 :where(.ui-theme) {
-  --ui-icon-dur: 560ms;
-  --ui-icon-stagger: 70ms;
-  --ui-icon-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ui-icon-dur: 920ms;
+  --ui-icon-part-dur: 760ms;
+  --ui-icon-stagger: 115ms;
+  --ui-icon-ease: cubic-bezier(0.4, 0, 0.2, 1);
 }
 .ui-icon { display: inline-grid; place-items: center; flex: none; line-height: 0; }
 .ui-icon svg { overflow: visible; }
@@ -601,24 +602,24 @@
 :is(.ui-icon:hover, .ui-sidebar-link:hover .ui-icon, .ui-sidebar-link:focus-visible .ui-icon,
     .ui-bottom-nav-item:hover .ui-icon, button:hover > .ui-icon, a:hover > .ui-icon) {
   & .ui-icon-part-flip { animation: ui-part-flip var(--ui-icon-dur) var(--ui-icon-ease); }
-  & .ui-icon-part-draw { stroke-dasharray: 1; animation: ui-part-draw var(--ui-dur-deliberate) var(--ui-icon-ease) forwards; }
+  & .ui-icon-part-draw { stroke-dasharray: 1; animation: ui-part-draw var(--ui-icon-part-dur) var(--ui-icon-ease) forwards; }
   & .ui-icon-part-page { transform-origin: left center; animation: ui-part-page var(--ui-icon-dur) var(--ui-icon-ease); }
-  & .ui-icon-part-sparkle { animation: ui-part-sparkle var(--ui-dur-deliberate) var(--ui-icon-ease); }
-  & .ui-icon-part-sparkle-2 { animation: ui-part-sparkle var(--ui-dur-deliberate) var(--ui-icon-ease) var(--ui-icon-stagger); }
-  & .ui-icon-part-sparkle-3 { animation: ui-part-sparkle var(--ui-dur-deliberate) var(--ui-icon-ease) calc(var(--ui-icon-stagger) * 2); }
-  & .ui-icon-part-gauge { transform-origin: 50% 88%; animation: ui-part-gauge var(--ui-dur-deliberate) var(--ui-icon-ease); }
-  & .ui-icon-part-bar { transform-origin: 50% 100%; animation: ui-part-rise var(--ui-dur-deliberate) var(--ui-icon-ease); }
-  & .ui-icon-part-bar-2 { transform-origin: 50% 100%; animation: ui-part-rise var(--ui-dur-deliberate) var(--ui-icon-ease) var(--ui-icon-stagger); }
-  & .ui-icon-part-bar-3 { transform-origin: 50% 100%; animation: ui-part-rise var(--ui-dur-deliberate) var(--ui-icon-ease) calc(var(--ui-icon-stagger) * 2); }
-  & .ui-icon-part-eye { animation: ui-part-blink var(--ui-dur-deliberate) var(--ui-icon-ease); }
-  & .ui-icon-part-bell { transform-origin: 50% 8%; animation: ui-part-swing-top var(--ui-dur-deliberate) var(--ui-icon-ease); }
-  & .ui-icon-part-flap { animation: ui-part-open var(--ui-dur-deliberate) var(--ui-icon-ease); }
-  & .ui-icon-part-layer-top { --ui-part-shift: -3px; animation: ui-part-separate var(--ui-dur-deliberate) var(--ui-icon-ease); }
-  & .ui-icon-part-layer-bottom { --ui-part-shift: 3px; animation: ui-part-separate var(--ui-dur-deliberate) var(--ui-icon-ease); }
-  & .ui-icon-part-light { animation: ui-part-light var(--ui-dur-deliberate) ease-in-out; }
-  & .ui-icon-part-light-2 { animation: ui-part-light var(--ui-dur-deliberate) ease-in-out var(--ui-icon-stagger); }
-  & .ui-icon-part-lift { animation: ui-part-lift var(--ui-dur-deliberate) var(--ui-icon-ease); }
-  & .ui-icon-part-turn { animation: ui-part-turn var(--ui-dur-deliberate) var(--ui-icon-ease); }
+  & .ui-icon-part-sparkle { animation: ui-part-sparkle var(--ui-icon-part-dur) var(--ui-icon-ease); }
+  & .ui-icon-part-sparkle-2 { animation: ui-part-sparkle var(--ui-icon-part-dur) var(--ui-icon-ease) var(--ui-icon-stagger); }
+  & .ui-icon-part-sparkle-3 { animation: ui-part-sparkle var(--ui-icon-part-dur) var(--ui-icon-ease) calc(var(--ui-icon-stagger) * 2); }
+  & .ui-icon-part-gauge { transform-origin: 50% 88%; animation: ui-part-gauge var(--ui-icon-part-dur) var(--ui-icon-ease); }
+  & .ui-icon-part-bar { transform-origin: 50% 100%; animation: ui-part-rise var(--ui-icon-part-dur) var(--ui-icon-ease); }
+  & .ui-icon-part-bar-2 { transform-origin: 50% 100%; animation: ui-part-rise var(--ui-icon-part-dur) var(--ui-icon-ease) var(--ui-icon-stagger); }
+  & .ui-icon-part-bar-3 { transform-origin: 50% 100%; animation: ui-part-rise var(--ui-icon-part-dur) var(--ui-icon-ease) calc(var(--ui-icon-stagger) * 2); }
+  & .ui-icon-part-eye { animation: ui-part-blink var(--ui-icon-part-dur) var(--ui-icon-ease); }
+  & .ui-icon-part-bell { transform-origin: 50% 8%; animation: ui-part-swing-top var(--ui-icon-part-dur) var(--ui-icon-ease); }
+  & .ui-icon-part-flap { animation: ui-part-open var(--ui-icon-part-dur) var(--ui-icon-ease); }
+  & .ui-icon-part-layer-top { --ui-part-shift: -3px; animation: ui-part-separate var(--ui-icon-part-dur) var(--ui-icon-ease); }
+  & .ui-icon-part-layer-bottom { --ui-part-shift: 3px; animation: ui-part-separate var(--ui-icon-part-dur) var(--ui-icon-ease); }
+  & .ui-icon-part-light { animation: ui-part-light var(--ui-icon-part-dur) ease-in-out; }
+  & .ui-icon-part-light-2 { animation: ui-part-light var(--ui-icon-part-dur) ease-in-out var(--ui-icon-stagger); }
+  & .ui-icon-part-lift { animation: ui-part-lift var(--ui-icon-part-dur) var(--ui-icon-ease); }
+  & .ui-icon-part-turn { animation: ui-part-turn var(--ui-icon-part-dur) var(--ui-icon-ease); }
 }
 @media (prefers-reduced-motion: reduce) {
   .ui-icon [class*="ui-icon-part"] { animation: none !important; }
