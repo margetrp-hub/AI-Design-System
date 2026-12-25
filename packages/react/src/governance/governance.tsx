@@ -92,9 +92,9 @@ export function UiAccountMenu({
       <div
         style={{
           display: "grid",
-          gap: 2,
+          gap: "var(--ui-space-05)",
           borderBottom: "1px solid var(--ui-border)",
-          paddingBottom: 8,
+          paddingBottom: "var(--ui-space-2)",
         }}
       >
         <div className="ui-actions">
@@ -171,7 +171,7 @@ export function UiTenantSwitcher({
           <div>
             <strong>{tenant.name}</strong>
             {tenant.membersCount !== undefined ? (
-              <small style={{ marginLeft: 6, color: "var(--ui-muted)" }}>
+              <small style={{ marginLeft: "var(--ui-space-15)", color: "var(--ui-muted)" }}>
                 {tenant.membersCount} 人
               </small>
             ) : null}
@@ -210,7 +210,7 @@ export function UiSessionDeviceRow({
 }: UiSessionDeviceRowProps) {
   return (
     <article className={classes("ui-session-row", className)} aria-label={device}>
-      <div style={{ display: "grid", gap: 2 }}>
+      <div style={{ display: "grid", gap: "var(--ui-space-05)" }}>
         <div className="ui-actions">
           <strong>{device}</strong>
           {current ? (
@@ -291,7 +291,7 @@ export function UiShareInvitePanel({
       </form>
       {inviteLink ? (
         <div className="ui-actions" style={{ justifyContent: "space-between" }}>
-          <code style={{ fontSize: 12, color: "var(--ui-muted)" }}>{inviteLink}</code>
+          <code style={{ fontSize: "var(--ui-font-caption)", color: "var(--ui-muted)" }}>{inviteLink}</code>
           <UiCopyButton text={inviteLink} label="复制链接" />
         </div>
       ) : null}

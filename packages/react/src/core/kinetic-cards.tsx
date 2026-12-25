@@ -479,7 +479,7 @@ export function UiStackedDeckCard({
                     <div style={{ minWidth: 0 }}>
                       <div style={{ fontWeight: 500, color: "var(--ui-text)" }}>{item.title}</div>
                       {item.meta ? (
-                        <div style={{ fontSize: "11.5px", color: "var(--ui-muted)", marginTop: "2px" }}>
+                        <div style={{ fontSize: "var(--ui-font-micro)", color: "var(--ui-muted)", marginTop: "var(--ui-space-05)" }}>
                           {item.meta}
                         </div>
                       ) : null}
@@ -504,7 +504,7 @@ export function UiStackedDeckCard({
         </div>
       ) : null}
 
-      {isOpen && children ? <div style={{ marginTop: "10px" }}>{children}</div> : null}
+      {isOpen && children ? <div style={{ marginTop: "var(--ui-space-25)" }}>{children}</div> : null}
     </div>
   );
 }

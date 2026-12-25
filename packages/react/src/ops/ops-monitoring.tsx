@@ -80,7 +80,7 @@ export function UiMetricSparkCard({
         ) : null}
       </div>
       <div className="ui-endpoint-head">
-        <strong style={{ fontFamily: "var(--ui-font-mono)", fontSize: "1.3rem" }}>
+        <strong style={{ fontFamily: "var(--ui-font-mono)", fontSize: "var(--ui-font-xl)" }}>
           {value}
         </strong>
         <svg width="120" height="28" viewBox="0 0 120 28" aria-hidden="true">
@@ -245,7 +245,7 @@ export function UiIncidentBanner({
 }: UiIncidentBannerProps) {
   return (
     <aside className={classes("ui-incident-banner", className)} aria-label={title} role="alert">
-      <div style={{ display: "grid", gap: 2 }}>
+      <div style={{ display: "grid", gap: "var(--ui-space-05)" }}>
         <strong>
           {title} ({incidentId})
         </strong>

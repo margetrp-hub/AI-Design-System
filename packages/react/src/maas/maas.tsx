@@ -371,9 +371,9 @@ export function UiRoutingRuleCard({
       <ul
         style={{
           margin: 0,
-          paddingLeft: 16,
+          paddingLeft: "var(--ui-space-4)",
           display: "grid",
-          gap: 4,
+          gap: "var(--ui-space-1)",
           fontSize: "var(--ui-font-caption)",
         }}
       >

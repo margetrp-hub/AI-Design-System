@@ -165,7 +165,7 @@
 }
 .case-library-grid > article:hover {
   border-color: var(--ui-input-border);
-  box-shadow: 0 5px 18px #00000008;
+  box-shadow: var(--ui-shadow-md);
 }
 .case-library-grid > article:focus-within {
   outline: 2px solid var(--ui-accent);
@@ -529,7 +529,7 @@
 .case-mode-icon-btn[data-active="true"] {
   background: var(--ui-surface);
   color: var(--ui-text);
-  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.1);
+  box-shadow: var(--ui-shadow-sm);
 }
 .case-export-tabs {
   display: flex;

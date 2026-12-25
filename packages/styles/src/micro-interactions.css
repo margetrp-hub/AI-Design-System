@@ -838,10 +838,11 @@
 .ui-swipe-action[data-side="left"] .ui-swipe-action-btn { right: auto; left: 0; }
 /* Extra buttons stack inward from the reveal edge (72px steps;
    inline width on the first button wins for the common case). */
-.ui-swipe-action-btn:nth-of-type(2) { right: 72px; }
-.ui-swipe-action-btn:nth-of-type(3) { right: 144px; }
-.ui-swipe-action[data-side="left"] .ui-swipe-action-btn:nth-of-type(2) { right: auto; left: 72px; }
-.ui-swipe-action[data-side="left"] .ui-swipe-action-btn:nth-of-type(3) { right: auto; left: 144px; }
+.ui-swipe-action { --ui-swipe-step: 72px; }
+.ui-swipe-action-btn:nth-of-type(2) { right: var(--ui-swipe-step); }
+.ui-swipe-action-btn:nth-of-type(3) { right: calc(var(--ui-swipe-step) * 2); }
+.ui-swipe-action[data-side="left"] .ui-swipe-action-btn:nth-of-type(2) { right: auto; left: var(--ui-swipe-step); }
+.ui-swipe-action[data-side="left"] .ui-swipe-action-btn:nth-of-type(3) { right: auto; left: calc(var(--ui-swipe-step) * 2); }
 .ui-swipe-action-btn[data-tone="accent"] { background: var(--ui-accent); color: var(--ui-on-accent); }
 .ui-swipe-action-btn[data-tone="neutral"] { background: var(--ui-soft); color: var(--ui-text); }
 .ui-swipe-action-btn[data-tone="warning"] { background: var(--ui-warning); color: var(--ui-on-accent); }

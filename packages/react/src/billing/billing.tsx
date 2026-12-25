@@ -95,7 +95,7 @@ export function UiInvoiceSummary({
       <header className="ui-endpoint-head">
         <div>
           <strong>{invoiceNo}</strong>
-          <small style={{ marginLeft: 8, color: "var(--ui-muted)" }}>{period}</small>
+          <small style={{ marginLeft: "var(--ui-space-2)", color: "var(--ui-muted)" }}>{period}</small>
         </div>
         <span className="ui-badge" data-tone={tone}>
           {label}
@@ -113,7 +113,7 @@ export function UiInvoiceSummary({
       ))}
       <footer
         className="ui-endpoint-head"
-        style={{ borderTop: "1px solid var(--ui-border)", paddingTop: 8 }}
+        style={{ borderTop: "1px solid var(--ui-border)", paddingTop: "var(--ui-space-2)" }}
       >
         <strong>应付合计 {total}</strong>
         <UiButton size="sm" variant="secondary" onClick={onDownload}>
@@ -191,7 +191,7 @@ export function UiLedgerRow({
     <div className={classes("ui-ledger-row", className)}>
       <div>
         <strong>{summary}</strong>
-        <div style={{ fontSize: 11.5, color: "var(--ui-muted)" }}>
+        <div style={{ fontSize: "var(--ui-font-micro)", color: "var(--ui-muted)" }}>
           {id} · {timestamp}
         </div>
       </div>
@@ -201,7 +201,7 @@ export function UiLedgerRow({
           {amount}
         </strong>
         {balanceAfter ? (
-          <div style={{ fontSize: 11.5, color: "var(--ui-muted)" }}>余 {balanceAfter}</div>
+          <div style={{ fontSize: "var(--ui-font-micro)", color: "var(--ui-muted)" }}>余 {balanceAfter}</div>
         ) : null}
       </div>
     </div>
@@ -300,9 +300,9 @@ export function UiPricingTierCard({
       <ul
         style={{
           margin: 0,
-          paddingLeft: 16,
+          paddingLeft: "var(--ui-space-4)",
           display: "grid",
-          gap: 4,
+          gap: "var(--ui-space-1)",
           fontSize: "var(--ui-font-caption)",
         }}
       >

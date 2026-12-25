@@ -933,7 +933,7 @@
   background: var(--ui-accent);
   opacity: 0;
   transform: scaleY(0.35);
-  transition: opacity 160ms var(--ui-ease-out, ease), transform 180ms var(--ui-ease-spring, cubic-bezier(0.34, 1.35, 0.64, 1));
+  transition: opacity var(--ui-dur-quick) var(--ui-ease-out), transform var(--ui-normal) var(--ui-ease-spring);
 }
 .catalog-navigation a[aria-current]::before {
   opacity: 1;
@@ -997,9 +997,9 @@
 }
 .catalog-skip {
   position: fixed;
-  top: 8px;
-  left: 8px;
-  z-index: 1000;
+  top: var(--ui-space-2);
+  left: var(--ui-space-2);
+  z-index: var(--ui-z-dropdown);
   padding: 10px 16px;
   background: var(--ui-surface);
   color: var(--ui-text);
@@ -1441,8 +1441,8 @@
 }
 .catalog-subtabs {
   position: sticky;
-  top: 8px;
-  z-index: 15;
+  top: var(--ui-space-2);
+  z-index: var(--ui-z-sticky);
   display: flex;
   align-items: center;
   flex-wrap: wrap;
@@ -1467,15 +1467,15 @@
 }
 .studio-shell[data-ui-design="glass"] .catalog-subtabs > .ui-tabs {
   background: color-mix(in srgb, var(--ui-surface) 88%, transparent);
-  -webkit-backdrop-filter: blur(8px);
-  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(var(--ui-blur-sm));
+  backdrop-filter: blur(var(--ui-blur-sm));
 }
 .back-to-top-btn {
   position: fixed;
-  right: 20px;
-  bottom: 20px;
-  z-index: 35;
-  box-shadow: var(--ui-overlay-shadow, 0 8px 24px rgba(15, 23, 42, 0.16));
+  right: var(--ui-space-5);
+  bottom: var(--ui-space-5);
+  z-index: var(--ui-z-header);
+  box-shadow: var(--ui-overlay-shadow);
 }
 .back-to-top-btn.is-avoiding-inspector {
   right: auto;
@@ -1629,7 +1629,7 @@
   transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
 }
 .topbar-mode-btn:hover {
-  background: var(--ui-soft, rgba(128, 128, 128, 0.12));
+  background: var(--ui-soft);
   color: var(--ui-text, currentColor);
 }
 .topbar-kbd {
@@ -1946,7 +1946,7 @@
 }
 .catalog-stage-view {
   min-width: 0;
-  animation: catalogStageEnter 170ms var(--ui-ease-out, cubic-bezier(0.16, 1, 0.3, 1));
+  animation: catalogStageEnter var(--ui-normal) var(--ui-ease-out);
 }
 
 .catalog-hub-bar {
@@ -1992,8 +1992,8 @@
   box-shadow: 0 1px 2px color-mix(in srgb, var(--ui-text) 7%, transparent);
   pointer-events: none;
   transition:
-    transform 180ms var(--ui-ease-out, cubic-bezier(0.16, 1, 0.3, 1)),
-    width 180ms var(--ui-ease-out, cubic-bezier(0.16, 1, 0.3, 1));
+    transform var(--ui-normal) var(--ui-ease-out),
+    width var(--ui-normal) var(--ui-ease-out);
 }
 .catalog-hub-pill {
   position: relative;
@@ -2821,7 +2821,7 @@
 }
 .gallery-card:hover {
   border-color: color-mix(in srgb, var(--ui-accent) 60%, var(--ui-border));
-  box-shadow: 0 0 0 1px color-mix(in srgb, var(--ui-accent) 20%, transparent), var(--ui-shadow-raised, 0 8px 24px -12px rgba(0, 0, 0, 0.12));
+  box-shadow: var(--ui-shadow-accent-inset), var(--ui-shadow-raised);
   background: var(--ui-surface-raised, var(--ui-surface));
 }
 .gallery-card:focus-visible {
@@ -3003,7 +3003,7 @@
 .comp-detail-tab[data-active="true"] {
   background: var(--ui-surface);
   color: var(--ui-text);
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+  box-shadow: var(--ui-shadow-sm);
 }
 .comp-detail-stage-controls {
   display: flex;

@@ -185,7 +185,7 @@ export function UiReleasePipelineCard({
                     <path d="M3.2 3.2 8.8 8.8M8.8 3.2 3.2 8.8" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
                   </svg>
                 ) : (
-                  <span style={{ width: 5, height: 5, borderRadius: 999, background: "currentColor", opacity: 0.45 }} />
+                  <span style={{ width: 5, height: 5, borderRadius: "var(--ui-radius-pill)", background: "currentColor", opacity: 0.45 }} />
                 )}
               </span>
               <span className="ui-rpc-lbl">{step.label}</span>

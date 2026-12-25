@@ -97,7 +97,7 @@ export function UiChangelogList({
       {entries.map((entry) => (
         <article
           key={entry.version}
-          style={{ paddingLeft: 12, borderLeft: "2px solid var(--ui-border)" }}
+          style={{ paddingLeft: "var(--ui-space-3)", borderLeft: "2px solid var(--ui-border)" }}
         >
           <div className="ui-actions">
             <strong>{entry.version}</strong>
@@ -212,7 +212,7 @@ export function UiShortcutHelpDialog({
           style={{ fontSize: "var(--ui-font-caption)" }}
         >
           <span>{item.action}</span>
-          <span className="ui-actions" style={{ gap: 4 }}>
+          <span className="ui-actions" style={{ gap: "var(--ui-space-1)" }}>
             {item.keys.map((k, idx) => (
               <kbd key={k + idx} className="ui-kbd">
                 {k}

@@ -32,7 +32,7 @@ export function UiPaymentMethodTile({
       <div className="ui-actions">
         <strong>{brand}</strong>
         {last4 ? (
-          <code style={{ fontSize: 12, color: "var(--ui-muted)" }}>•••• {last4}</code>
+          <code style={{ fontSize: "var(--ui-font-caption)", color: "var(--ui-muted)" }}>•••• {last4}</code>
         ) : null}
         {isDefault ? (
           <span className="ui-badge" data-tone="info">
@@ -164,9 +164,9 @@ export function UiOrderStatusTrack({
 }: UiOrderStatusTrackProps) {
   return (
     <section className={classes("ui-order-track", className)} aria-label={`订单 ${orderNo} 进度`}>
-      <strong style={{ marginRight: 6 }}>#{orderNo}</strong>
+      <strong style={{ marginRight: "var(--ui-space-15)" }}>#{orderNo}</strong>
       {stages.map((stage, idx) => (
-        <span key={stage.id} style={{ display: "inline-flex", alignItems: "center", gap: 8 }}>
+        <span key={stage.id} style={{ display: "inline-flex", alignItems: "center", gap: "var(--ui-space-2)" }}>
           <span
             className="ui-badge"
             data-tone={
@@ -225,7 +225,7 @@ export function UiReceiptCard({
       </div>
       <footer
         className="ui-endpoint-head"
-        style={{ borderTop: "1px dashed var(--ui-border)", paddingTop: 8 }}
+        style={{ borderTop: "1px dashed var(--ui-border)", paddingTop: "var(--ui-space-2)" }}
       >
         <strong style={{ fontFamily: "var(--ui-font-mono)" }}>实付 {amount}</strong>
         <UiButton size="sm" variant="ghost" onClick={onPrint}>

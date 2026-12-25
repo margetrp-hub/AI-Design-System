@@ -138,7 +138,7 @@ export interface UiShortcutKeyProps {
 
 export function UiShortcutKey({ keys, label, className }: UiShortcutKeyProps) {
   return (
-    <span className={classes("ui-actions", className)} style={{ gap: 3 }} aria-label={label}>
+    <span className={classes("ui-actions", className)} style={{ gap: "var(--ui-space-1)" }} aria-label={label}>
       {keys.map((k, idx) => (
         <kbd key={k + idx} className="ui-kbd">
           {k}
@@ -239,11 +239,11 @@ export function UiHoverDetailCard({
           onPointerLeave={() => controllerRef.current?.onLeaveContent()}
         >
           <strong style={{ fontSize: "var(--ui-font-caption)" }}>{title}</strong>
-          <p style={{ margin: "var(--ui-space-1) 0 0", fontSize: 12, color: "var(--ui-muted)" }}>
+          <p style={{ margin: "var(--ui-space-1) 0 0", fontSize: "var(--ui-font-caption)", color: "var(--ui-muted)" }}>
             {description}
           </p>
           {meta ? (
-            <small style={{ display: "block", marginTop: 6, color: "var(--ui-muted)" }}>
+            <small style={{ display: "block", marginTop: "var(--ui-space-15)", color: "var(--ui-muted)" }}>
               {meta}
             </small>
           ) : null}

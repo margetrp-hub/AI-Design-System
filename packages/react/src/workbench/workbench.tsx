@@ -513,7 +513,7 @@ export function UiStepper({
             <span className="ui-stepper-marker" aria-hidden="true">
               {st === "done" ? "✓" : st === "error" ? "!" : idx + 1}
             </span>
-            <div style={{ display: "grid", gap: 2 }}>
+            <div style={{ display: "grid", gap: "var(--ui-space-05)" }}>
               {clickable ? (
                 <button
                   type="button"

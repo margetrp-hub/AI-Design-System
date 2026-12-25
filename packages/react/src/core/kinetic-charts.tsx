@@ -190,7 +190,7 @@ export function UiLiveSpreadChart({
                   value={`${activeReadout.diff >= 0 ? "+" : ""}${formatValue(activeReadout.diff)}`}
                 />
                 {activeReadout.rate != null ? (
-                  <span style={{ fontSize: "12px", marginLeft: "6px", opacity: 0.85 }}>
+                  <span style={{ fontSize: "var(--ui-font-caption)", marginLeft: "var(--ui-space-15)", opacity: 0.85 }}>
                     {activeReadout.rate.toFixed(1)}%
                   </span>
                 ) : null}
@@ -198,7 +198,7 @@ export function UiLiveSpreadChart({
             </div>
           </div>
 
-          <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "6px" }}>
+          <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "var(--ui-space-15)" }}>
             <span className="ui-stacked-deck-badge">{activeReadout.tag}</span>
             <button
               type="button"
@@ -406,7 +406,7 @@ export function UiTactileDumbbell({
   if (layout.rows.length === 0) {
     return (
       <div className={classes("ui-dumbbell", className)} data-feel={feel}>
-        <div style={{ padding: "28px 0", textAlign: "center", fontSize: "var(--ui-space-3)", color: "var(--ui-muted)" }}>
+        <div style={{ padding: "var(--ui-space-7) 0", textAlign: "center", fontSize: "var(--ui-font-caption)", color: "var(--ui-muted)" }}>
           {emptyText}
         </div>
       </div>
@@ -420,42 +420,42 @@ export function UiTactileDumbbell({
       onPointerLeave={() => setHoveredId(null)}
     >
       <div className="ui-dumbbell-legend">
-        <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "14px" }}>
-          <span style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}>
+        <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "var(--ui-space-35)" }}>
+          <span style={{ display: "inline-flex", alignItems: "center", gap: "var(--ui-space-15)" }}>
             <span
               style={{
                 width: "9px",
                 height: "9px",
-                borderRadius: "999px",
+                borderRadius: "var(--ui-radius-pill)",
                 border: "2px solid var(--ui-muted)",
               }}
             />
             {baselineLabel}
           </span>
-          <span style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}>
+          <span style={{ display: "inline-flex", alignItems: "center", gap: "var(--ui-space-15)" }}>
             <span
               style={{
                 width: "9px",
                 height: "9px",
-                borderRadius: "999px",
+                borderRadius: "var(--ui-radius-pill)",
                 background: "var(--ui-accent)",
               }}
             />
             {actualLabel}
           </span>
-          <span style={{ display: "inline-flex", alignItems: "center", gap: "6px", color: "var(--ui-danger)" }}>
+          <span style={{ display: "inline-flex", alignItems: "center", gap: "var(--ui-space-15)", color: "var(--ui-danger)" }}>
             <span
               style={{
                 width: "12px",
                 height: "3px",
-                borderRadius: "999px",
+                borderRadius: "var(--ui-radius-pill)",
                 background: "var(--ui-danger)",
               }}
             />
             {inversionLabel}
           </span>
         </div>
-        <span style={{ fontFamily: "var(--ui-font-mono, ui-monospace, monospace)", fontSize: "11px" }}>
+        <span style={{ fontFamily: "var(--ui-font-mono, ui-monospace, monospace)", fontSize: "var(--ui-font-micro)" }}>
           上限 {formatAxis(layout.max)}
         </span>
       </div>
@@ -502,7 +502,7 @@ export function UiTactileDumbbell({
               <div style={{ minWidth: 0 }}>
                 <div
                   style={{
-                    fontSize: "12.5px",
+                    fontSize: "var(--ui-font-small)",
                     fontWeight: 500,
                     color: "var(--ui-text)",
                     overflow: "hidden",
@@ -515,8 +515,8 @@ export function UiTactileDumbbell({
                 </div>
                 <div
                   style={{
-                    marginTop: "2px",
-                    fontSize: "11px",
+                    marginTop: "var(--ui-space-05)",
+                    fontSize: "var(--ui-font-micro)",
                     fontFamily: "var(--ui-font-mono, ui-monospace, monospace)",
                     color: row.inverted ? "var(--ui-danger)" : "var(--ui-muted)",
                   }}
@@ -569,15 +569,15 @@ export function UiTactileDumbbell({
                   fontVariantNumeric: "tabular-nums",
                 }}
               >
-                <div style={{ fontSize: "12px", fontWeight: 500, color: "var(--ui-text)" }}>
+                <div style={{ fontSize: "var(--ui-font-caption)", fontWeight: 500, color: "var(--ui-text)" }}>
                   {formatValue(row.actual)}
-                  <span style={{ margin: "0 3px", opacity: 0.45 }}>/</span>
+                  <span style={{ margin: "0 var(--ui-space-05)", opacity: 0.45 }}>/</span>
                   <span style={{ color: "var(--ui-muted)", fontWeight: 400 }}>{formatValue(row.baseline)}</span>
                 </div>
                 <div
                   style={{
-                    marginTop: "2px",
-                    fontSize: "11px",
+                    marginTop: "var(--ui-space-05)",
+                    fontSize: "var(--ui-font-micro)",
                     fontWeight: 500,
                     color: row.delta < 0 ? "var(--ui-danger)" : "var(--ui-success)",
                   }}
@@ -648,7 +648,7 @@ export function UiKineticRing({
   if (layout.total <= 0) {
     return (
       <div className={classes("ui-kring", className)} data-feel={feel}>
-        <div style={{ width: "100%", padding: "24px 0", textAlign: "center", fontSize: "12px", color: "var(--ui-muted)" }}>
+        <div style={{ width: "100%", padding: "var(--ui-space-6) 0", textAlign: "center", fontSize: "var(--ui-font-caption)", color: "var(--ui-muted)" }}>
           {emptyText}
         </div>
       </div>
@@ -697,7 +697,7 @@ export function UiKineticRing({
           })}
         </svg>
         <div className="ui-kring-center">
-          <span style={{ fontSize: "11px", color: "var(--ui-muted)" }}>{shownLabel}</span>
+          <span style={{ fontSize: "var(--ui-font-micro)", color: "var(--ui-muted)" }}>{shownLabel}</span>
           <div
             className="ui-kring-center-val"
             style={{ color: activeArc ? activeArc.color : "var(--ui-text)" }}
@@ -707,10 +707,10 @@ export function UiKineticRing({
           {shownSub ? (
             <span
               style={{
-                fontSize: "11px",
+                fontSize: "var(--ui-font-micro)",
                 fontFamily: "var(--ui-font-mono, ui-monospace, monospace)",
                 color: "var(--ui-muted)",
-                marginTop: "2px",
+                marginTop: "var(--ui-space-05)",
               }}
             >
               {shownSub}
@@ -731,15 +731,15 @@ export function UiKineticRing({
               data-dim={dim ? "true" : undefined}
               onPointerEnter={() => setActiveId(arc.id)}
             >
-              <span style={{ display: "inline-flex", alignItems: "center", gap: "8px", minWidth: 0 }}>
-                <span style={{ width: "8px", height: "8px", borderRadius: "999px", background: arc.color, flexShrink: 0 }} />
+              <span style={{ display: "inline-flex", alignItems: "center", gap: "var(--ui-space-2)", minWidth: 0 }}>
+                <span style={{ width: "8px", height: "8px", borderRadius: "var(--ui-radius-pill)", background: arc.color, flexShrink: 0 }} />
                 <span style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", color: "var(--ui-text)" }}>
                   {arc.label}
                 </span>
               </span>
               <span style={{ fontFamily: "var(--ui-font-mono, ui-monospace, monospace)", fontVariantNumeric: "tabular-nums", flexShrink: 0 }}>
                 <span style={{ color: "var(--ui-text)" }}>{formatValue(arc.value)}</span>
-                <span style={{ color: "var(--ui-muted)", marginLeft: "6px" }}>{arc.pct.toFixed(1)}%</span>
+                <span style={{ color: "var(--ui-muted)", marginLeft: "var(--ui-space-15)" }}>{arc.pct.toFixed(1)}%</span>
               </span>
             </li>
           );
@@ -844,7 +844,7 @@ export function UiMagneticWaffle({
   if (layout.total <= 0) {
     return (
       <div className={classes("ui-waffle", className)} data-feel={feel}>
-        <div style={{ width: "100%", padding: "24px 0", textAlign: "center", fontSize: "12px", color: "var(--ui-muted)" }}>
+        <div style={{ width: "100%", padding: "var(--ui-space-6) 0", textAlign: "center", fontSize: "var(--ui-font-caption)", color: "var(--ui-muted)" }}>
           {emptyText}
         </div>
       </div>
@@ -886,14 +886,14 @@ export function UiMagneticWaffle({
       <div className="ui-waffle-side">
         <div className="ui-waffle-hero">
           <div>
-            <div style={{ fontSize: "11.5px", color: "var(--ui-muted)" }}>{displayLabel}</div>
+            <div style={{ fontSize: "var(--ui-font-micro)", color: "var(--ui-muted)" }}>{displayLabel}</div>
             <div className="ui-waffle-hero-val">
               <UiRollingNumber value={displayVal} />
             </div>
           </div>
           <div style={{ textAlign: "right" }}>
-            <div style={{ fontSize: "11px", color: "var(--ui-muted)" }}>{totalLabel}</div>
-            <div style={{ fontSize: "12.5px", fontFamily: "var(--ui-font-mono, ui-monospace, monospace)", fontWeight: 500 }}>
+            <div style={{ fontSize: "var(--ui-font-micro)", color: "var(--ui-muted)" }}>{totalLabel}</div>
+            <div style={{ fontSize: "var(--ui-font-small)", fontFamily: "var(--ui-font-mono, ui-monospace, monospace)", fontWeight: 500 }}>
               {formatValue(layout.total)}
             </div>
           </div>
@@ -912,13 +912,13 @@ export function UiMagneticWaffle({
                 onPointerLeave={() => setHoveredCat(null)}
                 onClick={() => setLockedCat((cur) => (cur === idx ? null : idx))}
               >
-                <span style={{ display: "inline-flex", alignItems: "center", gap: "8px", minWidth: 0 }}>
-                  <span style={{ width: "8px", height: "8px", borderRadius: "2px", background: cat.color, flexShrink: 0 }} />
+                <span style={{ display: "inline-flex", alignItems: "center", gap: "var(--ui-space-2)", minWidth: 0 }}>
+                  <span style={{ width: "8px", height: "8px", borderRadius: "var(--ui-radius-bar)", background: cat.color, flexShrink: 0 }} />
                   <span style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{cat.label}</span>
                 </span>
                 <span style={{ fontFamily: "var(--ui-font-mono, ui-monospace, monospace)", fontVariantNumeric: "tabular-nums", flexShrink: 0 }}>
                   {formatValue(cat.value)}
-                  <span style={{ color: "var(--ui-muted)", marginLeft: "6px" }}>{cat.pct.toFixed(1)}%</span>
+                  <span style={{ color: "var(--ui-muted)", marginLeft: "var(--ui-space-15)" }}>{cat.pct.toFixed(1)}%</span>
                 </span>
               </button>
             );

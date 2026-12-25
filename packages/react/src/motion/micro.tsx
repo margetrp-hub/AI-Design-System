@@ -561,7 +561,6 @@ export function UiContextMenu({
             position: "fixed",
             left: position.x,
             top: position.y,
-            zIndex: 1000,
           }}
           onKeyDown={onMenuKeyDown}
           onContextMenu={(event) => event.preventDefault()}

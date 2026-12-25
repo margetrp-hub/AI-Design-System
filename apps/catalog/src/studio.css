@@ -18,7 +18,7 @@ button { -webkit-tap-highlight-color:transparent; }
 .sidebar-bottom small { display:block; font-size:10px; color:var(--ui-muted); font-variant-numeric:tabular-nums; }
 .sidebar-bottom svg { margin-left:auto; color:var(--ui-muted); opacity:.7; }
 .studio-body { min-width:0; }
-.studio-topbar { position:sticky; top:0; z-index:25; min-height:46px; padding:4px 22px; display:flex; gap:12px; align-items:center; justify-content:space-between; border-bottom:1px solid color-mix(in srgb, var(--ui-border) 72%, transparent); background:color-mix(in srgb, var(--ui-surface) 84%, transparent); -webkit-backdrop-filter:blur(14px) saturate(160%); backdrop-filter:blur(14px) saturate(160%); transition:background-color 160ms var(--ui-ease-out, ease), border-color 160ms var(--ui-ease-out, ease); }
+.studio-topbar { position:sticky; top:0; z-index:var(--ui-z-header); min-height:46px; padding:4px 22px; display:flex; gap:12px; align-items:center; justify-content:space-between; border-bottom:1px solid color-mix(in srgb, var(--ui-border) 72%, transparent); background:color-mix(in srgb, var(--ui-surface) 84%, transparent); -webkit-backdrop-filter:blur(var(--ui-blur-md)) saturate(160%); backdrop-filter:blur(var(--ui-blur-md)) saturate(160%); transition:background-color 160ms var(--ui-ease-out, ease), border-color 160ms var(--ui-ease-out, ease); }
 .studio-topbar[data-scrolled="true"] { background:color-mix(in srgb, var(--ui-surface) 94%, transparent); border-bottom-color:var(--ui-border); }
 .topbar-left { display:flex; align-items:center; gap:8px; min-width:0; overflow:hidden; }
 .studio-topbar .ui-breadcrumbs { min-width:0; overflow:hidden; }
@@ -65,21 +65,27 @@ details p { overflow-wrap:anywhere; }
 
 /* 1. Independent Apple iOS 26 / Glisse Liquid Glass Shell */
 .studio-shell[data-ui-design="ios"] {
+  --studio-shell-glass-border: color-mix(in srgb, var(--ui-surface) 74%, var(--ui-border));
+  --studio-shell-glass-bg: color-mix(in srgb, var(--ui-surface) 58%, transparent);
+  --studio-shell-glass-shadow: inset 0 1px 0 color-mix(in srgb, var(--ui-surface) 92%, transparent), var(--ui-shadow-lg);
   padding: 14px 16px 20px;
   gap: 16px;
-  background-color: #edf2f9;
+  background-color: var(--ui-canvas);
   background-image:
-    radial-gradient(64rem 38rem at 10% 4%, rgba(56, 189, 248, 0.22), transparent 60%),
-    radial-gradient(56rem 36rem at 92% 8%, rgba(148, 163, 184, 0.20), transparent 58%),
-    radial-gradient(52rem 34rem at 74% 84%, rgba(96, 165, 250, 0.16), transparent 62%);
+    radial-gradient(64rem 38rem at 10% 4%, color-mix(in srgb, var(--ui-info) 20%, transparent), transparent 60%),
+    radial-gradient(56rem 36rem at 92% 8%, color-mix(in srgb, var(--ui-muted) 18%, transparent), transparent 58%),
+    radial-gradient(52rem 34rem at 74% 84%, color-mix(in srgb, var(--ui-accent) 16%, transparent), transparent 62%);
   background-attachment: fixed;
 }
 .studio-shell[data-ui-design="ios"][data-ui-mode="dark"] {
-  background-color: #0b0e14;
+  --studio-shell-glass-border: color-mix(in srgb, var(--ui-text) 16%, transparent);
+  --studio-shell-glass-bg: color-mix(in srgb, var(--ui-raised) 64%, transparent);
+  --studio-shell-glass-shadow: inset 0 1px 0 color-mix(in srgb, var(--ui-text) 14%, transparent), var(--ui-overlay-shadow);
+  background-color: var(--ui-canvas);
   background-image:
-    radial-gradient(66rem 38rem at 10% 4%, rgba(14, 165, 233, 0.20), transparent 60%),
-    radial-gradient(54rem 34rem at 90% 8%, rgba(30, 58, 95, 0.34), transparent 58%),
-    radial-gradient(50rem 30rem at 52% 94%, rgba(15, 118, 110, 0.16), transparent 64%);
+    radial-gradient(66rem 38rem at 10% 4%, color-mix(in srgb, var(--ui-info) 22%, transparent), transparent 60%),
+    radial-gradient(54rem 34rem at 90% 8%, color-mix(in srgb, var(--ui-accent) 20%, transparent), transparent 58%),
+    radial-gradient(50rem 30rem at 52% 94%, color-mix(in srgb, var(--ui-success) 14%, transparent), transparent 64%);
 }
 .studio-shell[data-ui-design="ios"] .studio-sidebar {
   position: sticky;
@@ -88,24 +94,24 @@ details p { overflow-wrap:anywhere; }
   overflow-y: auto;
   padding-top: 16px;
   border-radius: 24px;
-  border: 1px solid rgba(255, 255, 255, 0.72);
-  background: rgba(246, 247, 251, 0.56);
-  -webkit-backdrop-filter: blur(22px) saturate(180%);
-  backdrop-filter: blur(22px) saturate(180%);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.94), 0 14px 36px -8px rgba(15, 23, 42, 0.14);
+  border: 1px solid var(--studio-shell-glass-border);
+  background: var(--studio-shell-glass-bg);
+  -webkit-backdrop-filter: blur(var(--ui-blur-xl)) saturate(180%);
+  backdrop-filter: blur(var(--ui-blur-xl)) saturate(180%);
+  box-shadow: var(--studio-shell-glass-shadow);
   contain: layout style;
 }
 .studio-shell[data-ui-design="ios"] .studio-sidebar nav :is(button, a) { border-radius: 12px; }
 .studio-shell[data-ui-design="ios"] .studio-sidebar nav :is(button, a) svg { color: var(--ui-accent); }
 .studio-shell[data-ui-design="ios"] .studio-sidebar nav :is(button, a)[aria-current] {
-  background: rgba(0, 0, 0, 0.08);
+  background: color-mix(in srgb, var(--ui-text) 8%, transparent);
   color: var(--ui-accent);
-  box-shadow: inset 0 0.5px 0 rgba(255, 255, 255, 0.65);
+  box-shadow: var(--ui-shadow-inset-sm);
 }
 .studio-shell[data-ui-design="ios"] .studio-topbar {
   position: sticky;
   top: 8px;
-  z-index: 25;
+  z-index: var(--ui-z-header);
   height: auto;
   min-height: 46px;
   padding: 2px 0;
@@ -121,35 +127,26 @@ details p { overflow-wrap:anywhere; }
   align-items: center;
   min-height: 42px;
   padding: 4px 16px;
-  border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.76);
-  background: rgba(255, 255, 255, 0.54);
-  -webkit-backdrop-filter: blur(24px) saturate(180%);
-  backdrop-filter: blur(24px) saturate(180%);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92), 0 8px 24px -6px rgba(15, 23, 42, 0.12);
+  border-radius: var(--ui-radius-pill);
+  border: 1px solid var(--studio-shell-glass-border);
+  background: var(--studio-shell-glass-bg);
+  -webkit-backdrop-filter: blur(var(--ui-blur-xl)) saturate(180%);
+  backdrop-filter: blur(var(--ui-blur-xl)) saturate(180%);
+  box-shadow: var(--studio-shell-glass-shadow);
 }
 .studio-shell[data-ui-design="ios"] .studio-topbar > .ui-actions { padding: 4px 8px 4px 14px; }
 .studio-shell[data-ui-design="ios"] .theme-toolbar {
   border-radius: 24px;
   padding: 10px 14px;
-  border-color: rgba(255, 255, 255, 0.72);
-  background: rgba(255, 255, 255, 0.48);
-  -webkit-backdrop-filter: blur(24px) saturate(185%);
-  backdrop-filter: blur(24px) saturate(185%);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92), 0 10px 28px -8px rgba(15, 23, 42, 0.12);
-}
-.studio-shell[data-ui-design="ios"][data-ui-mode="dark"] .studio-sidebar,
-.studio-shell[data-ui-design="ios"][data-ui-mode="dark"] .studio-topbar > .topbar-left,
-.studio-shell[data-ui-design="ios"][data-ui-mode="dark"] .studio-topbar > .breadcrumb,
-.studio-shell[data-ui-design="ios"][data-ui-mode="dark"] .studio-topbar > .ui-actions,
-.studio-shell[data-ui-design="ios"][data-ui-mode="dark"] .theme-toolbar {
-  background: rgba(30, 31, 36, 0.62);
-  border-color: rgba(255, 255, 255, 0.16);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 16px 36px -8px rgba(0, 0, 0, 0.52);
+  border-color: var(--studio-shell-glass-border);
+  background: var(--studio-shell-glass-bg);
+  -webkit-backdrop-filter: blur(var(--ui-blur-xl)) saturate(185%);
+  backdrop-filter: blur(var(--ui-blur-xl)) saturate(185%);
+  box-shadow: var(--studio-shell-glass-shadow);
 }
 .studio-shell[data-ui-design="ios"][data-ui-mode="dark"] .studio-sidebar nav :is(button, a)[aria-current] {
-  background: rgba(255, 255, 255, 0.12);
-  color: #40a9ff;
+  background: color-mix(in srgb, var(--ui-text) 12%, transparent);
+  color: var(--ui-accent);
 }
 .studio-shell[data-ui-design="ios"] .studio-brand { margin-bottom: 18px; }
 .studio-shell[data-ui-design="ios"] main { padding: 10px 4px 84px; }
@@ -165,10 +162,10 @@ details p { overflow-wrap:anywhere; }
   padding: 16px 12px 0;
 }
 .studio-shell[data-ui-design="material"][data-ui-mode="dark"] .studio-sidebar {
-  background: #1e1f20;
+  background: var(--ui-surface);
 }
 .studio-shell[data-ui-design="material"] .studio-sidebar nav :is(button, a) {
-  border-radius: 999px;
+  border-radius: var(--ui-radius-pill);
   padding: 10px 14px;
 }
 .studio-shell[data-ui-design="material"] .studio-sidebar nav :is(button, a)[aria-current] {
@@ -179,8 +176,8 @@ details p { overflow-wrap:anywhere; }
 .studio-shell[data-ui-design="material"] .studio-topbar {
   border-bottom: 1px solid color-mix(in srgb, var(--ui-border) 45%, transparent);
   background: color-mix(in srgb, var(--ui-canvas) 86%, transparent);
-  -webkit-backdrop-filter: blur(12px);
-  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(var(--ui-blur-md));
+  backdrop-filter: blur(var(--ui-blur-md));
 }
 .studio-shell[data-ui-design="material"] .theme-toolbar {
   border: 0;
@@ -207,23 +204,23 @@ details p { overflow-wrap:anywhere; }
 }
 .studio-shell[data-ui-design="geist"] .studio-sidebar nav :is(button, a) { border-radius: 4px; }
 .studio-shell[data-ui-design="carbon"] .studio-topbar {
-  background: #161616;
-  color: #f4f4f4;
+  background: var(--ui-surface-inverse);
+  color: var(--ui-text-on-inverse);
   border-bottom: 0;
 }
 .studio-shell[data-ui-design="carbon"] .studio-topbar :is(.breadcrumb, .breadcrumb strong, .topbar-version) {
-  color: #f4f4f4;
+  color: var(--ui-text-on-inverse);
 }
 .studio-shell[data-ui-design="carbon"] .studio-topbar .ui-button:not([data-variant="primary"]),
 .studio-shell[data-ui-design="carbon"] .studio-topbar .topbar-cmd-trigger {
-  color: #f4f4f4;
-  background: #262626;
-  border-color: #525252;
+  color: var(--ui-text-on-inverse);
+  background: var(--ui-surface-inverse-raised);
+  border-color: var(--ui-border-inverse);
 }
 .studio-shell[data-ui-design="carbon"] .studio-topbar .topbar-kbd {
-  color: #d4d4d8;
-  background: #161616;
-  border-color: #3f3f46;
+  color: var(--ui-text-on-inverse-muted);
+  background: var(--ui-surface-inverse);
+  border-color: var(--ui-border-inverse);
 }
 .studio-shell[data-ui-design="carbon"] .studio-topbar .ui-button[data-variant="ghost"] {
   background: transparent;
@@ -247,8 +244,8 @@ details p { overflow-wrap:anywhere; }
 .studio-shell[data-ui-design="atelier"] .studio-topbar {
   border-bottom: 1px solid color-mix(in srgb, var(--ui-border) 50%, transparent);
   background: color-mix(in srgb, var(--ui-canvas) 86%, transparent);
-  -webkit-backdrop-filter: blur(12px);
-  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(var(--ui-blur-md));
+  backdrop-filter: blur(var(--ui-blur-md));
 }
 .studio-shell[data-ui-design="atelier"] .theme-toolbar { border-radius: 18px; box-shadow: var(--ui-shadow); }
 .studio-shell[data-ui-design="astryx"] {
@@ -271,8 +268,8 @@ details p { overflow-wrap:anywhere; }
 }
 .studio-shell[data-ui-design="base"] .studio-topbar {
   background: color-mix(in srgb, var(--ui-surface) 88%, transparent);
-  -webkit-backdrop-filter: blur(12px);
-  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(var(--ui-blur-md));
+  backdrop-filter: blur(var(--ui-blur-md));
   box-shadow: none;
   border-color: color-mix(in srgb, var(--ui-border) 75%, transparent);
 }
@@ -312,7 +309,7 @@ details p { overflow-wrap:anywhere; }
   box-shadow: 4px 4px 0 var(--ui-border);
 }
 .studio-shell[data-ui-design="brutal"][data-ui-mode="dark"] .theme-toolbar {
-  box-shadow: 4px 4px 0 #ffd400;
+  box-shadow: 4px 4px 0 var(--ui-accent);
 }
 .studio-shell[data-ui-design="brutal"] .theme-toolbar-mode {
   border: 2px solid var(--ui-border);
@@ -324,10 +321,10 @@ details p { overflow-wrap:anywhere; }
   font-weight: 600;
 }
 .studio-shell[data-ui-design="brutal"] .studio-sidebar nav :is(button, a)[aria-current] {
-  background: #ffd400;
-  color: #111111;
-  border: 2px solid #111111;
-  box-shadow: 2px 2px 0 #111111;
+  background: var(--ui-accent);
+  color: var(--ui-on-accent);
+  border: 2px solid var(--ui-border);
+  box-shadow: 2px 2px 0 var(--ui-border);
   font-weight: 700;
 }
 
@@ -346,7 +343,7 @@ details p { overflow-wrap:anywhere; }
   border-radius: 12px;
   background: var(--ui-surface);
   border: 1px solid var(--ui-border);
-  box-shadow: 0 1px 2px rgba(32, 35, 44, 0.04), 0 4px 16px rgba(32, 35, 44, 0.03);
+  box-shadow: var(--ui-shadow-sm);
 }
 .studio-shell[data-ui-design="nexus"] .studio-sidebar nav :is(button, a) {
   border-radius: 8px;
@@ -357,31 +354,39 @@ details p { overflow-wrap:anywhere; }
   color: var(--ui-text);
   font-weight: 600;
   border: 1px solid color-mix(in srgb, var(--ui-border) 75%, transparent);
-  box-shadow: 0 1px 3px rgba(32, 35, 44, 0.07);
+  box-shadow: var(--ui-shadow-sm);
 }
 
 /* 4. Legacy Glass Shell (kept compatible) */
 .studio-shell[data-ui-design="glass"] {
+  --studio-glass-border: color-mix(in srgb, var(--ui-surface) 72%, var(--ui-border));
+  --studio-glass-bg: color-mix(in srgb, var(--ui-surface) 66%, transparent);
+  --studio-glass-shadow: inset 0 1px 0 color-mix(in srgb, var(--ui-surface) 90%, transparent), var(--ui-shadow-md);
   padding: 12px 14px 18px;
   gap: 14px;
   background-color: var(--ui-canvas);
   background-image:
-    radial-gradient(62rem 36rem at 8% -6%, color-mix(in srgb, #38bdf8 20%, transparent), transparent 60%),
-    radial-gradient(54rem 34rem at 92% 6%, color-mix(in srgb, #94a3b8 18%, transparent), transparent 58%),
-    radial-gradient(56rem 32rem at 64% 96%, color-mix(in srgb, #60a5fa 16%, transparent), transparent 62%);
+    radial-gradient(62rem 36rem at 8% -6%, color-mix(in srgb, var(--ui-info) 20%, transparent), transparent 60%),
+    radial-gradient(54rem 34rem at 92% 6%, color-mix(in srgb, var(--ui-muted) 18%, transparent), transparent 58%),
+    radial-gradient(56rem 32rem at 64% 96%, color-mix(in srgb, var(--ui-accent) 16%, transparent), transparent 62%);
   background-attachment: fixed;
 }
 .studio-shell[data-ui-design="glass"][data-ui-mode="dark"] {
+  --studio-glass-border: color-mix(in srgb, var(--ui-text) 14%, transparent);
+  --studio-glass-bg: color-mix(in srgb, var(--ui-raised) 66%, transparent);
+  --studio-glass-shadow: inset 0 1px 0 color-mix(in srgb, var(--ui-text) 14%, transparent), var(--ui-overlay-shadow);
   background-image:
-    radial-gradient(66rem 34rem at 8% -6%, color-mix(in srgb, #0ea5e9 26%, transparent), transparent 60%),
+    radial-gradient(66rem 34rem at 8% -6%, color-mix(in srgb, var(--ui-info) 24%, transparent), transparent 60%),
     radial-gradient(54rem 32rem at 92% 6%, color-mix(in srgb, var(--ui-accent) 22%, transparent), transparent 58%),
-    radial-gradient(48rem 26rem at 52% 102%, color-mix(in srgb, #14b8a6 16%, transparent), transparent 64%);
+    radial-gradient(48rem 26rem at 52% 102%, color-mix(in srgb, var(--ui-success) 14%, transparent), transparent 64%);
 }
 .studio-shell[data-ui-design="glass"][data-ui-palette="black-gold"][data-ui-mode="dark"] {
+  --studio-glass-border: color-mix(in srgb, var(--ui-accent) 26%, transparent);
+  --studio-glass-shadow: inset 0 1px 0 color-mix(in srgb, var(--ui-accent) 18%, transparent), var(--ui-overlay-shadow);
   background-image:
-    radial-gradient(68rem 32rem at 10% -6%, rgba(226, 190, 104, 0.18), transparent 60%),
-    radial-gradient(54rem 28rem at 92% 6%, rgba(197, 145, 42, 0.13), transparent 58%),
-    radial-gradient(46rem 24rem at 50% 102%, rgba(226, 190, 104, 0.08), transparent 66%);
+    radial-gradient(68rem 32rem at 10% -6%, color-mix(in srgb, var(--ui-accent) 18%, transparent), transparent 60%),
+    radial-gradient(54rem 28rem at 92% 6%, color-mix(in srgb, var(--ui-accent) 13%, transparent), transparent 58%),
+    radial-gradient(46rem 24rem at 50% 102%, color-mix(in srgb, var(--ui-accent) 8%, transparent), transparent 66%);
 }
 .studio-shell[data-ui-design="glass"] .studio-sidebar {
   position: sticky;
@@ -390,57 +395,44 @@ details p { overflow-wrap:anywhere; }
   overflow-y: auto;
   padding-top: 16px;
   border-radius: 22px;
-  border: 1px solid rgba(255, 255, 255, 0.72);
-  background: color-mix(in srgb, #f6f7fb 70%, transparent);
-  -webkit-backdrop-filter: blur(22px) saturate(180%);
-  backdrop-filter: blur(22px) saturate(180%);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92), 0 10px 30px -8px rgba(15, 23, 42, 0.1);
+  border: 1px solid var(--studio-glass-border);
+  background: var(--studio-glass-bg);
+  -webkit-backdrop-filter: blur(var(--ui-blur-xl)) saturate(180%);
+  backdrop-filter: blur(var(--ui-blur-xl)) saturate(180%);
+  box-shadow: var(--studio-glass-shadow);
   contain: layout style;
 }
 .studio-shell[data-ui-design="glass"] .studio-sidebar nav :is(button, a) { border-radius: 10px; }
 .studio-shell[data-ui-design="glass"] .studio-sidebar nav :is(button, a) svg { color: var(--ui-accent); }
 .studio-shell[data-ui-design="glass"] .studio-sidebar nav :is(button, a)[aria-current] {
-  background: rgba(15, 23, 42, 0.075);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6);
+  background: color-mix(in srgb, var(--ui-text) 8%, transparent);
+  box-shadow: var(--ui-shadow-inset-sm);
 }
 .studio-shell[data-ui-design="glass"] .studio-topbar {
   position: sticky;
   top: 8px;
-  z-index: 25;
+  z-index: var(--ui-z-header);
   height: 52px;
   padding: 0 18px;
   border-radius: 20px;
-  border: 1px solid rgba(255, 255, 255, 0.72);
-  background: color-mix(in srgb, #ffffff 66%, transparent);
-  -webkit-backdrop-filter: blur(20px) saturate(180%);
-  backdrop-filter: blur(20px) saturate(180%);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 6px 22px -6px rgba(15, 23, 42, 0.08);
+  border: 1px solid var(--studio-glass-border);
+  background: var(--studio-glass-bg);
+  -webkit-backdrop-filter: blur(var(--ui-blur-lg)) saturate(180%);
+  backdrop-filter: blur(var(--ui-blur-lg)) saturate(180%);
+  box-shadow: var(--studio-glass-shadow);
 }
 .studio-shell[data-ui-design="glass"] .theme-toolbar {
   border-radius: 20px;
   padding: 8px 12px;
-  border-color: rgba(255, 255, 255, 0.68);
-  background: color-mix(in srgb, #ffffff 62%, transparent);
-  -webkit-backdrop-filter: blur(18px) saturate(175%);
-  backdrop-filter: blur(18px) saturate(175%);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.88), 0 6px 22px -6px rgba(15, 23, 42, 0.07);
-}
-.studio-shell[data-ui-design="glass"][data-ui-mode="dark"] .studio-sidebar,
-.studio-shell[data-ui-design="glass"][data-ui-mode="dark"] .studio-topbar,
-.studio-shell[data-ui-design="glass"][data-ui-mode="dark"] .theme-toolbar {
-  background: rgba(34, 35, 42, 0.66);
-  border-color: rgba(255, 255, 255, 0.14);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15), 0 12px 32px -6px rgba(0, 0, 0, 0.42);
+  border-color: var(--studio-glass-border);
+  background: var(--studio-glass-bg);
+  -webkit-backdrop-filter: blur(var(--ui-blur-lg)) saturate(175%);
+  backdrop-filter: blur(var(--ui-blur-lg)) saturate(175%);
+  box-shadow: var(--studio-glass-shadow);
 }
 .studio-shell[data-ui-design="glass"][data-ui-mode="dark"] .studio-sidebar nav :is(button, a)[aria-current] {
-  background: rgba(255, 255, 255, 0.12);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
-}
-.studio-shell[data-ui-design="glass"][data-ui-palette="black-gold"][data-ui-mode="dark"] .studio-sidebar,
-.studio-shell[data-ui-design="glass"][data-ui-palette="black-gold"][data-ui-mode="dark"] .studio-topbar,
-.studio-shell[data-ui-design="glass"][data-ui-palette="black-gold"][data-ui-mode="dark"] .theme-toolbar {
-  border-color: rgba(226, 190, 104, 0.24);
-  box-shadow: inset 0 1px 0 rgba(244, 217, 140, 0.16), 0 12px 32px -6px rgba(0, 0, 0, 0.5);
+  background: color-mix(in srgb, var(--ui-text) 12%, transparent);
+  box-shadow: var(--ui-shadow-inset-sm);
 }
 .studio-shell[data-ui-design="glass"] .studio-brand { margin-bottom: 18px; }
 .studio-shell[data-ui-design="glass"] main { padding: 12px 4px 84px; }

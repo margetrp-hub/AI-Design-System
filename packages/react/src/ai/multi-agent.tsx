@@ -114,7 +114,7 @@ export function UiAgentQueue({
             <div>
               <strong>{item.agent}</strong> · <span>{item.task}</span>
               {item.elapsed ? (
-                <small style={{ marginLeft: 8, color: "var(--ui-muted)" }}>{item.elapsed}</small>
+                <small style={{ marginLeft: "var(--ui-space-2)", color: "var(--ui-muted)" }}>{item.elapsed}</small>
               ) : null}
             </div>
             <div className="ui-actions">

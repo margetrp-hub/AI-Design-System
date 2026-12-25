@@ -442,14 +442,14 @@ export function UiChartCard({
           {legend.map((item) => (
             <span
               key={item.label}
-              style={{ display: "inline-flex", alignItems: "center", gap: 6 }}
+              style={{ display: "inline-flex", alignItems: "center", gap: "var(--ui-space-15)" }}
             >
               <i
                 aria-hidden="true"
                 style={{
                   width: 10,
                   height: 10,
-                  borderRadius: 999,
+                  borderRadius: "var(--ui-radius-pill)",
                   display: "inline-block",
                   background: item.color,
                 }}

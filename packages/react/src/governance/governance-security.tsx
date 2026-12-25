@@ -184,7 +184,7 @@ export function UiAccessPolicyRow({
           {effect === "allow" ? "允许" : "拒绝"}
         </span>
         <strong>{name}</strong>
-        <code style={{ fontSize: 12, color: "var(--ui-muted)" }}>{cidrOrScope}</code>
+        <code style={{ fontSize: "var(--ui-font-caption)", color: "var(--ui-muted)" }}>{cidrOrScope}</code>
       </div>
       <UiButton size="sm" variant="ghost" onClick={() => onToggle?.(id)}>
         {enabled ? "已启用" : "已停用"}
@@ -263,7 +263,7 @@ export function UiConsentBanner({
 }: UiConsentBannerProps) {
   return (
     <aside className={classes("ui-consent-banner", className)} aria-label={title}>
-      <div style={{ display: "grid", gap: 2, maxWidth: "60ch" }}>
+      <div style={{ display: "grid", gap: "var(--ui-space-05)", maxWidth: "60ch" }}>
         <strong>{title}</strong>
         <small style={{ color: "var(--ui-muted)" }}>{description}</small>
       </div>

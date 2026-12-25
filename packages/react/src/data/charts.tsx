@@ -1117,7 +1117,7 @@ export function UiBulletChart(props: UiBulletChartProps) {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-evenly",
-          gap: 12,
+          gap: "var(--ui-space-3)",
           overflowY: "auto",
         }}
       >
@@ -1163,7 +1163,7 @@ export function UiBulletChart(props: UiBulletChartProps) {
             >
               <div
                 className="ui-chart-bullet-head"
-                style={{ display: "flex", justifyContent: "space-between", gap: 12 }}
+                style={{ display: "flex", justifyContent: "space-between", gap: "var(--ui-space-3)" }}
               >
                 <span className="ui-chart-label">{item.label}</span>
                 <span>

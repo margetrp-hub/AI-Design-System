@@ -74,7 +74,7 @@ export function UiSplitInspector({
         <aside className="ui-split-aside" aria-label={inspectorTitle}>
           <header
             className="ui-actions"
-            style={{ justifyContent: "space-between", marginBottom: 10 }}
+            style={{ justifyContent: "space-between", marginBottom: "var(--ui-space-25)" }}
           >
             <strong style={{ fontSize: "var(--ui-font-caption)" }}>{inspectorTitle}</strong>
             {collapsible ? (
@@ -297,7 +297,7 @@ export function UiSectionNav({
         <strong
           style={{
             padding: "var(--ui-space-1) var(--ui-space-25)",
-            fontSize: 11,
+            fontSize: "var(--ui-font-micro)",
             color: "var(--ui-muted)",
             textTransform: "uppercase",
           }}
@@ -310,7 +310,7 @@ export function UiSectionNav({
           key={item.id}
           href={item.href || `#${item.id}`}
           aria-current={current === item.id ? "location" : undefined}
-          style={item.level === 2 ? { paddingLeft: 20 } : undefined}
+          style={item.level === 2 ? { paddingLeft: "var(--ui-space-5)" } : undefined}
           onClick={() => {
             if (activeId === undefined) setInternal(item.id);
             onActiveIdChange?.(item.id);
@@ -396,7 +396,7 @@ export function UiWorkspaceTabs({
               style={{
                 border: 0,
                 background: "transparent",
-                padding: "0 2px",
+                padding: "0 var(--ui-space-05)",
                 color: "var(--ui-muted)",
                 cursor: "pointer",
               }}

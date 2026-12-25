@@ -19,15 +19,17 @@ const DEFINITION_FILES = new Set([
 
 // Ratchet budgets for the usage layer. Lower these as cleanup lands; never raise.
 export const BUDGETS = {
-  color: 64,
-  spacing: 51,
+  color: 57,
+  spacing: 39,
   radius: 0,
-  shadow: 50,
+  shadow: 0,
   fontSize: 0,
-  duration: 5,
+  duration: 0,
   zIndex: 0,
   fontWeight800: 0,
   cubicBezier: 0,
+  blur: 0,
+  jsInlineStyle: 0,
 };
 
 const COLOR_RE = /(?<!&)#[0-9a-fA-F]{3,8}\b|\brgba?\([^()]*\)|\bhsla?\([^()]*\)/g;
@@ -40,7 +42,10 @@ const DECL_RES = {
   zIndex: /(?:^|[;{]\s*)z-index\s*:\s*([^;{}]+)/g,
   fontWeight800: /(?:^|[;{]\s*)font-weight\s*:\s*([^;{}]+)/g,
   cubicBezier: /(?:^|[;{]\s*)(?:transition|animation)(?:-[a-z]+)?\s*:\s*([^;{}]+)/g,
+  blur: /(?:^|[;{]\s*)(?:-webkit-)?(?:backdrop-filter|filter)\s*:\s*([^;{}]+)/g,
 };
+const JS_STYLE_OBJ_RE = /style=\{\{([\s\S]*?)\}\}/g;
+const JS_INLINE_VAL_RE = /\b(?:padding(?:Top|Right|Bottom|Left)?|margin(?:Top|Right|Bottom|Left)?|gap|rowGap|columnGap|borderRadius|fontSize|zIndex)\s*:\s*(?:["'`][^"'`]*\d+(?:px|rem)[^"'`]*["'`]|(?!0\b)\d+(?:\.\d+)?(?:\s*[-+]\s*[a-zA-Z_][\w.]*)?)/g;
 const LENGTH_RE = /(?<![\w.-])-?\d+(?:\.\d+)?(?:px|rem|em)\b/g;
 const TIME_RE = /(?<![\w.-])\d+(?:\.\d+)?(?:ms|s)\b/g;
 
@@ -90,7 +95,9 @@ export function audit() {
           if (cat === "shadow") {
             if (!/^[\s,]*$|^\s*(none|inherit|initial)\s*$/.test(value)) { n++; vals.push(value.trim().slice(0, 40)); }
           } else if (cat === "duration") {
-            const hits = [...value.matchAll(TIME_RE)].map((h) => h[0]).filter((v) => v !== "0s" && v !== "0ms");
+            const hits = [...value.matchAll(TIME_RE)]
+              .map((h) => h[0])
+              .filter((v) => v !== "0s" && v !== "0ms" && v !== "0.001ms" && v !== "0.01ms");
             n += hits.length; vals.push(...hits);
           } else if (cat === "zIndex") {
             const hits = [...value.matchAll(/\b(\d{2,4})\b/g)].map((h) => h[1]);
@@ -100,12 +107,26 @@ export function audit() {
           } else if (cat === "cubicBezier") {
             const hits = [...value.matchAll(/cubic-bezier\([^)]+\)/g)].map((h) => h[0]);
             n += hits.length; vals.push(...hits);
+          } else if (cat === "blur") {
+            const hits = [...value.matchAll(/blur\(\s*\d+(?:\.\d+)?px\s*\)/g)].map((h) => h[0]);
+            n += hits.length; vals.push(...hits);
           } else {
             const hits = [...value.matchAll(LENGTH_RE)].map((h) => h[0]).filter((v) => v !== "0px" && v !== "0rem");
             n += hits.length; vals.push(...hits);
           }
         }
         bump(cat, n, vals);
+      }
+      if (file.endsWith(".tsx") || file.endsWith(".ts") || file.endsWith(".vue")) {
+        const inlineHits = [];
+        for (const sm of src.matchAll(JS_STYLE_OBJ_RE)) {
+          for (const hm of sm[1].matchAll(JS_INLINE_VAL_RE)) {
+            const hit = hm[0];
+            if (/^zIndex\s*:\s*(?:[012]\b|\d+\s*[-+])/.test(hit)) continue;
+            inlineHits.push(hit.trim());
+          }
+        }
+        bump("jsInlineStyle", inlineHits.length, inlineHits);
       }
       if (Object.keys(counts).length) byFile[relFile] = { definition: isDef, ...counts };
     }

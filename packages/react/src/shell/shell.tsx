@@ -313,7 +313,7 @@ export function UiNotificationCenter({
         </UiButton>
       </header>
       <div className="ui-scroll-y" style={{ maxHeight: 240 }}>
-        <div style={{ display: "grid", gap: 6 }}>
+        <div style={{ display: "grid", gap: "var(--ui-space-15)" }}>
           {items.map((item) => (
             <button
               key={item.id}
@@ -325,7 +325,7 @@ export function UiNotificationCenter({
             >
               <div>
                 <strong style={{ fontSize: "var(--ui-font-caption)" }}>{item.title}</strong>
-                <div style={{ fontSize: 12, color: "var(--ui-muted)" }}>{item.body}</div>
+                <div style={{ fontSize: "var(--ui-font-caption)", color: "var(--ui-muted)" }}>{item.body}</div>
               </div>
               <small style={{ color: "var(--ui-muted)" }}>{item.time}</small>
             </button>
@@ -617,7 +617,7 @@ export function UiFocusCards({
             data-primary={primary ? "true" : undefined}
             onClick={() => onSelect?.(item.id)}
           >
-            <div style={{ display: "grid", gap: 6 }}>
+            <div style={{ display: "grid", gap: "var(--ui-space-15)" }}>
               {item.eyebrow ? (
                 <small
                   style={{

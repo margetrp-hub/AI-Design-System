@@ -9,16 +9,26 @@
   gap: 8px;
 }
 .asset-particle-home {
+  --asset-stage-bg: #050509;
+  --asset-stage-border: #25252d;
+  --asset-stage-ink: #f7f7fa;
+  --asset-stage-muted: #c7c7d2;
+  --asset-stage-subtle: #b7b7c5;
+  --asset-stage-btn-bg: #08080fbb;
+  --asset-stage-btn-border: #ffffff38;
+  --asset-stage-btn-ink: #d8d8e3;
+  --asset-stage-active-bg: #f4f4f8;
+  --asset-stage-active-ink: #101018;
   position: relative;
   isolation: isolate;
   display: flex;
   flex-direction: column;
   min-height: 700px;
   overflow: clip;
-  background: #050509;
-  border: 1px solid #25252d;
-  border-radius: 14px;
-  color: #f7f7fa;
+  background: var(--asset-stage-bg);
+  border: 1px solid var(--asset-stage-border);
+  border-radius: var(--ui-panel-radius);
+  color: var(--asset-stage-ink);
   padding: clamp(22px, 4vw, 48px);
 }
 .asset-particle-home > :not(.ui-backdrop) {
@@ -28,31 +38,31 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 16px;
+  gap: var(--ui-space-4);
 }
 .asset-particle-header strong {
-  font-size: 22px;
+  font-size: var(--ui-font-title);
   letter-spacing: -0.05em;
 }
 .asset-particle-header strong span {
-  font-size: 10px;
+  font-size: var(--ui-font-xs);
   vertical-align: super;
   margin-left: 3px;
 }
 .asset-particle-header > span {
-  color: #b7b7c5;
-  font-size: 11px;
+  color: var(--asset-stage-subtle);
+  font-size: var(--ui-font-micro);
   letter-spacing: 0.14em;
 }
 .asset-particle-copy {
   margin: 64px 0 auto;
   pointer-events: none;
-  text-shadow: 0 2px 22px #000;
+  text-shadow: var(--ui-shadow-lg);
 }
 .asset-particle-copy > span {
-  font-size: 11px;
+  font-size: var(--ui-font-micro);
   letter-spacing: 0.16em;
-  color: #c7c7d2;
+  color: var(--asset-stage-muted);
 }
 .asset-particle-copy h2 {
   font-family: var(--ui-font-heading);
@@ -61,67 +71,67 @@
   letter-spacing: -0.05em;
   font-weight: 500;
   margin: 18px 0;
-  color: #fff;
+  color: var(--asset-stage-ink);
 }
 .asset-particle-copy p {
-  font-size: 13px;
-  color: #c7c7d2;
+  font-size: var(--ui-font-small);
+  color: var(--asset-stage-muted);
 }
 .asset-particle-controls {
   margin-top: 120px;
 }
 .asset-particle-controls > div {
   display: flex;
-  gap: 8px;
+  gap: var(--ui-space-2);
   flex-wrap: wrap;
 }
 .asset-particle-controls button {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--ui-space-25);
   min-height: 42px;
-  padding: 8px 14px;
-  border: 1px solid #ffffff38;
-  border-radius: 6px;
-  background: #08080fbb;
-  color: #d8d8e3;
+  padding: var(--ui-space-2) var(--ui-space-35);
+  border: 1px solid var(--asset-stage-btn-border);
+  border-radius: var(--ui-radius);
+  background: var(--asset-stage-btn-bg);
+  color: var(--asset-stage-btn-ink);
   font: inherit;
-  font-size: 12px;
+  font-size: var(--ui-font-caption);
   cursor: pointer;
-  backdrop-filter: blur(10px);
+  backdrop-filter: blur(var(--ui-blur-sm));
   transition:
-    background 0.16s,
-    color 0.16s;
+    background var(--ui-dur-quick),
+    color var(--ui-dur-quick);
 }
 .asset-particle-controls button span {
-  font-size: 11px;
+  font-size: var(--ui-font-micro);
   opacity: 0.72;
 }
 .asset-particle-controls button[aria-pressed="true"] {
-  background: #f4f4f8;
-  color: #101018;
-  border-color: #f4f4f8;
+  background: var(--asset-stage-active-bg);
+  color: var(--asset-stage-active-ink);
+  border-color: var(--asset-stage-active-bg);
 }
 .asset-particle-controls button:hover {
-  border-color: #fff;
+  border-color: var(--asset-stage-ink);
 }
 .asset-particle-controls button:focus-visible {
-  outline: 2px solid #fff;
+  outline: 2px solid var(--asset-stage-ink);
   outline-offset: 3px;
 }
 .asset-particle-controls label {
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: var(--ui-space-4);
   margin-top: 18px;
   max-width: 530px;
-  color: #c7c7d2;
-  font-size: 11px;
+  color: var(--asset-stage-muted);
+  font-size: var(--ui-font-micro);
 }
 .asset-particle-controls input {
   min-width: 0;
   flex: 1;
-  accent-color: #fff;
+  accent-color: var(--asset-stage-ink);
 }
 @media (max-width: 600px) {
   .asset-particle-home {

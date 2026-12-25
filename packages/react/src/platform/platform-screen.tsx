@@ -212,7 +212,7 @@ export function UiAuditStamp({
       <span>{action}</span>
       <small style={{ color: "var(--ui-muted)" }}>{timestamp}</small>
       {digest ? (
-        <code style={{ fontSize: 11, color: "var(--ui-muted)" }}>{digest}</code>
+        <code style={{ fontSize: "var(--ui-font-micro)", color: "var(--ui-muted)" }}>{digest}</code>
       ) : null}
     </span>
   );

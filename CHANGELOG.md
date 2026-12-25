@@ -5,6 +5,17 @@ All notable changes to **OHLao Craft UI** (`@ai-design-system/*`) are documented
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.37.1] - 2026-12-25
+
+### Fixed & Hardened
+
+- **Zero-Shadow / Zero-Inline-Style / Catalog Tokenization Sweep**:
+  - Added `--ui-shadow-inset-sm` and `--ui-shadow-success` to `@ai-design-system/tokens` (`tokens.json` → `tokens.css` / `dtcg.tokens.json`).
+  - Eliminated all remaining usage-layer `box-shadow` (`26 → 0`), raw transparent hex/rgba colors in `ai-base.css` and `desktop-shell.css`, and raw multi-step spacing literals in `app-shell.css`, `micro-interactions.css`, and `core-base.css`.
+  - Replaced all 40+ hardcoded camelCase React inline style literals (`fontSize`, `gap`, `padding*`, `margin*`, `borderRadius`, `zIndex`) across 20 component files (including `kinetic-cards.tsx`, `kinetic-charts.tsx`, `billing.tsx`, `governance.tsx`, `micro.tsx`) with canonical `--ui-*` CSS variables.
+  - Tokenized catalog showcase stylesheets (`apps/catalog/src/{studio,library,assets,cases,cases/design-cases}.css`) for `backdrop-filter: blur(...)`, `z-index`, `cubic-bezier`, `box-shadow`, and shell surfaces (`ios` / `glass` / `carbon` / `brutal` / `nexus`).
+  - Upgraded `scripts/audit-hardcoded.mjs` to 11 CI-guarded categories with 9 strict-zero gates (`radius: 0`, `shadow: 0`, `fontSize: 0`, `duration: 0`, `zIndex: 0`, `fontWeight800: 0`, `cubicBezier: 0`, `blur: 0`, `jsInlineStyle: 0`) and lowered remaining ratchets (`color: 57`, `spacing: 39`).
+
 ## [1.37.0] - 2026-12-25
 
 ### Added & Changed

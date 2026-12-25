@@ -30,7 +30,7 @@ export function UiInboxMessageRow({
       data-unread={unread ? "true" : "false"}
       aria-label={subject}
     >
-      <div style={{ display: "grid", gap: 2 }}>
+      <div style={{ display: "grid", gap: "var(--ui-space-05)" }}>
         <div className="ui-actions">
           <strong>{sender}</strong>
           <span className="ui-badge" data-tone={unread ? "accent" : "neutral"}>
@@ -148,7 +148,7 @@ export function UiAssetMetaDrawer({
         {fileSize ? <span>大小：{fileSize}</span> : null}
       </div>
       {attributes.length ? (
-        <div style={{ display: "grid", gap: 4, fontSize: "var(--ui-font-caption)" }}>
+        <div style={{ display: "grid", gap: "var(--ui-space-1)", fontSize: "var(--ui-font-caption)" }}>
           {attributes.map((attr) => (
             <div key={attr.key} className="ui-endpoint-head">
               <span style={{ color: "var(--ui-muted)" }}>{attr.key}</span>

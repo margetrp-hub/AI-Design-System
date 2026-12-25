@@ -30,7 +30,7 @@ export function UiEntityBanner({
 }: UiEntityBannerProps) {
   return (
     <section className={classes("ui-entity-banner", className)} aria-label={title}>
-      <div style={{ display: "grid", gap: 4 }}>
+      <div style={{ display: "grid", gap: "var(--ui-space-1)" }}>
         <div className="ui-actions">
           <strong>{title}</strong>
           {identifier ? (
@@ -191,7 +191,7 @@ export function UiRuleAlertBanner({
       data-severity={severity}
       role="alert"
     >
-      <div style={{ display: "grid", gap: 2 }}>
+      <div style={{ display: "grid", gap: "var(--ui-space-05)" }}>
         <strong>{ruleName}</strong>
         <span style={{ fontSize: "var(--ui-font-caption)" }}>{message}</span>
       </div>
@@ -236,7 +236,7 @@ export function UiDataLineagePath({
   return (
     <nav className={classes("ui-lineage-path", className)} aria-label={label}>
       {nodes.map((node, idx) => (
-        <span key={node.id} style={{ display: "inline-flex", alignItems: "center", gap: 8 }}>
+        <span key={node.id} style={{ display: "inline-flex", alignItems: "center", gap: "var(--ui-space-2)" }}>
           <button
             type="button"
             className="ui-lineage-node"

@@ -150,7 +150,7 @@
 .ui-button:focus-visible {
   outline: var(--ui-focus-ring-width, 2px) solid var(--ui-accent);
   outline-offset: var(--ui-focus-ring-offset, 2px);
-  box-shadow: 0 0 0 4px color-mix(in srgb, var(--ui-accent) 14%, transparent);
+  box-shadow: var(--ui-shadow-focus);
 }
 @media (hover: hover) and (pointer: fine) {
   .ui-button:hover:not(:disabled):not([aria-disabled="true"]) {
@@ -158,9 +158,10 @@
     border-color: var(--ui-border-strong, color-mix(in srgb, var(--ui-input-border) 72%, var(--ui-border)));
   }
   .ui-button[data-variant="primary"]:hover:not(:disabled):not([aria-disabled="true"]) {
+    --ui-btn-primary-hover-shadow: inset 0 1px 0 color-mix(in srgb, var(--ui-on-accent) 22%, transparent), inset 0 -1px 0 color-mix(in srgb, var(--ui-text) 14%, transparent), 0 6px 16px -6px color-mix(in srgb, var(--ui-accent) 42%, transparent);
     background: linear-gradient(180deg, color-mix(in srgb, var(--ui-accent) 90%, var(--ui-on-accent)), color-mix(in srgb, var(--ui-accent) 88%, var(--ui-text)));
     transform: translateY(-1px);
-    box-shadow: inset 0 1px 0 color-mix(in srgb, var(--ui-on-accent) 22%, transparent), inset 0 -1px 0 color-mix(in srgb, var(--ui-text) 14%, transparent), 0 6px 16px -6px color-mix(in srgb, var(--ui-accent) 42%, transparent);
+    box-shadow: var(--ui-btn-primary-hover-shadow);
   }
   .ui-button[data-variant="primary"]:hover svg { transform: translateX(2px); }
   .ui-button[data-variant="link"]:hover:not(:disabled):not([aria-disabled="true"]) {
@@ -217,15 +218,13 @@
   transition: none;
 }
 .ui-button[data-variant="primary"] {
+  --ui-btn-primary-shadow: inset 0 1px 0 color-mix(in srgb, var(--ui-on-accent) 24%, transparent), inset 0 -1px 0 color-mix(in srgb, var(--ui-text) 16%, transparent), 0 3px 10px -4px color-mix(in srgb, var(--ui-accent) 38%, transparent);
   background: linear-gradient(180deg, color-mix(in srgb, var(--ui-accent) 94%, var(--ui-on-accent)), color-mix(in srgb, var(--ui-accent) 90%, var(--ui-text)));
   color: var(--ui-on-accent);
   border-color: color-mix(in srgb, var(--ui-accent) 72%, var(--ui-text));
   font-weight: var(--ui-weight-strong, 650);
   letter-spacing: .01em;
-  box-shadow:
-    inset 0 1px 0 color-mix(in srgb, var(--ui-on-accent) 24%, transparent),
-    inset 0 -1px 0 color-mix(in srgb, var(--ui-text) 16%, transparent),
-    0 3px 10px -4px color-mix(in srgb, var(--ui-accent) 38%, transparent);
+  box-shadow: var(--ui-btn-primary-shadow);
 }
 .ui-button[data-variant="primary"] svg { transition: transform var(--ui-fast) var(--ui-ease-out, var(--ui-ease)); }
 .ui-button[data-variant="ghost"] {
@@ -256,7 +255,7 @@
   border-color: var(--ui-border-panel, var(--ui-border));
   color: var(--ui-text-strong, var(--ui-text));
   font-weight: var(--ui-weight-emphasis, 600);
-  box-shadow: 0 1px 2px color-mix(in srgb, var(--ui-text) 6%, transparent);
+  box-shadow: var(--ui-shadow-sm);
 }
 .ui-button svg {
   width: 16px;
@@ -290,7 +289,7 @@
   border-radius: var(--ui-radius-field);
   color: var(--ui-text);
   background-color: var(--ui-surface);
-  box-shadow: inset 0 1px 2px color-mix(in srgb, var(--ui-text) 4%, transparent);
+  box-shadow: var(--ui-shadow-inset-sm);
   line-height: 1.35;
   transition:
     border-color var(--ui-fast) var(--ui-ease-smooth, var(--ui-ease)),
@@ -743,16 +742,18 @@ select.ui-input,
   transition: background-color var(--ui-fast) var(--ui-ease-smooth, var(--ui-ease));
 }
 .ui-table :where(th, td)[data-pinned="left"] {
+  --ui-table-pin-left-shadow: 1px 0 0 var(--ui-border);
   position: sticky;
   left: 0;
   z-index: 2;
-  box-shadow: 1px 0 0 var(--ui-border);
+  box-shadow: var(--ui-table-pin-left-shadow);
 }
 .ui-table :where(th, td)[data-pinned="right"] {
+  --ui-table-pin-right-shadow: -1px 0 0 var(--ui-border);
   position: sticky;
   right: 0;
   z-index: 2;
-  box-shadow: -1px 0 0 var(--ui-border);
+  box-shadow: var(--ui-table-pin-right-shadow);
 }
 .ui-table thead th[data-pinned] {
   z-index: 4;
@@ -1090,7 +1091,7 @@ select.ui-input,
 .ui-seg-btn[aria-pressed="true"] .ui-tab-badge {
   background: color-mix(in srgb, var(--ui-accent) 14%, var(--ui-surface));
   color: var(--ui-accent-strong, var(--ui-accent));
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ui-accent) 18%, transparent);
+  box-shadow: var(--ui-shadow-accent-inset);
 }
 .ui-tab:disabled {
   opacity: 0.45;
@@ -1694,6 +1695,7 @@ select.ui-input,
   outline: none;
 }
 .ui-toast {
+  --ui-toast-shadow: var(--ui-overlay-shadow), inset 0 1px 0 color-mix(in srgb, var(--ui-text) 6%, transparent);
   position: relative;
   overflow: hidden;
   display: flex;
@@ -1704,7 +1706,7 @@ select.ui-input,
   border: 1px solid var(--ui-border);
   border-radius: var(--ui-panel-radius);
   background: var(--ui-raised);
-  box-shadow: var(--ui-overlay-shadow), inset 0 1px 0 color-mix(in srgb, var(--ui-text) 6%, transparent);
+  box-shadow: var(--ui-toast-shadow);
 }
 @media (prefers-reduced-motion: no-preference) {
   .ui-toast[data-state="open"] {
@@ -2146,7 +2148,7 @@ select.ui-input,
   display: inline-grid;
   place-items: center;
   cursor: pointer;
-  box-shadow: 0 2px 8px color-mix(in srgb, var(--ui-text) 16%, transparent);
+  box-shadow: var(--ui-shadow-md);
   transition:
     transform var(--ui-fast, 130ms) var(--ui-ease-spring, ease-out),
     background-color var(--ui-fast, 130ms) ease-out,
@@ -2269,7 +2271,7 @@ select.ui-input,
   border: 1px solid color-mix(in srgb, var(--ui-input-border) 52%, var(--ui-border));
   border-radius: var(--ui-tile-radius);
   background: var(--ui-surface);
-  box-shadow: inset 0 1px 2px color-mix(in srgb, var(--ui-text) 4%, transparent);
+  box-shadow: var(--ui-shadow-inset-sm);
   cursor: text;
   transition:
     border-color var(--ui-fast) var(--ui-ease-premium),
@@ -2721,12 +2723,13 @@ select.ui-input,
   width: fit-content;
   min-width: 168px;
   max-width: min(100%, 240px);
-  padding: 3px;
+  --ui-control-inset-pad: 3px;
+  padding: var(--ui-control-inset-pad);
   border: 1px solid color-mix(in srgb, var(--ui-input-border) 52%, var(--ui-border));
   border-radius: var(--ui-seg-outer);
   background: var(--ui-input-fill, var(--ui-surface));
   color: var(--ui-text);
-  box-shadow: inset 0 1px 2px color-mix(in srgb, var(--ui-text) 4%, transparent);
+  box-shadow: var(--ui-shadow-inset-sm);
   transition:
     border-color var(--ui-fast) var(--ui-ease-premium),
     box-shadow var(--ui-fast) var(--ui-ease-premium);
@@ -2815,10 +2818,11 @@ select.ui-input,
 }
 .ui-number-step:active:not(:disabled),
 .ui-number-step[data-pressed="true"]:not(:disabled) {
+  --ui-number-step-pressed-shadow: inset 0 1px 3px color-mix(in srgb, var(--ui-text) 25%, transparent);
   background: var(--ui-accent-grad);
   color: var(--ui-on-accent);
   transform: scale(.92);
-  box-shadow: inset 0 1px 3px color-mix(in srgb, var(--ui-text) 25%, transparent);
+  box-shadow: var(--ui-number-step-pressed-shadow);
 }
 .ui-number-step:focus-visible {
   outline: 2px solid var(--ui-accent);
@@ -2847,10 +2851,9 @@ select.ui-input,
   border-color: color-mix(in srgb, var(--ui-accent) 45%, var(--ui-border));
 }
 .ui-fieldset[data-choice="cards"] .ui-radio-option[data-selected] {
+  --ui-radio-card-selected-shadow: 0 0 0 1px color-mix(in srgb, var(--ui-accent) 35%, transparent), 0 2px 10px -2px color-mix(in srgb, var(--ui-accent) 12%, transparent);
   border-color: var(--ui-accent);
-  box-shadow:
-    0 0 0 1px color-mix(in srgb, var(--ui-accent) 35%, transparent),
-    0 2px 10px -2px color-mix(in srgb, var(--ui-accent) 12%, transparent);
+  box-shadow: var(--ui-radio-card-selected-shadow);
   background: color-mix(in srgb, var(--ui-accent-soft) 50%, var(--ui-surface));
 }
 .ui-fieldset[data-choice="cards"] label::after {
@@ -2868,8 +2871,9 @@ select.ui-input,
   flex-wrap: wrap;
   width: fit-content;
   max-width: 100%;
-  gap: 2px;
-  padding: 3px;
+  --ui-seg-pad: 3px;
+  gap: var(--ui-space-05);
+  padding: var(--ui-seg-pad);
   border: 0;
   border-radius: var(--ui-seg-outer);
   background: transparent;
@@ -2891,7 +2895,7 @@ select.ui-input,
   place-items: center;
   width: 100%;
   min-height: 36px;
-  padding: 6px 14px;
+  padding: var(--ui-space-15) var(--ui-space-35);
   border-radius: var(--ui-seg-inner);
   text-align: center;
   font-size: var(--ui-font-small);
@@ -3869,14 +3873,15 @@ select.ui-input,
   border-color: var(--ui-success);
 }
 .ui-input[data-validation="valid"]:focus-visible {
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ui-success) 16%, transparent);
+  box-shadow: var(--ui-shadow-success);
 }
 @supports (color: color-mix(in oklab, white, black)) {
   .ui-button:hover:not(:disabled) {
     border-color: color-mix(in oklab, var(--ui-input-border) 74%, var(--ui-border));
   }
   .ui-input[data-validation="valid"]:focus-visible {
-    box-shadow: 0 0 0 3px color-mix(in oklab, var(--ui-success) 18%, transparent);
+    --ui-shadow-success-oklab: 0 0 0 3px color-mix(in oklab, var(--ui-success) 18%, transparent);
+    box-shadow: var(--ui-shadow-success-oklab);
   }
 }
 
