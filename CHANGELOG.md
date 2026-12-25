@@ -5,6 +5,15 @@ All notable changes to **OHLao Craft UI** (`@ai-design-system/*`) are documented
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.38.1] - 2026-12-25
+
+### Changed & Cleaned
+
+- **Catalog Dead CSS & Dependency Hygiene (`apps/catalog/src/*.css`, `package.json`)**:
+  - Pruned 782 lines of unreferenced legacy catalog CSS across `library.css` (-550), `studio.css` (-224), `assets.css` (-5), and `cases.css` (-3) via PostCSS AST while preserving live `:is()`/`:where()` selector branches.
+  - Removed unused `prettier` devDependency from root `package.json` / `package-lock.json` and refreshed `registry/manifest.json` & `llms.txt`.
+  - Ships full `v1.38.0` Cool Obsidian dark craft, multi-spectral aurora breathing tokens, and scroll-safe primitives cleanly across all 6 workspace packages.
+
 ## [1.38.0] - 2026-12-25
 
 ### Added & Improved
