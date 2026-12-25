@@ -121,6 +121,7 @@ import DemoCard from "./DemoCard.vue";
 import CatalogNavigation from "./CatalogNavigation.vue";
 import GlobalCommandPalette from "./GlobalCommandPalette.vue";
 import HomeLanding from "./HomeLanding.vue";
+import UiLens from "../../../packages/ui/src/motion/UiLens.vue";
 const InstallGuide = defineAsyncComponent(() => import("./InstallGuide.vue"));
 const AppearanceExamples = defineAsyncComponent(
   () => import("./examples/AppearanceExamples.vue"),
@@ -1223,6 +1224,13 @@ watch(view, (next, prev) => {
           class="home-navbar"
           :data-scrolled="isScrolledCompact ? 'true' : undefined"
         >
+          <UiLens
+            v-if="visualLanguage === 'ios'"
+            :depth="0.72"
+            :bend="1.35"
+            :dispersion="1.8"
+            :zoom="1.04"
+          />
           <div class="home-navbar-inner">
             <a
               class="home-brand"

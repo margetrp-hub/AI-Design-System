@@ -46,6 +46,8 @@
 }
 
 .home-navbar-inner {
+  position: relative;
+  z-index: var(--ui-z-base);
   max-width: 1320px;
   min-height: calc(var(--ui-row) + var(--ui-space-25));
   margin-inline: auto;
@@ -132,6 +134,30 @@
   isolation: isolate;
   min-width: 0;
   overflow-x: clip;
+}
+
+.home-liquid-wallpaper {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  background:
+    radial-gradient(64vw 42vw at 12% 8%, color-mix(in srgb, var(--ui-info) 22%, transparent), transparent 62%),
+    radial-gradient(58vw 38vw at 88% 18%, color-mix(in srgb, var(--ui-accent) 20%, transparent), transparent 60%),
+    radial-gradient(56vw 40vw at 52% 92%, color-mix(in srgb, var(--ui-category-teal-solid) 18%, transparent), transparent 64%),
+    var(--ui-canvas);
+}
+
+.home-liquid-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  opacity: 0.92;
+}
+
+.studio-shell.is-home[data-ui-design="ios"][data-ui-mode="dark"] .home-liquid-svg {
+  opacity: 0.78;
 }
 
 .home-liquid-orbs {
@@ -412,6 +438,8 @@
 }
 
 .home-stage-bar {
+  position: relative;
+  z-index: var(--ui-z-base);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -465,6 +493,8 @@
 }
 
 .home-bento-grid {
+  position: relative;
+  z-index: var(--ui-z-base);
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
   gap: 1px;
@@ -536,7 +566,7 @@
 }
 
 /* Precision stage control contrast & track refinements across all themes */
-.home-stage-frame .ui-switch input:checked + .ui-switch-track > .ui-switch-thumb {
+.studio-shell.is-home:not([data-ui-design="ios"]) .home-stage-frame .ui-switch input:checked + .ui-switch-track > .ui-switch-thumb {
   background: var(--ui-on-accent);
 }
 
@@ -937,6 +967,8 @@
 }
 
 .home-pair-pane {
+  position: relative;
+  z-index: var(--ui-z-base);
   display: grid;
   align-content: start;
   gap: var(--ui-space-4);
@@ -1163,10 +1195,76 @@
 }
 
 /* ===================================================================== */
-/* === MAXIMUM LIQUID GLASS & FROST GLASS OPTICAL SHOWCASE (ios/glass) == */
+/* === APPLE LIQUID GLASS (ios + UiLens) & FROST GLASS (glass) OPTICS === */
 /* ===================================================================== */
 
-.studio-shell.is-home:is([data-ui-design="ios"], [data-ui-design="glass"]) {
+.studio-shell.is-home[data-ui-design="ios"] {
+  --ui-glass-blur: 1.5px;
+  --ui-glass-saturation: 2.05;
+  --ui-glass-brightness: 1.07;
+  --ui-glass-fill:
+    linear-gradient(
+      165deg,
+      color-mix(in srgb, var(--ui-surface) 38%, transparent) 0%,
+      color-mix(in srgb, var(--ui-surface) 14%, transparent) 44%,
+      color-mix(in srgb, var(--ui-accent) 6%, transparent) 100%
+    ),
+    color-mix(in srgb, var(--ui-surface) 22%, transparent);
+  --home-glass-fill:
+    linear-gradient(
+      165deg,
+      color-mix(in srgb, var(--ui-surface) 44%, transparent) 0%,
+      color-mix(in srgb, var(--ui-surface) 20%, transparent) 48%,
+      color-mix(in srgb, var(--ui-info) 8%, transparent) 100%
+    ),
+    color-mix(in srgb, var(--ui-surface) 26%, transparent);
+  --home-glass-fill-subtle: color-mix(in srgb, var(--ui-surface) 16%, transparent);
+  --home-glass-fill-hover: color-mix(in srgb, var(--ui-surface) 44%, transparent);
+  --home-glass-border: color-mix(in srgb, var(--ui-surface) 84%, var(--ui-border));
+  --home-glass-divider: color-mix(in srgb, var(--ui-text) 10%, color-mix(in srgb, var(--ui-surface) 58%, transparent));
+  --home-glass-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--ui-surface) 95%, transparent),
+    inset 0 -1px 0 color-mix(in srgb, var(--ui-text) 8%, transparent),
+    var(--ui-shadow-lg);
+}
+
+.studio-shell.is-home[data-ui-design="ios"][data-ui-mode="dark"] {
+  --ui-glass-blur: 2px;
+  --ui-glass-saturation: 1.95;
+  --ui-glass-brightness: 1.1;
+  --ui-glass-fill:
+    linear-gradient(
+      165deg,
+      color-mix(in srgb, var(--ui-text) 12%, transparent) 0%,
+      color-mix(in srgb, var(--ui-raised) 28%, transparent) 48%,
+      color-mix(in srgb, var(--ui-info) 10%, transparent) 100%
+    ),
+    color-mix(in srgb, var(--ui-surface) 32%, transparent);
+  --home-glass-fill:
+    linear-gradient(
+      165deg,
+      color-mix(in srgb, var(--ui-text) 12%, transparent) 0%,
+      color-mix(in srgb, var(--ui-raised) 36%, transparent) 52%,
+      color-mix(in srgb, var(--ui-accent) 10%, transparent) 100%
+    ),
+    color-mix(in srgb, var(--ui-surface) 38%, transparent);
+  --home-glass-fill-subtle: color-mix(in srgb, var(--ui-surface) 22%, transparent);
+  --home-glass-fill-hover: color-mix(in srgb, var(--ui-raised) 56%, transparent);
+  --home-glass-border: color-mix(in srgb, var(--ui-text) 20%, transparent);
+  --home-glass-divider: color-mix(in srgb, var(--ui-text) 14%, transparent);
+  --home-glass-rim: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--ui-text) 38%, transparent),
+    transparent 34%,
+    transparent 66%,
+    color-mix(in srgb, var(--ui-text) 22%, transparent)
+  );
+  --home-glass-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--ui-text) 22%, transparent),
+    var(--ui-overlay-shadow);
+}
+
+.studio-shell.is-home[data-ui-design="glass"] {
   --home-glass-fill: color-mix(in srgb, var(--ui-surface) 38%, transparent);
   --home-glass-fill-subtle: color-mix(in srgb, var(--ui-surface) 24%, transparent);
   --home-glass-fill-hover: color-mix(in srgb, var(--ui-surface) 54%, transparent);
@@ -1178,7 +1276,7 @@
     var(--ui-shadow-lg);
 }
 
-.studio-shell.is-home:is([data-ui-design="ios"], [data-ui-design="glass"])[data-ui-mode="dark"] {
+.studio-shell.is-home[data-ui-design="glass"][data-ui-mode="dark"] {
   --home-glass-fill: color-mix(in srgb, var(--ui-raised) 44%, transparent);
   --home-glass-fill-subtle: color-mix(in srgb, var(--ui-surface) 30%, transparent);
   --home-glass-fill-hover: color-mix(in srgb, var(--ui-raised) 62%, transparent);
@@ -1223,25 +1321,31 @@
   opacity: 0.56;
 }
 
-/* Floating Liquid Glass Pill Dock Navbar for ios */
+/* Floating Optical UiLens Pill Dock Navbar for ios */
 .studio-shell.is-home[data-ui-design="ios"] .studio-body {
   padding-top: var(--ui-space-3);
 }
 
 .studio-shell.is-home[data-ui-design="ios"] .home-navbar {
+  isolation: isolate;
   top: var(--ui-space-3);
   margin: 0 auto;
   width: min(1280px, calc(100% - var(--ui-space-6)));
   border-radius: var(--ui-radius-pill);
-  border: 1px solid var(--home-glass-border);
-  background: var(--home-glass-fill);
-  -webkit-backdrop-filter: blur(var(--ui-blur-xl)) saturate(200%) brightness(1.05);
-  backdrop-filter: blur(var(--ui-blur-xl)) saturate(200%) brightness(1.05);
-  box-shadow: var(--home-glass-shadow);
+  border: 0;
+  background: transparent;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow: var(--ui-shadow-lg);
 }
 
 .studio-shell.is-home[data-ui-design="ios"] .home-navbar-inner {
   padding-inline: var(--ui-space-5);
+}
+
+.studio-shell.is-home[data-ui-design="ios"] .home-hero-title,
+.studio-shell.is-home[data-ui-design="ios"] .home-hero-metrics {
+  text-shadow: 0 1px var(--ui-blur-md) color-mix(in srgb, var(--ui-canvas) 68%, transparent);
 }
 
 .studio-shell.is-home[data-ui-design="glass"] .home-navbar {
@@ -1253,7 +1357,7 @@
 
 /* Soften grid lines so chromatic liquid refraction dominates */
 .studio-shell.is-home:is([data-ui-design="ios"], [data-ui-design="glass"]) .home-hero-grid-bg {
-  opacity: 0.14;
+  opacity: 0.08;
 }
 
 .studio-shell.is-home:is([data-ui-design="ios"], [data-ui-design="glass"]) .home-hero,
@@ -1261,8 +1365,33 @@
   border-bottom-color: var(--home-glass-divider);
 }
 
-/* Unified Liquid Glass Slabs with Specular Diagonal Prism Rim */
-.studio-shell.is-home:is([data-ui-design="ios"], [data-ui-design="glass"]) :is(
+/* Real UiLens Optical Refraction Hosts in ios (Navbar, Hero Stage, Band 4 Pair) */
+.studio-shell.is-home[data-ui-design="ios"] :is(.home-stage-frame, .home-pair-frame) {
+  isolation: isolate;
+  border-color: transparent;
+  background: transparent;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow: var(--ui-shadow-lg);
+  corner-shape: squircle;
+}
+
+.studio-shell.is-home[data-ui-design="ios"] :is(.home-navbar, .home-stage-frame, .home-pair-frame) > .ui-lens {
+  z-index: 0;
+}
+
+/* Clear Liquid Glass Secondary Cards in ios (crisp low-blur optics, not milky fog) */
+.studio-shell.is-home[data-ui-design="ios"] :is(.home-style-card, .home-gallery-card) {
+  border-color: var(--home-glass-border);
+  background: var(--home-glass-fill);
+  -webkit-backdrop-filter: blur(var(--ui-blur-sm)) saturate(205%) brightness(1.06);
+  backdrop-filter: blur(var(--ui-blur-sm)) saturate(205%) brightness(1.06);
+  box-shadow: var(--home-glass-shadow);
+  corner-shape: squircle;
+}
+
+/* Frost Glass Slabs in glass (frost-gold / frost) */
+.studio-shell.is-home[data-ui-design="glass"] :is(
   .home-stage-frame,
   .home-pair-frame,
   .home-style-card,
@@ -1275,10 +1404,7 @@
   box-shadow: var(--home-glass-shadow);
 }
 
-.studio-shell.is-home:is([data-ui-design="ios"], [data-ui-design="glass"]) :is(
-  .home-stage-frame,
-  .home-pair-frame
-)::after {
+.studio-shell.is-home[data-ui-design="glass"] :is(.home-stage-frame, .home-pair-frame)::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -1311,7 +1437,12 @@
   background: transparent;
 }
 
-.studio-shell.is-home:is([data-ui-design="ios"], [data-ui-design="glass"]) .home-pair-frame {
+.studio-shell.is-home[data-ui-design="ios"] .home-pair-frame {
+  gap: 0;
+  background: transparent;
+}
+
+.studio-shell.is-home[data-ui-design="glass"] .home-pair-frame {
   gap: 0;
   background: var(--home-glass-fill);
 }
@@ -1401,7 +1532,18 @@
   backdrop-filter: blur(var(--ui-blur-md)) saturate(160%);
 }
 
-.studio-shell.is-home[data-ui-design="ios"] .home-stage-frame .ui-pin-digit,
+.studio-shell.is-home[data-ui-design="ios"] .home-stage-frame .ui-pin-digit {
+  background: color-mix(in srgb, var(--ui-surface) 62%, transparent);
+  border-color: color-mix(in srgb, var(--ui-text) 16%, transparent);
+  -webkit-backdrop-filter: blur(var(--ui-blur-sm)) saturate(140%);
+  backdrop-filter: blur(var(--ui-blur-sm)) saturate(140%);
+}
+
+.studio-shell.is-home[data-ui-design="ios"][data-ui-mode="dark"] .home-stage-frame .ui-pin-digit {
+  background: color-mix(in srgb, var(--ui-raised) 52%, transparent);
+  border-color: color-mix(in srgb, var(--ui-text) 20%, transparent);
+}
+
 .studio-shell.is-home[data-ui-design="ios"] .home-stage-frame .ui-button[data-variant="secondary"] {
   border-color: color-mix(in srgb, var(--ui-text) 16%, transparent);
 }

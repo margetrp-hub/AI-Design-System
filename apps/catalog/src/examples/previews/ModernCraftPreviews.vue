@@ -62,6 +62,7 @@ export const HANDLED_NAMES = [
 
 <script setup lang="ts">
 import { ref } from "vue";
+import release from "../../../../../package.json";
 import { type DesktopAutonomyMode } from "@ai-design-system/tokens";
 import {
   UiActionTriageCard,
@@ -518,7 +519,7 @@ function triggerPullRefresh() {
     <!-- Ops & AI -->
     <UiReleasePipelineCard
       v-else-if="name === 'UiReleasePipelineCard'"
-      title="OHLao Craft UI v1.34.0"
+      :title="`OHLao Craft UI v${release.version}`"
       subtitle="main · 零回归发布流"
       status="running"
       status-label="校验中"
@@ -716,7 +717,7 @@ function triggerPullRefresh() {
     <UiTopbar
       v-else-if="name === 'UiTopbar'"
       title="OHLao Craft Studio"
-      subtitle="v1.34.0"
+      :subtitle="`v${release.version}`"
       shortcut="⌘K"
     />
 
@@ -864,7 +865,7 @@ function triggerPullRefresh() {
         <div
           style="padding: 12px 14px; border: 1px solid var(--ui-border); border-radius: var(--ui-radius); background: var(--ui-surface)"
         >
-          <strong>待办事项：升级设计库至 v1.34.0</strong>
+          <strong>待办事项：升级设计库至 v{{ release.version }}</strong>
           <div class="small muted">{{ swipeNote }}</div>
         </div>
       </UiSwipeAction>

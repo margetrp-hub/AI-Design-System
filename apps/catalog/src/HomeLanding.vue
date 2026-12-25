@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, inject, onMounted, ref, type Ref } from "vue";
+import { computed, inject, onMounted, onUnmounted, ref, type Ref } from "vue";
 import {
   THEME_PACKS,
   UiBadge,
@@ -16,6 +16,7 @@ import {
   type DesignStyle,
   type ThemePackName,
 } from "@ai-design-system/ui";
+import UiLens from "../../../packages/ui/src/motion/UiLens.vue";
 import { Check, Moon, Sun } from "@lucide/vue";
 import release from "../../../package.json";
 import { catalogCounts } from "./catalog-meta";
@@ -48,10 +49,52 @@ const reactCount = catalogCounts.react;
 const totalCount = catalogCounts.total;
 const themePackCount = Object.keys(THEME_PACKS).length;
 const templateCount = groups.find((g) => g.id === "cases")?.count ?? 12;
+const isLiquidDesign = computed(() => activeDesign.value === "ios");
 const isGlassTheme = computed(
   () => activeDesign.value === "ios" || activeDesign.value === "glass",
 );
 const llmsHref = getLlmsTxtHref();
+
+/* Dynamic pointer-tracked specular light for Liquid Glass Stage */
+const stageFrameEl = ref<HTMLElement | null>(null);
+let stageLightRaf = 0;
+let stageLightX = 35;
+let stageLightY = 0;
+
+function onStagePointerMove(event: PointerEvent) {
+  if (!isLiquidDesign.value || event.pointerType === "touch") return;
+  const el = stageFrameEl.value;
+  if (!el) return;
+  const rect = el.getBoundingClientRect();
+  if (rect.width <= 0 || rect.height <= 0) return;
+  stageLightX = Math.max(0, Math.min(100, ((event.clientX - rect.left) / rect.width) * 100));
+  stageLightY = Math.max(0, Math.min(100, ((event.clientY - rect.top) / rect.height) * 100));
+  if (!stageLightRaf) {
+    stageLightRaf = window.requestAnimationFrame(() => {
+      stageLightRaf = 0;
+      el.style.setProperty("--ui-light-x", `${stageLightX.toFixed(1)}%`);
+      el.style.setProperty("--ui-light-y", `${stageLightY.toFixed(1)}%`);
+    });
+  }
+}
+
+function onStagePointerLeave() {
+  if (stageLightRaf) {
+    window.cancelAnimationFrame(stageLightRaf);
+    stageLightRaf = 0;
+  }
+  const el = stageFrameEl.value;
+  if (!el) return;
+  el.style.setProperty("--ui-light-x", "30%");
+  el.style.setProperty("--ui-light-y", "0%");
+}
+
+onUnmounted(() => {
+  if (stageLightRaf) {
+    window.cancelAnimationFrame(stageLightRaf);
+    stageLightRaf = 0;
+  }
+});
 
 const cliCommand = computed(
   () => `npx ohlao-craft-ui brief --framework ${workshopFramework.value}`,
@@ -362,8 +405,76 @@ function openComponentPage(name: string) {
 
 <template>
   <div class="home-page">
-    <!-- Ambient Refractive Light Orbs for Liquid Glass / Frost Glass Themes -->
-    <div v-if="isGlassTheme" class="home-liquid-orbs" aria-hidden="true">
+    <!-- Sculptural High-Contrast Liquid Ribbon Artwork so UiLens Refraction Physically Bends Lines -->
+    <div v-if="isLiquidDesign" class="home-liquid-wallpaper" aria-hidden="true">
+      <svg
+        class="home-liquid-svg"
+        viewBox="0 0 1440 960"
+        preserveAspectRatio="xMidYMid slice"
+        fill="none"
+      >
+        <defs>
+          <linearGradient id="hlw-ribbon-a" x1="8%" y1="0%" x2="92%" y2="85%">
+            <stop offset="0%" stop-color="var(--ui-info)" stop-opacity="0.72" />
+            <stop offset="48%" stop-color="var(--ui-accent)" stop-opacity="0.62" />
+            <stop offset="100%" stop-color="var(--ui-category-teal-solid)" stop-opacity="0.66" />
+          </linearGradient>
+          <linearGradient id="hlw-ribbon-b" x1="95%" y1="5%" x2="12%" y2="95%">
+            <stop offset="0%" stop-color="var(--ui-category-violet-solid)" stop-opacity="0.58" />
+            <stop offset="52%" stop-color="var(--ui-accent)" stop-opacity="0.56" />
+            <stop offset="100%" stop-color="var(--ui-info)" stop-opacity="0.64" />
+          </linearGradient>
+          <linearGradient id="hlw-ribbon-c" x1="0%" y1="80%" x2="100%" y2="15%">
+            <stop offset="0%" stop-color="var(--ui-category-teal-solid)" stop-opacity="0.62" />
+            <stop offset="50%" stop-color="var(--ui-info)" stop-opacity="0.5" />
+            <stop offset="100%" stop-color="var(--ui-category-rose-solid)" stop-opacity="0.44" />
+          </linearGradient>
+          <linearGradient id="hlw-edge" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="var(--ui-surface)" stop-opacity="0.92" />
+            <stop offset="50%" stop-color="var(--ui-info)" stop-opacity="0.55" />
+            <stop offset="100%" stop-color="var(--ui-surface)" stop-opacity="0.75" />
+          </linearGradient>
+        </defs>
+        <!-- Sweeping Apple-Tahoe style glossy sculptural wave forms passing directly behind glass edges -->
+        <path
+          d="M-80 210 C220 20, 480 420, 790 230 C1060 65, 1280 250, 1540 90 L1540 340 C1280 480, 1020 280, 740 440 C430 615, 200 280, -80 420 Z"
+          fill="url(#hlw-ribbon-a)"
+        />
+        <path
+          d="M-60 540 C260 360, 560 720, 910 490 C1160 325, 1340 490, 1520 350 L1520 590 C1300 720, 1090 540, 820 710 C510 905, 230 600, -60 760 Z"
+          fill="url(#hlw-ribbon-b)"
+        />
+        <path
+          d="M180 -60 C420 140, 620 40, 880 260 C1140 480, 1320 380, 1520 620 L1520 740 C1260 520, 1080 610, 810 380 C550 160, 340 250, 80 40 Z"
+          fill="url(#hlw-ribbon-c)"
+          opacity="0.65"
+        />
+        <!-- Crisp high-contrast optical specular contour lines that visibly bend & split inside UiLens bezels -->
+        <path
+          d="M-80 210 C220 20, 480 420, 790 230 C1060 65, 1280 250, 1540 90"
+          stroke="url(#hlw-edge)"
+          stroke-width="2.5"
+        />
+        <path
+          d="M-80 420 C200 280, 430 615, 740 440 C1020 280, 1280 480, 1540 340"
+          stroke="url(#hlw-edge)"
+          stroke-width="2"
+          opacity="0.85"
+        />
+        <path
+          d="M-60 540 C260 360, 560 720, 910 490 C1160 325, 1340 490, 1520 350"
+          stroke="url(#hlw-edge)"
+          stroke-width="2.2"
+          opacity="0.82"
+        />
+        <circle cx="720" cy="210" r="240" stroke="var(--ui-surface)" stroke-opacity="0.45" stroke-width="1.5" />
+        <circle cx="1160" cy="540" r="290" stroke="var(--ui-info)" stroke-opacity="0.38" stroke-width="1.5" />
+        <circle cx="280" cy="680" r="210" stroke="var(--ui-accent)" stroke-opacity="0.34" stroke-width="1.5" />
+      </svg>
+    </div>
+
+    <!-- Ambient Orbs for Frost Glass Themes -->
+    <div v-else-if="isGlassTheme" class="home-liquid-orbs" aria-hidden="true">
       <span class="home-liquid-orb is-a" />
       <span class="home-liquid-orb is-b" />
       <span class="home-liquid-orb is-c" />
@@ -443,7 +554,21 @@ function openComponentPage(name: string) {
         </div>
 
         <!-- Live Playable Craft Bento Stage -->
-        <div class="home-stage-frame" role="region" aria-label="实时交互舞台">
+        <div
+          ref="stageFrameEl"
+          class="home-stage-frame"
+          role="region"
+          aria-label="实时交互舞台"
+          @pointermove="onStagePointerMove"
+          @pointerleave="onStagePointerLeave"
+        >
+          <UiLens
+            v-if="isLiquidDesign"
+            :depth="0.58"
+            :bend="1.28"
+            :dispersion="1.65"
+            :zoom="1.025"
+          />
           <div class="home-stage-bar">
             <span class="home-stage-status">{{ activeStyleLabel }}</span>
             <div class="home-stage-packs" role="group" aria-label="舞台快捷换肤">
@@ -730,6 +855,13 @@ function openComponentPage(name: string) {
         </div>
 
         <div class="home-pair-frame">
+          <UiLens
+            v-if="isLiquidDesign"
+            :depth="0.54"
+            :bend="1.22"
+            :dispersion="1.5"
+            :zoom="1.018"
+          />
           <div class="home-pair-pane">
             <div class="home-pane-head">
               <h3>整页样板</h3>

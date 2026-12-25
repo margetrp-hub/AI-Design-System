@@ -58,7 +58,7 @@
   --ui-seg-inner: max(0px, calc(var(--ui-seg-outer) - 3px));
   --ui-bubble-radius: min(var(--ui-radius), 12px);
   --ui-tile-radius: min(calc(var(--ui-radius) + 2px), 16px);
-  --ui-switch-on-shadow: inset 0 1px 3px color-mix(in srgb, var(--ui-text) 28%, transparent), inset 0 -1px 0 color-mix(in srgb, var(--ui-lg-specular) 22%, transparent), inset 0 0 0 1px color-mix(in srgb, var(--ui-accent-deep) 65%, transparent);
+  --ui-switch-on-shadow: inset 0 1px 2px color-mix(in srgb, var(--ui-text) 20%, transparent), inset 0 -1px 0 color-mix(in srgb, var(--ui-lg-specular) 22%, transparent), inset 0 0 0 0.5px color-mix(in srgb, var(--ui-text) 12%, transparent);
   --ui-slider-range-shadow: inset 0 1px 0 color-mix(in srgb, var(--ui-lg-specular) 26%, transparent), inset 0 -1px 0 color-mix(in srgb, var(--ui-text) 18%, transparent);
   text-autospace: normal;
   font-kerning: normal;
@@ -527,7 +527,6 @@ select.ui-input,
 }
 .ui-switch {
   --ui-switch-scale: 1;
-  --ui-switch-travel: calc((var(--ui-switch-w) - var(--ui-switch-thumb-w)) * var(--ui-switch-scale) - var(--ui-switch-pad) * 2 - var(--ui-switch-bw) * 2);
   display: inline-flex;
   gap: var(--ui-space-25);
   align-items: center;
@@ -552,6 +551,7 @@ select.ui-input,
   cursor: inherit;
 }
 .ui-switch-track {
+  --ui-switch-travel: calc((var(--ui-switch-w) - var(--ui-switch-thumb-w) - var(--ui-switch-pad) * 2) * var(--ui-switch-scale) - var(--ui-switch-bw) * 2);
   position: relative;
   border-radius: var(--ui-radius-pill);
   border-style: solid;
@@ -569,7 +569,7 @@ select.ui-input,
 .ui-switch > .ui-switch-track {
   width: calc(var(--ui-switch-w) * var(--ui-switch-scale));
   height: calc(var(--ui-switch-h) * var(--ui-switch-scale));
-  padding: var(--ui-switch-pad);
+  padding: calc(var(--ui-switch-pad) * var(--ui-switch-scale));
   border-width: var(--ui-switch-bw);
 }
 .ui-switch-track > .ui-switch-thumb {

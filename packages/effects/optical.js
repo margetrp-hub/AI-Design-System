@@ -2112,10 +2112,10 @@ export function buildLiquidLensMaps(options = {}) {
   const bevelScale = reach > 0 ? baseReach / reach : 1;
   const profileBend = clamp(bend / 1.5, 0.05, 1, 0.6);
   const rim = Math.max(2, depthPx * ratio);
-  const rimWidth = 1.25 * ratio;
-  const edgeWidth = 0.5 * ratio;
-  const shine = dark ? 0.26 : 0.48;
-  const edgeColor = dark ? [255, 255, 255, 0.1] : [15, 23, 42, 0.08];
+  const rimWidth = 1.65 * ratio;
+  const edgeWidth = 0.65 * ratio;
+  const shine = dark ? 0.44 : 0.74;
+  const edgeColor = dark ? [255, 255, 255, 0.16] : [15, 23, 42, 0.12];
 
   const acrossImg = ctx.createImageData(w, h);
   const downImg = ctx.createImageData(w, h);
