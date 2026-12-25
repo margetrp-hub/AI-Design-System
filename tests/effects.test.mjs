@@ -744,7 +744,7 @@ test("analytic spring three damping regimes, convex lens refraction LRU cache, a
   const maps2 = buildLiquidLensMaps({ width: 320, height: 46, radius: 23, density: 2, createCanvas: mockCreateCanvas });
   const mapsHighBend = buildLiquidLensMaps({ width: 320, height: 46, radius: 23, density: 2, bend: 1.45, createCanvas: mockCreateCanvas });
   const mapsZoom = buildLiquidLensMaps({ width: 320, height: 46, radius: 23, density: 2, zoom: 1.32, createCanvas: mockCreateCanvas });
-  assert.ok(maps1 && typeof maps1.acrossUrl === "string" && typeof maps1.downUrl === "string" && typeof maps1.rimUrl === "string");
+  assert.ok(maps1 && typeof maps1.acrossUrl === "string" && typeof maps1.downUrl === "string" && typeof maps1.xyUrl === "string" && typeof maps1.rimUrl === "string");
   assert.ok(maps1.reach > 12 && maps1.reach <= 24, `expected pill reach in (12, 24], got ${maps1.reach}`);
   assert.equal(maps2, maps1);
   assert.ok(mapsHighBend && mapsHighBend.reach > maps1.reach, "bend > 1.0 should keep increasing reach");

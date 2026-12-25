@@ -74,7 +74,7 @@ details p { overflow-wrap:anywhere; }
     radial-gradient(64rem 38rem at 10% 4%, color-mix(in srgb, var(--ui-info) 20%, transparent), transparent 60%),
     radial-gradient(56rem 36rem at 92% 8%, color-mix(in srgb, var(--ui-muted) 18%, transparent), transparent 58%),
     radial-gradient(52rem 34rem at 74% 84%, color-mix(in srgb, var(--ui-accent) 16%, transparent), transparent 62%);
-  background-attachment: fixed;
+  background-attachment: scroll;
 }
 .studio-shell[data-ui-design="ios"][data-ui-mode="dark"] {
   --studio-shell-glass-border: color-mix(in srgb, var(--ui-text) 16%, transparent);
@@ -95,8 +95,8 @@ details p { overflow-wrap:anywhere; }
   border-radius: 24px;
   border: 1px solid var(--studio-shell-glass-border);
   background: var(--studio-shell-glass-bg);
-  -webkit-backdrop-filter: blur(var(--ui-blur-xl)) saturate(180%);
-  backdrop-filter: blur(var(--ui-blur-xl)) saturate(180%);
+  -webkit-backdrop-filter: blur(var(--ui-blur-md)) saturate(180%);
+  backdrop-filter: blur(var(--ui-blur-md)) saturate(180%);
   box-shadow: var(--studio-shell-glass-shadow);
   contain: layout style;
 }
@@ -129,8 +129,8 @@ details p { overflow-wrap:anywhere; }
   border-radius: var(--ui-radius-pill);
   border: 1px solid var(--studio-shell-glass-border);
   background: var(--studio-shell-glass-bg);
-  -webkit-backdrop-filter: blur(var(--ui-blur-xl)) saturate(180%);
-  backdrop-filter: blur(var(--ui-blur-xl)) saturate(180%);
+  -webkit-backdrop-filter: blur(var(--ui-blur-md)) saturate(180%);
+  backdrop-filter: blur(var(--ui-blur-md)) saturate(180%);
   box-shadow: var(--studio-shell-glass-shadow);
 }
 .studio-shell[data-ui-design="ios"] .studio-topbar > .ui-actions { padding: 4px 8px 4px 14px; }
@@ -319,7 +319,7 @@ details p { overflow-wrap:anywhere; }
     radial-gradient(62rem 36rem at 8% -6%, color-mix(in srgb, var(--ui-info) 20%, transparent), transparent 60%),
     radial-gradient(54rem 34rem at 92% 6%, color-mix(in srgb, var(--ui-muted) 18%, transparent), transparent 58%),
     radial-gradient(56rem 32rem at 64% 96%, color-mix(in srgb, var(--ui-accent) 16%, transparent), transparent 62%);
-  background-attachment: fixed;
+  background-attachment: scroll;
 }
 .studio-shell[data-ui-design="glass"][data-ui-mode="dark"] {
   --studio-glass-border: color-mix(in srgb, var(--ui-text) 14%, transparent);
@@ -347,8 +347,8 @@ details p { overflow-wrap:anywhere; }
   border-radius: 22px;
   border: 1px solid var(--studio-glass-border);
   background: var(--studio-glass-bg);
-  -webkit-backdrop-filter: blur(var(--ui-blur-xl)) saturate(180%);
-  backdrop-filter: blur(var(--ui-blur-xl)) saturate(180%);
+  -webkit-backdrop-filter: blur(var(--ui-blur-lg)) saturate(180%);
+  backdrop-filter: blur(var(--ui-blur-lg)) saturate(180%);
   box-shadow: var(--studio-glass-shadow);
   contain: layout style;
 }

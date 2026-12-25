@@ -13,6 +13,7 @@ import {
 import {
   createScrollRestoration,
   enableAutoHideScrollbars,
+  observeScrollPause,
   startSafeViewTransition,
 } from "@ai-design-system/effects";
 import { prefetchCatalogIndex } from "./GlobalCommandPalette.vue";
@@ -988,6 +989,7 @@ const themeCode = computed(() =>
 );
 
 let stopAutoHideScrollbars: (() => void) | undefined;
+let stopScrollPause: (() => void) | undefined;
 let scrollRaf = 0;
 
 function updateBackToTopOverlap() {
@@ -1033,6 +1035,7 @@ function scrollToTop() {
 
 onMounted(() => {
   stopAutoHideScrollbars = enableAutoHideScrollbars({ idleMs: 800 });
+  stopScrollPause = observeScrollPause(document.documentElement, { idleMs: 140 });
   window.addEventListener("scroll", handleBackToTopScroll, { passive: true });
   window.addEventListener("resize", handleBackToTopScroll, { passive: true });
   handleBackToTopScroll();
@@ -1072,6 +1075,7 @@ onMounted(() => {
 
 onUnmounted(() => {
   stopAutoHideScrollbars?.();
+  stopScrollPause?.();
   hubResizeObserver?.disconnect();
   window.removeEventListener("scroll", handleBackToTopScroll);
   window.removeEventListener("resize", handleBackToTopScroll);

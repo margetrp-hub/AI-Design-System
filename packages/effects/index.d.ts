@@ -450,6 +450,7 @@ export interface LiquidLensOptions {
 export interface LiquidLensMaps {
   acrossUrl: string;
   downUrl: string;
+  xyUrl: string;
   rimUrl: string;
   reach: number;
   depth: number;

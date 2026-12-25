@@ -645,6 +645,7 @@ function ReactLiquidLens({
         depth,
         bend,
         zoom,
+        maxResolution: 256,
       });
       setLens((prev) => ({
         enabled: true,
@@ -719,116 +720,89 @@ function ReactLiquidLens({
               colorInterpolationFilters="sRGB"
             >
               <feImage
-                href={lens.maps.acrossUrl}
+                href={lens.maps.xyUrl}
                 x="0"
                 y="0"
                 width={lens.width}
                 height={lens.height}
                 preserveAspectRatio="none"
-                result="across-raw"
+                result="xy-map"
               />
-              <feImage
-                href={lens.maps.downUrl}
-                x="0"
-                y="0"
-                width={lens.width}
-                height={lens.height}
-                preserveAspectRatio="none"
-                result="down-raw"
-              />
-              <feComponentTransfer in="across-raw" result="across">
-                <feFuncA type="linear" slope={0} intercept={0.5} />
-              </feComponentTransfer>
-              <feComponentTransfer in="down-raw" result="down">
-                <feFuncA type="linear" slope={0} intercept={0.5} />
-              </feComponentTransfer>
-              <feDisplacementMap
-                in="SourceGraphic"
-                in2="across"
-                scale={rScale}
-                xChannelSelector="R"
-                yChannelSelector="A"
-                result="r-x"
-              />
-              <feDisplacementMap
-                in="r-x"
-                in2="down"
-                scale={rScale}
-                xChannelSelector="A"
-                yChannelSelector="R"
-                result="r-xy"
-              />
-              <feColorMatrix
-                in="r-xy"
-                type="matrix"
-                values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.3333 0"
-                result="ch-r"
-              />
-              <feDisplacementMap
-                in="SourceGraphic"
-                in2="across"
-                scale={gScale}
-                xChannelSelector="R"
-                yChannelSelector="A"
-                result="g-x"
-              />
-              <feDisplacementMap
-                in="g-x"
-                in2="down"
-                scale={gScale}
-                xChannelSelector="A"
-                yChannelSelector="R"
-                result="g-xy"
-              />
-              <feColorMatrix
-                in="g-xy"
-                type="matrix"
-                values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 0.3333 0"
-                result="ch-g"
-              />
-              <feDisplacementMap
-                in="SourceGraphic"
-                in2="across"
-                scale={bScale}
-                xChannelSelector="R"
-                yChannelSelector="A"
-                result="b-x"
-              />
-              <feDisplacementMap
-                in="b-x"
-                in2="down"
-                scale={bScale}
-                xChannelSelector="A"
-                yChannelSelector="R"
-                result="b-xy"
-              />
-              <feColorMatrix
-                in="b-xy"
-                type="matrix"
-                values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 0.3333 0"
-                result="ch-b"
-              />
-              <feComposite
-                in="ch-r"
-                in2="ch-g"
-                operator="arithmetic"
-                k2={1}
-                k3={1}
-                result="rg"
-              />
-              <feComposite
-                in="rg"
-                in2="ch-b"
-                operator="arithmetic"
-                k2={1}
-                k3={1}
-                result="rgb"
-              />
-              <feColorMatrix
-                in="rgb"
-                type="matrix"
-                values="3 0 0 0 0  0 3 0 0 0  0 0 3 0 0  0 0 0 1 0"
-              />
+              {dispersion > 0.01 ? (
+                <>
+                  <feDisplacementMap
+                    in="SourceGraphic"
+                    in2="xy-map"
+                    scale={rScale}
+                    xChannelSelector="R"
+                    yChannelSelector="G"
+                    result="r-xy"
+                  />
+                  <feColorMatrix
+                    in="r-xy"
+                    type="matrix"
+                    values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.3333 0"
+                    result="ch-r"
+                  />
+                  <feDisplacementMap
+                    in="SourceGraphic"
+                    in2="xy-map"
+                    scale={gScale}
+                    xChannelSelector="R"
+                    yChannelSelector="G"
+                    result="g-xy"
+                  />
+                  <feColorMatrix
+                    in="g-xy"
+                    type="matrix"
+                    values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 0.3333 0"
+                    result="ch-g"
+                  />
+                  <feDisplacementMap
+                    in="SourceGraphic"
+                    in2="xy-map"
+                    scale={bScale}
+                    xChannelSelector="R"
+                    yChannelSelector="G"
+                    result="b-xy"
+                  />
+                  <feColorMatrix
+                    in="b-xy"
+                    type="matrix"
+                    values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 0.3333 0"
+                    result="ch-b"
+                  />
+                  <feComposite
+                    in="ch-r"
+                    in2="ch-g"
+                    operator="arithmetic"
+                    k2={1}
+                    k3={1}
+                    result="rg"
+                  />
+                  <feComposite
+                    in="rg"
+                    in2="ch-b"
+                    operator="arithmetic"
+                    k2={1}
+                    k3={1}
+                    result="rgb"
+                  />
+                  <feColorMatrix
+                    in="rgb"
+                    type="matrix"
+                    values="3 0 0 0 0  0 3 0 0 0  0 0 3 0 0  0 0 0 1 0"
+                  />
+                </>
+              ) : (
+                <feDisplacementMap
+                  in="SourceGraphic"
+                  in2="xy-map"
+                  scale={gScale}
+                  xChannelSelector="R"
+                  yChannelSelector="G"
+                />
+              )}
             </filter>
           </defs>
         </svg>

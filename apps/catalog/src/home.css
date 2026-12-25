@@ -137,21 +137,26 @@
 }
 
 .home-liquid-wallpaper {
-  position: fixed;
+  position: absolute;
   inset: 0;
   z-index: 0;
   pointer-events: none;
   overflow: hidden;
+  contain: strict;
   background:
-    radial-gradient(64vw 42vw at 12% 8%, color-mix(in srgb, var(--ui-info) 22%, transparent), transparent 62%),
-    radial-gradient(58vw 38vw at 88% 18%, color-mix(in srgb, var(--ui-accent) 20%, transparent), transparent 60%),
-    radial-gradient(56vw 40vw at 52% 92%, color-mix(in srgb, var(--ui-category-teal-solid) 18%, transparent), transparent 64%),
+    radial-gradient(64vw 42vw at 12% 4%, color-mix(in srgb, var(--ui-info) 24%, transparent), transparent 62%),
+    radial-gradient(58vw 38vw at 88% 12%, color-mix(in srgb, var(--ui-accent) 22%, transparent), transparent 60%),
+    radial-gradient(56vw 40vw at 52% 48%, color-mix(in srgb, var(--ui-category-teal-solid) 18%, transparent), transparent 64%),
+    radial-gradient(60vw 42vw at 82% 86%, color-mix(in srgb, var(--ui-info) 20%, transparent), transparent 64%),
     var(--ui-canvas);
 }
 
 .home-liquid-svg {
+  position: absolute;
+  top: 0;
+  left: 0;
   width: 100%;
-  height: 100%;
+  height: min(1100px, 100%);
   display: block;
   opacity: 0.92;
 }
@@ -161,11 +166,12 @@
 }
 
 .home-liquid-orbs {
-  position: fixed;
+  position: absolute;
   inset: 0;
   z-index: 0;
   pointer-events: none;
   overflow: hidden;
+  contain: strict;
 }
 
 .home-liquid-orb {
@@ -1380,28 +1386,62 @@
   z-index: 0;
 }
 
-/* Clear Liquid Glass Secondary Cards in ios (crisp low-blur optics, not milky fog) */
-.studio-shell.is-home[data-ui-design="ios"] :is(.home-style-card, .home-gallery-card) {
+/* Clear Liquid Glass Secondary Cards in ios — pure GPU specular translucent fill (zero scroll-jank multi-blur) */
+.studio-shell.is-home[data-ui-design="ios"] .home-style-card {
   border-color: var(--home-glass-border);
   background: var(--home-glass-fill);
-  -webkit-backdrop-filter: blur(var(--ui-blur-sm)) saturate(205%) brightness(1.06);
-  backdrop-filter: blur(var(--ui-blur-sm)) saturate(205%) brightness(1.06);
+  -webkit-backdrop-filter: blur(var(--ui-blur-sm)) saturate(185%) brightness(1.05);
+  backdrop-filter: blur(var(--ui-blur-sm)) saturate(185%) brightness(1.05);
   box-shadow: var(--home-glass-shadow);
   corner-shape: squircle;
+  contain: layout style;
 }
 
-/* Frost Glass Slabs in glass (frost-gold / frost) */
+.studio-shell.is-home[data-ui-design="ios"] .home-gallery-card {
+  border-color: var(--home-glass-border);
+  background: color-mix(in srgb, var(--ui-surface) 64%, transparent);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow: var(--home-glass-shadow);
+  corner-shape: squircle;
+  contain: layout style;
+}
+
+.studio-shell.is-home[data-ui-design="ios"][data-ui-mode="dark"] .home-gallery-card {
+  background: color-mix(in srgb, var(--ui-raised) 66%, transparent);
+}
+
+/* Pause large-area SVG displacement during active scroll gestures; keep tiny navbar live 60fps */
+:root[data-ui-scrolling="true"] .studio-shell.is-home[data-ui-design="ios"] :is(.home-stage-frame, .home-pair-frame) > .ui-lens {
+  -webkit-backdrop-filter: blur(var(--ui-blur-sm)) saturate(180%) brightness(1.04);
+  backdrop-filter: blur(var(--ui-blur-sm)) saturate(180%) brightness(1.04);
+}
+
+/* Frost Glass Slabs in glass (frost-gold / frost) — keep blur on focal slabs, GPU tint on 12 gallery cards */
 .studio-shell.is-home[data-ui-design="glass"] :is(
   .home-stage-frame,
   .home-pair-frame,
-  .home-style-card,
-  .home-gallery-card
+  .home-style-card
 ) {
   border-color: var(--home-glass-border);
   background: var(--home-glass-fill);
-  -webkit-backdrop-filter: blur(var(--ui-blur-xl)) saturate(195%) brightness(1.04);
-  backdrop-filter: blur(var(--ui-blur-xl)) saturate(195%) brightness(1.04);
+  -webkit-backdrop-filter: blur(var(--ui-blur-lg)) saturate(180%) brightness(1.04);
+  backdrop-filter: blur(var(--ui-blur-lg)) saturate(180%) brightness(1.04);
   box-shadow: var(--home-glass-shadow);
+  contain: layout style;
+}
+
+.studio-shell.is-home[data-ui-design="glass"] .home-gallery-card {
+  border-color: var(--home-glass-border);
+  background: color-mix(in srgb, var(--ui-surface) 74%, transparent);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow: var(--home-glass-shadow);
+  contain: layout style;
+}
+
+.studio-shell.is-home[data-ui-design="glass"][data-ui-mode="dark"] .home-gallery-card {
+  background: color-mix(in srgb, var(--ui-raised) 76%, transparent);
 }
 
 .studio-shell.is-home[data-ui-design="glass"] :is(.home-stage-frame, .home-pair-frame)::after {
@@ -1490,8 +1530,8 @@
 ) {
   background: var(--home-glass-fill);
   border-color: var(--home-glass-border);
-  -webkit-backdrop-filter: blur(var(--ui-blur-md)) saturate(185%);
-  backdrop-filter: blur(var(--ui-blur-md)) saturate(185%);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
   box-shadow: inset 0 1px 0 color-mix(in srgb, var(--ui-surface) 84%, transparent);
 }
 
@@ -1527,16 +1567,22 @@
 }
 
 .studio-shell.is-home:is([data-ui-design="ios"], [data-ui-design="glass"]) .home-surface-rung[data-rung="inverse"] {
-  background: color-mix(in srgb, var(--ui-surface-inverse, var(--ui-text)) 82%, transparent);
-  -webkit-backdrop-filter: blur(var(--ui-blur-md)) saturate(160%);
-  backdrop-filter: blur(var(--ui-blur-md)) saturate(160%);
+  background: color-mix(in srgb, var(--ui-surface-inverse, var(--ui-text)) 84%, transparent);
+}
+
+/* Prevent nested backdrop-filter inside UiLens stage (parent lens already refracts once) */
+.studio-shell.is-home[data-ui-design="ios"] .home-stage-frame :is(
+  .ui-pin-digit,
+  .ui-button,
+  .ui-tabs[data-variant="segment"] .ui-tabs-list
+) {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
 }
 
 .studio-shell.is-home[data-ui-design="ios"] .home-stage-frame .ui-pin-digit {
   background: color-mix(in srgb, var(--ui-surface) 62%, transparent);
   border-color: color-mix(in srgb, var(--ui-text) 16%, transparent);
-  -webkit-backdrop-filter: blur(var(--ui-blur-sm)) saturate(140%);
-  backdrop-filter: blur(var(--ui-blur-sm)) saturate(140%);
 }
 
 .studio-shell.is-home[data-ui-design="ios"][data-ui-mode="dark"] .home-stage-frame .ui-pin-digit {

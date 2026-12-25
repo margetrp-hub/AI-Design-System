@@ -2119,12 +2119,15 @@ export function buildLiquidLensMaps(options = {}) {
 
   const acrossImg = ctx.createImageData(w, h);
   const downImg = ctx.createImageData(w, h);
+  const xyImg = ctx.createImageData(w, h);
   const rimImg = ctx.createImageData(w, h);
   const aData = acrossImg.data;
   const dData = downImg.data;
+  const xyData = xyImg.data;
   const rData = rimImg.data;
   fillRgbaBuffer(aData, 128, 128, 128, 255);
   fillRgbaBuffer(dData, 128, 128, 128, 255);
+  fillRgbaBuffer(xyData, 128, 128, 128, 255);
 
   const halfW = w * 0.5;
   const halfH = h * 0.5;
@@ -2171,10 +2174,12 @@ export function buildLiquidLensMaps(options = {}) {
       if (dx !== 0) {
         const gx = Math.round(128 - 127 * dx);
         aData[idx] = aData[idx + 1] = aData[idx + 2] = gx;
+        xyData[idx] = gx;
       }
       if (dy !== 0) {
         const gy = Math.round(128 - 127 * dy);
         dData[idx] = dData[idx + 1] = dData[idx + 2] = gy;
+        xyData[idx + 1] = gy;
       }
 
       const depthIn = -distance;
@@ -2201,10 +2206,12 @@ export function buildLiquidLensMaps(options = {}) {
   const acrossUrl = canvas.toDataURL();
   ctx.putImageData(downImg, 0, 0);
   const downUrl = canvas.toDataURL();
+  ctx.putImageData(xyImg, 0, 0);
+  const xyUrl = canvas.toDataURL();
   ctx.putImageData(rimImg, 0, 0);
   const rimUrl = canvas.toDataURL();
 
-  const result = { acrossUrl, downUrl, rimUrl, reach, depth: depthPx };
+  const result = { acrossUrl, downUrl, xyUrl, rimUrl, reach, depth: depthPx };
   setLruEntry(LIQUID_LENS_MAPS_CACHE, cacheKey, result);
   return result;
 }
