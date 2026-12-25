@@ -552,7 +552,11 @@ export function UiSlider({
     event.currentTarget.setPointerCapture(event.pointerId);
     setDragging(index);
     setThumb(index, raw);
-    thumbEl?.focus();
+    // 点轨道（非滑块本体）时也要把焦点落到最近的 thumb，否则随后方向键失效。
+    (thumbEl ??
+      event.currentTarget.querySelector<HTMLElement>(
+        `[data-thumb-index="${index}"]`,
+      ))?.focus();
   }
   function onPointerMove(event: ReactPointerEvent<HTMLDivElement>) {
     if (dragging === null || disabled) return;

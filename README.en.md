@@ -2,7 +2,7 @@
 
 **Reusable design craft as verified code assets for humans and AI.**
 
-Cross-project **Vue 3 and React 18/19** design system and source component foundation (repo `margetrp-hub/AI-Design-System` · npm scope `@ai-design-system/*` · baseline **`v1.34.0`**).
+Cross-project **Vue 3 and React 18/19** design system and source component foundation (repo `margetrp-hub/AI-Design-System` · npm scope `@ai-design-system/*` · baseline **`v1.37.0`**).
 
 > **Scope Boundary**: This repository (`OHLao Craft UI` / `@ai-design-system/*`) ships cross-framework Vue/React components, W3C DTCG tokens, layered CSS, and native AI tooling; **`craft.ohlao.cfd`** (OHLao Craft Workshop) is the separate cloud hub for desktop/agent online skin packs.
 
@@ -10,12 +10,12 @@ Cross-project **Vue 3 and React 18/19** design system and source component found
 
 ![Original studio scene](docs/screenshots/studio.png)
 
-## What Ships in `v1.34.0`
+## What Ships in `v1.37.0`
 
 | Dimension | Verified Scale & Architecture |
 | --- | --- |
 | **Vue & React Parity** | **595 verified exports** (`305 Vue + 290 React`); `@ai-design-system/react` keeps `@radix-ui/react-slot` as its sole external dependency |
-| **Curated Theme Layer** | Zero-tab single-screen `UiAppearancePicker` with **4 primary styles** (`paper`, `liquid`, `frost-gold`, `ink`), **6 accent dots**, **3 fonts**, and `light / dark / system` modes |
+| **Theme Packs** | Zero-tab single-screen `UiAppearancePicker` showing **all 13 theme packs** by default (theme pack is the sole style entry) with `light / dark / system` modes; accent/font layers appear only when `palettes` / `fonts` are passed explicitly |
 | **Full Customization** | **12 `THEME_PACKS`** ↔ **12 `languages/<design>.css` slices**, **22 palettes**, **9 font stacks**, **7 surface textures**, and W3C DTCG `dtcg.tokens.json` |
 | **Skeletons & Cases** | **14 Vue `UiLayout` skeletons** + **12 interactive page templates** decoupled in `apps/catalog/src/cases/` (zero consumer bundle bloat) |
 | **Native AI Toolchain** | Zero-dependency **`ohlao-craft-ui` MCP Server**, `/llms.txt` index, per-component Markdown specs (`ui show --markdown` / `design://component/<name>`), `$ai-design-system` skill, and `doctor / brief / find / audit / optimize / sync` CLI |
@@ -47,7 +47,7 @@ Cross-project **Vue 3 and React 18/19** design system and source component found
 ![Centered administrator login](docs/screenshots/admin-login.png)
 ![Five-shape particle homepage](docs/screenshots/particle-home.png)
 
-## Quick Start & Consumption (`v1.34.0`)
+## Quick Start & Consumption (`v1.37.0`)
 
 Requires Node.js `22.12+`:
 

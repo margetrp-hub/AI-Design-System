@@ -1,4 +1,4 @@
-# OHLao Craft UI 组件接口 · 1.27.0
+# OHLao Craft UI 组件接口 · 1.37.0
 
 Vue 入口 `@ai-design-system/ui`（支持 `/core`、`/ai`、`/effects`、`/studio` 子路径），React 入口 `@ai-design-system/react`（支持 `/core`、`/ai`、`/effects` 子路径），共用 `@ai-design-system/tokens`（含 W3C DTCG 标准 `dtcg.tokens.json`、`appearance-presets.js` 与 4 语种 `i18n`）与 `@ai-design-system/styles` 的分层样式（`core.css / languages.css / 12 套单语言按需 languages/<design>.css / effects.css / ai.css / studio.css`、`layered.css` 或全量 `style.css`）。当前已验证 **305 个 Vue、290 个 React 生产组件（共 595 导出）**；API 表和可操作示例见[在线工坊](https://margetrp-hub.github.io/AI-Design-System/)（注意：本仓 `OHLao Craft UI` 为源码组件与令牌底座，客户端在线皮肤包分发站为独立的 `craft.ohlao.cfd`）。源码按 **L1 核心基础 / L2 光学动效 / L3 业务区块** 维护在 `packages/ui/src/<domain>/` 与 `packages/react/src/`，**12 套整页工坊样板**（含 8 套旗舰品牌吸收母版 + 4 套扩展行业样板）归属工坊 `apps/catalog/src/cases/`。`v1.2.0`–`v1.27.0` 完整建立 **默认精选 4 套主风格（`paper` / `liquid` / `frost-gold` / `ink`）+ 完整扩展 12 套 `THEME_PACKS` / 12 套视觉语言切片**、跨全站实战组件吸收（见 [project-absorption-ledger.md](project-absorption-ledger.md)）及微交互四问状态机图鉴（见 [microinteractions-catalog.md](microinteractions-catalog.md)）。
 
@@ -8,7 +8,7 @@ Vue 入口 `@ai-design-system/ui`（支持 `/core`、`/ai`、`/effects`、`/stud
 
 | 选型层级 / 代码分层 | 范围与推荐入口 |
 | --- | --- |
-| **第一级：Core 主力基础件（L1 · 日常 90% 必用）** | `UiTheme`（支持 12 套 `theme` 预设键）、`UiAppearancePicker`（默认单屏零标签精选 4 套主风格 + 6 颗点缀色 + 3 字体）、`UiSurface`（支持 `lensDepth`/`lensBend`/`lensDispersion`）、`UiButton`、`UiInput`、`UiTextarea`、`UiSelect`、`UiSwitch`、`UiCheckbox`、`UiRadioGroup`、`UiSlider`、`UiTabs`、`UiTable`、`UiDataTable`、`UiDialog`、`UiDrawer`、`UiPopover`、`UiPopconfirm`、`UiDropdownMenu`、`UiTooltip`、`UiBadge`、`UiAlert`、`UiToastProvider`、`UiEmptyState`、`UiLayout`（Vue）等核心原语 |
+| **第一级：Core 主力基础件（L1 · 日常 90% 必用）** | `UiTheme`（支持 12 套 `theme` 预设键）、`UiAppearancePicker`（默认单屏零标签直出全部 13 套主题包，点缀色/字体层显式传才出现）、`UiSurface`（支持 `lensDepth`/`lensBend`/`lensDispersion`）、`UiButton`、`UiInput`、`UiTextarea`、`UiSelect`、`UiSwitch`、`UiCheckbox`、`UiRadioGroup`、`UiSlider`、`UiTabs`、`UiTable`、`UiDataTable`、`UiDialog`、`UiDrawer`、`UiPopover`、`UiPopconfirm`、`UiDropdownMenu`、`UiTooltip`、`UiBadge`、`UiAlert`、`UiToastProvider`、`UiEmptyState`、`UiLayout`（Vue）等核心原语 |
 | **第二级：AI 与工作台套件（L3 AI / Workbench）** | `UiAgentShell`、`UiChatMessage`、`UiThinkingBlock`、`UiApprovalCard`、`UiCritiqueCard`、`UiPreviewBanner`、`UiThemeTokenEditor`、`UiCitationList`、`UiAiComposer`、`UiSlashCommandMenu`、`UiAgentPlanBar`、`UiTaskLog`、`UiLogStreamPanel`、`UiKanbanBoard`、`UiStatCard`、`UiFilterBar`、`UiPageHeader`、`UiCommand`、`UiExpandableSearch` |
 | **第三级：行业积木与光学/着色器实验室（L2 / 垂直域 · 按需选用）** | 垂直业务控件（`UiQrCode`、`UiSparkAreaChart`、`UiArcGauge`、`UiHeartbeatMatrix`、`UiDualCompare` 等）与光学/物理微交互（`UiLens`、`UiBackdrop`、`UiLiquidGlassDock`、`UiOpticalCommandBar`、`UiMagneticVernier`、`UiOrbitalMagnifier`、`UiLiquidMorphButton`、`UiGyroResonator`、`UiDitherCanvas`、`UiProgressiveBlur`、`UiMorphPopover`、`UiSlotCounter`、`UiRotaryDial`、`UiTaglineReveal`、`UiPullCordSwitch`、`UiElasticSlider`、`UiWaveLoader`、`UiMotionSurface`、`UiSlideToConfirm`、`UiLiquidActionButton`、`UiDynamicIsland`、`UiPaymentSeal`、`UiMagneticField`、`UiActionFeedbackButton`、`UiBookmarkToggle`、`UiNotificationBell`、`UiAnimatedChecklist`、`UiPaginationDots`、`UiRippleSurface`、原创「栖间」空间组件） |
 | **历史薄壳收敛（`@deprecated` 100% 兼容）** | `UiSegmentedControl`（正式分段控件，内部复用 `UiTabs variant="segment"` 弹性指示器，支持徽章/尺寸/等宽）；`UiRangeSlider`（双端薄壳，内部复用 `UiSlider`）；`UiIncidentBanner` / `UiQuotaAlertStrip` / `UiRuleAlertBanner` → 推荐 `<UiAlert>` 搭配 `tone` / `compact` / `live` / `#action` |
@@ -96,7 +96,7 @@ Vue 与 React 的 `UiTheme` / `themeAttrs` / `themeAttributes` 均支持一行�
 
 | 导出 | 接口与边界 |
 | --- | --- |
-| UiAppearancePicker | Vue `v-model:open/mode/modePreference/design/palette/font/fontSize/density`、React `mode/onModeChange/...`；默认零标签单屏呈现 **4 套精选主风格**（`DEFAULT_BUNDLES`）+ **6 颗点缀色**（`DEFAULT_PALETTES`）+ **3 套字体**（`DEFAULT_FONTS`）+ 4 档字号（`13–19px`）+ 双密度 + 三态 `light/dark/system` + 4 语种 i18n，同时支持传入全量 12 套 `ALL_BUNDLES` / 22 套 `ALL_PALETTES` / 9 套 `ALL_FONTS`、`inline` 与 `UiPopover` 触发及 `showReset` |
+| UiAppearancePicker | Vue `v-model:open/mode/modePreference/design/palette/font/fontSize/density`、React `mode/onModeChange/...`；默认零标签单屏呈现**全部 13 套主题包**（`ALL_BUNDLES`，含 `base` 基线包；主题包为唯一风格入口）+ 4 档字号（`13–19px`）+ 双密度 + 三态 `light/dark/system` + 4 语种 i18n；点缀色/字体冗余层默认删除，显式传 `palettes`（如 `ALL_PALETTES` 22 套）/ `fonts`（如 `ALL_FONTS` 9 套）才出现，精选子集可用 `DEFAULT_BUNDLES` / `DEFAULT_PALETTES` / `DEFAULT_FONTS`、`inline` 与 `UiPopover` 触发及 `showReset` |
 | UiPageHeader | `title/eyebrow/description`、`sticky/frosted/collapsible/autoHide/windowDrag`、`collapseThreshold/collapseProgress`、`tintColor/contrastThreshold`（调用 `resolveHeaderContrast` 自动反色）；桌面无边框拖拽区需在交互子元素加 `.ui-window-no-drag` |
 | UiExpandableSearch | Vue `v-model` + `open/defaultOpen/placeholder/clearable/collapseOnBlur` + `@submit`；React `value/onValueChange/onSubmit`；常态收起为图标按钮，点击展开输入框，Escape 关闭并返回焦点 |
 | UiFocusCards | `items: FocusCardItem[]`（含 `primary` 主卡标记）、`label`、Vue `@select` / React `onSelect`；桌面端一大两小非对称主次排版与聚焦虚化，移动端自动单列主卡置顶 |
@@ -207,7 +207,7 @@ conversation 的默认桌面高度为680px，可在布局元素覆盖 `--ui-layo
 | --- | --- | --- |
 | UiSlider | v-model: number[]；label；min / max / step；unit；ticks / tickLabels / showScale；bubble；formatValue；disabled；name；@commit | 单值或区间统一入口（`UiRangeSlider` 为双端薄壳），深渐变填充、纯白滑块、值气泡、刻度吸附，键盘/指针/提交事件；支持多个滑块。React 端同名同 API |
 | UiPinInput | v-model: string[]；label；length；mask；disabled；name；error；hint；size；separatorAfter；@complete(string) | OTP 验证码格：自动前进/退格回退、整串粘贴、错误抖动、焦点格高亮，`inputmode=numeric` + `autocomplete=one-time-code`；填满只发 complete，验证请求归宿主。React 端同名同 API |
-| UiTagsInput | v-model: string[]；label；max；disabled；name；hint；size；delimiter；addOnBlur | 标签进出动画、Enter/逗号添加、粘贴拆分、空输入退格删末、去重/超量提示与计数、删除钮 hover |
+| UiTagsInput | v-model: string[]；label；max；disabled；name；hint；size；delimiter；addOnBlur（React 端同名同 API） | 标签进出动画、Enter/逗号添加、粘贴拆分、空输入退格删末、去重/超量提示与计数、删除钮 hover |
 | UiCommand | v-model:open；items: UiMenuItem[]；title；description；@select(id) | 搜索、空结果、键盘与焦点返回；宿主绑定快捷键与执行动作 |
 | UiFilePicker | v-model: File[]；label；accept；maxBytes；maxFiles；multiple；disabled；@reject | 选择/拖放/移除、类型与大小/数量校验、去重；整个失败批次保留原选择，可重选；不调用上传接口 |
 | UiResizable | label；defaultSize；minSize；direction；@resize；first / second slots；ref.reset() | 双栏拖动、键盘调整、按钮/双击重置；窄容器上下堆叠且保留内容；非虚拟布局引擎 |
