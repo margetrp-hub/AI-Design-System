@@ -1205,28 +1205,29 @@
 /* ===================================================================== */
 
 .studio-shell.is-home[data-ui-design="ios"] {
-  --ui-glass-blur: 1.5px;
-  --ui-glass-saturation: 2.05;
-  --ui-glass-brightness: 1.07;
-  --home-glass-opacity: clamp(14%, calc(var(--ui-glass-tint, 44%) * 0.65), 86%);
+  --home-glass-base: var(--ui-surface);
+  --home-glass-opacity: clamp(8%, calc(8% + var(--ui-glass-tint, 14%) * 0.78), 86%);
+  --home-glass-card-opacity: clamp(14%, calc(14% + var(--ui-glass-tint, 14%) * 0.76), 90%);
+  --home-glass-sheen-hi: clamp(16%, calc(16% + var(--ui-glass-tint, 14%) * 0.34), 48%);
+  --home-glass-sheen-lo: clamp(4%, calc(4% + var(--ui-glass-tint, 14%) * 0.16), 20%);
   --ui-glass-fill:
     linear-gradient(
       165deg,
-      color-mix(in srgb, var(--ui-surface) 38%, transparent) 0%,
-      color-mix(in srgb, var(--ui-surface) 14%, transparent) 44%,
+      color-mix(in srgb, var(--home-glass-base) var(--home-glass-sheen-hi), transparent) 0%,
+      color-mix(in srgb, var(--home-glass-base) var(--home-glass-sheen-lo), transparent) 44%,
       color-mix(in srgb, var(--ui-accent) 6%, transparent) 100%
     ),
-    color-mix(in srgb, var(--ui-surface) var(--home-glass-opacity), transparent);
+    color-mix(in srgb, var(--home-glass-base) var(--home-glass-opacity), transparent);
   --home-glass-fill:
     linear-gradient(
       165deg,
-      color-mix(in srgb, var(--ui-surface) 44%, transparent) 0%,
-      color-mix(in srgb, var(--ui-surface) 20%, transparent) 48%,
+      color-mix(in srgb, var(--home-glass-base) var(--home-glass-sheen-hi), transparent) 0%,
+      color-mix(in srgb, var(--home-glass-base) var(--home-glass-sheen-lo), transparent) 48%,
       color-mix(in srgb, var(--ui-info) 8%, transparent) 100%
     ),
-    color-mix(in srgb, var(--ui-surface) calc(var(--home-glass-opacity) + 4%), transparent);
-  --home-glass-fill-subtle: color-mix(in srgb, var(--ui-surface) 16%, transparent);
-  --home-glass-fill-hover: color-mix(in srgb, var(--ui-surface) 44%, transparent);
+    color-mix(in srgb, var(--home-glass-base) var(--home-glass-card-opacity), transparent);
+  --home-glass-fill-subtle: color-mix(in srgb, var(--home-glass-base) clamp(8%, calc(8% + var(--ui-glass-tint, 14%) * 0.34), 42%), transparent);
+  --home-glass-fill-hover: color-mix(in srgb, var(--home-glass-base) clamp(24%, calc(24% + var(--ui-glass-tint, 14%) * 0.42), 66%), transparent);
   --home-glass-border: color-mix(in srgb, var(--ui-surface) 84%, var(--ui-border));
   --home-glass-divider: color-mix(in srgb, var(--ui-text) 10%, color-mix(in srgb, var(--ui-surface) 58%, transparent));
   --home-glass-shadow:
@@ -1235,28 +1236,32 @@
     var(--ui-shadow-lg);
 }
 
+.studio-shell.is-home[data-ui-design="ios"][data-ui-glass="tinted"] {
+  --home-glass-base: color-mix(in srgb, #dff1ff 26%, var(--ui-surface));
+  --home-glass-border: color-mix(in srgb, #7dd3fc 44%, var(--ui-border));
+}
+
 .studio-shell.is-home[data-ui-design="ios"][data-ui-mode="dark"] {
-  --ui-glass-blur: 2px;
-  --ui-glass-saturation: 1.95;
-  --ui-glass-brightness: 1.1;
-  --home-glass-opacity: clamp(24%, calc(var(--ui-glass-tint, 44%) * 0.85), 90%);
+  --home-glass-base: var(--ui-surface);
+  --home-glass-opacity: clamp(16%, calc(16% + var(--ui-glass-tint, 14%) * 0.74), 90%);
+  --home-glass-card-opacity: clamp(22%, calc(22% + var(--ui-glass-tint, 14%) * 0.70), 92%);
   --ui-glass-fill:
     linear-gradient(
       165deg,
       color-mix(in srgb, var(--ui-text) 12%, transparent) 0%,
-      color-mix(in srgb, var(--ui-raised) 28%, transparent) 48%,
+      color-mix(in srgb, var(--ui-raised) 18%, transparent) 48%,
       color-mix(in srgb, var(--ui-info) 10%, transparent) 100%
     ),
-    color-mix(in srgb, var(--ui-surface) var(--home-glass-opacity), transparent);
+    color-mix(in srgb, var(--home-glass-base) var(--home-glass-opacity), transparent);
   --home-glass-fill:
     linear-gradient(
       165deg,
       color-mix(in srgb, var(--ui-text) 12%, transparent) 0%,
-      color-mix(in srgb, var(--ui-raised) 36%, transparent) 52%,
+      color-mix(in srgb, var(--ui-raised) 22%, transparent) 52%,
       color-mix(in srgb, var(--ui-accent) 10%, transparent) 100%
     ),
-    color-mix(in srgb, var(--ui-surface) calc(var(--home-glass-opacity) + 6%), transparent);
-  --home-glass-fill-subtle: color-mix(in srgb, var(--ui-surface) 22%, transparent);
+    color-mix(in srgb, var(--home-glass-base) var(--home-glass-card-opacity), transparent);
+  --home-glass-fill-subtle: color-mix(in srgb, var(--home-glass-base) clamp(12%, calc(12% + var(--ui-glass-tint, 14%) * 0.32), 44%), transparent);
   --home-glass-fill-hover: color-mix(in srgb, var(--ui-raised) 56%, transparent);
   --home-glass-border: color-mix(in srgb, var(--ui-text) 20%, transparent);
   --home-glass-divider: color-mix(in srgb, var(--ui-text) 14%, transparent);
@@ -1272,18 +1277,9 @@
     var(--ui-overlay-shadow);
 }
 
-.studio-shell.is-home[data-ui-design="ios"][data-ui-glass="regular"] {
-  --ui-glass-blur: 10px;
-  --ui-glass-saturation: 1.72;
-  --ui-glass-brightness: 1.03;
-  --home-glass-opacity: clamp(28%, calc(var(--ui-glass-tint, 44%) * 0.92), 88%);
-}
-
-.studio-shell.is-home[data-ui-design="ios"][data-ui-glass="tinted"] {
-  --ui-glass-blur: 16px;
-  --ui-glass-saturation: 1.35;
-  --ui-glass-brightness: 1.01;
-  --home-glass-opacity: clamp(66%, calc(var(--ui-glass-tint, 44%) + 26%), 94%);
+.studio-shell.is-home[data-ui-design="ios"][data-ui-mode="dark"][data-ui-glass="tinted"] {
+  --home-glass-base: color-mix(in srgb, #0e2440 38%, var(--ui-surface));
+  --home-glass-border: color-mix(in srgb, #7dd3fc 24%, transparent);
 }
 
 .studio-shell.is-home[data-ui-design="glass"] {
@@ -1402,12 +1398,12 @@
   z-index: 0;
 }
 
-/* Clear Liquid Glass Secondary Cards in ios — pure GPU specular translucent fill (zero scroll-jank multi-blur) */
+/* Clear Liquid Glass Secondary Cards in ios — live glass optics driven by --ui-glass-tint & --ui-glass-blur */
 .studio-shell.is-home[data-ui-design="ios"] .home-style-card {
   border-color: var(--home-glass-border);
   background: var(--home-glass-fill);
-  -webkit-backdrop-filter: blur(var(--ui-blur-sm)) saturate(185%) brightness(1.05);
-  backdrop-filter: blur(var(--ui-blur-sm)) saturate(185%) brightness(1.05);
+  -webkit-backdrop-filter: blur(var(--ui-glass-blur, 1.5px)) saturate(var(--ui-glass-saturation, 1.85)) brightness(var(--ui-glass-brightness, 1.05));
+  backdrop-filter: blur(var(--ui-glass-blur, 1.5px)) saturate(var(--ui-glass-saturation, 1.85)) brightness(var(--ui-glass-brightness, 1.05));
   box-shadow: var(--home-glass-shadow);
   corner-shape: squircle;
   contain: layout style;
@@ -1415,7 +1411,7 @@
 
 .studio-shell.is-home[data-ui-design="ios"] .home-gallery-card {
   border-color: var(--home-glass-border);
-  background: color-mix(in srgb, var(--ui-surface) 64%, transparent);
+  background: var(--home-glass-fill);
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
   box-shadow: var(--home-glass-shadow);
@@ -1424,13 +1420,14 @@
 }
 
 .studio-shell.is-home[data-ui-design="ios"][data-ui-mode="dark"] .home-gallery-card {
-  background: color-mix(in srgb, var(--ui-raised) 66%, transparent);
+  background: var(--home-glass-fill);
 }
 
-/* Pause large-area SVG displacement during active scroll gestures; keep tiny navbar live 60fps */
-:root[data-ui-scrolling="true"] .studio-shell.is-home[data-ui-design="ios"] :is(.home-stage-frame, .home-pair-frame) > .ui-lens {
-  -webkit-backdrop-filter: blur(var(--ui-blur-sm)) saturate(180%) brightness(1.04);
-  backdrop-filter: blur(var(--ui-blur-sm)) saturate(180%) brightness(1.04);
+/* Pause large-area SVG displacement during active scroll or slider drag; zero jank 120fps */
+:root[data-ui-scrolling="true"] .studio-shell.is-home[data-ui-design="ios"] :is(.home-stage-frame, .home-pair-frame) > .ui-lens,
+:root[data-ui-glass-dragging="true"] .studio-shell.is-home[data-ui-design="ios"] :is(.home-navbar, .home-stage-frame, .home-pair-frame) > .ui-lens {
+  -webkit-backdrop-filter: blur(var(--ui-glass-blur, 1.5px)) saturate(var(--ui-glass-saturation, 1.85)) brightness(var(--ui-glass-brightness, 1.05));
+  backdrop-filter: blur(var(--ui-glass-blur, 1.5px)) saturate(var(--ui-glass-saturation, 1.85)) brightness(var(--ui-glass-brightness, 1.05));
 }
 
 /* Frost Glass Slabs in glass (frost-gold / frost) — keep blur on focal slabs, GPU tint on 12 gallery cards */

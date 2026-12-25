@@ -5,6 +5,16 @@ All notable changes to **OHLao Craft UI** (`@ai-design-system/*`) are documented
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.40.2] - 2026-12-25
+
+### Fixed & Improved
+
+- **Unified Liquid-to-Glacier 0%–100% Frost Spectrum & Zero-ReRender 120fps Drag (`UiAppearancePicker`, `tokens`, `styles`, `home.css`)**:
+  - Realigned the Liquid Glass adjustment strip onto one intuitive left-to-right axis: **`0%` (far left · 清透 / Clear)** reproduces homepage crystal liquid refraction (`blur(1.5px)`, `~8–14%` tint), **`48%` (柔霜 / Frosted)** delivers balanced Apple frosted glass (`blur(16px)`), and **`84%–100%` (far right · 冰川 / Glacier)** shifts continuously into cool icy glacier frost (`blur(20px)`, icy glacier tint).
+  - Synced the 3 preset buttons (`清透` / `柔霜` / `冰川`) bidirectionally with the `0%–100%` slider and updated `THEME_PACKS.liquid` default `transparency` to `86` (`14%` frost) for instant crystal-clear liquid glass out of the box.
+  - Eliminated drag stutter completely: pointer dragging performs zero Vue/React component re-renders (updating only range fill, numeric label, and cached `.ui-theme` / `:root` `--ui-glass-tint` inside `rAF`, pausing `UiLens` SVG `feDisplacementMap` via `data-ui-glass-dragging="true"`, and committing reactive state once on pointer release).
+  - Removed hardcoded glass blur/opacity overrides in `apps/catalog/src/home.css` so the homepage hero stage, navbar, style cards, and gallery cards all morph smoothly from crystal liquid to glacier frost.
+
 ## [1.40.1] - 2026-12-25
 
 ### Fixed & Improved

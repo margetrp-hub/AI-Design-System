@@ -136,8 +136,8 @@ export const UI_MESSAGES = Object.freeze({
       glassVariantLabel: "质感",
       glassClear: "清透",
       glassRegular: "柔霜",
-      glassTinted: "高对比",
-      glassTransparencyLabel: "通透度",
+      glassTinted: "冰川",
+      glassTransparencyLabel: "雾度",
     }),
   }),
   "en-US": Object.freeze({
@@ -244,8 +244,8 @@ export const UI_MESSAGES = Object.freeze({
       glassVariantLabel: "Finish",
       glassClear: "Clear",
       glassRegular: "Frosted",
-      glassTinted: "Tinted",
-      glassTransparencyLabel: "Opacity",
+      glassTinted: "Glacier",
+      glassTransparencyLabel: "Frost",
     }),
   }),
   "ja-JP": Object.freeze({
@@ -352,8 +352,8 @@ export const UI_MESSAGES = Object.freeze({
       glassVariantLabel: "質感",
       glassClear: "クリア",
       glassRegular: "フロスト",
-      glassTinted: "高コントラスト",
-      glassTransparencyLabel: "透過度",
+      glassTinted: "グレイシャー",
+      glassTransparencyLabel: "フロスト度",
     }),
   }),
   "ar-SA": Object.freeze({
@@ -460,8 +460,8 @@ export const UI_MESSAGES = Object.freeze({
       glassVariantLabel: "الملمس",
       glassClear: "شفاف",
       glassRegular: "ضبابي",
-      glassTinted: "عالي التباين",
-      glassTransparencyLabel: "الشفافية",
+      glassTinted: "جليدي",
+      glassTransparencyLabel: "الضبابية",
     }),
   }),
 });

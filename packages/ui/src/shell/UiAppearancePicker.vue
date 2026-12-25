@@ -308,34 +308,78 @@ function selectPalette(value: string) {
   emit("update:palette", value);
 }
 
+const GLASS_PRESET_FROST: Record<"clear" | "regular" | "tinted", number> = {
+  clear: 14,
+  regular: 48,
+  tinted: 84,
+};
+
+function frostToGlassVariant(frost: number): "clear" | "regular" | "tinted" {
+  if (frost <= 33) return "clear";
+  if (frost <= 68) return "regular";
+  return "tinted";
+}
+
+function clampTransparencyValue(v: number | undefined, fallback = 86): number {
+  const n = v !== undefined && Number.isFinite(v) ? v : fallback;
+  return Math.max(0, Math.min(100, Math.round(n)));
+}
+
 const localGlassVariant = ref<"clear" | "regular" | "tinted">(props.glassVariant ?? "clear");
-const localTransparency = ref<number>(props.transparency ?? 56);
-const isDraggingTransparency = ref(false);
+const localTransparency = ref<number>(clampTransparencyValue(props.transparency, 86));
+const glassMetaRef = ref<HTMLElement | null>(null);
+const glassValRef = ref<HTMLElement | null>(null);
+const glassRangeRef = ref<HTMLInputElement | null>(null);
+let isDraggingGlass = false;
 let transparencyRaf = 0;
-let pendingTransparencyValue: number | null = null;
-let dragThemeScope: HTMLElement | null = null;
+let pendingFrostValue: number | null = null;
+let dragLastVariant: "clear" | "regular" | "tinted" | null = null;
+let dragTargetRoots: HTMLElement[] = [];
 let detachDragWindowListeners: (() => void) | null = null;
 
-function applyGlassTintFast(value: number, scopeEl?: HTMLElement | null) {
+function collectGlassRoots(): HTMLElement[] {
+  if (typeof document === "undefined") return [];
+  const roots = new Set<HTMLElement>([document.documentElement]);
+  document.querySelectorAll<HTMLElement>(".ui-theme").forEach((el) => roots.add(el));
+  return Array.from(roots);
+}
+
+function labelForGlassTier(tier: "clear" | "regular" | "tinted"): string {
+  return tier === "clear"
+    ? msg.value.glassClear
+    : tier === "regular"
+      ? msg.value.glassRegular
+      : msg.value.glassTinted;
+}
+
+function applyGlassFrostFast(frost: number, roots: HTMLElement[], forceVariant = false) {
   if (typeof document === "undefined") return;
-  const tint = `${100 - value}%`;
-  document.documentElement.style.setProperty("--ui-glass-tint", tint);
-  if (scopeEl && scopeEl !== document.documentElement) {
-    scopeEl.style.setProperty("--ui-glass-tint", tint);
+  const clampedFrost = Math.max(0, Math.min(100, Math.round(frost)));
+  const tint = `${clampedFrost}%`;
+  const nextVariant = frostToGlassVariant(clampedFrost);
+  const variantChanged = forceVariant || dragLastVariant !== nextVariant;
+  dragLastVariant = nextVariant;
+  const list = roots.length ? roots : collectGlassRoots();
+  for (const el of list) {
+    el.style.setProperty("--ui-glass-tint", tint);
+    if (variantChanged) {
+      el.setAttribute("data-ui-glass", nextVariant);
+      el.setAttribute("data-ui-glass-variant", nextVariant);
+    }
   }
 }
 
-function scheduleGlassTintFast(value: number, scopeEl?: HTMLElement | null) {
-  pendingTransparencyValue = value;
+function scheduleGlassFrostFast(frost: number) {
+  pendingFrostValue = frost;
   if (typeof window === "undefined" || typeof window.requestAnimationFrame !== "function") {
-    applyGlassTintFast(value, scopeEl);
+    applyGlassFrostFast(frost, dragTargetRoots);
     return;
   }
   if (transparencyRaf) return;
   transparencyRaf = window.requestAnimationFrame(() => {
     transparencyRaf = 0;
-    if (pendingTransparencyValue !== null) {
-      applyGlassTintFast(pendingTransparencyValue, scopeEl);
+    if (pendingFrostValue !== null) {
+      applyGlassFrostFast(pendingFrostValue, dragTargetRoots);
     }
   });
 }
@@ -349,29 +393,35 @@ function endTransparencyDrag(commit = true) {
     window.cancelAnimationFrame(transparencyRaf);
     transparencyRaf = 0;
   }
-  const wasDragging = isDraggingTransparency.value;
-  isDraggingTransparency.value = false;
+  const wasDragging = isDraggingGlass;
+  isDraggingGlass = false;
   if (typeof document !== "undefined") {
     document.documentElement.removeAttribute("data-ui-glass-dragging");
   }
-  const finalVal = pendingTransparencyValue ?? localTransparency.value;
-  pendingTransparencyValue = null;
-  const scopeEl = dragThemeScope;
-  dragThemeScope = null;
-  if (!wasDragging) return;
-  applyGlassTintFast(finalVal, scopeEl);
+  const finalFrost = pendingFrostValue;
+  pendingFrostValue = null;
+  const roots = dragTargetRoots;
+  dragTargetRoots = [];
+  dragLastVariant = null;
+  if (!wasDragging || finalFrost === null) return;
+  const finalTransparency = Math.max(0, Math.min(100, 100 - Math.round(finalFrost)));
+  const finalVariant = frostToGlassVariant(finalFrost);
+  applyGlassFrostFast(finalFrost, roots, true);
+  localTransparency.value = finalTransparency;
+  localGlassVariant.value = finalVariant;
   if (commit) {
-    emit("update:transparency", finalVal);
-    if (!instance?.vnode.props?.["onUpdate:transparency"]) {
-      applyAppearanceToRoot({ transparency: finalVal });
+    emit("update:glassVariant", finalVariant);
+    emit("update:transparency", finalTransparency);
+    if (!instance?.vnode.props?.["onUpdate:glassVariant"] && !instance?.vnode.props?.["onUpdate:transparency"]) {
+      applyAppearanceToRoot({ glassVariant: finalVariant, transparency: finalTransparency });
     }
   }
 }
 
-function handleTransparencyPointerDown(event: PointerEvent) {
-  isDraggingTransparency.value = true;
-  const target = event.currentTarget as HTMLElement | null;
-  dragThemeScope = target?.closest?.(".ui-theme") as HTMLElement | null;
+function handleTransparencyPointerDown() {
+  isDraggingGlass = true;
+  dragTargetRoots = collectGlassRoots();
+  dragLastVariant = activeGlassVariant.value;
   if (typeof document !== "undefined") {
     document.documentElement.setAttribute("data-ui-glass-dragging", "true");
   }
@@ -394,23 +444,23 @@ onUnmounted(() => {
 watch(
   () => props.glassVariant,
   (v) => {
-    if (v) localGlassVariant.value = v;
+    if (!isDraggingGlass && v) localGlassVariant.value = v;
   },
 );
 watch(
   () => props.transparency,
   (v) => {
-    if (!isDraggingTransparency.value && v !== undefined && Number.isFinite(v)) {
-      localTransparency.value = Math.max(20, Math.min(85, Math.round(v)));
+    if (!isDraggingGlass && v !== undefined && Number.isFinite(v)) {
+      localTransparency.value = clampTransparencyValue(v, 86);
     }
   },
 );
 const activeGlassVariant = computed<"clear" | "regular" | "tinted">(() => props.glassVariant ?? localGlassVariant.value);
-const activeTransparency = computed<number>(() => {
-  const raw = isDraggingTransparency.value ? localTransparency.value : (props.transparency ?? localTransparency.value);
-  return Math.max(20, Math.min(85, Math.round(Number.isFinite(raw) ? raw : 56)));
-});
-const glassFillPct = computed(() => `${(((activeTransparency.value - 20) / 65) * 100).toFixed(1)}%`);
+const activeTransparency = computed<number>(() =>
+  clampTransparencyValue(props.transparency ?? localTransparency.value, 86),
+);
+const activeFrost = computed<number>(() => Math.max(0, Math.min(100, 100 - activeTransparency.value)));
+const glassFillPct = computed(() => `${activeFrost.value}%`);
 const isLiquidGlassActive = computed(() => {
   if (props.showGlassControls === false) return false;
   if (props.showGlassControls === true) return true;
@@ -419,50 +469,51 @@ const isLiquidGlassActive = computed(() => {
 const glassVariantOptions = computed<ReadonlyArray<{ value: "clear" | "regular" | "tinted"; label: string }>>(() =>
   DEFAULT_GLASS_VARIANTS.map((opt: AppearanceGlassVariantOption) => ({
     value: opt.value,
-    label:
-      opt.value === "clear"
-        ? msg.value.glassClear
-        : opt.value === "regular"
-          ? msg.value.glassRegular
-          : msg.value.glassTinted,
+    label: labelForGlassTier(opt.value),
   })),
 );
-const activeGlassMeta = computed(() => {
-  const found = glassVariantOptions.value.find((o) => o.value === activeGlassVariant.value);
-  return `${found?.label ?? msg.value.glassClear} · ${activeTransparency.value}%`;
-});
+const activeGlassMeta = computed(() => `${labelForGlassTier(activeGlassVariant.value)} · ${activeFrost.value}%`);
 function selectGlassVariant(next: "clear" | "regular" | "tinted") {
+  const nextFrost = GLASS_PRESET_FROST[next];
+  const nextTransparency = 100 - nextFrost;
   localGlassVariant.value = next;
+  localTransparency.value = nextTransparency;
+  applyGlassFrostFast(nextFrost, collectGlassRoots(), true);
   emit("update:glassVariant", next);
+  emit("update:transparency", nextTransparency);
   if (!instance?.vnode.props?.["onUpdate:glassVariant"]) {
-    applyAppearanceToRoot({ glassVariant: next });
+    applyAppearanceToRoot({ glassVariant: next, transparency: nextTransparency });
   }
 }
 function handleTransparencyInput(event: Event) {
   const target = event.target as HTMLInputElement;
   const raw = Number(target.value);
   if (!Number.isFinite(raw)) return;
-  const clamped = Math.max(20, Math.min(85, Math.round(raw)));
-  localTransparency.value = clamped;
-  const scopeEl = dragThemeScope ?? (target.closest?.(".ui-theme") as HTMLElement | null);
-  if (isDraggingTransparency.value) {
-    scheduleGlassTintFast(clamped, scopeEl);
+  const frost = Math.max(0, Math.min(100, Math.round(raw)));
+  const nextTransparency = 100 - frost;
+  const nextVariant = frostToGlassVariant(frost);
+  if (isDraggingGlass) {
+    target.style.setProperty("--ap-fill", `${frost}%`);
+    if (glassValRef.value) glassValRef.value.textContent = `${frost}%`;
+    if (glassMetaRef.value) glassMetaRef.value.textContent = `${labelForGlassTier(nextVariant)} · ${frost}%`;
+    scheduleGlassFrostFast(frost);
     return;
   }
-  applyGlassTintFast(clamped, scopeEl);
-  emit("update:transparency", clamped);
+  localTransparency.value = nextTransparency;
+  localGlassVariant.value = nextVariant;
+  applyGlassFrostFast(frost, collectGlassRoots(), true);
+  emit("update:glassVariant", nextVariant);
+  emit("update:transparency", nextTransparency);
   if (!instance?.vnode.props?.["onUpdate:transparency"]) {
-    applyAppearanceToRoot({ transparency: clamped });
+    applyAppearanceToRoot({ glassVariant: nextVariant, transparency: nextTransparency });
   }
 }
 function handleTransparencyChange(event: Event) {
   const raw = Number((event.target as HTMLInputElement).value);
   if (Number.isFinite(raw)) {
-    const clamped = Math.max(20, Math.min(85, Math.round(raw)));
-    localTransparency.value = clamped;
-    pendingTransparencyValue = clamped;
+    pendingFrostValue = Math.max(0, Math.min(100, Math.round(raw)));
   }
-  if (isDraggingTransparency.value) {
+  if (isDraggingGlass) {
     endTransparencyDrag(true);
   }
 }
@@ -471,7 +522,7 @@ function handleReset() {
   endTransparencyDrag(false);
   guardThemeSwitch();
   localGlassVariant.value = "clear";
-  localTransparency.value = 56;
+  localTransparency.value = 86;
   emit("reset");
 }
 
@@ -872,7 +923,7 @@ function handlePanelKeyDown(event: KeyboardEvent) {
       <div v-if="isLiquidGlassActive" class="ui-ap-glass-strip" role="region" :aria-label="msg.glassControlsLabel">
         <div class="ui-ap-section-head">
           <span class="ui-ap-section-label">{{ msg.glassControlsLabel }}</span>
-          <span class="ui-ap-section-meta">{{ activeGlassMeta }}</span>
+          <span ref="glassMetaRef" class="ui-ap-section-meta">{{ activeGlassMeta }}</span>
         </div>
         <div class="ui-ap-compact-row">
           <span class="ui-ap-section-label">{{ msg.glassVariantLabel }}</span>
@@ -895,15 +946,16 @@ function handlePanelKeyDown(event: KeyboardEvent) {
           <label :for="`${baseId}-glass-alpha`" class="ui-ap-section-label">{{ msg.glassTransparencyLabel }}</label>
           <div class="ui-ap-glass-slider-wrap">
             <input
+              ref="glassRangeRef"
               :id="`${baseId}-glass-alpha`"
               type="range"
               class="ui-ap-glass-range"
-              min="20"
-              max="85"
+              min="0"
+              max="100"
               step="1"
-              :value="activeTransparency"
+              :value="activeFrost"
               :aria-label="msg.glassTransparencyLabel"
-              :aria-valuetext="`${activeTransparency}%`"
+              :aria-valuetext="`${activeFrost}%`"
               :style="{ '--ap-fill': glassFillPct }"
               @pointerdown="handleTransparencyPointerDown"
               @pointerup="endTransparencyDrag(true)"
@@ -911,7 +963,7 @@ function handlePanelKeyDown(event: KeyboardEvent) {
               @input="handleTransparencyInput"
               @change="handleTransparencyChange"
             />
-            <span class="ui-ap-glass-val">{{ activeTransparency }}%</span>
+            <span ref="glassValRef" class="ui-ap-glass-val">{{ activeFrost }}%</span>
           </div>
         </div>
       </div>

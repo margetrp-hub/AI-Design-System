@@ -1,20 +1,4 @@
-/* ============================================================
-   Liquid Glass material (Apple-grade) — v1.32.0
-   Specular edge highlight, refraction tint, inner glow,
-   continuous (squircle) corners, layered soft shadow.
-   Consume via data-ui-material="liquid" / data-ui-design="glass"
-   on UiTheme, or .ui-liquid-glass on any surface. Projects get
-   the texture by consuming tokens — no per-project CSS.
-
-   DISCIPLINE (ops sync 2026-12-24, docs/ops-sync-plan.md):
-   glass goes on CONTROLS only (capsules, round buttons, tabs,
-   toast, floating topbar). Panels/cards/sidebar/dialog/menu/
-   popover/command stay opaque neutral with edge highlight only —
-   whole-panel translucency reads as fog and kills contrast.
-   Hover is glass language (light sweep, lift, press deform),
-   never whole-row tint. data-ui-design="glass" remains the
-   artistic all-glass theme exception.
-   ============================================================ */
+/* Liquid Glass material (Apple-grade) — specular edge, refraction tint, squircle corners */
 
 :where(.ui-theme) {
   --ui-lg-blur: 22px;
@@ -54,9 +38,10 @@
     0 10px 26px -8px rgba(0, 0, 0, 0.62),
     0 24px 56px -14px rgba(0, 0, 0, 0.78);
 }
-:where(.ui-theme[data-ui-glass="clear"]){--ui-lg-blur:3px;--ui-lg-tint:clamp(10%,calc(var(--ui-glass-tint,44%)*0.52),68%);--ui-lg-saturate:2.05;--ui-lg-brightness:1.07}
-:where(.ui-theme[data-ui-glass="regular"]){--ui-lg-blur:16px;--ui-lg-tint:clamp(22%,var(--ui-glass-tint,44%),88%);--ui-lg-saturate:1.7;--ui-lg-brightness:1.03}
-:where(.ui-theme[data-ui-glass="tinted"]){--ui-lg-blur:18px;--ui-lg-tint:max(var(--ui-glass-tint,44%),76%);--ui-lg-saturate:1.35;--ui-lg-brightness:1.01}
+:where(.ui-theme[data-ui-glass="clear"]){--ui-lg-blur:1.5px;--ui-lg-tint:clamp(8%,calc(8% + var(--ui-glass-tint,14%)*0.75),84%);--ui-lg-saturate:2.05;--ui-lg-brightness:1.07}
+:where(.ui-theme[data-ui-glass="regular"]){--ui-lg-blur:16px;--ui-lg-tint:clamp(12%,calc(10% + var(--ui-glass-tint,48%)*0.78),88%);--ui-lg-saturate:1.7;--ui-lg-brightness:1.03}
+:where(.ui-theme[data-ui-glass="tinted"]){--ui-lg-blur:20px;--ui-lg-tint:clamp(20%,calc(14% + var(--ui-glass-tint,84%)*0.76),92%);--ui-lg-saturate:1.35;--ui-lg-brightness:1.01}
+:root[data-ui-glass-dragging="true"] .ui-lens[data-refraction="true"]{backdrop-filter:blur(var(--ui-glass-blur,1.5px)) saturate(var(--ui-glass-saturation,1.85)) brightness(var(--ui-glass-brightness,1.05));-webkit-backdrop-filter:blur(var(--ui-glass-blur,1.5px)) saturate(var(--ui-glass-saturation,1.85)) brightness(var(--ui-glass-brightness,1.05))}
 
 /* core glass surface recipe */
 .ui-liquid-glass,

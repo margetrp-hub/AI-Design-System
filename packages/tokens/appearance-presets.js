@@ -8,9 +8,9 @@ export const DEFAULT_FONT_STOPS = Object.freeze([
 export const DEFAULT_FONT_SIZE_STOPS = DEFAULT_FONT_STOPS;
 
 export const DEFAULT_GLASS_VARIANTS = Object.freeze([
-  { value: "clear", label: "清透", description: "高透液态折射" },
-  { value: "regular", label: "柔霜", description: "冰川冷霜磨砂" },
-  { value: "tinted", label: "高对比", description: "浓底清晰易读" },
+  { value: "clear", label: "清透", description: "首页级水晶液态折射" },
+  { value: "regular", label: "柔霜", description: "苹果均衡柔霜玻璃" },
+  { value: "tinted", label: "冰川", description: "冰川厚霜高对比雾面" },
 ]);
 
 export const DEFAULT_DENSITIES = Object.freeze([
@@ -144,7 +144,7 @@ export const THEME_PACKS = Object.freeze({
     mode: "light",
     material: "liquid",
     glassVariant: "clear",
-    transparency: 56,
+    transparency: 86,
     decoration: "gradient",
     font: "system",
     headingFont: "system",

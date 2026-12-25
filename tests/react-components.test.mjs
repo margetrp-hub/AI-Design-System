@@ -855,7 +855,8 @@ test("React UiAppearancePicker SSR renders single-screen curated themes, swatch 
   assert.match(liquidPickerHtml, /ui-ap-glass-strip/);
   assert.match(liquidPickerHtml, /液态玻璃调节/);
   assert.match(liquidPickerHtml, /柔霜/);
-  assert.match(liquidPickerHtml, /64%/);
+  assert.match(liquidPickerHtml, /冰川/);
+  assert.match(liquidPickerHtml, /36%/);
 
   const nonLiquidPickerHtml = renderToStaticMarkup(
     h(ReactCore.UiAppearancePicker, {
