@@ -883,6 +883,23 @@ test("React UiAppearancePicker SSR renders single-screen curated themes, swatch 
   assert.match(glowHtml, /data-trigger="hover"/);
   assert.match(glowHtml, /data-frame="flush"/);
   assert.match(glowHtml, /data-dual="true"/);
+
+  const badgeCraftHtml = renderToStaticMarkup(
+    h(
+      "div",
+      null,
+      h(ReactCore.UiBadge, { variant: "dot", tone: "warning" }, "预警"),
+      h(ReactCore.UiBadge, { tone: "warning", prefix: "预警" }, "老客户端失效 Key 重试"),
+      h(ReactCore.UiBadge, { variant: "quiet", mono: true }, "/v1/chat/completions"),
+    ),
+  );
+  assert.match(badgeCraftHtml, /data-variant="dot"/);
+  assert.match(badgeCraftHtml, /ui-badge-dot/);
+  assert.match(badgeCraftHtml, /data-variant="compound"/);
+  assert.match(badgeCraftHtml, /ui-badge-prefix/);
+  assert.match(badgeCraftHtml, /ui-badge-body/);
+  assert.match(badgeCraftHtml, /data-variant="quiet"/);
+  assert.match(badgeCraftHtml, /data-mono="true"/);
 });
 
 test("React optical & zero-GC components SSR render semantic stages safely", () => {

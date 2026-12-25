@@ -935,8 +935,11 @@ export const UiSurface = forwardRef<HTMLDivElement, UiSurfaceProps>(
   },
 );
 
-export interface UiBadgeProps extends ComponentPropsWithoutRef<"span"> {
+export interface UiBadgeProps extends Omit<ComponentPropsWithoutRef<"span">, "prefix"> {
   tone?: "neutral" | "accent" | "info" | "success" | "warning" | "danger";
+  variant?: "pill" | "dot" | "compound" | "quiet";
+  prefix?: ReactNode;
+  mono?: boolean;
   color?: CategoryColor;
   value?: string | number;
   /** Replay the pop animation when `value` changes. Defaults to true. */
@@ -945,6 +948,9 @@ export interface UiBadgeProps extends ComponentPropsWithoutRef<"span"> {
 
 export function UiBadge({
   tone = "neutral",
+  variant,
+  prefix,
+  mono = false,
   color,
   value,
   pop = true,
@@ -955,6 +961,8 @@ export function UiBadge({
 }: UiBadgeProps) {
   const [popping, setPopping] = useState(false);
   const prevValueRef = useRef(value);
+  const hasPrefix = prefix !== undefined && prefix !== null && prefix !== "";
+  const resolvedVariant = variant ?? (hasPrefix ? "compound" : "pill");
 
   useEffect(() => {
     const prev = prevValueRef.current;
@@ -970,6 +978,8 @@ export function UiBadge({
       {...props}
       className={classes("ui-badge", className)}
       data-tone={tone}
+      data-variant={resolvedVariant !== "pill" ? resolvedVariant : undefined}
+      data-mono={mono ? "true" : undefined}
       data-ui-color={tone === "neutral" ? color : undefined}
       data-pop={popping ? "true" : undefined}
       onAnimationEnd={(event) => {
@@ -977,7 +987,17 @@ export function UiBadge({
         onAnimationEnd?.(event);
       }}
     >
-      {value ?? children}
+      {resolvedVariant === "dot" ? (
+        <span className="ui-badge-dot" aria-hidden="true" />
+      ) : null}
+      {resolvedVariant === "compound" && hasPrefix ? (
+        <>
+          <span className="ui-badge-prefix">{prefix}</span>
+          <span className="ui-badge-body">{value ?? children}</span>
+        </>
+      ) : (
+        (value ?? children)
+      )}
     </span>
   );
 }

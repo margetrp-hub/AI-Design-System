@@ -5,6 +5,15 @@ All notable changes to **OHLao Craft UI** (`@ai-design-system/*`) are documented
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.40.0] - 2026-12-25
+
+### Added & Improved
+
+- **Zero-Badge-Soup `UiBadge` Craft System (`dot` + `compound` + `quiet` on Vue 3 & React 19, `packages/styles/src/core-base.css`, `packages/ui/src/primitives/UiBadge.vue`, `packages/react/src/primitives/primitives.tsx`)**:
+  - Added **`variant="dot"`** (Scheme A · Linear precision status dot with subtle halo + zero boxy borders) for everyday status labels.
+  - Added **`variant="compound"`** with **`prefix`** prop / `#prefix` slot (Scheme B · Stripe hardware split nameplate welding `[Status Level | Diagnosis]` into one crisp divided badge — auto-enabled whenever `prefix` is passed).
+  - Added **`variant="quiet"`** + **`mono`** prop for low-noise, borderless inline metadata chips (API paths, UA strings, target accounts) so metadata never competes with primary status badges.
+
 ## [1.39.0] - 2026-12-25
 
 ### Added & Improved

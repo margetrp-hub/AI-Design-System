@@ -340,44 +340,104 @@ select.ui-input,
   color: var(--ui-danger);
 }
 .ui-badge {
+  --_bi: var(--ui-text-default, var(--ui-muted));
+  --_bf: var(--ui-surface-sunken, var(--ui-soft));
+  --_bb: var(--ui-border-panel, var(--ui-border));
   display: inline-flex;
   align-items: center;
   gap: var(--ui-space-15);
   padding: var(--ui-space-05) var(--ui-space-2);
-  border: 1px solid transparent;
+  border: 1px solid var(--_bb);
   border-radius: var(--ui-radius-chip);
   font-size: var(--ui-font-caption);
   line-height: 1.7;
   font-weight: var(--ui-weight-emphasis, 600);
-  color: var(--ui-text-default, var(--ui-muted));
-  background: var(--ui-surface-sunken, var(--ui-soft));
-  border-color: var(--ui-border-panel, var(--ui-border));
+  color: var(--_bi);
+  background: var(--_bf);
   white-space: nowrap;
 }
 .ui-badge[data-tone="accent"] {
-  color: var(--ui-accent-strong, var(--ui-accent));
-  background: var(--ui-accent-soft);
-  border-color: color-mix(in srgb, var(--ui-accent) 36%, transparent);
+  --_bi: var(--ui-accent-strong, var(--ui-accent));
+  --_bf: var(--ui-accent-soft);
+  --_bb: color-mix(in srgb, var(--ui-accent) 36%, transparent);
 }
 .ui-badge[data-tone="info"] {
-  color: var(--ui-info-ink, var(--ui-info));
-  background: var(--ui-info-fill, var(--ui-info-soft));
-  border-color: var(--ui-info-border, transparent);
+  --_bi: var(--ui-info-ink, var(--ui-info));
+  --_bf: var(--ui-info-fill, var(--ui-info-soft));
+  --_bb: var(--ui-info-border, color-mix(in srgb, var(--ui-info) 32%, transparent));
 }
 .ui-badge[data-tone="success"] {
-  color: var(--ui-success-ink, var(--ui-success));
-  background: var(--ui-success-fill, var(--ui-success-soft));
-  border-color: var(--ui-success-border, transparent);
+  --_bi: var(--ui-success-ink, var(--ui-success));
+  --_bf: var(--ui-success-fill, var(--ui-success-soft));
+  --_bb: var(--ui-success-border, color-mix(in srgb, var(--ui-success) 32%, transparent));
 }
 .ui-badge[data-tone="warning"] {
-  color: var(--ui-warning-ink, var(--ui-warning));
-  background: var(--ui-warning-fill, var(--ui-warning-soft));
-  border-color: var(--ui-warning-border, transparent);
+  --_bi: var(--ui-warning-ink, var(--ui-warning));
+  --_bf: var(--ui-warning-fill, var(--ui-warning-soft));
+  --_bb: var(--ui-warning-border, color-mix(in srgb, var(--ui-warning) 36%, transparent));
 }
 .ui-badge[data-tone="danger"] {
-  color: var(--ui-danger-ink, var(--ui-danger));
-  background: var(--ui-danger-fill, var(--ui-danger-soft));
-  border-color: var(--ui-danger-border, transparent);
+  --_bi: var(--ui-danger-ink, var(--ui-danger));
+  --_bf: var(--ui-danger-fill, var(--ui-danger-soft));
+  --_bb: var(--ui-danger-border, color-mix(in srgb, var(--ui-danger) 36%, transparent));
+}
+.ui-badge[data-mono="true"] {
+  font-family: var(--ui-font-mono);
+  font-variant-numeric: tabular-nums;
+}
+.ui-badge[data-variant="dot"] {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  line-height: 1.4;
+  font-weight: 500;
+}
+.ui-badge[data-variant="dot"][data-tone="neutral"] { color: var(--ui-muted); }
+.ui-badge-dot {
+  flex: none;
+  width: var(--ui-space-15);
+  height: var(--ui-space-15);
+  border-radius: var(--ui-radius-pill);
+  background: currentColor;
+  box-shadow: var(--ui-badge-dot-halo, 0 0 0 3px color-mix(in srgb, currentColor 20%, transparent));
+}
+.ui-badge[data-variant="compound"] {
+  padding: 0;
+  gap: 0;
+  overflow: hidden;
+  background: var(--ui-surface);
+  color: var(--ui-text);
+  line-height: 1.5;
+  font-weight: 500;
+}
+.ui-badge-prefix {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ui-space-1);
+  padding: var(--ui-space-05) var(--ui-space-2);
+  background: var(--_bf);
+  color: var(--_bi);
+  font-weight: var(--ui-weight-emphasis, 600);
+}
+.ui-badge-body {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--ui-space-05) var(--ui-space-2);
+  border-inline-start: 1px solid var(--_bb);
+  color: var(--ui-text);
+  font-weight: 500;
+}
+.ui-badge[data-variant="quiet"] {
+  padding: var(--ui-space-05) var(--ui-space-15);
+  border-color: transparent;
+  border-radius: var(--ui-radius-sm);
+  font-weight: 400;
+  line-height: 1.45;
+}
+.ui-badge[data-variant="quiet"][data-tone="neutral"] {
+  background: color-mix(in srgb, var(--ui-text) 5.5%, transparent);
+  color: var(--ui-muted);
 }
 .ui-panel {
   min-width: 0;
