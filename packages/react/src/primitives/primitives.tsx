@@ -48,7 +48,7 @@ export interface UiThemeOptions extends TokenOptions {
   theme?: ThemePresetName;
   scale?: number;
   material?: Material;
-  glassVariant?: "clear" | "regular";
+  glassVariant?: "clear" | "regular" | "tinted";
   transparency?: number;
   decoration?: Decoration;
   buttonFeel?: ButtonFeel;
@@ -78,7 +78,7 @@ export type ThemePreset = UiThemeOptions & {
   design: NonNullable<TokenOptions["design"]>;
   palette: NonNullable<TokenOptions["palette"]>;
   material: Material;
-  glassVariant: "clear" | "regular";
+  glassVariant: "clear" | "regular" | "tinted";
   decoration: Decoration;
   font: NonNullable<TokenOptions["font"]>;
   headingFont: NonNullable<TokenOptions["headingFont"]>;
@@ -118,7 +118,7 @@ export const THEME_PRESETS: Readonly<Record<ThemePresetName, ThemePreset>> =
     bento: packToReactPreset(THEME_PACKS.bento),
     obsidian: packToReactPreset(THEME_PACKS.obsidian),
     clarity: packToReactPreset(THEME_PACKS.ink),
-    frost: packToReactPreset(THEME_PACKS.frost),
+    frost: { ...packToReactPreset(THEME_PACKS.liquid), glassVariant: "regular", transparency: 68 },
     "frost-gold": packToReactPreset(THEME_PACKS["frost-gold"]),
     grid: packToReactPreset(THEME_PACKS.wasteland),
     base: packToReactPreset(THEME_PACKS.base),
@@ -546,7 +546,7 @@ export const UiButton = forwardRef<HTMLButtonElement, UiButtonProps>(
 export interface UiSurfaceProps extends ComponentPropsWithoutRef<"div"> {
   material?: Material;
   decoration?: Decoration;
-  glassVariant?: "clear" | "regular";
+  glassVariant?: "clear" | "regular" | "tinted";
   interactive?: boolean;
   lensDepth?: number;
   lensBend?: number;

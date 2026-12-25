@@ -58,7 +58,8 @@ export const compositionChoices = {
   ],
   glassVariant: [
     ["clear", "清透 · 背景细节"],
-    ["regular", "柔透 · 阅读优先"],
+    ["regular", "柔霜 · 冰川磨砂"],
+    ["tinted", "高对比 · 浓底易读"],
   ],
   decoration: [
     ["none", "无装饰"],

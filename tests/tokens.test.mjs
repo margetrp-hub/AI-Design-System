@@ -481,9 +481,10 @@ test('P1 THEME_PRESETS, de-branded 10 Chinese design names, control anatomy and 
 })
 
 test('v1.22.0 slimmed curated DEFAULT_BUNDLES/PALETTES/FONTS while preserving full ALL_* backward compatibility', () => {
-  assert.equal(appearancePresets.THEME_PACK_LIST.length, 13)
-  assert.equal(appearancePresets.ALL_BUNDLES.length, 13)
+  assert.equal(appearancePresets.THEME_PACK_LIST.length, 12)
+  assert.equal(appearancePresets.ALL_BUNDLES.length, 12)
   assert.equal(appearancePresets.DEFAULT_BUNDLES.length, 4)
+  assert.equal(appearancePresets.DEFAULT_GLASS_VARIANTS.length, 3)
   assert.deepEqual(
     appearancePresets.DEFAULT_BUNDLES.map((b) => b.id),
     ['paper', 'liquid', 'frost-gold', 'ink'],
@@ -506,7 +507,8 @@ test('v1.22.0 slimmed curated DEFAULT_BUNDLES/PALETTES/FONTS while preserving fu
   }
 
   assert.equal(appearancePresets.resolveThemePack('liquid-black-gold')?.id, 'frost-gold')
-  assert.equal(appearancePresets.resolveThemePack('bundle-liquid-glass')?.id, 'frost')
+  assert.equal(appearancePresets.resolveThemePack('frost')?.id, 'liquid')
+  assert.equal(appearancePresets.resolveThemePack('bundle-liquid-glass')?.id, 'liquid')
   assert.equal(appearancePresets.resolveThemePack('ios-liquid-dark')?.id, 'liquid')
   assert.equal(appearancePresets.resolveThemePack('obsidian')?.id, 'obsidian')
   assert.equal(appearancePresets.resolveThemePack('base')?.design, 'base')

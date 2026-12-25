@@ -5,6 +5,18 @@ All notable changes to **OHLao Craft UI** (`@ai-design-system/*`) are documented
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.39.0] - 2026-12-25
+
+### Added & Improved
+
+- **Upgraded Dual-Layer Luminous `UiGlowBorder` & Dark `UiCraftCard` Hierarchy (`packages/styles/effects.css`, `packages/styles/src/kinetic.css`, `packages/ui/src/effects/UiGlowBorder.vue`, `packages/react/src/effects/effects.tsx`)**:
+  - Upgraded `UiGlowBorder` with an elongated comet beam (`1.5px` light / `2px` dark rim) paired with a matched-phase soft outer bloom halo (`blur(10px–20px)`), new `intensity="subtle|standard|vivid"`, `trigger="always|hover|focus"` (zero idle cost until hovered/focused for safe dashboard-wide promotion), `frame="tray|flush"` (tight card-hugging edge without extra tray padding), `dual` symmetric opposing beams, and automatic `[data-ui-scrolling="true"]` pause.
+  - Boosted dark-mode `UiCraftCard[data-surface="porcelain"]` magnetic pointer border spotlight (`360px` radius, richer accent + specular mix).
+- **Merged Glacier Glass into Unified Liquid Glass (12 Balanced 4×3 Themes) + Progressive Liquid Glass Adjustment Bar (`packages/tokens/appearance-presets.js`, `packages/tokens/i18n.js`, `packages/ui/src/shell/UiAppearancePicker.vue`, `packages/react/src/shell/appearance-picker.tsx`, `packages/styles/languages.css`, `packages/styles/src/liquid-glass.css`, `packages/styles/src/appearance-picker.css`)**:
+  - Consolidated redundant `frost` (`冰川琉璃`) into `liquid` (`液态玻璃`) — achieving a balanced 12-theme (4×3) grid while keeping `frost-gold` (`黑金奢曜`) and `design="glass"` intact and redirecting legacy `frost`/`glacier` aliases seamlessly to `liquid`.
+  - Added `"tinted"` high-contrast glass finish (`DEFAULT_GLASS_VARIANTS`: `清透` / `柔霜` / `高对比`) and live `--ui-glass-tint` coupling across `ios` light & dark panels.
+  - Built a progressive **Liquid Glass Adjustment Strip** directly into both Vue & React `UiAppearancePicker` (auto-expands only when Liquid Glass is active, stays cleanly hidden on all other 11 themes, works controlled or uncontrolled out of the box).
+
 ## [1.38.2] - 2026-12-25
 
 ### Added, Fixed & Optimized

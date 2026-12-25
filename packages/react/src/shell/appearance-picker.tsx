@@ -24,6 +24,7 @@ import {
   DEFAULT_FONTS,
   DEFAULT_FONT_SIZE_STOPS,
   DEFAULT_FONT_STOPS,
+  DEFAULT_GLASS_VARIANTS,
   DEFAULT_PALETTES,
   EXTENDED_BUNDLES,
   LEGACY_THEME_PACK_ALIASES,
@@ -43,6 +44,7 @@ import {
   type AppearanceDesignOption,
   type AppearanceFontOption,
   type AppearanceFontSizeStop,
+  type AppearanceGlassVariantOption,
   type AppearancePaletteOption,
   type AppearanceRootState,
   type AppearanceTab,
@@ -63,6 +65,7 @@ export {
   DEFAULT_FONT_SIZE_STOPS,
   DEFAULT_DENSITIES,
   DEFAULT_DESIGNS,
+  DEFAULT_GLASS_VARIANTS,
   DEFAULT_PALETTES,
   DEFAULT_FONTS,
   EXTENDED_BUNDLES,
@@ -79,6 +82,7 @@ export {
   type AppearanceBundleOption,
   type AppearanceDecorationOption,
   type AppearanceDesignOption,
+  type AppearanceGlassVariantOption,
   type AppearancePaletteOption,
   type AppearanceFontOption,
   type AppearanceDensityOption,
@@ -101,6 +105,9 @@ export interface UiAppearancePickerProps {
   palette?: string;
   pack?: string;
   decoration?: string;
+  glassVariant?: "clear" | "regular" | "tinted";
+  transparency?: number;
+  showGlassControls?: boolean;
   font?: string;
   fontSize?: number;
   density?: "comfortable" | "compact";
@@ -139,6 +146,8 @@ export interface UiAppearancePickerProps {
   onDesignChange?: (design: string) => void;
   onPaletteChange?: (palette: string) => void;
   onDecorationChange?: (decoration: string) => void;
+  onGlassVariantChange?: (variant: "clear" | "regular" | "tinted") => void;
+  onTransparencyChange?: (transparency: number) => void;
   onFontChange?: (font: string) => void;
   onFontSizeChange?: (fontSize: number) => void;
   onDensityChange?: (density: "comfortable" | "compact") => void;
@@ -256,6 +265,9 @@ export function UiAppearancePicker({
   design = "astryx",
   palette = "vermilion",
   pack,
+  glassVariant,
+  transparency,
+  showGlassControls,
   font = "geist",
   fontSize = 15,
   density = "comfortable",
@@ -289,6 +301,8 @@ export function UiAppearancePicker({
   onModePreferenceChange,
   onBundleSelect,
   onPaletteChange,
+  onGlassVariantChange,
+  onTransparencyChange,
   onFontChange,
   onFontSizeChange,
   onDensityChange,
@@ -299,6 +313,18 @@ export function UiAppearancePicker({
   const moreDrawerId = `${baseId}-more`;
   const [internalOpen, setInternalOpen] = useState(defaultOpen);
   const [moreOpen, setMoreOpen] = useState(defaultMoreOpen);
+  const [localGlassVariant, setLocalGlassVariant] = useState<"clear" | "regular" | "tinted">(
+    glassVariant ?? "clear",
+  );
+  const [localTransparency, setLocalTransparency] = useState<number>(transparency ?? 56);
+  useEffect(() => {
+    if (glassVariant) setLocalGlassVariant(glassVariant);
+  }, [glassVariant]);
+  useEffect(() => {
+    if (transparency !== undefined && Number.isFinite(transparency)) {
+      setLocalTransparency(Math.max(20, Math.min(85, Math.round(transparency))));
+    }
+  }, [transparency]);
   const currentOpen = open !== undefined ? open : internalOpen;
   const anchorRef = useRef<HTMLSpanElement | null>(null);
   const panelRef = useRef<HTMLDivElement | null>(null);
@@ -354,8 +380,45 @@ export function UiAppearancePicker({
     onPaletteChange?.(nextPalette);
   };
 
+  const activeGlassVariant: "clear" | "regular" | "tinted" = glassVariant ?? localGlassVariant;
+  const activeTransparency = Math.max(
+    20,
+    Math.min(85, Math.round(Number.isFinite(transparency ?? localTransparency) ? (transparency ?? localTransparency) : 56)),
+  );
+  const glassFillPct = `${(((activeTransparency - 20) / 65) * 100).toFixed(1)}%`;
+  const isLiquidGlassActive =
+    showGlassControls === false
+      ? false
+      : showGlassControls === true || pack === "liquid" || design === "ios";
+  const glassVariantOptions = DEFAULT_GLASS_VARIANTS.map((opt) => ({
+    value: opt.value,
+    label:
+      opt.value === "clear"
+        ? msg.glassClear
+        : opt.value === "regular"
+          ? msg.glassRegular
+          : msg.glassTinted,
+  }));
+  const activeGlassMeta = `${glassVariantOptions.find((o) => o.value === activeGlassVariant)?.label ?? msg.glassClear} · ${activeTransparency}%`;
+
+  const selectGlassVariant = (next: "clear" | "regular" | "tinted") => {
+    setLocalGlassVariant(next);
+    if (onGlassVariantChange) onGlassVariantChange(next);
+    else applyAppearanceToRoot({ glassVariant: next });
+  };
+
+  const handleTransparencyChange = (raw: number) => {
+    if (!Number.isFinite(raw)) return;
+    const clamped = Math.max(20, Math.min(85, Math.round(raw)));
+    setLocalTransparency(clamped);
+    if (onTransparencyChange) onTransparencyChange(clamped);
+    else applyAppearanceToRoot({ transparency: clamped });
+  };
+
   const handleReset = () => {
     guardThemeSwitch();
+    setLocalGlassVariant("clear");
+    setLocalTransparency(56);
     onReset?.();
   };
 
@@ -805,6 +868,54 @@ export function UiAppearancePicker({
                 </div>
               </>
             ) : null}
+          </div>
+        ) : null}
+
+        {isLiquidGlassActive ? (
+          <div className="ui-ap-glass-strip" role="region" aria-label={msg.glassControlsLabel}>
+            <div className="ui-ap-section-head">
+              <span className="ui-ap-section-label">{msg.glassControlsLabel}</span>
+              <span className="ui-ap-section-meta">{activeGlassMeta}</span>
+            </div>
+            <div className="ui-ap-compact-row">
+              <span className="ui-ap-section-label">{msg.glassVariantLabel}</span>
+              <div className="ui-ap-seg-group" role="group" aria-label={msg.glassVariantLabel}>
+                {glassVariantOptions.map((item, idx) => (
+                  <button
+                    key={item.value}
+                    type="button"
+                    className="ui-ap-seg-btn"
+                    data-active={activeGlassVariant === item.value ? "true" : undefined}
+                    aria-pressed={activeGlassVariant === item.value}
+                    tabIndex={rovingTabIndex(activeGlassVariant === item.value, idx, true)}
+                    onClick={() => selectGlassVariant(item.value)}
+                  >
+                    {item.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+            <div className="ui-ap-compact-row">
+              <label htmlFor={`${baseId}-glass-alpha`} className="ui-ap-section-label">
+                {msg.glassTransparencyLabel}
+              </label>
+              <div className="ui-ap-glass-slider-wrap">
+                <input
+                  id={`${baseId}-glass-alpha`}
+                  type="range"
+                  className="ui-ap-glass-range"
+                  min={20}
+                  max={85}
+                  step={1}
+                  value={activeTransparency}
+                  aria-label={msg.glassTransparencyLabel}
+                  aria-valuetext={`${activeTransparency}%`}
+                  style={{ "--ap-fill": glassFillPct } as CSSProperties}
+                  onChange={(e) => handleTransparencyChange(Number(e.target.value))}
+                />
+                <span className="ui-ap-glass-val">{activeTransparency}%</span>
+              </div>
+            </div>
           </div>
         ) : null}
 

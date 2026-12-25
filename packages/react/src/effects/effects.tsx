@@ -115,11 +115,19 @@ export interface UiGlowBorderProps extends ComponentPropsWithoutRef<"div"> {
   paused?: boolean;
   color?: string;
   duration?: number;
+  intensity?: "subtle" | "standard" | "vivid";
+  trigger?: "always" | "hover" | "focus";
+  frame?: "tray" | "flush";
+  dual?: boolean;
 }
 export function UiGlowBorder({
   paused = false,
   color,
   duration = 6,
+  intensity = "standard",
+  trigger = "always",
+  frame = "tray",
+  dual = false,
   children,
   className = "",
   style,
@@ -134,6 +142,10 @@ export function UiGlowBorder({
       ref={host}
       className={"ui-glow-border " + className}
       data-paused={paused || !active}
+      data-intensity={intensity !== "standard" ? intensity : undefined}
+      data-trigger={trigger !== "always" ? trigger : undefined}
+      data-frame={frame === "flush" ? "flush" : undefined}
+      data-dual={dual ? "true" : undefined}
       style={
         {
           "--ui-glow-color": color,

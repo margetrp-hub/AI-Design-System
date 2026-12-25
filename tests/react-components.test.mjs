@@ -842,6 +842,47 @@ test("React UiAppearancePicker SSR renders single-screen curated themes, swatch 
   assert.equal(reactApMod.DEFAULT_DESIGNS, tokenApMod.DEFAULT_DESIGNS);
   assert.equal(reactApMod.DEFAULT_PALETTES, tokenApMod.DEFAULT_PALETTES);
   assert.equal(reactApMod.DEFAULT_FONTS, tokenApMod.DEFAULT_FONTS);
+
+  const liquidPickerHtml = renderToStaticMarkup(
+    h(ReactCore.UiAppearancePicker, {
+      inline: true,
+      design: "ios",
+      pack: "liquid",
+      glassVariant: "regular",
+      transparency: 64,
+    }),
+  );
+  assert.match(liquidPickerHtml, /ui-ap-glass-strip/);
+  assert.match(liquidPickerHtml, /液态玻璃调节/);
+  assert.match(liquidPickerHtml, /柔霜/);
+  assert.match(liquidPickerHtml, /64%/);
+
+  const nonLiquidPickerHtml = renderToStaticMarkup(
+    h(ReactCore.UiAppearancePicker, {
+      inline: true,
+      design: "astryx",
+      pack: "paper",
+    }),
+  );
+  assert.doesNotMatch(nonLiquidPickerHtml, /ui-ap-glass-strip/);
+
+  const glowHtml = renderToStaticMarkup(
+    h(
+      ReactEffects.UiGlowBorder,
+      {
+        intensity: "vivid",
+        trigger: "hover",
+        frame: "flush",
+        dual: true,
+        duration: 8,
+      },
+      h("div", null, "Glow Target"),
+    ),
+  );
+  assert.match(glowHtml, /data-intensity="vivid"/);
+  assert.match(glowHtml, /data-trigger="hover"/);
+  assert.match(glowHtml, /data-frame="flush"/);
+  assert.match(glowHtml, /data-dual="true"/);
 });
 
 test("React optical & zero-GC components SSR render semantic stages safely", () => {

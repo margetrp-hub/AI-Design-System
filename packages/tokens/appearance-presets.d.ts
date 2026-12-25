@@ -20,7 +20,7 @@ export interface AppearanceBundleOption {
   mode: "light" | "dark";
   previewDarkLock?: boolean;
   material?: "solid" | "frosted" | "glass" | "liquid";
-  glassVariant?: "clear" | "regular";
+  glassVariant?: "clear" | "regular" | "tinted";
   transparency?: number;
   decoration?: string;
   font?: string;
@@ -55,6 +55,12 @@ export interface AppearanceFontOption {
 
 export interface AppearanceDecorationOption {
   value: string;
+  label: string;
+  description?: string;
+}
+
+export interface AppearanceGlassVariantOption {
+  value: "clear" | "regular" | "tinted";
   label: string;
   description?: string;
 }
@@ -100,7 +106,7 @@ export interface AppearanceRootState {
   font?: string;
   headingFont?: string | null;
   material?: "solid" | "frosted" | "glass" | "liquid";
-  glassVariant?: "clear" | "regular";
+  glassVariant?: "clear" | "regular" | "tinted";
   transparency?: number;
   decoration?: string;
   buttonFeel?: string;
@@ -117,6 +123,7 @@ export interface ApplyAppearanceOptions {
 
 export const DEFAULT_FONT_STOPS: ReadonlyArray<AppearanceFontSizeStop>;
 export const DEFAULT_FONT_SIZE_STOPS: ReadonlyArray<AppearanceFontSizeStop>;
+export const DEFAULT_GLASS_VARIANTS: ReadonlyArray<AppearanceGlassVariantOption>;
 export const DEFAULT_DENSITIES: ReadonlyArray<AppearanceDensityOption>;
 export const DEFAULT_DESIGNS: ReadonlyArray<AppearanceDesignOption>;
 export const DEFAULT_PALETTES: ReadonlyArray<AppearancePaletteOption>;
@@ -127,7 +134,6 @@ export const DEFAULT_DECORATIONS: ReadonlyArray<AppearanceDecorationOption>;
 
 export type ThemePackName =
   | "liquid"
-  | "frost"
   | "frost-gold"
   | "ink"
   | "wasteland"
@@ -150,7 +156,7 @@ export interface ThemePackOption {
   readonly mode: "light" | "dark";
   readonly previewDarkLock?: boolean;
   readonly material: "solid" | "frosted" | "glass" | "liquid";
-  readonly glassVariant: "clear" | "regular";
+  readonly glassVariant: "clear" | "regular" | "tinted";
   readonly transparency?: number;
   readonly decoration: string;
   readonly font: string;

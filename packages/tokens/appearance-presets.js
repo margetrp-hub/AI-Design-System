@@ -7,6 +7,12 @@ export const DEFAULT_FONT_STOPS = Object.freeze([
 
 export const DEFAULT_FONT_SIZE_STOPS = DEFAULT_FONT_STOPS;
 
+export const DEFAULT_GLASS_VARIANTS = Object.freeze([
+  { value: "clear", label: "清透", description: "高透液态折射" },
+  { value: "regular", label: "柔霜", description: "冰川冷霜磨砂" },
+  { value: "tinted", label: "高对比", description: "浓底清晰易读" },
+]);
+
 export const DEFAULT_DENSITIES = Object.freeze([
   { value: "comfortable", label: "舒适", description: "均衡舒展留白" },
   { value: "compact", label: "紧凑", description: "高密多行视野" },
@@ -132,7 +138,7 @@ export const THEME_PACKS = Object.freeze({
     id: "liquid",
     label: "液态 · 玻璃",
     badge: "液态玻璃",
-    description: "流体折射镜片、霜透磨砂与深空黑金双态玻璃",
+    description: "流体折射镜片，支持清透、冰川柔霜与高对比通透调节",
     design: "ios",
     palette: "ios",
     mode: "light",
@@ -146,25 +152,6 @@ export const THEME_PACKS = Object.freeze({
     motion: "soft",
     density: "comfortable",
     swatches: ["#e3f0ff", "#007aff", "#081224", "#38a3ff"],
-  }),
-  frost: Object.freeze({
-    id: "frost",
-    label: "霜降 · 冰川",
-    badge: "冰川琉璃",
-    description: "冷调霜透磨砂玻璃与 1px 冰晶高光棱线",
-    design: "glass",
-    palette: "glacier",
-    mode: "light",
-    material: "glass",
-    glassVariant: "clear",
-    transparency: 68,
-    decoration: "fluted",
-    font: "geist",
-    headingFont: "geist",
-    buttonFeel: "standard",
-    motion: "soft",
-    density: "comfortable",
-    swatches: ["#eef5fc", "#0e63e5", "#091120", "#5cb2ff"],
   }),
   "frost-gold": Object.freeze({
     id: "frost-gold",
@@ -374,10 +361,11 @@ export const THEME_PACK_LIST = Object.freeze(Object.values(THEME_PACKS));
 export const LEGACY_THEME_PACK_ALIASES = Object.freeze({
   "ios-liquid-glass": "liquid",
   "ios-liquid-dark": "liquid",
-  "liquid-glass": "frost",
-  "liquid-glacier": "frost",
-  "liquid-glacier-dark": "frost",
-  "bundle-liquid-glass": "frost",
+  frost: "liquid",
+  "liquid-glass": "liquid",
+  "liquid-glacier": "liquid",
+  "liquid-glacier-dark": "liquid",
+  "bundle-liquid-glass": "liquid",
   "bundle-black-gold": "frost-gold",
   "liquid-black-gold": "frost-gold",
   "black-gold": "frost-gold",

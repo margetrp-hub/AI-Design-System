@@ -59,7 +59,6 @@ const themePreset = ref<
   | "liquid"
   | "frost-gold"
   | "ink"
-  | "frost"
   | "tonal"
   | "atelier"
   | "wasteland"
@@ -67,6 +66,7 @@ const themePreset = ref<
   | "nexus"
   | "bento"
   | "obsidian"
+  | "base"
 >("paper");
 
 const themePresetOptions = [
@@ -74,7 +74,6 @@ const themePresetOptions = [
   { id: "liquid", label: "液态玻璃", tag: "liquid" },
   { id: "frost-gold", label: "霜降黑金", tag: "frost-gold" },
   { id: "ink", label: "墨界极简", tag: "ink" },
-  { id: "frost", label: "霜降冰川", tag: "frost" },
   { id: "tonal", label: "彩阶层级", tag: "tonal" },
   { id: "atelier", label: "织光展陈", tag: "atelier" },
   { id: "wasteland", label: "废土重工", tag: "wasteland" },
@@ -82,6 +81,7 @@ const themePresetOptions = [
   { id: "nexus", label: "玄枢中台", tag: "nexus" },
   { id: "bento", label: "便当卡片", tag: "bento" },
   { id: "obsidian", label: "曜石终端", tag: "obsidian" },
+  { id: "base", label: "纯平基线", tag: "base" },
 ] as const;
 
 const quickThemeCode = computed(() =>

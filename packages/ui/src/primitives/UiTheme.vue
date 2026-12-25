@@ -33,7 +33,7 @@ const props = defineProps<{
   buttonFeel?: ButtonFeel;
   motion?: MotionPreset;
   transparency?: number;
-  glassVariant?: 'clear' | 'regular';
+  glassVariant?: 'clear' | 'regular' | 'tinted';
   locale?: UiLocale;
   dir?: TextDirection;
   messages?: PartialUiMessages;

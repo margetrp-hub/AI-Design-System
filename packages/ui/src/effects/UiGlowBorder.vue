@@ -2,8 +2,16 @@
 import { ref, onMounted, onBeforeUnmount } from "vue";
 import { observeActivity } from "@ai-design-system/effects";
 withDefaults(
-  defineProps<{ paused?: boolean; color?: string; duration?: number }>(),
-  { paused: false, duration: 6 },
+  defineProps<{
+    paused?: boolean;
+    color?: string;
+    duration?: number;
+    intensity?: "subtle" | "standard" | "vivid";
+    trigger?: "always" | "hover" | "focus";
+    frame?: "tray" | "flush";
+    dual?: boolean;
+  }>(),
+  { paused: false, duration: 6, intensity: "standard", trigger: "always", frame: "tray", dual: false },
 );
 const host = ref<HTMLElement>(),
   active = ref(false);
@@ -18,6 +26,10 @@ onBeforeUnmount(() => stop?.());
     ref="host"
     class="ui-glow-border"
     :data-paused="paused || !active"
+    :data-intensity="intensity !== 'standard' ? intensity : undefined"
+    :data-trigger="trigger !== 'always' ? trigger : undefined"
+    :data-frame="frame === 'flush' ? 'flush' : undefined"
+    :data-dual="dual ? 'true' : undefined"
     :style="{
       '--ui-glow-color': color,
       '--ui-glow-duration': Math.max(1, duration) + 's',

@@ -109,6 +109,12 @@ export interface UiMessageBundle {
     readonly shortLight: string;
     readonly shortDark: string;
     readonly shortSystem: string;
+    readonly glassControlsLabel: string;
+    readonly glassVariantLabel: string;
+    readonly glassClear: string;
+    readonly glassRegular: string;
+    readonly glassTinted: string;
+    readonly glassTransparencyLabel: string;
   };
 }
 

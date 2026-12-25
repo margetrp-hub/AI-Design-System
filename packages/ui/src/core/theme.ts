@@ -31,7 +31,7 @@ export type Theme = {
   buttonFeel?: ButtonFeel;
   motion?: MotionPreset;
   transparency?: number;
-  glassVariant?: 'clear' | 'regular';
+  glassVariant?: 'clear' | 'regular' | 'tinted';
   locale?: UiLocale;
   dir?: TextDirection;
   messages?: PartialUiMessages;
@@ -58,7 +58,7 @@ export type ThemePreset = Partial<Theme> & {
   design: DesignStyle;
   palette: Palette;
   material: Material;
-  glassVariant: "clear" | "regular";
+  glassVariant: "clear" | "regular" | "tinted";
   decoration: Decoration;
   font: FontFamily;
   headingFont: FontFamily;
@@ -95,7 +95,7 @@ export const THEME_PRESETS: Readonly<Record<ThemePresetName, ThemePreset>> = Obj
   bento: packToPreset(THEME_PACKS.bento),
   obsidian: packToPreset(THEME_PACKS.obsidian),
   clarity: packToPreset(THEME_PACKS.ink),
-  frost: packToPreset(THEME_PACKS.frost),
+  frost: { ...packToPreset(THEME_PACKS.liquid), glassVariant: "regular", transparency: 68 },
   "frost-gold": packToPreset(THEME_PACKS["frost-gold"]),
   grid: packToPreset(THEME_PACKS.wasteland),
   base: packToPreset(THEME_PACKS.base),

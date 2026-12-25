@@ -4,7 +4,7 @@ import { attachLiquidPress } from '@ai-design-system/effects'
 import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
 import { useUiTheme } from '../core/theme'
 import UiLens from '../motion/UiLens.vue'
-const props=defineProps<{decoration?:Decoration;material?:Material;glassVariant?:'clear'|'regular';interactive?:boolean;lensDepth?:number;lensBend?:number;lensDispersion?:number;lensZoom?:number}>()
+const props=defineProps<{decoration?:Decoration;material?:Material;glassVariant?:'clear'|'regular'|'tinted';interactive?:boolean;lensDepth?:number;lensBend?:number;lensDispersion?:number;lensZoom?:number}>()
 const theme=useUiTheme()
 const activeMaterial=computed(()=>props.material??theme?.value.material??'solid')
 const activeDecoration=computed(()=>props.decoration??theme?.value.decoration??'none')

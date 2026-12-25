@@ -10,6 +10,7 @@ export {
   DEFAULT_FONT_SIZE_STOPS,
   DEFAULT_DENSITIES,
   DEFAULT_DESIGNS,
+  DEFAULT_GLASS_VARIANTS,
   DEFAULT_PALETTES,
   DEFAULT_FONTS,
   EXTENDED_BUNDLES,
@@ -26,6 +27,7 @@ export {
   type AppearanceBundleOption,
   type AppearanceDecorationOption,
   type AppearanceDesignOption,
+  type AppearanceGlassVariantOption,
   type AppearancePaletteOption,
   type AppearanceFontOption,
   type AppearanceDensityOption,
@@ -37,7 +39,7 @@ export {
 } from "@ai-design-system/tokens/appearance-presets";
 </script>
 <script setup lang="ts">
-import { computed, getCurrentInstance, onMounted, ref, useId, useSlots } from "vue";
+import { computed, getCurrentInstance, onMounted, ref, useId, useSlots, watch } from "vue";
 import {
   ALL_BUNDLES,
   ALL_FONTS,
@@ -47,7 +49,9 @@ import {
   DEFAULT_DESIGNS,
   DEFAULT_FONTS,
   DEFAULT_FONT_STOPS,
+  DEFAULT_GLASS_VARIANTS,
   DEFAULT_PALETTES,
+  applyAppearanceToRoot,
   normalizeAppearanceFontMetrics,
   resolveAppearanceBundlePreview,
   suppressThemeSwitchTransitions,
@@ -57,6 +61,7 @@ import {
   type AppearanceDesignOption,
   type AppearanceFontOption,
   type AppearanceFontSizeStop,
+  type AppearanceGlassVariantOption,
   type AppearancePaletteOption,
   type AppearanceTab,
 } from "@ai-design-system/tokens/appearance-presets";
@@ -79,6 +84,9 @@ const props = withDefaults(
     palette?: string;
     pack?: string;
     decoration?: string;
+    glassVariant?: "clear" | "regular" | "tinted";
+    transparency?: number;
+    showGlassControls?: boolean;
     font?: string;
     fontSize?: number;
     density?: "comfortable" | "compact";
@@ -118,6 +126,9 @@ const props = withDefaults(
     palette: "vermilion",
     pack: undefined,
     decoration: undefined,
+    glassVariant: undefined,
+    transparency: undefined,
+    showGlassControls: undefined,
     font: "geist",
     fontSize: 15,
     density: "comfortable",
@@ -156,6 +167,8 @@ const emit = defineEmits<{
   "update:design": [value: string];
   "update:palette": [value: string];
   "update:decoration": [value: string];
+  "update:glassVariant": [value: "clear" | "regular" | "tinted"];
+  "update:transparency": [value: number];
   "update:font": [value: string];
   "update:fontSize": [value: number];
   "update:density": [value: "comfortable" | "compact"];
@@ -295,8 +308,68 @@ function selectPalette(value: string) {
   emit("update:palette", value);
 }
 
+const localGlassVariant = ref<"clear" | "regular" | "tinted">(props.glassVariant ?? "clear");
+const localTransparency = ref<number>(props.transparency ?? 56);
+watch(
+  () => props.glassVariant,
+  (v) => {
+    if (v) localGlassVariant.value = v;
+  },
+);
+watch(
+  () => props.transparency,
+  (v) => {
+    if (v !== undefined && Number.isFinite(v)) localTransparency.value = Math.max(20, Math.min(85, Math.round(v)));
+  },
+);
+const activeGlassVariant = computed<"clear" | "regular" | "tinted">(() => props.glassVariant ?? localGlassVariant.value);
+const activeTransparency = computed<number>(() => {
+  const raw = props.transparency ?? localTransparency.value;
+  return Math.max(20, Math.min(85, Math.round(Number.isFinite(raw) ? raw : 56)));
+});
+const glassFillPct = computed(() => `${(((activeTransparency.value - 20) / 65) * 100).toFixed(1)}%`);
+const isLiquidGlassActive = computed(() => {
+  if (props.showGlassControls === false) return false;
+  if (props.showGlassControls === true) return true;
+  return props.pack === "liquid" || props.design === "ios";
+});
+const glassVariantOptions = computed<ReadonlyArray<{ value: "clear" | "regular" | "tinted"; label: string }>>(() =>
+  DEFAULT_GLASS_VARIANTS.map((opt: AppearanceGlassVariantOption) => ({
+    value: opt.value,
+    label:
+      opt.value === "clear"
+        ? msg.value.glassClear
+        : opt.value === "regular"
+          ? msg.value.glassRegular
+          : msg.value.glassTinted,
+  })),
+);
+const activeGlassMeta = computed(() => {
+  const found = glassVariantOptions.value.find((o) => o.value === activeGlassVariant.value);
+  return `${found?.label ?? msg.value.glassClear} · ${activeTransparency.value}%`;
+});
+function selectGlassVariant(next: "clear" | "regular" | "tinted") {
+  localGlassVariant.value = next;
+  emit("update:glassVariant", next);
+  if (!instance?.vnode.props?.["onUpdate:glassVariant"]) {
+    applyAppearanceToRoot({ glassVariant: next });
+  }
+}
+function handleTransparencyInput(event: Event) {
+  const raw = Number((event.target as HTMLInputElement).value);
+  if (!Number.isFinite(raw)) return;
+  const clamped = Math.max(20, Math.min(85, Math.round(raw)));
+  localTransparency.value = clamped;
+  emit("update:transparency", clamped);
+  if (!instance?.vnode.props?.["onUpdate:transparency"]) {
+    applyAppearanceToRoot({ transparency: clamped });
+  }
+}
+
 function handleReset() {
   guardThemeSwitch();
+  localGlassVariant.value = "clear";
+  localTransparency.value = 56;
   emit("reset");
 }
 
@@ -694,6 +767,49 @@ function handlePanelKeyDown(event: KeyboardEvent) {
         </template>
       </div>
 
+      <div v-if="isLiquidGlassActive" class="ui-ap-glass-strip" role="region" :aria-label="msg.glassControlsLabel">
+        <div class="ui-ap-section-head">
+          <span class="ui-ap-section-label">{{ msg.glassControlsLabel }}</span>
+          <span class="ui-ap-section-meta">{{ activeGlassMeta }}</span>
+        </div>
+        <div class="ui-ap-compact-row">
+          <span class="ui-ap-section-label">{{ msg.glassVariantLabel }}</span>
+          <div class="ui-ap-seg-group" role="group" :aria-label="msg.glassVariantLabel">
+            <button
+              v-for="(item, idx) in glassVariantOptions"
+              :key="item.value"
+              type="button"
+              class="ui-ap-seg-btn"
+              :data-active="activeGlassVariant === item.value ? 'true' : undefined"
+              :aria-pressed="activeGlassVariant === item.value"
+              :tabindex="rovingTabIndex(activeGlassVariant === item.value, idx, true)"
+              @click="selectGlassVariant(item.value)"
+            >
+              {{ item.label }}
+            </button>
+          </div>
+        </div>
+        <div class="ui-ap-compact-row">
+          <label :for="`${baseId}-glass-alpha`" class="ui-ap-section-label">{{ msg.glassTransparencyLabel }}</label>
+          <div class="ui-ap-glass-slider-wrap">
+            <input
+              :id="`${baseId}-glass-alpha`"
+              type="range"
+              class="ui-ap-glass-range"
+              min="20"
+              max="85"
+              step="1"
+              :value="activeTransparency"
+              :aria-label="msg.glassTransparencyLabel"
+              :aria-valuetext="`${activeTransparency}%`"
+              :style="{ '--ap-fill': glassFillPct }"
+              @input="handleTransparencyInput"
+            />
+            <span class="ui-ap-glass-val">{{ activeTransparency }}%</span>
+          </div>
+        </div>
+      </div>
+
       <div v-if="palettes.length" class="ui-ap-section">
         <div class="ui-ap-section-head">
           <span class="ui-ap-section-label">{{ msg.palettesLabel }}</span>
@@ -815,6 +931,9 @@ function handlePanelKeyDown(event: KeyboardEvent) {
       :palette="palette"
       :pack="pack"
       :decoration="decoration"
+      :glass-variant="glassVariant"
+      :transparency="transparency"
+      :show-glass-controls="showGlassControls"
       :font="font"
       :font-size="fontSize"
       :density="density"
@@ -844,6 +963,8 @@ function handlePanelKeyDown(event: KeyboardEvent) {
       @update:design="emit('update:design', $event)"
       @update:palette="emit('update:palette', $event)"
       @update:decoration="emit('update:decoration', $event)"
+      @update:glass-variant="emit('update:glassVariant', $event)"
+      @update:transparency="emit('update:transparency', $event)"
       @update:font="emit('update:font', $event)"
       @update:font-size="emit('update:fontSize', $event)"
       @update:density="emit('update:density', $event)"
