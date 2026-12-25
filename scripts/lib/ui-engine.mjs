@@ -128,7 +128,23 @@ export const EXTERNAL_MOTION_ALIASES = Object.freeze({
   UiShortcutKey: ["uiarc", "uiarc.dev", "arc-ui", "kbd"],
   UiTabs: ["animate-ui", "animateui", "motion-primitives", "uiarc", "uiarc.dev", "arc-ui", "sliding-tabs", "sliding-highlight", "animated-tabs", "滑动高亮", "弹性页签", "共享高亮背景"],
   UiRadioGroup: ["animate-ui", "animateui", "uiarc", "uiarc.dev", "arc-ui", "sliding-segment", "animated-segmented", "分段滑块"],
-  UiBottomNav: ["animate-ui", "motion-primitives", "sliding-nav", "floating-dock-nav", "底部滑动导航"],
+  UiBottomNav: [
+    "animate-ui",
+    "motion-primitives",
+    "sliding-nav",
+    "floating-dock-nav",
+    "底部滑动导航",
+    "伸缩标签",
+    "浮岛让位",
+    "弹线落点",
+    "磨砂透镜",
+    "翻面选中",
+    "环轨居中",
+    "抽屉书签",
+    "聚光追踪",
+    "双岛开合",
+    "墨滴相连",
+  ],
   UiCopyButton: ["animate-ui", "animateui", "uiarc", "uiarc.dev", "arc-ui", "copy-button", "check-morph", "icon-morph", "复制打勾", "状态图标微动效"],
   UiActionFeedbackButton: ["animate-ui", "cult-ui", "aceternity", "uiarc", "uiarc.dev", "arc-ui", "action-button", "confirm-morph", "stateful-button", "morph-button", "提交变形按钮", "状态微反馈按钮"],
   UiBookmarkToggle: ["animate-ui", "icon-burst", "heart-burst", "点赞微交互", "星标脉冲"],
@@ -1038,19 +1054,19 @@ export function runDoctor() {
     return out.sort();
   };
 
-  // Budgets raised in v1.33.0 for P1/P2 gaps + eight chart components (+30 components, UiIcon 20→60).
+  // Budgets raised in v1.33.0 (P1/P2 gaps + 8 charts) and v1.41.0 (+10 kinetic UiBottomNav engines).
   const budgetSpecs = [
     { id: "tokens/tokens.css", files: [path.join(root, "packages/tokens/tokens.css")], maxRawBytes: 36 * 1024, maxGzipBytes: 10 * 1024 },
     { id: "styles/core.css", files: [path.join(root, "packages/styles/core.css")], maxRawBytes: 320 * 1024, maxGzipBytes: 52 * 1024 },
     { id: "styles/languages.css", files: [path.join(root, "packages/styles/languages.css")], maxRawBytes: 64 * 1024, maxGzipBytes: 14 * 1024 },
     { id: "styles/effects.css", files: [path.join(root, "packages/styles/effects.css")], maxRawBytes: 64 * 1024, maxGzipBytes: 14 * 1024 },
     { id: "styles/ai.css", files: [path.join(root, "packages/styles/ai.css")], maxRawBytes: 62 * 1024, maxGzipBytes: 12 * 1024 },
-    { id: "styles/kinetic.css", files: [path.join(root, "packages/styles/kinetic.css")], maxRawBytes: 32 * 1024, maxGzipBytes: 6 * 1024 },
+    { id: "styles/kinetic.css", files: [path.join(root, "packages/styles/kinetic.css")], maxRawBytes: 56 * 1024, maxGzipBytes: 10 * 1024 },
     { id: "styles/desktop-shell.css", files: [path.join(root, "packages/styles/desktop-shell.css")], maxRawBytes: 28 * 1024, maxGzipBytes: 6 * 1024 },
     { id: "effects/index.js", files: [path.join(root, "packages/effects/index.js")], maxRawBytes: 80 * 1024, maxGzipBytes: 22 * 1024 },
     { id: "stream/index.js", files: [path.join(root, "packages/stream/index.js")], maxRawBytes: 16 * 1024, maxGzipBytes: 6 * 1024 },
     { id: "ui/dist/*.js", files: collectJsFiles(path.join(root, "packages/ui/dist")), maxRawBytes: 736 * 1024, maxGzipBytes: 176 * 1024 },
-    { id: "react/dist/**/*.js", files: collectJsFiles(path.join(root, "packages/react/dist")), maxRawBytes: 736 * 1024, maxGzipBytes: 156 * 1024 },
+    { id: "react/dist/**/*.js", files: collectJsFiles(path.join(root, "packages/react/dist")), maxRawBytes: 756 * 1024, maxGzipBytes: 164 * 1024 },
   ];
 
   const missingArtifacts = budgetSpecs

@@ -10,6 +10,7 @@ import {
   UiFilterBar,
   UiDateRangePicker,
   UiBottomNav,
+  type BottomNavVariant,
   UiChartCard,
   UiKeyValueEditor,
   UiBulkActionBar,
@@ -48,13 +49,14 @@ const rangePresets = [
   { id: "7d", label: "近 7 天", start: "2026-11-25", end: "2026-12-02" },
   { id: "30d", label: "近 30 天", start: "2026-11-02", end: "2026-12-02" },
 ];
-const navVariant = ref<"minimal" | "floating" | "grouped" | "indicator" | "expandable">("indicator");
+const navVariant = ref<BottomNavVariant>("frosted-lens");
 const navCurrent = ref("home");
 const navItems = [
-  { id: "home", label: "首页" },
-  { id: "discover", label: "发现", badge: true },
-  { id: "agent", label: "助手", badge: "3" },
-  { id: "mine", label: "我的" },
+  { id: "home", label: "首页", icon: "home" as const },
+  { id: "discover", label: "发现", icon: "sparkles" as const, badge: true },
+  { id: "agent", label: "助手", icon: "message" as const, badge: "3" },
+  { id: "fav", label: "收藏", icon: "bookmark" as const },
+  { id: "mine", label: "我的", icon: "user" as const },
 ];
 const navSecondary = [
   { id: "sync", label: "同步资产" },
@@ -292,7 +294,7 @@ const comparePanelMarkdown = computed(() =>
       class="stage-panel-card"
       data-demo-names="UiRateLimitBadge UiModelSelector UiRangeSlider UiBottomNav"
       style="grid-column: 1 / -1; min-width: 0; max-width: 100%"
-      title="MaaS 网关与五态底部导航"
+      title="MaaS 网关与 15 态动效底部导航"
     >
       <template #actions>
         <UiCopyButton :text="gatewayPanelMarkdown" label="复制 AI Markdown" />
@@ -323,11 +325,17 @@ const comparePanelMarkdown = computed(() =>
           label="底部导航形态"
           variant="segment"
           :items="[
-            { value: 'minimal', label: '极简' },
-            { value: 'floating', label: '悬浮加号' },
-            { value: 'grouped', label: '分组胶囊' },
-            { value: 'indicator', label: '滑动指示线' },
-            { value: 'expandable', label: '展开次级' },
+            { value: 'expand-pill', label: '伸缩标签' },
+            { value: 'notch-island', label: '浮岛让位' },
+            { value: 'elastic-line', label: '弹线落点' },
+            { value: 'frosted-lens', label: '磨砂透镜' },
+            { value: 'flip-tile', label: '翻面选中' },
+            { value: 'orbit-center', label: '环轨居中' },
+            { value: 'drawer-bookmark', label: '抽屉书签' },
+            { value: 'spotlight', label: '聚光追踪' },
+            { value: 'split-island', label: '双岛开合' },
+            { value: 'ink-metaball', label: '墨滴相连' },
+            { value: 'indicator', label: '经典指示' },
           ]"
         />
         <UiBottomNav

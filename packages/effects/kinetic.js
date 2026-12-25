@@ -421,3 +421,75 @@ export function computeWaterfallLayout(steps = [], options = {}) {
     connectors,
   };
 }
+
+export const BOTTOM_NAV_KINETIC_VARIANTS = Object.freeze([
+  { id: "expand-pill", index: "01", name: "伸缩标签", english: "Expanding Pill", summary: "选中项横向展开胶囊并显现标签，其余保持纯图标" },
+  { id: "notch-island", index: "02", name: "浮岛让位", english: "Notched Island", summary: "动态贝塞尔凹槽跟随滑动，选中图标化作发光浮岛跃起" },
+  { id: "elastic-line", index: "03", name: "弹线落点", english: "Elastic Line", summary: "底部弹性指示线跨距拉伸后回弹收束为精致落点" },
+  { id: "frosted-lens", index: "04", name: "磨砂透镜", english: "Frosted Lens", summary: "凸面折射玻璃透镜沿底座平滑滑动并微幅放大选中图标" },
+  { id: "flip-tile", index: "05", name: "翻面选中", english: "3D Flip Tile", summary: "托盘内分段圆角磁贴 3D 翻面展示高亮选中态" },
+  { id: "orbit-center", index: "06", name: "环轨居中", english: "Orbital Center", summary: "循环轨道将选中项平滑旋至正中舞台并同步底部分页点" },
+  { id: "drawer-bookmark", index: "07", name: "抽屉书签", english: "Drawer Bookmark", summary: "分色圆角书签藏于前袋，选中项轻盈上抽展开完整标签" },
+  { id: "spotlight", index: "08", name: "聚光追踪", english: "Spotlight Beam", summary: "深色精密底座顶部灯带投射体积光锥横向追踪选中项" },
+  { id: "split-island", index: "09", name: "双岛开合", english: "Dual Island", summary: "底栏随选中项位置动态裂分为左右双岛并弹出独立圆钮" },
+  { id: "ink-metaball", index: "10", name: "墨滴相连", english: "Ink Metaball", summary: "双速水滴通过 SVG 熔合滤镜拉丝相连并落位当前图标" },
+]);
+
+const BOTTOM_NAV_KINETIC_SET = new Set(BOTTOM_NAV_KINETIC_VARIANTS.map((v) => v.id));
+
+const BOTTOM_NAV_KNOWN_ICONS = new Set([
+  "home", "task", "book", "sparkles", "gauge", "activity",
+  "search", "settings", "bell", "folder", "chart", "shield",
+  "bot", "key", "layers", "receipt", "server", "grid",
+  "message", "calendar", "user", "users", "mail", "phone",
+  "map-pin", "clock", "star", "heart", "bookmark", "download",
+  "upload", "trash", "edit", "copy", "share", "link",
+  "lock", "unlock", "eye", "eye-off", "plus", "minus",
+  "x", "check", "chevron-down", "arrow-right", "arrow-up", "refresh",
+  "filter", "sort", "database", "cloud", "wifi", "battery",
+  "credit-card", "wallet", "shopping-cart", "image", "file", "mic",
+]);
+
+const BOTTOM_NAV_FALLBACK_ICONS = ["home", "sparkles", "message", "bookmark", "user"];
+
+const BOTTOM_NAV_ICON_RULES = [
+  [/home|index|dash|overview|workbench|首页|总览|工作台|仪表盘/i, "home"],
+  [/discover|explore|market|model|广场|发现|模型|探索/i, "sparkles"],
+  [/msg|inbox|chat|mail|消息|对话|通知|会话/i, "message"],
+  [/fav|star|book|save|memory|收藏|记忆|书签/i, "bookmark"],
+  [/mine|me\b|profile|account|我的|账号/i, "user"],
+  [/users|member|用户|成员/i, "users"],
+  [/key|token|secret|密钥/i, "key"],
+  [/usage|chart|analys|stat|trend|用量|分析|统计|趋势/i, "chart"],
+  [/ops|monitor|runtime|health|status|运维|监控|运行|巡检/i, "activity"],
+  [/channel|group|layer|plugin|渠道|分组|插件/i, "layers"],
+  [/bill|order|wallet|pay|ledger|充值|订单|账单|财务/i, "wallet"],
+  [/sec|shield|guard|安全|防护/i, "shield"],
+  [/bot|agent|role|助手|角色/i, "bot"],
+  [/server|node|instance|节点|实例/i, "server"],
+  [/set|conf|gear|theme|appear|外观|设置|配置/i, "settings"],
+  [/more|menu|all|更多|菜单/i, "grid"],
+];
+
+export function isKineticBottomNavVariant(variant) {
+  return typeof variant === "string" && BOTTOM_NAV_KINETIC_SET.has(variant);
+}
+
+export function inferBottomNavIconName(item, index = 0) {
+  if (typeof item?.icon === "string" && BOTTOM_NAV_KNOWN_ICONS.has(item.icon)) {
+    return item.icon;
+  }
+  const hay = `${item?.id ?? ""} ${item?.label ?? ""}`;
+  for (const [re, name] of BOTTOM_NAV_ICON_RULES) {
+    if (re.test(hay)) return name;
+  }
+  return BOTTOM_NAV_FALLBACK_ICONS[Math.abs(index) % BOTTOM_NAV_FALLBACK_ICONS.length];
+}
+
+export function computeBottomNavOrbitSlot(index, activeIndex, count) {
+  const safeCount = Math.max(1, count);
+  const centerSlot = Math.floor(Math.max(1, safeCount - 1) / 2);
+  const slot = (index - activeIndex + centerSlot + safeCount * 4) % safeCount;
+  const dist = Math.min(2, Math.abs(slot - centerSlot));
+  return { slot, dist, centerSlot };
+}

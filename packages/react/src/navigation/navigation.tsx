@@ -11,10 +11,19 @@ import {
   type ReactNode,
 } from "react";
 import { createPortal } from "react-dom";
-import { findZeroResultSuggestions } from "@ai-design-system/effects";
+import {
+  BOTTOM_NAV_KINETIC_VARIANTS,
+  computeBottomNavOrbitSlot,
+  findZeroResultSuggestions,
+  inferBottomNavIconName,
+  isKineticBottomNavVariant,
+  type BottomNavKineticVariantId,
+  type BottomNavKineticVariantMeta,
+} from "@ai-design-system/effects";
 import { classes, useUiPortalThemeProps } from "../primitives/primitives.js";
 import { computeFloatingStyle, focusTriggerTarget, UiDialog } from "../overlay/overlays.js";
 import type { UiOption } from "../forms/forms.js";
+import { UiIcon, type UiIconName } from "../motion/micro.js";
 
 export interface UiMenuItem {
   id: string;
@@ -478,9 +487,22 @@ export function UiCombobox({
   );
 }
 
+export type BottomNavClassicVariant =
+  | "minimal"
+  | "floating"
+  | "grouped"
+  | "indicator"
+  | "expandable";
+
+export type BottomNavKineticVariant = BottomNavKineticVariantId;
+export type BottomNavVariant = BottomNavClassicVariant | BottomNavKineticVariant;
+export type BottomNavVariantMeta = BottomNavKineticVariantMeta;
+export { BOTTOM_NAV_KINETIC_VARIANTS };
+
 export interface BottomNavItem {
   id: string;
   label: string;
+  icon?: UiIconName | ReactNode;
   badge?: string | number | boolean;
   disabled?: boolean;
 }
@@ -497,10 +519,11 @@ export interface UiBottomNavProps {
   defaultValue?: string;
   onValueChange?: (value: string) => void;
   items: ReadonlyArray<BottomNavItem>;
-  variant?: "minimal" | "floating" | "grouped" | "indicator" | "expandable";
+  variant?: BottomNavVariant;
   primaryActionLabel?: string;
   secondaryItems?: ReadonlyArray<BottomNavSecondaryItem>;
   label?: string;
+  renderIcon?: (item: BottomNavItem, active: boolean) => ReactNode;
   onPrimaryAction?: () => void;
   onSelectSecondary?: (id: string) => void;
   className?: string;
@@ -515,34 +538,48 @@ export function UiBottomNav({
   primaryActionLabel,
   secondaryItems = [],
   label = "底部导航",
+  renderIcon,
   onPrimaryAction,
   onSelectSecondary,
   className,
 }: UiBottomNavProps) {
+  const uid = useId();
   const [internalValue, setInternalValue] = useState(
     defaultValue || items[0]?.id || "",
   );
   const [menuOpen, setMenuOpen] = useState(false);
+  const [stepState, setStepState] = useState<{ prev: number; parity: "a" | "b" }>({
+    prev: 0,
+    parity: "a",
+  });
   const navRef = useRef<HTMLElement>(null);
+  const lastIndexRef = useRef<number>(-1);
   const resolvedValue = value !== undefined ? value : internalValue;
+  const isKinetic = isKineticBottomNavVariant(variant);
+  const gooFilterId = `ui-bn-goo-${uid.replace(/[^a-zA-Z0-9_-]/g, "")}`;
 
   const activeIndex = useMemo(() => {
     const idx = items.findIndex((item) => item.id === resolvedValue);
     return idx >= 0 ? idx : 0;
   }, [items, resolvedValue]);
 
+  useEffect(() => {
+    if (lastIndexRef.current >= 0 && lastIndexRef.current !== activeIndex) {
+      const prev = lastIndexRef.current;
+      setStepState((s) => ({ prev, parity: s.parity === "a" ? "b" : "a" }));
+    }
+    lastIndexRef.current = activeIndex;
+  }, [activeIndex]);
+
   const splitMid = Math.floor(items.length / 2);
+  const orbitCenterSlot = Math.floor(Math.max(1, items.length - 1) / 2);
 
   useEffect(() => {
     function handleOutside(event: PointerEvent) {
-      if (menuOpen && !navRef.current?.contains(event.target as Node)) {
-        setMenuOpen(false);
-      }
+      if (menuOpen && !navRef.current?.contains(event.target as Node)) setMenuOpen(false);
     }
     function handleEscape(event: KeyboardEvent) {
-      if (event.key === "Escape" && menuOpen) {
-        setMenuOpen(false);
-      }
+      if (event.key === "Escape" && menuOpen) setMenuOpen(false);
     }
     document.addEventListener("pointerdown", handleOutside);
     document.addEventListener("keydown", handleEscape);
@@ -552,99 +589,189 @@ export function UiBottomNav({
     };
   }, [menuOpen]);
 
-  function selectItem(id: string) {
-    if (value === undefined) {
-      setInternalValue(id);
-    }
-    onValueChange?.(id);
+  function selectItem(item: BottomNavItem) {
+    if (item.disabled) return;
+    if (value === undefined) setInternalValue(item.id);
+    onValueChange?.(item.id);
   }
+
+  const isItemActive = (item: BottomNavItem, idx: number) =>
+    resolvedValue ? resolvedValue === item.id : idx === 0;
+
+  const renderBadge = (item: BottomNavItem) =>
+    item.badge !== undefined && item.badge !== false ? (
+      <span
+        className="ui-bottom-nav-badge"
+        data-dot={item.badge === true ? "true" : undefined}
+        aria-hidden="true"
+      >
+        {item.badge === true ? "" : item.badge}
+      </span>
+    ) : null;
+
+  const renderResolvedIcon = (item: BottomNavItem, idx: number, active: boolean, size = 19): ReactNode =>
+    renderIcon
+      ? renderIcon(item, active)
+      : item.icon !== undefined && typeof item.icon !== "string"
+        ? item.icon
+        : <UiIcon name={inferBottomNavIconName(item, idx) as UiIconName} size={size} />;
+
+  const renderSplitBtn = (item: BottomNavItem, idx: number, active: boolean) => (
+    <button
+      key={item.id}
+      type="button"
+      className={active ? "ui-bottom-nav-item ui-bn-island-active" : "ui-bottom-nav-item"}
+      aria-current={active ? "page" : undefined}
+      disabled={item.disabled}
+      aria-label={item.label}
+      onClick={() => selectItem(item)}
+    >
+      {renderBadge(item)}
+      <span className="ui-bn-icon" aria-hidden="true">
+        {renderResolvedIcon(item, idx, active, active ? 20 : 19)}
+      </span>
+      <span className="ui-bn-label">{item.label}</span>
+    </button>
+  );
+
+  const leftIsland = items.slice(0, activeIndex);
+  const activeItem = items[activeIndex];
+  const rightIsland = items.slice(activeIndex + 1);
 
   return (
     <nav
       ref={navRef}
       className={classes("ui-bottom-nav", className)}
       data-variant={variant}
+      data-kinetic={isKinetic ? "true" : undefined}
+      data-step={stepState.parity}
       aria-label={label}
       style={
         {
           "--ui-nav-count": String(Math.max(1, items.length)),
           "--ui-nav-index": String(activeIndex),
+          "--ui-nav-prev": String(stepState.prev),
+          "--ui-nav-span": String(Math.max(1, Math.abs(activeIndex - stepState.prev))),
+          "--ui-bn-center-slot": String(orbitCenterSlot),
         } as CSSProperties
       }
     >
-      <div className="ui-bottom-nav-track">
-        {variant === "indicator" && items.length ? (
-          <span className="ui-bottom-nav-indicator-line" aria-hidden="true" />
-        ) : null}
-        {items.map((item, idx) => (
-          <Fragment key={item.id}>
-            {variant === "floating" &&
-            primaryActionLabel &&
-            idx === splitMid ? (
-              <button
-                type="button"
-                className="ui-bottom-nav-fab"
-                aria-label={primaryActionLabel}
-                onClick={() => onPrimaryAction?.()}
-              >
-                {primaryActionLabel}
-              </button>
-            ) : null}
-            <button
-              type="button"
-              className={classes(
-                "ui-bottom-nav-item",
-                variant === "grouped" &&
-                  items.length > 1 &&
-                  idx === items.length - 1
-                  ? "ui-bottom-nav-trail"
-                  : undefined,
-              )}
-              aria-current={resolvedValue === item.id ? "page" : undefined}
-              disabled={item.disabled}
-              onClick={() => selectItem(item.id)}
-            >
-              {item.badge !== undefined && item.badge !== false ? (
-                <span
-                  className="ui-bottom-nav-badge"
-                  data-dot={item.badge === true ? "true" : undefined}
-                  aria-hidden="true"
+      {variant === "notch-island" && items.length ? (
+        <div className="ui-bn-notch-clip" aria-hidden="true">
+          <svg className="ui-bn-notch-svg" viewBox="0 0 1200 68" preserveAspectRatio="none">
+            <path className="ui-bn-notch-fill" d="M 0 0 L 532 0 C 554 0 558 34 600 34 C 642 34 646 0 668 0 L 1200 0 L 1200 68 L 0 68 Z" />
+            <path className="ui-bn-notch-rim" d="M 0 1 L 532 1 C 554 1 558 35 600 35 C 642 35 646 1 668 1 L 1200 1" fill="none" />
+          </svg>
+        </div>
+      ) : null}
+
+      {variant === "ink-metaball" && items.length ? (
+        <>
+          <svg className="ui-bn-goo-defs" width="0" height="0" aria-hidden="true">
+            <defs>
+              <filter id={gooFilterId}>
+                <feGaussianBlur in="SourceGraphic" stdDeviation="6.5" result="blur" />
+                <feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -9" result="goo" />
+                <feComposite in="SourceGraphic" in2="goo" operator="atop" />
+              </filter>
+            </defs>
+          </svg>
+          <div className="ui-bn-goo-stage" style={{ filter: `url(#${gooFilterId})` }} aria-hidden="true">
+            <span className="ui-bn-goo-slot ui-bn-goo-lead"><i className="ui-bn-goo-drop" /></span>
+            <span className="ui-bn-goo-slot ui-bn-goo-trail"><i className="ui-bn-goo-drop ui-bn-goo-drop-tail" /></span>
+          </div>
+        </>
+      ) : null}
+
+      {variant === "split-island" ? (
+        <div className="ui-bottom-nav-track ui-bn-split-track">
+          <div className="ui-bn-island-group" data-side="left" data-empty={leftIsland.length === 0 ? "true" : undefined} style={{ "--ui-bn-group-count": String(leftIsland.length) } as CSSProperties}>
+            {leftIsland.map((item, idx) => renderSplitBtn(item, idx, false))}
+          </div>
+          {activeItem ? (
+            <div className="ui-bn-island-center">
+              {leftIsland.length > 0 ? <span className="ui-bn-bridge ui-bn-bridge-l" aria-hidden="true" /> : null}
+              {renderSplitBtn(activeItem, activeIndex, true)}
+              {rightIsland.length > 0 ? <span className="ui-bn-bridge ui-bn-bridge-r" aria-hidden="true" /> : null}
+            </div>
+          ) : null}
+          <div className="ui-bn-island-group" data-side="right" data-empty={rightIsland.length === 0 ? "true" : undefined} style={{ "--ui-bn-group-count": String(rightIsland.length) } as CSSProperties}>
+            {rightIsland.map((item, offset) => renderSplitBtn(item, activeIndex + 1 + offset, false))}
+          </div>
+        </div>
+      ) : (
+        <div className="ui-bottom-nav-track">
+          {variant === "indicator" && items.length ? <span className="ui-bottom-nav-indicator-line" aria-hidden="true" /> : null}
+          {variant === "elastic-line" && items.length ? <span className="ui-bn-elastic-bar" aria-hidden="true"><i className="ui-bn-elastic-pill" /></span> : null}
+          {variant === "frosted-lens" && items.length ? <span className="ui-bn-lens" aria-hidden="true" /> : null}
+          {variant === "orbit-center" && items.length ? <span className="ui-bn-orbit-frame" aria-hidden="true" /> : null}
+          {variant === "spotlight" && items.length ? <span className="ui-bn-spot-beam" aria-hidden="true"><i className="ui-bn-spot-lamp" /><i className="ui-bn-spot-cone" /></span> : null}
+
+          {items.map((item, idx) => {
+            const active = isItemActive(item, idx);
+            const orbit = variant === "orbit-center" ? computeBottomNavOrbitSlot(idx, activeIndex, items.length) : null;
+            return (
+              <Fragment key={item.id}>
+                {variant === "floating" && primaryActionLabel && idx === splitMid ? (
+                  <button type="button" className="ui-bottom-nav-fab" aria-label={primaryActionLabel} onClick={() => onPrimaryAction?.()}>
+                    {primaryActionLabel}
+                  </button>
+                ) : null}
+                <button
+                  type="button"
+                  className={classes("ui-bottom-nav-item", variant === "grouped" && items.length > 1 && idx === items.length - 1 ? "ui-bottom-nav-trail" : undefined)}
+                  data-bm-hue={variant === "drawer-bookmark" ? String(idx % 5) : undefined}
+                  data-orbit-dist={orbit ? String(orbit.dist) : undefined}
+                  style={orbit ? ({ "--ui-bn-slot": String(orbit.slot) } as CSSProperties) : undefined}
+                  aria-current={active ? "page" : undefined}
+                  disabled={item.disabled}
+                  onClick={() => selectItem(item)}
                 >
-                  {item.badge === true ? "" : item.badge}
-                </span>
-              ) : null}
-              <span>{item.label}</span>
-            </button>
-          </Fragment>
-        ))}
-      </div>
+                  {renderBadge(item)}
+                  {variant === "flip-tile" ? (
+                    <span className="ui-bn-flip-card">
+                      <span className="ui-bn-flip-face ui-bn-flip-front" aria-hidden="true">
+                        <span className="ui-bn-icon">{renderResolvedIcon(item, idx, false, 19)}</span>
+                      </span>
+                      <span className="ui-bn-flip-face ui-bn-flip-back">
+                        <span className="ui-bn-icon" aria-hidden="true">{renderResolvedIcon(item, idx, true, 18)}</span>
+                        <span className="ui-bn-label">{item.label}</span>
+                      </span>
+                    </span>
+                  ) : (
+                    <>
+                      {isKinetic || item.icon !== undefined || renderIcon ? (
+                        <span className="ui-bn-icon" aria-hidden="true">{renderResolvedIcon(item, idx, active, 19)}</span>
+                      ) : null}
+                      <span className="ui-bn-label">{item.label}</span>
+                    </>
+                  )}
+                </button>
+              </Fragment>
+            );
+          })}
+        </div>
+      )}
+
+      {variant === "orbit-center" && items.length ? (
+        <div className="ui-bn-orbit-dots" aria-hidden="true">
+          {items.map((item, idx) => (
+            <span key={`dot-${item.id}`} className="ui-bn-orbit-dot" data-active={isItemActive(item, idx) ? "true" : undefined} />
+          ))}
+        </div>
+      ) : null}
+
+      {variant === "drawer-bookmark" ? <div className="ui-bn-drawer-pocket" aria-hidden="true" /> : null}
+
       {variant === "expandable" && secondaryItems.length ? (
-        <button
-          type="button"
-          className="ui-bottom-nav-more"
-          aria-haspopup="menu"
-          aria-expanded={menuOpen}
-          aria-label="展开更多菜单"
-          onClick={() => setMenuOpen((prev) => !prev)}
-        >
+        <button type="button" className="ui-bottom-nav-more" aria-haspopup="menu" aria-expanded={menuOpen} aria-label="展开更多菜单" onClick={() => setMenuOpen((prev) => !prev)}>
           更多
         </button>
       ) : null}
       {variant === "expandable" && menuOpen && secondaryItems.length ? (
         <div className="ui-bottom-nav-panel" role="menu">
           {secondaryItems.map((sec) => (
-            <button
-              key={sec.id}
-              type="button"
-              role="menuitem"
-              className="ui-menu-item"
-              data-danger={sec.danger || undefined}
-              disabled={sec.disabled}
-              onClick={() => {
-                onSelectSecondary?.(sec.id);
-                setMenuOpen(false);
-              }}
-            >
+            <button key={sec.id} type="button" role="menuitem" className="ui-menu-item" data-danger={sec.danger || undefined} disabled={sec.disabled} onClick={() => { onSelectSecondary?.(sec.id); setMenuOpen(false); }}>
               {sec.label}
             </button>
           ))}

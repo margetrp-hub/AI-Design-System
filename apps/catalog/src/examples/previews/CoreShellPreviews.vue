@@ -42,6 +42,7 @@ import {
   UiAsyncState,
   UiBadge,
   UiBottomNav,
+  BOTTOM_NAV_KINETIC_VARIANTS,
   UiBulkActionBar,
   UiButton,
   UiChangelogList,
@@ -80,6 +81,7 @@ import {
   type ActiveFilterChip,
   type BottomNavItem,
   type BottomNavSecondaryItem,
+  type BottomNavVariant,
   type CategoryColor,
   type ChangelogEntry,
   type ChartLegendItem,
@@ -109,14 +111,22 @@ const asyncProgress = ref(64);
 const asyncActionNote = ref("");
 
 // UiBottomNav
-const bottomNavVariant = ref<"minimal" | "floating" | "grouped" | "indicator" | "expandable">("indicator");
+const bottomNavVariant = ref<BottomNavVariant>("expand-pill");
 const bottomNavActive = ref("home");
 const bottomNavHint = ref("点击切换底部导航项");
+const bottomNavClassicModes: ReadonlyArray<{ value: BottomNavVariant; label: string }> = [
+  { value: "minimal", label: "极简" },
+  { value: "floating", label: "悬浮" },
+  { value: "grouped", label: "胶囊" },
+  { value: "indicator", label: "指示线" },
+  { value: "expandable", label: "展开" },
+];
 const bottomNavItems: BottomNavItem[] = [
-  { id: "home", label: "首页" },
-  { id: "explore", label: "发现", badge: true },
-  { id: "inbox", label: "消息", badge: "3" },
-  { id: "mine", label: "我的" },
+  { id: "home", label: "首页", icon: "home" },
+  { id: "explore", label: "发现", icon: "sparkles", badge: true },
+  { id: "inbox", label: "消息", icon: "message", badge: "3" },
+  { id: "fav", label: "收藏", icon: "bookmark" },
+  { id: "mine", label: "我的", icon: "user" },
 ];
 const bottomNavSecondary: BottomNavSecondaryItem[] = [
   { id: "sync", label: "同步配置" },
@@ -327,28 +337,42 @@ const wizardSteps: WizardStep[] = [
   </div>
 
   <div v-else-if="name === 'UiBottomNav'" class="catalog-preview-stack">
-    <UiTabs
-      v-model="bottomNavVariant"
-      label="底部导航变体"
-      variant="segment"
-      :items="[
-        { value: 'minimal', label: '极简' },
-        { value: 'floating', label: '悬浮' },
-        { value: 'grouped', label: '胶囊' },
-        { value: 'indicator', label: '指示线' },
-        { value: 'expandable', label: '展开' },
-      ]"
-    />
-    <UiBottomNav
-      v-model="bottomNavActive"
-      :items="bottomNavItems"
-      :variant="bottomNavVariant"
-      primary-action-label="+"
-      :secondary-items="bottomNavSecondary"
-      @primary-action="bottomNavHint = '触发主悬浮按钮'"
-      @select-secondary="bottomNavHint = `选择次级操作：${$event}`"
-    />
-    <span class="small muted">当前选中：{{ bottomNavActive }} · {{ bottomNavHint }}</span>
+    <div style="display: flex; flex-wrap: wrap; gap: 6px" role="group" aria-label="10 款动效底栏切换">
+      <UiButton
+        v-for="v in BOTTOM_NAV_KINETIC_VARIANTS"
+        :key="v.id"
+        size="sm"
+        :variant="bottomNavVariant === v.id ? 'primary' : 'secondary'"
+        :aria-pressed="bottomNavVariant === v.id"
+        @click="bottomNavVariant = v.id; bottomNavHint = `${v.index} · ${v.name}`"
+      >
+        {{ v.index }} {{ v.name }}
+      </UiButton>
+    </div>
+    <div style="display: flex; flex-wrap: wrap; gap: 6px" role="group" aria-label="5 款经典底栏切换">
+      <UiButton
+        v-for="c in bottomNavClassicModes"
+        :key="c.value"
+        size="sm"
+        :variant="bottomNavVariant === c.value ? 'primary' : 'ghost'"
+        :aria-pressed="bottomNavVariant === c.value"
+        @click="bottomNavVariant = c.value; bottomNavHint = `经典 · ${c.label}`"
+      >
+        {{ c.label }}
+      </UiButton>
+    </div>
+    <div style="max-width: 420px; width: 100%; padding: 14px 4px 4px">
+      <UiBottomNav
+        v-model="bottomNavActive"
+        :items="bottomNavItems"
+        :variant="bottomNavVariant"
+        primary-action-label="+"
+        :secondary-items="bottomNavSecondary"
+        @primary-action="bottomNavHint = '触发主悬浮按钮'"
+        @select-secondary="bottomNavHint = `选择次级操作：${$event}`"
+      />
+    </div>
+    <span class="small muted">当前：{{ bottomNavVariant }} · 选中：{{ bottomNavActive }} · {{ bottomNavHint }}</span>
   </div>
 
   <div v-else-if="name === 'UiBulkActionBar'" class="catalog-preview-stack">

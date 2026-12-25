@@ -1339,3 +1339,35 @@ export function computeWaterfallLayout(
     yTickCount?: number;
   },
 ): WaterfallLayoutResult;
+
+export type BottomNavKineticVariantId =
+  | "expand-pill"
+  | "notch-island"
+  | "elastic-line"
+  | "frosted-lens"
+  | "flip-tile"
+  | "orbit-center"
+  | "drawer-bookmark"
+  | "spotlight"
+  | "split-island"
+  | "ink-metaball";
+
+export interface BottomNavKineticVariantMeta {
+  readonly id: BottomNavKineticVariantId;
+  readonly index: string;
+  readonly name: string;
+  readonly english: string;
+  readonly summary: string;
+}
+
+export const BOTTOM_NAV_KINETIC_VARIANTS: ReadonlyArray<BottomNavKineticVariantMeta>;
+export function isKineticBottomNavVariant(variant?: string): variant is BottomNavKineticVariantId;
+export function inferBottomNavIconName(
+  item: { id?: string; label?: string; icon?: unknown },
+  index?: number,
+): string;
+export function computeBottomNavOrbitSlot(
+  index: number,
+  activeIndex: number,
+  count: number,
+): { slot: number; dist: number; centerSlot: number };

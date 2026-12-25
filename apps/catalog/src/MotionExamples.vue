@@ -28,6 +28,9 @@ import {
   UiSwitch,
   UiCheckbox,
   UiIcon,
+  UiBottomNav,
+  BOTTOM_NAV_KINETIC_VARIANTS,
+  type BottomNavItem,
 } from "@ai-design-system/ui";
 import DemoCard from "./DemoCard.vue";
 
@@ -128,6 +131,18 @@ async function load(fail = false) {
 }
 onUnmounted(() => request?.abort());
 const dailyNav = ref("home");
+const kineticNavActive = ref("home");
+const kineticNavItems: BottomNavItem[] = [
+  { id: "home", label: "首页", icon: "home" },
+  { id: "discover", label: "发现", icon: "sparkles" },
+  { id: "message", label: "消息", icon: "message", badge: "3" },
+  { id: "fav", label: "收藏", icon: "bookmark" },
+  { id: "mine", label: "我的", icon: "user" },
+];
+function cycleKineticNav() {
+  const idx = kineticNavItems.findIndex((i) => i.id === kineticNavActive.value);
+  kineticNavActive.value = kineticNavItems[(idx + 1) % kineticNavItems.length].id;
+}
 const dailyCollapsed = ref(false);
 const dailyMode = ref<"light" | "dark">("light");
 const dailyBadge = ref(3);
@@ -444,6 +459,46 @@ function submitDaily() {
         </div>
       </div>
     </details>
+      <DemoCard
+        title="10 款动效底部导航 · Kinetic Bottom Nav"
+        names="UiBottomNav (expand-pill / notch-island / elastic-line / frosted-lens / flip-tile / orbit-center / drawer-bookmark / spotlight / split-island / ink-metaball)"
+        code="<UiBottomNav v-model=&quot;active&quot; :items=&quot;items&quot; variant=&quot;notch-island&quot; />"
+      >
+        <div style="display: grid; gap: 14px">
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap">
+            <div style="display: flex; gap: 6px; flex-wrap: wrap">
+              <UiButton
+                v-for="tab in kineticNavItems"
+                :key="tab.id"
+                size="sm"
+                :variant="kineticNavActive === tab.id ? 'primary' : 'ghost'"
+                @click="kineticNavActive = tab.id"
+              >
+                {{ tab.label }}
+              </UiButton>
+            </div>
+            <UiButton size="sm" variant="secondary" @click="cycleKineticNav">同步切换下一项</UiButton>
+          </div>
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px">
+            <div
+              v-for="meta in BOTTOM_NAV_KINETIC_VARIANTS"
+              :key="meta.id"
+              style="display: grid; gap: 10px; padding: 14px; border: 1px solid var(--ui-border); border-radius: var(--ui-panel-radius); background: var(--ui-canvas)"
+            >
+              <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 8px">
+                <strong style="font-size: 13px">{{ meta.index }} · {{ meta.name }}</strong>
+                <code style="font-size: 11px; color: var(--ui-muted)">{{ meta.id }}</code>
+              </div>
+              <UiBottomNav
+                v-model="kineticNavActive"
+                :items="kineticNavItems"
+                :variant="meta.id"
+                :label="`${meta.name} 演示`"
+              />
+            </div>
+          </div>
+        </div>
+      </DemoCard>
       <DemoCard title="日常微交互" names="UiSidebarNav / UiSuccessCheck / UiFlipGroup / UiSortableList / UiThemeToggle / UiContextMenu" code="UiSidebarNav icon + iconMotion + collapsed">
         <div style="display:grid;gap:16px">
           <div style="display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap">

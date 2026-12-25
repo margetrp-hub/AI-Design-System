@@ -33,6 +33,8 @@ import {
   UiStackedDeckCard,
   UiTactileDumbbell,
   UiWaterfallBridge,
+  UiBottomNav,
+  BOTTOM_NAV_KINETIC_VARIANTS,
 } from "../packages/react/dist/index.js";
 
 test("kinetic effects: monotoneCubicPath & sampleSmoothSeries produce smooth deterministic outputs", () => {
@@ -268,4 +270,46 @@ test("UiReleasePipelineCard renders running and completed morph states cleanly u
   assert.ok(completedHtml.includes("1,284 passed"));
   assert.ok(completedHtml.includes("staging.checkout.dev"));
   assert.ok(completedHtml.includes("Reset"));
+});
+
+test("UiBottomNav 10 kinetic motion variants render cleanly under SSR and ship in kinetic.css", () => {
+  assert.equal(BOTTOM_NAV_KINETIC_VARIANTS.length, 10);
+  const items = [
+    { id: "home", label: "首页" },
+    { id: "discover", label: "发现" },
+    { id: "message", label: "消息", badge: "3" },
+    { id: "fav", label: "收藏" },
+    { id: "mine", label: "我的" },
+  ];
+  const expectedNeedles = {
+    "expand-pill": 'data-variant="expand-pill"',
+    "notch-island": "ui-bn-notch-svg",
+    "elastic-line": "ui-bn-elastic-pill",
+    "frosted-lens": "ui-bn-lens",
+    "flip-tile": "ui-bn-flip-card",
+    "orbit-center": "ui-bn-orbit-dots",
+    "drawer-bookmark": "ui-bn-drawer-pocket",
+    "spotlight": "ui-bn-spot-cone",
+    "split-island": "ui-bn-split-track",
+    "ink-metaball": "ui-bn-goo-stage",
+  };
+  const kineticCss = fs.readFileSync(path.resolve("packages/styles/kinetic.css"), "utf8");
+  for (const meta of BOTTOM_NAV_KINETIC_VARIANTS) {
+    const html = renderToStaticMarkup(
+      React.createElement(UiBottomNav, {
+        items,
+        value: "message",
+        variant: meta.id,
+      }),
+    );
+    assert.ok(html.includes('data-kinetic="true"'), `Expected data-kinetic on ${meta.id}`);
+    assert.ok(
+      html.includes(expectedNeedles[meta.id]),
+      `Expected ${expectedNeedles[meta.id]} in SSR output for ${meta.id}`,
+    );
+    assert.ok(
+      kineticCss.includes(`[data-variant="${meta.id}"]`),
+      `Expected kinetic.css selector for ${meta.id}`,
+    );
+  }
 });

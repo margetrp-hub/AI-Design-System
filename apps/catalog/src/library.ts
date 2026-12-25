@@ -342,7 +342,7 @@ export const components = [
   { name: "UiModelSelector", group: "workbench", api: "v-model / models / searchable", detail: "模型规格选择器" },
   { name: "UiRateLimitBadge", group: "workbench", api: "metric / remaining / limit / resetSeconds", detail: "限流余量徽章" },
   { name: "UiRangeSlider", group: "workbench", api: "v-model:start / v-model:end / unit", detail: "双端阈值滑块" },
-  { name: "UiBottomNav", group: "workbench", api: "v-model / items / variant / secondaryItems", detail: "五态移动端底栏" },
+  { name: "UiBottomNav", group: "workbench", api: "v-model / items / variant / secondaryItems", detail: "15 态动效底部导航（含 10 款物理动效）" },
   { name: "UiChartCard", group: "workbench", api: "title / subtitle / legend", detail: "图表容器卡片" },
   { name: "UiExpandableSearch", group: "navigation", api: "v-model / open / placeholder / @submit", detail: "顶栏可展开搜索" },
   { name: "UiFocusCards", group: "data", api: "items / label / @select", detail: "主次聚焦虚化卡组" },

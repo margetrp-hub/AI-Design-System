@@ -5,6 +5,16 @@ All notable changes to **OHLao Craft UI** (`@ai-design-system/*`) are documented
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.41.0] - 2026-12-25
+
+### Added
+
+- **10 Kinetic Bottom Navigation Modes (`UiBottomNav` Vue 3 & React 19, `@ai-design-system/effects`, `kinetic.css`, Catalog `#motion`)**:
+  - Upgraded `UiBottomNav` from 5 classic modes to **15 full variants**, adding 10 tactile physical motion variants with dual-framework parity and automatic `UiIcon` inference:
+    - `expand-pill` (`01 · 伸缩标签`), `notch-island` (`02 · 浮岛让位` — GPU-translated Bezier U-notch cradle + floating orb), `elastic-line` (`03 · 弹线落点` — directional span-aware stretch bar), `frosted-lens` (`04 · 磨砂透镜` — sliding convex refractive glass lens tied to `--ui-glass-blur`/`--ui-glass-tint`), `flip-tile` (`05 · 翻面选中` — true 3D `rotateY(180deg)` perspective card flip), `orbit-center` (`06 · 环轨居中` — cyclic orbital carousel centering + pagination dots), `drawer-bookmark` (`07 · 抽屉书签` — tokenized pastel bookmark pocket pop-up), `spotlight` (`08 · 聚光追踪` — volumetric top-down cone spotlight beam), `split-island` (`09 · 双岛开合` — dynamic dual-island split & merge with detached active circle), and `ink-metaball` (`10 · 墨滴相连` — dual-velocity SVG gooey metaball ink bridge with `prefers-reduced-motion` and scroll-pause safety).
+  - Exported shared `BOTTOM_NAV_KINETIC_VARIANTS`, `isKineticBottomNavVariant`, `inferBottomNavIconName`, and `computeBottomNavOrbitSlot` from `@ai-design-system/effects`, re-exported from `@ai-design-system/ui/core` and `@ai-design-system/react/core`.
+  - Added live 10-variant showcase gallery in Catalog `#motion` (`MotionExamples.vue`) and upgraded `UiBottomNav` component preview (`CoreShellPreviews.vue`) & workbench switcher (`WorkbenchExamples.vue`).
+
 ## [1.40.2] - 2026-12-25
 
 ### Fixed & Improved

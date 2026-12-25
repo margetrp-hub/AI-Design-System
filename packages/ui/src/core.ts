@@ -40,8 +40,15 @@ export { default as UiBreadcrumbs } from "./navigation/UiBreadcrumbs.vue";
 export { default as UiDropdownMenu } from "./navigation/UiDropdownMenu.vue";
 export { default as UiCommand } from "./navigation/UiCommand.vue";
 export { default as UiPagination } from "./navigation/UiPagination.vue";
-export { default as UiBottomNav } from "./navigation/UiBottomNav.vue";
+export {
+  default as UiBottomNav,
+  BOTTOM_NAV_KINETIC_VARIANTS,
+} from "./navigation/UiBottomNav.vue";
 export type {
+  BottomNavClassicVariant,
+  BottomNavKineticVariant,
+  BottomNavVariant,
+  BottomNavVariantMeta,
   BottomNavItem,
   BottomNavSecondaryItem,
 } from "./navigation/UiBottomNav.vue";
