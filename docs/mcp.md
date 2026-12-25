@@ -1,4 +1,4 @@
-# MCP Server 接入与主动优化指南（`OHLao Craft UI` · `v1.27.0`）
+# MCP Server 接入与主动优化指南（`OHLao Craft UI` · `v1.37.0`）
 
 **`OHLao Craft UI`**（`margetrp-hub/AI-Design-System` · `@ai-design-system/*`）内置**零外部依赖**原生 stdio MCP Server（配置名 `ohlao-craft-ui`），直连 **595 个已验证导出**（`305 Vue + 290 React`）、W3C DTCG 令牌、`DESIGN.md` **9 大交互标准契约**，以及 `design_audit` / `design_optimize` 双门禁。
 

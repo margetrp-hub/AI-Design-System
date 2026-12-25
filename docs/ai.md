@@ -1,4 +1,4 @@
-# AI 接入指南（`OHLao Craft UI` · `v1.27.0`）
+# AI 接入指南（`OHLao Craft UI` · `v1.37.0`）
 
 先确定消费端框架（Vue / React），挂载零依赖 **`ohlao-craft-ui` MCP Server**（[mcp.md](mcp.md)）与可移植 [ai-design-system Skill](../skills/ai-design-system/SKILL.md)，查询真实接口与 9 大交互标准后再编码：
 
