@@ -168,11 +168,6 @@
   width: auto;
   min-width: 150px;
 }
-.asset-source-note {
-  font-size: 12px;
-  color: var(--ui-muted);
-  line-height: 1.8;
-}
 .asset-brand {
   display: flex;
   align-items: center;
