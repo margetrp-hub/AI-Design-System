@@ -5,6 +5,19 @@ All notable changes to **OHLao Craft UI** (`@ai-design-system/*`) are documented
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.38.2] - 2026-12-25
+
+### Added, Fixed & Optimized
+
+- **Single-Pass RG `UiLens` Chromatic Refraction & Zero-Lag Liquid Glass (`packages/effects/optical.js`, `packages/ui/src/motion/UiLens.vue`, `packages/react/src/primitives/primitives.tsx`, `packages/styles/languages.css`, `apps/catalog/src/{App.vue,home.css,studio.css}`)**:
+  - Added packed single-image RG displacement map `xyUrl` in `buildLiquidLensMaps` (preserving `acrossUrl` / `downUrl` backward compatibility) and cut both Vue & React `UiLens` SVG filter graphs in half (16 → 8 primitives, `maxResolution: 256`, plus 1-pass fast path when `dispersion <= 0.01`).
+  - Restored authentic SVG `var(--ui-refraction)` optical refraction in `packages/styles/src/liquid-glass.css` and eliminated `background-attachment: fixed`, fixed full-viewport wallpaper invalidation, and nested double-pass `backdrop-filter` stacking across `ios` / `glass` panels & controls (`styles/languages.css` -103 bytes; Chromium scroll benchmark: 114.6–143.5 FPS across homepage, `#catalog`, and `#templates`, `0` frames > 50ms).
+- **System-Wide Parent-Child Control Inheritance Fixes (`packages/styles/src/core-base.css`, `packages/styles/languages.css`)**:
+  - Unified `UiSwitch` geometry onto `.ui-switch-track` (`--ui-switch-travel` + `--ui-switch-scale` padding), removed hardcoded `translateX(...)` overrides across 9 themes, eliminated cyan rim bleed on green `ios` tracks, and aligned dark checked thumbs to `var(--ui-on-accent)` (`ios` retains crisp `#fff` 24×24 circle).
+  - Scoped `.ui-input:not(.ui-pin-digit)` across `ios`/`base`/`carbon`, synced `--ui-seg-inner: 999px` and `base` segmented tokens, and restored `UiSlider` thumb elevation in `base`.
+- **Standalone Full-Bleed Brand Homepage (`apps/catalog/src/{HomeLanding.vue,home.css,App.vue}`)**:
+  - Added zero-sidebar full-bleed landing page at `/` & `#home` with floating pill navbar `<UiLens>`, live interactive craft stage, 100% `--ui-*` tokenization, and concentric squircle radii (`--home-radius-tile` / `--home-radius-inner`).
+
 ## [1.38.1] - 2026-12-25
 
 ### Changed & Cleaned
