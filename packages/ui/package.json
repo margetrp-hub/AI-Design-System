@@ -1,6 +1,6 @@
 {
   "name": "@ai-design-system/ui",
-  "version": "1.41.0",
+  "version": "1.42.0",
   "private": true,
   "description": "Local shared Vue controls and scoped multi-style CSS",
   "type": "module",
@@ -14,6 +14,22 @@
     "./core": {
       "types": "./dist/core.d.ts",
       "import": "./dist/core.js"
+    },
+    "./primitives": {
+      "types": "./dist/primitives.d.ts",
+      "import": "./dist/primitives.js"
+    },
+    "./domain": {
+      "types": "./dist/domain.d.ts",
+      "import": "./dist/domain.js"
+    },
+    "./charts": {
+      "types": "./dist/charts.d.ts",
+      "import": "./dist/charts.js"
+    },
+    "./kinetic": {
+      "types": "./dist/kinetic.d.ts",
+      "import": "./dist/kinetic.js"
     },
     "./ai": {
       "types": "./dist/ai.d.ts",
@@ -31,6 +47,9 @@
     "./tokens.css": "./src/tokens.css",
     "./layered.css": "./src/layered.css",
     "./core.css": "./src/core.css",
+    "./primitives.css": "./src/primitives.css",
+    "./domain.css": "./src/domain.css",
+    "./micro.css": "./src/micro.css",
     "./languages.css": "./src/languages.css",
     "./effects.css": "./src/effects.css",
     "./ai.css": "./src/ai.css",
@@ -51,10 +70,10 @@
     "**/*.css"
   ],
   "dependencies": {
-    "@ai-design-system/effects": "1.41.0",
-    "@ai-design-system/tokens": "1.41.0",
-    "@ai-design-system/styles": "1.41.0",
-    "@ai-design-system/stream": "1.41.0"
+    "@ai-design-system/effects": "1.42.0",
+    "@ai-design-system/tokens": "1.42.0",
+    "@ai-design-system/styles": "1.42.0",
+    "@ai-design-system/stream": "1.42.0"
   },
   "peerDependencies": {
     "reka-ui": "^2.11.0",

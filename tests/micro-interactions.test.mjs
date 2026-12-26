@@ -37,8 +37,8 @@ test("micro-interactions CSS layer ships in core.css with reduced-motion guards"
 });
 
 test("Vue + React export the daily micro-interaction components", () => {
-  const vueCore = read("packages/ui/src/core.ts");
-  const reactCore = read("packages/react/src/core.ts");
+  const vueCore = read("packages/ui/src/kinetic.ts");
+  const reactCore = read("packages/react/src/kinetic-entry.ts");
   for (const name of [
     "UiSuccessCheck",
     "UiFlipGroup",
@@ -73,13 +73,13 @@ test("UiIcon semantic parts + liquid glass tokens ship in core.css", () => {
     "prefers-reduced-transparency"]) {
     assert.ok(core.includes(cls), `missing ${cls}`);
   }
-  assert.ok(read("packages/ui/src/core.ts").includes("UiIcon"));
-  assert.ok(read("packages/react/src/core.ts").includes("UiIcon"));
+  assert.ok(read("packages/ui/src/kinetic.ts").includes("UiIcon"));
+  assert.ok(read("packages/react/src/kinetic-entry.ts").includes("UiIcon"));
 });
 
 test("app shell standard件 export on both frameworks", () => {
-  const vue = read("packages/ui/src/core.ts");
-  const react = read("packages/react/src/core.ts");
+  const vue = read("packages/ui/src/primitives.ts");
+  const react = read("packages/react/src/primitives-entry.ts");
   for (const n of ["UiAppShell", "UiTopbar", "UiUserMenu", "UiInstanceSwitcher"]) {
     assert.ok(vue.includes(n), `Vue missing ${n}`);
     assert.ok(react.includes(n), `React missing ${n}`);

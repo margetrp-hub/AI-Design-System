@@ -1,6 +1,6 @@
 {
   "name": "@ai-design-system/react",
-  "version": "1.41.0",
+  "version": "1.42.0",
   "private": true,
   "type": "module",
   "description": "Owned React primitives using the same CSS and tokens as the Vue library",
@@ -15,6 +15,22 @@
       "types": "./dist/core.d.ts",
       "import": "./dist/core.js"
     },
+    "./primitives": {
+      "types": "./dist/primitives-entry.d.ts",
+      "import": "./dist/primitives-entry.js"
+    },
+    "./domain": {
+      "types": "./dist/domain-entry.d.ts",
+      "import": "./dist/domain-entry.js"
+    },
+    "./charts": {
+      "types": "./dist/charts-entry.d.ts",
+      "import": "./dist/charts-entry.js"
+    },
+    "./kinetic": {
+      "types": "./dist/kinetic-entry.d.ts",
+      "import": "./dist/kinetic-entry.js"
+    },
     "./ai": {
       "types": "./dist/ai-entry.d.ts",
       "import": "./dist/ai-entry.js"
@@ -27,6 +43,9 @@
     "./tokens.css": "./tokens.css",
     "./layered.css": "./layered.css",
     "./core.css": "./core.css",
+    "./primitives.css": "./primitives.css",
+    "./domain.css": "./domain.css",
+    "./micro.css": "./micro.css",
     "./languages.css": "./languages.css",
     "./effects.css": "./effects.css",
     "./ai.css": "./ai.css",
@@ -41,11 +60,11 @@
     "LICENSE"
   ],
   "dependencies": {
-    "@ai-design-system/tokens": "1.41.0",
-    "@ai-design-system/styles": "1.41.0",
-    "@ai-design-system/effects": "1.41.0",
+    "@ai-design-system/tokens": "1.42.0",
+    "@ai-design-system/styles": "1.42.0",
+    "@ai-design-system/effects": "1.42.0",
     "@radix-ui/react-slot": "1.2.4",
-    "@ai-design-system/stream": "1.41.0"
+    "@ai-design-system/stream": "1.42.0"
   },
   "peerDependencies": {
     "react": "^18.3.0 || ^19.0.0"

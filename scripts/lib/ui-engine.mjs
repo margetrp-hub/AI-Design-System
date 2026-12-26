@@ -1054,9 +1054,13 @@ export function runDoctor() {
     return out.sort();
   };
 
-  // Budgets raised in v1.33.0 (P1/P2 gaps + 8 charts) and v1.41.0 (+10 kinetic UiBottomNav engines).
+  // Budgets raised in v1.33.0 (P1/P2 gaps + 8 charts), v1.41.0 (+10 kinetic UiBottomNav engines),
+  // and v1.42.0 (disjoint modular CSS slices & code-split Vue layered subpath chunks).
   const budgetSpecs = [
     { id: "tokens/tokens.css", files: [path.join(root, "packages/tokens/tokens.css")], maxRawBytes: 36 * 1024, maxGzipBytes: 10 * 1024 },
+    { id: "styles/primitives.css", files: [path.join(root, "packages/styles/primitives.css")], maxRawBytes: 184 * 1024, maxGzipBytes: 32 * 1024 },
+    { id: "styles/domain.css", files: [path.join(root, "packages/styles/domain.css")], maxRawBytes: 112 * 1024, maxGzipBytes: 24 * 1024 },
+    { id: "styles/micro.css", files: [path.join(root, "packages/styles/micro.css")], maxRawBytes: 80 * 1024, maxGzipBytes: 18 * 1024 },
     { id: "styles/core.css", files: [path.join(root, "packages/styles/core.css")], maxRawBytes: 320 * 1024, maxGzipBytes: 52 * 1024 },
     { id: "styles/languages.css", files: [path.join(root, "packages/styles/languages.css")], maxRawBytes: 64 * 1024, maxGzipBytes: 14 * 1024 },
     { id: "styles/effects.css", files: [path.join(root, "packages/styles/effects.css")], maxRawBytes: 64 * 1024, maxGzipBytes: 14 * 1024 },
@@ -1065,7 +1069,7 @@ export function runDoctor() {
     { id: "styles/desktop-shell.css", files: [path.join(root, "packages/styles/desktop-shell.css")], maxRawBytes: 28 * 1024, maxGzipBytes: 6 * 1024 },
     { id: "effects/index.js", files: [path.join(root, "packages/effects/index.js")], maxRawBytes: 80 * 1024, maxGzipBytes: 22 * 1024 },
     { id: "stream/index.js", files: [path.join(root, "packages/stream/index.js")], maxRawBytes: 16 * 1024, maxGzipBytes: 6 * 1024 },
-    { id: "ui/dist/*.js", files: collectJsFiles(path.join(root, "packages/ui/dist")), maxRawBytes: 736 * 1024, maxGzipBytes: 176 * 1024 },
+    { id: "ui/dist/*.js", files: collectJsFiles(path.join(root, "packages/ui/dist")), maxRawBytes: 752 * 1024, maxGzipBytes: 184 * 1024 },
     { id: "react/dist/**/*.js", files: collectJsFiles(path.join(root, "packages/react/dist")), maxRawBytes: 756 * 1024, maxGzipBytes: 164 * 1024 },
   ];
 

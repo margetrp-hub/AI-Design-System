@@ -4,7 +4,7 @@ import test from "node:test";
 
 const core = readFileSync("packages/styles/src/core-base.css", "utf8");
 const languages = readFileSync("packages/styles/languages.css", "utf8");
-const reactCore = readFileSync("packages/react/src/core.ts", "utf8");
+const reactCore = readFileSync("packages/react/src/primitives-entry.ts", "utf8");
 
 test("premium control tokens are single-source", () => {
   assert.match(core, /--ui-ease-premium: cubic-bezier\(\.25, \.8, \.35, 1\)/);

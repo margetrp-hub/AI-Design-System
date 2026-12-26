@@ -18,8 +18,8 @@ const NEW_COMPONENTS = [
 ];
 
 test("P1/P2 gap components export on Vue + React", () => {
-  const vue = read("packages/ui/src/core.ts");
-  const react = read("packages/react/src/core.ts");
+  const vue = read("packages/ui/src/primitives.ts") + "\n" + read("packages/ui/src/kinetic.ts");
+  const react = read("packages/react/src/primitives-entry.ts") + "\n" + read("packages/react/src/kinetic-entry.ts");
   for (const name of NEW_COMPONENTS) {
     assert.ok(vue.includes(name), `Vue core missing ${name}`);
     assert.ok(react.includes(name), `React core missing ${name}`);

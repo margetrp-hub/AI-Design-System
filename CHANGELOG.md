@@ -5,6 +5,19 @@ All notable changes to **OHLao Craft UI** (`@ai-design-system/*`) are documented
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.42.0] - 2026-12-26
+
+### Architecture & Layered Decoupling (100% Backward Compatible)
+
+- **Disjoint Modular CSS Layers (`@ai-design-system/{styles,ui,react}`)**:
+  - Partitioned monolithic `core.css` into 3 zero-overlap CSS slices with independent `ui doctor` budgets: `./primitives.css` (everyday controls, theme foundation, scrollbars & `UiAppearancePicker`), `./domain.css` (business/workbench/MaaS/governance/billing/ops/media/charts/app-shell), and `./micro.css` (micro-interactions & liquid glass optics).
+  - Preserved `./core.css` as the exact cascade-identical compatibility bundle.
+- **Layered JS Subpath Entrypoints (`@ai-design-system/{ui,react}`)**:
+  - Split monolithic `./core` into four clean, code-split subpaths across both Vue 3 and React 19: `./primitives`, `./domain`, `./charts`, and `./kinetic` (cutting Vue primitives chunk from `546 kB` down to `190 kB` raw / `49 kB` gzip).
+  - Kept `./core` and root `.` as 100% backward-compatible facades re-exporting all 595 components with zero breaking changes.
+- **Mechanical Architecture Guardrails (`npm run check:layers`, `tests/architecture-layers.test.mjs`, `docs/ARCHITECTURE-LAYERS.md`)**:
+  - Added automated dependency-direction checks blocking upward package imports, preventing `./primitives` from pulling vertical domain modules, verifying disjoint CSS slice partitioning, and locking React/Vue subpath parity.
+
 ## [1.41.0] - 2026-12-25
 
 ### Added

@@ -11,6 +11,10 @@ export default defineConfig({
       entry: {
         "design-ui": fileURLToPath(new URL("./src/index.ts", import.meta.url)),
         core: fileURLToPath(new URL("./src/core.ts", import.meta.url)),
+        primitives: fileURLToPath(new URL("./src/primitives.ts", import.meta.url)),
+        domain: fileURLToPath(new URL("./src/domain.ts", import.meta.url)),
+        charts: fileURLToPath(new URL("./src/charts.ts", import.meta.url)),
+        kinetic: fileURLToPath(new URL("./src/kinetic.ts", import.meta.url)),
         ai: fileURLToPath(new URL("./src/ai.ts", import.meta.url)),
         effects: fileURLToPath(new URL("./src/effects.ts", import.meta.url)),
         studio: fileURLToPath(new URL("./src/studio.ts", import.meta.url)),
