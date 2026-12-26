@@ -6,7 +6,7 @@ license: MIT
 
 # OHLao Craft UI
 
-Turn a design direction into working, self-explanatory, layered UI on `@ai-design-system/*` (`v1.42.1`, **595** verified components: 305 Vue 3 + 290 React 18/19). Preserve approved visual choices instead of restarting discovery.
+Turn a design direction into working, self-explanatory, layered UI on `@ai-design-system/*` (`v1.42.2`, **595** verified components: 305 Vue 3 + 290 React 18/19). Preserve approved visual choices instead of restarting discovery.
 
 ## Skill Routing & Scope Boundary
 

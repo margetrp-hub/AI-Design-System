@@ -4,7 +4,7 @@ const root = new URL("../packages/tokens/", import.meta.url);
 const data = JSON.parse(await readFile(new URL("tokens.json", root), "utf8"));
 function rule(selector, values, extra = "") {
   return `${selector} {\n${Object.entries(values)
-    .map(([key, value]) => `  --ui-${key}:${value};`)
+    .map(([key, value]) => `--ui-${key}:${value};`)
     .join("\n")}\n${extra}}\n`;
 }
 let css =
@@ -68,6 +68,11 @@ for (const name of Object.keys(data.categories)) {
 }
 for (const [design, values] of Object.entries(data.designs))
   css += rule(`.ui-theme[data-ui-design='${design}']`, values);
+for (const [design, values] of Object.entries(data.designsDark ?? {}))
+  css += rule(
+    `.ui-theme[data-ui-design='${design}']:is([data-ui-mode='dark'],[data-theme='dark'])`,
+    values,
+  );
 for (const [font, values] of Object.entries(data.fonts)) {
   css += rule(`.ui-theme[data-ui-font='${font}']`, {
     "font-sans": values.family,

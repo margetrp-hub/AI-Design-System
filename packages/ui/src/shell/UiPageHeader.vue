@@ -125,7 +125,29 @@ onBeforeUnmount(() => {
         {{ description }}
       </p>
     </div>
-    <div v-if="$slots.actions" class="ui-actions">
+    <div
+      v-if="$slots.filters || $slots.status"
+      class="ui-page-header-row"
+      :data-has-filters="$slots.filters ? 'true' : undefined"
+    >
+      <div v-if="$slots.filters" class="ui-page-header-filters">
+        <slot name="filters" />
+      </div>
+      <div
+        v-if="$slots.status || $slots.actions"
+        class="ui-page-header-right"
+        :data-has-status="$slots.status ? 'true' : undefined"
+        :data-has-actions="$slots.actions ? 'true' : undefined"
+      >
+        <div v-if="$slots.status" class="ui-page-header-status" role="status">
+          <slot name="status" />
+        </div>
+        <div v-if="$slots.actions" class="ui-page-header-actions ui-actions">
+          <slot name="actions" />
+        </div>
+      </div>
+    </div>
+    <div v-else-if="$slots.actions" class="ui-actions">
       <slot name="actions" />
     </div>
   </header>

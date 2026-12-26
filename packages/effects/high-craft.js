@@ -313,3 +313,136 @@ export function computeMorphTextTokens(prevText, nextText, options = {}) {
   }
   return tokens;
 }
+
+const DEFAULT_OPTICAL_GLOW_SELECTOR = "[data-ui-spotlight],.ui-spotlight,.ui-optical-surface";
+
+/**
+ * Damped optical pointer-glow tracker (frame-rate independent exponential inertia).
+ * - First entry or idle (> resnapIdleMs) snaps immediately to entry point (zero jump from 50% or stale coords)
+ * - Smooth 0.1px subpixel exponential damping while gliding
+ * - Auto-stops rAF when settled (zero idle CPU) and pauses during active scrolling
+ */
+export function mountOpticalPointerGlow(options = {}) {
+  if (
+    typeof window === "undefined" ||
+    typeof document === "undefined" ||
+    typeof window.matchMedia !== "function" ||
+    !window.matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)").matches
+  ) {
+    return () => {};
+  }
+
+  const selector = typeof options.selector === "string" && options.selector.trim() ? options.selector : DEFAULT_OPTICAL_GLOW_SELECTOR;
+  const xVar = typeof options.xVar === "string" && options.xVar ? options.xVar : "--ui-spot-x";
+  const yVar = typeof options.yVar === "string" && options.yVar ? options.yVar : "--ui-spot-y";
+  const scrollAttr = typeof options.scrollAttr === "string" && options.scrollAttr ? options.scrollAttr : "uiScrolling";
+  const dampRate = Number.isFinite(options.dampRate) && options.dampRate > 0 ? options.dampRate : 14;
+  const settleEpsilon = Number.isFinite(options.settleEpsilon) && options.settleEpsilon > 0 ? options.settleEpsilon : 0.25;
+  const resnapIdleMs = Number.isFinite(options.resnapIdleMs) && options.resnapIdleMs >= 0 ? options.resnapIdleMs : 140;
+  const maxDepth = Number.isFinite(options.maxDepth) && options.maxDepth >= 1 ? Math.round(options.maxDepth) : 3;
+  const maxDt = 0.05;
+  const listenTarget = options.target ?? window;
+
+  const active = new Map();
+  let rafId = 0;
+  let lastFrameAt = 0;
+
+  const isScrolling = () => {
+    const ds = document.documentElement?.dataset;
+    return Boolean(ds && (ds.uiScrolling === "true" || ds[scrollAttr] === "true"));
+  };
+
+  const writeVars = (el, x, y) => {
+    el.style.setProperty(xVar, `${x.toFixed(1)}px`);
+    el.style.setProperty(yVar, `${y.toFixed(1)}px`);
+  };
+
+  const tick = (now) => {
+    rafId = 0;
+    if (isScrolling()) {
+      active.clear();
+      lastFrameAt = 0;
+      return;
+    }
+    const dt = lastFrameAt > 0 ? Math.min(maxDt, Math.max(0.001, (now - lastFrameAt) / 1000)) : 1 / 60;
+    lastFrameAt = now;
+    const factor = 1 - Math.exp(-dampRate * dt);
+
+    for (const [el, state] of active) {
+      if (!el.isConnected) {
+        active.delete(el);
+        continue;
+      }
+      const dx = state.tx - state.x;
+      const dy = state.ty - state.y;
+      if (Math.hypot(dx, dy) <= settleEpsilon) {
+        state.x = state.tx;
+        state.y = state.ty;
+        writeVars(el, state.x, state.y);
+        active.delete(el);
+        continue;
+      }
+      state.x += dx * factor;
+      state.y += dy * factor;
+      writeVars(el, state.x, state.y);
+    }
+
+    if (active.size > 0) {
+      rafId = requestAnimationFrame(tick);
+    } else {
+      lastFrameAt = 0;
+    }
+  };
+
+  const onPointerMove = (ev) => {
+    if (!ev || ev.pointerType === "touch" || isScrolling()) return;
+    const now = typeof performance !== "undefined" ? performance.now() : Date.now();
+    let node = ev.target && typeof ev.target.closest === "function" ? ev.target : ev.target?.parentElement ?? null;
+    let depth = 0;
+    let needsFrame = false;
+
+    while (node && depth < maxDepth) {
+      const hit = typeof node.closest === "function" ? node.closest(selector) : null;
+      if (!hit) break;
+      const r = hit.getBoundingClientRect();
+      if (r.width > 0 && r.height > 0) {
+        const tx = Math.max(0, Math.min(r.width, ev.clientX - r.left));
+        const ty = Math.max(0, Math.min(r.height, ev.clientY - r.top));
+        const existing = active.get(hit);
+        if (!existing || now - existing.lastMoveAt > resnapIdleMs) {
+          const prevX = parseFloat(hit.style.getPropertyValue(xVar));
+          const prevY = parseFloat(hit.style.getPropertyValue(yVar));
+          const shouldSnap = !Number.isFinite(prevX) || !Number.isFinite(prevY) || !existing;
+          if (shouldSnap) {
+            writeVars(hit, tx, ty);
+            active.set(hit, { x: tx, y: ty, tx, ty, lastMoveAt: now });
+          } else {
+            existing.tx = tx;
+            existing.ty = ty;
+            existing.lastMoveAt = now;
+            needsFrame = true;
+          }
+        } else {
+          existing.tx = tx;
+          existing.ty = ty;
+          existing.lastMoveAt = now;
+          needsFrame = true;
+        }
+      }
+      node = hit.parentElement;
+      depth += 1;
+    }
+
+    if (needsFrame && !rafId) {
+      lastFrameAt = now;
+      rafId = requestAnimationFrame(tick);
+    }
+  };
+
+  listenTarget.addEventListener("pointermove", onPointerMove, { passive: true });
+  return () => {
+    listenTarget.removeEventListener("pointermove", onPointerMove);
+    if (rafId) cancelAnimationFrame(rafId);
+    active.clear();
+  };
+}

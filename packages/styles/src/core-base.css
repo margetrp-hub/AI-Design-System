@@ -29,6 +29,9 @@
   --ui-radius-lg: min(calc(var(--ui-radius)*1.5),14px);
   --ui-radius-xl: min(calc(var(--ui-radius)*2),18px);
   --ui-radius-control: var(--ui-radius);
+  --ui-radius-control-capped: min(var(--ui-radius-control),18px);
+  --ui-radius-control-inner: max(0px,calc(var(--ui-radius-control) - 2px));
+  --ui-radius-track: min(calc(var(--ui-radius-control) + 3px),20px);
   --ui-radius-field: min(var(--ui-radius),12px);
   --ui-radius-inner: max(0px,calc(min(var(--ui-radius),14px) - 3px));
   --ui-radius-chip: var(--ui-radius);
@@ -64,21 +67,21 @@
   font-kerning: normal;
   font-optical-sizing: auto;
 }
-:where(.ui-theme[data-ui-mode="dark"]),
-:where([data-ui-mode="dark"] .ui-theme) {
-  --ui-border-subtle: rgba(255, 255, 255, 0.075);
-  --ui-control-track: rgba(255, 255, 255, 0.12);
-  --ui-control-track-hover: rgba(255, 255, 255, 0.18);
-  --ui-control-thumb: color-mix(in srgb, var(--ui-text) 92%, var(--ui-accent) 8%);
-  --ui-control-thumb-shadow: 0 1px 2px rgba(0, 0, 0, 0.48), 0 0 0 0.5px rgba(0, 0, 0, 0.28);
-  --ui-rim-top: inset 0 1px 0 rgba(255, 255, 255, 0.085);
-  --ui-thumb-grad: linear-gradient(180deg, #f3f6fb, #dde4f0);
-  --ui-thumb-shadow: 0 1px 2px rgba(0, 0, 0, 0.48), 0 0 0 0.5px rgba(0, 0, 0, 0.28);
-  --ui-thumb-shadow-lift: 0 2px 5px rgba(0, 0, 0, 0.52), 0 0 0 0.5px rgba(0, 0, 0, 0.32);
-  --ui-track-inset: inset 0 1px 2px rgba(0, 0, 0, 0.42), inset 0 0 0 1px rgba(255, 255, 255, 0.075);
-  --ui-shadow-optical-sm: inset 0 1px 0 rgba(255, 255, 255, 0.075), 0 0 0 1px rgba(0, 0, 0, 0.42), 0 2px 6px -2px rgba(0, 0, 0, 0.52);
-  --ui-shadow-optical-md: inset 0 1px 0 rgba(255, 255, 255, 0.085), 0 0 0 1px rgba(0, 0, 0, 0.45), 0 12px 30px -10px rgba(0, 0, 0, 0.68);
-  --ui-shadow-optical-lg: inset 0 1px 0 rgba(255, 255, 255, 0.095), 0 0 0 1px rgba(0, 0, 0, 0.50), 0 24px 56px -12px rgba(0, 0, 0, 0.80);
+.ui-theme:is([data-ui-mode="dark"],[data-theme="dark"]),:is([data-ui-mode="dark"],.dark) .ui-theme{
+  --ui-border-subtle:#ffffff13;
+  --ui-control-track:#ffffff1f;
+  --ui-control-track-hover:#ffffff2e;
+  --ui-control-thumb:color-mix(in srgb,var(--ui-text) 92%,var(--ui-accent) 8%);
+  --ui-control-thumb-shadow:0 1px 2px #0000007a,0 0 0 .5px #00000047;
+  --ui-rim-top:inset 0 1px 0 #ffffff16;
+  --ui-thumb-grad:linear-gradient(180deg,#f3f6fb,#dde4f0);
+  --ui-thumb-shadow:0 1px 2px #0000007a,0 0 0 .5px #00000047;
+  --ui-thumb-shadow-lift:0 2px 5px #00000085,0 0 0 .5px #00000052;
+  --ui-track-inset:inset 0 1px 2px #0000006b,inset 0 0 0 1px #ffffff13;
+  --ui-float-shadow:var(--ui-rim-top),0 2px 6px #0000006b,0 8px 20px -8px #0000009e;
+  --ui-shadow-optical-sm:inset 0 1px 0 #ffffff13,0 0 0 1px #0000006b,0 2px 6px -2px #00000085;
+  --ui-shadow-optical-md:inset 0 1px 0 #ffffff16,0 0 0 1px #00000073,0 12px 30px -10px #000000ad;
+  --ui-shadow-optical-lg:inset 0 1px 0 #ffffff18,0 0 0 1px #00000080,0 24px 56px -12px #000000cc;
 }
 @supports (corner-shape: squircle) {
   :where(.ui-theme) :where(.ui-panel, .ui-surface, .ui-dialog, .ui-popover, .ui-menu, .ui-toast, .ui-stat-card, .ui-button) {
@@ -88,6 +91,8 @@
 :where(.ui-theme) :where(code, pre, kbd, samp, input, textarea, .ui-code, .ui-tabular-nums) {
   text-autospace: no-autospace;
 }
+.ui-control,[data-ui-control]{border-radius:var(--ui-radius-control)}
+.ui-theme[data-ui-unified-controls="true"] :where(button:not([role="switch"]):not([role="checkbox"]):not([role="radio"]),.ui-control,[data-ui-control],select,input:not([type="checkbox"]):not([type="radio"]):not([type="range"])){border-radius:var(--ui-radius-control-capped)}
 :where(.ui-theme) :where(button, input, select, textarea, [tabindex]):focus:not(:focus-visible) {
   outline: none;
 }

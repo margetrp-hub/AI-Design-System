@@ -1373,3 +1373,19 @@ export function computeBottomNavOrbitSlot(
   activeIndex: number,
   count: number,
 ): { slot: number; dist: number; centerSlot: number };
+
+export interface OpticalPointerGlowOptions {
+  selector?: string;
+  xVar?: string;
+  yVar?: string;
+  scrollAttr?: string;
+  dampRate?: number;
+  settleEpsilon?: number;
+  resnapIdleMs?: number;
+  maxDepth?: number;
+  target?: EventTarget;
+}
+
+export function mountOpticalPointerGlow(
+  options?: OpticalPointerGlowOptions,
+): () => void;

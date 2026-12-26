@@ -26,6 +26,8 @@ export interface UiPageHeaderProps {
   title: string;
   eyebrow?: string;
   description?: string;
+  filters?: ReactNode;
+  status?: ReactNode;
   actions?: ReactNode;
   sticky?: boolean;
   frosted?: boolean;
@@ -43,6 +45,8 @@ export function UiPageHeader({
   title,
   eyebrow,
   description,
+  filters,
+  status,
   actions,
   sticky = false,
   frosted = false,
@@ -107,7 +111,32 @@ export function UiPageHeader({
         <h2 className="ui-page-header-title">{title}</h2>
         {description ? <p className="ui-page-header-desc">{description}</p> : null}
       </div>
-      {actions ? <div className="ui-actions">{actions}</div> : null}
+      {filters || status ? (
+        <div
+          className="ui-page-header-row"
+          data-has-filters={filters ? "true" : undefined}
+        >
+          {filters ? <div className="ui-page-header-filters">{filters}</div> : null}
+          {status || actions ? (
+            <div
+              className="ui-page-header-right"
+              data-has-status={status ? "true" : undefined}
+              data-has-actions={actions ? "true" : undefined}
+            >
+              {status ? (
+                <div className="ui-page-header-status" role="status">
+                  {status}
+                </div>
+              ) : null}
+              {actions ? (
+                <div className="ui-page-header-actions ui-actions">{actions}</div>
+              ) : null}
+            </div>
+          ) : null}
+        </div>
+      ) : actions ? (
+        <div className="ui-actions">{actions}</div>
+      ) : null}
     </header>
   );
 }

@@ -6,7 +6,7 @@
 
 仓根 [`DESIGN.md`](../../../DESIGN.md) 与消费项目根目录 `DESIGN.md` 采用双层结构（YAML 机器可读令牌 + Markdown 人类可读设计意图）：
 
-1. **YAML Frontmatter / 代码块令牌**：定义 `version: "1.42.1"`、`name`、`description`、`colors`、`typography`、`rounded`、`spacing`、`motion`、`components`（支持 `{colors.primary}` 与 `{typography.body-md}` 路径引用）。
+1. **YAML Frontmatter / 代码块令牌**：定义 `version: "1.42.2"`、`name`、`description`、`colors`、`typography`、`rounded`、`spacing`、`motion`、`components`（支持 `{colors.primary}` 与 `{typography.body-md}` 路径引用）。
 2. **10 节推荐顺序**：`Overview` → `Colors` → `Typography` → `Layout` → `Elevation & Depth` → `Shapes` → `Motion & Micro-interaction` → `Voice & Content Strategy` → `Components` → `Do's and Don'ts`。
 3. **Atmospheric Glass 双层栈（严守 GPU 模糊半径预算）**：
    - Base：低噪声多停点微光渐变（避免压过前景可读性）；

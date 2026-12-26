@@ -110,3 +110,49 @@ test("all 6 tactile input controls and carousel render cleanly on React SSR with
   assert.ok(html.includes("ui-carousel-track"), "UiCarousel missing scroll-snap track");
   assert.ok(html.includes("ui-carousel-dot"), "UiCarousel missing pill indicator dots");
 });
+
+test("dark-mode rim & segmented shadows beat .ui-theme specificity and avoid pure-white glare in ios design", () => {
+  const coreBase = read("packages/styles/src/core-base.css");
+  assert.doesNotMatch(
+    coreBase,
+    /:where\(\.ui-theme\[data-ui-mode="dark"\]\)/,
+    "core-base.css dark overrides must not use :where() (0,0,0) which loses to .ui-theme (0,1,0)",
+  );
+  assert.match(
+    coreBase,
+    /\.ui-theme:is\(\[data-ui-mode="dark"\][\s\S]*?--ui-float-shadow:/,
+    "core-base.css dark mode must override --ui-float-shadow with dark shadow instead of var(--ui-text)",
+  );
+
+  const iosCss = read("packages/styles/languages/ios.css");
+  assert.ok(
+    iosCss.includes("--ih:inset 0 1px 0 #fff2"),
+    "languages/ios.css dark mode must override segmented active rim (--ih) to anodized dark sheen",
+  );
+  assert.ok(
+    !iosCss.includes("--ui-seg-shadow:inset 0 1px 0 #ffff"),
+    "languages/ios.css must not hardcode pure-white #ffff on --ui-seg-shadow",
+  );
+  assert.ok(
+    !iosCss.includes("box-shadow:inset 0 1px 0 #ffff,0 2px 8px -1px #0f172a24"),
+    "languages/ios.css must not hardcode pure-white #ffff on active segmented tab box-shadow",
+  );
+
+  // Unified control radius ladder + responsive PageHeader container queries live upstream in core.css
+  const coreCss = read("packages/styles/core.css");
+  assert.ok(coreCss.includes("--ui-radius-control-capped:"), "core.css must export --ui-radius-control-capped");
+  assert.ok(coreCss.includes("--ui-radius-track:"), "core.css must export --ui-radius-track");
+  assert.ok(coreCss.includes("[data-ui-unified-controls=\"true\"]"), "core.css must provide shell-level unified control geometry");
+  assert.ok(coreCss.includes("@container ui-page-header"), "core.css must ship container-responsive UiPageHeader rules");
+
+  // Dark-mode L0 design tokens prevent light-mode white frames/shadows leaking into dark ios/glass
+  const tokensCss = read("packages/tokens/tokens.css");
+  assert.ok(
+    tokensCss.includes(".ui-theme[data-ui-design='ios']:is([data-ui-mode='dark'],[data-theme='dark'])"),
+    "tokens.css must emit dark-safe frame/shadow tokens for design=ios",
+  );
+  assert.ok(
+    tokensCss.includes(".ui-theme[data-ui-design='glass']:is([data-ui-mode='dark'],[data-theme='dark'])"),
+    "tokens.css must emit dark-safe frame/shadow tokens for design=glass",
+  );
+});

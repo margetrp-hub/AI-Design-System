@@ -981,3 +981,66 @@ test("v1.27 editorial chart primitives compute nice axes, bullet benchmarks, pro
   assert.ok(trend.referenceY !== null);
   assert.equal(trend.rightTicks.length > 0, true);
 });
+
+test("UiGlowBorder outer halo masks out content-box so translucent glass interiors never get blurred smog bleed", async () => {
+  const { readFileSync } = await import("node:fs");
+  const { fileURLToPath } = await import("node:url");
+  const path = await import("node:path");
+  const effectsCss = readFileSync(
+    path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../packages/styles/effects.css"),
+    "utf8",
+  );
+  const afterRule = effectsCss.match(/\.ui-glow-border:after\{[^}]+\}/)?.[0] ?? "";
+  assert.ok(afterRule.includes("background-clip:content-box"), "UiGlowBorder::after must clip beam to content-box");
+  assert.ok(afterRule.includes("background-origin:content-box"), "UiGlowBorder::after must align conic gradient to content-box");
+  assert.ok(afterRule.includes("mask-composite:exclude"), "UiGlowBorder::after must mask out interior content-box");
+  assert.ok(afterRule.includes("-webkit-mask-composite:xor"), "UiGlowBorder::after must include WebKit xor mask");
+  assert.ok(effectsCss.includes("[data-ui-spotlight]"), "effects.css must ship reusable [data-ui-spotlight] optical hover glow");
+});
+
+test("mountOpticalPointerGlow snaps on entry, damps pointer movement, and pauses while scrolling", async () => {
+  const { mountOpticalPointerGlow } = await import("../packages/effects/index.js");
+  const env = createFakeDomEnv();
+  try {
+    document.documentElement.dataset = {};
+    const card = new env.FakeElement("div");
+    card._rect = { left: 100, top: 50, width: 200, height: 100 };
+    card.closest = (sel) => (sel.includes("data-ui-spotlight") ? card : null);
+    card.getBoundingClientRect = () => card._rect;
+    globalThis.window.matchMedia = () => ({ matches: true, addEventListener() {}, removeEventListener() {} });
+
+    const dispose = mountOpticalPointerGlow({ selector: "[data-ui-spotlight]" });
+    const moveListeners = env.winListeners.get("pointermove");
+    assert.ok(moveListeners && moveListeners.size === 1, "mounts passive pointermove listener");
+    const fireMove = (x, y, pointerType = "mouse") => {
+      for (const fn of moveListeners) fn({ target: card, clientX: x, clientY: y, pointerType });
+    };
+
+    // Touch events are ignored
+    fireMove(120, 60, "touch");
+    assert.equal(card.style.getPropertyValue("--ui-spot-x"), "");
+
+    // First entry snaps directly to pointer (no jump from 50%)
+    fireMove(160, 80);
+    assert.equal(card.style.getPropertyValue("--ui-spot-x"), "60.0px");
+    assert.equal(card.style.getPropertyValue("--ui-spot-y"), "30.0px");
+
+    // Subsequent movement schedules damped rAF interpolation and settles cleanly
+    fireMove(240, 120);
+    for (let i = 0; i < 40; i++) env.stepFrame(16);
+    assert.equal(card.style.getPropertyValue("--ui-spot-x"), "140.0px");
+    assert.equal(card.style.getPropertyValue("--ui-spot-y"), "70.0px");
+    assert.equal(env.rafCount, 0, "stops RAF loop once settled");
+
+    // Scroll pause skips writes
+    document.documentElement.dataset.uiScrolling = "true";
+    fireMove(110, 60);
+    assert.equal(card.style.getPropertyValue("--ui-spot-x"), "140.0px");
+    delete document.documentElement.dataset.uiScrolling;
+
+    dispose();
+    assert.equal(env.winListeners.get("pointermove")?.size ?? 0, 0, "cleans up pointermove listener");
+  } finally {
+    env.restore();
+  }
+});

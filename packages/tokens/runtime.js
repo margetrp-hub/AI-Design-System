@@ -143,6 +143,7 @@ export function resolveTokens({
     ...(mode === 'dark' ? colors.dark : {}),
     ...categoryTokens[mode],
     ...definitions.designs[design],
+    ...(mode === 'dark' && design ? definitions.designsDark?.[design] : {}),
     ...(font ? { 'font-sans': definitions.fonts[font].family } : {}),
     ...(headingFont ? { 'font-heading': definitions.fonts[headingFont].family } : {}),
     ...definitions.motions[motion],

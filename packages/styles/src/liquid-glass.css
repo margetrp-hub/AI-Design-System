@@ -23,8 +23,7 @@
   --ui-lg-filter: blur(var(--ui-lg-blur)) saturate(var(--ui-lg-saturate))
     brightness(var(--ui-lg-brightness)) contrast(var(--ui-lg-contrast));
 }
-:where(.ui-theme[data-ui-mode="dark"]),
-:where([data-ui-mode="dark"] .ui-theme) {
+:where(.ui-theme:is([data-ui-mode="dark"],[data-theme="dark"]),:is([data-ui-mode="dark"],.dark) .ui-theme) {
   --ui-lg-tint: 34%;
   --ui-lg-brightness: 1.06;
   --ui-lg-saturate: 1.6;

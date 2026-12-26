@@ -5,6 +5,25 @@ All notable changes to **OHLao Craft UI** (`@ai-design-system/*`) are documented
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.42.2] - 2026-12-26
+
+### Added & Fixed (Cross-Project Upstream Absorption from `ohlao-ops v2.7.1` + Dark/Glow/Radius Root Fixes)
+
+- **L0/L1 Dark-Mode Anti-Plastic Borders & Specular Rims (`packages/tokens/tokens.json`, `scripts/build-tokens.mjs`, `packages/tokens/runtime.js`, `packages/styles/src/{core-base,liquid-glass}.css`, `packages/styles/languages.css`)**:
+  - Added `designsDark` L0 tokens (`ios`, `glass`, `astryx`, `bento`, `brutal`) emitted at `.ui-theme[data-ui-design='<d>']:is([data-ui-mode='dark'],[data-theme='dark'])` so light-mode `rgba(255,255,255,0.72/0.9)` frames and inset bevels never leak into dark mode across any consumer app.
+  - Fixed the `:where(.ui-theme[data-ui-mode="dark"])` (`0,0,0`) specificity bug in `core-base.css` so dark `--ui-rim-top` and dark `--ui-float-shadow` actually beat `.ui-theme` (`0,1,0`).
+  - Replaced hardcoded pure-white `#ffff` / `#fffe` / `#fffd` specular rim shadows in `languages.css` (`design="ios"`, regenerated into `languages/ios.css`) with dark-aware custom properties (`--ih`, `--ir`, `--ui-secondary-shadow`) so dark-mode `UiSegmentedControl`, inputs, outline buttons, and headers render clean anodized obsidian highlights.
+- **Single-Source Unified Control Radius Ladder (`packages/styles/src/core-base.css`)**:
+  - Added `--ui-radius-control-capped` (`min(var(--ui-radius-control), 18px)` — keeps 28–36px controls pill-shaped in `ios` without distorting tall wrappers into ovals), `--ui-radius-control-inner`, `--ui-radius-track`, `.ui-control` / `[data-ui-control]`, and `[data-ui-unified-controls="true"]` so every theme enforces one coherent geometry across all controls automatically.
+- **Damped Optical Pointer-Glow Engine & Circular Dual-Layer Rim CSS (`packages/effects/high-craft.js`, `packages/styles/effects.css`)**:
+  - Absorbed `mountOpticalPointerGlow(options?)` from `ohlao-ops v2.7.1` into `@ai-design-system/effects` (frame-rate independent exponential damping, first-entry/idle snap with zero teleport jump, 0.1px precision, scroll-pause awareness, zero idle CPU) alongside circular multi-stop glow + `1px` masked specular rim (`[data-ui-spotlight]` / `.ui-optical-surface` / `.ui-spotlight`) with asymmetric fast-in / slow-out easing (`220ms` / `420ms`).
+- **Container-Responsive `UiPageHeader` Toolbar Contract (`packages/styles/src/shell-marketing.css`, `UiPageHeader.vue`, `packages/react/src/shell/shell.tsx`)**:
+  - Absorbed `@container ui-page-header` responsive rules (`40rem–60rem` split, `<40rem` stacked full-width controls + single-refresh preservation, `<30rem` 4-button `2×2` grid) and optional `filters` / `status` slots & props in both Vue 3 and React 19.
+- **`UiGlowBorder` Translucent Glass Zero-Bleed Outer Halo (`packages/styles/effects.css`)**:
+  - Updated `.ui-glow-border:after` to clip and originate the conic beam to `content-box` and punch out the interior via `mask-composite: exclude` (`-webkit-mask-composite: xor`), verified `0` interior pixel bleed in headless Chromium over translucent Liquid Glass cards.
+- **Mechanical Regression Guards (`tests/{tactile-controls,effects}.test.mjs`)**:
+  - Added automated assertions covering `designsDark`, dark-mode specificity, `languages/ios.css` segmented rim, unified radius tokens, `@container ui-page-header`, `UiGlowBorder` interior mask, and `mountOpticalPointerGlow` runtime behavior.
+
 ## [1.42.1] - 2026-12-26
 
 ### Fixed & Polished

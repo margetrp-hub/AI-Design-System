@@ -203,7 +203,11 @@ const stripComments = (css) =>
     .split("\n")
     .map((line) => line.trim())
     .filter(Boolean)
-    .join("\n");
+    .join("\n")
+    .replace(/,\n/g, ",")
+    .replace(/\{\n/g, "{")
+    .replace(/;\n/g, ";")
+    .replace(/\n\}/g, "}");
 const coreOut =
   bannerCore +
   stripComments(coreLayers.join("\n\n")) +
