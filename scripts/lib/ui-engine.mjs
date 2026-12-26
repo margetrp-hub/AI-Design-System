@@ -822,13 +822,62 @@ function scanLinesAndScroll(files, lineRules) {
   return issues;
 }
 
-export function runAudit({ targetPath = "apps/catalog/src/cases" } = {}) {
+const DOWNSTREAM_DRIFT_RULES = [
+  {
+    rule: "downstream-design-token-override",
+    priority: "high",
+    category: "theme",
+    regex: /\[data-ui-(?:design|font|heading-font)=['"][^'"]+['"][^\n{]*\{[^}]*--ui-(?:radius|panel-radius|badge-radius|frame|shadow|button-shadow|stroke|font-sans|font-heading)\s*:(?!\s*var\(--ui-)/,
+    excludeRegex: /^\s*(?:\/\/|\/\*|\*)/,
+    suggestion: "不要在下游 CSS 中按 [data-ui-design] / [data-ui-font] 覆写基础 --ui-* 词元，请直接继承 @ai-design-system/tokens 单一真源。",
+    expectedBenefit: "确保上游设计系统升级时，12 套视觉语言、暗色防白边与字体栈自动在下游生效。",
+    fixable: false,
+  },
+  {
+    rule: "downstream-reverse-ui-token",
+    priority: "high",
+    category: "theme",
+    regex: /--ui-(?:radius|radius-control|panel-radius)\s*:\s*(?:min|max|calc)?\(?var\(--(?!ui-)/,
+    excludeRegex: /^\s*(?:\/\/|\/\*|\*)/,
+    suggestion: "禁止反向用下游私有变量覆写 --ui-radius*，请让下游别名正向指向 var(--ui-radius-control) / var(--ui-panel-radius)。",
+    expectedBenefit: "保持上游 → 下游单向令牌流，防止切主题圆角失真。",
+    fixable: false,
+  },
+  {
+    rule: "downstream-duplicate-spotlight",
+    priority: "medium",
+    category: "theme",
+    regex: /at\s+var\(--(?:ops-mx|spot-x)\b/,
+    excludeRegex: /^\s*(?:\/\/|\/\*|\*)/,
+    suggestion: "请删除手写指针聚光径向渐变，直接复用上游 @ai-design-system/styles/effects.css 的 .ui-optical-surface / .ui-optical-nav / [data-ui-spotlight] 与 --ui-spot-x / --ui-spot-y。",
+    expectedBenefit: "消除各仓库重复的指针微光 CSS，确保光学曲线、暗色收敛与缓动统一演进。",
+    fixable: false,
+  },
+  {
+    rule: "downstream-dark-white-border",
+    priority: "high",
+    category: "theme",
+    regex: /(?:dark|\.dark|data-(?:ui-mode|theme)=['"]dark['"])[^{}\n]*\{[^}]*(?:border(?:-color)?|--[a-z0-9-]*border)\s*:\s*(?:1px\s+solid\s+)?(?:#fff(?:fff)?\b|rgba\(\s*255\s*,\s*255\s*,\s*255\s*,\s*0?\.[4-9])/i,
+    excludeRegex: /^\s*(?:\/\/|\/\*|\*)/,
+    suggestion: "深色模式边框禁止使用纯白或高不透明度白色（>=0.4），请改用 var(--ui-frame) 或 rgba(255,255,255,0.08–0.14)。",
+    expectedBenefit: "根治深色模式下塑料刺眼白边问题。",
+    fixable: false,
+  },
+];
+
+export function runAudit({ targetPath = "apps/catalog/src/cases", downstream } = {}) {
   const resolvedTarget = path.resolve(root, targetPath);
   if (!existsSync(resolvedTarget)) {
     return failResult("invalid", `Audit target does not exist: ${targetPath}`);
   }
+  const relToRoot = path.relative(root, resolvedTarget);
+  const isExternalRepo = relToRoot.startsWith("..") || path.isAbsolute(relToRoot);
+  const checkDownstream = downstream ?? isExternalRepo;
+  const activeRules = checkDownstream
+    ? [...AUDIT_LINE_RULES, ...DOWNSTREAM_DRIFT_RULES]
+    : AUDIT_LINE_RULES;
   const files = collectTargetFiles(resolvedTarget);
-  const rawFindings = scanLinesAndScroll(files, AUDIT_LINE_RULES);
+  const rawFindings = scanLinesAndScroll(files, activeRules);
   const issues = rawFindings.map(({ file, line, rule, suggestion, snippet }) => ({
     file,
     line,
@@ -841,6 +890,7 @@ export function runAudit({ targetPath = "apps/catalog/src/cases" } = {}) {
   const report = {
     state,
     target: displayTarget,
+    downstreamChecks: checkDownstream,
     scannedFiles: files.length,
     issueCount: issues.length,
     issues,

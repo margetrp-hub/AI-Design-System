@@ -10669,6 +10669,7 @@
       "system": {
         "$type": "fontFamily",
         "$value": [
+          "-apple-system",
           "Segoe UI",
           "PingFang SC",
           "Microsoft YaHei UI",
@@ -10680,6 +10681,8 @@
         "$value": [
           "Geist Variable",
           "Noto Sans SC Variable",
+          "PingFang SC",
+          "Microsoft YaHei UI",
           "sans-serif"
         ]
       },
@@ -10687,6 +10690,8 @@
         "$type": "fontFamily",
         "$value": [
           "Noto Sans SC Variable",
+          "PingFang SC",
+          "Microsoft YaHei UI",
           "sans-serif"
         ]
       },
@@ -10694,6 +10699,7 @@
         "$type": "fontFamily",
         "$value": [
           "Noto Serif SC Variable",
+          "Songti SC",
           "serif"
         ]
       },
@@ -10701,7 +10707,8 @@
         "$type": "fontFamily",
         "$value": [
           "IBM Plex Mono",
-          "Noto Sans SC Variable",
+          "Geist Mono Variable",
+          "PingFang SC",
           "monospace"
         ]
       },
@@ -10710,6 +10717,7 @@
         "$value": [
           "Manrope Variable",
           "Noto Sans SC Variable",
+          "PingFang SC",
           "sans-serif"
         ]
       },
@@ -10717,7 +10725,8 @@
         "$type": "fontFamily",
         "$value": [
           "Space Grotesk Variable",
-          "Noto Sans SC Variable",
+          "Geist Variable",
+          "PingFang SC",
           "sans-serif"
         ]
       },
@@ -10725,6 +10734,7 @@
         "$type": "fontFamily",
         "$value": [
           "Fraunces Variable",
+          "Georgia",
           "Noto Serif SC Variable",
           "serif"
         ]
@@ -10734,6 +10744,7 @@
         "$value": [
           "LXGW WenKai",
           "Noto Serif SC Variable",
+          "Songti SC",
           "serif"
         ]
       }

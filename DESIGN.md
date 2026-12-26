@@ -1,5 +1,5 @@
 ---
-version: 1.42.2
+version: 1.43.0
 name: OHLao Craft UI
 description: Multi-framework (Vue 3 & React 18/19) layered design system (@ai-design-system/*, L0–L4) with 4 curated primary themes (12 THEME_PACKS & 12 CSS language slices), 595 verified components (305 Vue + 290 React), disjoint primitives/domain/micro CSS slices, W3C DTCG tokens, 9 interaction standards, and deterministic anti-slop & layer boundary gates.
 colors:

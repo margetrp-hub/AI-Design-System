@@ -17,7 +17,7 @@ import {
 } from "./lib/ui-engine.mjs";
 
 const USAGE =
-  "Usage: npm run ui -- <find|show|list|prompt|install|brief> --framework <vue|react> [--layer <core|ai|effects|studio>] [--dir vendor] [--page <landing|admin|settings|ai|auth>] [--design <name>] [--raw] [--markdown] [query]; npm run ui -- sync --target <dir> [--mode <tgz|css|workspace>] [--framework <vue|react>] [--dry-run]; npm run ui -- audit [targetPath] [--raw]; npm run ui -- optimize [targetPath] [--fix] [--raw]; npm run ui -- doctor";
+  "Usage: npm run ui -- <find|show|list|prompt|install|brief> --framework <vue|react> [--layer <core|ai|effects|studio>] [--dir vendor] [--page <landing|admin|settings|ai|auth>] [--design <name>] [--raw] [--markdown] [query]; npm run ui -- sync --target <dir> [--mode <tgz|css|workspace>] [--framework <vue|react>] [--dry-run]; npm run ui -- audit [targetPath] [--downstream] [--raw]; npm run ui -- optimize [targetPath] [--fix] [--raw]; npm run ui -- doctor";
 
 const args = process.argv.slice(2);
 const command = args.shift();
@@ -54,6 +54,7 @@ if (!allowed.includes(command)) {
 if (command === "audit" || command === "optimize") {
   const raw = takeFlag("--raw");
   const fix = command === "optimize" ? takeFlag("--fix") : false;
+  const downstreamFlag = command === "audit" ? takeFlag("--downstream") : false;
   if (args.some((x) => x.startsWith("--"))) {
     emitAndExit(failResult("invalid", "Unknown argument"));
   }
@@ -62,7 +63,7 @@ if (command === "audit" || command === "optimize") {
   }
   const targetPath = args[0];
   const result = command === "audit"
-    ? runAudit({ targetPath })
+    ? runAudit({ targetPath, downstream: downstreamFlag ? true : undefined })
     : runOptimize({ targetPath, fix });
   emitAndExit(result, raw);
 }

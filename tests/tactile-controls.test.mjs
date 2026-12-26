@@ -145,14 +145,22 @@ test("dark-mode rim & segmented shadows beat .ui-theme specificity and avoid pur
   assert.ok(coreCss.includes("[data-ui-unified-controls=\"true\"]"), "core.css must provide shell-level unified control geometry");
   assert.ok(coreCss.includes("@container ui-page-header"), "core.css must ship container-responsive UiPageHeader rules");
 
-  // Dark-mode L0 design tokens prevent light-mode white frames/shadows leaking into dark ios/glass
+  // Dark-mode L0 design tokens prevent light-mode white frames/shadows leaking into dark designs
   const tokensCss = read("packages/tokens/tokens.css");
-  assert.ok(
-    tokensCss.includes(".ui-theme[data-ui-design='ios']:is([data-ui-mode='dark'],[data-theme='dark'])"),
-    "tokens.css must emit dark-safe frame/shadow tokens for design=ios",
-  );
-  assert.ok(
-    tokensCss.includes(".ui-theme[data-ui-design='glass']:is([data-ui-mode='dark'],[data-theme='dark'])"),
-    "tokens.css must emit dark-safe frame/shadow tokens for design=glass",
-  );
+  for (const d of ["ios", "glass", "geist", "carbon", "astryx", "bento", "brutal", "obsidian"]) {
+    assert.ok(
+      tokensCss.includes(`.ui-theme[data-ui-design='${d}']:is([data-ui-mode='dark'],[data-theme='dark'],.dark)`),
+      `tokens.css must emit dark-safe frame/shadow tokens for design=${d}`,
+    );
+  }
+  // Official Tailwind v3/v4 & unified-geometry bridge
+  const twBridge = read("packages/styles/tailwind-bridge.css");
+  assert.ok(twBridge.includes("--radius-md: var(--ui-radius-control-capped"), "tailwind-bridge.css must bind --radius-md to --ui-radius-control-capped");
+  assert.ok(twBridge.includes("--radius-lg: var(--ui-panel-radius"), "tailwind-bridge.css must bind --radius-lg to --ui-panel-radius");
+  assert.ok(twBridge.includes('.ui-theme[data-ui-unified-controls="true"]'), "tailwind-bridge.css must enforce unified controls above Tailwind utilities");
+
+  // Upstream optical surface modifiers (soft / nav) eliminate downstream duplicated radial-gradient CSS
+  const effectsCss = read("packages/styles/effects.css");
+  assert.ok(effectsCss.includes('[data-ui-spotlight="soft"]::before'), "effects.css must support soft optical surface mode");
+  assert.ok(effectsCss.includes('.ui-optical-nav::after'), "effects.css must ship .ui-optical-nav spotlight variant");
 });

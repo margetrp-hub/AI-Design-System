@@ -1,8 +1,8 @@
-# Integration & Layered Package Ownership (`v1.42.2`)
+# Integration & Layered Package Ownership (`v1.43.0`)
 
 ## 1. Lockstep Packages & 5-Layer Architecture (`L0–L4`)
 
-- **6 Lockstep Packages (`@ai-design-system/*`, `1.42.2`)**:
+- **6 Lockstep Packages (`@ai-design-system/*`, `1.43.0`)**:
   - **L0**: `tokens` (DTCG tokens, `tokens.css`, appearance presets — `0` internal deps)
   - **L1**: `stream` (SSE/AG-UI/Markdown repair — `0` internal deps), `effects` (optical/spring/chart/3D-QA engines — L0 only), `styles` (disjoint CSS slices)
   - **L2**: `ui` (Vue 3, **305** components) and `react` (React 18/19, **290** components — `@radix-ui/react-slot` sole external dependency; **595** verified components total). Distributed via local/GitHub Release `.tgz` tarballs rather than the public npm registry.
@@ -16,11 +16,11 @@
 - **Disjoint CSS Slices & Load Order**:
   - Preferred layered order: `tokens.css` → `primitives.css` → optional `domain.css` (needed for `UiBottomNav`, workbench, charts, MaaS/ops/billing blocks) → optional `micro.css` (micro-interactions & liquid glass optics) → single-language `languages/<design>.css` → optional `kinetic.css` / `effects.css` / `ai.css` / `desktop-shell.css` / `studio.css`.
   - Backward-compatible shorthand: `core.css` is the exact cascade-identical union of `primitives.css` + `domain.css` + `micro.css`.
-  - Tailwind CSS v4 hosts: `@import "@ai-design-system/react/layered.css";` (or `ui/layered.css`) after `@import "tailwindcss";`.
+  - Tailwind CSS v3/v4 hosts: `@import "@ai-design-system/react/layered.css";` (or `ui/layered.css`) after `@import "tailwindcss";`, plus `@import "@ai-design-system/styles/tailwind-bridge.css";` and `data-ui-unified-controls="true"` on `<html>` so `--radius-*` and controls inherit directly from `--ui-*` without per-repo theme override tables.
   - Fonts (`@fontsource/*`) are never bundled inside core packages; hosts install only required families.
 - **Downstream Layer 3 & 4 Discipline**:
   - Keep repo-local CSS entrypoints (`globals.css`, `app.css`, `admin-console.css`, `style-layouts.css`) as thin `@import` manifests (`<=45` lines) referencing concern-isolated modules (`tokens` / `base` / `surfaces` / `themes` / `responsive`).
-  - Enforce boundaries mechanically via `npm run check:layers` in `design-assets` and per-repo CSS layer tests downstream.
+  - Enforce boundaries mechanically via `npm run check:layers` in `design-assets`, `npm run ui -- audit <target> --downstream` (flags local `[data-ui-design]`/`[data-ui-font]` overrides, reverse `--ui-*` bindings, duplicate spotlight CSS & dark white borders), and per-repo CSS layer tests downstream.
 
 ## 2. Build, Sync & Gates (`MCP` & `CLI`)
 

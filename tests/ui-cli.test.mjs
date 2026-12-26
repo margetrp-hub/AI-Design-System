@@ -655,3 +655,41 @@ test("ui doctor, list, find, brief, and prompt enforce the 3-tier theme & compon
     }
   }
 });
+
+test("ui audit --downstream flags local design-token overrides, reverse radius bindings, duplicate spotlights, and dark white borders", () => {
+  const tmpDir = mkdtempSync(path.join(os.tmpdir(), "ohlao-downstream-audit-"));
+  try {
+    const dirtyFile = path.join(tmpDir, "drift.css");
+    writeFileSync(
+      dirtyFile,
+      [
+        "html.ui-theme[data-ui-design='ios'] { --ui-radius: 8px; --ui-panel-radius: 16px; }",
+        ":root { --ui-radius-control: var(--radius-control); }",
+        ".card::after { background: radial-gradient(12rem circle at var(--ops-mx, 50%) var(--ops-my, 50%), #fff, transparent); }",
+        ".dark .panel { border: 1px solid rgba(255, 255, 255, 0.72); }",
+      ].join("\n"),
+    );
+    const dirtyRes = runUi(["audit", dirtyFile, "--downstream"]);
+    assert.equal(dirtyRes.status, 1);
+    const dirtyData = JSON.parse(dirtyRes.stdout);
+    const rules = new Set(dirtyData.issues.map((i) => i.rule));
+    assert.ok(rules.has("downstream-design-token-override"), `Missing design override: ${[...rules]}`);
+    assert.ok(rules.has("downstream-reverse-ui-token"), `Missing reverse token: ${[...rules]}`);
+    assert.ok(rules.has("downstream-duplicate-spotlight"), `Missing duplicate spotlight: ${[...rules]}`);
+    assert.ok(rules.has("downstream-dark-white-border"), `Missing dark white border: ${[...rules]}`);
+
+    const cleanFile = path.join(tmpDir, "clean.css");
+    writeFileSync(
+      cleanFile,
+      [
+        ".app-card { border-radius: var(--ui-panel-radius); border: 1px solid var(--ui-frame); }",
+        ".app-control { border-radius: var(--ui-radius-control-capped); }",
+      ].join("\n"),
+    );
+    const cleanRes = runUi(["audit", cleanFile, "--downstream"]);
+    assert.equal(cleanRes.status, 0, cleanRes.stdout);
+    assert.equal(JSON.parse(cleanRes.stdout).state, "clean");
+  } finally {
+    rmSync(tmpDir, { recursive: true, force: true });
+  }
+});

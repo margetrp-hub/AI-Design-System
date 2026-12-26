@@ -5,6 +5,20 @@ All notable changes to **OHLao Craft UI** (`@ai-design-system/*`) are documented
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.43.0] - 2026-12-26
+
+### Added & Consolidated (True Upstream-Drives-Downstream Architecture)
+
+- **Complete 12-Design Light/Dark L0 Token Coverage (`packages/tokens/tokens.json`, `scripts/build-tokens.mjs`)**:
+  - Completed `designsDark` coverage across `ios`, `glass`, `material`, `geist`, `carbon`, `atelier`, `astryx`, `bento`, `brutal`, `nexus`, and `obsidian`, emitted for `:is([data-ui-mode='dark'],[data-theme='dark'],.dark)` so Tailwind `.dark`, `data-theme`, and `data-ui-mode` consumers share one identical dark anti-plastic border/shadow contract.
+  - Added per-design `badge-radius` and `heading-tracking`, enriched `fonts` with native CJK fallback stacks so downstream repos no longer duplicate 18 `[data-ui-font]` overrides, and compacted `tokens.css` emission with >5 KB budget headroom.
+- **Official Tailwind v3/v4 & Unified-Control Bridge (`packages/styles/tailwind-bridge.css`, `@ai-design-system/styles/tailwind-bridge.css`)**:
+  - Exported a zero-`!important` bridge mapping `--radius-xs/sm/md/lg/xl/2xl` to `--ui-radius-control-capped` / `--ui-panel-radius` and elevating `.ui-theme[data-ui-unified-controls="true"]` control geometry above Tailwind utility classes (`0,2,1 > 0,1,0`) while preserving switches, checkboxes, radios, cards, and explicit circular controls (`[data-ui-shape="circle"]` / `.ui-circle`).
+- **Upstream Optical Surface Variants (`packages/styles/effects.css`)**:
+  - Added `--ui-spot-radius` / `--ui-spot-rim-radius` customization, `[data-ui-spotlight="soft"]` (ambient glow without colliding on custom `::before` status stripes), and `.ui-optical-nav` / `[data-ui-spotlight="nav"]` compact nav-item spotlight so downstream apps can delete duplicated `--ops-mx` / `--spot-x` radial-gradient CSS entirely.
+- **Downstream Anti-Drift Audit Gate (`scripts/lib/ui-engine.mjs`, `scripts/ui.mjs`)**:
+  - Added `ui audit --downstream` (auto-enabled when auditing external consumer repos) flagging local `[data-ui-design]`/`[data-ui-font]` `--ui-*` overrides, backwards `--ui-radius*: var(--...)` bindings, duplicated `--ops-mx`/`--spot-x` radial-gradient spotlights, and bright opaque dark-mode borders.
+
 ## [1.42.2] - 2026-12-26
 
 ### Added & Fixed (Cross-Project Upstream Absorption from `ohlao-ops v2.7.1` + Dark/Glow/Radius Root Fixes)
