@@ -236,12 +236,15 @@
 }
 .ui-uptime-bar[data-status="up"] {
   background: var(--ui-success);
+  background: oklch(from var(--ui-success) max(l, 0.66) min(max(c, 0.14), 0.19) h);
 }
 .ui-uptime-bar[data-status="degraded"] {
   background: var(--ui-warning);
+  background: oklch(from var(--ui-warning) max(l, 0.74) min(max(c, 0.14), 0.18) h);
 }
 .ui-uptime-bar[data-status="down"] {
   background: var(--ui-danger);
+  background: oklch(from var(--ui-danger) max(l, 0.63) min(max(c, 0.15), 0.21) h);
 }
 .ui-uptime-detail {
   margin: 0;

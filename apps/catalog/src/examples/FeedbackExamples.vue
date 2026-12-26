@@ -5,6 +5,7 @@ import {
   UiAlert,
   UiButton,
   UiSkeleton,
+  UiSlider,
   UiSeparator,
   UiProgress,
   UiAvatar,
@@ -144,16 +145,14 @@ function markNotificationRead(id: string) {
         <UiSkeleton avatar />
         <UiSeparator />
         <UiProgress label="可调节的进度示例" :value="demoProgress" />
-        <label class="ui-field">
-          演示进度
-          <input
-            v-model.number="demoProgress"
-            type="range"
-            min="0"
-            max="100"
-            aria-label="演示进度"
-          />
-        </label>
+        <UiSlider
+          :model-value="[demoProgress]"
+          label="演示进度"
+          :min="0"
+          :max="100"
+          unit="%"
+          @update:model-value="demoProgress = $event[0] ?? 0"
+        />
         <UiProgress label="未知总量示例" />
         <UiProgress label="零总量示例" :value="0" :max="0" />
       </div>
@@ -164,8 +163,8 @@ function markNotificationRead(id: string) {
       :code="`<UiAvatar name=&quot;OHLAO&quot; fallback=&quot;OHLAO&quot; />\n<UiEmptyState title=&quot;暂无记录&quot;>\n  <UiButton @click=&quot;reset&quot;>清除筛选</UiButton>\n</UiEmptyState>`"
     >
       <div class="ui-actions">
-        <UiAvatar name="OHLAO" fallback="OHLAO" size="sm" />
-        <UiAvatar name="OHLAO" fallback="OHLAO" />
+        <UiAvatar name="OHLAO" fallback="OH" size="sm" />
+        <UiAvatar name="OHLAO" fallback="OL" />
         <UiAvatar name="TY" size="lg" />
       </div>
       <UiEmptyState title="暂无记录">
@@ -206,9 +205,11 @@ function markNotificationRead(id: string) {
             { date: '12-03', status: 'up', note: '正常' },
           ]"
         />
-        <UiButton size="sm" variant="ghost" @click="uptimeStepped = !uptimeStepped">
-          {{ uptimeStepped ? "等高条 (flat)" : "阶梯条 (stepped)" }}
-        </UiButton>
+        <div class="ui-actions">
+          <UiButton size="sm" variant="secondary" @click="uptimeStepped = !uptimeStepped">
+            {{ uptimeStepped ? "切换等高条" : "切换阶梯条" }}
+          </UiButton>
+        </div>
         <UiStatusIsland
           title="后台任务状态岛"
           :status="islandStatus"
@@ -217,7 +218,7 @@ function markNotificationRead(id: string) {
         >
           <template #actions>
             <UiButton size="sm" @click="islandStatus = 'success'">完成</UiButton>
-            <UiButton size="sm" variant="ghost" @click="islandStatus = 'running'">运行</UiButton>
+            <UiButton size="sm" variant="secondary" @click="islandStatus = 'running'">运行</UiButton>
           </template>
         </UiStatusIsland>
       </div>
@@ -239,16 +240,16 @@ function markNotificationRead(id: string) {
             <template #detail>6 个工作区包校验中。</template>
             <template #actions>
               <UiButton size="sm" @click="dynamicIslandState = 'success'">完成</UiButton>
-              <UiButton size="sm" variant="ghost" @click="dynamicIslandState = 'live'">实时</UiButton>
+              <UiButton size="sm" variant="secondary" @click="dynamicIslandState = 'live'">实时</UiButton>
             </template>
           </UiDynamicIsland>
           <UiNotificationBell :count="bellCount" label="工作区消息提醒" @click="bellCount++" />
         </div>
         <div class="ui-actions">
-          <UiButton size="sm" variant="ghost" @click="dynamicIslandState = 'progress'">进度态</UiButton>
-          <UiButton size="sm" variant="ghost" @click="dynamicIslandState = 'error'">异常态</UiButton>
-          <UiButton size="sm" variant="ghost" @click="bellCount++">+1</UiButton>
-          <UiButton size="sm" variant="ghost" @click="bellCount = 0">清零</UiButton>
+          <UiButton size="sm" variant="secondary" @click="dynamicIslandState = 'progress'">进度态</UiButton>
+          <UiButton size="sm" variant="secondary" @click="dynamicIslandState = 'error'">异常态</UiButton>
+          <UiButton size="sm" variant="secondary" @click="bellCount++">+1</UiButton>
+          <UiButton size="sm" variant="secondary" @click="bellCount = 0">清零</UiButton>
         </div>
       </div>
     </DemoCard>
@@ -268,8 +269,8 @@ function markNotificationRead(id: string) {
         >
           <template #actions>
             <UiButton size="sm" @click="sealState = 'sealed'">落印</UiButton>
-            <UiButton size="sm" variant="ghost" @click="sealState = 'processing'">签名中</UiButton>
-            <UiButton size="sm" variant="ghost" @click="sealState = 'failed'">异常</UiButton>
+            <UiButton size="sm" variant="secondary" @click="sealState = 'processing'">签名中</UiButton>
+            <UiButton size="sm" variant="secondary" @click="sealState = 'failed'">异常</UiButton>
           </template>
         </UiPaymentSeal>
         <UiHeartbeatMatrix

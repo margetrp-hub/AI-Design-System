@@ -5,16 +5,16 @@
   display: grid;
   gap: var(--ui-space-2);
   padding: var(--ui-space-4) var(--ui-space-5);
-  border: var(--ui-stroke, 1px) solid var(--ui-border-panel, var(--ui-border));
+  border: var(--ui-stroke, 1px) solid var(--ui-frame, var(--ui-border-panel, var(--ui-border)));
   border-radius: var(--ui-panel-radius);
-  background: var(--ui-surface-panel, var(--ui-surface));
+  background: var(--ui-panel-fill, var(--ui-surface-panel, var(--ui-surface)));
   box-shadow: var(--ui-shadow);
   color: var(--ui-text);
   min-width: 0;
 }
 .ui-stat-card[data-emphasis="primary"] {
-  border-color: var(--ui-border-panel, var(--ui-border));
-  background: var(--ui-surface-raised, var(--ui-raised));
+  border-color: var(--ui-frame, var(--ui-border-panel, var(--ui-border)));
+  background: var(--ui-panel-fill, var(--ui-surface-raised, var(--ui-raised)));
   --ui-stat-top-bar: inset 0 2px 0 color-mix(in srgb, var(--ui-accent) 45%, transparent);
   box-shadow: var(--ui-stat-top-bar), var(--ui-shadow-raised, var(--ui-shadow));
 }
@@ -173,7 +173,7 @@
 .ui-date-range-preset {
   padding: var(--ui-space-1) var(--ui-space-25);
   border: 1px solid var(--ui-border);
-  border-radius: var(--ui-radius-pill);
+  border-radius: var(--ui-radius-chip, var(--ui-radius));
   background: var(--ui-soft);
   color: var(--ui-text);
   font-size: var(--ui-font-caption);

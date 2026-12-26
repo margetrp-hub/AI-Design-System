@@ -143,7 +143,7 @@ function simulatePinError() {
           label="预算范围"
           :step="5"
           unit="元"
-          :ticks="10"
+          :ticks="5"
           tick-labels
         />
         <UiSlider :model-value="[30]" label="禁用" unit="%" disabled />

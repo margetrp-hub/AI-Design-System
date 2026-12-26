@@ -1206,8 +1206,8 @@
 
 .studio-shell.is-home[data-ui-design="ios"] {
   --home-glass-base: var(--ui-surface);
-  --home-glass-opacity: clamp(8%, calc(8% + var(--ui-glass-tint, 14%) * 0.78), 86%);
-  --home-glass-card-opacity: clamp(14%, calc(14% + var(--ui-glass-tint, 14%) * 0.76), 90%);
+  --home-glass-opacity: clamp(12%, calc(12% + var(--ui-glass-tint, 14%) * 0.76), 88%);
+  --home-glass-card-opacity: clamp(26%, calc(24% + var(--ui-glass-tint, 14%) * 0.72), 92%);
   --home-glass-sheen-hi: clamp(16%, calc(16% + var(--ui-glass-tint, 14%) * 0.34), 48%);
   --home-glass-sheen-lo: clamp(4%, calc(4% + var(--ui-glass-tint, 14%) * 0.16), 20%);
   --ui-glass-fill:

@@ -104,6 +104,8 @@
 }
 
 .ui-inbox-row {
+  position: relative;
+  overflow: hidden;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -111,11 +113,19 @@
   gap: var(--ui-space-25);
   padding: var(--ui-space-25) var(--ui-space-3);
   border: 1px solid var(--ui-border);
-  border-radius: var(--ui-radius);
+  border-radius: var(--ui-radius-lg, 12px);
   background: var(--ui-surface);
 }
 .ui-inbox-row[data-unread="true"] {
-  border-left: 3px solid var(--ui-accent);
+  padding-inline-start: calc(var(--ui-space-3) + var(--ui-space-15));
+}
+.ui-inbox-row[data-unread="true"]::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 3px;
+  background: var(--ui-accent);
+  pointer-events: none;
 }
 
 .ui-verify-code {

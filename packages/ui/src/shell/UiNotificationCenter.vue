@@ -24,7 +24,7 @@ const emit = defineEmits<{ markAllRead: []; select: [id: string] }>();
       <UiButton size="sm" variant="ghost" @click="emit('markAllRead')">全部已读</UiButton>
     </header>
     <div class="ui-scroll-y" style="max-height: 240px">
-      <div style="display: grid; gap: var(--ui-space-15)">
+      <div style="display: grid; gap: var(--ui-space-2)">
         <button
           v-for="item in items"
           :key="item.id"

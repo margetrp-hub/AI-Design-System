@@ -16,10 +16,14 @@
 .ui-theme [data-ui-panel] {
   border-radius: var(--ui-panel-radius, 12px);
 }
+.ui-theme .ui-badge-radius,
+.ui-theme [data-slot="badge"] {
+  border-radius: var(--ui-badge-radius, var(--ui-radius-control-capped, min(var(--ui-radius, 6px), 18px)));
+}
 .ui-theme[data-ui-unified-controls="true"]
-  :is(
-    button:not([role="switch"]):not([role="checkbox"]):not([role="radio"]):not([data-slot="switch"]):not([data-slot="checkbox"]):not([data-slot="card"]):not([data-ui-shape="circle"]):not(.ui-circle),
-    [role="button"]:not([data-ui-shape="circle"]):not(.ui-circle),
+  :where(
+    button:not([role="switch"]):not([role="checkbox"]):not([role="radio"]):not([role="tab"]):not([data-slot="switch"]):not([data-slot="checkbox"]):not([data-slot="card"]):not([data-ui-shape="circle"]):not([data-ui-shape="underline"]):not(.ui-circle):not(.rounded-none):not(.driver-popover-close-btn),
+    [role="button"]:not([data-ui-shape="circle"]):not([data-ui-shape="underline"]):not(.ui-circle):not(.rounded-none),
     .ui-control,
     [data-ui-control],
     select,

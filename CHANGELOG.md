@@ -5,6 +5,19 @@ All notable changes to **OHLao Craft UI** (`@ai-design-system/*`) are documented
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.43.2] - 2026-12-26
+
+### Fixed (Real Page-by-Page Edge Chromium Visual Audit Across Catalog, `ohlao-ops`, and `ohlao-sub2api`)
+
+- **Eliminate Chromium `corner-shape: squircle` pill-button squaring (`packages/styles/src/core-base.css`)**:
+  - Removed `.ui-button` from `@supports (corner-shape: squircle)` (keeping superellipse corners for panels, dialogs, popovers, menus, toasts, and stat cards) so pill buttons (`border-radius: 999px` in `ios` / `glass` / `material`) render as true stadium capsules matching sibling inputs, selects, and badges on Chromium 139+ / Edge.
+- **Scoped `tailwind-bridge.css` & badge geometry (`packages/styles/tailwind-bridge.css`)**:
+  - Switched unified control rule from `:is(...)` (`0,2,1`) to `:where(...)` (`0,2,0`) so it still beats Tailwind utilities (`0,1,0`) while never clobbering later scoped component styles, excluded underline tabs (`[role="tab"]`, `[data-ui-shape="underline"]`, `.rounded-none`, `.driver-popover-close-btn`), and bound `[data-slot="badge"]` / `.ui-badge-radius` to `--ui-badge-radius`.
+- **Feedback, Workbench & Dark-Mode Visual Craft (`packages/styles/src/{core-base,visual-weight,media,maas,business}.css`, `packages/styles/{languages,effects}.css`, `packages/ui/src/shell/UiNotificationCenter.vue`)**:
+  - Added `.ui-stat-card` to `ios` & `glass` glass-panel surface lists, toned down `ios` dark-mode primary button top inset (`--ip: #ffffff26`) and `UiGlowBorder` light/dark vivid crest (`color-mix` instead of raw `#ffffffeb` blowout), fixed `UiDataTable` numeric cell `.ui-number` font-size blowup, fixed `UiNotificationCenter` curved `border-left` horns & zero-gap stacking via `::before` accent bar + `gap`, upgraded `UiUptimeCard` slice bars to vibrant semantic category tokens, boosted dark-mode `UiSkeleton` & disabled radio card contrast, tightened `UiAvatar` dense padding/sizing, clamped `UiSlider` edge tick labels, and tuned `UiSwitch` `show-state` inset spacing.
+- **Catalog Polish (`apps/catalog/src/{library,cases,home}.css`, `InstallGuide.vue`, `FeedbackExamples.vue`, `FormsExamples.vue`, `NavigationExamples.vue`, `ControlsPremiumExamples.vue`)**:
+  - Fixed `.catalog-result-card` giant capsule radius (`--ui-panel-radius`), aligned `.topbar-cmd-trigger`, `.topbar-fw-switch`, `.catalog-hub-bar`, `DemoCard` `AI MD` / `独立页` baseline, and `CaseExamples` filter radii/dark borders; upgraded `FeedbackExamples` slider (`UiSlider`), avatar fallbacks, and button surfaces; fixed `FormsExamples` `zh-CN` decimal locale, `NavigationExamples` localized tab copy, and `home.css` light-glass contrast.
+
 ## [1.43.1] - 2026-12-26
 
 ### Fixed (`@layer languages` vs `@layer base` L0 Token Cascade Clobber)

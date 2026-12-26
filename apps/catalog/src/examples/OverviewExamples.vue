@@ -296,7 +296,7 @@ function selectFlagship(id: ThemePackName) {
             class="overview-inline-link"
             @click.exact.prevent="emit('navigate', 'compose')"
           >
-            13 套主题 <ArrowUpRight :size="13" />
+            12 套主题 <ArrowUpRight :size="13" />
           </a>
         </div>
       </div>

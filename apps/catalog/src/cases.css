@@ -70,9 +70,9 @@
   min-width: 0;
   width: 240px;
   max-width: 100%;
-  padding: 0 10px;
+  padding: 0 12px;
   border: 1px solid var(--ui-input-border);
-  border-radius: min(var(--ui-radius, 8px), 8px);
+  border-radius: var(--ui-radius-control-capped, min(var(--ui-radius, 8px), 18px));
   color: var(--ui-muted);
   background: var(--ui-canvas);
 }
@@ -121,9 +121,9 @@
   justify-content: center;
   gap: 6px;
   border: 1px solid transparent;
-  border-radius: 6px;
+  border-radius: var(--ui-radius-control-capped, var(--ui-radius, 8px));
   background: transparent;
-  padding: 5px 10px;
+  padding: 5px 12px;
   color: var(--ui-muted);
   font: 12.5px/1.4 var(--ui-font-sans, system-ui);
   cursor: pointer;
@@ -142,9 +142,10 @@
 }
 .case-categories [aria-pressed="true"],
 .case-view-switch [aria-pressed="true"] {
-  background: var(--ui-soft);
-  border-color: var(--ui-input-border);
-  color: var(--ui-text);
+  background: var(--ui-accent-soft);
+  border-color: color-mix(in srgb, var(--ui-accent) 44%, var(--ui-border));
+  color: var(--ui-accent);
+  font-weight: 600;
 }
 .case-library-grid {
   display: grid;

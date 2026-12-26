@@ -56,6 +56,14 @@
   font-size: var(--ui-number-size-strong);
   font-weight: var(--ui-number-weight-strong);
 }
+:where(.ui-table) :is(th, td).ui-number {
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: 500;
+  letter-spacing: normal;
+  line-height: inherit;
+  text-align: right;
+}
 
 /* --- Panel/Card emphasis: default panel, raised, inverse anchor ---
    --ui-panel-fill is set as well so per-design language rules that paint

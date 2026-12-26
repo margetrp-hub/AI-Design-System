@@ -103,7 +103,6 @@
   -webkit-backdrop-filter: blur(var(--ui-blur-md)) saturate(var(--ui-lg-saturate)) brightness(var(--ui-lg-brightness));
   border: 1px solid color-mix(in srgb, var(--ui-lg-edge-light) 55%, transparent);
   box-shadow: var(--ui-lg-inner-glow), var(--ui-shadow-md);
-  corner-shape: squircle;
 }
 :where(.ui-theme[data-ui-material="liquid"]) .ui-button:active:not(:disabled) {
   transform: scale(0.97);

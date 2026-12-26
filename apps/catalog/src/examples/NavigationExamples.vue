@@ -125,7 +125,7 @@ const accordionItems = [
         ]"
       >
         <template #default="{ value }">
-          <span class="muted small">{{ value }}</span>
+          <span class="muted small">当前周期：{{ { week: "本周", month: "本月", year: "本年" }[value] ?? value }}</span>
         </template>
       </UiTabs>
     </DemoCard>

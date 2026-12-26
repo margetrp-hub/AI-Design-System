@@ -148,7 +148,7 @@ const plans = [{ value: "personal", label: "个人" }, { value: "team", label: "
       v-if="tab === 'all' || tab === 'inputs'"
       title="数值步进"
       names="UiNumberInput"
-      code='<UiNumberInput v-model="hours" label="预计时长" :min="0" :max="4" :step="0.25" locale="de-DE" unit="小时" />'
+      code='<UiNumberInput v-model="hours" label="预计时长" :min="0" :max="4" :step="0.25" locale="zh-CN" unit="小时" />'
     >
       <div class="form-stack">
         <UiNumberInput
@@ -157,7 +157,7 @@ const plans = [{ value: "personal", label: "个人" }, { value: "team", label: "
           :min="0"
           :max="4"
           :step="0.25"
-          locale="de-DE"
+          locale="zh-CN"
           unit="小时"
         />
         <UiNumberInput

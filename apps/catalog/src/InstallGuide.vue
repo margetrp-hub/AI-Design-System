@@ -308,14 +308,15 @@ npm run ui -- show --framework {{ framework }} UiButton --markdown</code></pre>
   gap: 12px;
   padding: 10px 16px;
   border: 1px solid var(--ui-border);
-  border-radius: 8px;
+  border-radius: var(--ui-radius-control-capped, var(--ui-radius, 8px));
   background: var(--ui-surface);
   color: var(--ui-muted);
   cursor: pointer;
 }
 .install-frameworks [aria-pressed="true"] {
-  color: var(--ui-text);
-  border-color: var(--ui-text);
+  color: var(--ui-accent);
+  background: var(--ui-accent-soft);
+  border-color: color-mix(in srgb, var(--ui-accent) 44%, var(--ui-border));
 }
 .install-frameworks span {
   font-size: 12px;
