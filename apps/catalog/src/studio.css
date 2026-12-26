@@ -65,20 +65,22 @@ details p { overflow-wrap:anywhere; }
 /* 1. Independent Apple iOS 26 / Glisse Liquid Glass Shell */
 .studio-shell[data-ui-design="ios"] {
   --studio-shell-glass-border: color-mix(in srgb, var(--ui-surface) 74%, var(--ui-border));
-  --studio-shell-glass-bg: color-mix(in srgb, var(--ui-surface) 58%, transparent);
+  --studio-shell-glass-bg: var(--ui-panel-fill, color-mix(in srgb, var(--ui-surface) clamp(8%, calc(8% + var(--ui-glass-tint, 14%) * 0.8), 88%), transparent));
+  --studio-shell-glass-filter: blur(var(--ui-glass-blur, 12px)) saturate(var(--ui-glass-saturation, 1.8)) brightness(var(--ui-glass-brightness, 1.04));
   --studio-shell-glass-shadow: inset 0 1px 0 color-mix(in srgb, var(--ui-surface) 92%, transparent), var(--ui-shadow-lg);
   padding: 14px 16px 20px;
   gap: 16px;
   background-color: var(--ui-canvas);
   background-image:
-    radial-gradient(64rem 38rem at 10% 4%, color-mix(in srgb, var(--ui-info) 20%, transparent), transparent 60%),
-    radial-gradient(56rem 36rem at 92% 8%, color-mix(in srgb, var(--ui-muted) 18%, transparent), transparent 58%),
-    radial-gradient(52rem 34rem at 74% 84%, color-mix(in srgb, var(--ui-accent) 16%, transparent), transparent 62%);
+    radial-gradient(64rem 38rem at 10% 4%, color-mix(in srgb, var(--ui-info) 22%, transparent), transparent 60%),
+    radial-gradient(56rem 36rem at 92% 8%, color-mix(in srgb, var(--ui-accent) 18%, transparent), transparent 58%),
+    radial-gradient(52rem 34rem at 74% 84%, color-mix(in srgb, var(--ui-info) 16%, transparent), transparent 62%);
   background-attachment: scroll;
 }
 .studio-shell[data-ui-design="ios"][data-ui-mode="dark"] {
   --studio-shell-glass-border: color-mix(in srgb, var(--ui-text) 16%, transparent);
-  --studio-shell-glass-bg: color-mix(in srgb, var(--ui-raised) 64%, transparent);
+  --studio-shell-glass-bg: var(--ui-panel-fill, color-mix(in srgb, var(--ui-raised) clamp(16%, calc(16% + var(--ui-glass-tint, 14%) * 0.76), 92%), transparent));
+  --studio-shell-glass-filter: blur(var(--ui-glass-blur, 14px)) saturate(var(--ui-glass-saturation, 1.7)) brightness(var(--ui-glass-brightness, 1.03));
   --studio-shell-glass-shadow: inset 0 1px 0 color-mix(in srgb, var(--ui-text) 14%, transparent), var(--ui-overlay-shadow);
   background-color: var(--ui-canvas);
   background-image:
@@ -92,15 +94,15 @@ details p { overflow-wrap:anywhere; }
   height: calc(100dvh - 28px);
   overflow-y: auto;
   padding-top: 16px;
-  border-radius: 24px;
+  border-radius: var(--ui-panel-radius, 20px);
   border: 1px solid var(--studio-shell-glass-border);
   background: var(--studio-shell-glass-bg);
-  -webkit-backdrop-filter: blur(var(--ui-blur-md)) saturate(180%);
-  backdrop-filter: blur(var(--ui-blur-md)) saturate(180%);
+  -webkit-backdrop-filter: var(--studio-shell-glass-filter);
+  backdrop-filter: var(--studio-shell-glass-filter);
   box-shadow: var(--studio-shell-glass-shadow);
   contain: layout style;
 }
-.studio-shell[data-ui-design="ios"] .studio-sidebar nav :is(button, a) { border-radius: 12px; }
+.studio-shell[data-ui-design="ios"] .studio-sidebar nav :is(button, a) { border-radius: var(--ui-radius, 10px); }
 .studio-shell[data-ui-design="ios"] .studio-sidebar nav :is(button, a) svg { color: var(--ui-accent); }
 .studio-shell[data-ui-design="ios"] .studio-sidebar nav :is(button, a)[aria-current] {
   background: color-mix(in srgb, var(--ui-text) 8%, transparent);
@@ -126,11 +128,11 @@ details p { overflow-wrap:anywhere; }
   align-items: center;
   min-height: 42px;
   padding: 4px 16px;
-  border-radius: var(--ui-radius-pill);
+  border-radius: var(--ui-radius-inset, 14px);
   border: 1px solid var(--studio-shell-glass-border);
   background: var(--studio-shell-glass-bg);
-  -webkit-backdrop-filter: blur(var(--ui-blur-md)) saturate(180%);
-  backdrop-filter: blur(var(--ui-blur-md)) saturate(180%);
+  -webkit-backdrop-filter: var(--studio-shell-glass-filter);
+  backdrop-filter: var(--studio-shell-glass-filter);
   box-shadow: var(--studio-shell-glass-shadow);
 }
 .studio-shell[data-ui-design="ios"] .studio-topbar > .ui-actions { padding: 4px 8px 4px 14px; }

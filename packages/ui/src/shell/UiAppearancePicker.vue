@@ -362,6 +362,7 @@ function applyGlassFrostFast(frost: number, roots: HTMLElement[], forceVariant =
   const list = roots.length ? roots : collectGlassRoots();
   for (const el of list) {
     el.style.setProperty("--ui-glass-tint", tint);
+    el.setAttribute("data-ui-force-glass", "true");
     if (variantChanged) {
       el.setAttribute("data-ui-glass", nextVariant);
       el.setAttribute("data-ui-glass-variant", nextVariant);

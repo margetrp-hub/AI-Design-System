@@ -663,6 +663,19 @@ export function applyAppearanceToRoot(state = {}, root, options = {}) {
       const clampedTransparency = Math.max(0, Math.min(100, Math.round(state.transparency)));
       el.style.setProperty("--ui-glass-tint", `${100 - clampedTransparency}%`);
     }
+    if (options.respectReducedTransparency === true) {
+      el.removeAttribute?.("data-ui-force-glass");
+    } else if (
+      state.design === "ios" ||
+      state.design === "glass" ||
+      state.material === "liquid" ||
+      state.glassVariant ||
+      (state.transparency !== undefined && Number.isFinite(state.transparency))
+    ) {
+      el.setAttribute("data-ui-force-glass", "true");
+    } else if (state.design && state.design !== "ios" && state.design !== "glass") {
+      el.removeAttribute?.("data-ui-force-glass");
+    }
     if (state.decoration) el.setAttribute("data-ui-decoration", state.decoration);
     if (state.buttonFeel) el.setAttribute("data-ui-button-feel", state.buttonFeel);
     if (state.motion) el.setAttribute("data-ui-motion", state.motion);

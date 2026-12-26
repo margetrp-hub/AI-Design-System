@@ -5,6 +5,17 @@ All notable changes to **OHLao Craft UI** (`@ai-design-system/*`) are documented
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.44.1] - 2026-12-26
+
+### Fixed (Live Liquid Glass Frost Slider, Reduced-Transparency Portal Guard & Catalog Cases/Shell Glass)
+
+- **Restored Live `0%–100%` Liquid Glass Controls on Windows (`prefers-reduced-transparency: reduce`) (`packages/styles/src/{appearance-picker,liquid-glass}.css`, `packages/tokens/appearance-presets.js`, `packages/ui/src/{core/theme.ts,shell/UiAppearancePicker.vue}`, `packages/react/src/shell/appearance-picker.tsx`)**:
+  - Guarded `@media (prefers-reduced-transparency: reduce)` fallbacks on `.ui-ap-panel`, `.ui-liquid-glass`, and `.ui-topbar-capsule` with `:not([data-ui-force-glass="true"]):not([data-ui-force-glass="true"] *)` so explicit Liquid Glass previews and frost slider adjustments stay transparent instead of snapping to solid white.
+  - Propagated `data-ui-force-glass="true"` in `portalThemeProps`, `applyAppearanceToRoot`, and Vue/React `applyGlassFrostFast` whenever Liquid Glass (`ios`/`glass`/`liquid`) or frost controls are explicitly active, and lowered light `.ui-ap-panel` glass floor to `8%` with a glacier-tinted `tinted` state.
+- **Catalog Shell, Cases & Cards Live Glass Wiring (`apps/catalog/src/{App.vue,studio.css,cases.css,library.css}`)**:
+  - Wired `.studio-shell[data-ui-design="ios"]` sidebar & topbar to live `var(--ui-panel-fill)` and `var(--ui-glass-blur/saturation/brightness)` instead of hardcoded `58%` opaque fills, and unified `.studio-topbar` capsules to Route-1 concentric `var(--ui-radius-inset, 14px)`.
+  - Replaced hardcoded opaque `var(--ui-surface)` on `.case-library-grid > article`, `.case-library-thumbnail::after`, `.category-card`, and `.demo-card-heading` with live `var(--ui-panel-fill)` + `backdrop-filter: var(--ui-content-filter)` so sliding `清透 / 柔霜 / 冰川` and `雾度 0%–100%` immediately transforms every card and popover across all catalog routes.
+
 ## [1.44.0] - 2026-12-26
 
 ### Changed (C2 Vision Glaze Badges, B2 Porcelain Sheen Buttons & Route-1 Concentric Radii)

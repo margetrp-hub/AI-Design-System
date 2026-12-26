@@ -365,7 +365,7 @@ brightness(var(--ui-lg-brightness)) contrast(var(--ui-lg-contrast));}
 :where(.ui-theme[data-ui-glass="clear"]){--ui-lg-blur:1.5px;--ui-lg-tint:clamp(8%,calc(8% + var(--ui-glass-tint,14%)*0.75),84%);--ui-lg-saturate:2.05;--ui-lg-brightness:1.07}
 :where(.ui-theme[data-ui-glass="regular"]){--ui-lg-blur:16px;--ui-lg-tint:clamp(12%,calc(10% + var(--ui-glass-tint,48%)*0.78),88%);--ui-lg-saturate:1.7;--ui-lg-brightness:1.03}
 :where(.ui-theme[data-ui-glass="tinted"]){--ui-lg-blur:20px;--ui-lg-tint:clamp(20%,calc(14% + var(--ui-glass-tint,84%)*0.76),92%);--ui-lg-saturate:1.35;--ui-lg-brightness:1.01}
-:root[data-ui-glass-dragging="true"] .ui-lens[data-refraction="true"]{backdrop-filter:blur(var(--ui-glass-blur,1.5px)) saturate(var(--ui-glass-saturation,1.85)) brightness(var(--ui-glass-brightness,1.05));-webkit-backdrop-filter:blur(var(--ui-glass-blur,1.5px)) saturate(var(--ui-glass-saturation,1.85)) brightness(var(--ui-glass-brightness,1.05))}
+:root[data-ui-glass-dragging="true"] .ui-lens[data-refraction="true"]{-webkit-backdrop-filter:blur(var(--ui-glass-blur,1.5px)) saturate(var(--ui-glass-saturation,1.85)) brightness(var(--ui-glass-brightness,1.05));backdrop-filter:blur(var(--ui-glass-blur,1.5px)) saturate(var(--ui-glass-saturation,1.85)) brightness(var(--ui-glass-brightness,1.05))}
 .ui-liquid-glass,:where(.ui-theme[data-ui-material="liquid"]) :is(
 .ui-toast, .ui-layout-header, .ui-layout-navigation
 ),:where(.ui-theme[data-ui-design="glass"]) :is(
@@ -386,8 +386,8 @@ linear-gradient(165deg, color-mix(in srgb, var(--ui-lg-specular) 16%, transparen
 .ui-surface[data-material="liquid"] .ui-lens,.ui-lens[data-refraction="true"]{backdrop-filter: blur(var(--ui-glass-blur, 1.5px)) var(--ui-refraction, blur(0)) saturate(var(--ui-glass-saturation, 1.85)) brightness(var(--ui-glass-brightness, 1.06));-webkit-backdrop-filter: blur(var(--ui-glass-blur, 1.5px)) var(--ui-refraction, blur(0)) saturate(var(--ui-glass-saturation, 1.85)) brightness(var(--ui-glass-brightness, 1.06));box-shadow: var(--ui-lg-inner-glow), var(--ui-lg-shadow);corner-shape: squircle;}
 .ui-surface[data-material="liquid"]{corner-shape: squircle;}
 @supports not (backdrop-filter: blur(1px)){.ui-liquid-glass,:where(.ui-theme[data-ui-material="liquid"]) :is(.ui-toast, .ui-layout-header, .ui-layout-navigation){background: var(--ui-surface);}}
-@media (prefers-reduced-transparency: reduce){.ui-liquid-glass,:where(.ui-theme[data-ui-material="liquid"]) :is(.ui-toast, .ui-layout-header, .ui-layout-navigation){background: var(--ui-surface);backdrop-filter: none;-webkit-backdrop-filter: none;}
-.ui-liquid-glass::after{display: none;}}
+@media (prefers-reduced-transparency: reduce){:root:not([data-ui-force-glass="true"]) :is(.ui-liquid-glass,:where(.ui-theme[data-ui-material="liquid"]:not([data-ui-force-glass="true"])) :is(.ui-toast,.ui-layout-header,.ui-layout-navigation)){background: var(--ui-surface);backdrop-filter: none;-webkit-backdrop-filter: none;}
+:root:not([data-ui-force-glass="true"]) .ui-liquid-glass::after{display: none;}}
 @media (forced-colors: active){.ui-liquid-glass{background: Canvas;border: 1px solid CanvasText;backdrop-filter: none;}
 .ui-liquid-glass::after{display: none;}}
 :where(.ui-theme){--ui-overlay-surface: color-mix(in srgb, var(--ui-surface) 98.6%, var(--ui-text));--ui-overlay-backdrop: rgba(9, 11, 16, 0.62);--ui-overlay-muted: color-mix(in srgb, var(--ui-text) 74%, transparent);--ui-state-hover-sheen: linear-gradient(115deg, transparent 30%, color-mix(in srgb, var(--ui-lg-specular) 22%, transparent) 50%, transparent 70%);--ui-state-hover-lift: translateY(-1px);--ui-state-press: scale(0.97);--ui-state-selected-bg: color-mix(in srgb, var(--ui-surface) 72%, transparent);--ui-state-selected-border: color-mix(in srgb, var(--ui-accent) 28%, transparent);--ui-state-dur: calc(var(--ui-normal) * var(--ui-motion-speed, 1));}
@@ -395,7 +395,7 @@ linear-gradient(165deg, color-mix(in srgb, var(--ui-lg-specular) 16%, transparen
 :where(.ui-theme) :is(.ui-dialog, .ui-popover, .ui-menu, .ui-command, .ui-context-menu){background: var(--ui-overlay-surface);color: var(--ui-text);box-shadow: var(--ui-lg-inner-glow), var(--ui-overlay-shadow);}
 :where(.ui-theme) :is(.ui-dialog, .ui-popover, .ui-menu, .ui-command) :is(.ui-muted, [data-muted]){color: var(--ui-overlay-muted);}
 .ui-topbar-capsule{border-radius: var(--ui-radius-inset, 14px);background: linear-gradient(165deg, color-mix(in srgb, var(--ui-lg-specular) 16%, transparent), transparent 55%), color-mix(in srgb, var(--ui-surface) 55%, transparent);backdrop-filter: blur(var(--ui-blur-lg)) saturate(var(--ui-lg-saturate)) brightness(var(--ui-lg-brightness));-webkit-backdrop-filter: blur(var(--ui-blur-lg)) saturate(var(--ui-lg-saturate)) brightness(var(--ui-lg-brightness));border: 1px solid color-mix(in srgb, var(--ui-lg-edge-light) 55%, transparent);box-shadow: var(--ui-lg-inner-glow), var(--ui-lg-shadow);}
-@media (prefers-reduced-transparency: reduce){.ui-topbar-capsule{background: var(--ui-surface);backdrop-filter: none;-webkit-backdrop-filter: none;}}
+@media (prefers-reduced-transparency: reduce){:root:not([data-ui-force-glass="true"]) .ui-topbar-capsule{background: var(--ui-surface);-webkit-backdrop-filter: none;backdrop-filter: none;}}
 :where(.ui-theme[data-ui-base="warm"]){--ui-canvas: var(--ui-base-warm-canvas);--ui-surface: var(--ui-base-warm-surface);--ui-soft: var(--ui-base-warm-soft);}
 :where(.ui-theme[data-ui-base="cool"]){--ui-canvas: var(--ui-base-cool-canvas);--ui-surface: var(--ui-base-cool-surface);--ui-soft: var(--ui-base-cool-soft);}
 :where(.ui-theme[data-ui-base="ambient"]){--ui-canvas: var(--ui-base-ambient-canvas);--ui-ambient-mesh:

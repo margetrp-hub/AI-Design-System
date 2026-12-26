@@ -156,9 +156,12 @@
   position: relative;
   min-width: 0;
   overflow: hidden;
-  border: 1px solid var(--ui-border);
-  border-radius: 12px;
-  background: var(--ui-surface);
+  border: var(--ui-stroke, 1px) solid var(--ui-frame, var(--ui-border));
+  border-radius: var(--ui-panel-radius, 12px);
+  background: var(--ui-panel-fill, var(--ui-surface));
+  -webkit-backdrop-filter: var(--ui-content-filter, none);
+  backdrop-filter: var(--ui-content-filter, none);
+  box-shadow: var(--ui-shadow);
   contain: layout style;
   transition:
     border-color 160ms,
@@ -188,7 +191,7 @@
   position: absolute;
   inset: auto 0 0;
   height: 36px;
-  background: linear-gradient(to bottom, transparent, var(--ui-surface));
+  background: linear-gradient(to bottom, transparent, var(--ui-panel-fill, var(--ui-surface)));
   pointer-events: none;
 }
 .case-library-thumbnail > .ui-design-case {
@@ -332,8 +335,8 @@
   overflow: auto;
   font: 12px/1.9 var(--ui-font-mono);
   border: 1px solid var(--ui-border);
-  border-radius: 8px;
-  background: var(--ui-surface);
+  border-radius: var(--ui-radius, 8px);
+  background: var(--ui-panel-fill, var(--ui-surface));
   padding: 18px;
 }
 .case-library-notes .case-ai-brief {

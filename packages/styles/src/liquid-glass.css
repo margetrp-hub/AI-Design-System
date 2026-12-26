@@ -40,7 +40,7 @@
 :where(.ui-theme[data-ui-glass="clear"]){--ui-lg-blur:1.5px;--ui-lg-tint:clamp(8%,calc(8% + var(--ui-glass-tint,14%)*0.75),84%);--ui-lg-saturate:2.05;--ui-lg-brightness:1.07}
 :where(.ui-theme[data-ui-glass="regular"]){--ui-lg-blur:16px;--ui-lg-tint:clamp(12%,calc(10% + var(--ui-glass-tint,48%)*0.78),88%);--ui-lg-saturate:1.7;--ui-lg-brightness:1.03}
 :where(.ui-theme[data-ui-glass="tinted"]){--ui-lg-blur:20px;--ui-lg-tint:clamp(20%,calc(14% + var(--ui-glass-tint,84%)*0.76),92%);--ui-lg-saturate:1.35;--ui-lg-brightness:1.01}
-:root[data-ui-glass-dragging="true"] .ui-lens[data-refraction="true"]{backdrop-filter:blur(var(--ui-glass-blur,1.5px)) saturate(var(--ui-glass-saturation,1.85)) brightness(var(--ui-glass-brightness,1.05));-webkit-backdrop-filter:blur(var(--ui-glass-blur,1.5px)) saturate(var(--ui-glass-saturation,1.85)) brightness(var(--ui-glass-brightness,1.05))}
+:root[data-ui-glass-dragging="true"] .ui-lens[data-refraction="true"]{-webkit-backdrop-filter:blur(var(--ui-glass-blur,1.5px)) saturate(var(--ui-glass-saturation,1.85)) brightness(var(--ui-glass-brightness,1.05));backdrop-filter:blur(var(--ui-glass-blur,1.5px)) saturate(var(--ui-glass-saturation,1.85)) brightness(var(--ui-glass-brightness,1.05))}
 
 /* core glass surface recipe */
 .ui-liquid-glass,
@@ -125,13 +125,12 @@
   }
 }
 @media (prefers-reduced-transparency: reduce) {
-  .ui-liquid-glass,
-  :where(.ui-theme[data-ui-material="liquid"]) :is(.ui-toast, .ui-layout-header, .ui-layout-navigation) {
+  :root:not([data-ui-force-glass="true"]) :is(.ui-liquid-glass,:where(.ui-theme[data-ui-material="liquid"]:not([data-ui-force-glass="true"])) :is(.ui-toast,.ui-layout-header,.ui-layout-navigation)) {
     background: var(--ui-surface);
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
   }
-  .ui-liquid-glass::after { display: none; }
+  :root:not([data-ui-force-glass="true"]) .ui-liquid-glass::after { display: none; }
 }
 @media (forced-colors: active) {
   .ui-liquid-glass { background: Canvas; border: 1px solid CanvasText; backdrop-filter: none; }
@@ -173,7 +172,7 @@
   box-shadow: var(--ui-lg-inner-glow), var(--ui-lg-shadow);
 }
 @media (prefers-reduced-transparency: reduce) {
-  .ui-topbar-capsule { background: var(--ui-surface); backdrop-filter: none; -webkit-backdrop-filter: none; }
+  :root:not([data-ui-force-glass="true"]) .ui-topbar-capsule { background: var(--ui-surface); -webkit-backdrop-filter: none; backdrop-filter: none; }
 }
 /* base colorways: A warm neutral / B cool de-blued / C ambient mesh (canonical values in packages/tokens/tokens.json) */
 :where(.ui-theme[data-ui-base="warm"]) { --ui-canvas: var(--ui-base-warm-canvas); --ui-surface: var(--ui-base-warm-surface); --ui-soft: var(--ui-base-warm-soft); }

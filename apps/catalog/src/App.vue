@@ -368,6 +368,14 @@ const forceGlassPreview = computed(
       appearance.value.material === "liquid") &&
     !respectSystemReduce.value,
 );
+watchEffect(() => {
+  if (typeof document === "undefined") return;
+  if (forceGlassPreview.value) {
+    document.documentElement.setAttribute("data-ui-force-glass", "true");
+  } else {
+    document.documentElement.removeAttribute("data-ui-force-glass");
+  }
+});
 
 const topbarPickerOpen = ref(false);
 const topbarBundles = ALL_BUNDLES;

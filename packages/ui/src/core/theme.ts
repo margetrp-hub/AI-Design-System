@@ -154,7 +154,18 @@ export function themeAttrs(theme?: Theme) {
   };
 }
 export function portalThemeProps(theme?: Theme, extraClass = "ui-portal") {
-  if (theme) return { class: ["ui-theme", extraClass], ...themeAttrs(theme) };
+  const forceGlass =
+    typeof document !== "undefined" &&
+    document.documentElement.getAttribute("data-ui-force-glass") === "true";
+  if (theme) {
+    const isGlassTheme =
+      theme.design === "ios" || theme.design === "glass" || theme.material === "liquid";
+    return {
+      class: ["ui-theme", extraClass],
+      ...themeAttrs(theme),
+      ...(forceGlass || isGlassTheme ? { "data-ui-force-glass": "true" } : {}),
+    };
+  }
   if (
     typeof document !== "undefined" &&
     document.documentElement.classList.contains("ui-theme")
