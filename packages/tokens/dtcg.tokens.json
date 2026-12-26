@@ -10423,11 +10423,11 @@
       "ios": {
         "radius": {
           "$type": "dimension",
-          "$value": "999px"
+          "$value": "10px"
         },
         "panel-radius": {
           "$type": "dimension",
-          "$value": "24px"
+          "$value": "20px"
         },
         "stroke": {
           "$type": "dimension",

@@ -19,7 +19,7 @@
   --ui-lg-shadow: 0 1px 2px rgba(15, 23, 42, 0.05),
     0 4px 12px -2px rgba(15, 23, 42, 0.07),
     0 16px 40px -12px rgba(15, 23, 42, 0.16);
-  --ui-lg-radius: 22px;
+  --ui-lg-radius: var(--ui-panel-radius, 20px);
   --ui-lg-filter: blur(var(--ui-lg-blur)) saturate(var(--ui-lg-saturate))
     brightness(var(--ui-lg-brightness)) contrast(var(--ui-lg-contrast));
 }
@@ -91,9 +91,8 @@
   mask: linear-gradient(var(--ui-lg-specular) 0 0) content-box, linear-gradient(var(--ui-lg-specular) 0 0);
   mask-composite: exclude;
 }
-/* small controls: pill glass */
+/* small controls: translucent glass inputs & tools (buttons use unified B2 porcelain bevel tokens) */
 :where(.ui-theme[data-ui-material="liquid"]) :is(
-  .ui-button[data-variant="secondary"], .ui-button[data-variant="outline"],
   .ui-input, .ui-select, .ui-theme-toggle, .ui-back-to-top
 ) {
   background:
@@ -164,9 +163,9 @@
 :where(.ui-theme) :is(.ui-dialog, .ui-popover, .ui-menu, .ui-command) :is(.ui-muted, [data-muted]) {
   color: var(--ui-overlay-muted);
 }
-/* capsule topbar: floating glass pill, tools as round glass buttons */
+/* capsule topbar: concentric floating glass bar */
 .ui-topbar-capsule {
-  border-radius: var(--ui-radius-pill);
+  border-radius: var(--ui-radius-inset, 14px);
   background: linear-gradient(165deg, color-mix(in srgb, var(--ui-lg-specular) 16%, transparent), transparent 55%), color-mix(in srgb, var(--ui-surface) 55%, transparent);
   backdrop-filter: blur(var(--ui-blur-lg)) saturate(var(--ui-lg-saturate)) brightness(var(--ui-lg-brightness));
   -webkit-backdrop-filter: blur(var(--ui-blur-lg)) saturate(var(--ui-lg-saturate)) brightness(var(--ui-lg-brightness));

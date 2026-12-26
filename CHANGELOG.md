@@ -5,6 +5,18 @@ All notable changes to **OHLao Craft UI** (`@ai-design-system/*`) are documented
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.44.0] - 2026-12-26
+
+### Changed (C2 Vision Glaze Badges, B2 Porcelain Sheen Buttons & Route-1 Concentric Radii)
+
+- **Redesigned `UiBadge` (`C2` Dual-Layer Vision Glaze + `A+` Quiet Porcelain Jewel) & Decoupled Luminous Dots (`packages/tokens/tokens.json`, `packages/styles/src/{core-base,data-platform,ops}.css`)**:
+  - Replaced muddy dark-ink-mixed `--ui-*-fill` tints and heavy 36% borders with clean luminous `--ui-*-dot`-derived fills layered under `--ui-glaze-sheen`, refined `24px` optical height, and 3D cabochon jewel indicators via `::before` (with a precision hollow calibration ring for `neutral`).
+  - Upgraded `variant="quiet"` to elevated neutral porcelain/obsidian capsules (`A+`) paired with 3D semantic jewel dots for high-density tables, and updated `UiHeartbeatMatrix` / `UiHeartbeatDot` status dots to use luminous `--ui-*-dot` tokens.
+- **Redesigned `UiButton` (`B2` Dual-Rim Porcelain + Hover Specular Sheen) (`packages/styles/src/{core-base,liquid-glass}.css`, `packages/styles/languages.css`)**:
+  - Replaced the flat grey (`var(--ui-soft)`) + dark grey border hover fallback with sculpted dual-rim porcelain/obsidian glass surfaces (`--ui-btn-bg/border/shadow`), a subtle diagonal hover specular sheen sweep (`--ui-btn-sheen`), and gentle trailing icon glide.
+- **Route-1 Full Concentric Soft Radii (`20 / 14 / 10 / 8 / 7px`) (`packages/tokens/tokens.json`, `packages/styles/src/{core-base,media,liquid-glass}.css`, `packages/styles/languages.css`, `apps/catalog/src/library.css`)**:
+  - Updated `ios` (Liquid Glass) from `999px` stadium controls / `24px` panels to strict concentric geometry (`--ui-panel-radius: 20px`, `--ui-radius-inset: 14px`, `--ui-radius: 10px`, `--ui-radius-inset-inner: 8px`, `--ui-badge-radius: 7px`), eliminating pill-vs-rounded-rect collisions across `UiAlert` + embedded buttons (`14 - 6 = 8px`), `UiHeartbeatMatrix` rows, `UiNotificationCenter` rows, `UiTagInput`, and `.ui-topbar-capsule`.
+
 ## [1.43.2] - 2026-12-26
 
 ### Fixed (Real Page-by-Page Edge Chromium Visual Audit Across Catalog, `ohlao-ops`, and `ohlao-sub2api`)

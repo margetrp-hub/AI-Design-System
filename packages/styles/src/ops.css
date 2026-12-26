@@ -74,15 +74,10 @@
   border-radius: var(--ui-radius-pill);
   background: var(--ui-muted);
 }
-.ui-heartbeat-dot[data-status="alive"]::before {
-  background: var(--ui-success);
-}
-.ui-heartbeat-dot[data-status="degraded"]::before {
-  background: var(--ui-warning);
-}
-.ui-heartbeat-dot[data-status="dead"]::before {
-  background: var(--ui-danger);
-}
+.ui-heartbeat-dot[data-status="alive"] { --_dc: var(--ui-success-dot); }
+.ui-heartbeat-dot[data-status="degraded"] { --_dc: var(--ui-warning-dot); }
+.ui-heartbeat-dot[data-status="dead"] { --_dc: var(--ui-danger-dot); }
+.ui-heartbeat-dot:is([data-status="alive"],[data-status="degraded"],[data-status="dead"])::before { --_dg: radial-gradient(circle at 32% 28%,color-mix(in srgb,var(--_dc) 45%,var(--ui-lg-specular)) 0%,var(--_dc) 48%,color-mix(in srgb,var(--_dc) 80%,var(--ui-text)) 100%); --_ds: 0 0 0 1.5px color-mix(in srgb,var(--_dc) 36%,transparent),0 0 7px color-mix(in srgb,var(--_dc) 36%,transparent); background: var(--_dg); box-shadow: var(--_ds); }
 
 .ui-incident-banner {
   display: flex;

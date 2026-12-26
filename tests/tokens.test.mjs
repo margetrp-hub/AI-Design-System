@@ -416,14 +416,14 @@ test('google palette, material (Google M3) design slice, and liquid glass RGB ch
 test('independent ios palette, iOS 26 design slice, and DTCG export work cleanly', () => {
   assert.ok(definitions.palettes.ios)
   assert.ok(definitions.designs.ios)
-  assert.equal(definitions.designs.ios.radius, '999px')
+  assert.equal(definitions.designs.ios.radius, '10px')
   assert.ok(appearancePresets.DEFAULT_PALETTES.some((p) => p.value === 'ios'))
   assert.ok(appearancePresets.DEFAULT_DESIGNS.some((d) => d.value === 'ios'))
 
   const dtcg = JSON.parse(readFileSync(new URL('../packages/tokens/dtcg.tokens.json', import.meta.url), 'utf8'))
   assert.equal(dtcg.palettes.ios.light.accent.$value, '#0066d6')
   assert.equal(dtcg.palettes.ios.dark.accent.$value, '#7ab8ff')
-  assert.equal(dtcg.radii.designs.ios['panel-radius'].$value, '24px')
+  assert.equal(dtcg.radii.designs.ios['panel-radius'].$value, '20px')
 
   const iosCss = readFileSync(new URL('../packages/styles/languages/ios.css', import.meta.url), 'utf8')
   assert.match(iosCss, /\[data-ui-design="ios"\]/)

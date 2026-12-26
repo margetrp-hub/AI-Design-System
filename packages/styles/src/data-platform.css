@@ -267,10 +267,11 @@
 .ui-heartbeat-matrix-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(156px, 1fr)); gap: var(--ui-space-2); }
 .ui-heartbeat-cell { display: flex; align-items: center; gap: var(--ui-space-15); padding: var(--ui-space-2) var(--ui-space-25); border: 1px solid var(--ui-border); border-radius: var(--ui-radius); background: var(--ui-soft); color: var(--ui-text); font-size: var(--ui-font-caption); cursor: pointer; text-align: left; transition: border-color var(--ui-dur-quick) var(--ui-ease), background-color var(--ui-dur-quick) var(--ui-ease); }
 .ui-heartbeat-cell[aria-pressed="true"] { border-color: var(--ui-accent); background: color-mix(in srgb, var(--ui-accent) 10%, var(--ui-surface)); }
-.ui-heartbeat-cell-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; background: var(--ui-muted); }
-.ui-heartbeat-cell[data-status="ok"] .ui-heartbeat-cell-dot { background: var(--ui-success); }
-.ui-heartbeat-cell[data-status="warn"] .ui-heartbeat-cell-dot { background: var(--ui-warning); }
-.ui-heartbeat-cell[data-status="error"] .ui-heartbeat-cell-dot { background: var(--ui-danger); }
+.ui-heartbeat-cell-dot { --_dc: var(--ui-neutral-dot); --_dg: radial-gradient(circle at 32% 28%,color-mix(in srgb,var(--_dc) 45%,var(--ui-lg-specular)) 0%,var(--_dc) 48%,color-mix(in srgb,var(--_dc) 80%,var(--ui-text)) 100%); --_ds: 0 0 0 1.5px color-mix(in srgb,var(--_dc) 36%,transparent),0 0 7px color-mix(in srgb,var(--_dc) 36%,transparent); width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; background: transparent; box-shadow: var(--ui-dot-ring); }
+.ui-heartbeat-cell:is([data-status="ok"],[data-status="warn"],[data-status="error"]) .ui-heartbeat-cell-dot { background: var(--_dg); box-shadow: var(--_ds); }
+.ui-heartbeat-cell[data-status="ok"] .ui-heartbeat-cell-dot { --_dc: var(--ui-success-dot); }
+.ui-heartbeat-cell[data-status="warn"] .ui-heartbeat-cell-dot { --_dc: var(--ui-warning-dot); }
+.ui-heartbeat-cell[data-status="error"] .ui-heartbeat-cell-dot { --_dc: var(--ui-danger-dot); }
 .ui-heartbeat-cell-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .ui-heartbeat-matrix-foot { margin: 0; font-size: var(--ui-font-caption); color: var(--ui-muted); }
 

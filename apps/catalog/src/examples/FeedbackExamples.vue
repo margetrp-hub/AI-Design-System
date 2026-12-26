@@ -103,7 +103,7 @@ function markNotificationRead(id: string) {
       </div>
     </DemoCard>
     <DemoCard
-      title="轻量通知与 ⌘Z 撤销"
+      title="轻量通知与 ⌘ Z 撤销"
       names="UiToastProvider · useToast"
       :code="`<UiToastProvider><App /></UiToastProvider>\n\nconst { notify } = useToast()\nnotify({ title: '已归档', action: { label: '撤销', onClick: undo } })`"
     >
