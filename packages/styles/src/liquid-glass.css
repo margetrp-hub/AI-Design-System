@@ -178,22 +178,22 @@
 @media (prefers-reduced-transparency: reduce) {
   .ui-topbar-capsule { background: var(--ui-surface); backdrop-filter: none; -webkit-backdrop-filter: none; }
 }
-/* base colorways: A warm neutral / B cool de-blued / C ambient mesh */
-:where(.ui-theme[data-ui-base="warm"]) { --ui-canvas: #f4f1ec; --ui-surface: #fffefa; --ui-soft: #faf7f1; }
-:where(.ui-theme[data-ui-base="cool"]) { --ui-canvas: #eef0f3; --ui-surface: #ffffff; --ui-soft: #f2f3f6; }
+/* base colorways: A warm neutral / B cool de-blued / C ambient mesh (canonical values in packages/tokens/tokens.json) */
+:where(.ui-theme[data-ui-base="warm"]) { --ui-canvas: var(--ui-base-warm-canvas); --ui-surface: var(--ui-base-warm-surface); --ui-soft: var(--ui-base-warm-soft); }
+:where(.ui-theme[data-ui-base="cool"]) { --ui-canvas: var(--ui-base-cool-canvas); --ui-surface: var(--ui-base-cool-surface); --ui-soft: var(--ui-base-cool-soft); }
 :where(.ui-theme[data-ui-base="ambient"]) {
-  --ui-canvas: #f3f1ee;
+  --ui-canvas: var(--ui-base-ambient-canvas);
   --ui-ambient-mesh:
-    radial-gradient(60% 50% at 15% 10%, rgba(244, 194, 163, 0.35), transparent 70%),
-    radial-gradient(55% 45% at 85% 15%, rgba(163, 205, 244, 0.32), transparent 70%),
-    radial-gradient(50% 55% at 80% 90%, rgba(178, 230, 205, 0.30), transparent 70%),
-    radial-gradient(45% 40% at 10% 85%, rgba(205, 190, 240, 0.28), transparent 70%),
+    radial-gradient(60% 50% at 15% 10%, var(--ui-base-ambient-glow-1), transparent 70%),
+    radial-gradient(55% 45% at 85% 15%, var(--ui-base-ambient-glow-2), transparent 70%),
+    radial-gradient(50% 55% at 80% 90%, var(--ui-base-ambient-glow-3), transparent 70%),
+    radial-gradient(45% 40% at 10% 85%, var(--ui-base-ambient-glow-4), transparent 70%),
     var(--ui-canvas);
   background: var(--ui-ambient-mesh);
 }
-:where(.ui-theme[data-ui-mode="dark"][data-ui-base="warm"]) { --ui-canvas: #171512; }
-:where(.ui-theme[data-ui-mode="dark"][data-ui-base="cool"]) { --ui-canvas: #0c1018; }
-:where(.ui-theme[data-ui-mode="dark"][data-ui-base="ambient"]) { --ui-canvas: #0b0f17; }
+:where(.ui-theme[data-ui-mode="dark"][data-ui-base="warm"]) { --ui-canvas: var(--ui-base-warm-dark-canvas); }
+:where(.ui-theme[data-ui-mode="dark"][data-ui-base="cool"]) { --ui-canvas: var(--ui-base-cool-dark-canvas); }
+:where(.ui-theme[data-ui-mode="dark"][data-ui-base="ambient"]) { --ui-canvas: var(--ui-base-ambient-dark-canvas); }
 
 /* Scroll-safe multi-spectral aurora breathing backdrop (pure GPU opacity, pauses while scrolling) */
 @keyframes ui-aurora-breathe {

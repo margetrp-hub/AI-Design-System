@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, defineAsyncComponent, ref, watchEffect } from "vue";
+import release from "../../../../package.json";
 import {
   UiAccordion,
   UiActionFeedbackButton,
@@ -820,7 +821,7 @@ watchEffect(() => {
         <UiMetadataList
           label="版本摘要"
           :items="[
-            { id: 'v', label: '当前版本', value: 'v1.19.0' },
+            { id: 'v', label: '当前版本', value: `v${release.version}` },
             { id: 'c', label: '双端组件', value: 'Vue + React 对齐' },
           ]"
         />

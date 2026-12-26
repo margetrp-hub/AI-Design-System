@@ -1,3 +1,5 @@
+export const BACKDROP_DEFAULT_COLOR: string;
+export const DITHER_DEFAULT_COLOR: string;
 export type BackdropKind =
   | "rays"
   | "grid"

@@ -2,7 +2,7 @@
 
 - **Theme Preset**：`frost`（浅色冰川蓝） / `frost-gold`（深色黑金琥珀）
 - **单主题 CSS 按需引入**：
-  - `@import "@ai-design-system/styles/core.css";` + `@import "@ai-design-system/styles/languages/glass.css";`
+  - 分层按需：`@import "@ai-design-system/styles/primitives.css";` + `@import "@ai-design-system/styles/micro.css";`（按需叠加 `domain.css`，或兼容汇总 `core.css`）+ `@import "@ai-design-system/styles/languages/glass.css";`
 - **默认 `<UiTheme>` 参数**：
   - 浅色 `frost`：`design="glass"` · `palette="glacier"` · `material="frosted"` · `transparency={76}` · `decoration="gradient"` · `font="manrope"` · `headingFont="space-grotesk"` · `buttonFeel="standard"` · `motion="soft"`
   - 深色 `frost-gold`：`mode="dark"` · `palette="black-gold"` · `decoration="brushed"` · `headingFont="fraunces"`

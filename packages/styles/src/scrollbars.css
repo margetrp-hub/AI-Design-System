@@ -11,34 +11,34 @@
   initial-value: 0px;
 }
 
-/* Literal fallbacks below mirror canonical --ui-text/--ui-soft so root-only
-   scrollbar use (no .ui-theme ancestor, hence no tokens) still renders. */
+/* Root-only scrollbar use (no .ui-theme ancestor) falls back to currentColor / Canvas
+   so both light and dark hosts stay legible with zero hardcoded color literals. */
 :root[data-ui-theme="true"],
 :root[data-ui-scrollbar-autohide="true"],
 .ui-theme {
   --ui-scrollbar-size: 7px;
   --ui-scrollbar-size-compact: 5px;
-  --ui-scrollbar-thumb: color-mix(in srgb, var(--ui-text, #1c1d21) 18%, transparent);
-  --ui-scrollbar-thumb-hover: color-mix(in srgb, var(--ui-text, #1c1d21) 34%, transparent);
-  --ui-scrollbar-thumb-active: color-mix(in srgb, var(--ui-text, #1c1d21) 48%, transparent);
+  --ui-scrollbar-thumb: color-mix(in srgb, var(--ui-text, currentColor) 18%, transparent);
+  --ui-scrollbar-thumb-hover: color-mix(in srgb, var(--ui-text, currentColor) 34%, transparent);
+  --ui-scrollbar-thumb-active: color-mix(in srgb, var(--ui-text, currentColor) 48%, transparent);
   --ui-scrollbar-track: transparent;
 }
 
 :root[data-ui-mode="dark"],
 .ui-theme[data-ui-mode="dark"] {
-  --ui-scrollbar-thumb: color-mix(in srgb, var(--ui-text, #f2f3f6) 22%, transparent);
-  --ui-scrollbar-thumb-hover: color-mix(in srgb, var(--ui-text, #f2f3f6) 38%, transparent);
-  --ui-scrollbar-thumb-active: color-mix(in srgb, var(--ui-text, #f2f3f6) 52%, transparent);
+  --ui-scrollbar-thumb: color-mix(in srgb, var(--ui-text, currentColor) 22%, transparent);
+  --ui-scrollbar-thumb-hover: color-mix(in srgb, var(--ui-text, currentColor) 38%, transparent);
+  --ui-scrollbar-thumb-active: color-mix(in srgb, var(--ui-text, currentColor) 52%, transparent);
 }
 
 @media (prefers-contrast: more) {
   :root[data-ui-theme="true"],
   :root[data-ui-scrollbar-autohide="true"],
   .ui-theme {
-    --ui-scrollbar-thumb: color-mix(in srgb, var(--ui-text, #1c1d21) 80%, transparent);
-    --ui-scrollbar-thumb-hover: var(--ui-text, #1c1d21);
-    --ui-scrollbar-thumb-active: var(--ui-text, #1c1d21);
-    --ui-scrollbar-track: var(--ui-soft, #f2f3f6);
+    --ui-scrollbar-thumb: color-mix(in srgb, var(--ui-text, currentColor) 80%, transparent);
+    --ui-scrollbar-thumb-hover: var(--ui-text, currentColor);
+    --ui-scrollbar-thumb-active: var(--ui-text, currentColor);
+    --ui-scrollbar-track: var(--ui-soft, Canvas);
   }
 }
 

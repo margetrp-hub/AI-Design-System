@@ -2,7 +2,7 @@
 
 - **Theme Preset**：`ink`（`design: "geist"`, `palette: "neutral-black"`）
 - **单主题 CSS 按需引入**：
-  - `@import "@ai-design-system/styles/core.css";` + `@import "@ai-design-system/styles/languages/geist.css";`
+  - 分层按需：`@import "@ai-design-system/styles/primitives.css";`（按需叠加 `domain.css` / `micro.css`，或兼容汇总 `core.css`）+ `@import "@ai-design-system/styles/languages/geist.css";`
 - **默认 `<UiTheme>` 参数**：
   - `design="geist"` · `palette="neutral-black"` · `material="solid"` · `decoration="grid"` · `font="geist"` · `headingFont="geist"` · `buttonFeel="flat"` · `motion="crisp"`
 - **视觉气质与结构边界**：

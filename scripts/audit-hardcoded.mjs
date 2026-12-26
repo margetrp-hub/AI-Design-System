@@ -19,8 +19,8 @@ const DEFINITION_FILES = new Set([
 
 // Ratchet budgets for the usage layer. Lower these as cleanup lands; never raise.
 export const BUDGETS = {
-  color: 57,
-  spacing: 39,
+  color: 50,
+  spacing: 37,
   radius: 0,
   shadow: 0,
   fontSize: 0,

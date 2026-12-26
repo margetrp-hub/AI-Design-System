@@ -70,6 +70,7 @@ export const HANDLED_NAMES = [
 
 <script setup lang="ts">
 import { ref } from "vue";
+import release from "../../../../../package.json";
 import {
   UiAccessPolicyRow,
   UiAccountMenu,
@@ -688,7 +689,7 @@ const activeMarkerId = ref("mk2");
   <div v-else-if="name === 'UiAuditStamp'" class="catalog-preview-stack">
     <UiAuditStamp
       actor="operator@linshen"
-      action="批准发布 design-assets v1.19.0"
+      :action="`批准发布 design-assets v${release.version}`"
       timestamp="2026-12-07 22:00:14"
       digest="sha256:9f4c...3a1b"
     />

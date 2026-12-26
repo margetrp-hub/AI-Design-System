@@ -16,6 +16,7 @@ import {
   DIAL_ARC_CIRCUMFERENCE,
   DIAL_ARC_TOTAL,
   DIAL_TICKS,
+  DITHER_DEFAULT_COLOR,
   clampDialValue,
   computeElasticStretch,
   computeMorphTextTokens,
@@ -44,12 +45,9 @@ export interface UiDitherCanvasProps extends ComponentPropsWithoutRef<"div"> {
   children?: ReactNode;
 }
 
-// Token exception: default dither tint is an artistic effect parameter
-// (mirrors the mountDitherCanvas default in @ai-design-system/effects);
-// the shader parses hex, so it cannot default to var(--ui-*).
 export function UiDitherCanvas({
   mode = "bayer",
-  color = "#60a5fa",
+  color = DITHER_DEFAULT_COLOR,
   intensity = 1,
   paused = false,
   label = "有序抖动与半色调光影画布",

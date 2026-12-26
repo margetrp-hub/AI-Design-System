@@ -5,6 +5,23 @@ All notable changes to **OHLao Craft UI** (`@ai-design-system/*`) are documented
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.42.1] - 2026-12-26
+
+### Fixed & Polished
+
+- **Dark-Mode `UiBottomNav` (`frosted-lens` + Kinetic Dock Shadows) & Progressive Bottom Blur Scrim (`packages/styles/src/kinetic.css`)**:
+  - Replaced light-mode 68%–86% pure-white specular strokes and inverted `--ui-text` drop shadows on `.ui-bottom-nav[data-variant="frosted-lens"]` / `.ui-bn-lens` in dark mode with anodized obsidian hairlines (`10%` outer rim, `13%` lens rim, `15%` 1px top micro-specular, `0.5px` dark outer bevel) and true dark depth shadows across `--ui-bn-dock-sh`, `--ui-bn-lens-sh`, `--ui-bn-pocket-sh`, and `--ui-bn-island-sh`.
+  - Removed dark-mode `brightness(1.08)` wash-out on `.ui-bn-lens` and raised dark `frosted-lens` dock tint floor (`clamp(68%, ..., 92%)`) so icons and labels stay legible over dense scrolling lists.
+  - Added reusable `.ui-bottom-nav-scrim` progressive edge blur + canvas gradient fade curtain (`mask-image` + `backdrop-filter: blur(12px)`) for floating mobile docks so scrolling content feathers smoothly in and out behind the bar without a hard seam.
+- **Portable `ai-design-system` Skill, `DESIGN.md` & MCP/CLI Layered Architecture Sync (`skills/ai-design-system/`, `DESIGN.md`, `scripts/{build-registry,mcp-server,lib/ui-engine}.mjs`)**:
+  - Updated `SKILL.md` (`14.3 KB -> 11.8 KB`), `DESIGN.md`, `references/integration.md`, `references/interaction.md`, `references/stitch-and-design-md.md`, and all 12 single-theme contracts (`references/themes/*.md`) to the `v1.42.1` 5-layer `L0–L4` contract (`./primitives`, `./domain`, `./charts`, `./kinetic`, `primitives.css` / `domain.css` / `micro.css` / `kinetic.css`, `glassVariant` liquid glass controls, 6 tactile craft controls, 10 kinetic `UiBottomNav` modes, and zero-shift hover/counter rules).
+  - Updated `build-registry.mjs` (`styleLayers` + `llms.txt`), `ui-engine.mjs` (`ui sync --mode css` + `ui brief`), and `mcp-server.mjs` to surface layered CSS slices and JS subpaths.
+  - Added mechanical skill portability, size (`<=12.5 KB`), layer-reference, and lockstep version/count guard in `tests/architecture-layers.test.mjs` (covering `SKILL.md`, `DESIGN.md`, `integration.md`, `README.md`, and `README.en.md`).
+- **Core Package, Script & Catalog Hardcoding Elimination**:
+  - Consolidated `UiTaskLog` terminal colors (`ai-base.css`, 35 literals → 0), `[data-ui-base="warm|cool|ambient"]` colorways (`liquid-glass.css`, 16 → 0), and minimal dark `UiBottomNav` baseline (`business.css`, 5 → 0) into canonical L0 tokens (`packages/tokens/tokens.json`), switched `scrollbars.css` root fallbacks to `currentColor` / `Canvas` (10 → 0), and switched `desktop-shell.css` & `effects/craft.js` alpha masks from `#000` to `black`.
+  - Exported `BACKDROP_DEFAULT_COLOR` and `DITHER_DEFAULT_COLOR` from `@ai-design-system/effects` so Vue and React adapters share one source of truth (ratcheting `audit-hardcoded.mjs` budgets down to `color: 50`, `spacing: 37`).
+  - Synced `README.md` / `README.en.md` (`v1.34.0` → `v1.42.1`), eliminated stale `"1.24.0"` fallbacks in `build-registry.mjs` / `mcp-server.mjs`, and replaced hardcoded component/theme counts and old version strings in workshop previews (`ModernCraftPreviews.vue`, `CatalogComponentPreview.vue`, `EnterpriseDomainPreviews.vue`, `CasePage.vue`).
+
 ## [1.42.0] - 2026-12-26
 
 ### Architecture & Layered Decoupling (100% Backward Compatible)

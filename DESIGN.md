@@ -1,7 +1,7 @@
 ---
-version: 1.27.0
+version: 1.42.1
 name: OHLao Craft UI
-description: Multi-framework (Vue 3 & React 18/19) design system (@ai-design-system/*) with 4 curated primary themes (12 THEME_PACKS & 12 CSS language slices), 595 verified exports (305 Vue + 290 React), W3C DTCG tokens, 9 interaction standards, and deterministic anti-slop gates.
+description: Multi-framework (Vue 3 & React 18/19) layered design system (@ai-design-system/*, L0–L4) with 4 curated primary themes (12 THEME_PACKS & 12 CSS language slices), 595 verified components (305 Vue + 290 React), disjoint primitives/domain/micro CSS slices, W3C DTCG tokens, 9 interaction standards, and deterministic anti-slop & layer boundary gates.
 colors:
   primary: "#282828"
   on-primary: "#ffffff"
@@ -53,7 +53,7 @@ components:
 
 # OHLao Craft UI · 设计契约
 
-版本：`1.27.0`（2026-12-20 修订）
+版本：`1.42.1`（2026-12-26 修订）
 
 ## 命名与单一事实源
 
@@ -62,8 +62,9 @@ components:
 | **组件库名称** | **`OHLao Craft UI`**（仓库 `margetrp-hub/AI-Design-System`，包作用域 `@ai-design-system/{tokens,styles,effects,stream,ui,react}`） |
 | **与云端工坊边界** | `craft.ohlao.cfd`（联合创意工坊）仅分发桌面/智能体在线皮肤包（`.craft-pack.json`），与本组件库代码解耦 |
 | **令牌事实源** | [tokens.json](packages/tokens/tokens.json) · [appearance-presets.js](packages/tokens/appearance-presets.js) → 自动构建 [dtcg.tokens.json](packages/tokens/dtcg.tokens.json) 与 `tokens.css` |
-| **组件与样式事实源** | [registry/manifest.json](registry/manifest.json)（**595 导出：305 Vue + 290 React**）· [components.md](docs/components.md)；样式按 `core / languages/<design> / effects / ai / studio` 分层（含 `layered.css`） |
-| **样板与门禁** | **12 套整页工坊样板**解耦于 `apps/catalog/src/cases/`（零打入消费包）；由 `ui doctor`（9/9 体积预算）与 `ui audit` / `ui optimize` 守护 |
+| **分层架构与边界门禁** | [ARCHITECTURE-LAYERS.md](docs/ARCHITECTURE-LAYERS.md)（`L0–L4` 严格无环）：JS 子路径按 `./primitives` / `./domain` / `./charts` / `./kinetic` / `./ai` / `./effects` 分层（`./core` 向后兼容）；CSS 拆为互斥切片 `primitives.css` + `domain.css` + `micro.css`（`core.css` 等价兼容）+ `languages/<design>.css` / `kinetic.css` / `desktop-shell.css` / `layered.css`；由 `npm run check:layers` 守护 |
+| **组件与样式事实源** | [registry/manifest.json](registry/manifest.json)（**595 组件：305 Vue + 290 React**）· [components.md](docs/components.md)；含 6 件触控微雕控件与 10 种 `UiBottomNav` 物理动效模式 |
+| **样板与门禁** | **12 套整页工坊样板**解耦于 `apps/catalog/src/cases/`（零打入消费包）；由 `ui doctor`（含分层切片预算）、`check:layers` 与 `ui audit` / `ui optimize` 守护 |
 
 ---
 
@@ -122,7 +123,8 @@ components:
 
 ## 材质、字体与十四种页面骨架
 
-- **光学材质边界**：`material="liquid"`（`transparency: 0–100`）采用 24 项 LRU 缓存圆角位移图，文字不入滤镜，仅用于悬浮栏/胶囊/短控件；密集表格与长文保持 `solid` 或低噪表面。`prefers-reduced-transparency` 自动回退实体底。
+- **光学材质边界**：`material="liquid"`（`glassVariant="clear" | "regular" | "tinted"`，`transparency: 0–100`）采用 24 项 LRU 缓存圆角位移图，文字不入滤镜，仅用于悬浮栏/胶囊/短控件；密集表格与长文保持 `solid` 或低噪表面。`prefers-reduced-transparency` 自动回退实体底。
+- **零位移与微交互纪律**：卡片 hover 严禁缩放或改变盒尺寸；滚轮/跳字数值（`UiSlotCounter` / `UiRollingNumber`）默认左对齐（`justify-self: start`）并在切换宽→窄数值（如“累计 → 今日”）后释放旧占位宽度，彻底杜绝数字漂移。
 - **按需字体资源**：`font` / `headingFont` 支持 9 套字体栈（默认精选 `geist` / `noto-serif` / `plex-mono`），拉丁与 CJK 字距自动校准；核心包零捆绑字体二进制，宿主按需安装 `@fontsource/*`。
 - **去 AI 味微排版与图标边界**：
   - 常规产品界面禁用装饰性中圆点（`•`）、按钮尾部箭头符号（`→`）与 UI 装饰 Emoji，靠间距、淡分隔线与统一矢量图标表达结构；

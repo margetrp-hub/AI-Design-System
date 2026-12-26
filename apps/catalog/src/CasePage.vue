@@ -41,7 +41,7 @@ body {
 }
 .case-route-missing {
   padding: 40px;
-  font-family: system-ui;
+  font-family: var(--ui-font-sans, system-ui);
 }
 .ui-design-case {
   min-height: 100dvh;

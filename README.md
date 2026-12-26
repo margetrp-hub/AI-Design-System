@@ -2,7 +2,7 @@
 
 **把好的设计做成资产，让人和 AI 都能直接使用。**
 
-跨项目可复用的 **Vue 3 与 React 18/19 设计系统与源码组件底座**（仓库 `margetrp-hub/AI-Design-System` · 包作用域 `@ai-design-system/*` · 基线 **`v1.34.0`**）。
+跨项目可复用的 **Vue 3 与 React 18/19 设计系统与源码组件底座**（仓库 `margetrp-hub/AI-Design-System` · 包作用域 `@ai-design-system/*` · 基线 **`v1.42.1`**）。
 
 > **职责边界**：本仓提供跨框架源码组件、W3C DTCG 设计令牌、分层 CSS 与原生 AI 工具链；云端站点 **`craft.ohlao.cfd`（联合创意工坊）** 独立负责桌面与智能体在线皮肤包分发。
 
@@ -10,11 +10,12 @@
 
 ![栖间：原创空间、家具与几何伙伴](docs/screenshots/studio.png)
 
-## 核心资产规模（`v1.34.0`）
+## 核心资产规模（`v1.42.1`）
 
 | 维度 | 现行规模与工程特性 |
 | --- | --- |
 | **双端生产组件** | **595 个已验证导出**（`305 Vue + 290 React`）；React 仅保留 `@radix-ui/react-slot` 单一外部依赖 |
+| **五层分层解耦（L0–L4）** | [ARCHITECTURE-LAYERS.md](docs/ARCHITECTURE-LAYERS.md) 严格无环：CSS 互斥切片 `primitives.css` / `domain.css` / `micro.css`（`core.css` 等价兼容）+ 双端分层子路径 `./primitives` / `./domain` / `./charts` / `./kinetic` / `./ai` / `./effects`，由 `npm run check:layers` 守护 |
 | **默认精选主题** | 单屏零标签 `UiAppearancePicker` 直出 **4 套主风格**（`paper` / `liquid` / `frost-gold` / `ink`）+ **6 颗点缀色** + **3 套字体** + 明暗/系统三态 |
 | **完整定制矩阵** | **12 套 `THEME_PACKS`** ↔ **12 套 `languages/<design>.css` 切片**、**22 套色板**、**9 套字体**、**7 种肌理**，同步构建 W3C DTCG 令牌 |
 | **页面骨架与样板** | **14 种 `UiLayout` 页面骨架** + **12 套整页工坊样板**（解耦于 `apps/catalog/src/cases/`，零打入消费包） |

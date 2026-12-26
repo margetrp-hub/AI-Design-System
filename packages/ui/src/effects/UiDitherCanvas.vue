@@ -1,14 +1,12 @@
 <script setup lang="ts">
 import { onBeforeUnmount, onMounted, ref, useSlots, watch } from "vue";
 import {
+  DITHER_DEFAULT_COLOR,
   mountDitherCanvas,
   type DitherCanvasHandle,
   type DitherMode,
 } from "@ai-design-system/effects";
 
-// Token exception: default dither tint is an artistic effect parameter
-// (mirrors the mountDitherCanvas default in @ai-design-system/effects);
-// the shader parses hex, so it cannot default to var(--ui-*).
 const props = withDefaults(
   defineProps<{
     mode?: DitherMode;
@@ -19,7 +17,7 @@ const props = withDefaults(
   }>(),
   {
     mode: "bayer",
-    color: "#60a5fa",
+    color: DITHER_DEFAULT_COLOR,
     intensity: 1,
     paused: false,
     label: "有序抖动与半色调光影画布",

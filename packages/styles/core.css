@@ -4503,25 +4503,25 @@ initial-value: 0px;
 .ui-theme {
 --ui-scrollbar-size: 7px;
 --ui-scrollbar-size-compact: 5px;
---ui-scrollbar-thumb: color-mix(in srgb, var(--ui-text, #1c1d21) 18%, transparent);
---ui-scrollbar-thumb-hover: color-mix(in srgb, var(--ui-text, #1c1d21) 34%, transparent);
---ui-scrollbar-thumb-active: color-mix(in srgb, var(--ui-text, #1c1d21) 48%, transparent);
+--ui-scrollbar-thumb: color-mix(in srgb, var(--ui-text, currentColor) 18%, transparent);
+--ui-scrollbar-thumb-hover: color-mix(in srgb, var(--ui-text, currentColor) 34%, transparent);
+--ui-scrollbar-thumb-active: color-mix(in srgb, var(--ui-text, currentColor) 48%, transparent);
 --ui-scrollbar-track: transparent;
 }
 :root[data-ui-mode="dark"],
 .ui-theme[data-ui-mode="dark"] {
---ui-scrollbar-thumb: color-mix(in srgb, var(--ui-text, #f2f3f6) 22%, transparent);
---ui-scrollbar-thumb-hover: color-mix(in srgb, var(--ui-text, #f2f3f6) 38%, transparent);
---ui-scrollbar-thumb-active: color-mix(in srgb, var(--ui-text, #f2f3f6) 52%, transparent);
+--ui-scrollbar-thumb: color-mix(in srgb, var(--ui-text, currentColor) 22%, transparent);
+--ui-scrollbar-thumb-hover: color-mix(in srgb, var(--ui-text, currentColor) 38%, transparent);
+--ui-scrollbar-thumb-active: color-mix(in srgb, var(--ui-text, currentColor) 52%, transparent);
 }
 @media (prefers-contrast: more) {
 :root[data-ui-theme="true"],
 :root[data-ui-scrollbar-autohide="true"],
 .ui-theme {
---ui-scrollbar-thumb: color-mix(in srgb, var(--ui-text, #1c1d21) 80%, transparent);
---ui-scrollbar-thumb-hover: var(--ui-text, #1c1d21);
---ui-scrollbar-thumb-active: var(--ui-text, #1c1d21);
---ui-scrollbar-track: var(--ui-soft, #f2f3f6);
+--ui-scrollbar-thumb: color-mix(in srgb, var(--ui-text, currentColor) 80%, transparent);
+--ui-scrollbar-thumb-hover: var(--ui-text, currentColor);
+--ui-scrollbar-thumb-active: var(--ui-text, currentColor);
+--ui-scrollbar-track: var(--ui-soft, Canvas);
 }
 }
 html[data-ui-theme="true"]::-webkit-scrollbar,
@@ -4791,13 +4791,6 @@ scrollbar-color: var(--ui-scrollbar-thumb) var(--ui-scrollbar-track);
 background: var(--ui-scrollbar-thumb);
 background-clip: padding-box;
 }
-}
-:where(.ui-theme) {
---ui-bottom-nav-minimal-bg: #14161b;
---ui-bottom-nav-minimal-fg: #f1f3f7;
---ui-bottom-nav-minimal-border: #2b2f38;
---ui-bottom-nav-minimal-muted: #9ca3b0;
---ui-bottom-nav-minimal-current: #ffffff;
 }
 .ui-stat-card {
 display: grid;
@@ -9920,21 +9913,21 @@ box-shadow: var(--ui-lg-inner-glow), var(--ui-lg-shadow);
 @media (prefers-reduced-transparency: reduce) {
 .ui-topbar-capsule { background: var(--ui-surface); backdrop-filter: none; -webkit-backdrop-filter: none; }
 }
-:where(.ui-theme[data-ui-base="warm"]) { --ui-canvas: #f4f1ec; --ui-surface: #fffefa; --ui-soft: #faf7f1; }
-:where(.ui-theme[data-ui-base="cool"]) { --ui-canvas: #eef0f3; --ui-surface: #ffffff; --ui-soft: #f2f3f6; }
+:where(.ui-theme[data-ui-base="warm"]) { --ui-canvas: var(--ui-base-warm-canvas); --ui-surface: var(--ui-base-warm-surface); --ui-soft: var(--ui-base-warm-soft); }
+:where(.ui-theme[data-ui-base="cool"]) { --ui-canvas: var(--ui-base-cool-canvas); --ui-surface: var(--ui-base-cool-surface); --ui-soft: var(--ui-base-cool-soft); }
 :where(.ui-theme[data-ui-base="ambient"]) {
---ui-canvas: #f3f1ee;
+--ui-canvas: var(--ui-base-ambient-canvas);
 --ui-ambient-mesh:
-radial-gradient(60% 50% at 15% 10%, rgba(244, 194, 163, 0.35), transparent 70%),
-radial-gradient(55% 45% at 85% 15%, rgba(163, 205, 244, 0.32), transparent 70%),
-radial-gradient(50% 55% at 80% 90%, rgba(178, 230, 205, 0.30), transparent 70%),
-radial-gradient(45% 40% at 10% 85%, rgba(205, 190, 240, 0.28), transparent 70%),
+radial-gradient(60% 50% at 15% 10%, var(--ui-base-ambient-glow-1), transparent 70%),
+radial-gradient(55% 45% at 85% 15%, var(--ui-base-ambient-glow-2), transparent 70%),
+radial-gradient(50% 55% at 80% 90%, var(--ui-base-ambient-glow-3), transparent 70%),
+radial-gradient(45% 40% at 10% 85%, var(--ui-base-ambient-glow-4), transparent 70%),
 var(--ui-canvas);
 background: var(--ui-ambient-mesh);
 }
-:where(.ui-theme[data-ui-mode="dark"][data-ui-base="warm"]) { --ui-canvas: #171512; }
-:where(.ui-theme[data-ui-mode="dark"][data-ui-base="cool"]) { --ui-canvas: #0c1018; }
-:where(.ui-theme[data-ui-mode="dark"][data-ui-base="ambient"]) { --ui-canvas: #0b0f17; }
+:where(.ui-theme[data-ui-mode="dark"][data-ui-base="warm"]) { --ui-canvas: var(--ui-base-warm-dark-canvas); }
+:where(.ui-theme[data-ui-mode="dark"][data-ui-base="cool"]) { --ui-canvas: var(--ui-base-cool-dark-canvas); }
+:where(.ui-theme[data-ui-mode="dark"][data-ui-base="ambient"]) { --ui-canvas: var(--ui-base-ambient-dark-canvas); }
 @keyframes ui-aurora-breathe {
 0%, 100% { opacity: 0.76; }
 50% { opacity: 1; }

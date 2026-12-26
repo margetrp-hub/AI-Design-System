@@ -2,7 +2,7 @@
 
 - **Theme Preset**：`tonal`（`design: "material"`, `palette: "google"`）
 - **单主题 CSS 按需引入**：
-  - `@import "@ai-design-system/styles/core.css";` + `@import "@ai-design-system/styles/languages/material.css";`
+  - 分层按需：`@import "@ai-design-system/styles/primitives.css";`（按需叠加 `domain.css` / `micro.css`，或兼容汇总 `core.css`）+ `@import "@ai-design-system/styles/languages/material.css";`
 - **默认 `<UiTheme>` 参数**：
   - `design="material"` · `palette="google"` · `material="solid"` · `decoration="none"` · `font="manrope"` · `headingFont="manrope"` · `buttonFeel="standard"` · `motion="standard"`
 - **视觉气质与结构边界**：

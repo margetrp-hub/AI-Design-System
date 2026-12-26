@@ -1,14 +1,12 @@
 <script setup lang="ts">
 import { onMounted, onBeforeUnmount, ref, watch } from "vue";
 import {
+  BACKDROP_DEFAULT_COLOR,
   mountBackdrop,
   type BackdropKind,
   type EffectHandle,
   type EffectState,
 } from "@ai-design-system/effects";
-// Token exception: default backdrop tint is an artistic effect parameter
-// (mirrors the mountBackdrop default in @ai-design-system/effects); the
-// shader parses hex, so it cannot default to var(--ui-*).
 const props = withDefaults(
   defineProps<{
     kind?: BackdropKind;
@@ -19,7 +17,7 @@ const props = withDefaults(
     progress?: number;
     retryKey?: number;
   }>(),
-  { kind: "rays", paused: false, intensity: 1, speed: 1, color: "#579eff" },
+  { kind: "rays", paused: false, intensity: 1, speed: 1, color: BACKDROP_DEFAULT_COLOR },
 );
 const emit = defineEmits<{ state: [state: EffectState] }>();
 const host = ref<HTMLElement>();

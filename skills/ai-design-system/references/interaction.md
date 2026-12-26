@@ -26,7 +26,7 @@ Pair with [layout-and-disclosure.md](layout-and-disclosure.md) for self-explanat
 1. **Empty & Zero-Match State (`UiEmptyState`)**: Never render a blank box or raw *"No data"*. Provide calm geometric framing, specific cause (*no records yet* vs. *no filter match*), one-click typo correction or popular intent pills on zero search hits, and a single clear primary action (e.g., `清空筛选`).
 2. **First-Load Skeleton (`UiSkeleton` / `UiAsyncState`)**: Match the exact geometry and height of the loaded content (`0` CLS layout jump). On background refresh, keep prior data visible with subtle `aria-busy` feedback instead of flashing back to skeletons.
 3. **Error, Interrupted & Unknown Recovery (`UiAsyncState` / `UiAlert` / `UiTaskLifecycleBadge`)**: Retain all user-typed inputs and filter selections on failure; provide an in-place single-click `重试` action. When a stream (`@ai-design-system/stream` AG-UI / SSE) closes without `RUN_FINISHED` or `RUN_ERROR`, surface `unknown` / `interrupted` explicitly with a reconcile/resume action—never fake completion via timers.
-4. **Extreme Content & Narrow Viewport (`390px`)**: Numbers and currency use `tabular-nums`; inline status locks width (`.ui-lock-inline`) so hover/loading labels never shift neighboring buttons; long CJK/German strings wrap or truncate safely without horizontal scrollbars.
+4. **Extreme Content, Zero-Shift Hover & Animated Numbers (`390px`)**: Numbers and currency use `tabular-nums`; animated/rolling counters (`UiSlotCounter` / `UiRollingNumber`) default to left alignment (`justify-self: start`) and release stale ghost reserve widths after settling so toggling wide → narrow labels (e.g., *"累计 → 今日"*) never pins numbers to the right; hover cards must never scale/shift box dimensions; inline status locks width (`.ui-lock-inline`); long CJK/German strings wrap safely without horizontal overflow.
 
 ## 4. Motion Tokens, Four-Question Microinteractions & WebGL2 Boundaries
 
@@ -37,6 +37,7 @@ Pair with [layout-and-disclosure.md](layout-and-disclosure.md) for self-explanat
   3. **Completion anchor**: real service receipt (`UiCopyButton` check, `UiActionFeedbackButton` success, `UiPaymentSeal`).
   4. **Interruption & recovery**: retarget rapid clicks without queueing; allow cancel on in-flight work and in-place `retry` on error.
 - **WebGL2 Optics & Zero-GC Canvas (`@ai-design-system/effects`)**: Upload static HiDPI base textures once for optical lenses (`UiLiquidGlassDock`, `UiOrbitalMagnifier`, `UiSurface material="liquid"`) with Canvas 2D / CSS frosted fallbacks; pre-allocate typed arrays in `requestAnimationFrame`; auto-pause off-screen or hidden tabs via `observeActivity`, and release GPU resources on `destroy()`.
+- **6 Tactile Craft Controls & 10 Kinetic `UiBottomNav` Modes (`kinetic.css`)**: Prefer native tactile controls (`UiSwitch`, `UiTabs variant="segment"`, `UiSlider`, `UiNumberInput`/`UiStepper`, `UiTagInput`, `UiInputOtp`) over bespoke wrappers; for mobile/compact docks use `UiBottomNav` with `kinetic.css` supporting 10 physical motion presets while gating hover/spring physics cleanly under `prefers-reduced-motion: reduce`.
 
 ## 5. External Product & Motion Reference Libraries → Native OHLao Craft UI Mapping
 

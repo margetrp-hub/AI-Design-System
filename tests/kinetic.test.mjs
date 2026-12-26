@@ -312,4 +312,13 @@ test("UiBottomNav 10 kinetic motion variants render cleanly under SSR and ship i
       `Expected kinetic.css selector for ${meta.id}`,
     );
   }
+  assert.match(
+    kineticCss,
+    /:where\(\[data-ui-mode="dark"\],\[data-theme="dark"\],\.dark\)\s+\.ui-bottom-nav\[data-variant="frosted-lens"\]\s+\.ui-bn-lens/,
+    "Expected dark-mode frosted-lens override to tame specular white rim",
+  );
+  assert.ok(
+    kineticCss.includes(".ui-bottom-nav-scrim::before") && kineticCss.includes("--ui-bn-scrim-mask:linear-gradient"),
+    "Expected progressive edge blur & fade scrim utility (.ui-bottom-nav-scrim) in kinetic.css",
+  );
 });

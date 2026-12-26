@@ -1,13 +1,5 @@
 /* === Business Stat Card, Filter Bar, Date Range Picker & Bottom Nav === */
-
-:where(.ui-theme) {
-  /* minimal bottom-nav is a fixed dark bar in both modes, not theme-inverted */
-  --ui-bottom-nav-minimal-bg: #14161b;
-  --ui-bottom-nav-minimal-fg: #f1f3f7;
-  --ui-bottom-nav-minimal-border: #2b2f38;
-  --ui-bottom-nav-minimal-muted: #9ca3b0;
-  --ui-bottom-nav-minimal-current: #ffffff;
-}
+/* --ui-bottom-nav-minimal-* tokens are defined centrally in packages/tokens/tokens.json */
 
 .ui-stat-card {
   display: grid;

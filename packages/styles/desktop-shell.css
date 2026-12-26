@@ -311,8 +311,8 @@ max-height: 320px;
 overflow-y: auto;
 padding: var(--ui-space-15) var(--ui-space-15) var(--ui-space-35);
 scrollbar-gutter: stable;
-mask-image: linear-gradient(to bottom, #000 calc(100% - 20px), transparent 100%);
--webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 20px), transparent 100%);
+mask-image: linear-gradient(to bottom, black calc(100% - 20px), transparent 100%);
+-webkit-mask-image: linear-gradient(to bottom, black calc(100% - 20px), transparent 100%);
 }
 .ui-desktop-command-list .ui-menu-item {
 position: relative;

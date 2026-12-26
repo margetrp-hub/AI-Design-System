@@ -66,3 +66,27 @@ test("React & Vue layered subpath exports partition core without overlapping com
     );
   }
 });
+
+test("portable ai-design-system skill stays lean, portable, and synced with layered architecture & package version", () => {
+  const pkgVersion = JSON.parse(fs.readFileSync(path.join(root, "package.json"), "utf8")).version;
+  const skillMd = fs.readFileSync(path.join(root, "skills/ai-design-system/SKILL.md"), "utf8");
+  const integrationMd = fs.readFileSync(path.join(root, "skills/ai-design-system/references/integration.md"), "utf8");
+  const designMd = fs.readFileSync(path.join(root, "DESIGN.md"), "utf8");
+  const readmeMd = fs.readFileSync(path.join(root, "README.md"), "utf8");
+  const readmeEnMd = fs.readFileSync(path.join(root, "README.en.md"), "utf8");
+
+  assert.ok(
+    Buffer.byteLength(skillMd, "utf8") <= 12500,
+    `SKILL.md prose bloat guard exceeded (${Buffer.byteLength(skillMd, "utf8")}B > 12500B)`,
+  );
+  for (const needle of ["primitives.css", "domain.css", "micro.css", "./primitives", "./domain", "./charts", "./kinetic", "check:layers"]) {
+    assert.ok(skillMd.includes(needle), `SKILL.md missing layered contract reference: ${needle}`);
+  }
+  assert.doesNotMatch(skillMd, /[A-Z]:\\|\/Users\/|\/home\//, "Portable SKILL.md must never contain local machine paths");
+  assert.ok(skillMd.includes(pkgVersion), `SKILL.md version out of sync with package.json (${pkgVersion})`);
+  assert.ok(integrationMd.includes(pkgVersion), `references/integration.md version out of sync (${pkgVersion})`);
+  assert.ok(designMd.includes(`version: ${pkgVersion}`), `DESIGN.md frontmatter version out of sync (${pkgVersion})`);
+  assert.ok(readmeMd.includes(`v${pkgVersion}`), `README.md version out of sync with package.json (v${pkgVersion})`);
+  assert.ok(readmeEnMd.includes(`v${pkgVersion}`), `README.en.md version out of sync with package.json (v${pkgVersion})`);
+  assert.ok(integrationMd.includes("595"), "references/integration.md component count must match 595");
+});

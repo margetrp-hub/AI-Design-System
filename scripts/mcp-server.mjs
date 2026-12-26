@@ -23,7 +23,7 @@ import { definitions as tokenDefinitions } from "../packages/tokens/definitions.
 const pkgJson = JSON.parse(readFileSync(path.join(root, "package.json"), "utf8"));
 const SERVER_INFO = {
   name: "ohlao-craft-ui-mcp",
-  version: pkgJson.version ?? "1.24.0",
+  version: pkgJson.version,
 };
 const SUPPORTED_PROTOCOL_VERSIONS = ["2025-06-18", "2025-03-26", "2024-11-05"];
 const DEFAULT_PROTOCOL_VERSION = "2024-11-05";
@@ -406,7 +406,7 @@ function getPromptPayload(name, args = {}) {
       "3. Enforce Self-Explanatory Copy & Undo Over Confirm: never write narrating filler subtitles under headers/panels/forms (omit `description` unless non-obvious risk/limit <=60 chars); execute routine create/toggle/archive/reset optimistically in `0ms` + undoable `useToast` (`⌘Z`/`Ctrl+Z`), never `window.confirm()`.",
       "4. Call `design_find` (supports task intents like `撤销`, `键盘指令`, `渐进披露`, `空状态`), `design_show`, and `design_prompt` before writing code — never invent unexported props or slots.",
       "5. Call `design_tokens` to inspect semantic tokens / CSS vars if custom styling is needed; prefer `--ui-*` variables over hardcoded hex values.",
-      "6. Import layered styles (`@ai-design-system/<ui|react>/layered.css` for Tailwind v4 or `core.css` + `languages/<design>.css`).",
+      "6. Import layered JS subpaths (`./primitives`, `./domain`, `./charts`, `./kinetic`, `./ai`, `./effects`) and layered CSS slices (`@ai-design-system/<ui|react>/layered.css` for Tailwind v4, or `tokens.css` + `primitives.css` [+ optional `domain.css` / `micro.css` or compat `core.css`] + `languages/<design>.css`).",
       "7. Run `design_audit` and `design_optimize` on the finished files before delivering.",
     ].join("\n") + briefSnippet;
     return {

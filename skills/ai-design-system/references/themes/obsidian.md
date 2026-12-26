@@ -2,7 +2,7 @@
 
 - **Theme Preset**：`obsidian`（`design: "obsidian"`, `palette: "obsidian"`）
 - **单主题 CSS 按需引入**：
-  - `@import "@ai-design-system/styles/core.css";` + `@import "@ai-design-system/styles/languages/obsidian.css";`
+  - 分层按需：`@import "@ai-design-system/styles/primitives.css";` + `@import "@ai-design-system/styles/micro.css";`（按需叠加 `domain.css`，或兼容汇总 `core.css`）+ `@import "@ai-design-system/styles/languages/obsidian.css";`
 - **默认 `<UiTheme>` 参数**：
   - `mode="dark"` · `design="obsidian"` · `palette="obsidian"` · `material="frosted"` · `transparency="76"` · `decoration="gradient"` · `font="plex-mono"` · `headingFont="space-grotesk"` · `buttonFeel="flat"` · `motion="crisp"`
 - **视觉气质与结构边界**：

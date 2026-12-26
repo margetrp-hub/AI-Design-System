@@ -3,9 +3,9 @@ import { observeActivity, clampNumber as clamp } from "./index.js";
 // Token exception: artistic effect default tint (the shader parses hex, so
 // it cannot be var(--ui-*)) and the progressive-blur mask ink (mask alpha
 // only; the hue never renders). Named once instead of repeated literals.
-const DITHER_DEFAULT_COLOR = "#60a5fa";
+export const DITHER_DEFAULT_COLOR = "#60a5fa";
 const DITHER_DEFAULT_RGB = Object.freeze([0x60 / 255, 0xa5 / 255, 0xfa / 255]);
-const PROGRESSIVE_BLUR_MASK_INK = "#000";
+const PROGRESSIVE_BLUR_MASK_INK = "black";
 
 const BAYER_4X4 = [
   [0, 8, 2, 10],

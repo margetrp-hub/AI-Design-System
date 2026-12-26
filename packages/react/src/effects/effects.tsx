@@ -7,6 +7,7 @@ import {
   type ReactNode,
 } from "react";
 import {
+  BACKDROP_DEFAULT_COLOR,
   mountBackdrop,
   mountCharacters,
   observeActivity,
@@ -25,15 +26,12 @@ export interface UiBackdropProps extends ComponentPropsWithoutRef<"div"> {
   onState?: (state: EffectState) => void;
   retryKey?: number;
 }
-// Token exception: default backdrop tint is an artistic effect parameter
-// (mirrors the mountBackdrop default in @ai-design-system/effects); the
-// shader parses hex, so it cannot default to var(--ui-*).
 export function UiBackdrop({
   kind = "rays",
   paused = false,
   intensity = 1,
   speed = 1,
-  color = "#579eff",
+  color = BACKDROP_DEFAULT_COLOR,
   progress = 0,
   onState,
   retryKey = 0,

@@ -63,8 +63,10 @@ export const HANDLED_NAMES = [
 <script setup lang="ts">
 import { ref } from "vue";
 import release from "../../../../../package.json";
+import { catalogCounts } from "../../catalog-meta";
 import { type DesktopAutonomyMode } from "@ai-design-system/tokens";
 import {
+  THEME_PACKS,
   UiActionTriageCard,
   UiAppShell,
   UiAutonomySwitch,
@@ -224,12 +226,13 @@ const familyOpen = ref(false);
 const familyView = ref("root");
 const activeInstance = ref("prod");
 const carouselIdx = ref(0);
+const themePackCount = Object.keys(THEME_PACKS).length;
 const carouselSlides = [
-  { id: "c1", badge: "01 · 视觉重量", title: "五阶表面与深色锚点", subtitle: "一套派生令牌贯穿 13 套主题包的明暗态", accent: "#0ea5e9" },
-  { id: "c2", badge: "02 · 精工六件套", title: "硬件级触感输入控件", subtitle: "开关、分段滑块、精密刻度尺、步进器、标签与 OTP 格", accent: "#10b981" },
-  { id: "c3", badge: "03 · 八大图表", title: "超越柱状图的经营洞察", subtitle: "桑基、热力、蜂群、坡度、子弹、树图、河流与玫瑰图", accent: "#f59e0b" },
+  { id: "c1", badge: "01 · 视觉重量", title: "五阶表面与深色锚点", subtitle: `一套派生令牌贯穿 ${themePackCount} 套主题包的明暗态`, accent: "var(--ui-info)" },
+  { id: "c2", badge: "02 · 精工六件套", title: "硬件级触感输入控件", subtitle: "开关、分段滑块、精密刻度尺、步进器、标签与 OTP 格", accent: "var(--ui-success)" },
+  { id: "c3", badge: "03 · 八大图表", title: "超越柱状图的经营洞察", subtitle: "桑基、热力、蜂群、坡度、子弹、树图、河流与玫瑰图", accent: "var(--ui-warning)" },
 ];
-const morphTexts = ["OHLao Craft UI", "595 Dual Exports", "13 Theme Packs"];
+const morphTexts = ["OHLao Craft UI", `${catalogCounts.total} Dual Exports`, `${themePackCount} Theme Packs`];
 const morphIdx = ref(0);
 const checkKey = ref(0);
 const revealKey = ref(0);
@@ -529,8 +532,8 @@ function triggerPullRefresh() {
         { id: 'tag', label: '发布 Tag', status: 'pending' },
       ]"
       :summary-metrics="[
-        { label: '双端导出', value: '595' },
-        { label: '主题包', value: '13' },
+        { label: '双端导出', value: String(catalogCounts.total) },
+        { label: '主题包', value: String(themePackCount) },
       ]"
     />
 
@@ -654,7 +657,7 @@ function triggerPullRefresh() {
         { id: 'i1', label: 'Core 30 主力件', badge: 30, active: true },
         { id: 'i2', label: '8 大经营图表', deltaAdd: 8 },
       ]"
-      :stats="[{ id: 's1', label: '总导出', count: 595 }]"
+      :stats="[{ id: 's1', label: '总导出', count: catalogCounts.total }]"
       @update:panel-open="sidePanelOpen = $event"
     />
 
@@ -665,7 +668,7 @@ function triggerPullRefresh() {
       status="online"
       status-label="运行中"
       :metrics="[
-        { label: '组件', value: 595 },
+        { label: '组件', value: catalogCounts.total },
         { label: '预算', value: 'PASS' },
       ]"
       show-autonomy

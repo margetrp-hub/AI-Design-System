@@ -1153,7 +1153,7 @@ export function runSync({ target, mode = "tgz", framework, dryRun = false } = {}
         to: path.join(resolvedTarget, "appearance-presets.js"),
         name: "appearance-presets.js",
       },
-      ...["core.css", "languages.css", "effects.css", "ai.css", "kinetic.css", "desktop-shell.css"].map((name) => ({
+      ...["primitives.css", "domain.css", "micro.css", "core.css", "languages.css", "effects.css", "ai.css", "kinetic.css", "desktop-shell.css"].map((name) => ({
         from: path.join(root, "packages", "styles", name),
         to: path.join(resolvedTarget, name),
         name,
@@ -1188,7 +1188,7 @@ export function runSync({ target, mode = "tgz", framework, dryRun = false } = {}
       `@ai-design-system/styles ${stylesVersion}`,
       "License: MIT",
       `Source: https://github.com/margetrp-hub/AI-Design-System (${commitShort})`,
-      "Files: tokens.css, appearance-presets.js, core.css, languages.css, effects.css, ai.css, kinetic.css, desktop-shell.css",
+      "Files: tokens.css, appearance-presets.js, primitives.css, domain.css, micro.css, core.css, languages.css, effects.css, ai.css, kinetic.css, desktop-shell.css",
       "",
     ].join("\n");
     if (!dryRun) {
@@ -1604,7 +1604,7 @@ export function runBrief({ framework, page = "landing", design } = {}) {
     ...components.map((c) => `- \`${c.name}\` (\`${c.importPath}\`, layer: \`${c.layer}\`, tier: \`${c.tier}\`) — ${c.purpose}`),
     "",
     "## 3. 样式接入层",
-    `- 推荐样式层：${[...styleLayers].map((l) => `\`@ai-design-system/styles/${l}.css\``).join(" → ")}（Tailwind v4 宿主使用 \`${pkgMeta.layeredStyles}\`）；默认精选 **4 套主风格包**（\`paper\` / \`liquid\` / \`frost-gold\` / \`ink\`），完整 **12 套主力视觉语言**（\`base\` / \`ios\` / \`material\` / \`glass\` / \`geist\` / \`astryx\` / \`carbon\` / \`atelier\` / \`brutal\` / \`nexus\` / \`bento\` / \`obsidian\`）均支持单语言按需引入 \`@ai-design-system/styles/languages/<name>.css\`，\`skins\` 为兼容别名层。`,
+    `- 推荐样式层：${[...styleLayers].map((l) => `\`@ai-design-system/styles/${l}.css\``).join(" → ")}（优先按需切片 \`primitives.css\` + \`domain.css\` / \`micro.css\` 或兼容汇总 \`core.css\`；Tailwind v4 宿主使用 \`${pkgMeta.layeredStyles}\`；JS 优先导入 \`./primitives\` / \`./domain\` / \`./charts\` / \`./kinetic\` 子路径）；默认精选 **4 套主风格包**（\`paper\` / \`liquid\` / \`frost-gold\` / \`ink\`），完整 **12 套主力视觉语言**（\`base\` / \`ios\` / \`material\` / \`glass\` / \`geist\` / \`astryx\` / \`carbon\` / \`atelier\` / \`brutal\` / \`nexus\` / \`bento\` / \`obsidian\`）均支持单语言按需引入 \`@ai-design-system/styles/languages/<name>.css\`，\`skins\` 为兼容别名层。`,
     "",
     "## 4. Decision Ledger（设计决策台账模板）",
     `| ${decisionLedgerColumns.join(" | ")} |`,

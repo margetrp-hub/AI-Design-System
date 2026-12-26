@@ -1,6 +1,6 @@
 # OHLao Craft UI
 
-> Cross-project Vue 3 & React 18/19 design system (`@ai-design-system/*`, v1.42.0). 595 verified production exports (305 Vue + 290 React), W3C DTCG tokens, 12 visual language CSS slices, 14 layout skeletons, 9 interaction standards, and a zero-dependency native stdio MCP server (`ohlao-craft-ui`). Separate from `craft.ohlao.cfd` (online desktop/agent skin-pack hub).
+> Cross-project Vue 3 & React 18/19 design system (`@ai-design-system/*`, v1.42.1). 595 verified production exports (305 Vue + 290 React), W3C DTCG tokens, 12 visual language CSS slices, 14 layout skeletons, 9 interaction standards, and a zero-dependency native stdio MCP server (`ohlao-craft-ui`). Separate from `craft.ohlao.cfd` (online desktop/agent skin-pack hub).
 
 ## Install & Layered Styles
 
@@ -11,7 +11,8 @@ npm run pack:all
 npm run ui -- sync --target ../my-app/vendor --mode tgz --framework react
 ```
 
-- **Standard CSS**: `@ai-design-system/tokens/tokens.css` -> `@ai-design-system/styles/core.css` -> `@ai-design-system/styles/languages/<design>.css` (plus optional `effects.css` / `ai.css` / `studio.css`).
+- **Layered CSS Slices (Preferred)**: `@ai-design-system/tokens/tokens.css` -> `@ai-design-system/styles/primitives.css` (+ optional `domain.css` / `micro.css`, or backward-compatible `core.css`) -> `@ai-design-system/styles/languages/<design>.css` (+ optional `kinetic.css` / `desktop-shell.css` / `effects.css` / `ai.css` / `studio.css`).
+- **Layered JS Subpaths**: Prefer `@ai-design-system/{ui,react}/primitives` (+ `./domain`, `./charts`, `./kinetic`, `./ai`, `./effects`); `./core` stays backward-compatible.
 - **Tailwind CSS v4**: `@import "@ai-design-system/react/layered.css";` (or `ui/layered.css`) after `@import "tailwindcss";`.
 - **Root Theme**: `<UiTheme theme="paper">` or `html.ui-theme` (portals inherit mode/palette/design automatically without altering `1rem`).
 
@@ -92,6 +93,7 @@ npm run ui -- optimize apps/catalog/src --raw
 ## Reference Index
 
 - [Design Contract](DESIGN.md)
+- [Layered Architecture (L0–L4)](docs/ARCHITECTURE-LAYERS.md)
 - [Portable AI Skill](skills/ai-design-system/SKILL.md)
 - [MCP Server Guide](docs/mcp.md)
 - [AI & CLI Guide](docs/ai.md)

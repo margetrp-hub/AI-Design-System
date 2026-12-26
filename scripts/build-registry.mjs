@@ -158,7 +158,7 @@ export function buildLlmsTxt(items, packages) {
   const components = items.filter((item) => item.kind === "component");
   const vueCount = components.filter((item) => item.framework === "vue").length;
   const reactCount = components.filter((item) => item.framework === "react").length;
-  const version = packages?.vue?.version ?? "1.24.0";
+  const version = packages?.vue?.version ?? json("package.json").version;
   const coreRows = CORE_30_LLMS_NAMES.map((name) => {
     const vueItem = components.find((c) => c.framework === "vue" && c.name === name);
     const reactItem = components.find((c) => c.framework === "react" && c.name === name);
@@ -181,7 +181,8 @@ export function buildLlmsTxt(items, packages) {
     "npm run ui -- sync --target ../my-app/vendor --mode tgz --framework react",
     "```",
     "",
-    "- **Standard CSS**: `@ai-design-system/tokens/tokens.css` -> `@ai-design-system/styles/core.css` -> `@ai-design-system/styles/languages/<design>.css` (plus optional `effects.css` / `ai.css` / `studio.css`).",
+    "- **Layered CSS Slices (Preferred)**: `@ai-design-system/tokens/tokens.css` -> `@ai-design-system/styles/primitives.css` (+ optional `domain.css` / `micro.css`, or backward-compatible `core.css`) -> `@ai-design-system/styles/languages/<design>.css` (+ optional `kinetic.css` / `desktop-shell.css` / `effects.css` / `ai.css` / `studio.css`).",
+    "- **Layered JS Subpaths**: Prefer `@ai-design-system/{ui,react}/primitives` (+ `./domain`, `./charts`, `./kinetic`, `./ai`, `./effects`); `./core` stays backward-compatible.",
     "- **Tailwind CSS v4**: `@import \"@ai-design-system/react/layered.css\";` (or `ui/layered.css`) after `@import \"tailwindcss\";`.",
     "- **Root Theme**: `<UiTheme theme=\"paper\">` or `html.ui-theme` (portals inherit mode/palette/design automatically without altering `1rem`).",
     "",
@@ -233,6 +234,7 @@ export function buildLlmsTxt(items, packages) {
     "## Reference Index",
     "",
     "- [Design Contract](DESIGN.md)",
+    "- [Layered Architecture (L0–L4)](docs/ARCHITECTURE-LAYERS.md)",
     "- [Portable AI Skill](skills/ai-design-system/SKILL.md)",
     "- [MCP Server Guide](docs/mcp.md)",
     "- [AI & CLI Guide](docs/ai.md)",
@@ -262,8 +264,8 @@ export function buildManifest({ syncCatalog = false } = {}) {
       layeredStyles: `${pkg.name}/layered.css`,
       styleLayers:
         framework === "vue"
-          ? ["core.css", "languages.css", "effects.css", "ai.css", "kinetic.css", "desktop-shell.css", "studio.css"]
-          : ["core.css", "languages.css", "effects.css", "ai.css", "kinetic.css", "desktop-shell.css"],
+          ? ["primitives.css", "domain.css", "micro.css", "core.css", "languages.css", "effects.css", "ai.css", "kinetic.css", "desktop-shell.css", "studio.css"]
+          : ["primitives.css", "domain.css", "micro.css", "core.css", "languages.css", "effects.css", "ai.css", "kinetic.css", "desktop-shell.css"],
     };
     const program = ts.createProgram([path.join(root, declaration)], options),
       checker = program.getTypeChecker();

@@ -2,10 +2,10 @@
 
 - **Theme Preset**：`liquid`（`design: "ios"`, `palette: "ios"`）
 - **单主题 CSS 按需引入**：
-  - `@import "@ai-design-system/styles/core.css";` + `@import "@ai-design-system/styles/languages/ios.css";`
+  - 分层按需：`@import "@ai-design-system/styles/primitives.css";` + `@import "@ai-design-system/styles/micro.css";`（按需叠加 `domain.css`，或兼容汇总 `core.css`）+ `@import "@ai-design-system/styles/languages/ios.css";`
   - 搭配悬浮光学部件时按需引入 `@import "@ai-design-system/styles/effects.css";`
 - **默认 `<UiTheme>` 参数**：
-  - `design="ios"` · `palette="ios"` · `material="liquid"` · `glassVariant="clear"` · `transparency={52}` · `decoration="none"` · `font="system"` · `headingFont="system"` · `buttonFeel="standard"` · `motion="soft"`
+  - `design="ios"` · `palette="ios"` · `material="liquid"` · `glassVariant="clear"`（可选 `"clear" | "regular" | "tinted"` 对应清透 / 柔霜 / 高对比）· `transparency={52}`（`0–100` 连续调节）· `decoration="none"` · `font="system"` · `headingFont="system"` · `buttonFeel="standard"` · `motion="soft"`
 - **视觉气质与结构边界**：
   - 通透分层半透明容器，胶囊形大圆角与连续曲率，搭配高光边缘与轻微速度拉伸反馈。
   - 晴空蓝（`ios`）点亮主操作与状态岛，高透明背景需保留真实色彩对比落差。

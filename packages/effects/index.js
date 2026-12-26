@@ -11,7 +11,7 @@ import { createParticleShapes } from "./particle-shapes.js";
 // Token exception: artistic effect defaults / fixed contrast ink for sampled
 // backgrounds. Canvas and shader code parse hex, so these cannot be
 // var(--ui-*); they are named once here instead of repeated at call sites.
-const BACKDROP_DEFAULT_COLOR = "#579eff";
+export const BACKDROP_DEFAULT_COLOR = "#579eff";
 const HEADER_CONTRAST_PALETTE = Object.freeze({
   dark: Object.freeze({
     foreground: "#ffffff",
