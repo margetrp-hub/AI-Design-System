@@ -5,6 +5,14 @@ All notable changes to **OHLao Craft UI** (`@ai-design-system/*`) are documented
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.43.1] - 2026-12-26
+
+### Fixed (`@layer languages` vs `@layer base` L0 Token Cascade Clobber)
+
+- **Prevent `languages.css` (`@layer languages`) from clobbering `tokens.css` (`@layer base`) in Tailwind v4 / layered consumers (`packages/tokens/tokens.json`, `packages/styles/languages.css`, `tests/tactile-controls.test.mjs`)**:
+  - Moved base defaults (`--ui-stroke`, `--ui-frame`, `--ui-heading-weight`, `--ui-heading-tracking`, `--ui-font-heading`, `--ui-button-shadow`, `--ui-button-travel`, `--ui-badge-radius`) into `tokens.json` `base` and removed them from `languages.css`'s root `.ui-theme` block (as well as removing dark-clobbering `--ui-frame` on `obsidian` and `--ui-shadow` on `nexus`).
+  - Fixes a long-standing cascade bug discovered via real headless Chromium verification where `@layer languages` silently overwrote `designs` / `designsDark` `--ui-frame`, `--ui-button-shadow`, `--ui-heading-weight`, and `[data-ui-heading-font]` tokens in `@layer`-based hosts like `ohlao-ops`.
+
 ## [1.43.0] - 2026-12-26
 
 ### Added & Consolidated (True Upstream-Drives-Downstream Architecture)

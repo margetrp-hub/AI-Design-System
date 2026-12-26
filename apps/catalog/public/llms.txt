@@ -1,6 +1,6 @@
 # OHLao Craft UI
 
-> Cross-project Vue 3 & React 18/19 design system (`@ai-design-system/*`, v1.43.0). 595 verified production exports (305 Vue + 290 React), W3C DTCG tokens, 12 visual language CSS slices, 14 layout skeletons, 9 interaction standards, and a zero-dependency native stdio MCP server (`ohlao-craft-ui`). Separate from `craft.ohlao.cfd` (online desktop/agent skin-pack hub).
+> Cross-project Vue 3 & React 18/19 design system (`@ai-design-system/*`, v1.43.1). 595 verified production exports (305 Vue + 290 React), W3C DTCG tokens, 12 visual language CSS slices, 14 layout skeletons, 9 interaction standards, and a zero-dependency native stdio MCP server (`ohlao-craft-ui`). Separate from `craft.ohlao.cfd` (online desktop/agent skin-pack hub).
 
 ## Install & Layered Styles
 

@@ -163,4 +163,14 @@ test("dark-mode rim & segmented shadows beat .ui-theme specificity and avoid pur
   const effectsCss = read("packages/styles/effects.css");
   assert.ok(effectsCss.includes('[data-ui-spotlight="soft"]::before'), "effects.css must support soft optical surface mode");
   assert.ok(effectsCss.includes('.ui-optical-nav::after'), "effects.css must ship .ui-optical-nav spotlight variant");
+
+  // @layer languages must never clobber L0 design/font/dark tokens emitted by @layer base (tokens.css)
+  const languagesCss = read("packages/styles/languages.css");
+  const rootLangBlock = languagesCss.split("}")[0] || "";
+  for (const l0Token of ["--ui-frame:", "--ui-stroke:", "--ui-font-heading:", "--ui-heading-weight:", "--ui-button-shadow:", "--ui-button-travel:"]) {
+    assert.ok(
+      !rootLangBlock.includes(l0Token),
+      `languages.css root .ui-theme block must not redeclare L0 token ${l0Token} (would clobber @layer base tokens.css in layered Tailwind hosts)`,
+    );
+  }
 });
