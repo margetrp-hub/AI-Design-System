@@ -6,13 +6,14 @@ const props = withDefaults(
   defineProps<{
     tone?: "neutral" | "accent" | "info" | "success" | "warning" | "danger";
     variant?: "pill" | "dot" | "compound" | "quiet";
+    emphasis?: "prefix" | "body";
     prefix?: string | number;
     mono?: boolean;
     color?: CategoryColor;
     value?: string | number;
     pop?: boolean;
   }>(),
-  { tone: "neutral", variant: undefined, mono: false, pop: true },
+  { tone: "neutral", variant: undefined, emphasis: "prefix", mono: false, pop: true },
 );
 
 const slots = useSlots();
@@ -35,6 +36,7 @@ watch(
     class="ui-badge"
     :data-tone="tone"
     :data-variant="resolvedVariant !== 'pill' ? resolvedVariant : undefined"
+    :data-emphasis="resolvedVariant === 'compound' && emphasis === 'body' ? 'body' : undefined"
     :data-mono="mono ? 'true' : undefined"
     :data-pop="pop && popCycle > 0 ? 'true' : undefined"
     :data-ui-color="tone === 'neutral' ? color : undefined"

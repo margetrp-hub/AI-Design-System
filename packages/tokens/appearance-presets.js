@@ -126,6 +126,7 @@ export const ALL_FONTS = Object.freeze([
 export const DEFAULT_DECORATIONS = Object.freeze([
   { value: "none", label: "无装饰", description: "纯净平面表面" },
   { value: "gradient", label: "渐变封面", description: "柔和氛围色域光晕" },
+  { value: "aurora", label: "极光流彩", description: "流动柔和的极光氛围光晕" },
   { value: "fluted", label: "棱纹玻璃", description: "长虹玻璃纵向折射纹理" },
   { value: "grid", label: "工作网格", description: "精密工程坐标格纹" },
   { value: "paper", label: "微纤维纸纹", description: "宣纸自然纤维肌理" },

@@ -493,7 +493,7 @@ test('v1.22.0 slimmed curated DEFAULT_BUNDLES/PALETTES/FONTS while preserving fu
   assert.equal(appearancePresets.ALL_PALETTES.length, 22)
   assert.equal(appearancePresets.DEFAULT_FONTS.length, 3)
   assert.equal(appearancePresets.ALL_FONTS.length, 9)
-  assert.equal(appearancePresets.DEFAULT_DECORATIONS.length, 7)
+  assert.equal(appearancePresets.DEFAULT_DECORATIONS.length, 8)
 
   for (const pack of appearancePresets.THEME_PACK_LIST) {
     const bundle = appearancePresets.ALL_BUNDLES.find((b) => b.id === pack.id)

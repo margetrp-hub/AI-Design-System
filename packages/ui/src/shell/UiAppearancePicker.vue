@@ -86,6 +86,7 @@ const props = withDefaults(
     decoration?: string;
     glassVariant?: "clear" | "regular" | "tinted";
     transparency?: number;
+    forceGlass?: boolean;
     showGlassControls?: boolean;
     font?: string;
     fontSize?: number;
@@ -128,6 +129,7 @@ const props = withDefaults(
     decoration: undefined,
     glassVariant: undefined,
     transparency: undefined,
+    forceGlass: undefined,
     showGlassControls: undefined,
     font: "geist",
     fontSize: 15,
@@ -327,6 +329,7 @@ function clampTransparencyValue(v: number | undefined, fallback = 86): number {
 
 const localGlassVariant = ref<"clear" | "regular" | "tinted">(props.glassVariant ?? "clear");
 const localTransparency = ref<number>(clampTransparencyValue(props.transparency, 86));
+const localDecoration = ref<string>(props.decoration ?? "none");
 const glassMetaRef = ref<HTMLElement | null>(null);
 const glassValRef = ref<HTMLElement | null>(null);
 const glassRangeRef = ref<HTMLInputElement | null>(null);
@@ -365,7 +368,11 @@ function applyGlassFrostFast(frost: number, roots: HTMLElement[], forceVariant =
   for (const el of list) {
     el.style.setProperty("--ui-glass-tint", tint);
     el.style.setProperty("--ui-glass-frost", frostRatio);
-    el.setAttribute("data-ui-force-glass", "true");
+    if (props.forceGlass === false) {
+      el.removeAttribute("data-ui-force-glass");
+    } else {
+      el.setAttribute("data-ui-force-glass", "true");
+    }
     if (variantChanged) {
       el.setAttribute("data-ui-glass", nextVariant);
       el.setAttribute("data-ui-glass-variant", nextVariant);
@@ -467,6 +474,49 @@ watch(
     }
   },
 );
+watch(
+  () => props.decoration,
+  (next) => {
+    if (next !== undefined) localDecoration.value = next;
+  },
+);
+watch(
+  () => props.forceGlass,
+  (next) => {
+    if (next === undefined || typeof document === "undefined") return;
+    for (const el of collectGlassRoots()) {
+      if (next) el.setAttribute("data-ui-force-glass", "true");
+      else el.removeAttribute("data-ui-force-glass");
+    }
+  },
+  { immediate: true },
+);
+const activeDecoration = computed(() => props.decoration ?? localDecoration.value);
+const resolvedDecorations = computed<ReadonlyArray<AppearanceDecorationOption>>(
+  () => props.decorations ?? [],
+);
+const EN_DECORATION_LABELS: Record<string, string> = {
+  none: "None",
+  gradient: "Gradient",
+  aurora: "Aurora",
+  fluted: "Fluted",
+  grid: "Grid",
+  paper: "Paper",
+  brushed: "Brushed",
+  halftone: "Halftone",
+};
+function labelForDecoration(item: AppearanceDecorationOption): string {
+  if (isEn.value && EN_DECORATION_LABELS[item.value]) return EN_DECORATION_LABELS[item.value];
+  return item.label;
+}
+function selectDecoration(next: string) {
+  guardThemeSwitch();
+  localDecoration.value = next;
+  emit("update:decoration", next);
+  if (!instance?.vnode.props?.["onUpdate:decoration"]) {
+    applyAppearanceToRoot({ decoration: next });
+  }
+}
 const activeGlassVariant = computed<"clear" | "regular" | "tinted">(() => props.glassVariant ?? localGlassVariant.value);
 const activeTransparency = computed<number>(() =>
   clampTransparencyValue(props.transparency ?? localTransparency.value, 86),
@@ -660,6 +710,9 @@ const hasActivePalette = computed(() => props.palettes.some((p) => p.value === p
 const hasActiveStop = computed(() => props.fontSizeStops.some((s) => s.value === safeSize.value));
 const hasActiveFont = computed(() => props.fonts.some((f) => f.value === props.font));
 const hasActiveDensity = computed(() => props.densities.some((d) => d.value === props.density));
+const hasActiveDecoration = computed(() =>
+  resolvedDecorations.value.some((d) => d.value === activeDecoration.value),
+);
 
 function handlePanelKeyDown(event: KeyboardEvent) {
   const panel = event.currentTarget as HTMLElement | null;
@@ -1067,6 +1120,25 @@ function handlePanelKeyDown(event: KeyboardEvent) {
             </button>
           </div>
         </div>
+
+        <div v-if="resolvedDecorations.length" class="ui-ap-compact-row">
+          <span class="ui-ap-section-label">{{ msg.decorationsLabel }}</span>
+          <div class="ui-ap-seg-group" role="group" :aria-label="msg.decorationsLabel">
+            <button
+              v-for="(item, idx) in resolvedDecorations"
+              :key="item.value"
+              type="button"
+              class="ui-ap-seg-btn"
+              :title="item.description || item.label"
+              :data-active="activeDecoration === item.value ? 'true' : undefined"
+              :aria-pressed="activeDecoration === item.value"
+              :tabindex="rovingTabIndex(activeDecoration === item.value, idx, hasActiveDecoration)"
+              @click="selectDecoration(item.value)"
+            >
+              {{ labelForDecoration(item) }}
+            </button>
+          </div>
+        </div>
       </div>
     </div>
 
@@ -1104,6 +1176,7 @@ function handlePanelKeyDown(event: KeyboardEvent) {
       :decoration="decoration"
       :glass-variant="glassVariant"
       :transparency="transparency"
+      :force-glass="forceGlass"
       :show-glass-controls="showGlassControls"
       :font="font"
       :font-size="fontSize"

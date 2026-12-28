@@ -88,5 +88,5 @@ test("portable ai-design-system skill stays lean, portable, and synced with laye
   assert.ok(designMd.includes(`version: ${pkgVersion}`), `DESIGN.md frontmatter version out of sync (${pkgVersion})`);
   assert.ok(readmeMd.includes(`v${pkgVersion}`), `README.md version out of sync with package.json (v${pkgVersion})`);
   assert.ok(readmeEnMd.includes(`v${pkgVersion}`), `README.en.md version out of sync with package.json (v${pkgVersion})`);
-  assert.ok(integrationMd.includes("595"), "references/integration.md component count must match 595");
+  assert.ok(integrationMd.includes("600"), "references/integration.md component count must match 600");
 });

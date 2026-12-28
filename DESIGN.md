@@ -1,7 +1,7 @@
 ---
-version: 1.44.3
+version: 1.45.0
 name: OHLao Craft UI
-description: Multi-framework (Vue 3 & React 18/19) layered design system (@ai-design-system/*, L0–L4) with 4 curated primary themes (12 THEME_PACKS & 12 CSS language slices), 595 verified components (305 Vue + 290 React), disjoint primitives/domain/micro CSS slices, W3C DTCG tokens, 9 interaction standards, and deterministic anti-slop & layer boundary gates.
+description: Multi-framework (Vue 3 & React 18/19) layered design system (@ai-design-system/*, L0–L4) with 4 curated primary themes (12 THEME_PACKS & 12 CSS language slices), 600 verified components (305 Vue + 295 React), disjoint primitives/domain/micro CSS slices, W3C DTCG tokens, 9 interaction standards, and deterministic anti-slop & layer boundary gates.
 colors:
   primary: "#282828"
   on-primary: "#ffffff"
@@ -63,7 +63,7 @@ components:
 | **与云端工坊边界** | `craft.ohlao.cfd`（联合创意工坊）仅分发桌面/智能体在线皮肤包（`.craft-pack.json`），与本组件库代码解耦 |
 | **令牌事实源** | [tokens.json](packages/tokens/tokens.json) · [appearance-presets.js](packages/tokens/appearance-presets.js) → 自动构建 [dtcg.tokens.json](packages/tokens/dtcg.tokens.json) 与 `tokens.css` |
 | **分层架构与边界门禁** | [ARCHITECTURE-LAYERS.md](docs/ARCHITECTURE-LAYERS.md)（`L0–L4` 严格无环）：JS 子路径按 `./primitives` / `./domain` / `./charts` / `./kinetic` / `./ai` / `./effects` 分层（`./core` 向后兼容）；CSS 拆为互斥切片 `primitives.css` + `domain.css` + `micro.css`（`core.css` 等价兼容）+ `languages/<design>.css` / `kinetic.css` / `desktop-shell.css` / `layered.css`；由 `npm run check:layers` 守护 |
-| **组件与样式事实源** | [registry/manifest.json](registry/manifest.json)（**595 组件：305 Vue + 290 React**）· [components.md](docs/components.md)；含 6 件触控微雕控件与 10 种 `UiBottomNav` 物理动效模式 |
+| **组件与样式事实源** | [registry/manifest.json](registry/manifest.json)（**600 组件：305 Vue + 295 React**）· [components.md](docs/components.md)；含 6 件触控微雕控件与 10 种 `UiBottomNav` 物理动效模式 |
 | **样板与门禁** | **12 套整页工坊样板**解耦于 `apps/catalog/src/cases/`（零打入消费包）；由 `ui doctor`（含分层切片预算）、`check:layers` 与 `ui audit` / `ui optimize` 守护 |
 
 ---
@@ -111,7 +111,7 @@ components:
 
 ---
 
-## 组件三级选型纪律（595 导出）
+## 组件三级选型纪律（600 导出）
 
 | 层级 | 场景占比与边界 | 核心导出示例 | 选型铁律 |
 | --- | --- | --- | --- |

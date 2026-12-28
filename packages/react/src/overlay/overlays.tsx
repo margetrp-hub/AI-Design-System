@@ -53,6 +53,7 @@ function lockBodyScroll() {
 export interface UiTabItem {
   value: string;
   label: string;
+  badge?: string | number;
   disabled?: boolean;
   content?: ReactNode;
 }
@@ -64,6 +65,9 @@ export interface UiTabsProps {
   defaultValue?: string;
   onValueChange?: (value: string) => void;
   variant?: "line" | "segment";
+  size?: "sm" | "md";
+  block?: boolean;
+  hidePanels?: boolean;
   activationMode?: "automatic" | "manual";
   elastic?: boolean;
   edgeFade?: boolean;
@@ -80,6 +84,9 @@ export function UiTabs({
   defaultValue,
   onValueChange,
   variant = "line",
+  size = "md",
+  block = false,
+  hidePanels = false,
   activationMode = "automatic",
   elastic = true,
   edgeFade = true,
@@ -98,7 +105,7 @@ export function UiTabs({
   useEffect(() => {
     if (!elastic || !listRef.current) return;
     return trackDualSpringIndicator(listRef.current);
-  }, [elastic, variant, items]);
+  }, [elastic, variant, items, block, size]);
 
   function selectTab(nextValue: string) {
     if (value === undefined) setInternal(nextValue);
@@ -125,7 +132,12 @@ export function UiTabs({
   }
 
   return (
-    <div className={classes("ui-tabs", className)} data-variant={variant}>
+    <div
+      className={classes("ui-tabs", className)}
+      data-variant={variant}
+      data-size={size}
+      data-block={block ? "true" : undefined}
+    >
       <div
         ref={listRef}
         className={classes("ui-tabs-list", edgeFade && "ui-scroll-x")}
@@ -150,7 +162,7 @@ export function UiTabs({
               type="button"
               role="tab"
               aria-selected={active}
-              aria-controls={`${baseId}-panel-${item.value}`}
+              aria-controls={hidePanels ? undefined : `${baseId}-panel-${item.value}`}
               tabIndex={active ? 0 : -1}
               disabled={item.disabled}
               data-state={active ? "active" : "inactive"}
@@ -159,6 +171,9 @@ export function UiTabs({
               onKeyDown={(event) => handleKeyDown(event, index)}
             >
               {item.label}
+              {item.badge !== undefined ? (
+                <span className="ui-tab-badge">{item.badge}</span>
+              ) : null}
             </button>
           );
         })}
@@ -166,26 +181,28 @@ export function UiTabs({
           <span className="ui-tabs-indicator" aria-hidden="true" />
         ) : null}
       </div>
-      {items.map((item) => {
-        const active = current === item.value;
-        const body = renderPanel
-          ? renderPanel(item.value)
-          : (item.content ?? (active ? children : null));
-        return (
-          <div
-            key={item.value}
-            id={`${baseId}-panel-${item.value}`}
-            role="tabpanel"
-            aria-labelledby={`${baseId}-tab-${item.value}`}
-            hidden={!active}
-            tabIndex={0}
-            data-state={active ? "active" : "inactive"}
-            className="ui-tab-content"
-          >
-            {active ? body : null}
-          </div>
-        );
-      })}
+      {!hidePanels
+        ? items.map((item) => {
+            const active = current === item.value;
+            const body = renderPanel
+              ? renderPanel(item.value)
+              : (item.content ?? (active ? children : null));
+            return (
+              <div
+                key={item.value}
+                id={`${baseId}-panel-${item.value}`}
+                role="tabpanel"
+                aria-labelledby={`${baseId}-tab-${item.value}`}
+                hidden={!active}
+                tabIndex={0}
+                data-state={active ? "active" : "inactive"}
+                className="ui-tab-content"
+              >
+                {active ? body : null}
+              </div>
+            );
+          })
+        : null}
     </div>
   );
 }

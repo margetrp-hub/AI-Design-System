@@ -2,7 +2,7 @@
 
 **Reusable design craft as verified code assets for humans and AI.**
 
-Cross-project **Vue 3 and React 18/19** design system and source component foundation (repo `margetrp-hub/CraftUI` · npm scope `@ai-design-system/*` · baseline **`v1.44.3`**).
+Cross-project **Vue 3 and React 18/19** design system and source component foundation (repo `margetrp-hub/CraftUI` · npm scope `@ai-design-system/*` · baseline **`v1.45.0`**).
 
 > **Scope Boundary**: This repository (`OHLao Craft UI` / `@ai-design-system/*`) ships cross-framework Vue/React components, W3C DTCG tokens, layered CSS, and native AI tooling; **`craft.ohlao.cfd`** (OHLao Craft Workshop) is the separate cloud hub for desktop/agent online skin packs.
 
@@ -10,11 +10,11 @@ Cross-project **Vue 3 and React 18/19** design system and source component found
 
 ![Original studio scene](docs/screenshots/studio.png)
 
-## What Ships in `v1.44.3`
+## What Ships in `v1.45.0`
 
 | Dimension | Verified Scale & Architecture |
 | --- | --- |
-| **Vue & React Parity** | **595 verified exports** (`305 Vue + 290 React`); `@ai-design-system/react` keeps `@radix-ui/react-slot` as its sole external dependency |
+| **Vue & React Parity** | **600 verified exports** (`305 Vue + 295 React`); `@ai-design-system/react` keeps `@radix-ui/react-slot` as its sole external dependency |
 | **5-Layer Architecture (L0–L4)** | Strictly acyclic ([ARCHITECTURE-LAYERS.md](docs/ARCHITECTURE-LAYERS.md)): disjoint `primitives.css` / `domain.css` / `micro.css` slices (`core.css` compat) + layered `./primitives`, `./domain`, `./charts`, `./kinetic`, `./ai`, `./effects` entrypoints gated by `npm run check:layers` |
 | **Curated Theme Layer** | Zero-tab single-screen `UiAppearancePicker` with **4 primary styles** (`paper`, `liquid`, `frost-gold`, `ink`), **6 accent dots**, **3 fonts**, and `light / dark / system` modes |
 | **Full Customization** | **12 `THEME_PACKS`** ↔ **12 `languages/<design>.css` slices**, **22 palettes**, **9 font stacks**, **7 surface textures**, and W3C DTCG `dtcg.tokens.json` |
@@ -48,7 +48,7 @@ Cross-project **Vue 3 and React 18/19** design system and source component found
 ![Centered administrator login](docs/screenshots/admin-login.png)
 ![Five-shape particle homepage](docs/screenshots/particle-home.png)
 
-## Quick Start & Consumption (`v1.44.3`)
+## Quick Start & Consumption (`v1.45.0`)
 
 Requires Node.js `22.12+`:
 

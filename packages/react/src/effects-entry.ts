@@ -1,4 +1,14 @@
 export {
+  UiSpotlight,
+  UiTransition,
+  UiMotionSurface,
+  type UiSpotlightProps,
+  type UiTransitionPreset,
+  type UiTransitionProps,
+  type UiMotionSurfaceProps,
+} from "./effects/motion-primitives.js";
+
+export {
   UiBackdrop,
   UiAuthCharacters,
   UiGlowBorder,

@@ -50,11 +50,13 @@ const props = withDefaults(
     primaryActionLabel?: string;
     secondaryItems?: ReadonlyArray<BottomNavSecondaryItem>;
     label?: string;
+    scrim?: boolean;
   }>(),
   {
     variant: "indicator",
     secondaryItems: () => [],
     label: "底部导航",
+    scrim: false,
   },
 );
 
@@ -157,6 +159,7 @@ onBeforeUnmount(() => {
     class="ui-bottom-nav"
     :data-variant="variant"
     :data-kinetic="isKinetic ? 'true' : undefined"
+    :data-scrim="scrim ? 'true' : undefined"
     :data-step="stepParity"
     :aria-label="label"
     :style="{
@@ -167,6 +170,7 @@ onBeforeUnmount(() => {
       '--ui-bn-center-slot': String(orbitCenterSlot),
     }"
   >
+    <span v-if="scrim" class="ui-bottom-nav-scrim" aria-hidden="true" />
     <!-- 02 · notch-island dynamic Bezier U-notch backdrop -->
     <div v-if="variant === 'notch-island' && items.length" class="ui-bn-notch-clip" aria-hidden="true">
       <svg class="ui-bn-notch-svg" viewBox="0 0 1200 68" preserveAspectRatio="none">

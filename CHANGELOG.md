@@ -5,6 +5,25 @@ All notable changes to **OHLao Craft UI** (`@ai-design-system/*`) are documented
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.45.0] - 2026-12-28
+
+### Added & Fixed (React 19 Full Parity Wave, Liquid Glass `UiCraftCard` Bleed Fix & Compound Badge Emphasis)
+
+- **React 19 Feature & Export Parity (`packages/react/src/**`, `290 -> 295` React exports, `600` total verified exports)**:
+  - **P0-1**: Added `UiSpotlight` (rAF-throttled `--ui-spot-x`/`--ui-spot-y` pointer aura, touch & reduced-motion aware) to `@ai-design-system/react/effects`, and exported `SidebarIconMotion` alias alongside `SidebarNavIconMotion` in `@ai-design-system/react/primitives`.
+  - **P0-2**: Upgraded `UiCombobox` (`renderOption`, `renderValue`, `searchable={false}` select-button mode, `emptyText`, `align`, `side`, IME `Enter` composition guard) and `UiSelect` (optional glass `portal`, `renderOption`, `renderValue`, `align`, full keyboard navigation while keeping native `<select>` default).
+  - **P0-3**: Upgraded `UiDateRangePicker` with themed Portal calendar popover (`mode="popover" | "native"`, month navigation, two-click range picking with hover preview, `min`/`max` clamping, inline ISO inputs, today/clear actions, `Escape` focus restoration).
+  - **P0-4**: Fixed `UiCommand` Chinese IME `isComposing` Enter guard; added `align="start" | "center" | "end"` and right-anchored digit keying to both React & Vue `UiRollingNumber`; added `scrim` progressive edge backdrop support (`.ui-bottom-nav-scrim`) to both React & Vue `UiBottomNav`.
+  - **P0-5**: Added real-browser React 19 interactive DOM parity Playwright test suite (`examples/react/InteractiveLab.tsx`, `tests/react-interactive.spec.ts`) covering portals, IME composition, calendar range selection, keyboard resizing, focus return, and global undo hotkeys.
+  - **P1-1 / P1-2 / P1-3 / P1-5**:
+    - Added `size`, `block`, `hidePanels`, and `badge` parity to React `UiTabs`.
+    - Added React `UiLayout`, `UiResizable` (pointer + keyboard splitter with `reset` ref handle), `UiTransition` (inert + `returnFocus` exit hygiene), and `UiMotionSurface` (`tilt` / `magnetic` / `reveal`).
+    - Added `"aurora"` (`极光流彩`) to `DEFAULT_DECORATIONS` (`8` options), wired `decoration` / `decorations` / `onDecorationChange` & explicit `forceGlass` parity across React & Vue `UiAppearancePicker` and React `UiTheme`.
+    - Added automatic platform-aware `⌘Z` / `Ctrl+Z` shortcut badge to `resolveToastAction` in React & Vue `UiToastProvider`.
+- **Liquid Glass `UiCraftCard` Frame Bleed Fix & Compound Badge Emphasis (`packages/styles/src/{kinetic.css,core-base.css}`, `packages/{ui,react}`)**:
+  - Replaced opaque outer `--ui-kc-frame` box fill under `ios` / `glass` translucent themes with `--ui-kc-pad: 0px; --ui-kc-frame: transparent; border: 1px solid var(--ui-kc-border)` while preserving 1px cursor-tracked rim glow (`padding: max(1px, var(--ui-kc-pad, 1px))`), eliminating gray-blue bleed-through on translucent porcelain cards.
+  - Added `emphasis="prefix" | "body"` (`26px` unified height) to both Vue & React `UiBadge` (`variant="compound"`) so ID + semantic status pills (`#6 | ● 分组缺失`) share one canonical design-system primitive.
+
 ## [1.44.3] - 2026-12-28
 
 ### Changed & Fixed (Continuous Liquid Glass Curve, Deeper Cobalt Accent & Clean Primary Button Shadow)

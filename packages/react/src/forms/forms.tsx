@@ -1,16 +1,20 @@
 "use client";
 import {
   forwardRef,
+  useCallback,
   useEffect,
   useId,
   useRef,
   useState,
   type ComponentPropsWithoutRef,
+  type CSSProperties,
+  type KeyboardEvent as ReactKeyboardEvent,
   type MouseEvent as ReactMouseEvent,
   type PointerEvent as ReactPointerEvent,
   type ReactNode,
 } from "react";
-import { classes } from "../primitives/primitives.js";
+import { createPortal } from "react-dom";
+import { classes, useUiPortalThemeProps } from "../primitives/primitives.js";
 
 export interface UiOption {
   value: string;
@@ -192,12 +196,45 @@ export const UiTextarea = forwardRef<HTMLTextAreaElement, UiTextareaProps>(
 export interface UiSelectProps
   extends Omit<ComponentPropsWithoutRef<"select">, "onChange"> {
   label: string;
-  options: ReadonlyArray<Pick<UiOption, "value" | "label" | "disabled">>;
+  options: ReadonlyArray<UiOption>;
   hint?: string;
   error?: string;
   placeholder?: string;
+  portal?: boolean;
+  align?: "start" | "end";
+  renderOption?: (
+    option: UiOption,
+    state: { selected: boolean; highlighted: boolean },
+  ) => ReactNode;
+  renderValue?: (option: UiOption | undefined, value: string) => ReactNode;
   onValueChange?: (value: string) => void;
   onChange?: ComponentPropsWithoutRef<"select">["onChange"];
+}
+
+function computeSelectPortalStyle(
+  anchor: HTMLElement | null,
+  align: "start" | "end",
+): CSSProperties {
+  if (!anchor || typeof window === "undefined") {
+    return { position: "fixed", top: 0, left: 0, zIndex: 1400 };
+  }
+  const rect = anchor.getBoundingClientRect();
+  const margin = 12;
+  const width = Math.max(180, Math.round(rect.width));
+  const belowSpace = window.innerHeight - rect.bottom - margin;
+  const placeAbove = belowSpace < 200 && rect.top > belowSpace;
+  const top = placeAbove
+    ? Math.max(margin, rect.top - Math.min(280, rect.top - margin) - 6)
+    : Math.min(window.innerHeight - 60, rect.bottom + 6);
+  const rawLeft = align === "end" ? rect.right - width : rect.left;
+  const left = Math.max(margin, Math.min(window.innerWidth - width - margin, rawLeft));
+  return {
+    position: "fixed",
+    top: Math.round(top),
+    left: Math.round(left),
+    width,
+    zIndex: 1400,
+  };
 }
 
 export const UiSelect = forwardRef<HTMLSelectElement, UiSelectProps>(
@@ -208,6 +245,10 @@ export const UiSelect = forwardRef<HTMLSelectElement, UiSelectProps>(
       hint,
       error,
       placeholder,
+      portal = false,
+      align = "start",
+      renderOption,
+      renderValue,
       className,
       id,
       onValueChange,
@@ -218,7 +259,262 @@ export const UiSelect = forwardRef<HTMLSelectElement, UiSelectProps>(
   ) {
     const generatedId = useId();
     const selectId = id ?? generatedId;
+    const listId = `${selectId}-listbox`;
     const describedby = error || hint ? `${selectId}-help` : undefined;
+    const usePortalMode = Boolean(portal || renderOption || renderValue);
+    const controlledValue = props.value !== undefined ? String(props.value) : undefined;
+    const initialDefault =
+      props.defaultValue !== undefined
+        ? String(props.defaultValue)
+        : placeholder !== undefined
+          ? ""
+          : (options[0]?.value ?? "");
+    const [internalVal, setInternalVal] = useState<string>(initialDefault);
+    const currentValue = controlledValue !== undefined ? controlledValue : internalVal;
+    const [open, setOpen] = useState(false);
+    const [highlighted, setHighlighted] = useState(-1);
+    const triggerRef = useRef<HTMLButtonElement | null>(null);
+    const menuRef = useRef<HTMLDivElement | null>(null);
+    const portalProps = useUiPortalThemeProps();
+    const [menuStyle, setMenuStyle] = useState<CSSProperties>(() =>
+      computeSelectPortalStyle(null, align),
+    );
+
+    const updatePos = useCallback(() => {
+      setMenuStyle(computeSelectPortalStyle(triggerRef.current, align));
+    }, [align]);
+
+    useEffect(() => {
+      if (!usePortalMode || !open || typeof document === "undefined") return;
+      updatePos();
+      const onPointerDown = (event: PointerEvent) => {
+        const target = event.target as Node | null;
+        if (
+          target &&
+          !triggerRef.current?.contains(target) &&
+          !menuRef.current?.contains(target)
+        ) {
+          setOpen(false);
+        }
+      };
+      const onKey = (event: KeyboardEvent) => {
+        if (event.key === "Escape") {
+          setOpen(false);
+          triggerRef.current?.focus();
+        }
+      };
+      let raf = 0;
+      const schedulePos = () => {
+        if (!raf) {
+          raf = requestAnimationFrame(() => {
+            raf = 0;
+            updatePos();
+          });
+        }
+      };
+      document.addEventListener("pointerdown", onPointerDown);
+      document.addEventListener("keydown", onKey);
+      window.addEventListener("resize", schedulePos, { passive: true });
+      window.addEventListener("scroll", schedulePos, { capture: true, passive: true });
+      return () => {
+        cancelAnimationFrame(raf);
+        document.removeEventListener("pointerdown", onPointerDown);
+        document.removeEventListener("keydown", onKey);
+        window.removeEventListener("resize", schedulePos);
+        window.removeEventListener("scroll", schedulePos, true);
+      };
+    }, [usePortalMode, open, updatePos]);
+
+    if (usePortalMode) {
+      const selectedOption = options.find((o) => o.value === currentValue);
+      const commitOption = (nextVal: string) => {
+        if (controlledValue === undefined) setInternalVal(nextVal);
+        onValueChange?.(nextVal);
+        setOpen(false);
+        triggerRef.current?.focus();
+      };
+      const stepOption = (delta: 1 | -1 | "home" | "end") => {
+        const enabled: number[] = [];
+        options.forEach((o, idx) => {
+          if (!o.disabled) enabled.push(idx);
+        });
+        if (!enabled.length) return;
+        if (delta === "home") {
+          setHighlighted(enabled[0]);
+          return;
+        }
+        if (delta === "end") {
+          setHighlighted(enabled[enabled.length - 1]);
+          return;
+        }
+        const cur = enabled.indexOf(highlighted);
+        const nextPos =
+          cur < 0
+            ? delta > 0
+              ? 0
+              : enabled.length - 1
+            : (cur + delta + enabled.length) % enabled.length;
+        setHighlighted(enabled[nextPos]);
+      };
+      const handleTriggerKeyDown = (event: ReactKeyboardEvent<HTMLButtonElement>) => {
+        if (props.disabled) return;
+        if (event.key === "ArrowDown") {
+          event.preventDefault();
+          if (!open) {
+            updatePos();
+            setOpen(true);
+          }
+          stepOption(1);
+        } else if (event.key === "ArrowUp") {
+          event.preventDefault();
+          if (!open) {
+            updatePos();
+            setOpen(true);
+          }
+          stepOption(-1);
+        } else if (event.key === "Home" && open) {
+          event.preventDefault();
+          stepOption("home");
+        } else if (event.key === "End" && open) {
+          event.preventDefault();
+          stepOption("end");
+        } else if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          if (!open) {
+            updatePos();
+            const selIdx = options.findIndex((o) => o.value === currentValue && !o.disabled);
+            setHighlighted(selIdx >= 0 ? selIdx : options.findIndex((o) => !o.disabled));
+            setOpen(true);
+          } else if (highlighted >= 0) {
+            const opt = options[highlighted];
+            if (opt && !opt.disabled) commitOption(opt.value);
+          }
+        } else if (event.key === "Escape" && open) {
+          event.preventDefault();
+          setOpen(false);
+        }
+      };
+
+      return (
+        <UiField
+          label={label}
+          hint={hint}
+          error={error}
+          required={props.required}
+          htmlFor={selectId}
+        >
+          {props.name ? (
+            <input type="hidden" name={props.name} value={currentValue} />
+          ) : null}
+          <button
+            ref={triggerRef}
+            id={selectId}
+            type="button"
+            role="combobox"
+            aria-haspopup="listbox"
+            aria-expanded={open}
+            aria-controls={open ? listId : undefined}
+            aria-describedby={describedby}
+            aria-invalid={error ? true : undefined}
+            disabled={props.disabled}
+            className={classes("ui-input", "ui-combobox-select-trigger", className)}
+            onClick={() => {
+              if (props.disabled) return;
+              if (open) {
+                setOpen(false);
+              } else {
+                updatePos();
+                const selIdx = options.findIndex((o) => o.value === currentValue && !o.disabled);
+                setHighlighted(selIdx >= 0 ? selIdx : options.findIndex((o) => !o.disabled));
+                setOpen(true);
+              }
+            }}
+            onKeyDown={handleTriggerKeyDown}
+          >
+            <span className="ui-combobox-value">
+              {renderValue ? (
+                renderValue(selectedOption, currentValue)
+              ) : selectedOption ? (
+                selectedOption.label
+              ) : (
+                <span className="ui-combobox-placeholder">
+                  {placeholder ?? ""}
+                </span>
+              )}
+            </span>
+            <svg
+              viewBox="0 0 16 16"
+              width="14"
+              height="14"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.8"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <path d="m4 6 4 4 4-4" />
+            </svg>
+          </button>
+          {open &&
+            typeof document !== "undefined" &&
+            createPortal(
+              <div {...portalProps}>
+                <div style={menuStyle}>
+                  <div
+                    ref={menuRef}
+                    id={listId}
+                    role="listbox"
+                    aria-label={label}
+                    data-state="open"
+                    className="ui-menu ui-combobox-menu"
+                  >
+                    {options.map((option, idx) => {
+                      const isSelected = option.value === currentValue;
+                      const isHighlighted = highlighted === idx;
+                      return (
+                        <div
+                          key={option.value}
+                          role="option"
+                          aria-selected={isSelected}
+                          aria-disabled={option.disabled || undefined}
+                          data-disabled={option.disabled || undefined}
+                          data-highlighted={isHighlighted || undefined}
+                          className="ui-menu-item"
+                          onMouseEnter={() => setHighlighted(idx)}
+                          onClick={() => {
+                            if (option.disabled) return;
+                            commitOption(option.value);
+                          }}
+                        >
+                          {renderOption ? (
+                            renderOption(option, {
+                              selected: isSelected,
+                              highlighted: isHighlighted,
+                            })
+                          ) : (
+                            <>
+                              <span>
+                                {option.label}
+                                {option.description ? (
+                                  <small>{option.description}</small>
+                                ) : null}
+                              </span>
+                              {isSelected ? <span aria-hidden="true">✓</span> : null}
+                            </>
+                          )}
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+              </div>,
+              document.body,
+            )}
+        </UiField>
+      );
+    }
+
     return (
       <UiField
         label={label}

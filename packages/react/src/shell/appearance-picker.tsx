@@ -107,6 +107,7 @@ export interface UiAppearancePickerProps {
   decoration?: string;
   glassVariant?: "clear" | "regular" | "tinted";
   transparency?: number;
+  forceGlass?: boolean;
   showGlassControls?: boolean;
   font?: string;
   fontSize?: number;
@@ -199,6 +200,17 @@ const EN_DENSITY_LABELS: Record<string, string> = {
   compact: "Compact",
 };
 
+const EN_DECORATION_LABELS: Record<string, string> = {
+  none: "None",
+  gradient: "Gradient",
+  aurora: "Aurora",
+  fluted: "Fluted",
+  grid: "Grid",
+  paper: "Paper",
+  brushed: "Brushed",
+  halftone: "Halftone",
+};
+
 const EN_STOP_LABELS: Record<number, string> = {
   14: "S",
   15: "M",
@@ -265,8 +277,10 @@ export function UiAppearancePicker({
   design = "astryx",
   palette = "vermilion",
   pack,
+  decoration,
   glassVariant,
   transparency,
+  forceGlass,
   showGlassControls,
   font = "geist",
   fontSize = 15,
@@ -278,6 +292,7 @@ export function UiAppearancePicker({
   moreSlot,
   transition = true,
   palettes = [],
+  decorations = [],
   fonts = [],
   densities = DEFAULT_DENSITIES,
   fontSizeStops = DEFAULT_FONT_SIZE_STOPS,
@@ -301,6 +316,7 @@ export function UiAppearancePicker({
   onModePreferenceChange,
   onBundleSelect,
   onPaletteChange,
+  onDecorationChange,
   onGlassVariantChange,
   onTransparencyChange,
   onFontChange,
@@ -329,6 +345,7 @@ export function UiAppearancePicker({
     glassVariant ?? "clear",
   );
   const [localTransparency, setLocalTransparency] = useState<number>(() => clampTransparencyVal(transparency, 86));
+  const [localDecoration, setLocalDecoration] = useState<string>(decoration ?? "none");
   const isDraggingRef = useRef(false);
   const transparencyRafRef = useRef(0);
   const pendingFrostRef = useRef<number | null>(null);
@@ -363,7 +380,11 @@ export function UiAppearancePicker({
     for (const el of list) {
       el.style.setProperty("--ui-glass-tint", tint);
       el.style.setProperty("--ui-glass-frost", frostRatio);
-      el.setAttribute("data-ui-force-glass", "true");
+      if (forceGlass === false) {
+        el.removeAttribute("data-ui-force-glass");
+      } else {
+        el.setAttribute("data-ui-force-glass", "true");
+      }
       if (variantChanged) {
         el.setAttribute("data-ui-glass", nextVariant);
         el.setAttribute("data-ui-glass-variant", nextVariant);
@@ -459,6 +480,18 @@ export function UiAppearancePicker({
       setLocalTransparency(clampTransparencyVal(transparency, 86));
     }
   }, [transparency]);
+
+  useEffect(() => {
+    if (decoration !== undefined) setLocalDecoration(decoration);
+  }, [decoration]);
+
+  useEffect(() => {
+    if (forceGlass === undefined || typeof document === "undefined") return;
+    for (const el of collectGlassRoots()) {
+      if (forceGlass) el.setAttribute("data-ui-force-glass", "true");
+      else el.removeAttribute("data-ui-force-glass");
+    }
+  }, [forceGlass, collectGlassRoots]);
   const currentOpen = open !== undefined ? open : internalOpen;
   const anchorRef = useRef<HTMLSpanElement | null>(null);
   const panelRef = useRef<HTMLDivElement | null>(null);
@@ -512,6 +545,21 @@ export function UiAppearancePicker({
   const selectPalette = (nextPalette: string) => {
     guardThemeSwitch();
     onPaletteChange?.(nextPalette);
+  };
+
+  const activeDecoration = decoration ?? localDecoration;
+  const selectDecoration = (nextDecoration: string) => {
+    guardThemeSwitch();
+    setLocalDecoration(nextDecoration);
+    onDecorationChange?.(nextDecoration);
+    if (!onDecorationChange) {
+      applyAppearanceToRoot({ decoration: nextDecoration });
+    }
+  };
+
+  const labelForDecoration = (item: AppearanceDecorationOption): string => {
+    if (isEn && EN_DECORATION_LABELS[item.value]) return EN_DECORATION_LABELS[item.value];
+    return item.label;
   };
 
   const labelForGlassTier = (tier: "clear" | "regular" | "tinted") =>
@@ -678,6 +726,7 @@ export function UiAppearancePicker({
   const hasActiveMainBundle = resolvedBundles.some((e) => e.active);
   const hasActiveMoreBundle = resolvedMoreBundles.some((e) => e.active);
   const hasActivePalette = palettes.some((p) => p.value === palette);
+  const hasActiveDecoration = decorations.some((d) => d.value === activeDecoration);
   const hasActiveStop = fontSizeStops.some((s) => s.value === safeSize);
   const hasActiveFont = fonts.some((f) => f.value === font);
   const hasActiveDensity = densities.some((d) => d.value === density);
@@ -1185,6 +1234,28 @@ export function UiAppearancePicker({
                     onClick={() => onDensityChange?.(item.value)}
                   >
                     {labelForDensity(item)}
+                  </button>
+                ))}
+              </div>
+            </div>
+          ) : null}
+
+          {decorations.length > 0 ? (
+            <div className="ui-ap-compact-row">
+              <span className="ui-ap-section-label">{msg.decorationsLabel}</span>
+              <div className="ui-ap-seg-group" role="group" aria-label={msg.decorationsLabel}>
+                {decorations.map((item, idx) => (
+                  <button
+                    key={item.value}
+                    type="button"
+                    className="ui-ap-seg-btn"
+                    title={item.description || item.label}
+                    data-active={activeDecoration === item.value ? "true" : undefined}
+                    aria-pressed={activeDecoration === item.value}
+                    tabIndex={rovingTabIndex(activeDecoration === item.value, idx, hasActiveDecoration)}
+                    onClick={() => selectDecoration(item.value)}
+                  >
+                    {labelForDecoration(item)}
                   </button>
                 ))}
               </div>

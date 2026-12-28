@@ -179,12 +179,22 @@ export type {
 } from "./core/table-model.js";
 
 export {
+  UiLayout,
+  UiResizable,
+  type LayoutPattern,
+  type UiLayoutProps,
+  type UiResizableHandle,
+  type UiResizableProps,
+} from "./layout/layout.js";
+
+export {
   UiPageHeader,
   UiSidebarNav,
   UiLocaleSwitcher,
   type UiPageHeaderProps,
   type SidebarNavItem,
   type SidebarNavIconMotion,
+  type SidebarIconMotion,
   type UiSidebarNavProps,
   type UiLocaleSwitcherProps,
 } from "./shell/shell.js";

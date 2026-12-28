@@ -42,20 +42,20 @@ test("ui prompt --raw prints plain markdown recipe with ai layer css", () => {
 });
 
 test("ui prompt exits with code 3 when component is unavailable for target framework", () => {
-  const res = runUi(["prompt", "--framework", "react", "UiLayout"]);
+  const res = runUi(["prompt", "--framework", "react", "UiMarquee"]);
   assert.equal(res.status, 3);
   const data = JSON.parse(res.stdout);
   assert.equal(data.state, "unavailable");
   assert.ok(Array.isArray(data.related));
-  assert.ok(data.related.includes("vue:UiLayout"));
+  assert.ok(data.related.includes("vue:UiMarquee"));
 });
 
-test("ui doctor reports 595 components, bundle size budgets, and keywords cover absorbed cross-project, studio/workshop, editorial data-viz, kinetic cards, desktop islands & microinteraction primitives", () => {
+test("ui doctor reports 600 components, bundle size budgets, and keywords cover absorbed cross-project, studio/workshop, editorial data-viz, kinetic cards, desktop islands & microinteraction primitives", () => {
   const doc = runUi(["doctor"]);
   assert.equal(doc.status, 0, doc.stderr);
   const doctorData = JSON.parse(doc.stdout);
   assert.equal(doctorData.state, "ready");
-  assert.equal(doctorData.components, 595);
+  assert.equal(doctorData.components, 600);
   assert.equal(doctorData.packages.vue.version, rootPkgVersion);
   assert.equal(doctorData.packages.react.version, rootPkgVersion);
   assert.equal(doctorData.bundleBudgets.status, "ok");

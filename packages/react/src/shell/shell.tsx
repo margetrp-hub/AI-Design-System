@@ -150,6 +150,8 @@ export type SidebarNavIconMotion =
   | "wiggle"
   | "spin";
 
+export type SidebarIconMotion = SidebarNavIconMotion;
+
 export interface SidebarNavItem {
   id: string;
   label: string;

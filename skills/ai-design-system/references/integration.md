@@ -1,11 +1,11 @@
-# Integration & Layered Package Ownership (`v1.44.3`)
+# Integration & Layered Package Ownership (`v1.45.0`)
 
 ## 1. Lockstep Packages & 5-Layer Architecture (`L0–L4`)
 
-- **6 Lockstep Packages (`@ai-design-system/*`, `1.44.3`)**:
+- **6 Lockstep Packages (`@ai-design-system/*`, `1.45.0`)**:
   - **L0**: `tokens` (DTCG tokens, `tokens.css`, appearance presets — `0` internal deps)
   - **L1**: `stream` (SSE/AG-UI/Markdown repair — `0` internal deps), `effects` (optical/spring/chart/3D-QA engines — L0 only), `styles` (disjoint CSS slices)
-  - **L2**: `ui` (Vue 3, **305** components) and `react` (React 18/19, **290** components — `@radix-ui/react-slot` sole external dependency; **595** verified components total). Distributed via local/GitHub Release `.tgz` tarballs rather than the public npm registry.
+  - **L2**: `ui` (Vue 3, **305** components) and `react` (React 18/19, **295** components — `@radix-ui/react-slot` sole external dependency; **600** verified components total). Distributed via local/GitHub Release `.tgz` tarballs rather than the public npm registry.
 - **Layered JS Subpath Entrypoints (`ui` & `react`)**:
   - `./primitives` — Tier 1 everyday primitives (default choice; never imports vertical domain blocks)
   - `./domain` — Vertical domain blocks (`workbench`, `maas`, `governance`, `billing`, `ops`, `media`)

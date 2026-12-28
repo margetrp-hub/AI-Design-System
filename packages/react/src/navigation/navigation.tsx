@@ -226,6 +226,15 @@ export interface UiComboboxProps {
   onSearch?: (query: string) => void;
   onRetry?: () => void;
   placeholder?: string;
+  emptyText?: string;
+  searchable?: boolean;
+  align?: "start" | "end";
+  side?: "top" | "bottom";
+  renderOption?: (
+    option: UiOption,
+    state: { selected: boolean; highlighted: boolean },
+  ) => ReactNode;
+  renderValue?: (option: UiOption | undefined, value: string) => ReactNode;
   disabled?: boolean;
   loading?: boolean;
   error?: string;
@@ -243,6 +252,12 @@ export function UiCombobox({
   onSearch,
   onRetry,
   placeholder = "搜索或选择…",
+  emptyText = "没有匹配的选项",
+  searchable = true,
+  align = "start",
+  side = "bottom",
+  renderOption,
+  renderValue,
   disabled = false,
   loading = false,
   error,
@@ -262,29 +277,29 @@ export function UiCombobox({
   const menuRef = useRef<HTMLDivElement>(null);
   const portalProps = useUiPortalThemeProps();
   const [menuStyle, setMenuStyle] = useState<CSSProperties>(() =>
-    computeFloatingStyle(null, "bottom", "start", 280),
+    computeFloatingStyle(null, side, align, 280),
   );
 
-  const selectedLabel =
-    options.find((o) => o.value === selectedValue)?.label ?? selectedValue;
+  const selectedOption = options.find((o) => o.value === selectedValue);
+  const selectedLabel = selectedOption?.label ?? selectedValue;
 
   const filtered = useMemo(
     () =>
-      remote
+      !searchable || remote
         ? options
         : options.filter((o) =>
             `${o.label} ${o.description || ""}`
               .toLocaleLowerCase()
               .includes(query.toLocaleLowerCase()),
           ),
-    [remote, options, query],
+    [searchable, remote, options, query],
   );
 
   const updatePos = useCallback(() => {
-    const base = computeFloatingStyle(anchorRef.current, "bottom", "start", 280);
+    const base = computeFloatingStyle(anchorRef.current, side, align, 280);
     const width = anchorRef.current?.getBoundingClientRect().width;
     setMenuStyle(width ? { ...base, width: Math.round(width) } : base);
-  }, []);
+  }, [side, align]);
 
   useEffect(() => {
     if (!open || typeof document === "undefined") return;
@@ -328,91 +343,208 @@ export function UiCombobox({
     setHighlighted(-1);
   }
 
+  function stepHighlight(delta: 1 | -1 | "home" | "end") {
+    const enabledIndices: number[] = [];
+    filtered.forEach((opt, idx) => {
+      if (!opt.disabled) enabledIndices.push(idx);
+    });
+    if (!enabledIndices.length) return;
+    if (delta === "home") {
+      setHighlighted(enabledIndices[0]);
+      return;
+    }
+    if (delta === "end") {
+      setHighlighted(enabledIndices[enabledIndices.length - 1]);
+      return;
+    }
+    const cur = enabledIndices.indexOf(highlighted);
+    const nextPos =
+      cur < 0
+        ? delta > 0
+          ? 0
+          : enabledIndices.length - 1
+        : (cur + delta + enabledIndices.length) % enabledIndices.length;
+    setHighlighted(enabledIndices[nextPos]);
+  }
+
   return (
     <div className={classes("ui-field", className)}>
       <label htmlFor={id}>{label}</label>
       {name ? <input type="hidden" name={name} value={selectedValue} /> : null}
       <div ref={anchorRef} className="ui-combobox-anchor">
-        <input
-          id={id}
-          type="text"
-          role="combobox"
-          aria-expanded={open}
-          aria-controls={open ? listId : undefined}
-          aria-autocomplete="list"
-          aria-invalid={Boolean(error)}
-          aria-describedby={error ? `${id}-error` : undefined}
-          className="ui-input"
-          disabled={disabled}
-          placeholder={placeholder}
-          value={open ? query : selectedLabel}
-          onFocus={() => {
-            if (!disabled) {
-              updatePos();
-              setOpen(true);
-            }
-          }}
-          onCompositionStart={() => {
-            composingRef.current = true;
-          }}
-          onCompositionEnd={(event) => {
-            composingRef.current = false;
-            const val = (event.target as HTMLInputElement).value;
-            setQuery(val);
-            onSearch?.(val);
-          }}
-          onChange={(event) => {
-            const val = event.target.value;
-            setQuery(val);
-            if (!open) {
-              updatePos();
-              setOpen(true);
-            }
-            if (!composingRef.current) onSearch?.(val);
-          }}
-          onKeyDown={(event) => {
-            if (event.key === "Escape") {
-              setOpen(false);
-              setQuery("");
-            } else if (event.key === "ArrowDown" && filtered.length) {
-              event.preventDefault();
-              if (!open) {
+        {searchable ? (
+          <>
+            <input
+              id={id}
+              type="text"
+              role="combobox"
+              aria-expanded={open}
+              aria-controls={open ? listId : undefined}
+              aria-autocomplete="list"
+              aria-invalid={Boolean(error)}
+              aria-describedby={error ? `${id}-error` : undefined}
+              className="ui-input"
+              disabled={disabled}
+              placeholder={placeholder}
+              value={open ? query : selectedLabel}
+              onFocus={() => {
+                if (!disabled) {
+                  updatePos();
+                  setOpen(true);
+                }
+              }}
+              onCompositionStart={() => {
+                composingRef.current = true;
+              }}
+              onCompositionEnd={(event) => {
+                composingRef.current = false;
+                const val = (event.target as HTMLInputElement).value;
+                setQuery(val);
+                onSearch?.(val);
+              }}
+              onChange={(event) => {
+                const val = event.target.value;
+                setQuery(val);
+                if (!open) {
+                  updatePos();
+                  setOpen(true);
+                }
+                if (!composingRef.current) onSearch?.(val);
+              }}
+              onKeyDown={(event) => {
+                if (
+                  event.nativeEvent.isComposing ||
+                  composingRef.current ||
+                  event.keyCode === 229
+                ) {
+                  return;
+                }
+                if (event.key === "Escape") {
+                  setOpen(false);
+                  setQuery("");
+                } else if (event.key === "ArrowDown" && filtered.length) {
+                  event.preventDefault();
+                  if (!open) {
+                    updatePos();
+                    setOpen(true);
+                  }
+                  stepHighlight(1);
+                } else if (event.key === "ArrowUp" && filtered.length) {
+                  event.preventDefault();
+                  stepHighlight(-1);
+                } else if (event.key === "Home" && open && filtered.length) {
+                  event.preventDefault();
+                  stepHighlight("home");
+                } else if (event.key === "End" && open && filtered.length) {
+                  event.preventDefault();
+                  stepHighlight("end");
+                } else if (event.key === "Enter" && open && highlighted >= 0) {
+                  const opt = filtered[highlighted];
+                  if (opt && !opt.disabled && !loading && !error) {
+                    event.preventDefault();
+                    commitOption(opt.value);
+                  }
+                }
+              }}
+            />
+            <button
+              type="button"
+              className="ui-combobox-trigger"
+              disabled={disabled}
+              aria-label={`展开${label}`}
+              onClick={() => {
+                if (disabled) return;
+                if (open) {
+                  setOpen(false);
+                  setQuery("");
+                } else {
+                  updatePos();
+                  setOpen(true);
+                }
+              }}
+            >
+              <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="m4 6 4 4 4-4" />
+              </svg>
+            </button>
+          </>
+        ) : (
+          <button
+            id={id}
+            type="button"
+            role="combobox"
+            aria-haspopup="listbox"
+            aria-expanded={open}
+            aria-controls={open ? listId : undefined}
+            aria-invalid={Boolean(error)}
+            aria-describedby={error ? `${id}-error` : undefined}
+            className="ui-input ui-combobox-select-trigger"
+            disabled={disabled}
+            onClick={() => {
+              if (disabled) return;
+              if (open) {
+                setOpen(false);
+              } else {
                 updatePos();
+                const selIdx = filtered.findIndex((o) => o.value === selectedValue && !o.disabled);
+                setHighlighted(selIdx >= 0 ? selIdx : filtered.findIndex((o) => !o.disabled));
                 setOpen(true);
               }
-              setHighlighted((prev) => (prev + 1) % filtered.length);
-            } else if (event.key === "ArrowUp" && filtered.length) {
-              event.preventDefault();
-              setHighlighted((prev) => (prev - 1 + filtered.length) % filtered.length);
-            } else if (event.key === "Enter" && open && highlighted >= 0) {
-              const opt = filtered[highlighted];
-              if (opt && !opt.disabled && !loading && !error) {
+            }}
+            onKeyDown={(event) => {
+              if (event.nativeEvent.isComposing || event.keyCode === 229) return;
+              if (event.key === "Escape") {
+                setOpen(false);
+              } else if (event.key === "ArrowDown" && filtered.length) {
                 event.preventDefault();
-                commitOption(opt.value);
+                if (!open) {
+                  updatePos();
+                  setOpen(true);
+                }
+                stepHighlight(1);
+              } else if (event.key === "ArrowUp" && filtered.length) {
+                event.preventDefault();
+                if (!open) {
+                  updatePos();
+                  setOpen(true);
+                }
+                stepHighlight(-1);
+              } else if (event.key === "Home" && open && filtered.length) {
+                event.preventDefault();
+                stepHighlight("home");
+              } else if (event.key === "End" && open && filtered.length) {
+                event.preventDefault();
+                stepHighlight("end");
+              } else if (event.key === "Enter" || event.key === " ") {
+                event.preventDefault();
+                if (!open) {
+                  updatePos();
+                  const selIdx = filtered.findIndex((o) => o.value === selectedValue && !o.disabled);
+                  setHighlighted(selIdx >= 0 ? selIdx : filtered.findIndex((o) => !o.disabled));
+                  setOpen(true);
+                } else if (highlighted >= 0) {
+                  const opt = filtered[highlighted];
+                  if (opt && !opt.disabled && !loading && !error) {
+                    commitOption(opt.value);
+                  }
+                }
               }
-            }
-          }}
-        />
-        <button
-          type="button"
-          className="ui-combobox-trigger"
-          disabled={disabled}
-          aria-label={`展开${label}`}
-          onClick={() => {
-            if (disabled) return;
-            if (open) {
-              setOpen(false);
-              setQuery("");
-            } else {
-              updatePos();
-              setOpen(true);
-            }
-          }}
-        >
-          <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-            <path d="m4 6 4 4 4-4" />
-          </svg>
-        </button>
+            }}
+          >
+            <span className="ui-combobox-value">
+              {renderValue ? (
+                renderValue(selectedOption, selectedValue)
+              ) : selectedLabel ? (
+                selectedLabel
+              ) : (
+                <span className="ui-combobox-placeholder">{placeholder}</span>
+              )}
+            </span>
+            <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="m4 6 4 4 4-4" />
+            </svg>
+          </button>
+        )}
       </div>
       {error ? (
         <div id={`${id}-error`} className="ui-error" role="alert">
@@ -451,33 +583,44 @@ export function UiCombobox({
                 ) : null}
                 {!loading && !error && !filtered.length ? (
                   <p className="ui-menu-message" role="status">
-                    没有匹配的选项
+                    {emptyText}
                   </p>
                 ) : null}
-                {filtered.map((option, idx) => (
-                  <div
-                    key={option.value}
-                    role="option"
-                    aria-selected={option.value === selectedValue}
-                    aria-disabled={option.disabled || loading || Boolean(error) || undefined}
-                    data-disabled={option.disabled || loading || Boolean(error) || undefined}
-                    data-highlighted={highlighted === idx || undefined}
-                    className="ui-menu-item"
-                    onMouseEnter={() => setHighlighted(idx)}
-                    onClick={() => {
-                      if (option.disabled || loading || error) return;
-                      commitOption(option.value);
-                    }}
-                  >
-                    <span>
-                      {option.label}
-                      {option.description ? <small>{option.description}</small> : null}
-                    </span>
-                    {option.value === selectedValue ? (
-                      <span aria-hidden="true">✓</span>
-                    ) : null}
-                  </div>
-                ))}
+                {filtered.map((option, idx) => {
+                  const isSelected = option.value === selectedValue;
+                  const isHighlighted = highlighted === idx;
+                  return (
+                    <div
+                      key={option.value}
+                      role="option"
+                      aria-selected={isSelected}
+                      aria-disabled={option.disabled || loading || Boolean(error) || undefined}
+                      data-disabled={option.disabled || loading || Boolean(error) || undefined}
+                      data-highlighted={isHighlighted || undefined}
+                      className="ui-menu-item"
+                      onMouseEnter={() => setHighlighted(idx)}
+                      onClick={() => {
+                        if (option.disabled || loading || error) return;
+                        commitOption(option.value);
+                      }}
+                    >
+                      {renderOption ? (
+                        renderOption(option, {
+                          selected: isSelected,
+                          highlighted: isHighlighted,
+                        })
+                      ) : (
+                        <>
+                          <span>
+                            {option.label}
+                            {option.description ? <small>{option.description}</small> : null}
+                          </span>
+                          {isSelected ? <span aria-hidden="true">✓</span> : null}
+                        </>
+                      )}
+                    </div>
+                  );
+                })}
               </div>
             </div>
           </div>,
@@ -523,6 +666,7 @@ export interface UiBottomNavProps {
   primaryActionLabel?: string;
   secondaryItems?: ReadonlyArray<BottomNavSecondaryItem>;
   label?: string;
+  scrim?: boolean;
   renderIcon?: (item: BottomNavItem, active: boolean) => ReactNode;
   onPrimaryAction?: () => void;
   onSelectSecondary?: (id: string) => void;
@@ -538,6 +682,7 @@ export function UiBottomNav({
   primaryActionLabel,
   secondaryItems = [],
   label = "底部导航",
+  scrim = false,
   renderIcon,
   onPrimaryAction,
   onSelectSecondary,
@@ -644,6 +789,7 @@ export function UiBottomNav({
       className={classes("ui-bottom-nav", className)}
       data-variant={variant}
       data-kinetic={isKinetic ? "true" : undefined}
+      data-scrim={scrim ? "true" : undefined}
       data-step={stepState.parity}
       aria-label={label}
       style={
@@ -656,6 +802,7 @@ export function UiBottomNav({
         } as CSSProperties
       }
     >
+      {scrim ? <span className="ui-bottom-nav-scrim" aria-hidden="true" /> : null}
       {variant === "notch-island" && items.length ? (
         <div className="ui-bn-notch-clip" aria-hidden="true">
           <svg className="ui-bn-notch-svg" viewBox="0 0 1200 68" preserveAspectRatio="none">
@@ -944,6 +1091,7 @@ export function UiCommand({
   const [internalOpen, setInternalOpen] = useState(defaultOpen);
   const [query, setQuery] = useState("");
   const [highlighted, setHighlighted] = useState(0);
+  const composingRef = useRef(false);
   const optionRefs = useRef<Array<HTMLButtonElement | null>>([]);
   const resolvedOpen = open !== undefined ? open : internalOpen;
 
@@ -1068,8 +1216,21 @@ export function UiCommand({
           aria-label="搜索命令"
           placeholder={placeholder}
           value={query}
+          onCompositionStart={() => {
+            composingRef.current = true;
+          }}
+          onCompositionEnd={() => {
+            composingRef.current = false;
+          }}
           onChange={(e) => setQuery(e.target.value)}
           onKeyDown={(e) => {
+            if (
+              e.nativeEvent.isComposing ||
+              composingRef.current ||
+              e.keyCode === 229
+            ) {
+              return;
+            }
             if (!results.length) return;
             if (e.key === "ArrowDown") {
               e.preventDefault();

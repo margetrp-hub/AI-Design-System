@@ -18,9 +18,14 @@ import * as ReactAi from "../packages/react/dist/ai-entry.js";
 import * as ReactEffects from "../packages/react/dist/effects-entry.js";
 import * as Effects from "../packages/effects/index.js";
 
-test("React subpath exports expose all 290 components without overlap errors", () => {
+test("React subpath exports expose all 295 components without overlap errors", () => {
   const names = Object.keys(ReactAll).filter((key) => /^Ui[A-Z]/.test(key));
-  assert.equal(names.length, 290, `Expected 290 Ui* exports, got ${names.length}: ${names.join(", ")}`);
+  assert.equal(names.length, 295, `Expected 295 Ui* exports, got ${names.length}: ${names.join(", ")}`);
+  assert.ok("UiLayout" in ReactCore);
+  assert.ok("UiResizable" in ReactCore);
+  assert.ok("UiSpotlight" in ReactEffects);
+  assert.ok("UiTransition" in ReactEffects);
+  assert.ok("UiMotionSurface" in ReactEffects);
   assert.ok("UiSlider" in ReactCore);
   assert.ok("UiPinInput" in ReactCore);
   assert.ok("UiCarousel" in ReactCore);
@@ -1143,8 +1148,87 @@ test("v1.24 9-standards primitives: undo normalization, 0-CLS async stage, conci
     },
   });
   assert.equal(fromOnUndo?.label, "撤回");
+  assert.match(fromOnUndo?.shortcut ?? "", /^(⌘Z|Ctrl\+Z)$/);
   fromOnUndo?.onClick();
   assert.equal(undone, 11);
+
+  const parityV145Html = renderToStaticMarkup(
+    h(
+      ReactCore.UiTheme,
+      { theme: "liquid", forceGlass: true },
+      h(ReactEffects.UiSpotlight, { label: "光晕区" }, "内容"),
+      h(ReactEffects.UiTransition, { show: true, preset: "fade" }, "过渡内容"),
+      h(ReactEffects.UiMotionSurface, { effect: "tilt" }, "倾斜面"),
+      h(
+        ReactCore.UiLayout,
+        {
+          pattern: "sidebar",
+          label: "工作台",
+          header: "顶栏",
+          navigation: "导航",
+          aside: "侧栏",
+          footer: "页脚",
+        },
+        "主体",
+      ),
+      h(ReactCore.UiResizable, {
+        label: "分栏",
+        defaultSize: 40,
+        first: "左",
+        second: "右",
+      }),
+      h(ReactCore.UiBadge, {
+        tone: "danger",
+        variant: "compound",
+        emphasis: "body",
+        prefix: "#6",
+        value: "分组缺失",
+      }),
+      h(ReactCore.UiTabs, {
+        label: "分段",
+        variant: "segment",
+        size: "sm",
+        block: true,
+        hidePanels: true,
+        items: [{ value: "a", label: "总览", badge: 3 }],
+      }),
+      h(ReactCore.UiRollingNumber, { value: "$10.00", align: "end" }),
+      h(ReactCore.UiBottomNav, {
+        scrim: true,
+        items: [{ id: "home", label: "首页" }],
+      }),
+      h(ReactCore.UiCombobox, {
+        label: "模型",
+        searchable: false,
+        value: "a",
+        options: [{ value: "a", label: "Model A" }],
+      }),
+      h(ReactCore.UiSelect, {
+        label: "档位",
+        portal: true,
+        value: "pro",
+        options: [{ value: "pro", label: "专业版" }],
+      }),
+      h(ReactCore.UiAppearancePicker, {
+        inline: true,
+        decorations: ReactCore.DEFAULT_DECORATIONS,
+        decoration: "aurora",
+      }),
+    ),
+  );
+  assert.match(parityV145Html, /class="ui-spotlight"/);
+  assert.match(parityV145Html, /class="ui-transition"/);
+  assert.match(parityV145Html, /class="ui-motion-surface"/);
+  assert.match(parityV145Html, /class="ui-layout"/);
+  assert.match(parityV145Html, /class="ui-resizable"/);
+  assert.match(parityV145Html, /data-emphasis="body"/);
+  assert.match(parityV145Html, /data-size="sm"/);
+  assert.match(parityV145Html, /data-block="true"/);
+  assert.match(parityV145Html, /class="ui-tab-badge"/);
+  assert.match(parityV145Html, /data-align="end"/);
+  assert.match(parityV145Html, /class="ui-bottom-nav-scrim"/);
+  assert.match(parityV145Html, /ui-combobox-select-trigger/);
+  assert.match(parityV145Html, /极光流彩/);
 
   const edgeHtml = renderToStaticMarkup(
     h(

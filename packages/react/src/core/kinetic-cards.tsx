@@ -23,6 +23,7 @@ const DIGITS = ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9"] as const;
 
 export interface UiRollingNumberProps {
   value: string | number;
+  align?: "start" | "center" | "end";
   className?: string;
   style?: CSSProperties;
   ariaLabel?: string;
@@ -30,6 +31,7 @@ export interface UiRollingNumberProps {
 
 export function UiRollingNumber({
   value,
+  align = "start",
   className,
   style,
   ariaLabel,
@@ -40,21 +42,23 @@ export function UiRollingNumber({
   return (
     <span
       className={classes("ui-rolling-num", className)}
+      data-align={align}
       style={style}
       aria-label={ariaLabel ?? text}
     >
       {chars.map((ch, idx) => {
+        const revIdx = chars.length - 1 - idx;
         const isDigit = ch >= "0" && ch <= "9";
         if (!isDigit) {
           return (
-            <span key={`s-${idx}-${ch}`} className="ui-rolling-static" aria-hidden="true">
+            <span key={`s-${revIdx}-${ch}`} className="ui-rolling-static" aria-hidden="true">
               {ch}
             </span>
           );
         }
         const digitNum = Number(ch);
         return (
-          <span key={`d-${idx}`} className="ui-rolling-slot" aria-hidden="true">
+          <span key={`d-${revIdx}`} className="ui-rolling-slot" aria-hidden="true">
             <span
               className="ui-rolling-ribbon"
               style={{ transform: `translateY(-${digitNum * 10}%)` }}

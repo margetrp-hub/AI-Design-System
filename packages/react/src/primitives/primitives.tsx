@@ -50,6 +50,7 @@ export interface UiThemeOptions extends TokenOptions {
   material?: Material;
   glassVariant?: "clear" | "regular" | "tinted";
   transparency?: number;
+  forceGlass?: boolean;
   decoration?: Decoration;
   buttonFeel?: ButtonFeel;
   locale?: UiLocale;
@@ -178,6 +179,7 @@ export function themeAttributes(
     "data-ui-decoration": theme.decoration ?? "none",
     "data-ui-button-feel": theme.buttonFeel ?? "standard",
     "data-ui-motion": theme.motion,
+    ...(theme.forceGlass === true ? { "data-ui-force-glass": "true" } : {}),
     ...(normalizedLocale ? { lang: normalizedLocale } : {}),
     ...(resolvedDir ? { dir: resolvedDir } : {}),
     style: {
@@ -211,10 +213,12 @@ export function useUiPortalThemeProps(extraClass = "ui-portal") {
     const glassCtx = resolveThemePreset(ctx);
     const isGlassTheme =
       glassCtx.design === "ios" || glassCtx.design === "glass" || glassCtx.material === "liquid";
+    const enableForceGlass =
+      ctx.forceGlass === false ? false : ctx.forceGlass === true || forceGlass || isGlassTheme;
     return {
       className: classes("ui-theme", extraClass),
       ...themeAttributes(ctx),
-      ...(forceGlass || isGlassTheme ? { "data-ui-force-glass": "true" } : {}),
+      ...(enableForceGlass ? { "data-ui-force-glass": "true" } : {}),
     };
   }
   if (
@@ -249,6 +253,7 @@ export function UiTheme({
   material,
   glassVariant,
   transparency,
+  forceGlass,
   decoration,
   buttonFeel,
   motion,
@@ -286,6 +291,7 @@ export function UiTheme({
     material,
     glassVariant,
     transparency,
+    forceGlass,
     decoration,
     buttonFeel,
     motion,
@@ -946,6 +952,7 @@ export const UiSurface = forwardRef<HTMLDivElement, UiSurfaceProps>(
 export interface UiBadgeProps extends Omit<ComponentPropsWithoutRef<"span">, "prefix"> {
   tone?: "neutral" | "accent" | "info" | "success" | "warning" | "danger";
   variant?: "pill" | "dot" | "compound" | "quiet";
+  emphasis?: "prefix" | "body";
   prefix?: ReactNode;
   mono?: boolean;
   color?: CategoryColor;
@@ -957,6 +964,7 @@ export interface UiBadgeProps extends Omit<ComponentPropsWithoutRef<"span">, "pr
 export function UiBadge({
   tone = "neutral",
   variant,
+  emphasis = "prefix",
   prefix,
   mono = false,
   color,
@@ -987,6 +995,11 @@ export function UiBadge({
       className={classes("ui-badge", className)}
       data-tone={tone}
       data-variant={resolvedVariant !== "pill" ? resolvedVariant : undefined}
+      data-emphasis={
+        resolvedVariant === "compound" && emphasis === "body"
+          ? "body"
+          : undefined
+      }
       data-mono={mono ? "true" : undefined}
       data-ui-color={tone === "neutral" ? color : undefined}
       data-pop={popping ? "true" : undefined}

@@ -1116,12 +1116,14 @@ export function runDoctor() {
     { id: "styles/languages.css", files: [path.join(root, "packages/styles/languages.css")], maxRawBytes: 68 * 1024, maxGzipBytes: 14 * 1024 },
     { id: "styles/effects.css", files: [path.join(root, "packages/styles/effects.css")], maxRawBytes: 64 * 1024, maxGzipBytes: 14 * 1024 },
     { id: "styles/ai.css", files: [path.join(root, "packages/styles/ai.css")], maxRawBytes: 62 * 1024, maxGzipBytes: 12 * 1024 },
-    { id: "styles/kinetic.css", files: [path.join(root, "packages/styles/kinetic.css")], maxRawBytes: 56 * 1024, maxGzipBytes: 10 * 1024 },
+    // v1.45.0: +4KB raw on kinetic.css for tokenized liquid porcelain hairlines & UiRollingNumber align; gzip cap unchanged.
+    { id: "styles/kinetic.css", files: [path.join(root, "packages/styles/kinetic.css")], maxRawBytes: 60 * 1024, maxGzipBytes: 10 * 1024 },
     { id: "styles/desktop-shell.css", files: [path.join(root, "packages/styles/desktop-shell.css")], maxRawBytes: 28 * 1024, maxGzipBytes: 6 * 1024 },
     { id: "effects/index.js", files: [path.join(root, "packages/effects/index.js")], maxRawBytes: 80 * 1024, maxGzipBytes: 22 * 1024 },
     { id: "stream/index.js", files: [path.join(root, "packages/stream/index.js")], maxRawBytes: 16 * 1024, maxGzipBytes: 6 * 1024 },
     { id: "ui/dist/*.js", files: collectJsFiles(path.join(root, "packages/ui/dist")), maxRawBytes: 752 * 1024, maxGzipBytes: 184 * 1024 },
-    { id: "react/dist/**/*.js", files: collectJsFiles(path.join(root, "packages/react/dist")), maxRawBytes: 756 * 1024, maxGzipBytes: 164 * 1024 },
+    // v1.45.0: +5 React parity components (UiSpotlight, UiLayout, UiResizable, UiTransition, UiMotionSurface) + popover calendar/portal select.
+    { id: "react/dist/**/*.js", files: collectJsFiles(path.join(root, "packages/react/dist")), maxRawBytes: 820 * 1024, maxGzipBytes: 180 * 1024 },
   ];
 
   const missingArtifacts = budgetSpecs
