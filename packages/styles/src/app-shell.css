@@ -37,8 +37,8 @@
   overflow-y: auto;
   border-right: 1px solid var(--ui-border-panel, var(--ui-border));
   background: var(--ui-rail-fill, var(--ui-surface-sunken, var(--ui-surface)));
-  backdrop-filter: var(--ui-glass-filter, none);
   -webkit-backdrop-filter: var(--ui-glass-filter, none);
+  backdrop-filter: var(--ui-glass-filter, none);
   transition: width var(--ui-normal, 220ms) var(--ui-ease-out-soft, ease-out);
 }
 .ui-app-shell-body { display: flex; flex-direction: column; min-width: 0; min-height: 100dvh; }
@@ -67,8 +67,8 @@
   padding: var(--ui-space-2) var(--ui-space-5);
   border-bottom: 1px solid var(--ui-border-panel, var(--ui-border));
   background: color-mix(in srgb, var(--ui-surface-sunken, var(--ui-surface)) 82%, transparent);
-  backdrop-filter: blur(var(--ui-blur-lg)) saturate(1.7);
   -webkit-backdrop-filter: blur(var(--ui-blur-lg)) saturate(1.7);
+  backdrop-filter: blur(var(--ui-blur-lg)) saturate(1.7);
 }
 .ui-topbar-titles { display: grid; gap: 1px; min-width: 0; }
 .ui-topbar-title { font-size: var(--ui-font-lead); font-weight: var(--ui-weight-strong, 650); color: var(--ui-text-strong, var(--ui-text)); letter-spacing: -0.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -243,8 +243,8 @@
 .ui-instance-switcher-option[aria-disabled="true"] { opacity: .5; cursor: not-allowed; }
 .ui-user-menu-popover, .ui-instance-switcher-popover, .ui-instance-menu {
   background: color-mix(in srgb, var(--ui-raised, var(--ui-surface)) 88%, transparent);
-  backdrop-filter: blur(var(--ui-blur-lg)) saturate(1.8);
   -webkit-backdrop-filter: blur(var(--ui-blur-lg)) saturate(1.8);
+  backdrop-filter: blur(var(--ui-blur-lg)) saturate(1.8);
   border: 1px solid color-mix(in srgb, var(--ui-lg-edge-light) 45%, var(--ui-border));
   box-shadow: var(--ui-lg-inner-glow, var(--ui-rim-top)), var(--ui-lg-shadow, var(--ui-shadow-optical-lg));
 }

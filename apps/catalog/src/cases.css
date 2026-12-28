@@ -183,16 +183,8 @@
   pointer-events: none;
   container-type: inline-size;
   contain: strict;
-  mask-image: linear-gradient(to bottom, #000 68%, transparent 98%);
   -webkit-mask-image: linear-gradient(to bottom, #000 68%, transparent 98%);
-}
-.case-library-thumbnail::after {
-  content: "";
-  position: absolute;
-  inset: auto 0 0;
-  height: 36px;
-  background: linear-gradient(to bottom, transparent, var(--ui-panel-fill, var(--ui-surface)));
-  pointer-events: none;
+  mask-image: linear-gradient(to bottom, #000 68%, transparent 98%);
 }
 .case-library-thumbnail > .ui-design-case {
   width: 1000px;

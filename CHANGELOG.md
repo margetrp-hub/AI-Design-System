@@ -5,6 +5,22 @@ All notable changes to **OHLao Craft UI** (`@ai-design-system/*`) are documented
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.44.2] - 2026-12-28
+
+### Changed & Fixed (Obsidian `UiGlowBorder`, Rim-Only `UiCraftCard`, Full-Chain Liquid Glass & Formal Release Pipeline)
+
+- **Restored `UiGlowBorder` to Pure Rim-Only Obsidian Cold-Blue Beam (`packages/styles/effects.css`, `tests/effects.test.mjs`)**:
+  - Removed the blurred outer `:after` fog halo completely so `UiGlowBorder` renders the original razor-sharp cold-blue + specular white (`#ffffffe6`) laser beam gliding directly along the dark obsidian rim with zero outer smog.
+- **Prevented `UiCraftCard` Center Glare Bleed in Translucent/Dark Glass (`packages/styles/src/kinetic.css`)**:
+  - Added 1px rim `mask-composite: exclude` / `-webkit-mask-composite: xor` to `.ui-craft-card[data-surface="porcelain"]::before` so hover glow stays strictly along the bevel edge even over crystal-clear Liquid Glass cards.
+- **Full-Chain Liquid Glass `0%–100%` & LightningCSS `backdrop-filter` Ordering (`packages/styles/src/{appearance-picker,liquid-glass,core-base,visual-weight,micro-interactions,app-shell,charts,desktop-shell}.css`, `packages/styles/languages.css`, `packages/react/src/shell/appearance-picker.tsx`, `packages/react/src/primitives/primitives.tsx`, `apps/catalog/src/**`)**:
+  - Swapped all inverted `backdrop-filter` / `-webkit-backdrop-filter` pairs (and added missing `-webkit-` prefixes) so Vite 8 / LightningCSS never strips standard `backdrop-filter`.
+  - Lowered `ios` / `.ui-ap-panel` glass tint floor to `0%`, made `.ui-ap-panel` interior cards/bars translucent under Liquid Glass, excluded `.ui-popover:has(> .ui-ap-panel)` from 98.6% overlay fill, restored dark `ios` `--ui-content-filter`, fixed React slider `{`${activeFrost}%`}` text-node freeze after dragging, and refined light `warning` tokens (`#a14908` / `#fffbeb`) to crisp warm amber porcelain glaze.
+  - Fixed unitless `max(0, ...)` concentric radii in `core-base.css`, preserved C2 glaze on `.ui-badge[data-ui-color]`, and removed opaque `.case-library-thumbnail::after` band.
+- **Integrated PR #16 & PR #17 (`docs/`, `scripts/{release-manifest,check-consumer-pin}.mjs`, `.github/workflows/release.yml`, `tests/docs-version.test.mjs`, `packages/react/src/**`)**:
+  - Added React parity for `UiTagsInput` (`delimiter` / `addOnBlur`), `UiNumberInput` (`Home`/`End`/`PageUp`/`PageDown` + `aria-valuetext`), and `UiSlider` (track click thumb focus), plus synced baseline docs and doc-version gate.
+  - Hardened GitHub Release workflow with `SHA256SUMS`, `release-manifest.json`, consumer pin gate, and build provenance attestations.
+
 ## [1.44.1] - 2026-12-26
 
 ### Fixed (Live Liquid Glass Frost Slider, Reduced-Transparency Portal Guard & Catalog Cases/Shell Glass)

@@ -182,7 +182,7 @@ export function themeAttributes(
     ...(resolvedDir ? { dir: resolvedDir } : {}),
     style: {
       "--ui-font-scale": Math.max(0.8, Math.min(1.25, theme.scale ?? 1)),
-      "--ui-glass-tint": `${100 - Math.max(0, Math.min(100, theme.transparency ?? 72))}%`,
+      "--ui-glass-tint": `${100 - Math.max(0, Math.min(100, theme.transparency ?? (theme.design === "ios" ? 86 : 72)))}%`,
     } as CSSProperties,
   };
 }
@@ -203,10 +203,17 @@ export function useUiLocale() {
 
 export function useUiPortalThemeProps(extraClass = "ui-portal") {
   const ctx = useContext(ThemeContext);
+  const forceGlass =
+    typeof document !== "undefined" &&
+    document.documentElement.getAttribute("data-ui-force-glass") === "true";
   if (ctx) {
+    const glassCtx = resolveThemePreset(ctx);
+    const isGlassTheme =
+      glassCtx.design === "ios" || glassCtx.design === "glass" || glassCtx.material === "liquid";
     return {
       className: classes("ui-theme", extraClass),
       ...themeAttributes(ctx),
+      ...(forceGlass || isGlassTheme ? { "data-ui-force-glass": "true" } : {}),
     };
   }
   if (

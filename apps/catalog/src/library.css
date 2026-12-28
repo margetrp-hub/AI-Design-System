@@ -189,7 +189,7 @@
   border: var(--ui-stroke) solid color-mix(in srgb, var(--ui-frame) 88%, transparent);
   border-radius: var(--ui-panel-radius);
   background: var(--ui-panel-fill);
-  backdrop-filter: var(--ui-content-filter);
+  -webkit-backdrop-filter: var(--ui-content-filter);backdrop-filter: var(--ui-content-filter);
   box-shadow: var(--ui-shadow);
   min-width: 0;
   contain: layout style;
@@ -310,7 +310,7 @@
 .demo-card-body,
 .stage-panel-card > .ui-panel-body {
   padding: 22px 20px;
-  background-color: color-mix(in srgb, var(--ui-soft) 30%, var(--ui-surface));
+  background-color: color-mix(in srgb, var(--ui-soft) 18%, transparent);
   background-image: radial-gradient(
     color-mix(in srgb, var(--ui-border) 50%, transparent) 0.75px,
     transparent 0.75px

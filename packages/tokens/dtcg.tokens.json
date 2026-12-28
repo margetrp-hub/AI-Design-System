@@ -64,11 +64,11 @@
       },
       "warning": {
         "$type": "color",
-        "$value": "#815009"
+        "$value": "#a14908"
       },
       "warning-soft": {
         "$type": "color",
-        "$value": "#fff2d7"
+        "$value": "#fffbeb"
       },
       "danger": {
         "$type": "color",
@@ -503,11 +503,11 @@
         },
         "warning": {
           "$type": "color",
-          "$value": "#815009"
+          "$value": "#a14908"
         },
         "warning-soft": {
           "$type": "color",
-          "$value": "#fff2d7"
+          "$value": "#fffbeb"
         },
         "danger": {
           "$type": "color",
@@ -941,11 +941,11 @@
         },
         "warning": {
           "$type": "color",
-          "$value": "#815009"
+          "$value": "#a14908"
         },
         "warning-soft": {
           "$type": "color",
-          "$value": "#fff2d7"
+          "$value": "#fffbeb"
         },
         "danger": {
           "$type": "color",
@@ -1379,11 +1379,11 @@
         },
         "warning": {
           "$type": "color",
-          "$value": "#815009"
+          "$value": "#a14908"
         },
         "warning-soft": {
           "$type": "color",
-          "$value": "#fff2d7"
+          "$value": "#fffbeb"
         },
         "danger": {
           "$type": "color",
@@ -1817,11 +1817,11 @@
         },
         "warning": {
           "$type": "color",
-          "$value": "#815009"
+          "$value": "#a14908"
         },
         "warning-soft": {
           "$type": "color",
-          "$value": "#fff2d7"
+          "$value": "#fffbeb"
         },
         "danger": {
           "$type": "color",
@@ -2255,11 +2255,11 @@
         },
         "warning": {
           "$type": "color",
-          "$value": "#815009"
+          "$value": "#a14908"
         },
         "warning-soft": {
           "$type": "color",
-          "$value": "#fff2d7"
+          "$value": "#fffbeb"
         },
         "danger": {
           "$type": "color",
@@ -2693,11 +2693,11 @@
         },
         "warning": {
           "$type": "color",
-          "$value": "#815009"
+          "$value": "#a14908"
         },
         "warning-soft": {
           "$type": "color",
-          "$value": "#fff2d7"
+          "$value": "#fffbeb"
         },
         "danger": {
           "$type": "color",
@@ -3131,11 +3131,11 @@
         },
         "warning": {
           "$type": "color",
-          "$value": "#815009"
+          "$value": "#a14908"
         },
         "warning-soft": {
           "$type": "color",
-          "$value": "#fff2d7"
+          "$value": "#fffbeb"
         },
         "danger": {
           "$type": "color",
@@ -3569,11 +3569,11 @@
         },
         "warning": {
           "$type": "color",
-          "$value": "#815009"
+          "$value": "#a14908"
         },
         "warning-soft": {
           "$type": "color",
-          "$value": "#fff2d7"
+          "$value": "#fffbeb"
         },
         "danger": {
           "$type": "color",
@@ -4007,11 +4007,11 @@
         },
         "warning": {
           "$type": "color",
-          "$value": "#815009"
+          "$value": "#a14908"
         },
         "warning-soft": {
           "$type": "color",
-          "$value": "#fff2d7"
+          "$value": "#fffbeb"
         },
         "danger": {
           "$type": "color",
@@ -4445,11 +4445,11 @@
         },
         "warning": {
           "$type": "color",
-          "$value": "#815009"
+          "$value": "#a14908"
         },
         "warning-soft": {
           "$type": "color",
-          "$value": "#fff2d7"
+          "$value": "#fffbeb"
         },
         "danger": {
           "$type": "color",
@@ -4883,11 +4883,11 @@
         },
         "warning": {
           "$type": "color",
-          "$value": "#815009"
+          "$value": "#a14908"
         },
         "warning-soft": {
           "$type": "color",
-          "$value": "#fff2d7"
+          "$value": "#fffbeb"
         },
         "danger": {
           "$type": "color",
@@ -5321,11 +5321,11 @@
         },
         "warning": {
           "$type": "color",
-          "$value": "#815009"
+          "$value": "#a14908"
         },
         "warning-soft": {
           "$type": "color",
-          "$value": "#fff2d7"
+          "$value": "#fffbeb"
         },
         "danger": {
           "$type": "color",
@@ -5759,11 +5759,11 @@
         },
         "warning": {
           "$type": "color",
-          "$value": "#815009"
+          "$value": "#a14908"
         },
         "warning-soft": {
           "$type": "color",
-          "$value": "#fff2d7"
+          "$value": "#fffbeb"
         },
         "danger": {
           "$type": "color",
@@ -6197,11 +6197,11 @@
         },
         "warning": {
           "$type": "color",
-          "$value": "#815009"
+          "$value": "#a14908"
         },
         "warning-soft": {
           "$type": "color",
-          "$value": "#fff2d7"
+          "$value": "#fffbeb"
         },
         "danger": {
           "$type": "color",
@@ -6635,11 +6635,11 @@
         },
         "warning": {
           "$type": "color",
-          "$value": "#815009"
+          "$value": "#a14908"
         },
         "warning-soft": {
           "$type": "color",
-          "$value": "#fff2d7"
+          "$value": "#fffbeb"
         },
         "danger": {
           "$type": "color",
@@ -7073,11 +7073,11 @@
         },
         "warning": {
           "$type": "color",
-          "$value": "#815009"
+          "$value": "#a14908"
         },
         "warning-soft": {
           "$type": "color",
-          "$value": "#fff2d7"
+          "$value": "#fffbeb"
         },
         "danger": {
           "$type": "color",
@@ -7511,11 +7511,11 @@
         },
         "warning": {
           "$type": "color",
-          "$value": "#815009"
+          "$value": "#a14908"
         },
         "warning-soft": {
           "$type": "color",
-          "$value": "#fff2d7"
+          "$value": "#fffbeb"
         },
         "danger": {
           "$type": "color",
@@ -7949,11 +7949,11 @@
         },
         "warning": {
           "$type": "color",
-          "$value": "#815009"
+          "$value": "#a14908"
         },
         "warning-soft": {
           "$type": "color",
-          "$value": "#fff2d7"
+          "$value": "#fffbeb"
         },
         "danger": {
           "$type": "color",
@@ -8387,11 +8387,11 @@
         },
         "warning": {
           "$type": "color",
-          "$value": "#815009"
+          "$value": "#a14908"
         },
         "warning-soft": {
           "$type": "color",
-          "$value": "#fff2d7"
+          "$value": "#fffbeb"
         },
         "danger": {
           "$type": "color",
@@ -8825,11 +8825,11 @@
         },
         "warning": {
           "$type": "color",
-          "$value": "#815009"
+          "$value": "#a14908"
         },
         "warning-soft": {
           "$type": "color",
-          "$value": "#fff2d7"
+          "$value": "#fffbeb"
         },
         "danger": {
           "$type": "color",
@@ -9263,11 +9263,11 @@
         },
         "warning": {
           "$type": "color",
-          "$value": "#815009"
+          "$value": "#a14908"
         },
         "warning-soft": {
           "$type": "color",
-          "$value": "#fff2d7"
+          "$value": "#fffbeb"
         },
         "danger": {
           "$type": "color",
@@ -9701,11 +9701,11 @@
         },
         "warning": {
           "$type": "color",
-          "$value": "#815009"
+          "$value": "#a14908"
         },
         "warning-soft": {
           "$type": "color",
-          "$value": "#fff2d7"
+          "$value": "#fffbeb"
         },
         "danger": {
           "$type": "color",

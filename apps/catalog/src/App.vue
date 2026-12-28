@@ -365,7 +365,10 @@ const forceGlassPreview = computed(
     view.value !== "compose" &&
     (appearance.value.design === "ios" ||
       appearance.value.design === "glass" ||
-      appearance.value.material === "liquid") &&
+      appearance.value.design === "obsidian" ||
+      appearance.value.material === "liquid" ||
+      appearance.value.material === "glass" ||
+      appearance.value.material === "frosted") &&
     !respectSystemReduce.value,
 );
 watchEffect(() => {

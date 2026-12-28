@@ -705,6 +705,13 @@ export function UiNumberInput({
             aria-valuemin={min}
             aria-valuemax={max}
             aria-valuenow={current}
+            aria-valuetext={
+              current === undefined
+                ? undefined
+                : unit
+                  ? `${formatted} ${unit}`
+                  : formatted
+            }
             aria-describedby={
               [field.describedby, unit ? `${field.id}-unit` : undefined]
                 .filter(Boolean)
@@ -729,6 +736,28 @@ export function UiNumberInput({
               } else if (event.key === "ArrowDown") {
                 event.preventDefault();
                 stepBy(-step);
+              } else if (event.key === "PageUp") {
+                event.preventDefault();
+                stepBy(step * 10);
+              } else if (event.key === "PageDown") {
+                event.preventDefault();
+                stepBy(-step * 10);
+              } else if (event.key === "Home" && min !== undefined) {
+                event.preventDefault();
+                if (!disabled && !readOnly) {
+                  const clamped = snapAndClampNumber(min, min, max, step);
+                  commitNumber(clamped);
+                  if (focused)
+                    setDraft(clamped === undefined ? "" : String(clamped));
+                }
+              } else if (event.key === "End" && max !== undefined) {
+                event.preventDefault();
+                if (!disabled && !readOnly) {
+                  const clamped = snapAndClampNumber(max, min, max, step);
+                  commitNumber(clamped);
+                  if (focused)
+                    setDraft(clamped === undefined ? "" : String(clamped));
+                }
               } else if (event.key === "Enter" && !readOnly) {
                 event.preventDefault();
                 commitDraft(draft);

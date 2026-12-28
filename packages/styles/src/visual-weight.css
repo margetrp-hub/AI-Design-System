@@ -70,7 +70,7 @@
    background: var(--ui-panel-fill) resolve to the anchor; the doubled
    selector outranks design-scoped panel rules for direct backgrounds. */
 .ui-panel[data-emphasis="raised"],
-.ui-theme[data-ui-design] .ui-panel[data-emphasis="raised"] {
+.ui-theme[data-ui-design]:not([data-ui-design="ios"]):not([data-ui-material="liquid"]) .ui-panel[data-emphasis="raised"] {
   --ui-panel-fill: var(--ui-surface-raised);
   background: var(--ui-surface-raised);
   border-color: var(--ui-border-panel);

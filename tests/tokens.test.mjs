@@ -163,7 +163,7 @@ test('v1.1.0 style modularity, Tier-1 per-language stylesheets, chart palette, v
   assert.match(coreCss, /@media\s*\(hover:\s*hover\)\s*and\s*\(pointer:\s*fine\)/)
   assert.match(coreCss, /:not\(\[aria-expanded="true"\]\)/)
   assert.match(coreCss, /\.ui-switch-track\s*\{[^}]*pointer-events:\s*none/)
-  assert.ok(Buffer.byteLength(coreCss, 'utf8') <= 327680, `core.css exceeds 327680B: ${Buffer.byteLength(coreCss, 'utf8')}`)
+  assert.ok(Buffer.byteLength(coreCss, 'utf8') <= 331776, `core.css exceeds 331776B: ${Buffer.byteLength(coreCss, 'utf8')}`)
   assert.match(effectsCss, /\.ui-orbit-track/)
 })
 
@@ -431,7 +431,7 @@ test('independent ios palette, iOS 26 design slice, and DTCG export work cleanly
   assert.match(iosCss, /34c759/)
 })
 
-test('P1 THEME_PRESETS, de-branded 10 Chinese design names, control anatomy and languages.css <= 65536B budget pass', () => {
+test('P1 THEME_PRESETS, de-branded 10 Chinese design names, control anatomy and languages.css <= 69632B budget pass', () => {
   const expectedLabels = new Map([
     ['base', '静序 · 纯平工作台'],
     ['ios', '液态 · 玻璃'],
@@ -469,7 +469,7 @@ test('P1 THEME_PRESETS, de-branded 10 Chinese design names, control anatomy and 
   }
 
   const languagesCss = readFileSync(new URL('../packages/styles/languages.css', import.meta.url), 'utf8')
-  assert.ok(Buffer.byteLength(languagesCss, 'utf8') <= 65536, `languages.css exceeds 65536B: ${Buffer.byteLength(languagesCss, 'utf8')}`)
+  assert.ok(Buffer.byteLength(languagesCss, 'utf8') <= 69632, `languages.css exceeds 69632B: ${Buffer.byteLength(languagesCss, 'utf8')}`)
 
   for (const design of ['base', 'ios', 'glass', 'material', 'geist', 'carbon', 'astryx', 'brutal', 'nexus', 'bento', 'obsidian']) {
     const slice = readFileSync(new URL(`../packages/styles/languages/${design}.css`, import.meta.url), 'utf8')

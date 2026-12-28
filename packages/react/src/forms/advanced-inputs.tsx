@@ -552,7 +552,10 @@ export function UiSlider({
     event.currentTarget.setPointerCapture(event.pointerId);
     setDragging(index);
     setThumb(index, raw);
-    thumbEl?.focus();
+    (thumbEl ??
+      event.currentTarget.querySelector<HTMLElement>(
+        `[data-thumb-index="${index}"]`,
+      ))?.focus();
   }
   function onPointerMove(event: ReactPointerEvent<HTMLDivElement>) {
     if (dragging === null || disabled) return;

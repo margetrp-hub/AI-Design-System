@@ -722,8 +722,8 @@ function onPuckUp() {
   border: 0;
   border-radius: 999px;
   background: transparent;
-  backdrop-filter: none;
   -webkit-backdrop-filter: none;
+  backdrop-filter: none;
   box-shadow: none;
   color: rgba(29, 29, 31, 0.80);
   font-size: 11px;
@@ -780,8 +780,8 @@ function onPuckUp() {
     rgba(255, 255, 255, 0.72) 56%,
     rgba(255, 255, 255, 0.82) 100%
   );
-  backdrop-filter: blur(var(--glass-study-frost, 3px)) saturate(1.85) brightness(1.04);
   -webkit-backdrop-filter: blur(var(--glass-study-frost, 3px)) saturate(1.85) brightness(1.04);
+  backdrop-filter: blur(var(--glass-study-frost, 3px)) saturate(1.85) brightness(1.04);
   box-shadow:
     inset 0 1.5px 0 rgba(255, 255, 255, 0.98),
     inset 0 -1px 0 rgba(255, 255, 255, 0.45),
@@ -818,8 +818,8 @@ function onPuckUp() {
     rgba(255, 255, 255, 0.36) 54%,
     rgba(255, 255, 255, 0.50) 100%
   );
-  backdrop-filter: blur(var(--glass-study-frost, 3px)) saturate(2.1) brightness(1.06);
   -webkit-backdrop-filter: blur(var(--glass-study-frost, 3px)) saturate(2.1) brightness(1.06);
+  backdrop-filter: blur(var(--glass-study-frost, 3px)) saturate(2.1) brightness(1.06);
   box-shadow:
     inset 0 1.5px 0 rgba(255, 255, 255, 1),
     inset 0 -1px 0 rgba(255, 255, 255, 0.55),
@@ -975,8 +975,8 @@ function onPuckUp() {
     rgba(255, 255, 255, 0.13) 56%,
     rgba(255, 255, 255, 0.19) 100%
   );
-  backdrop-filter: blur(var(--glass-study-frost, 3px)) saturate(1.75) brightness(1.08);
   -webkit-backdrop-filter: blur(var(--glass-study-frost, 3px)) saturate(1.75) brightness(1.08);
+  backdrop-filter: blur(var(--glass-study-frost, 3px)) saturate(1.75) brightness(1.08);
   box-shadow:
     inset 0 1.25px 0 rgba(255, 255, 255, 0.54),
     inset 0 -0.75px 0 rgba(255, 255, 255, 0.16),
@@ -999,8 +999,8 @@ function onPuckUp() {
     rgba(255, 255, 255, 0.08) 54%,
     rgba(255, 255, 255, 0.14) 100%
   );
-  backdrop-filter: blur(var(--glass-study-frost, 3px)) saturate(2) brightness(1.12);
   -webkit-backdrop-filter: blur(var(--glass-study-frost, 3px)) saturate(2) brightness(1.12);
+  backdrop-filter: blur(var(--glass-study-frost, 3px)) saturate(2) brightness(1.12);
   box-shadow:
     inset 0 1.5px 0 rgba(255, 255, 255, 0.72),
     inset 0 -0.75px 0 rgba(255, 255, 255, 0.22),
@@ -1010,13 +1010,13 @@ function onPuckUp() {
 @media (prefers-reduced-transparency: reduce) {
   .glass-study:not([data-ui-force-glass="true"]) .glass-tab-tint {
     background: #ffffff;
-    backdrop-filter: none;
     -webkit-backdrop-filter: none;
+    backdrop-filter: none;
   }
   .ui-theme[data-ui-mode="dark"] .glass-study:not([data-ui-force-glass="true"]) .glass-tab-tint {
     background: #2c2d32;
-    backdrop-filter: none;
     -webkit-backdrop-filter: none;
+    backdrop-filter: none;
   }
 }
 @media (max-width: 600px) {
@@ -1036,8 +1036,8 @@ function onPuckUp() {
   border-radius: 22px;
   background: color-mix(in srgb, var(--ui-surface) 78%, transparent);
   border: 1px solid color-mix(in srgb, var(--ui-border) 82%, transparent);
-  backdrop-filter: blur(16px) saturate(1.4);
   -webkit-backdrop-filter: blur(16px) saturate(1.4);
+  backdrop-filter: blur(16px) saturate(1.4);
 }
 .glass-tuners-head {
   display: flex;

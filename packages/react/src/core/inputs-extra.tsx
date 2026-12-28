@@ -19,6 +19,10 @@ export interface UiTagsInputProps {
   name?: string;
   hint?: string;
   size?: "sm" | "md";
+  /** 自定义分隔符（单字符或字符串）；默认逗号/中文逗号/换行拆分。 */
+  delimiter?: string;
+  /** 失焦时把草稿作为标签添加（与 Vue 端 addOnBlur 对齐）。 */
+  addOnBlur?: boolean;
   className?: string;
 }
 
@@ -34,6 +38,8 @@ export function UiTagsInput({
   name,
   hint,
   size = "md",
+  delimiter,
+  addOnBlur = false,
   className,
 }: UiTagsInputProps) {
   const id = useId();
@@ -59,8 +65,7 @@ export function UiTagsInput({
   }
   function addRaw(raw: string) {
     if (disabled) return;
-    const parts = raw
-      .split(/[,，\n]/)
+    const parts = (delimiter ? raw.split(delimiter) : raw.split(/[,，\n]/))
       .map((part) => part.trim())
       .filter(Boolean);
     if (!parts.length) return;
@@ -93,7 +98,11 @@ export function UiTagsInput({
     }, 190);
   }
   function onKeyDown(event: KeyboardEvent<HTMLInputElement>) {
-    if (event.key === "Enter" || event.key === ",") {
+    if (
+      event.key === "Enter" ||
+      event.key === "," ||
+      (delimiter !== undefined && event.key === delimiter)
+    ) {
       if (draft.trim()) {
         event.preventDefault();
         addRaw(draft);
@@ -149,9 +158,12 @@ export function UiTagsInput({
             setInvalid(false);
           }}
           onKeyDown={onKeyDown}
+          onBlur={() => {
+            if (addOnBlur && draft.trim()) addRaw(draft);
+          }}
           onPaste={(e) => {
             const text = e.clipboardData?.getData("text") || "";
-            if (/[,\n，]/.test(text)) {
+            if (delimiter ? text.includes(delimiter) : /[,\n，]/.test(text)) {
               e.preventDefault();
               addRaw(text);
             }

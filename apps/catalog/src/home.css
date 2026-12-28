@@ -1206,10 +1206,10 @@
 
 .studio-shell.is-home[data-ui-design="ios"] {
   --home-glass-base: var(--ui-surface);
-  --home-glass-opacity: clamp(12%, calc(12% + var(--ui-glass-tint, 14%) * 0.76), 88%);
-  --home-glass-card-opacity: clamp(26%, calc(24% + var(--ui-glass-tint, 14%) * 0.72), 92%);
-  --home-glass-sheen-hi: clamp(16%, calc(16% + var(--ui-glass-tint, 14%) * 0.34), 48%);
-  --home-glass-sheen-lo: clamp(4%, calc(4% + var(--ui-glass-tint, 14%) * 0.16), 20%);
+  --home-glass-opacity: clamp(2%, calc(2% + var(--ui-glass-tint, 14%) * 0.86), 88%);
+  --home-glass-card-opacity: clamp(6%, calc(6% + var(--ui-glass-tint, 14%) * 0.86), 92%);
+  --home-glass-sheen-hi: clamp(6%, calc(6% + var(--ui-glass-tint, 14%) * 0.4), 44%);
+  --home-glass-sheen-lo: clamp(1%, calc(1% + var(--ui-glass-tint, 14%) * 0.18), 20%);
   --ui-glass-fill:
     linear-gradient(
       165deg,
@@ -1243,8 +1243,8 @@
 
 .studio-shell.is-home[data-ui-design="ios"][data-ui-mode="dark"] {
   --home-glass-base: var(--ui-surface);
-  --home-glass-opacity: clamp(16%, calc(16% + var(--ui-glass-tint, 14%) * 0.74), 90%);
-  --home-glass-card-opacity: clamp(22%, calc(22% + var(--ui-glass-tint, 14%) * 0.70), 92%);
+  --home-glass-opacity: clamp(6%, calc(6% + var(--ui-glass-tint, 14%) * 0.84), 90%);
+  --home-glass-card-opacity: clamp(8%, calc(8% + var(--ui-glass-tint, 14%) * 0.84), 92%);
   --ui-glass-fill:
     linear-gradient(
       165deg,
@@ -1412,8 +1412,8 @@
 .studio-shell.is-home[data-ui-design="ios"] .home-gallery-card {
   border-color: var(--home-glass-border);
   background: var(--home-glass-fill);
-  -webkit-backdrop-filter: none;
-  backdrop-filter: none;
+  -webkit-backdrop-filter: blur(calc(var(--ui-glass-blur, 1.5px) + 6px)) saturate(var(--ui-glass-saturation, 1.6));
+  backdrop-filter: blur(calc(var(--ui-glass-blur, 1.5px) + 6px)) saturate(var(--ui-glass-saturation, 1.6));
   box-shadow: var(--home-glass-shadow);
   corner-shape: squircle;
   contain: layout style;

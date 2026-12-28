@@ -1068,7 +1068,7 @@ export function UiAppearancePicker({
                     }
                   }}
                 />
-                <span ref={glassValRef} className="ui-ap-glass-val">{activeFrost}%</span>
+                <span ref={glassValRef} className="ui-ap-glass-val">{`${activeFrost}%`}</span>
               </div>
             </div>
           </div>

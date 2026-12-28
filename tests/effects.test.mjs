@@ -982,7 +982,7 @@ test("v1.27 editorial chart primitives compute nice axes, bullet benchmarks, pro
   assert.equal(trend.rightTicks.length > 0, true);
 });
 
-test("UiGlowBorder outer halo masks out content-box so translucent glass interiors never get blurred smog bleed", async () => {
+test("UiGlowBorder keeps a crisp rim-only masked beam with zero blurred smog halo", async () => {
   const { readFileSync } = await import("node:fs");
   const { fileURLToPath } = await import("node:url");
   const path = await import("node:path");
@@ -990,11 +990,10 @@ test("UiGlowBorder outer halo masks out content-box so translucent glass interio
     path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../packages/styles/effects.css"),
     "utf8",
   );
-  const afterRule = effectsCss.match(/\.ui-glow-border:after\{[^}]+\}/)?.[0] ?? "";
-  assert.ok(afterRule.includes("background-clip:content-box"), "UiGlowBorder::after must clip beam to content-box");
-  assert.ok(afterRule.includes("background-origin:content-box"), "UiGlowBorder::after must align conic gradient to content-box");
-  assert.ok(afterRule.includes("mask-composite:exclude"), "UiGlowBorder::after must mask out interior content-box");
-  assert.ok(afterRule.includes("-webkit-mask-composite:xor"), "UiGlowBorder::after must include WebKit xor mask");
+  const beforeRule = effectsCss.match(/\.ui-glow-border:before\{[^}]+\}/)?.[0] ?? "";
+  assert.ok(beforeRule.includes("mask-composite:exclude"), "UiGlowBorder::before must mask out interior content-box");
+  assert.ok(beforeRule.includes("-webkit-mask-composite:xor"), "UiGlowBorder::before must include WebKit xor mask");
+  assert.ok(!/\.ui-glow-border:after\{[^}]*filter:blur/.test(effectsCss), "UiGlowBorder must not paint a blurry outer fog ::after halo");
   assert.ok(effectsCss.includes("[data-ui-spotlight]"), "effects.css must ship reusable [data-ui-spotlight] optical hover glow");
 });
 

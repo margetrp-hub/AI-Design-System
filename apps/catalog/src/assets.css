@@ -98,7 +98,7 @@
   font: inherit;
   font-size: var(--ui-font-caption);
   cursor: pointer;
-  backdrop-filter: blur(var(--ui-blur-sm));
+  -webkit-backdrop-filter: blur(var(--ui-blur-sm));backdrop-filter: blur(var(--ui-blur-sm));
   transition:
     background var(--ui-dur-quick),
     color var(--ui-dur-quick);

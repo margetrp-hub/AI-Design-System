@@ -361,7 +361,7 @@
     color-mix(in srgb, var(--ui-accent) 18%, var(--ui-surface)),
     color-mix(in srgb, var(--ui-category-amber-solid) 14%, var(--ui-surface))
   );
-  backdrop-filter: blur(var(--ui-blur-md));
+  -webkit-backdrop-filter: blur(var(--ui-blur-md));backdrop-filter: blur(var(--ui-blur-md));
 }
 .ui-bottom-nav-more {
   flex: 0 0 auto;

@@ -211,7 +211,7 @@
 
 .case-apple-header {
   background: color-mix(in srgb, var(--ui-surface) 78%, transparent);
-  backdrop-filter: blur(var(--ui-blur-md));
+  -webkit-backdrop-filter: blur(var(--ui-blur-md));backdrop-filter: blur(var(--ui-blur-md));
 }
 
 .case-apple-hero {
@@ -754,7 +754,7 @@
   border-radius: 14px;
   background: linear-gradient(135deg, rgba(7, 11, 18, 0.9), rgba(14, 21, 34, 0.8));
   border: 1px solid var(--ui-border);
-  backdrop-filter: blur(var(--ui-blur-sm));
+  -webkit-backdrop-filter: blur(var(--ui-blur-sm));backdrop-filter: blur(var(--ui-blur-sm));
 }
 
 .case-kinetic-copy p {
