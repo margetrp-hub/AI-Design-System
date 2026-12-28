@@ -1,4 +1,4 @@
-# OHLao Craft UI & Ecosystem Layered Architecture (`v1.42.0+`)
+# Craft UI & Ecosystem Layered Architecture (`v1.42.0+`)
 
 Single source of truth for layer boundaries across `design-assets` and all downstream apps (`ohlao-sub2api`, `ohlao-ops`, `ohlao-assistant`, `nisoo`).
 

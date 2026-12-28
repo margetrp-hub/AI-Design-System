@@ -339,7 +339,7 @@ export function buildSystemAiMarkdown(fw?: WorkshopFramework): string {
       : `import { UiTheme, UiButton } from "${pkg}/core";\nimport "${pkg}/tokens.css";\nimport "${pkg}/core.css";\nimport "${pkg}/languages.css";\n\nexport default function App() {\n  return (\n    <UiTheme theme="paper">\n      <UiButton variant="primary">开始构建</UiButton>\n    </UiTheme>\n  );\n}`;
 
   return [
-    `# OHLao Craft UI · AI 接入摘要 (${fwLabel})`,
+    `# Craft UI · AI 接入摘要 (${fwLabel})`,
     "",
     `- 全量机器索引：${getLlmsTxtUrl()}`,
     "- 4 精选主风格：`paper`（素构纸墨）、`liquid`（液态玻璃）、`frost-gold`（霜降黑金）、`ink`（墨界极简）",

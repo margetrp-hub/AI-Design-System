@@ -136,6 +136,14 @@ details p { overflow-wrap:anywhere; }
   box-shadow: var(--studio-shell-glass-shadow);
 }
 .studio-shell[data-ui-design="ios"] .studio-topbar > .ui-actions { padding: 4px 8px 4px 14px; }
+.studio-shell[data-ui-design="ios"] .studio-topbar > .topbar-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: auto;
+  z-index: calc(var(--ui-z-header) + 1);
+}
 .studio-shell[data-ui-design="ios"][data-ui-mode="dark"] .studio-sidebar nav :is(button, a)[aria-current] {
   background: color-mix(in srgb, var(--ui-text) 12%, transparent);
   color: var(--ui-accent);

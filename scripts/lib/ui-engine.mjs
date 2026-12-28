@@ -906,7 +906,7 @@ export function runAudit({ targetPath = "apps/catalog/src/cases", downstream } =
     issues,
   };
   const mdLines = [
-    "# OHLao Craft UI 审美门禁报告（ui audit）",
+    "# Craft UI 审美门禁报告（ui audit）",
     `- 状态：\`${state}\``,
     `- 扫描目标：\`${displayTarget}\``,
     `- 扫描文件数：${files.length}`,
@@ -1068,7 +1068,7 @@ export function runOptimize({ targetPath = "apps/catalog/src/cases", fix = false
   };
 
   const mdLines = [
-    "# OHLao Craft UI 主动优化报告（ui optimize）",
+    "# Craft UI 主动优化报告（ui optimize）",
     `- 状态：\`${state}\``,
     `- 扫描目标：\`${displayTarget}\``,
     `- 扫描文件数：${files.length}`,
@@ -1440,7 +1440,7 @@ export function runInstall({ framework, dir = "vendor" } = {}) {
   };
   const npmCommand = `npm install ${tarballs.map((f) => `${prefix}${f}`).join(" ")}`;
   const promptText = [
-    `# OHLao Craft UI 离线包安装配方（${framework} v${version}）`,
+    `# Craft UI 离线包安装配方（${framework} v${version}）`,
     `- tarballs 目录：\`${cleanDir}\``,
     `- npm 一键安装：\`${npmCommand}\``,
     `- pnpm 必填配置（避免解析远程 npm 404，需同时写入 \`dependencies\` 与 \`pnpm.overrides\`）：`,
@@ -1920,7 +1920,7 @@ export function runPrompt({ framework, layer, query } = {}) {
   }
   const importPath = item.importPath ?? item.package;
   const lines = [
-    `# OHLao Craft UI 组件迁移配方：${item.name} (${item.id})`,
+    `# Craft UI 组件迁移配方：${item.name} (${item.id})`,
     `- 适用框架：${framework}（包：${item.package} v${item.version}）`,
     `- 用途：${item.purpose ?? item.name}`,
     `- 优先级分层：\`${itemTier}\`（${itemTier === "tier1" ? "默认第一层 · Core 30 日常主力组件" : itemTier === "tier2" ? "第二层 · AI 与业务工作台套件" : "第三层 · 行业积木与光学/着色器实验室"}）`,

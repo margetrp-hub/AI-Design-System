@@ -1,6 +1,6 @@
-# MCP Server 接入与主动优化指南（`OHLao Craft UI` · `v1.45.2`）
+# MCP Server 接入与主动优化指南（`Craft UI` · `v1.45.3`）
 
-**`OHLao Craft UI`**（`margetrp-hub/CraftUI` · `@ai-design-system/*`）内置**零外部依赖**原生 stdio MCP Server（配置名 `ohlao-craft-ui`），直连 **600 个已验证导出**（`305 Vue + 295 React`）、W3C DTCG 令牌、`DESIGN.md` **9 大交互标准契约**，以及 `design_audit` / `design_optimize` 双门禁。
+**`Craft UI`**（`margetrp-hub/CraftUI` · `@ai-design-system/*`）内置**零外部依赖**原生 stdio MCP Server（配置名 `ohlao-craft-ui`），直连 **600 个已验证导出**（`305 Vue + 295 React`）、W3C DTCG 令牌、`DESIGN.md` **9 大交互标准契约**，以及 `design_audit` / `design_optimize` 双门禁。
 
 > **职责分工**：自有项目统一以 `ohlao-craft-ui` MCP + `ai-design-system` Skill 为默认设计主权（优先 4 套主风格 `paper / liquid / frost-gold / ink` + Core 30 主力件 + 9 大交互标准）；`craft.ohlao.cfd` 独立负责在线皮肤包分发。
 
@@ -162,7 +162,7 @@ Grok Build 支持标准 `stdio` MCP 接入（自动兼容 NDJSON 与 `Content-Le
 | --- | --- | --- | --- |
 | `design://manifest` | `application/json` | `registry/manifest.json` | 全量已验证 Vue / React 组件与工具函数的机器可读注册表。 |
 | `design://tokens/dtcg` | `application/json` | `packages/tokens/dtcg.tokens.json` | 符合 W3C DTCG 标准的 `$type` / `$value` 跨平台设计令牌源。 |
-| `design://contract` | `text/markdown` | `DESIGN.md` | OHLao Craft UI 架构级设计契约、9 大交互铁律、两层主题对照表、三级组件选用指南、四类颜色分工与排版规范。 |
+| `design://contract` | `text/markdown` | `DESIGN.md` | Craft UI 架构级设计契约、9 大交互铁律、两层主题对照表、三级组件选用指南、四类颜色分工与排版规范。 |
 
 > **动态组件规格与 `llms.txt` 资源模板（`resources/templates/list`）**：除上述 3 个核心静态资源外，`resources/read` 原生支持按需读取 `design://llms`（根 `llms.txt` 紧凑全局索引）、`design://component/<framework>/<name>`（如 `design://component/react/UiButton`）与 `design://component/<name>`（跨端合并 Markdown 规格）。
 

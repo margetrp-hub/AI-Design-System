@@ -204,8 +204,9 @@ const stripComments = (css) =>
     .map((line) => line.trim())
     .filter(Boolean)
     .join("\n")
-    .replace(/,\n/g, ",")
+    .replace(/,\s+/g, ",")
     .replace(/\s*\{\s*/g, "{")
+    .replace(/((?:--[a-z0-9-]+|padding[a-z-]*|margin[a-z-]*|border[a-z-]*|background[a-z-]*|box-shadow|transition|transform|gap|display|position|width|height|min-[a-z]+|max-[a-z]+|font-[a-z-]+|align-[a-z-]+|justify-[a-z-]+|flex[a-z-]*|grid-[a-z-]+)):\s+/g, "$1:")
     .replace(/;\s+/g, ";")
     .replace(/\s*\}/g, "}");
 const coreOut =

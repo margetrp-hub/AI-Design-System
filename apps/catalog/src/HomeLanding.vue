@@ -482,7 +482,7 @@ function openComponentPage(name: string) {
     </div>
 
     <!-- Band 1: Asymmetric Editorial Hero + Live Interactive Craft Stage -->
-    <section class="home-hero" aria-label="OHLao Craft UI 首页">
+    <section class="home-hero" aria-label="Craft UI 首页">
       <div class="home-hero-grid-bg" aria-hidden="true" />
       <div
         v-if="stageAurora"
@@ -570,7 +570,7 @@ function openComponentPage(name: string) {
             :zoom="1.025"
           />
           <div class="home-stage-bar">
-            <span class="home-stage-status">{{ activeStyleLabel }}</span>
+            <span class="home-stage-status"><i class="home-stage-dot" aria-hidden="true" />{{ activeStyleLabel }}</span>
             <div class="home-stage-packs" role="group" aria-label="舞台快捷换肤">
               <button
                 type="button"
@@ -959,9 +959,10 @@ function openComponentPage(name: string) {
     <footer class="home-footer">
       <div class="home-container home-footer-inner">
         <div class="home-footer-brand">
-          <span class="brand-mark">OC</span>
-          <strong>OHLao Craft UI</strong>
+          <span class="brand-mark">CU</span>
+          <strong>Craft UI</strong>
           <span class="home-footer-ver">v{{ release.version }}</span>
+          <span class="home-footer-author">by OHLao</span>
         </div>
 
         <nav class="home-footer-links" aria-label="页脚导航">

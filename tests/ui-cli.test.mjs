@@ -36,7 +36,7 @@ test("ui prompt returns structured recipe JSON for react:UiDataTable", () => {
 test("ui prompt --raw prints plain markdown recipe with ai layer css", () => {
   const res = runUi(["prompt", "--framework", "vue", "UiTaskLog", "--raw"]);
   assert.equal(res.status, 0, res.stderr);
-  assert.match(res.stdout, /^# OHLao Craft UI 组件迁移配方：UiTaskLog \(vue:UiTaskLog\)/);
+  assert.match(res.stdout, /^# Craft UI 组件迁移配方：UiTaskLog \(vue:UiTaskLog\)/);
   assert.match(res.stdout, /@ai-design-system\/styles\/ai\.css/);
   assert.match(res.stdout, /empty \/ pending \/ error \/ recovery/);
 });
@@ -299,7 +299,7 @@ test("ui audit exits 0 on clean files and exits 1 with structured issues on AI-s
 
     const cleanRaw = runUi(["audit", cleanDir, "--raw"]);
     assert.equal(cleanRaw.status, 0, cleanRaw.stderr);
-    assert.match(cleanRaw.stdout, /# OHLao Craft UI 审美门禁报告（ui audit）/);
+    assert.match(cleanRaw.stdout, /# Craft UI 审美门禁报告（ui audit）/);
     assert.match(cleanRaw.stdout, /状态：`clean`/);
 
     const dirtyDir = path.join(tmpRoot, "dirty");
@@ -458,7 +458,7 @@ test("ui optimize prioritizes consumer performance/theme/aesthetic suggestions a
 
     const rawPreview = runUi(["optimize", appDir, "--raw"]);
     assert.equal(rawPreview.status, 0, rawPreview.stderr);
-    assert.match(rawPreview.stdout, /# OHLao Craft UI 主动优化报告（ui optimize）/);
+    assert.match(rawPreview.stdout, /# Craft UI 主动优化报告（ui optimize）/);
     assert.match(rawPreview.stdout, /layered\.css/);
     assert.match(rawPreview.stdout, /预期收益：/);
 
@@ -554,7 +554,7 @@ test("ui doctor, list, find, brief, and prompt enforce the 3-tier theme & compon
   assert.equal(tier3Data.tier, "tier3");
   assert.match(tier3Data.prompt, /第三层选型克制纪律/);
 
-  // 6 external motion reference libraries map directly to existing OHLao Craft UI components
+  // 6 external motion reference libraries map directly to existing Craft UI components
   const cliMotionCheck = runUi(["find", "--framework", "react", "animate-ui sliding-highlight"]);
   assert.equal(cliMotionCheck.status, 0, cliMotionCheck.stderr);
   assert.ok(JSON.parse(cliMotionCheck.stdout).items.some((x) => x.name === "UiTabs"));

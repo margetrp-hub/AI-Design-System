@@ -714,12 +714,12 @@ const wizardSteps: WizardStep[] = [
     />
     <div class="ui-scroll-x" style="max-width: 100%; min-width: 0">
       <UiSiteFooter
-        brand="OHLao Craft UI"
+        brand="Craft UI"
         description="双端语义组件底座"
         :columns="footerVariant === 'minimal' ? [] : footerCols"
         :legal="footerLegal"
-        copyright="© 2026 OHLao Craft"
-        :wordmark="footerVariant === 'wordmark' ? 'OHLAO UI' : undefined"
+        copyright="© 2026 Craft UI · by OHLao"
+        :wordmark="footerVariant === 'wordmark' ? 'CRAFT UI' : undefined"
         :variant="footerVariant"
       />
     </div>

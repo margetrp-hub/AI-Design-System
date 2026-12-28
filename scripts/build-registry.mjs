@@ -168,9 +168,9 @@ export function buildLlmsTxt(items, packages) {
   });
 
   return [
-    "# OHLao Craft UI",
+    "# Craft UI",
     "",
-    `> Cross-project Vue 3 & React 18/19 design system (\`@ai-design-system/*\`, v${version}). ${components.length} verified production exports (${vueCount} Vue + ${reactCount} React), W3C DTCG tokens, 12 visual language CSS slices, 14 layout skeletons, 9 interaction standards, and a zero-dependency native stdio MCP server (\`ohlao-craft-ui\`). Separate from \`craft.ohlao.cfd\` (online desktop/agent skin-pack hub).`,
+    `> Cross-project Vue 3 & React 18/19 design system by OHLao (\`@ai-design-system/*\`, v${version}). ${components.length} verified production exports (${vueCount} Vue + ${reactCount} React), W3C DTCG tokens, 12 visual language CSS slices, 14 layout skeletons, 9 interaction standards, and a zero-dependency native stdio MCP server (\`ohlao-craft-ui\`). Separate from \`craft.ohlao.cfd\` (online desktop/agent skin-pack hub).`,
     "",
     "## Install & Layered Styles",
     "",

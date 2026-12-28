@@ -63,7 +63,7 @@ const ctaAiMarkdown = computed(() =>
     title: "CTA 与页脚",
     names: "UiCtaBand UiSiteFooter",
     framework: workshopFramework.value,
-    code: `<UiCtaBand eyebrow="交付闭环" title="锁定产品规范，交付一致组件" layout="${ctaLayout.value}" surface="${ctaSurface.value}" />\n<UiSiteFooter brand="OHLao Craft UI" variant="${footerVariant.value}" />`,
+    code: `<UiCtaBand eyebrow="交付闭环" title="锁定产品规范，交付一致组件" layout="${ctaLayout.value}" surface="${ctaSurface.value}" />\n<UiSiteFooter brand="Craft UI" variant="${footerVariant.value}" />`,
   }),
 );
 
@@ -223,11 +223,11 @@ const bentoAiMarkdown = computed(() =>
           ]"
         />
         <UiSiteFooter
-          brand="OHLao Craft UI"
+          brand="Craft UI"
           :columns="footerVariant === 'minimal' ? [] : footerColumns"
           :legal="footerLegal"
-          copyright="© 2026 OHLao Craft UI · MIT"
-          :wordmark="footerVariant === 'wordmark' ? 'OHLao Craft' : undefined"
+          copyright="© 2026 Craft UI · by OHLao · MIT"
+          :wordmark="footerVariant === 'wordmark' ? 'Craft UI' : undefined"
           :variant="footerVariant"
         />
       </div>

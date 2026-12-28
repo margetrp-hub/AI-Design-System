@@ -348,14 +348,14 @@ test("MCP server handles NDJSON handshake, 9 tools, 3 resources, 2 prompts, and 
 
     const contractRes = await client.request("resources/read", { uri: "design://contract" });
     assert.equal(contractRes.result.contents[0].mimeType, "text/markdown");
-    assert.match(contractRes.result.contents[0].text, /OHLao Craft UI · 设计契约/);
+    assert.match(contractRes.result.contents[0].text, /Craft UI · 设计契约/);
 
     const templatesList = await client.request("resources/templates/list");
     assert.equal(templatesList.result.resourceTemplates.length, 2);
 
     const llmsRes = await client.request("resources/read", { uri: "design://llms" });
     assert.equal(llmsRes.result.contents[0].mimeType, "text/markdown");
-    assert.match(llmsRes.result.contents[0].text, /# OHLao Craft UI/);
+    assert.match(llmsRes.result.contents[0].text, /# Craft UI/);
 
     const compScopedRes = await client.request("resources/read", { uri: "design://component/react/UiButton" });
     assert.equal(compScopedRes.result.contents[0].mimeType, "text/markdown");
@@ -414,7 +414,7 @@ test("MCP server supports Content-Length framing with UTF-8 multi-byte payloads"
       arguments: { framework: "vue", page: "landing", raw: true },
     });
     assert.equal(briefRes.result.isError, false);
-    assert.match(briefRes.result.content[0].text, /OHLao Craft UI|DESIGN\.md · LANDING 设计简报/);
+    assert.match(briefRes.result.content[0].text, /Craft UI|DESIGN\.md · LANDING 设计简报/);
 
     const ping = await client.request("ping");
     assert.deepEqual(ping.result, {});

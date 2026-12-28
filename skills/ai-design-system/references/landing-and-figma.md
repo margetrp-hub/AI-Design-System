@@ -1,6 +1,6 @@
 # Landing Page & Figma Design System Rules
 
-This reference distills structured landing-page conversion, visual scale, and Figma token/component workflows into OHLao Craft UI. Use alongside [visual-language.md](visual-language.md) and [interaction.md](interaction.md).
+This reference distills structured landing-page conversion, visual scale, and Figma token/component workflows into Craft UI. Use alongside [visual-language.md](visual-language.md) and [interaction.md](interaction.md).
 
 ## 1. Landing Page Strategy & Build Sequence
 
@@ -63,4 +63,4 @@ When working in Figma via MCP (`figma-use` + `figma-generate-design` / `figma-ge
 
 ## Provenance & Credits
 
-Methodology, scale tables, Figma token architecture, shader/micro-interaction primitives (`UiDitherCanvas`, `UiProgressiveBlur`, `UiMorphPopover`, `UiSlotCounter`, `UiRotaryDial`, `UiTaglineReveal`), and CLI ship gates (`npm run ui -- audit`) in this reference synthesize patterns from [elayadesign/ai-design-skills](https://github.com/elayadesign/ai-design-skills) (`landing-page-design` & `figma-designer`, MIT License), [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill) (MIT License), [paper-design/shaders](https://github.com/paper-design/shaders) (MIT License), and [Nutlope/hallmark](https://github.com/Nutlope/hallmark) (MIT / Apache-2.0 boundaries), implemented independently within OHLao Craft UI's owned component and W3C DTCG token architecture without copying upstream source files.
+Methodology, scale tables, Figma token architecture, shader/micro-interaction primitives (`UiDitherCanvas`, `UiProgressiveBlur`, `UiMorphPopover`, `UiSlotCounter`, `UiRotaryDial`, `UiTaglineReveal`), and CLI ship gates (`npm run ui -- audit`) in this reference synthesize patterns from [elayadesign/ai-design-skills](https://github.com/elayadesign/ai-design-skills) (`landing-page-design` & `figma-designer`, MIT License), [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill) (MIT License), [paper-design/shaders](https://github.com/paper-design/shaders) (MIT License), and [Nutlope/hallmark](https://github.com/Nutlope/hallmark) (MIT / Apache-2.0 boundaries), implemented independently within Craft UI's owned component and W3C DTCG token architecture without copying upstream source files.

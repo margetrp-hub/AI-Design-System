@@ -1,9 +1,23 @@
 # Changelog
 
-All notable changes to **OHLao Craft UI** (`@ai-design-system/*`) are documented in this file.
+All notable changes to **Craft UI** (`@ai-design-system/*`, by OHLao) are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [1.45.3] - 2026-12-28
+
+### Fixed & Polished (Theme-Adaptive Porcelain Tokens, Circular Kinetic `UiBackToTop`, Brand & Homepage Craft)
+
+- **Eliminated Hardcoded Cold Blue-White Button & Quiet Badge Tokens (`packages/styles/src/core-base.css`, `packages/styles/tailwind-bridge.css`)**:
+  - Replaced literal `#ffffffef`/`#f4f7fce0`/`#f8fbff`/`#f7fafed1`/`#f1f5f9cc` and `#0f172a*` hexes on `--ui-btn-*`, `--ui-badge-quiet-*`, `--ui-neutral-*`, `--ui-badge-shadow`, `--ui-accent-fill`, and `--ui-glaze-sheen` (light & dark) with semantic `color-mix()` derivations from `--ui-surface`, `--ui-soft`, `--ui-border`, and `--ui-text`, so warm themes (`paper` / `vermilion`, `black-gold`, `bento`) render cohesive warm porcelain buttons while `liquid` keeps crisp cool glass porcelain.
+  - Guarded `.ui-back-to-top`, `.pearl-back-to-top`, and `.ops-back-to-top` against `[data-ui-unified-controls="true"]` rounded-square override.
+- **Circular Progress-Ring & Choreographed Motion for `UiBackToTop` (`packages/ui/src/motion/UiBackToTop.vue`, `packages/react/src/motion/micro.tsx`, `packages/styles/src/micro-interactions.css`)**:
+  - Added `data-ui-shape="circle"` + `.ui-circle`, concentric rAF SVG scroll-progress ring (`showProgress` default `true`), spring blur-scale reveal/exit, hover levitation + specular sheen + twin-arrow elevator relay, tactile `:active` recoil, and click rocket-launch + expanding completion halo with full `prefers-reduced-motion` safeguards.
+- **Brand Simplification & Homepage Liquid Glass Craft (`apps/catalog/**`, `docs/**`, `scripts/**`, `package.json`)**:
+  - Unified product display name to **`Craft UI`** (`CU` monogram) while keeping **`OHLao`** strictly in author/attribution fields (`author: "OHLao"`, `by OHLao`).
+  - Upgraded the Liquid Glass homepage (`HomeLanding.vue` + `home.css`) with an optical legibility veil and sculpted cobalt ink gradient on the hero subtitle, frosted glass CLI/eyebrow pills, recessed stage theme rail, concentric inset frosted glass bento cells, and cohesive porcelain bevels across `UiNumberInput`, `UiPinInput`, `UiSegmentedControl`, and `UiLiveSpreadChart`.
+  - Pinned `.topbar-progress` to viewport top under `ios` floating-island topbar mode.
 
 ## [1.45.2] - 2026-12-28
 

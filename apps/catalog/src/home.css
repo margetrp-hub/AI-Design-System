@@ -1,4 +1,4 @@
-/* === OHLao Craft UI — Flagship Full-Bleed Brand Homepage === */
+/* === Craft UI — Flagship Full-Bleed Brand Homepage === */
 /* 100% tokenized (--ui-*), concentric container radii, true Liquid Glass optics */
 
 .studio-shell.is-home {
@@ -290,6 +290,7 @@
 }
 
 .home-hero-copy {
+  position: relative;
   display: grid;
   gap: var(--ui-space-6);
   justify-items: start;
@@ -347,7 +348,7 @@
 }
 
 .home-hero-title-muted {
-  color: var(--ui-muted);
+  color: color-mix(in srgb, var(--ui-text) 62%, var(--ui-muted));
 }
 
 .home-hero-actions {
@@ -457,16 +458,33 @@
 }
 
 .home-stage-status {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ui-space-2);
   font-size: var(--ui-font-caption);
-  font-weight: 500;
-  color: var(--ui-muted);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--ui-text);
   white-space: nowrap;
+}
+
+.home-stage-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: var(--ui-radius-pill);
+  background: var(--ui-accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ui-accent) 18%, transparent);
+  flex: none;
 }
 
 .home-stage-packs {
   display: inline-flex;
   align-items: center;
-  gap: var(--ui-space-1);
+  gap: 2px;
+  padding: 3px;
+  border-radius: var(--ui-radius-pill);
+  border: 1px solid color-mix(in srgb, var(--ui-border) 74%, transparent);
+  background: color-mix(in srgb, var(--ui-text) 4%, var(--ui-surface-sunken, var(--ui-soft)));
 }
 
 .home-stage-pack-btn {
@@ -1173,6 +1191,13 @@
   color: var(--ui-muted);
 }
 
+.home-footer-author {
+  font-size: var(--ui-font-micro);
+  color: var(--ui-muted);
+  padding-inline-start: var(--ui-space-2);
+  border-inline-start: 1px solid color-mix(in srgb, var(--ui-border) 82%, transparent);
+}
+
 .home-footer-links {
   display: flex;
   flex-wrap: wrap;
@@ -1361,9 +1386,90 @@
   padding-inline: var(--ui-space-5);
 }
 
-.studio-shell.is-home[data-ui-design="ios"] .home-hero-title,
+.studio-shell.is-home[data-ui-design="ios"] .home-hero-copy::before {
+  content: "";
+  position: absolute;
+  inset: -28px -32px;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: 36px;
+  background: radial-gradient(
+    ellipse 88% 80% at 38% 46%,
+    rgba(246, 250, 255, 0.72) 0%,
+    rgba(246, 250, 255, 0.34) 58%,
+    transparent 100%
+  );
+}
+
+.studio-shell.is-home[data-ui-design="ios"][data-ui-mode="dark"] .home-hero-copy::before {
+  background: radial-gradient(
+    ellipse 88% 80% at 38% 46%,
+    rgba(8, 16, 32, 0.64) 0%,
+    rgba(8, 16, 32, 0.28) 58%,
+    transparent 100%
+  );
+}
+
+.studio-shell.is-home[data-ui-design="ios"] .home-hero-title {
+  color: #091428;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.58), 0 10px 28px rgba(235, 244, 255, 0.52);
+}
+
+.studio-shell.is-home[data-ui-design="ios"] .home-hero-title-muted {
+  background: linear-gradient(108deg, #0b1b3a 0%, #093d9e 58%, #0c4db8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: none;
+}
+
+.studio-shell.is-home[data-ui-design="ios"][data-ui-mode="dark"] .home-hero-title {
+  color: #f6faff;
+  text-shadow: 0 2px 18px rgba(4, 10, 24, 0.72);
+}
+
+.studio-shell.is-home[data-ui-design="ios"][data-ui-mode="dark"] .home-hero-title-muted {
+  background: linear-gradient(108deg, #ffffff 0%, #dbeafe 55%, #7dd3fc 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: none;
+}
+
+.studio-shell.is-home[data-ui-design="ios"] .home-hero-actions .ui-button[data-variant="ghost"] {
+  color: var(--ui-text);
+  background: color-mix(in srgb, var(--ui-surface) 44%, transparent);
+  border-color: color-mix(in srgb, var(--ui-surface) 74%, transparent);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.72);
+}
+
+.studio-shell.is-home[data-ui-design="ios"] .home-hero-actions .ui-button[data-variant="ghost"]:hover {
+  background: color-mix(in srgb, var(--ui-surface) 72%, transparent);
+  border-color: rgba(255, 255, 255, 0.9);
+}
+
+.studio-shell.is-home[data-ui-design="ios"][data-ui-mode="dark"] .home-hero-actions .ui-button[data-variant="ghost"] {
+  color: #eef5ff;
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.16);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+
 .studio-shell.is-home[data-ui-design="ios"] .home-hero-metrics {
-  text-shadow: 0 1px var(--ui-blur-md) color-mix(in srgb, var(--ui-canvas) 68%, transparent);
+  border-top-color: color-mix(in srgb, var(--ui-text) 14%, rgba(255, 255, 255, 0.45));
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.42);
+}
+
+.studio-shell.is-home[data-ui-design="ios"] .home-metric-item dt {
+  color: color-mix(in srgb, var(--ui-text) 82%, var(--ui-muted));
+}
+
+.studio-shell.is-home[data-ui-design="ios"][data-ui-mode="dark"] .home-hero-metrics {
+  text-shadow: 0 1px 12px rgba(4, 10, 24, 0.65);
+}
+
+.studio-shell.is-home[data-ui-design="ios"][data-ui-mode="dark"] .home-metric-item dt {
+  color: color-mix(in srgb, #e2eeff 76%, var(--ui-muted));
 }
 
 .studio-shell.is-home[data-ui-design="glass"] .home-navbar {
@@ -1386,12 +1492,35 @@
 /* Real UiLens Optical Refraction Hosts in ios (Navbar, Hero Stage, Band 4 Pair) */
 .studio-shell.is-home[data-ui-design="ios"] :is(.home-stage-frame, .home-pair-frame) {
   isolation: isolate;
-  border-color: transparent;
-  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  background: linear-gradient(
+    160deg,
+    color-mix(in srgb, var(--ui-surface) clamp(26%, calc(26% + var(--ui-glass-tint, 14%) * 0.62), 86%), transparent) 0%,
+    color-mix(in srgb, var(--ui-surface) clamp(16%, calc(16% + var(--ui-glass-tint, 14%) * 0.66), 82%), transparent) 100%
+  );
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
-  box-shadow: var(--ui-shadow-lg);
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.94),
+    inset 1px 0 0 rgba(255, 255, 255, 0.56),
+    inset 0 -1px 0 rgba(15, 34, 66, 0.08),
+    0 24px 60px -18px rgba(10, 36, 88, 0.24),
+    0 6px 18px -6px rgba(10, 36, 88, 0.10);
   corner-shape: squircle;
+}
+
+.studio-shell.is-home[data-ui-design="ios"][data-ui-mode="dark"] :is(.home-stage-frame, .home-pair-frame) {
+  border-color: rgba(148, 197, 255, 0.22);
+  background: linear-gradient(
+    160deg,
+    color-mix(in srgb, var(--ui-raised) clamp(30%, calc(30% + var(--ui-glass-tint, 14%) * 0.58), 88%), transparent) 0%,
+    color-mix(in srgb, var(--ui-surface) clamp(22%, calc(22% + var(--ui-glass-tint, 14%) * 0.62), 84%), transparent) 100%
+  );
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.22),
+    inset 1px 0 0 rgba(148, 197, 255, 0.12),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.45),
+    0 26px 64px -18px rgba(0, 0, 0, 0.72);
 }
 
 .studio-shell.is-home[data-ui-design="ios"] :is(.home-navbar, .home-stage-frame, .home-pair-frame) > .ui-lens {
@@ -1479,14 +1608,58 @@
   border-color: color-mix(in srgb, var(--ui-accent) 46%, var(--home-glass-border));
 }
 
-/* Seamless Transparent Bento & Pair Interiors so Liquid Refractions Flow Unbroken */
+/* Concentric Inset Frosted Glass Bento Tiles so Liquid Refractions Flow with Crisp Legibility */
 .studio-shell.is-home:is([data-ui-design="ios"], [data-ui-design="glass"]) .home-stage-bar {
-  background: var(--home-glass-fill-subtle);
-  border-bottom-color: var(--home-glass-divider);
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--ui-surface) 58%, transparent),
+    color-mix(in srgb, var(--ui-surface) 32%, transparent)
+  );
+  border-bottom-color: color-mix(in srgb, var(--ui-text) 9%, rgba(255, 255, 255, 0.56));
+}
+
+.studio-shell.is-home:is([data-ui-design="ios"], [data-ui-design="glass"])[data-ui-mode="dark"] .home-stage-bar {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.08),
+    rgba(255, 255, 255, 0.02)
+  );
+  border-bottom-color: rgba(255, 255, 255, 0.12);
+}
+
+.studio-shell.is-home:is([data-ui-design="ios"], [data-ui-design="glass"]) .home-stage-packs {
+  background: color-mix(in srgb, var(--ui-text) 7%, rgba(255, 255, 255, 0.34));
+  border-color: rgba(255, 255, 255, 0.58);
+  box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.08);
+}
+
+.studio-shell.is-home:is([data-ui-design="ios"], [data-ui-design="glass"])[data-ui-mode="dark"] .home-stage-packs {
+  background: rgba(0, 0, 0, 0.30);
+  border-color: rgba(255, 255, 255, 0.12);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.45);
+}
+
+.studio-shell.is-home:is([data-ui-design="ios"], [data-ui-design="glass"]) .home-stage-pack-btn {
+  color: color-mix(in srgb, var(--ui-text) 78%, var(--ui-muted));
+}
+
+.studio-shell.is-home:is([data-ui-design="ios"], [data-ui-design="glass"]) .home-stage-pack-btn[data-active="true"] {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.94), rgba(244, 248, 255, 0.86));
+  border-color: rgba(255, 255, 255, 0.92);
+  color: var(--ui-text);
+  box-shadow: inset 0 1px 0 #ffffff, 0 2px 6px -2px rgba(15, 34, 66, 0.18);
+}
+
+.studio-shell.is-home:is([data-ui-design="ios"], [data-ui-design="glass"])[data-ui-mode="dark"] .home-stage-pack-btn[data-active="true"] {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(255, 255, 255, 0.24);
+  color: #ffffff;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 2px 8px -2px rgba(0, 0, 0, 0.55);
 }
 
 .studio-shell.is-home:is([data-ui-design="ios"], [data-ui-design="glass"]) .home-bento-grid {
-  gap: 0;
+  padding: 10px;
+  gap: 10px;
   background: transparent;
 }
 
@@ -1500,22 +1673,53 @@
   background: var(--home-glass-fill);
 }
 
-.studio-shell.is-home:is([data-ui-design="ios"], [data-ui-design="glass"]) .home-bento-cell,
+.studio-shell.is-home:is([data-ui-design="ios"], [data-ui-design="glass"]) .home-bento-cell {
+  border-radius: max(10px, calc(var(--home-radius-panel) - 8px));
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  background: linear-gradient(
+    165deg,
+    rgba(255, 255, 255, 0.62) 0%,
+    rgba(248, 252, 255, 0.42) 100%
+  );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.90),
+    0 4px 16px -10px rgba(15, 34, 66, 0.14);
+}
+
+.studio-shell.is-home:is([data-ui-design="ios"], [data-ui-design="glass"])[data-ui-mode="dark"] .home-bento-cell {
+  border-color: rgba(255, 255, 255, 0.14);
+  background: linear-gradient(
+    165deg,
+    rgba(18, 28, 48, 0.60) 0%,
+    rgba(12, 20, 36, 0.44) 100%
+  );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 6px 20px -12px rgba(0, 0, 0, 0.55);
+}
+
 .studio-shell.is-home:is([data-ui-design="ios"], [data-ui-design="glass"]) .home-pair-pane {
   background: transparent;
 }
 
-.studio-shell.is-home:is([data-ui-design="ios"], [data-ui-design="glass"]) .home-bento-cell.is-controls {
-  border-inline-end: 1px solid var(--home-glass-divider);
-  border-bottom: 1px solid var(--home-glass-divider);
-}
-
-.studio-shell.is-home:is([data-ui-design="ios"], [data-ui-design="glass"]) .home-bento-cell.is-telemetry {
-  border-bottom: 1px solid var(--home-glass-divider);
-}
-
 .studio-shell.is-home:is([data-ui-design="ios"], [data-ui-design="glass"]) .home-pair-pane:first-child {
   border-inline-end: 1px solid var(--home-glass-divider);
+}
+
+.studio-shell.is-home:is([data-ui-design="ios"], [data-ui-design="glass"]) .home-cell-head,
+.studio-shell.is-home:is([data-ui-design="ios"], [data-ui-design="glass"]) .home-cell-link,
+.studio-shell.is-home:is([data-ui-design="ios"], [data-ui-design="glass"]) .home-stage-frame .ui-spread-readout-lbl {
+  color: color-mix(in srgb, var(--ui-text) 72%, var(--ui-muted));
+}
+
+.studio-shell.is-home:is([data-ui-design="ios"], [data-ui-design="glass"]) .home-stage-frame .ui-spread-readout-val {
+  color: var(--ui-text);
+  font-weight: 600;
+}
+
+.studio-shell.is-home:is([data-ui-design="ios"], [data-ui-design="glass"]) .home-stage-frame .ui-spread-svg text {
+  fill: color-mix(in srgb, var(--ui-text) 72%, var(--ui-muted));
+  font-weight: 500;
 }
 
 /* Crystal Glass Gallery Thumbnails, Template Tiles, CLI & Eyebrow */
@@ -1541,11 +1745,26 @@
   .home-filter-btn,
   .home-mode-pill
 ) {
-  background: var(--home-glass-fill);
-  border-color: var(--home-glass-border);
-  -webkit-backdrop-filter: none;
-  backdrop-filter: none;
-  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--ui-surface) 84%, transparent);
+  background: color-mix(in srgb, var(--ui-surface) 64%, transparent);
+  border-color: rgba(255, 255, 255, 0.84);
+  -webkit-backdrop-filter: blur(12px) saturate(165%);
+  backdrop-filter: blur(12px) saturate(165%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.92),
+    0 6px 18px -10px rgba(10, 36, 88, 0.16);
+}
+
+.studio-shell.is-home:is([data-ui-design="ios"], [data-ui-design="glass"])[data-ui-mode="dark"] :is(
+  .home-cli-bar,
+  .home-eyebrow,
+  .home-filter-btn,
+  .home-mode-pill
+) {
+  background: color-mix(in srgb, var(--ui-raised) 56%, transparent);
+  border-color: rgba(255, 255, 255, 0.16);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    0 8px 22px -12px rgba(0, 0, 0, 0.62);
 }
 
 .studio-shell.is-home:is([data-ui-design="ios"], [data-ui-design="glass"]) .home-filter-btn[data-active="true"] {
@@ -1593,18 +1812,82 @@
   backdrop-filter: none;
 }
 
-.studio-shell.is-home[data-ui-design="ios"] .home-stage-frame .ui-pin-digit {
-  background: color-mix(in srgb, var(--ui-surface) 62%, transparent);
-  border-color: color-mix(in srgb, var(--ui-text) 16%, transparent);
+.studio-shell.is-home[data-ui-design="ios"] .home-stage-frame .ui-pin-digit,
+.studio-shell.is-home[data-ui-design="ios"] .home-stage-frame .ui-number-input {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.88), rgba(244, 248, 255, 0.76));
+  border-color: rgba(255, 255, 255, 0.88);
+  box-shadow:
+    inset 0 1px 0 #ffffff,
+    0 1px 3px rgba(15, 34, 66, 0.08),
+    0 4px 12px -6px rgba(15, 34, 66, 0.12);
 }
 
-.studio-shell.is-home[data-ui-design="ios"][data-ui-mode="dark"] .home-stage-frame .ui-pin-digit {
-  background: color-mix(in srgb, var(--ui-raised) 52%, transparent);
-  border-color: color-mix(in srgb, var(--ui-text) 20%, transparent);
+.studio-shell.is-home[data-ui-design="ios"][data-ui-mode="dark"] .home-stage-frame .ui-pin-digit,
+.studio-shell.is-home[data-ui-design="ios"][data-ui-mode="dark"] .home-stage-frame .ui-number-input {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.06));
+  border-color: rgba(255, 255, 255, 0.18);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 2px 8px -2px rgba(0, 0, 0, 0.45);
+}
+
+.studio-shell.is-home[data-ui-design="ios"] .home-stage-frame .ui-tabs[data-variant="segment"] .ui-tabs-list {
+  background: color-mix(in srgb, var(--ui-text) 7%, rgba(255, 255, 255, 0.46));
+  border-color: rgba(255, 255, 255, 0.78);
+  box-shadow: inset 0 1px 2px rgba(15, 34, 66, 0.08);
+}
+
+.studio-shell.is-home[data-ui-design="ios"] .home-stage-frame .ui-tabs[data-variant="segment"] .ui-tabs-indicator {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(246, 250, 255, 0.90));
+  box-shadow: inset 0 1px 0 #ffffff, 0 2px 8px -2px rgba(15, 34, 66, 0.18);
+}
+
+.studio-shell.is-home[data-ui-design="ios"] .home-stage-frame .ui-tabs[data-variant="segment"] .ui-tab {
+  color: color-mix(in srgb, var(--ui-text) 78%, var(--ui-muted));
+}
+
+.studio-shell.is-home[data-ui-design="ios"] .home-stage-frame .ui-tabs[data-variant="segment"] .ui-tab[data-state="active"] {
+  color: var(--ui-text);
+}
+
+.studio-shell.is-home[data-ui-design="ios"][data-ui-mode="dark"] .home-stage-frame .ui-tabs[data-variant="segment"] .ui-tabs-list {
+  background: rgba(6, 12, 24, 0.54);
+  border-color: rgba(255, 255, 255, 0.14);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.48);
+}
+
+.studio-shell.is-home[data-ui-design="ios"][data-ui-mode="dark"] .home-stage-frame .ui-tabs[data-variant="segment"] .ui-tabs-indicator {
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 2px 8px -2px rgba(0, 0, 0, 0.55);
+}
+
+.studio-shell.is-home[data-ui-design="ios"][data-ui-mode="dark"] .home-stage-frame .ui-tabs[data-variant="segment"] .ui-tab {
+  color: rgba(226, 238, 255, 0.80);
+}
+
+.studio-shell.is-home[data-ui-design="ios"][data-ui-mode="dark"] .home-stage-frame .ui-tabs[data-variant="segment"] .ui-tab[data-state="active"] {
+  color: #ffffff;
 }
 
 .studio-shell.is-home[data-ui-design="ios"] .home-stage-frame .ui-button[data-variant="secondary"] {
-  border-color: color-mix(in srgb, var(--ui-text) 16%, transparent);
+  border-color: rgba(255, 255, 255, 0.86);
+}
+
+.studio-shell.is-home[data-ui-design="ios"][data-ui-mode="dark"] .home-stage-frame .ui-button[data-variant="secondary"] {
+  border-color: rgba(255, 255, 255, 0.20);
+}
+
+.studio-shell.is-home[data-ui-design="ios"] .home-stage-frame .ui-k-btn {
+  background: rgba(255, 255, 255, 0.64);
+  border-color: rgba(255, 255, 255, 0.88);
+  color: color-mix(in srgb, var(--ui-text) 88%, var(--ui-muted));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92), 0 1px 3px rgba(15, 34, 66, 0.08);
+}
+
+.studio-shell.is-home[data-ui-design="ios"][data-ui-mode="dark"] .home-stage-frame .ui-k-btn {
+  background: rgba(255, 255, 255, 0.10);
+  border-color: rgba(255, 255, 255, 0.20);
+  color: #eef5ff;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
 }
 
 /* --- Other Theme-Specific Refinements --- */

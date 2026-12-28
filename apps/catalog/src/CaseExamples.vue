@@ -111,9 +111,9 @@ watch(
   [selected, current],
   ([sel, cur]) => {
     if (sel && cur) {
-      document.title = `${cur.name} · 案例 · OHLao Craft UI`;
+      document.title = `${cur.name} · 案例 · Craft UI`;
     } else {
-      document.title = "案例库 · OHLao Craft UI";
+      document.title = "案例库 · Craft UI";
     }
   },
   { immediate: true },

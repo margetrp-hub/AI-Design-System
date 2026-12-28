@@ -39,11 +39,11 @@ Pair with [layout-and-disclosure.md](layout-and-disclosure.md) for self-explanat
 - **WebGL2 Optics & Zero-GC Canvas (`@ai-design-system/effects`)**: Upload static HiDPI base textures once for optical lenses (`UiLiquidGlassDock`, `UiOrbitalMagnifier`, `UiSurface material="liquid"`) with Canvas 2D / CSS frosted fallbacks; pre-allocate typed arrays in `requestAnimationFrame`; auto-pause off-screen or hidden tabs via `observeActivity`, and release GPU resources on `destroy()`.
 - **6 Tactile Craft Controls & 10 Kinetic `UiBottomNav` Modes (`kinetic.css`)**: Prefer native tactile controls (`UiSwitch`, `UiTabs variant="segment"`, `UiSlider`, `UiNumberInput`/`UiStepper`, `UiTagInput`, `UiInputOtp`) over bespoke wrappers; for mobile/compact docks use `UiBottomNav` with `kinetic.css` supporting 10 physical motion presets while gating hover/spring physics cleanly under `prefers-reduced-motion: reduce`.
 
-## 5. External Product & Motion Reference Libraries → Native OHLao Craft UI Mapping
+## 5. External Product & Motion Reference Libraries → Native Craft UI Mapping
 
 Never install duplicate runtimes (`motion` / `framer-motion`, `gsap`, `three`, `border-beam`, `thinking-orbs`) and never copy Commons-Clause or commercial Pro (`@uiarc-pro`, Aceternity Pro, Cult Pro, React Bits Pro) source. Query `design_find` / `npm run ui -- find` (or inspect `ui show --markdown` / `design://component/<framework>/<name>`) to compose directly with verified Vue 3 & React primitives:
 
-| External Reference & License Boundary | Signature Mechanism | Native OHLao Craft UI Mapping |
+| External Reference & License Boundary | Signature Mechanism | Native Craft UI Mapping |
 | --- | --- | --- |
 | **Arc UI** (`uiarc.dev` · `kuratlielia/uiarc`, 125 free MIT + 145 commercial Arc Pro — never copy/reconstruct Pro source) | Tactile `0.97` spring press, `@media (hover: hover)` gating, `aria-busy` focus retention, undo toast, hold-to-confirm, expanding search, `/llms.txt` & per-component Markdown specs | `UiButton` (`holdDuration`), `UiActionFeedbackButton`, `UiCopyButton`, `UiToastProvider` (`undo` + `⌘Z`), `UiPopconfirm`, `UiTabs`, `UiSwitch`, `UiExpandableSearch`, `UiShortcutKey`, `UiDataTable`, `UiSettingsSection` + `llms.txt` / `ui show --markdown` |
 | **Animate UI** (MIT + Commons Clause) | Shared sliding highlight pills, state-icon morphing, disclosures | `UiTabs` (`trackDualSpringIndicator`), `UiRadioGroup` (`variant="segment"`), `UiBottomNav`, `UiCopyButton`, `UiActionFeedbackButton`, `UiBookmarkToggle`, `UiNotificationBell`, `UiAppearancePicker`, `UiAccordion` |

@@ -67,22 +67,23 @@
   --ui-slider-range-shadow: inset 0 1px 0 color-mix(in srgb, var(--ui-lg-specular) 26%, transparent), inset 0 -1px 0 color-mix(in srgb, var(--ui-text) 18%, transparent);
   --ui-neutral-dot:#94a3b8;--ui-info-dot:#0ea5e9;--ui-success-dot:#10b981;--ui-warning-dot:#f59e0b;--ui-danger-dot:#f43f5e;
   --ui-dot-ring:inset 0 0 0 1.5px var(--ui-neutral-dot);
-  --ui-glaze-sheen:linear-gradient(180deg,#ffffff85,#0000);
-  --ui-neutral-fill:linear-gradient(180deg,#ffffffef,#f1f5f9cc);
-  --ui-neutral-border:#0f172a17;
-  --ui-accent-fill:linear-gradient(180deg,color-mix(in srgb,var(--ui-accent-soft) 92%,#fff),color-mix(in srgb,var(--ui-accent) 13%,#ffffffa6));
+  --ui-sf:var(--ui-surface);--ui-st:var(--ui-soft);--ui-bd:var(--ui-border);--ui-tx:var(--ui-text);--ui-hl:color-mix(in srgb,var(--ui-sf) 78%,#fff);
+  --ui-glaze-sheen:linear-gradient(180deg,color-mix(in srgb,var(--ui-hl) 56%,transparent),transparent);
+  --ui-neutral-fill:linear-gradient(180deg,color-mix(in srgb,var(--ui-sf) 95%,transparent),color-mix(in srgb,var(--ui-st) 84%,var(--ui-sf)));
+  --ui-neutral-border:color-mix(in srgb,var(--ui-bd) 86%,var(--ui-tx));
+  --ui-accent-fill:linear-gradient(180deg,color-mix(in srgb,var(--ui-accent-soft) 92%,var(--ui-sf)),color-mix(in srgb,var(--ui-accent) 13%,color-mix(in srgb,var(--ui-sf) 76%,transparent)));
   --ui-accent-border:color-mix(in srgb,var(--ui-accent) 22%,transparent);
-  --ui-badge-shadow:inset 0 1px 0 #ffffffe6,0 1px 2px #0f172a0a;
-  --ui-badge-quiet-bg:linear-gradient(180deg,#fffffff2,#f7fafed1);
-  --ui-badge-quiet-border:#0f172a16;
-  --ui-badge-quiet-shadow:inset 0 1px 0 #fff,inset 0 -.5px 0 #0f172a0d,0 1px 2px #0f172a0d,0 3px 8px -4px #0f172a1a;
-  --ui-btn-bg:linear-gradient(180deg,#fffffff7,#f4f7fce0);
-  --ui-btn-bg-hover:linear-gradient(180deg,#fff,#f8fbff);
-  --ui-btn-border:#0f172a17;
-  --ui-btn-border-hover:#0f172a26;
-  --ui-btn-shadow:inset 0 1px 0 #fff,inset 0 0 0 1px #ffffffa6,0 1px 2px #0f172a0f,0 4px 12px -5px #0f172a1f;
-  --ui-btn-shadow-hover:inset 0 1px 0 #fff,inset 0 0 0 1px #ffffffe0,0 2px 6px #0f172a14,0 8px 18px -6px #0f172a26;
-  --ui-btn-sheen:linear-gradient(115deg,transparent 28%,#ffffffb8 50%,transparent 72%);
+  --ui-badge-shadow:inset 0 1px 0 color-mix(in srgb,var(--ui-hl) 86%,transparent),0 1px 2px color-mix(in srgb,var(--ui-tx) 5%,transparent);
+  --ui-badge-quiet-bg:linear-gradient(180deg,color-mix(in srgb,var(--ui-sf) 96%,transparent),color-mix(in srgb,var(--ui-st) 64%,var(--ui-sf)));
+  --ui-badge-quiet-border:color-mix(in srgb,var(--ui-bd) 88%,var(--ui-tx));
+  --ui-badge-quiet-shadow:inset 0 1px 0 var(--ui-hl),inset 0 -.5px 0 color-mix(in srgb,var(--ui-tx) 6%,transparent),0 1px 2px color-mix(in srgb,var(--ui-tx) 5%,transparent),0 3px 8px -4px color-mix(in srgb,var(--ui-tx) 10%,transparent);
+  --ui-btn-bg:linear-gradient(180deg,color-mix(in srgb,var(--ui-sf) 97%,transparent),color-mix(in srgb,var(--ui-st) 52%,var(--ui-sf)));
+  --ui-btn-bg-hover:linear-gradient(180deg,color-mix(in srgb,var(--ui-sf) 92%,#fff),color-mix(in srgb,var(--ui-st) 30%,var(--ui-sf)));
+  --ui-btn-border:color-mix(in srgb,var(--ui-bd) 84%,var(--ui-tx));
+  --ui-btn-border-hover:color-mix(in srgb,var(--ui-bd) 66%,var(--ui-tx));
+  --ui-btn-shadow:inset 0 1px 0 var(--ui-hl),inset 0 0 0 1px color-mix(in srgb,var(--ui-sf) 64%,transparent),0 1px 2px color-mix(in srgb,var(--ui-tx) 6%,transparent),0 4px 12px -5px color-mix(in srgb,var(--ui-tx) 11%,transparent);
+  --ui-btn-shadow-hover:inset 0 1px 0 color-mix(in srgb,var(--ui-sf) 66%,#fff),inset 0 0 0 1px color-mix(in srgb,var(--ui-sf) 84%,transparent),0 2px 6px color-mix(in srgb,var(--ui-tx) 8%,transparent),0 8px 18px -6px color-mix(in srgb,var(--ui-tx) 14%,transparent);
+  --ui-btn-sheen:linear-gradient(115deg,transparent 28%,color-mix(in srgb,var(--ui-sf) 58%,#fff) 50%,transparent 72%);
   text-autospace: normal;
   font-kerning: normal;
   font-optical-sizing: auto;
@@ -103,26 +104,26 @@
   --ui-shadow-optical-md:inset 0 1px 0 #ffffff16,0 0 0 1px #00000073,0 12px 30px -10px #000000ad;
   --ui-shadow-optical-lg:inset 0 1px 0 #ffffff18,0 0 0 1px #00000080,0 24px 56px -12px #000000cc;
   --ui-info-dot:#38bdf8;--ui-success-dot:#34d399;--ui-warning-dot:#fbbf24;--ui-danger-dot:#fb7185;
-  --ui-glaze-sheen:linear-gradient(180deg,#ffffff1c,#0000);
-  --ui-neutral-fill:linear-gradient(180deg,#94a3b826,#94a3b80f);
-  --ui-neutral-border:#94a3b833;
+  --ui-glaze-sheen:linear-gradient(180deg,color-mix(in srgb,var(--ui-tx) 11%,transparent),transparent);
+  --ui-neutral-fill:linear-gradient(180deg,color-mix(in srgb,var(--ui-muted) 22%,transparent),color-mix(in srgb,var(--ui-muted) 8%,transparent));
+  --ui-neutral-border:color-mix(in srgb,var(--ui-muted) 28%,transparent);
   --ui-accent-fill:linear-gradient(180deg,color-mix(in srgb,var(--ui-accent) 20%,transparent),color-mix(in srgb,var(--ui-accent) 8%,transparent));
   --ui-accent-border:color-mix(in srgb,var(--ui-accent) 28%,transparent);
   --ui-info-fill:linear-gradient(180deg,#38bdf830,#0ea5e914);
   --ui-success-fill:linear-gradient(180deg,#34d3992e,#10b98114);
   --ui-warning-fill:linear-gradient(180deg,#fbbf242e,#f59e0b14);
   --ui-danger-fill:linear-gradient(180deg,#fb718530,#f43f5e14);
-  --ui-badge-shadow:inset 0 1px 0 #ffffff29,0 2px 8px -3px #0000008c;
-  --ui-badge-quiet-bg:linear-gradient(180deg,#ffffff18,#ffffff0a);
-  --ui-badge-quiet-border:#ffffff24;
-  --ui-badge-quiet-shadow:inset 0 1px 0 #ffffff26,inset 0 -1px 0 #00000061,0 2px 6px -2px #0000008c;
-  --ui-btn-bg:linear-gradient(180deg,#ffffff1c,#ffffff0c);
-  --ui-btn-bg-hover:linear-gradient(180deg,#ffffff2b,#ffffff16);
+  --ui-badge-shadow:inset 0 1px 0 color-mix(in srgb,var(--ui-tx) 16%,transparent),0 2px 8px -3px #0000008c;
+  --ui-badge-quiet-bg:linear-gradient(180deg,color-mix(in srgb,var(--ui-tx) 10%,transparent),color-mix(in srgb,var(--ui-tx) 4%,transparent));
+  --ui-badge-quiet-border:color-mix(in srgb,var(--ui-tx) 15%,transparent);
+  --ui-badge-quiet-shadow:inset 0 1px 0 color-mix(in srgb,var(--ui-tx) 15%,transparent),inset 0 -1px 0 #00000061,0 2px 6px -2px #0000008c;
+  --ui-btn-bg:linear-gradient(180deg,color-mix(in srgb,var(--ui-tx) 11%,transparent),color-mix(in srgb,var(--ui-tx) 5%,transparent));
+  --ui-btn-bg-hover:linear-gradient(180deg,color-mix(in srgb,var(--ui-tx) 17%,transparent),color-mix(in srgb,var(--ui-tx) 9%,transparent));
   --ui-btn-border:#00000073;
   --ui-btn-border-hover:#00000085;
-  --ui-btn-shadow:inset 0 1px 0 #ffffff38,inset 0 0 0 1px #ffffff14,0 2px 8px -2px #00000094;
-  --ui-btn-shadow-hover:inset 0 1px 0 #ffffff57,inset 0 0 0 1px #ffffff24,0 4px 14px -4px #000000ad;
-  --ui-btn-sheen:linear-gradient(115deg,transparent 28%,#ffffff29 50%,transparent 72%);
+  --ui-btn-shadow:inset 0 1px 0 color-mix(in srgb,var(--ui-tx) 22%,transparent),inset 0 0 0 1px color-mix(in srgb,var(--ui-tx) 8%,transparent),0 2px 8px -2px #00000094;
+  --ui-btn-shadow-hover:inset 0 1px 0 color-mix(in srgb,var(--ui-tx) 34%,transparent),inset 0 0 0 1px color-mix(in srgb,var(--ui-tx) 14%,transparent),0 4px 14px -4px #000000ad;
+  --ui-btn-sheen:linear-gradient(115deg,transparent 28%,color-mix(in srgb,var(--ui-tx) 16%,transparent) 50%,transparent 72%);
 }
 @supports (corner-shape: squircle) {
   :where(.ui-theme) :where(.ui-panel, .ui-surface, .ui-dialog, .ui-popover, .ui-menu, .ui-toast, .ui-stat-card) {
@@ -133,7 +134,7 @@
   text-autospace: no-autospace;
 }
 .ui-control,[data-ui-control]{border-radius:var(--ui-radius-control)}
-.ui-theme[data-ui-unified-controls="true"] :where(button:not([role="switch"]):not([role="checkbox"]):not([role="radio"]):not([role="tab"]):not([data-slot="switch"]):not([data-slot="checkbox"]):not([data-slot="card"]):not([data-ui-shape="circle"]):not([data-ui-shape="underline"]):not(.ui-circle):not(.rounded-none):not(.driver-popover-close-btn),.ui-control,[data-ui-control],select,input:not([type="checkbox"]):not([type="radio"]):not([type="range"])){border-radius:var(--ui-radius-control-capped)}
+.ui-theme[data-ui-unified-controls="true"] :where(button:not([role="switch"]):not([role="checkbox"]):not([role="radio"]):not([role="tab"]):not([data-slot="switch"]):not([data-slot="checkbox"]):not([data-slot="card"]):not([data-ui-shape="circle"]):not([data-ui-shape="underline"]):not(.ui-circle):not(.ui-back-to-top):not(.pearl-back-to-top):not(.ops-back-to-top):not(.rounded-none):not(.driver-popover-close-btn),.ui-control,[data-ui-control],select,input:not([type="checkbox"]):not([type="radio"]):not([type="range"])){border-radius:var(--ui-radius-control-capped)}
 :where(.ui-theme) :where(button, input, select, textarea, [tabindex]):focus:not(:focus-visible) {
   outline: none;
 }

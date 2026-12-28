@@ -288,7 +288,7 @@ const pageItems = computed<CommandItem[]>(() => {
     key: "page:home",
     group: "pages",
     title: "品牌首页",
-    subtitle: "OHLao Craft UI 官网首页与活组件舞台",
+    subtitle: "Craft UI 官网首页与活组件舞台",
     badge: props.activeView === "home" ? "当前" : undefined,
     icon: Compass,
     run: () => emit("navigate", "home"),

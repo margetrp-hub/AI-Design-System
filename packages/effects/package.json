@@ -1,6 +1,7 @@
 {
   "name": "@ai-design-system/effects",
-  "version": "1.45.2",
+  "version": "1.45.3",
+  "author": "OHLao",
   "private": true,
   "type": "module",
   "description": "Shared visual runtime for Vue and React, extracted from our entry pages",

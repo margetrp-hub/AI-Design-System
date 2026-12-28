@@ -241,7 +241,7 @@ test("React SSR renders admin controls with matching .ui-* CSS classes and ARIA 
           actions: h(ReactCore.UiButton, { variant: "primary" }, "开始接入"),
         }),
         h(ReactCore.UiSiteFooter, {
-          brand: "OHLao Craft UI",
+          brand: "Craft UI",
           description: "统一设计底座",
           columns: [
             {

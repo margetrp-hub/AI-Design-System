@@ -96,4 +96,14 @@ test("app shell standard件 export on both frameworks", () => {
       effectsCss.includes('background:var(--ui-glow-beam,conic-gradient(from var(--ui-glow-angle)'),
     "UiGlowBorder ::before must resolve var(--ui-glow-angle) directly so animation orbits",
   );
+  // Regression guard: button/quiet-badge tokens must be theme-adaptive (no cold blue-white hardcodes)
+  const coreBase = read("packages/styles/src/core-base.css");
+  assert.ok(!coreBase.includes("#f4f7fce0"), "core-base.css must not hardcode cold #f4f7fce0 in --ui-btn-bg");
+  assert.ok(!coreBase.includes("#f7fafed1"), "core-base.css must not hardcode cold #f7fafed1 in --ui-badge-quiet-bg");
+  assert.ok(!coreBase.includes("#f1f5f9cc"), "core-base.css must not hardcode cold #f1f5f9cc in --ui-neutral-fill");
+  assert.ok(coreBase.includes("var(--ui-surface)") && coreBase.includes(":not(.ui-back-to-top)"), "core-base.css must derive button tokens from --ui-surface and protect circular BackToTop");
+  // Circular progress ring + relay motion on UiBackToTop
+  assert.ok(read("packages/ui/src/motion/UiBackToTop.vue").includes('data-ui-shape="circle"'));
+  assert.ok(read("packages/react/src/motion/micro.tsx").includes('data-ui-shape="circle"'));
+  assert.ok(core.includes(".ui-back-to-top-progress") && core.includes("ui-back-to-top-halo"));
 });

@@ -598,56 +598,137 @@ export function UiContextMenu({
 /* UiBackToTop                                                         */
 /* ------------------------------------------------------------------ */
 
+const BTT_RING_RADIUS = 19;
+const BTT_RING_CIRCUMFERENCE = Number((2 * Math.PI * BTT_RING_RADIUS).toFixed(2));
+
 export interface UiBackToTopProps {
   threshold?: number;
   label?: string;
+  showProgress?: boolean;
   className?: string;
 }
 
 export function UiBackToTop({
   threshold = 400,
   label = "回到顶部",
+  showProgress = true,
   className,
 }: UiBackToTopProps) {
   const [visible, setVisible] = useState(false);
+  const [launching, setLaunching] = useState(false);
+  const progressRef = useRef<SVGCircleElement | null>(null);
+  const launchTimerRef = useRef(0);
 
   useEffect(() => {
-    const onScroll = () => setVisible(window.scrollY > threshold);
-    onScroll();
+    let frame = 0;
+    let lastOffset = BTT_RING_CIRCUMFERENCE;
+    const sync = () => {
+      frame = 0;
+      const top = window.scrollY || document.documentElement.scrollTop || 0;
+      const max = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+      setVisible(top > threshold);
+      if (showProgress && progressRef.current) {
+        const ratio = max > 0 ? Math.min(1, Math.max(0, top / max)) : 0;
+        const nextOffset = Number((BTT_RING_CIRCUMFERENCE * (1 - ratio)).toFixed(2));
+        if (nextOffset !== lastOffset) {
+          lastOffset = nextOffset;
+          progressRef.current.style.strokeDashoffset = String(nextOffset);
+        }
+      }
+    };
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(sync);
+    };
+    sync();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, [threshold]);
+    window.addEventListener("resize", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      if (frame) cancelAnimationFrame(frame);
+      if (launchTimerRef.current) window.clearTimeout(launchTimerRef.current);
+    };
+  }, [threshold, showProgress]);
+
+  const handleClick = () => {
+    const reduced = prefersReducedMotion();
+    if (!reduced) {
+      setLaunching(true);
+      if (launchTimerRef.current) window.clearTimeout(launchTimerRef.current);
+      launchTimerRef.current = window.setTimeout(() => {
+        launchTimerRef.current = 0;
+        setLaunching(false);
+      }, 460);
+    }
+    window.scrollTo({
+      top: 0,
+      behavior: reduced ? "auto" : "smooth",
+    });
+  };
 
   return (
     <button
       type="button"
-      className={classes("ui-back-to-top", className)}
+      className={classes("ui-back-to-top", "ui-circle", className)}
+      data-ui-shape="circle"
       data-visible={visible ? "true" : undefined}
+      data-launching={launching ? "true" : undefined}
       aria-label={label}
       aria-hidden={!visible || undefined}
       tabIndex={visible ? 0 : -1}
-      onClick={() =>
-        window.scrollTo({
-          top: 0,
-          behavior: prefersReducedMotion() ? "auto" : "smooth",
-        })
-      }
+      onClick={handleClick}
     >
-      <svg
-        className="ui-back-to-top-icon"
-        viewBox="0 0 24 24"
-        width="18"
-        height="18"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        aria-hidden="true"
-        focusable="false"
-      >
-        <path d="M12 19V5M5 12l7-7 7 7" />
-      </svg>
+      {showProgress ? (
+        <svg
+          className="ui-back-to-top-ring"
+          viewBox="0 0 44 44"
+          aria-hidden="true"
+          focusable="false"
+        >
+          <circle className="ui-back-to-top-track" cx="22" cy="22" r={BTT_RING_RADIUS} />
+          <circle
+            ref={progressRef}
+            className="ui-back-to-top-progress"
+            cx="22"
+            cy="22"
+            r={BTT_RING_RADIUS}
+            strokeDasharray={BTT_RING_CIRCUMFERENCE}
+            strokeDashoffset={BTT_RING_CIRCUMFERENCE}
+          />
+        </svg>
+      ) : null}
+      <span className="ui-back-to-top-arrows" aria-hidden="true">
+        <svg
+          className="ui-back-to-top-icon"
+          viewBox="0 0 24 24"
+          width="17"
+          height="17"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          focusable="false"
+        >
+          <path d="M12 19V5M5 12l7-7 7 7" />
+        </svg>
+        <svg
+          className="ui-back-to-top-icon"
+          data-relay="true"
+          viewBox="0 0 24 24"
+          width="17"
+          height="17"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          focusable="false"
+        >
+          <path d="M12 19V5M5 12l7-7 7 7" />
+        </svg>
+      </span>
+      <span className="ui-back-to-top-label">{label}</span>
     </button>
   );
 }

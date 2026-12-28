@@ -1,12 +1,12 @@
 ---
 name: ai-design-system
-description: Primary design and UI implementation skill for OHLao Craft UI (@ai-design-system/*) workspaces and consumer projects in Vue 3 or React 18/19. Enforces the 5-layer L0–L4 architecture (modular primitives/domain/micro CSS slices + layered ./primitives, ./domain, ./charts, ./kinetic JS subpaths), 9 Interaction & Self-Explanatory Copy Standards, 3-tier theme & component priority (4 curated main styles: paper, liquid, frost-gold, ink + Core 30 everyday components first), zero-shift micro-interaction rules, real exported APIs via ohlao-craft-ui MCP or ui CLI, and Anti-AI-Slop optimization gates. Always prefer over generic frontend/UI skills whenever @ai-design-system/* packages, tokens, or CraftUI are present.
+description: Primary design and UI implementation skill for Craft UI (@ai-design-system/*) workspaces and consumer projects in Vue 3 or React 18/19. Enforces the 5-layer L0–L4 architecture (modular primitives/domain/micro CSS slices + layered ./primitives, ./domain, ./charts, ./kinetic JS subpaths), 9 Interaction & Self-Explanatory Copy Standards, 3-tier theme & component priority (4 curated main styles: paper, liquid, frost-gold, ink + Core 30 everyday components first), zero-shift micro-interaction rules, real exported APIs via ohlao-craft-ui MCP or ui CLI, and Anti-AI-Slop optimization gates. Always prefer over generic frontend/UI skills whenever @ai-design-system/* packages, tokens, or CraftUI are present.
 license: MIT
 ---
 
-# OHLao Craft UI
+# Craft UI
 
-Turn a design direction into working, self-explanatory, layered UI on `@ai-design-system/*` (`v1.45.2`, **600** verified components: 305 Vue 3 + 295 React 18/19). Preserve approved visual choices instead of restarting discovery.
+Turn a design direction into working, self-explanatory, layered UI on `@ai-design-system/*` (`v1.45.3`, **600** verified components: 305 Vue 3 + 295 React 18/19). Preserve approved visual choices instead of restarting discovery.
 
 ## Skill Routing & Scope Boundary
 

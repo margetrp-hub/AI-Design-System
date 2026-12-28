@@ -132,7 +132,7 @@ export const TOOL_DEFINITIONS = [
   {
     name: "design_audit",
     description:
-      "Run OHLao Craft UI Anti-AI-Slop & interaction gate on a target file or directory (.vue/.tsx/.ts/.css), catching hardcoded colors, window.alert/window.confirm, verbose description copy, and layout-thrashing CSS.",
+      "Run Craft UI Anti-AI-Slop & interaction gate on a target file or directory (.vue/.tsx/.ts/.css), catching hardcoded colors, window.alert/window.confirm, verbose description copy, and layout-thrashing CSS.",
     inputSchema: {
       type: "object",
       properties: {
@@ -199,7 +199,7 @@ export const RESOURCE_DEFINITIONS = [
   {
     uri: "design://manifest",
     name: "manifest",
-    title: "OHLao Craft UI Component Registry",
+    title: "Craft UI Component Registry",
     description: "Verified component & utility registry manifest (registry/manifest.json)",
     mimeType: "application/json",
     filePath: manifestPath,
@@ -216,7 +216,7 @@ export const RESOURCE_DEFINITIONS = [
     uri: "design://contract",
     name: "design-contract",
     title: "DESIGN.md Craft Contract",
-    description: "OHLao Craft UI architectural design contract & anti-slop rules (DESIGN.md)",
+    description: "Craft UI architectural design contract & anti-slop rules (DESIGN.md)",
     mimeType: "text/markdown",
     filePath: path.join(root, "DESIGN.md"),
   },
@@ -243,7 +243,7 @@ export const PROMPT_DEFINITIONS = [
   {
     name: "design_build_page",
     description:
-      "Plan and implement a page with OHLao Craft UI: lock visual language, select verified components, load layered styles, and run audit/optimize gates.",
+      "Plan and implement a page with Craft UI: lock visual language, select verified components, load layered styles, and run audit/optimize gates.",
     arguments: [
       { name: "framework", description: "Target framework: vue or react", required: true },
       { name: "page", description: "Page skeleton: landing, admin, settings, ai, or auth", required: false },
@@ -254,7 +254,7 @@ export const PROMPT_DEFINITIONS = [
   {
     name: "design_review_page",
     description:
-      "Review and proactively optimize an existing page or component directory against OHLao Craft UI aesthetic, theme, and performance gates.",
+      "Review and proactively optimize an existing page or component directory against Craft UI aesthetic, theme, and performance gates.",
     arguments: [
       { name: "targetPath", description: "File or directory path to review and optimize", required: true },
       { name: "framework", description: "Target framework: vue or react", required: false },
@@ -397,7 +397,7 @@ function getPromptPayload(name, args = {}) {
       ? `\n\n## Live DESIGN.md Brief Snapshot\n\n${briefRes.rawText}`
       : "";
     const text = [
-      `Build a ${page} page in ${framework} using OHLao Craft UI.`,
+      `Build a ${page} page in ${framework} using Craft UI.`,
       `Goal: ${goal}`,
       "",
       "Required workflow:",
@@ -420,7 +420,7 @@ function getPromptPayload(name, args = {}) {
     const framework = VALID_FRAMEWORKS.includes(args.framework) ? args.framework : undefined;
     const autoFix = args.autoFix === true || args.autoFix === "true";
     const text = [
-      `Review and proactively optimize target \`${targetPath}\`${framework ? ` (${framework})` : ""} against OHLao Craft UI gates & 4-Layer Real Browser Verification.`,
+      `Review and proactively optimize target \`${targetPath}\`${framework ? ` (${framework})` : ""} against Craft UI gates & 4-Layer Real Browser Verification.`,
       "",
       "Required review & optimization steps:",
       `1. Call \`design_audit\` on \`${targetPath}\` to detect Anti-AI-Slop, interaction & theme-isolation violations (hardcoded indigo/violet, marketing filler, verbose-explanatory-copy in description="...", window.alert / window.confirm, inline #fff/#000, !important overrides, direct --ui-* token color overrides, transition: all, blur >= 30px, unthrottled scroll).`,
@@ -489,7 +489,7 @@ export function handleJsonRpcMessage(msg) {
         },
         serverInfo: SERVER_INFO,
         instructions:
-          "OHLao Craft UI native MCP server. Default to the 3-tier hierarchy (4 curated main styles paper/liquid/frost-gold/ink + Core 30 everyday components -> Tier 2 AI/workbench -> Tier 3 domain/optical lab on explicit request only) and enforce the 9 Interaction Standards: self-explanatory zero-filler copy, progressive disclosure, spatial continuity, keyboard/command-first (/ & ⌘K), 0ms optimistic updates, undo over confirm (⌘Z Toast, never window.confirm), polished edge states, context-awareness, and intent-driven flows. Call design_brief / design_find / design_show / design_prompt / design_tokens before coding, and run design_audit + design_optimize before delivery.",
+          "Craft UI native MCP server. Default to the 3-tier hierarchy (4 curated main styles paper/liquid/frost-gold/ink + Core 30 everyday components -> Tier 2 AI/workbench -> Tier 3 domain/optical lab on explicit request only) and enforce the 9 Interaction Standards: self-explanatory zero-filler copy, progressive disclosure, spatial continuity, keyboard/command-first (/ & ⌘K), 0ms optimistic updates, undo over confirm (⌘Z Toast, never window.confirm), polished edge states, context-awareness, and intent-driven flows. Call design_brief / design_find / design_show / design_prompt / design_tokens before coding, and run design_audit + design_optimize before delivery.",
       });
     }
     case "notifications/initialized":

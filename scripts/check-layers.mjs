@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Architecture Layer Boundary Gate (OHLao Craft UI v1.42.0+)
+ * Architecture Layer Boundary Gate (Craft UI v1.42.0+)
  *
  * Enforces acyclic, strictly layered dependencies across the monorepo:
  *   L0: @ai-design-system/tokens       -> zero internal package imports

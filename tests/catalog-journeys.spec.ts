@@ -399,7 +399,7 @@ test("stage-first DemoCard, CatalogSearchPanel, Ctrl+K, and InstallGuide copy fr
   const systemAiMd = await page.evaluate(
     () => (window as any).__copiedLog.at(-1) as string,
   );
-  expect(systemAiMd).toContain("OHLao Craft UI · AI 接入摘要 (React)");
+  expect(systemAiMd).toContain("Craft UI · AI 接入摘要 (React)");
 
   // 4. InstallGuide (#install) exposes AI Markdown copy + llms.txt link synced with React context
   await page.goto("/#install");
@@ -488,7 +488,7 @@ test("standalone brand homepage renders full-bleed live craft stage, switches th
   await expect(page.locator(".studio-sidebar")).toBeVisible();
   await expect(page.getByRole("heading", { name: "UiSwitch", level: 1 })).toBeVisible();
 
-  // Click top-left OC OHLao Craft UI brand badge -> returns to full-bleed brand homepage
+  // Click top-left CU Craft UI brand badge -> returns to full-bleed brand homepage
   await page.locator(".studio-sidebar .studio-brand").click();
   await expect(page.locator(".studio-shell.is-home")).toBeVisible();
   await expect(page.locator(".studio-sidebar")).toHaveCount(0);

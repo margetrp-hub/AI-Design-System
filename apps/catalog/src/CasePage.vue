@@ -10,7 +10,7 @@ const params = new URLSearchParams(location.search);
 const requested = params.get("case");
 const selected = designCases.find((item) => item.id === requested);
 if (selected) {
-  document.title = selected.name + " · OHLao Craft UI";
+  document.title = selected.name + " · Craft UI";
 }
 
 const themeOverride = computed<Partial<Theme>>(() => {

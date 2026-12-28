@@ -22,7 +22,7 @@
 }
 .ui-theme[data-ui-unified-controls="true"]
   :where(
-    button:not([role="switch"]):not([role="checkbox"]):not([role="radio"]):not([role="tab"]):not([data-slot="switch"]):not([data-slot="checkbox"]):not([data-slot="card"]):not([data-ui-shape="circle"]):not([data-ui-shape="underline"]):not(.ui-circle):not(.rounded-none):not(.driver-popover-close-btn),
+    button:not([role="switch"]):not([role="checkbox"]):not([role="radio"]):not([role="tab"]):not([data-slot="switch"]):not([data-slot="checkbox"]):not([data-slot="card"]):not([data-ui-shape="circle"]):not([data-ui-shape="underline"]):not(.ui-circle):not(.ui-back-to-top):not(.pearl-back-to-top):not(.ops-back-to-top):not(.rounded-none):not(.driver-popover-close-btn),
     [role="button"]:not([data-ui-shape="circle"]):not([data-ui-shape="underline"]):not(.ui-circle):not(.rounded-none),
     .ui-control,
     [data-ui-control],

@@ -232,7 +232,7 @@ const carouselSlides = [
   { id: "c2", badge: "02 · 精工六件套", title: "硬件级触感输入控件", subtitle: "开关、分段滑块、精密刻度尺、步进器、标签与 OTP 格", accent: "var(--ui-success)" },
   { id: "c3", badge: "03 · 八大图表", title: "超越柱状图的经营洞察", subtitle: "桑基、热力、蜂群、坡度、子弹、树图、河流与玫瑰图", accent: "var(--ui-warning)" },
 ];
-const morphTexts = ["OHLao Craft UI", `${catalogCounts.total} Dual Exports`, `${themePackCount} Theme Packs`];
+const morphTexts = ["Craft UI", `${catalogCounts.total} Dual Exports`, `${themePackCount} Theme Packs`];
 const morphIdx = ref(0);
 const checkKey = ref(0);
 const revealKey = ref(0);
@@ -522,7 +522,7 @@ function triggerPullRefresh() {
     <!-- Ops & AI -->
     <UiReleasePipelineCard
       v-else-if="name === 'UiReleasePipelineCard'"
-      :title="`OHLao Craft UI v${release.version}`"
+      :title="`Craft UI v${release.version}`"
       subtitle="main · 零回归发布流"
       status="running"
       status-label="校验中"
@@ -719,7 +719,7 @@ function triggerPullRefresh() {
 
     <UiTopbar
       v-else-if="name === 'UiTopbar'"
-      title="OHLao Craft Studio"
+      title="Craft UI Studio"
       :subtitle="`v${release.version}`"
       shortcut="⌘K"
     />

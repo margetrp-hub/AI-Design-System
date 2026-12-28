@@ -31,6 +31,7 @@ import {
   UiCopyButton,
   UiAppearancePicker,
   UiToastProvider,
+  UiBackToTop,
   ALL_BUNDLES,
   THEME_PACKS,
   type AppearanceBundleOption,
@@ -75,7 +76,6 @@ import {
   Cpu,
   Wand2,
   Aperture,
-  ArrowUp,
   Search,
 } from "@lucide/vue";
 import {
@@ -930,20 +930,20 @@ watch(
 const breadcrumbItems = computed(() => {
   if (view.value === "component" && selectedComponentPage.value) {
     return [
-      { label: "OHLao Craft UI", href: "#home" },
+      { label: "Craft UI", href: "#home" },
       { label: "组件展厅", href: "#overview" },
       { label: selectedComponentPage.value },
     ];
   }
   if (currentHub.value && currentHub.value.views.length > 1) {
     return [
-      { label: "OHLao Craft UI", href: "#home" },
+      { label: "Craft UI", href: "#home" },
       { label: currentHub.value.label, href: "#" + currentHub.value.primaryId },
       { label: currentGroup.value.label },
     ];
   }
   return [
-    { label: "OHLao Craft UI", href: "#home" },
+    { label: "Craft UI", href: "#home" },
     { label: currentGroup.value.label },
   ];
 });
@@ -955,15 +955,15 @@ watch(
   [currentGroup, view, selectedComponentPage],
   ([group, curView, compName]) => {
     if (curView === "home") {
-      document.title = "OHLao Craft UI · 跨端精工设计系统";
+      document.title = "Craft UI · 跨端精工设计系统";
       return;
     }
     if (curView === "component" && compName) {
-      document.title = `${compName} · OHLao Craft UI`;
+      document.title = `${compName} · Craft UI`;
       return;
     }
     if (group && curView !== "cases") {
-      document.title = `${group.label} · OHLao Craft UI`;
+      document.title = `${group.label} · Craft UI`;
     }
   },
   { immediate: true },
@@ -1191,9 +1191,9 @@ watch(view, (next, prev) => {
           href="#home"
           @click.prevent="navigateView('home')"
         >
-          <span class="brand-mark">OC</span>
+          <span class="brand-mark">CU</span>
           <span>
-            <strong>OHLao Craft UI</strong>
+            <strong>Craft UI</strong>
             <small>v{{ release.version }}</small>
           </span>
         </a>
@@ -1252,8 +1252,8 @@ watch(view, (next, prev) => {
               href="#home"
               @click.prevent="scrollToTop"
             >
-              <span class="brand-mark">OC</span>
-              <strong>OHLao Craft UI</strong>
+              <span class="brand-mark">CU</span>
+              <strong>Craft UI</strong>
               <span class="home-version-pill">v{{ release.version }}</span>
             </a>
             <nav class="home-nav" aria-label="主导航">
@@ -1683,19 +1683,13 @@ watch(view, (next, prev) => {
               </UiTable>
             </div>
           </UiDrawer>
-          <UiButton
-            v-if="showBackToTop"
-            size="sm"
-            variant="secondary"
+          <UiBackToTop
+            :threshold="560"
             class="back-to-top-btn"
             :class="{ 'is-avoiding-inspector': avoidInspectorOverlap }"
-            aria-label="回到顶部"
-            @click="scrollToTop"
-          >
-            <ArrowUp :size="14" /> 顶部
-          </UiButton>
+          />
           <footer class="studio-footer">
-            <span>OHLao Craft UI · v{{ release.version }}</span>
+            <span>Craft UI · v{{ release.version }} · by OHLao</span>
             <span class="studio-footer-right">
               <span>/ 搜索 · {{ isMac ? "⌘K" : "Ctrl+K" }} 指令 · {{ isMac ? "⌘Z" : "Ctrl+Z" }} 撤销</span>
               <a class="demo-llms-link" :href="llmsHref" target="_blank" rel="noopener">llms.txt ↗</a>
