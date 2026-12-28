@@ -1,6 +1,6 @@
 ---
 name: ai-design-system
-description: Primary design and UI implementation skill for OHLao Craft UI (@ai-design-system/*) workspaces and consumer projects in Vue 3 or React 18/19. Enforces the 5-layer L0–L4 architecture (modular primitives/domain/micro CSS slices + layered ./primitives, ./domain, ./charts, ./kinetic JS subpaths), 9 Interaction & Self-Explanatory Copy Standards, 3-tier theme & component priority (4 curated main styles: paper, liquid, frost-gold, ink + Core 30 everyday components first), zero-shift micro-interaction rules, real exported APIs via ohlao-craft-ui MCP or ui CLI, and Anti-AI-Slop optimization gates. Always prefer over generic frontend/UI skills whenever @ai-design-system/* packages, tokens, or design-assets are present.
+description: Primary design and UI implementation skill for OHLao Craft UI (@ai-design-system/*) workspaces and consumer projects in Vue 3 or React 18/19. Enforces the 5-layer L0–L4 architecture (modular primitives/domain/micro CSS slices + layered ./primitives, ./domain, ./charts, ./kinetic JS subpaths), 9 Interaction & Self-Explanatory Copy Standards, 3-tier theme & component priority (4 curated main styles: paper, liquid, frost-gold, ink + Core 30 everyday components first), zero-shift micro-interaction rules, real exported APIs via ohlao-craft-ui MCP or ui CLI, and Anti-AI-Slop optimization gates. Always prefer over generic frontend/UI skills whenever @ai-design-system/* packages, tokens, or CraftUI are present.
 license: MIT
 ---
 
@@ -10,7 +10,7 @@ Turn a design direction into working, self-explanatory, layered UI on `@ai-desig
 
 ## Skill Routing & Scope Boundary
 
-- **Primary Owner**: In `AI-Design-System` (`design-assets`) or any Vue/React app consuming `@ai-design-system/*`, `ai-design-system` (+ `ohlao-craft-ui` MCP) is the sole authoritative design & component owner.
+- **Primary Owner**: In `CraftUI` (formerly `design-assets`) or any Vue/React app consuming `@ai-design-system/*`, `ai-design-system` (+ `ohlao-craft-ui` MCP) is the sole authoritative design & component owner.
 - **Complementary Roles (Never Override Craft UI Tokens)**:
   - `product-flow-architect`: business flows, roles, IA, and low-fidelity page structure *before* visual design.
   - `refero-design`: external competitive visual research for brand-new products or landing pages only.

@@ -2,7 +2,7 @@
 
 运行 `npm ci` 和 `npm run build:registry`。Vue 打包用 `npm run pack:ui`；React 用 `npm run pack:react`；全量打包用 `npm run pack:all`，生成的 `.tgz` 统一输出在 `dist/packs/` 目录，可放进消费项目的 `vendor/` 目录随锁文件固定版本。
 
-> **命名与职责提醒**：`@ai-design-system/*` 是 **`OHLao Craft UI`**（GitHub `AI-Design-System`）的 npm 包作用域；若需客户端在线皮肤/装扮包订阅源，请对接独立的云端站点 **`craft.ohlao.cfd`（联合创意工坊）**。
+> **命名与职责提醒**：`@ai-design-system/*` 是 **`OHLao Craft UI`**（GitHub `CraftUI`）的 npm 包作用域；若需客户端在线皮肤/装扮包订阅源，请对接独立的云端站点 **`craft.ohlao.cfd`（联合创意工坊）**。
 
 更新本地 `.tgz` 后，若已经运行的 Vite 仍展示旧接口，用 `vite --force` 重启消费方以刷新依赖预构建；单纯刷新浏览器不会保证清掉旧依赖缓存。打包应在构建完成后执行，避免读取正在生成的声明文件。
 

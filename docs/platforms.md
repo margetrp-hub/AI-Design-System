@@ -2,7 +2,7 @@
 
 目标来自跨端演进规划：React 与 Vue 共享同一套设计令牌与分层 CSS，同时明确 Web、桌面 WebView 壳、移动 H5、Next.js、Uni-app 与 React Native 的真实验证边界。
 
-> 名称口径：**`OHLao Craft UI`**（GitHub `AI-Design-System` · npm `@ai-design-system/*`）是跨项目源码组件与设计令牌底座；客户端在线皮肤/装扮资产分发由独立的云端工坊 **`craft.ohlao.cfd`** 承担。
+> 名称口径：**`OHLao Craft UI`**（GitHub `CraftUI` · npm `@ai-design-system/*`）是跨项目源码组件与设计令牌底座；客户端在线皮肤/装扮资产分发由独立的云端工坊 **`craft.ohlao.cfd`** 承担。
 
 | 层级 | 唯一维护位置 | 当前状态（`v1.44.3`） |
 | --- | --- | --- |

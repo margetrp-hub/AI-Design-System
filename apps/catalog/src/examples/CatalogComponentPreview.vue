@@ -814,7 +814,7 @@ watchEffect(() => {
       </div>
 
       <div v-else-if="item.name === 'UiQrCode'" class="ui-actions">
-        <UiQrCode value="https://margetrp-hub.github.io/AI-Design-System/" :size="112" caption="扫码直达线上工坊" />
+        <UiQrCode value="https://margetrp-hub.github.io/CraftUI/" :size="112" caption="扫码直达线上工坊" />
       </div>
 
       <div v-else-if="item.name === 'UiMetadataList'" class="catalog-preview-stack">

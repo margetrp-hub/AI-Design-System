@@ -1,6 +1,6 @@
 # MCP Server 接入与主动优化指南（`OHLao Craft UI` · `v1.44.3`）
 
-**`OHLao Craft UI`**（`margetrp-hub/AI-Design-System` · `@ai-design-system/*`）内置**零外部依赖**原生 stdio MCP Server（配置名 `ohlao-craft-ui`），直连 **595 个已验证导出**（`305 Vue + 290 React`）、W3C DTCG 令牌、`DESIGN.md` **9 大交互标准契约**，以及 `design_audit` / `design_optimize` 双门禁。
+**`OHLao Craft UI`**（`margetrp-hub/CraftUI` · `@ai-design-system/*`）内置**零外部依赖**原生 stdio MCP Server（配置名 `ohlao-craft-ui`），直连 **595 个已验证导出**（`305 Vue + 290 React`）、W3C DTCG 令牌、`DESIGN.md` **9 大交互标准契约**，以及 `design_audit` / `design_optimize` 双门禁。
 
 > **职责分工**：自有项目统一以 `ohlao-craft-ui` MCP + `ai-design-system` Skill 为默认设计主权（优先 4 套主风格 `paper / liquid / frost-gold / ink` + Core 30 主力件 + 9 大交互标准）；`craft.ohlao.cfd` 独立负责在线皮肤包分发。
 
@@ -20,7 +20,7 @@
 
 ## 客户端配置片段
 
-请将下方示例中的 `<path-to-ai-design-system>` 替换为你本地克隆 `AI-Design-System` 仓库的实际目录路径。
+请将下方示例中的 `<path-to-craftui>` 替换为你本地克隆 `CraftUI` 仓库的实际目录路径。
 
 ### 1. Antigravity
 
@@ -31,7 +31,7 @@
   "mcpServers": {
     "ohlao-craft-ui": {
       "command": "node",
-      "args": ["<path-to-ai-design-system>/scripts/mcp-server.mjs"]
+      "args": ["<path-to-craftui>/scripts/mcp-server.mjs"]
     }
   }
 }
@@ -47,13 +47,13 @@
     "ohlao-craft-ui": {
       "type": "stdio",
       "command": "node",
-      "args": ["<path-to-ai-design-system>/scripts/mcp-server.mjs"]
+      "args": ["<path-to-craftui>/scripts/mcp-server.mjs"]
     }
   }
 }
 ```
 
-也可通过 CLI 一键注册：`claude mcp add ohlao-craft-ui -- node <path-to-ai-design-system>/scripts/mcp-server.mjs`。
+也可通过 CLI 一键注册：`claude mcp add ohlao-craft-ui -- node <path-to-craftui>/scripts/mcp-server.mjs`。
 
 ### 3. Codex
 
@@ -64,7 +64,7 @@
   "mcpServers": {
     "ohlao-craft-ui": {
       "command": "node",
-      "args": ["<path-to-ai-design-system>/scripts/mcp-server.mjs"]
+      "args": ["<path-to-craftui>/scripts/mcp-server.mjs"]
     }
   }
 }
@@ -75,7 +75,7 @@
 ```toml
 [mcp_servers.ohlao-craft-ui]
 command = "node"
-args = ["<path-to-ai-design-system>/scripts/mcp-server.mjs"]
+args = ["<path-to-craftui>/scripts/mcp-server.mjs"]
 ```
 
 ### 4. Cursor
@@ -87,7 +87,7 @@ args = ["<path-to-ai-design-system>/scripts/mcp-server.mjs"]
   "mcpServers": {
     "ohlao-craft-ui": {
       "command": "node",
-      "args": ["<path-to-ai-design-system>/scripts/mcp-server.mjs"]
+      "args": ["<path-to-craftui>/scripts/mcp-server.mjs"]
     }
   }
 }
@@ -102,7 +102,7 @@ Grok Build 支持标准 `stdio` MCP 接入（自动兼容 NDJSON 与 `Content-Le
   "mcpServers": {
     "ohlao-craft-ui": {
       "command": "node",
-      "args": ["<path-to-ai-design-system>/scripts/mcp-server.mjs"]
+      "args": ["<path-to-craftui>/scripts/mcp-server.mjs"]
     }
   }
 }
@@ -117,7 +117,7 @@ Grok Build 支持标准 `stdio` MCP 接入（自动兼容 NDJSON 与 `Content-Le
   "mcpServers": {
     "ohlao-craft-ui": {
       "command": "node",
-      "args": ["<path-to-ai-design-system>/scripts/mcp-server.mjs"]
+      "args": ["<path-to-craftui>/scripts/mcp-server.mjs"]
     }
   }
 }

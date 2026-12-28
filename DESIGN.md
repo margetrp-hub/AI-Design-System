@@ -59,7 +59,7 @@ components:
 
 | 维度 | 契约口径 |
 | --- | --- |
-| **组件库名称** | **`OHLao Craft UI`**（仓库 `margetrp-hub/AI-Design-System`，包作用域 `@ai-design-system/{tokens,styles,effects,stream,ui,react}`） |
+| **组件库名称** | **`OHLao Craft UI`**（仓库 `margetrp-hub/CraftUI`，包作用域 `@ai-design-system/{tokens,styles,effects,stream,ui,react}`） |
 | **与云端工坊边界** | `craft.ohlao.cfd`（联合创意工坊）仅分发桌面/智能体在线皮肤包（`.craft-pack.json`），与本组件库代码解耦 |
 | **令牌事实源** | [tokens.json](packages/tokens/tokens.json) · [appearance-presets.js](packages/tokens/appearance-presets.js) → 自动构建 [dtcg.tokens.json](packages/tokens/dtcg.tokens.json) 与 `tokens.css` |
 | **分层架构与边界门禁** | [ARCHITECTURE-LAYERS.md](docs/ARCHITECTURE-LAYERS.md)（`L0–L4` 严格无环）：JS 子路径按 `./primitives` / `./domain` / `./charts` / `./kinetic` / `./ai` / `./effects` 分层（`./core` 向后兼容）；CSS 拆为互斥切片 `primitives.css` + `domain.css` + `micro.css`（`core.css` 等价兼容）+ `languages/<design>.css` / `kinetic.css` / `desktop-shell.css` / `layered.css`；由 `npm run check:layers` 守护 |

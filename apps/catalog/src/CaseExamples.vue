@@ -364,7 +364,7 @@ onUnmounted(() => window.removeEventListener("hashchange", readRoute));
               v-for="name in current.components"
               :key="name"
               :href="
-                'https://github.com/margetrp-hub/AI-Design-System/blob/main/' +
+                'https://github.com/margetrp-hub/CraftUI/blob/main/' +
                 (vueSourceMap[name] ?? 'packages/ui/src/index.ts')
               "
               target="_blank"

@@ -2,11 +2,11 @@
 
 **把好的设计做成资产，让人和 AI 都能直接使用。**
 
-跨项目可复用的 **Vue 3 与 React 18/19 设计系统与源码组件底座**（仓库 `margetrp-hub/AI-Design-System` · 包作用域 `@ai-design-system/*` · 基线 **`v1.44.3`**）。
+跨项目可复用的 **Vue 3 与 React 18/19 设计系统与源码组件底座**（仓库 `margetrp-hub/CraftUI` · 包作用域 `@ai-design-system/*` · 基线 **`v1.44.3`**）。
 
 > **职责边界**：本仓提供跨框架源码组件、W3C DTCG 设计令牌、分层 CSS 与原生 AI 工具链；云端站点 **`craft.ohlao.cfd`（联合创意工坊）** 独立负责桌面与智能体在线皮肤包分发。
 
-[在线体验](https://margetrp-hub.github.io/AI-Design-System/) · [llms.txt](llms.txt) · [English](README.en.md) · [设计契约](DESIGN.md) · [AI Skill](skills/ai-design-system/SKILL.md) · [MCP 接入](docs/mcp.md) · [接入指南](docs/integration.md) · [更新日志](CHANGELOG.md)
+[在线体验](https://margetrp-hub.github.io/CraftUI/) · [llms.txt](llms.txt) · [English](README.en.md) · [设计契约](DESIGN.md) · [AI Skill](skills/ai-design-system/SKILL.md) · [MCP 接入](docs/mcp.md) · [接入指南](docs/integration.md) · [更新日志](CHANGELOG.md)
 
 ![栖间：原创空间、家具与几何伙伴](docs/screenshots/studio.png)
 
@@ -72,8 +72,8 @@
 ## 在线工坊与整页样板
 
 - **三层清爽侧栏**：分为「开始与定制 / 日常主力控件 Core / 专项扩展与实验室」，兼容全部 20 个 `#hash` 直达锚点、`/` 搜索、`⌘K` 意图命令中心与顶栏唯一换肤器 `UiAppearancePicker`。
-- **[12 套整页样板](https://margetrp-hub.github.io/AI-Design-System/#cases)**：含 8 套旗舰品牌母版（`apple` / `stripe` / `vercel` / `linear` / `astryx` / `kinetic` / `claude` / `ibm`）与 4 套扩展样板（`brutal-drop` / `nexus-command` / `ios-spatial` / `material-flow`），运行于真实 iframe 响应式视口并保留草稿。
-- **[场景与登录资产](https://margetrp-hub.github.io/AI-Design-System/#assets)**：提供四面扫描隧道管理员登录、五形态粒子场首页与分屏认证布局（各渲染引擎降级边界见 [平台边界](docs/platforms.md)）。
+- **[12 套整页样板](https://margetrp-hub.github.io/CraftUI/#cases)**：含 8 套旗舰品牌母版（`apple` / `stripe` / `vercel` / `linear` / `astryx` / `kinetic` / `claude` / `ibm`）与 4 套扩展样板（`brutal-drop` / `nexus-command` / `ios-spatial` / `material-flow`），运行于真实 iframe 响应式视口并保留草稿。
+- **[场景与登录资产](https://margetrp-hub.github.io/CraftUI/#assets)**：提供四面扫描隧道管理员登录、五形态粒子场首页与分屏认证布局（各渲染引擎降级边界见 [平台边界](docs/platforms.md)）。
 
 ![完整页面案例与分组导航](docs/screenshots/cases.jpg)
 ![深网：四面扫描隧道与居中管理员入口](docs/screenshots/admin-login.png)
@@ -84,14 +84,14 @@
 需要 Node.js `22.12+`：
 
 ```sh
-git clone https://github.com/margetrp-hub/AI-Design-System.git
-cd AI-Design-System
+git clone https://github.com/margetrp-hub/CraftUI.git
+cd CraftUI
 npm ci
 npm run build:registry
 npm run dev
 ```
 
-本地预览默认监听 `http://127.0.0.1:4318`。消费项目可通过 `npm run pack:all` 与 `npm run ui -- sync --target <dir> --mode <tgz|workspace|css> --framework <vue|react>` 一键同步锁步包（详见 [接入指南](docs/integration.md) 与 [Releases](https://github.com/margetrp-hub/AI-Design-System/releases)）：
+本地预览默认监听 `http://127.0.0.1:4318`。消费项目可通过 `npm run pack:all` 与 `npm run ui -- sync --target <dir> --mode <tgz|workspace|css> --framework <vue|react>` 一键同步锁步包（详见 [接入指南](docs/integration.md) 与 [Releases](https://github.com/margetrp-hub/CraftUI/releases)）：
 
 ```vue
 <script setup lang="ts">

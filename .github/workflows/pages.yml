@@ -22,7 +22,7 @@ jobs:
       - run: npm ci
       - run: npm run check
         env:
-          BASE_PATH: /AI-Design-System/
+          BASE_PATH: /CraftUI/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

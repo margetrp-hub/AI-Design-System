@@ -2,11 +2,11 @@
 
 **Reusable design craft as verified code assets for humans and AI.**
 
-Cross-project **Vue 3 and React 18/19** design system and source component foundation (repo `margetrp-hub/AI-Design-System` · npm scope `@ai-design-system/*` · baseline **`v1.44.3`**).
+Cross-project **Vue 3 and React 18/19** design system and source component foundation (repo `margetrp-hub/CraftUI` · npm scope `@ai-design-system/*` · baseline **`v1.44.3`**).
 
 > **Scope Boundary**: This repository (`OHLao Craft UI` / `@ai-design-system/*`) ships cross-framework Vue/React components, W3C DTCG tokens, layered CSS, and native AI tooling; **`craft.ohlao.cfd`** (OHLao Craft Workshop) is the separate cloud hub for desktop/agent online skin packs.
 
-[Live Demo](https://margetrp-hub.github.io/AI-Design-System/) · [llms.txt](llms.txt) · [中文](README.md) · [Design Contract](DESIGN.md) · [AI Skill](skills/ai-design-system/SKILL.md) · [MCP Guide](docs/mcp.md) · [API Registry](registry/manifest.json) · [Changelog](CHANGELOG.md)
+[Live Demo](https://margetrp-hub.github.io/CraftUI/) · [llms.txt](llms.txt) · [中文](README.md) · [Design Contract](DESIGN.md) · [AI Skill](skills/ai-design-system/SKILL.md) · [MCP Guide](docs/mcp.md) · [API Registry](registry/manifest.json) · [Changelog](CHANGELOG.md)
 
 ![Original studio scene](docs/screenshots/studio.png)
 
@@ -53,14 +53,14 @@ Cross-project **Vue 3 and React 18/19** design system and source component found
 Requires Node.js `22.12+`:
 
 ```sh
-git clone https://github.com/margetrp-hub/AI-Design-System.git
-cd AI-Design-System
+git clone https://github.com/margetrp-hub/CraftUI.git
+cd CraftUI
 npm ci
 npm run build:registry
 npm run dev
 ```
 
-Open `http://127.0.0.1:4318`. Build release tarballs into `dist/packs/` via `npm run pack:all` and sync into consumer repos with `npm run ui -- sync --target <dir> --mode <tgz|workspace|css> --framework <vue|react|all>` (Tailwind CSS v4 hosts can `@import '@ai-design-system/react/layered.css'`). See [Integration](docs/integration.md) · [Releases](https://github.com/margetrp-hub/AI-Design-System/releases).
+Open `http://127.0.0.1:4318`. Build release tarballs into `dist/packs/` via `npm run pack:all` and sync into consumer repos with `npm run ui -- sync --target <dir> --mode <tgz|workspace|css> --framework <vue|react|all>` (Tailwind CSS v4 hosts can `@import '@ai-design-system/react/layered.css'`). See [Integration](docs/integration.md) · [Releases](https://github.com/margetrp-hub/CraftUI/releases).
 
 ![Visual language composer](docs/screenshots/composer.png)
 

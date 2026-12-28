@@ -2,7 +2,7 @@
 // Generate SHA256SUMS + release-manifest.json for dist/packs/*.tgz.
 //
 // Usage: node scripts/release-manifest.mjs [--packs-dir dist/packs]
-//        [--repo margetrp-hub/AI-Design-System] [--version 1.44.1]
+//        [--repo margetrp-hub/CraftUI] [--version 1.44.1]
 // Version defaults to the root package.json version. Every tarball must be
 // named ai-design-system-<pkg>-<version>.tgz with the same version; a
 // mismatch fails the release instead of publishing a mixed set.
@@ -19,7 +19,7 @@ const opt = (name, fallback) => {
 };
 
 const packsDir = path.resolve(root, opt("--packs-dir", "dist/packs"));
-const repo = opt("--repo", "margetrp-hub/AI-Design-System");
+const repo = opt("--repo", "margetrp-hub/CraftUI");
 const version = opt(
   "--version",
   JSON.parse(readFileSync(path.join(root, "package.json"), "utf8")).version,

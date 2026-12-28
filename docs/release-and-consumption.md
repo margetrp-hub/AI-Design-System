@@ -66,19 +66,19 @@ pnpm 还必须用 `overrides` 把传递依赖指到同一批 URL。
 ```jsonc
 {
   "dependencies": {
-    "@ai-design-system/effects": "https://github.com/margetrp-hub/AI-Design-System/releases/download/v1.44.1/ai-design-system-effects-1.44.1.tgz",
-    "@ai-design-system/react":   "https://github.com/margetrp-hub/AI-Design-System/releases/download/v1.44.1/ai-design-system-react-1.44.1.tgz",
-    "@ai-design-system/stream":  "https://github.com/margetrp-hub/AI-Design-System/releases/download/v1.44.1/ai-design-system-stream-1.44.1.tgz",
-    "@ai-design-system/styles":  "https://github.com/margetrp-hub/AI-Design-System/releases/download/v1.44.1/ai-design-system-styles-1.44.1.tgz",
-    "@ai-design-system/tokens":  "https://github.com/margetrp-hub/AI-Design-System/releases/download/v1.44.1/ai-design-system-tokens-1.44.1.tgz"
+    "@ai-design-system/effects": "https://github.com/margetrp-hub/CraftUI/releases/download/v1.44.1/ai-design-system-effects-1.44.1.tgz",
+    "@ai-design-system/react":   "https://github.com/margetrp-hub/CraftUI/releases/download/v1.44.1/ai-design-system-react-1.44.1.tgz",
+    "@ai-design-system/stream":  "https://github.com/margetrp-hub/CraftUI/releases/download/v1.44.1/ai-design-system-stream-1.44.1.tgz",
+    "@ai-design-system/styles":  "https://github.com/margetrp-hub/CraftUI/releases/download/v1.44.1/ai-design-system-styles-1.44.1.tgz",
+    "@ai-design-system/tokens":  "https://github.com/margetrp-hub/CraftUI/releases/download/v1.44.1/ai-design-system-tokens-1.44.1.tgz"
   },
   "pnpm": {
     "overrides": {
-      "@ai-design-system/effects": "https://github.com/margetrp-hub/AI-Design-System/releases/download/v1.44.1/ai-design-system-effects-1.44.1.tgz",
-      "@ai-design-system/react":   "https://github.com/margetrp-hub/AI-Design-System/releases/download/v1.44.1/ai-design-system-react-1.44.1.tgz",
-      "@ai-design-system/stream":  "https://github.com/margetrp-hub/AI-Design-System/releases/download/v1.44.1/ai-design-system-stream-1.44.1.tgz",
-      "@ai-design-system/styles":  "https://github.com/margetrp-hub/AI-Design-System/releases/download/v1.44.1/ai-design-system-styles-1.44.1.tgz",
-      "@ai-design-system/tokens":  "https://github.com/margetrp-hub/AI-Design-System/releases/download/v1.44.1/ai-design-system-tokens-1.44.1.tgz"
+      "@ai-design-system/effects": "https://github.com/margetrp-hub/CraftUI/releases/download/v1.44.1/ai-design-system-effects-1.44.1.tgz",
+      "@ai-design-system/react":   "https://github.com/margetrp-hub/CraftUI/releases/download/v1.44.1/ai-design-system-react-1.44.1.tgz",
+      "@ai-design-system/stream":  "https://github.com/margetrp-hub/CraftUI/releases/download/v1.44.1/ai-design-system-stream-1.44.1.tgz",
+      "@ai-design-system/styles":  "https://github.com/margetrp-hub/CraftUI/releases/download/v1.44.1/ai-design-system-styles-1.44.1.tgz",
+      "@ai-design-system/tokens":  "https://github.com/margetrp-hub/CraftUI/releases/download/v1.44.1/ai-design-system-tokens-1.44.1.tgz"
     }
   }
 }

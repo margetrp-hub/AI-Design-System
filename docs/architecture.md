@@ -1,6 +1,6 @@
 # OHLao Craft UI 工坊组织与架构分层
 
-**`OHLao Craft UI`**（GitHub 仓库 `AI-Design-System`，npm 包作用域 `@ai-design-system/*`）将每项设计资产收口为“自有实现 + 工坊演示 + 机器可查接口 + 审美与体积门禁”；与云端在线主题/皮肤包发布订阅站 **`craft.ohlao.cfd`（联合创意工坊）** 职责明确区分（本仓负责跨项目 Vue/React 源码组件与设计令牌底座，后者负责客户端皮肤包在线分发）。
+**`OHLao Craft UI`**（GitHub 仓库 `CraftUI`，npm 包作用域 `@ai-design-system/*`）将每项设计资产收口为“自有实现 + 工坊演示 + 机器可查接口 + 审美与体积门禁”；与云端在线主题/皮肤包发布订阅站 **`craft.ohlao.cfd`（联合创意工坊）** 职责明确区分（本仓负责跨项目 Vue/React 源码组件与设计令牌底座，后者负责客户端皮肤包在线分发）。
 
 以下是对外部设计系统规划机制的吸收，不包含上游组件源码复制：
 

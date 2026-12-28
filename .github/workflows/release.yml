@@ -46,7 +46,7 @@ jobs:
         run: node scripts/bump-version.mjs --check --include-lockfile
       - run: npm run check
         env:
-          BASE_PATH: /AI-Design-System/
+          BASE_PATH: /CraftUI/
       - run: npm run pack:all
       - run: npm run check:packages
       - name: Checksums and release manifest

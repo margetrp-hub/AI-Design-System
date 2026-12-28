@@ -20,7 +20,7 @@
   - Fonts (`@fontsource/*`) are never bundled inside core packages; hosts install only required families.
 - **Downstream Layer 3 & 4 Discipline**:
   - Keep repo-local CSS entrypoints (`globals.css`, `app.css`, `admin-console.css`, `style-layouts.css`) as thin `@import` manifests (`<=45` lines) referencing concern-isolated modules (`tokens` / `base` / `surfaces` / `themes` / `responsive`).
-  - Enforce boundaries mechanically via `npm run check:layers` in `design-assets`, `npm run ui -- audit <target> --downstream` (flags local `[data-ui-design]`/`[data-ui-font]` overrides, reverse `--ui-*` bindings, duplicate spotlight CSS & dark white borders), and per-repo CSS layer tests downstream.
+  - Enforce boundaries mechanically via `npm run check:layers` in `CraftUI`, `npm run ui -- audit <target> --downstream` (flags local `[data-ui-design]`/`[data-ui-font]` overrides, reverse `--ui-*` bindings, duplicate spotlight CSS & dark white borders), and per-repo CSS layer tests downstream.
 
 ## 2. Build, Sync & Gates (`MCP` & `CLI`)
 
