@@ -1,4 +1,4 @@
-﻿# 安装与接入（`OHLao Craft UI` · `v1.44.2`）
+# 安装与接入（`OHLao Craft UI` · `v1.44.2`）
 
 运行 `npm ci` 和 `npm run build:registry`。Vue 打包用 `npm run pack:ui`；React 用 `npm run pack:react`；全量打包用 `npm run pack:all`，生成的 `.tgz` 统一输出在 `dist/packs/` 目录，可放进消费项目的 `vendor/` 目录随锁文件固定版本。
 

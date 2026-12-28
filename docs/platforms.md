@@ -1,4 +1,4 @@
-﻿# 多框架与多端边界（`OHLao Craft UI` · `v1.44.2`）
+# 多框架与多端边界（`OHLao Craft UI` · `v1.44.2`）
 
 目标来自跨端演进规划：React 与 Vue 共享同一套设计令牌与分层 CSS，同时明确 Web、桌面 WebView 壳、移动 H5、Next.js、Uni-app 与 React Native 的真实验证边界。
 
