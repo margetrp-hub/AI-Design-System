@@ -1121,8 +1121,8 @@ export function runDoctor() {
     { id: "styles/primitives.css", files: [path.join(root, "packages/styles/primitives.css")], maxRawBytes: 184 * 1024, maxGzipBytes: 32 * 1024 },
     { id: "styles/domain.css", files: [path.join(root, "packages/styles/domain.css")], maxRawBytes: 112 * 1024, maxGzipBytes: 24 * 1024 },
     { id: "styles/micro.css", files: [path.join(root, "packages/styles/micro.css")], maxRawBytes: 80 * 1024, maxGzipBytes: 18 * 1024 },
-    // v1.45.1: +2KB raw on core.css for unified layout skeleton primitives (page/card/table/block + liquid glass translucency); gzip cap unchanged.
-    { id: "styles/core.css", files: [path.join(root, "packages/styles/core.css")], maxRawBytes: 326 * 1024, maxGzipBytes: 52 * 1024 },
+    // v1.45.2: +4KB raw on core.css for zero-CLS dense UiTrendChart legend, adaptive single-row UiTopbar/UiPageCommandBar & responsive block UiSegmentedControl; gzip cap unchanged.
+    { id: "styles/core.css", files: [path.join(root, "packages/styles/core.css")], maxRawBytes: 330 * 1024, maxGzipBytes: 52 * 1024 },
     { id: "styles/languages.css", files: [path.join(root, "packages/styles/languages.css")], maxRawBytes: 68 * 1024, maxGzipBytes: 14 * 1024 },
     { id: "styles/effects.css", files: [path.join(root, "packages/styles/effects.css")], maxRawBytes: 64 * 1024, maxGzipBytes: 14 * 1024 },
     { id: "styles/ai.css", files: [path.join(root, "packages/styles/ai.css")], maxRawBytes: 62 * 1024, maxGzipBytes: 12 * 1024 },

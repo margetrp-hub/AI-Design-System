@@ -562,13 +562,16 @@
 }
 
 /* === Editorial Precision Data-Viz Suite (UiBulletBar / UiProportionBar / UiMetricBarChart / UiTrendChart) === */
-.ui-bullet,.ui-proportion,.ui-mbar,.ui-trend{display:grid;gap:var(--ui-space-2);min-width:0;color:var(--ui-text);font-variant-numeric:tabular-nums}
+.ui-bullet,.ui-proportion,.ui-mbar,.ui-trend{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--ui-space-2);min-width:0;max-width:100%;color:var(--ui-text);font-variant-numeric:tabular-nums}
 .ui-bullet[data-compact="true"]{gap:var(--ui-space-15)}
-.ui-bullet-head,.ui-viz-head,.ui-mbar-row-head{display:flex;align-items:baseline;justify-content:space-between;gap:var(--ui-space-2);min-width:0;flex-wrap:wrap}
+.ui-bullet-head,.ui-viz-head,.ui-mbar-row-head{display:flex;align-items:baseline;justify-content:space-between;gap:var(--ui-space-2);min-width:0;max-width:100%;flex-wrap:wrap}
+.ui-viz-head[data-dense-legend="true"]{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--ui-space-15);align-items:stretch}
+.ui-viz-head-meta{display:flex;align-items:center;justify-content:space-between;gap:var(--ui-space-2);min-width:0}
 .ui-bullet-label,.ui-viz-title,.ui-mbar-label{font-size:var(--ui-font-caption);font-weight:500;color:var(--ui-text);min-width:0}
-.ui-bullet-nums,.ui-viz-legend{display:inline-flex;align-items:baseline;gap:var(--ui-space-2);flex-wrap:wrap;font-size:var(--ui-font-caption)}
+.ui-bullet-nums,.ui-viz-legend{display:inline-flex;align-items:baseline;gap:var(--ui-space-2);flex-wrap:wrap;min-width:0;max-width:100%;font-size:var(--ui-font-caption)}
+.ui-viz-head[data-dense-legend="true"] .ui-viz-legend{display:grid;grid-template-columns:repeat(auto-fill,minmax(156px,1fr));gap:var(--ui-space-1) var(--ui-space-3);width:100%;max-height:5.5rem;overflow-y:auto;overscroll-behavior:contain;padding-right:var(--ui-space-1)}
 .ui-bullet-val{font-weight:600;color:var(--ui-text)}
-.ui-bullet-target,.ui-viz-muted,.ui-mbar-hint{font-size:var(--ui-font-caption);color:var(--ui-muted)}
+.ui-bullet-target,.ui-viz-muted,.ui-mbar-hint{font-size:var(--ui-font-caption);color:var(--ui-muted);white-space:nowrap;flex-shrink:0;font-variant-numeric:tabular-nums}
 .ui-bullet-delta{font-size:var(--ui-font-micro);font-weight:600;padding:1px var(--ui-space-15);border-radius: var(--ui-radius-xs);background:var(--ui-soft);color:var(--ui-muted)}
 .ui-bullet-delta[data-tone="success"]{background:var(--ui-success-soft);color:var(--ui-success)}
 .ui-bullet-delta[data-tone="warning"]{background:var(--ui-warning-soft);color:var(--ui-warning)}
@@ -596,8 +599,12 @@
 .ui-viz-grid{stroke:color-mix(in srgb,var(--ui-border) 78%,transparent);stroke-width:1;stroke-dasharray:2 3}
 .ui-viz-axis{fill:var(--ui-muted);font-family:var(--ui-font-mono);font-size:var(--ui-font-micro)}
 .ui-viz-vlabel{fill:var(--ui-text);font-family:var(--ui-font-mono);font-size:var(--ui-font-micro);font-weight:600}
-.ui-viz-legend-item{display:inline-flex;align-items:center;gap:var(--ui-space-15);border:0;background:transparent;padding:0;color:var(--ui-muted);font:inherit;font-size:var(--ui-font-caption);cursor:pointer}
-.ui-viz-legend-item strong{font-family:var(--ui-font-mono);font-weight:600;color:var(--ui-text)}
+.ui-viz-legend-item{display:inline-flex;align-items:center;gap:var(--ui-space-15);min-width:0;max-width:100%;border:0;background:transparent;padding:0;color:var(--ui-muted);font:inherit;font-size:var(--ui-font-caption);cursor:pointer;transition:opacity var(--ui-dur-quick) var(--ui-ease-out),color var(--ui-dur-quick) var(--ui-ease-out)}
+.ui-viz-legend-label{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ui-viz-legend-item strong{font-family:var(--ui-font-mono);font-weight:600;color:var(--ui-text);min-width:5.5ch;text-align:right;flex-shrink:0;font-variant-numeric:tabular-nums}
+.ui-viz-head[data-dense-legend="true"] .ui-viz-legend-item{display:grid;grid-template-columns:12px minmax(0,1fr) 5.5ch;width:100%}
+.ui-viz-legend-item[data-dim="true"]{opacity:.44}
+.ui-viz-legend-item[data-active="true"]{color:var(--ui-text)}
 .ui-viz-legend-line{width:12px;height:2px;border-radius:var(--ui-radius-bar);display:inline-block;background:currentColor}
 .ui-viz-legend-line[data-dashed="true"]{background:transparent;border-top:2px dashed currentColor;height:0}
 .ui-trend-ref{stroke:color-mix(in srgb,var(--ui-text) 38%,transparent);stroke-width:1;stroke-dasharray:3 3}

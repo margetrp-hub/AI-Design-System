@@ -16,8 +16,8 @@ const props = withDefaults(
     fadeSize?: string;
     hidePanels?: boolean;
     size?: "sm" | "md";
-    /** 分段控件撑满容器、等宽分布。 */
-    block?: boolean;
+    /** 分段控件撑满容器、等宽分布；"responsive" 在窄屏（<=640px）自动撑满。 */
+    block?: boolean | "responsive";
   }>(),
   {
     variant: "line",
@@ -68,7 +68,7 @@ onBeforeUnmount(() => {
     class="ui-tabs"
     :data-variant="variant"
     :data-size="size"
-    :data-block="block ? 'true' : undefined"
+    :data-block="block === 'responsive' ? 'responsive' : block ? 'true' : undefined"
   >
     <TabsList
       ref="listRef"

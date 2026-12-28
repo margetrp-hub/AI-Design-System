@@ -85,7 +85,15 @@ test("app shell standard件 export on both frameworks", () => {
     assert.ok(react.includes(n), `React missing ${n}`);
   }
   const core = read("packages/styles/core.css");
-  for (const cls of [".ui-app-shell", ".ui-topbar", ".ui-user-menu-popover", ".ui-instance-switcher-trigger", ".ui-skip-link"]) {
+  for (const cls of [".ui-app-shell", ".ui-topbar", ".ui-topbar-secondary", ".ui-topbar-overflow", ".ui-page-command-bar", ".ui-user-menu-popover", ".ui-instance-switcher-trigger", ".ui-skip-link"]) {
     assert.ok(core.includes(cls), `missing ${cls}`);
   }
+  assert.ok(core.includes('[data-block="responsive"]'), "missing responsive block segmented rule");
+  assert.ok(core.includes('[data-dense-legend="true"]'), "missing dense trend legend zero-CLS rule");
+  const effectsCss = read("packages/styles/effects.css");
+  assert.ok(
+    effectsCss.includes('.ui-glow-border:before{') &&
+      effectsCss.includes('background:var(--ui-glow-beam,conic-gradient(from var(--ui-glow-angle)'),
+    "UiGlowBorder ::before must resolve var(--ui-glow-angle) directly so animation orbits",
+  );
 });

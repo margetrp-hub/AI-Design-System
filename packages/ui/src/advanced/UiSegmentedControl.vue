@@ -21,7 +21,7 @@ const props = withDefaults(
     options: ReadonlyArray<UiSegmentedOption>;
     label?: string;
     size?: "sm" | "md";
-    block?: boolean;
+    block?: boolean | "responsive";
     disabled?: boolean;
   }>(),
   { label: "分段选择", size: "md" },

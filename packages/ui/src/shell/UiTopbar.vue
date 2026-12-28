@@ -16,13 +16,17 @@ const emit = defineEmits<{ search: [] }>();
 
 defineSlots<{
   left?: () => unknown;
+  secondary?: () => unknown;
   right?: () => unknown;
+  overflow?: () => unknown;
 }>();
 </script>
 
 <template>
   <header class="ui-topbar">
-    <slot name="left" />
+    <div v-if="$slots.left" class="ui-topbar-left">
+      <slot name="left" />
+    </div>
     <div v-if="title || subtitle" class="ui-topbar-titles">
       <strong v-if="title" class="ui-topbar-title">{{ title }}</strong>
       <small v-if="subtitle" class="ui-topbar-subtitle">{{ subtitle }}</small>
@@ -50,6 +54,14 @@ defineSlots<{
       <span class="ui-topbar-search-label">{{ searchLabel }}</span>
       <kbd v-if="shortcut" class="ui-topbar-kbd">{{ shortcut }}</kbd>
     </button>
-    <slot name="right" />
+    <div v-if="$slots.secondary" class="ui-topbar-secondary">
+      <slot name="secondary" />
+    </div>
+    <div v-if="$slots.right" class="ui-topbar-right">
+      <slot name="right" />
+    </div>
+    <div v-if="$slots.overflow" class="ui-topbar-overflow">
+      <slot name="overflow" />
+    </div>
   </header>
 </template>

@@ -5,6 +5,18 @@ All notable changes to **OHLao Craft UI** (`@ai-design-system/*`) are documented
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.45.2] - 2026-12-28
+
+### Fixed & Added (Orbiting `UiGlowBorder`, Zero-CLS Dense `UiTrendChart` & Adaptive Shell Chrome)
+
+- **`UiGlowBorder` Orbital Animation Fix (`packages/styles/effects.css`)**:
+  - Moved `conic-gradient(from var(--ui-glow-angle), ...)` from the parent `.ui-glow-border` custom property directly onto `.ui-glow-border:before` (and `[data-dual="true"]:before`) so `@keyframes ui-glow-turn` animates `--ui-glow-angle` on the pseudo-element rather than inheriting a frozen `0deg` parent resolution.
+- **Zero-CLS Multi-Series `UiTrendChart` (`packages/ui/src/data/UiTrendChart.vue`, `packages/react/src/core/precision-charts.tsx`, `packages/styles/src/business.css`)**:
+  - Added `grid-template-columns: minmax(0, 1fr)` on `.ui-trend`, fixed-width tabular metric slots (`min-width: 5.5ch`), and automatic `data-dense-legend="true"` fixed-column truncated grid + hover zero-dimming for `>4` series charts so hovering timestamps never changes line count or card dimensions.
+- **Adaptive Single-Row Topbar, Page Command Bar & Responsive Segmented Bar (`packages/styles/src/{app-shell.css,core-base.css,advanced-inputs.css}`, `UiTopbar`, `UiTabs`, `UiSegmentedControl` Vue + React)**:
+  - Enforced strict single-row `.ui-topbar` with container-query `@container ui-shell-body` search icon collapse (`<=860px`), `.ui-topbar-secondary` / `.ui-topbar-overflow` progressive collapse (`<=640px`), and non-sticky `.ui-page-command-bar` contract.
+  - Extended `block?: boolean | "responsive"` on `UiSegmentedControl` / `UiTabs[variant="segment"]` (Vue & React) so page-level segmented bars stay natural width on desktop and automatically stretch full-width evenly on `<=640px` narrow viewports.
+
 ## [1.45.1] - 2026-12-28
 
 ### Added & Fixed (Unified Layout Skeleton System & Downstream Skeleton Drift Gate)

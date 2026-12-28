@@ -56,6 +56,14 @@ const focusIdx = computed(() => {
   return layout.value.count - 1;
 });
 
+const denseLegend = computed(() => layout.value.series.length > 4);
+
+function seriesFocusValue(seriesItem: (typeof layout.value.series)[number]) {
+  return focusIdx.value >= 0
+    ? (seriesItem.points[focusIdx.value]?.value ?? seriesItem.latest)
+    : seriesItem.latest;
+}
+
 function onKeyDown(event: KeyboardEvent) {
   const n = layout.value.count;
   if (!n) return;
@@ -90,22 +98,35 @@ function onPointerMove(event: PointerEvent) {
     @keydown="onKeyDown"
     @pointerleave="activeIdx = null"
   >
-    <header v-if="showLegend && layout.series.length" class="ui-viz-head">
+    <header
+      v-if="showLegend && layout.series.length"
+      class="ui-viz-head"
+      :data-dense-legend="denseLegend ? 'true' : undefined"
+    >
+      <div v-if="denseLegend && focusIdx >= 0 && labels[focusIdx]" class="ui-viz-head-meta">
+        <span class="ui-viz-muted">{{ labels[focusIdx] }}</span>
+      </div>
       <div class="ui-viz-legend">
-        <span v-for="s in layout.series" :key="s.id" class="ui-viz-legend-item">
+        <span
+          v-for="s in layout.series"
+          :key="s.id"
+          class="ui-viz-legend-item"
+          :data-dim="denseLegend && activeIdx !== null && seriesFocusValue(s) <= 0 ? 'true' : undefined"
+          :data-active="denseLegend && activeIdx !== null && seriesFocusValue(s) > 0 ? 'true' : undefined"
+        >
           <span
             class="ui-viz-legend-line"
             :data-dashed="s.dashed ? 'true' : undefined"
             :style="{ color: s.color }"
             aria-hidden="true"
           />
-          <span>{{ s.label }}</span>
+          <span class="ui-viz-legend-label" :title="s.label">{{ s.label }}</span>
           <strong>
-            {{ formatCompactMetric(focusIdx >= 0 ? (s.points[focusIdx]?.value ?? s.latest) : s.latest) }}{{ s.unit }}
+            {{ formatCompactMetric(seriesFocusValue(s)) }}{{ s.unit }}
           </strong>
         </span>
       </div>
-      <span v-if="focusIdx >= 0 && labels[focusIdx]" class="ui-viz-muted">
+      <span v-if="!denseLegend && focusIdx >= 0 && labels[focusIdx]" class="ui-viz-muted">
         {{ labels[focusIdx] }}
       </span>
     </header>

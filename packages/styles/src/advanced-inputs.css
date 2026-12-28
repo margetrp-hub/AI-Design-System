@@ -27,6 +27,18 @@
 .ui-view-switcher[data-block="true"] { display: flex; width: 100%; }
 .ui-segmented-ctrl[data-block="true"] .ui-seg-btn,
 .ui-view-switcher[data-block="true"] .ui-seg-btn { flex: 1 1 0; justify-content: center; }
+@media (max-width: 640px) {
+  .ui-segmented-ctrl[data-block="responsive"],
+  .ui-view-switcher[data-block="responsive"] { display: flex; width: 100%; }
+  .ui-segmented-ctrl[data-block="responsive"] .ui-seg-btn,
+  .ui-view-switcher[data-block="responsive"] .ui-seg-btn { flex: 1 0 auto; justify-content: center; }
+}
+@container ui-shell-body (max-width: 640px) {
+  .ui-segmented-ctrl[data-block="responsive"],
+  .ui-view-switcher[data-block="responsive"] { display: flex; width: 100%; }
+  .ui-segmented-ctrl[data-block="responsive"] .ui-seg-btn,
+  .ui-view-switcher[data-block="responsive"] .ui-seg-btn { flex: 1 0 auto; justify-content: center; }
+}
 .ui-seg-indicator {
   position: absolute;
   z-index: 0;

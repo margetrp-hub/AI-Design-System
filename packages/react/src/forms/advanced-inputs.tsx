@@ -68,7 +68,7 @@ function SegmentedShell({
   onChoose: (key: string) => void;
   label: string;
   size?: "sm" | "md";
-  block?: boolean;
+  block?: boolean | "responsive";
   rootClass: string;
   className?: string;
 }) {
@@ -138,7 +138,7 @@ function SegmentedShell({
       role="group"
       aria-label={label}
       data-size={size}
-      data-block={block || undefined}
+      data-block={block === "responsive" ? "responsive" : block ? "true" : undefined}
       data-flip="css"
       data-indicator-ready={indicator.ready || undefined}
       onKeyDown={onKeyDown}
@@ -191,7 +191,7 @@ export interface UiViewSwitcherProps {
   onValueChange?: (id: string) => void;
   label?: string;
   size?: "sm" | "md";
-  block?: boolean;
+  block?: boolean | "responsive";
   className?: string;
 }
 
@@ -941,7 +941,7 @@ export interface UiSegmentedControlProps {
   onValueChange?: (val: string | number) => void;
   label?: string;
   size?: "sm" | "md";
-  block?: boolean;
+  block?: boolean | "responsive";
   disabled?: boolean;
   className?: string;
 }

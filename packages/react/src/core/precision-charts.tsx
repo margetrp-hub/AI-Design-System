@@ -479,6 +479,7 @@ export function UiTrendChart({
   };
 
   const guidePt = activeIdx !== null ? layout.series[0]?.points[activeIdx] : undefined;
+  const denseLegend = layout.series.length > 4;
 
   return (
     <figure
@@ -489,24 +490,37 @@ export function UiTrendChart({
       onPointerLeave={() => setActiveIdx(null)}
     >
       {showLegend && layout.series.length > 0 ? (
-        <header className="ui-viz-head">
+        <header className="ui-viz-head" data-dense-legend={denseLegend ? "true" : undefined}>
+          {denseLegend && focusIdx >= 0 && labels[focusIdx] ? (
+            <div className="ui-viz-head-meta">
+              <span className="ui-viz-muted">{labels[focusIdx]}</span>
+            </div>
+          ) : null}
           <div className="ui-viz-legend">
-            {layout.series.map((s) => (
-              <span key={s.id} className="ui-viz-legend-item">
+            {layout.series.map((s) => {
+              const value = focusIdx >= 0 ? (s.points[focusIdx]?.value ?? s.latest) : s.latest;
+              return (
                 <span
-                  className="ui-viz-legend-line"
-                  data-dashed={s.dashed ? "true" : undefined}
-                  style={{ color: s.color }}
-                  aria-hidden="true"
-                />
-                <span>{s.label}</span>
-                <strong>
-                  {`${formatCompactMetric(focusIdx >= 0 ? (s.points[focusIdx]?.value ?? s.latest) : s.latest)}${s.unit}`}
-                </strong>
-              </span>
-            ))}
+                  key={s.id}
+                  className="ui-viz-legend-item"
+                  data-dim={denseLegend && activeIdx !== null && value <= 0 ? "true" : undefined}
+                  data-active={denseLegend && activeIdx !== null && value > 0 ? "true" : undefined}
+                >
+                  <span
+                    className="ui-viz-legend-line"
+                    data-dashed={s.dashed ? "true" : undefined}
+                    style={{ color: s.color }}
+                    aria-hidden="true"
+                  />
+                  <span className="ui-viz-legend-label" title={s.label}>
+                    {s.label}
+                  </span>
+                  <strong>{`${formatCompactMetric(value)}${s.unit}`}</strong>
+                </span>
+              );
+            })}
           </div>
-          {focusIdx >= 0 && labels[focusIdx] ? (
+          {!denseLegend && focusIdx >= 0 && labels[focusIdx] ? (
             <span className="ui-viz-muted">{labels[focusIdx]}</span>
           ) : null}
         </header>

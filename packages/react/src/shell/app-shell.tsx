@@ -154,7 +154,9 @@ export interface UiTopbarProps {
   /** When provided, renders the search trigger button. */
   onSearch?: () => void;
   left?: ReactNode;
+  secondary?: ReactNode;
   right?: ReactNode;
+  overflow?: ReactNode;
   className?: string;
 }
 
@@ -165,7 +167,9 @@ export function UiTopbar({
   shortcut = "⌘K",
   onSearch,
   left,
+  secondary,
   right,
+  overflow,
   className,
 }: UiTopbarProps) {
   return (
@@ -200,7 +204,9 @@ export function UiTopbar({
           {shortcut ? <kbd className="ui-topbar-search-shortcut">{shortcut}</kbd> : null}
         </button>
       ) : null}
+      {secondary ? <div className="ui-topbar-secondary">{secondary}</div> : null}
       {right ? <div className="ui-topbar-right">{right}</div> : null}
+      {overflow ? <div className="ui-topbar-overflow">{overflow}</div> : null}
     </header>
   );
 }
