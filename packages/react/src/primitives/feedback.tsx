@@ -507,22 +507,41 @@ export function UiCopyButton({
   );
 }
 
+export type UiSkeletonVariant = "lines" | "block" | "card" | "table" | "page";
+
 export interface UiSkeletonProps extends ComponentPropsWithoutRef<"div"> {
+  variant?: UiSkeletonVariant;
   lines?: number;
   avatar?: boolean;
+  cards?: number;
+  panels?: number;
+  rows?: number;
+  columns?: number;
+  width?: string | number;
+  height?: string | number;
+  label?: string;
   loading?: boolean;
   delayMs?: number;
   minDurationMs?: number;
 }
 
 export function UiSkeleton({
+  variant = "lines",
   lines = 3,
   avatar = false,
+  cards = 4,
+  panels = 2,
+  rows = 5,
+  columns = 4,
+  width,
+  height,
+  label = "正在加载…",
   loading = true,
   delayMs = 0,
   minDurationMs = 320,
   children,
   className,
+  style,
   ...props
 }: UiSkeletonProps) {
   const [visible, setVisible] = useState(delayMs <= 0 ? loading : false);
@@ -562,10 +581,129 @@ export function UiSkeleton({
   }
 
   const count = Math.max(0, Math.floor(lines));
+
+  if (variant === "block") {
+    const dimStyle: CSSProperties = {
+      ...(width !== undefined ? { width: typeof width === "number" ? `${width}px` : width } : {}),
+      ...(height !== undefined ? { height: typeof height === "number" ? `${height}px` : height } : {}),
+      ...style,
+    };
+    return (
+      <span
+        {...(props as ComponentPropsWithoutRef<"span">)}
+        className={classes("ui-skeleton", "ui-skel-block", className)}
+        style={dimStyle}
+        aria-hidden="true"
+      />
+    );
+  }
+
+  if (variant === "card") {
+    return (
+      <div
+        {...props}
+        className={classes("ui-skel-card", className)}
+        style={style}
+        role="status"
+        aria-busy="true"
+        aria-label={label}
+      >
+        <div className="ui-skel-card-head" aria-hidden="true">
+          {avatar ? <span className="ui-skeleton ui-skeleton-avatar" /> : null}
+          <span className="ui-skeleton ui-skel-title" />
+        </div>
+        <span className="ui-skeleton ui-skel-kpi" aria-hidden="true" />
+        {count > 0 ? (
+          <div className="ui-skeleton-lines" aria-hidden="true">
+            {Array.from({ length: count }, (_, idx) => (
+              <span key={idx} className="ui-skeleton" />
+            ))}
+          </div>
+        ) : null}
+      </div>
+    );
+  }
+
+  if (variant === "table") {
+    const rowCount = Math.max(1, Math.floor(rows));
+    const colCount = Math.max(1, Math.floor(columns));
+    return (
+      <div
+        {...props}
+        className={classes("ui-skel-card", "ui-skel-table", className)}
+        style={style}
+        role="status"
+        aria-busy="true"
+        aria-label={label}
+      >
+        <div className="ui-skel-table-head" aria-hidden="true">
+          {Array.from({ length: colCount }, (_, c) => (
+            <span key={c} className="ui-skeleton" />
+          ))}
+        </div>
+        {Array.from({ length: rowCount }, (_, r) => (
+          <div key={r} className="ui-skel-table-row" aria-hidden="true">
+            {Array.from({ length: colCount }, (_, c) => (
+              <span key={c} className="ui-skeleton" />
+            ))}
+          </div>
+        ))}
+      </div>
+    );
+  }
+
+  if (variant === "page") {
+    const kpiCount = Math.max(0, Math.floor(cards));
+    const panelCount = Math.max(0, Math.floor(panels));
+    const panelLines = Math.max(3, count);
+    return (
+      <div
+        {...props}
+        className={classes("ui-skel-page", className)}
+        style={style}
+        role="status"
+        aria-live="polite"
+        aria-busy="true"
+        aria-label={label}
+      >
+        <div className="ui-skel-card ui-skel-bar" aria-hidden="true">
+          <span className="ui-skeleton ui-skel-title" />
+          <span className="ui-skeleton ui-skel-pill" />
+        </div>
+        {kpiCount > 0 ? (
+          <div className="ui-skel-kpis" aria-hidden="true">
+            {Array.from({ length: kpiCount }, (_, c) => (
+              <div key={c} className="ui-skel-card">
+                <span className="ui-skeleton ui-skel-title" />
+                <span className="ui-skeleton ui-skel-kpi" />
+                <span className="ui-skeleton ui-skel-meta" />
+              </div>
+            ))}
+          </div>
+        ) : null}
+        {panelCount > 0 ? (
+          <div className="ui-skel-panels" aria-hidden="true">
+            {Array.from({ length: panelCount }, (_, p) => (
+              <div key={p} className="ui-skel-card ui-skel-panel">
+                <span className="ui-skeleton ui-skel-title" />
+                <div className="ui-skeleton-lines">
+                  {Array.from({ length: panelLines }, (_, l) => (
+                    <span key={l} className="ui-skeleton" />
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        ) : null}
+      </div>
+    );
+  }
+
   return (
     <div
       {...props}
       className={classes("ui-skeleton-group", className)}
+      style={style}
       aria-hidden="true"
     >
       {avatar ? <span className="ui-skeleton ui-skeleton-avatar" /> : null}

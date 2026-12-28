@@ -46,10 +46,10 @@
 /* core glass surface recipe */
 .ui-liquid-glass,
 :where(.ui-theme[data-ui-material="liquid"]) :is(
-  .ui-toast, .ui-layout-header, .ui-layout-navigation
+  .ui-toast, .ui-layout-header, .ui-layout-navigation, .ui-skel-card
 ),
 :where(.ui-theme[data-ui-design="glass"]) :is(
-  .ui-panel, .ui-dialog, .ui-popover:not(:has(> .ui-ap-panel)), .ui-menu, .ui-toast, .ui-section
+  .ui-panel, .ui-dialog, .ui-popover:not(:has(> .ui-ap-panel)), .ui-menu, .ui-toast, .ui-section, .ui-skel-card
 ) {
   position: relative;
   background:
@@ -91,6 +91,12 @@
   -webkit-mask-composite: xor;
   mask: linear-gradient(var(--ui-lg-specular) 0 0) content-box, linear-gradient(var(--ui-lg-specular) 0 0);
   mask-composite: exclude;
+}
+:where(.ui-theme[data-ui-material="liquid"],.ui-theme[data-ui-design="ios"],.ui-theme[data-ui-design="glass"]) .ui-skeleton {
+  background: color-mix(in srgb, var(--ui-text) 8%, transparent);
+}
+:where(.ui-theme[data-ui-material="liquid"],.ui-theme[data-ui-design="ios"],.ui-theme[data-ui-design="glass"]) .ui-skeleton::after {
+  background: linear-gradient(100deg, transparent 20%, color-mix(in srgb, var(--ui-lg-specular) 52%, transparent) 50%, transparent 80%);
 }
 /* small controls: translucent glass inputs & tools (buttons use unified B2 porcelain bevel tokens) */
 :where(.ui-theme[data-ui-material="liquid"]) :is(

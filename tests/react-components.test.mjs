@@ -1214,6 +1214,9 @@ test("v1.24 9-standards primitives: undo normalization, 0-CLS async stage, conci
         decorations: ReactCore.DEFAULT_DECORATIONS,
         decoration: "aurora",
       }),
+      h(ReactCore.UiSkeleton, { variant: "page", cards: 4, panels: 2 }),
+      h(ReactCore.UiSkeleton, { variant: "table", rows: 3, columns: 4 }),
+      h(ReactCore.UiSkeleton, { variant: "block", width: 120, height: 24 }),
     ),
   );
   assert.match(parityV145Html, /class="ui-spotlight"/);
@@ -1229,6 +1232,9 @@ test("v1.24 9-standards primitives: undo normalization, 0-CLS async stage, conci
   assert.match(parityV145Html, /class="ui-bottom-nav-scrim"/);
   assert.match(parityV145Html, /ui-combobox-select-trigger/);
   assert.match(parityV145Html, /极光流彩/);
+  assert.match(parityV145Html, /class="ui-skel-page"/);
+  assert.match(parityV145Html, /ui-skel-table/);
+  assert.match(parityV145Html, /ui-skel-block/);
 
   const edgeHtml = renderToStaticMarkup(
     h(

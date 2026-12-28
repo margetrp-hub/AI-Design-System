@@ -5,6 +5,16 @@ All notable changes to **OHLao Craft UI** (`@ai-design-system/*`) are documented
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.45.1] - 2026-12-28
+
+### Added & Fixed (Unified Layout Skeleton System & Downstream Skeleton Drift Gate)
+
+- **Unified Vue 3 & React 19 Layout `UiSkeleton` (`packages/ui/src/data/UiSkeleton.vue`, `packages/react/src/primitives/feedback.tsx`, `packages/styles/src/{core-base.css,liquid-glass.css}`)**:
+  - Extended `UiSkeleton` across both frameworks with `variant="lines" | "block" | "card" | "table" | "page"`, plus `cards`, `panels`, `rows`, `columns`, `width`, `height`, and accessible `label` props (`lines` remains the zero-breaking default).
+  - Framed `card`, `table`, and `page` skeletons in real panel surfaces that automatically switch to translucent frosted Liquid Glass (`.ui-skel-card` + translucent shimmer `.ui-skeleton`) under `ios` / `liquid` / `glass` themes — eliminating opaque gray brick placeholders across downstream dashboards.
+- **Downstream Skeleton Drift Audit Rule (`scripts/lib/ui-engine.mjs`)**:
+  - Added `downstream-duplicate-skeleton` rule to `ui audit --downstream` to detect bare `animate-pulse` gray placeholder blocks and guide consumers to canonical `UiSkeleton`.
+
 ## [1.45.0] - 2026-12-28
 
 ### Added & Fixed (React 19 Full Parity Wave, Liquid Glass `UiCraftCard` Bleed Fix & Compound Badge Emphasis)

@@ -49,6 +49,7 @@ export {
   type UiAvatarProps,
   type UiSeparatorProps,
   type UiCopyButtonProps,
+  type UiSkeletonVariant,
   type UiSkeletonProps,
   type UiProgressProps,
   type AsyncStateStatus,

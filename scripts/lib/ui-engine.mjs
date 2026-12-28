@@ -863,6 +863,16 @@ const DOWNSTREAM_DRIFT_RULES = [
     expectedBenefit: "根治深色模式下塑料刺眼白边问题。",
     fixable: false,
   },
+  {
+    rule: "downstream-duplicate-skeleton",
+    priority: "medium",
+    category: "theme",
+    regex: /(?:\banimate-pulse\b[^\n]*\bbg-(?:muted|gray|slate|zinc)|\bbg-(?:muted|gray|slate|zinc)[^\n]*\banimate-pulse\b)/,
+    excludeRegex: /^\s*(?:\/\/|\/\*|\*)/,
+    suggestion: "禁止手写 animate-pulse 裸灰块骨架，请统一使用 CraftUI <UiSkeleton variant=\"page|card|table|block|lines\" /> 或 .ui-skeleton。",
+    expectedBenefit: "统一全站扫光骨架与液态玻璃透明卡片壳，根除页面加载时出现多套不统一灰砖骨架。",
+    fixable: false,
+  },
 ];
 
 export function runAudit({ targetPath = "apps/catalog/src/cases", downstream } = {}) {
@@ -1111,8 +1121,8 @@ export function runDoctor() {
     { id: "styles/primitives.css", files: [path.join(root, "packages/styles/primitives.css")], maxRawBytes: 184 * 1024, maxGzipBytes: 32 * 1024 },
     { id: "styles/domain.css", files: [path.join(root, "packages/styles/domain.css")], maxRawBytes: 112 * 1024, maxGzipBytes: 24 * 1024 },
     { id: "styles/micro.css", files: [path.join(root, "packages/styles/micro.css")], maxRawBytes: 80 * 1024, maxGzipBytes: 18 * 1024 },
-    // v1.44.2: +4KB raw on core/languages for mandatory -webkit-backdrop-filter prefixes (LightningCSS ordering fix); gzip caps unchanged.
-    { id: "styles/core.css", files: [path.join(root, "packages/styles/core.css")], maxRawBytes: 324 * 1024, maxGzipBytes: 52 * 1024 },
+    // v1.45.1: +2KB raw on core.css for unified layout skeleton primitives (page/card/table/block + liquid glass translucency); gzip cap unchanged.
+    { id: "styles/core.css", files: [path.join(root, "packages/styles/core.css")], maxRawBytes: 326 * 1024, maxGzipBytes: 52 * 1024 },
     { id: "styles/languages.css", files: [path.join(root, "packages/styles/languages.css")], maxRawBytes: 68 * 1024, maxGzipBytes: 14 * 1024 },
     { id: "styles/effects.css", files: [path.join(root, "packages/styles/effects.css")], maxRawBytes: 64 * 1024, maxGzipBytes: 14 * 1024 },
     { id: "styles/ai.css", files: [path.join(root, "packages/styles/ai.css")], maxRawBytes: 62 * 1024, maxGzipBytes: 12 * 1024 },
