@@ -421,7 +421,7 @@ test('independent ios palette, iOS 26 design slice, and DTCG export work cleanly
   assert.ok(appearancePresets.DEFAULT_DESIGNS.some((d) => d.value === 'ios'))
 
   const dtcg = JSON.parse(readFileSync(new URL('../packages/tokens/dtcg.tokens.json', import.meta.url), 'utf8'))
-  assert.equal(dtcg.palettes.ios.light.accent.$value, '#0066d6')
+  assert.equal(dtcg.palettes.ios.light.accent.$value, '#0a4ec2')
   assert.equal(dtcg.palettes.ios.dark.accent.$value, '#7ab8ff')
   assert.equal(dtcg.radii.designs.ios['panel-radius'].$value, '20px')
 

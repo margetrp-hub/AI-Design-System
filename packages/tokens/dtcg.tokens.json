@@ -6169,7 +6169,7 @@
         },
         "accent": {
           "$type": "color",
-          "$value": "#0066d6"
+          "$value": "#0a4ec2"
         },
         "on-accent": {
           "$type": "color",
@@ -6177,7 +6177,7 @@
         },
         "accent-soft": {
           "$type": "color",
-          "$value": "#e1eeff"
+          "$value": "#dceaff"
         },
         "info": {
           "$type": "color",

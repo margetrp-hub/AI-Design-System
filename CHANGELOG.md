@@ -5,6 +5,18 @@ All notable changes to **OHLao Craft UI** (`@ai-design-system/*`) are documented
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.44.3] - 2026-12-28
+
+### Changed & Fixed (Continuous Liquid Glass Curve, Deeper Cobalt Accent & Clean Primary Button Shadow)
+
+- **Eliminated Liquid Glass 33% & 68% Step Cliffs (`packages/styles/{languages.css,src/liquid-glass.css,src/appearance-picker.css}`, `packages/tokens/appearance-presets.js`, `packages/react/src/{primitives/primitives.tsx,shell/appearance-picker.tsx}`, `packages/ui/src/{core/theme.ts,shell/UiAppearancePicker.vue}`)**:
+  - Propagated unitless `--ui-glass-frost` (`0`–`1`) alongside `--ui-glass-tint` (`0%`–`100%`) across all React/Vue/root theme setters and live slider drag updates.
+  - Replaced discontinuous `[data-ui-glass="clear"|"regular"|"tinted"]` blur, saturation, brightness, opacity, and `#e6f3ff` glacier tint jumps with one monotonic continuous optical curve from `0%` to `100%`.
+  - Synced segmented tier buttons (`清透 / 柔霜 / 冰川`) live during slider drag via DOM ref and fixed Vue slider `%` single-text-node rendering.
+- **Refined Deeper Cobalt `ios` Accent & Fixed Primary Button Inner-Ring Leak (`packages/tokens/tokens.json`, `packages/tokens/appearance-presets.js`)**:
+  - Deepened `ios` light accent from `#0066d6` to `#0a4ec2` (`accent-soft: #dceaff`, WCAG AAA 7.64:1 with white text).
+  - Changed `designs.ios.button-shadow` / `designsDark.ios.button-shadow` from `var(--ui-btn-shadow)` to `none` so the white 1px porcelain bevel ring stays strictly on secondary/outline buttons (`--ui-secondary-shadow`) and never leaks onto solid primary buttons.
+
 ## [1.44.2] - 2026-12-28
 
 ### Changed & Fixed (Obsidian `UiGlowBorder`, Rim-Only `UiCraftCard`, Full-Chain Liquid Glass & Formal Release Pipeline)

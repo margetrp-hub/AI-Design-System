@@ -337,6 +337,7 @@ export function UiAppearancePicker({
   const glassMetaRef = useRef<HTMLSpanElement | null>(null);
   const glassValRef = useRef<HTMLSpanElement | null>(null);
   const glassRangeRef = useRef<HTMLInputElement | null>(null);
+  const glassSegGroupRef = useRef<HTMLDivElement | null>(null);
   const detachDragListenersRef = useRef<(() => void) | null>(null);
   const onTransparencyChangeRef = useRef(onTransparencyChange);
   onTransparencyChangeRef.current = onTransparencyChange;
@@ -354,17 +355,27 @@ export function UiAppearancePicker({
     if (typeof document === "undefined") return;
     const clampedFrost = Math.max(0, Math.min(100, Math.round(frost)));
     const tint = `${clampedFrost}%`;
+    const frostRatio = String(clampedFrost / 100);
     const nextVariant = frostToGlassVariant(clampedFrost);
     const variantChanged = forceVariant || dragLastVariantRef.current !== nextVariant;
     dragLastVariantRef.current = nextVariant;
     const list = roots.length ? roots : collectGlassRoots();
     for (const el of list) {
       el.style.setProperty("--ui-glass-tint", tint);
+      el.style.setProperty("--ui-glass-frost", frostRatio);
       el.setAttribute("data-ui-force-glass", "true");
       if (variantChanged) {
         el.setAttribute("data-ui-glass", nextVariant);
         el.setAttribute("data-ui-glass-variant", nextVariant);
       }
+    }
+    if (variantChanged && glassSegGroupRef.current) {
+      glassSegGroupRef.current.querySelectorAll<HTMLButtonElement>("[data-glass-tier]").forEach((btn) => {
+        const active = btn.dataset.glassTier === nextVariant;
+        if (active) btn.setAttribute("data-active", "true");
+        else btn.removeAttribute("data-active");
+        btn.setAttribute("aria-pressed", String(active));
+      });
     }
   }, [collectGlassRoots]);
 
@@ -1025,12 +1036,13 @@ export function UiAppearancePicker({
             </div>
             <div className="ui-ap-compact-row">
               <span className="ui-ap-section-label">{msg.glassVariantLabel}</span>
-              <div className="ui-ap-seg-group" role="group" aria-label={msg.glassVariantLabel}>
+              <div ref={glassSegGroupRef} className="ui-ap-seg-group" role="group" aria-label={msg.glassVariantLabel}>
                 {glassVariantOptions.map((item, idx) => (
                   <button
                     key={item.value}
                     type="button"
                     className="ui-ap-seg-btn"
+                    data-glass-tier={item.value}
                     data-active={activeGlassVariant === item.value ? "true" : undefined}
                     aria-pressed={activeGlassVariant === item.value}
                     tabIndex={rovingTabIndex(activeGlassVariant === item.value, idx, true)}

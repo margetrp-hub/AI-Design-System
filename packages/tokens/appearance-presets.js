@@ -35,7 +35,7 @@ export const DEFAULT_DESIGNS = Object.freeze([
 
 export const DEFAULT_PALETTES = Object.freeze([
   { value: "vermilion", label: "朱砂红", swatch: "#B83828" },
-  { value: "ios", label: "晴空蓝", swatch: "#007AFF" },
+  { value: "ios", label: "晴空蓝", swatch: "#0A4EC2" },
   { value: "black-gold", label: "鎏金", swatch: "#D4AF37" },
   { value: "jade", label: "翡翠绿", swatch: "#35765D" },
   { value: "iris", label: "暮紫", swatch: "#675BB2" },
@@ -151,7 +151,7 @@ export const THEME_PACKS = Object.freeze({
     buttonFeel: "standard",
     motion: "soft",
     density: "comfortable",
-    swatches: ["#e3f0ff", "#007aff", "#081224", "#38a3ff"],
+    swatches: ["#e3f0ff", "#0a4ec2", "#081224", "#38a3ff"],
   }),
   "frost-gold": Object.freeze({
     id: "frost-gold",
@@ -661,7 +661,9 @@ export function applyAppearanceToRoot(state = {}, root, options = {}) {
     }
     if (state.transparency !== undefined && Number.isFinite(state.transparency) && el.style) {
       const clampedTransparency = Math.max(0, Math.min(100, Math.round(state.transparency)));
-      el.style.setProperty("--ui-glass-tint", `${100 - clampedTransparency}%`);
+      const frost = 100 - clampedTransparency;
+      el.style.setProperty("--ui-glass-tint", `${frost}%`);
+      el.style.setProperty("--ui-glass-frost", String(frost / 100));
     }
     if (options.respectReducedTransparency === true) {
       el.removeAttribute?.("data-ui-force-glass");

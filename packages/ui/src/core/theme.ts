@@ -150,7 +150,11 @@ export function themeAttrs(theme?: Theme) {
     "data-ui-motion": theme?.motion,
     ...(normalizedLocale ? { lang: normalizedLocale } : {}),
     ...(resolvedDir ? { dir: resolvedDir } : {}),
-    style: { "--ui-font-scale": Math.max(0.8, Math.min(1.25, theme?.scale ?? 1)), "--ui-glass-tint": `${100-Math.max(0,Math.min(100,theme?.transparency??(theme?.design==="ios"?86:72)))}%` },
+    style: {
+      "--ui-font-scale": Math.max(0.8, Math.min(1.25, theme?.scale ?? 1)),
+      "--ui-glass-tint": `${100 - Math.max(0, Math.min(100, theme?.transparency ?? (theme?.design === "ios" ? 86 : 72)))}%`,
+      "--ui-glass-frost": String((100 - Math.max(0, Math.min(100, theme?.transparency ?? (theme?.design === "ios" ? 86 : 72)))) / 100),
+    },
   };
 }
 export function portalThemeProps(theme?: Theme, extraClass = "ui-portal") {
