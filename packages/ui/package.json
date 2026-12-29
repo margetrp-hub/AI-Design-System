@@ -1,6 +1,6 @@
 {
   "name": "@ai-design-system/ui",
-  "version": "26.1229.1",
+  "version": "26.1229.2",
   "author": "OHLao",
   "private": true,
   "description": "Local shared Vue controls and scoped multi-style CSS",
@@ -71,10 +71,10 @@
     "**/*.css"
   ],
   "dependencies": {
-    "@ai-design-system/effects": "26.1229.1",
-    "@ai-design-system/tokens": "26.1229.1",
-    "@ai-design-system/styles": "26.1229.1",
-    "@ai-design-system/stream": "26.1229.1"
+    "@ai-design-system/effects": "26.1229.2",
+    "@ai-design-system/tokens": "26.1229.2",
+    "@ai-design-system/styles": "26.1229.2",
+    "@ai-design-system/stream": "26.1229.2"
   },
   "peerDependencies": {
     "reka-ui": "^2.11.0",
@@ -83,7 +83,7 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/margetrp-hub/CraftUI.git",
+    "url": "https://github.com/ohlao/CraftUI.git",
     "directory": "packages/ui"
   }
 }

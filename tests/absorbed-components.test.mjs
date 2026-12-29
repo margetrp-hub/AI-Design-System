@@ -24,7 +24,7 @@ test("encodeQrMatrix generates deterministic ISO/IEC 18004 matrices across versi
   assert.equal(m1.modules[0], 1);
   assert.equal(m1.modules[1], 1);
 
-  const high = encodeQrMatrix("https://ohlao.dev/design-assets/long-payload-string-check-version", {
+  const high = encodeQrMatrix("https://ohlao.github.io/CraftUI/long-payload-string-check-version", {
     ecc: "H",
   });
   assert.ok(high.version >= 4);

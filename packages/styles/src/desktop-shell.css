@@ -1,4 +1,4 @@
-/* OHLao Craft UI — Desktop Islands Workbench Master (v1.30.0)
+/* Craft UI — Desktop Islands Workbench Master
  * Clean-room native-feel desktop chrome: 4-step neutral surface ladder,
  * islands / classic / inverted layout modes, 13px desktop density, 2px left
  * focus bar, zero-blur command palette, 3-state motion, sidebar runtime pill,
@@ -11,8 +11,8 @@
   --ui-desk-island: #fcfcfd;
   --ui-desk-subtle: #f4f6f9;
   --ui-desk-raised: #ffffff;
-  --ui-desk-hairline: rgba(15, 23, 42, 0.085);
-  --ui-desk-hairline-strong: rgba(15, 23, 42, 0.14);
+  --ui-desk-hairline: color-mix(in srgb, var(--ui-text) 8.5%, transparent);
+  --ui-desk-hairline-strong: color-mix(in srgb, var(--ui-text) 14%, transparent);
   --ui-desk-text: var(--ui-text, #14161a);
   --ui-desk-muted: var(--ui-muted, #5d6472);
   --ui-desk-cta-bg: #18191e;
@@ -763,7 +763,7 @@ body[data-ui-resizing="true"] {
   display: flex;
   flex-direction: column;
   padding: var(--ui-space-05) var(--ui-space-15) var(--ui-space-15);
-  gap: 1px;
+  gap: var(--ui-stroke);
 }
 
 .ui-sidepanel-popover-item,
@@ -835,7 +835,7 @@ body[data-ui-resizing="true"] {
 }
 
 .ui-sidepanel-count {
-  padding: 1px var(--ui-space-2);
+  padding: var(--ui-stroke) var(--ui-space-2);
   border-radius: var(--ui-radius-pill);
   background: var(--ui-desk-subtle);
   color: var(--ui-desk-muted);
@@ -855,7 +855,7 @@ body[data-ui-resizing="true"] {
   flex-direction: column;
   border-top: 1px solid var(--ui-desk-hairline);
   padding: var(--ui-space-15) var(--ui-space-15);
-  gap: 1px;
+  gap: var(--ui-stroke);
 }
 
 .ui-sidepanel-stat-row {
@@ -940,7 +940,7 @@ body[data-ui-resizing="true"] {
   position: absolute;
   left: 0;
   right: 0;
-  bottom: -1px;
+  bottom: calc(var(--ui-stroke) * -1);
   height: 2px;
   border-radius: var(--ui-radius-bar);
   background: var(--ui-desk-text);

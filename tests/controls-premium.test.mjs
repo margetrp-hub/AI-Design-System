@@ -1,8 +1,14 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
+import path from "node:path";
 import test from "node:test";
 
-const core = readFileSync("packages/styles/src/core-base.css", "utf8");
+const primDir = "packages/styles/src/primitives";
+const core = readdirSync(primDir)
+  .filter((f) => f.endsWith(".css"))
+  .sort()
+  .map((f) => readFileSync(path.join(primDir, f), "utf8"))
+  .join("\n");
 const languages = readFileSync("packages/styles/languages.css", "utf8");
 const reactCore = readFileSync("packages/react/src/primitives-entry.ts", "utf8");
 

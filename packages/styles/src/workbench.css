@@ -241,7 +241,7 @@
 }
 .ui-diff-line {
   display: block;
-  padding: 1px var(--ui-space-15);
+  padding: var(--ui-stroke) var(--ui-space-15);
   border-radius: var(--ui-radius-xs);
   white-space: pre-wrap;
 }

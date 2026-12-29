@@ -11,5 +11,5 @@ test("CSS cascade layers and !important budget pass gate", () => {
     cwd: root,
     encoding: "utf8",
   });
-  assert.match(out, /css layers ok: !important \d+\/29/);
+  assert.match(out, /css layers ok: !important \d+\/45/);
 });

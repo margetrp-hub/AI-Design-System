@@ -91,7 +91,7 @@ const quickThemeCode = computed(() =>
     : `import { UiTheme, UiButton } from '@ai-design-system/react/core'\nimport '@ai-design-system/react/tokens.css'\nimport '@ai-design-system/react/core.css'\nimport '@ai-design-system/react/languages.css'\n\nexport default function App() {\n  return (\n    <UiTheme theme="${themePreset.value}">\n      <UiButton variant="primary">立即体验</UiButton>\n    </UiTheme>\n  )\n}`,
 );
 
-const repo = "https://github.com/margetrp-hub/CraftUI";
+const repo = "https://github.com/ohlao/CraftUI";
 const install = computed(() => getFrameworkInstallCommand(framework.value));
 
 const example = computed(() =>

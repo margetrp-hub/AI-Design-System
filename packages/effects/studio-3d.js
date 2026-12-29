@@ -1,6 +1,6 @@
 // 2026 Three.js / WebGPU / TresJS / Blender-to-Web Studio Bridge (Zero Runtime Dependencies)
 // Encodes curated PBR studio lighting rigs, optical glass material parameters,
-// and Blender -> glTF-Transform -> R3F/TresJS/SparkJS export profiles aligned with OHLao Craft UI themes.
+// and Blender -> glTF-Transform -> R3F/TresJS/SparkJS export profiles aligned with Craft UI themes.
 
 // Token exception: 3D scene lighting/material palette. These are artistic
 // scene parameters consumed by Three.js/R3F/TresJS (hex strings), not UI

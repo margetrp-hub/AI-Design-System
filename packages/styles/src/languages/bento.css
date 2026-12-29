@@ -1,0 +1,34 @@
+.ui-theme[data-ui-design="bento"] {
+  --ui-badge-radius:999px;
+  --ui-heading-size:2.7em;
+  --ui-heading-tracking:-.03em;
+  --ui-section-padding:26px;
+  --ui-rail-fill:var(--ui-soft);
+  --ui-input-fill:var(--ui-soft)
+}
+
+.ui-layout[data-ui-design="bento"] {
+  gap:16px;
+  padding:18px;
+  border:0;
+  border-radius:26px
+}
+
+.ui-layout[data-ui-design="bento"]>* {
+  border:1px solid var(--ui-border);
+  border-radius:var(--ui-panel-radius);
+  background:var(--ui-surface)
+}
+
+@scope (.ui-theme[data-ui-design="bento"]) to (.ui-theme) {
+  :is(.ui-panel,.ui-surface,.ui-section,.ui-dialog) {
+    border-radius:var(--ui-panel-radius);
+    box-shadow:var(--ui-shadow)
+  }
+  :is(.ui-button,.ui-input,.ui-checkbox,.ui-tab,.ui-switch-track,.ui-slider-thumb) {
+    border-radius:var(--ui-radius)
+  }
+  .ui-table :where(th,td) {
+    padding:12px
+  }
+}

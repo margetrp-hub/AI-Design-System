@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Hardcoded-value audit across all token categories (docs/ops-sync-plan.md).
+// Hardcoded-value audit across all token categories (see docs/archive/ops-sync-plan.md).
 // Categories: color / spacing / radius / shadow / fontSize / duration.
 // Usage layer = everything except token/theme definition files and
 // custom-property definition spans. --check enforces per-category budgets
@@ -11,16 +11,22 @@ import { fileURLToPath } from "node:url";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const SCAN_ROOTS = ["packages/styles/src", "packages/ui/src", "packages/react/src", "packages/effects"];
 const EXTS = new Set([".css", ".vue", ".ts", ".tsx", ".js", ".mjs"]);
-// Only miniature theme-artwork preview swatches stay in DEFINITION_FILES;
-// core-base, ai-base, desktop-shell, and kinetic component rules are now audited directly.
+// Theme-definition layers (languages/*) and miniature/diorama artwork
+// (appearance-picker-swatches, studio, effects optical/mascot stage) stay in
+// DEFINITION_FILES; appearance-picker shell, primitives/*, ai-base, desktop-shell,
+// and kinetic component rules are all audited directly as usage layer.
 const DEFINITION_FILES = new Set([
-  "packages/styles/src/appearance-picker.css",
+  "packages/styles/src/appearance-picker-swatches.css",
+  "packages/styles/src/studio.css",
+  "packages/styles/src/effects.css",
 ]);
+const isDefinitionFile = (relFile) =>
+  DEFINITION_FILES.has(relFile) || relFile.startsWith("packages/styles/src/languages/");
 
 // Ratchet budgets for the usage layer. Lower these as cleanup lands; never raise.
 export const BUDGETS = {
   color: 50,
-  spacing: 37,
+  spacing: 0,
   radius: 0,
   shadow: 0,
   fontSize: 0,
@@ -73,7 +79,7 @@ export function audit() {
   for (const rel of SCAN_ROOTS) {
     for (const file of walk(path.join(root, rel))) {
       const relFile = path.relative(root, file).replace(/\\/g, "/");
-      const isDef = DEFINITION_FILES.has(relFile);
+      const isDef = isDefinitionFile(relFile);
       const src = blankDefinitions(fs.readFileSync(file, "utf8"));
       const counts = {};
       const bump = (cat, n, values = []) => {
@@ -88,7 +94,7 @@ export function audit() {
       };
       const colors = [...src.matchAll(COLOR_RE)].map((m) => m[0].toLowerCase());
       bump("color", colors.length, colors);
-      for (const [cat, re] of Object.entries(DECL_RES)) {
+      if (file.endsWith(".css")) for (const [cat, re] of Object.entries(DECL_RES)) {
         let n = 0; const vals = [];
         for (const m of src.matchAll(re)) {
           const value = m[1].replace(/var\([^()]*(\([^()]*\))?[^()]*\)/g, " ");

@@ -1,6 +1,6 @@
-# MCP Server 接入与主动优化指南（`Craft UI` · `v26.1229.1`）
+# MCP Server 接入与主动优化指南（`Craft UI` · `v26.1229.2`）
 
-**`Craft UI`**（`margetrp-hub/CraftUI` · `@ai-design-system/*`）内置**零外部依赖**原生 stdio MCP Server（配置名 `ohlao-craft-ui`），直连 **600 个已验证导出**（`305 Vue + 295 React`）、W3C DTCG 令牌、`DESIGN.md` **9 大交互标准契约**，以及 `design_audit` / `design_optimize` 双门禁。
+**`Craft UI`**（`ohlao/CraftUI` · `@ai-design-system/*`）内置**零外部依赖**原生 stdio MCP Server（配置名 `ohlao-craft-ui`），直连 **600 个已验证导出**（`305 Vue + 295 React`）、W3C DTCG 令牌、`DESIGN.md` **9 大交互标准契约**，以及 `design_audit` / `design_optimize` 双门禁。
 
 > **职责分工**：自有项目统一以 `ohlao-craft-ui` MCP + `ai-design-system` Skill 为默认设计主权（优先 4 套主风格 `paper / liquid / frost-gold / ink` + Core 30 主力件 + 9 大交互标准）；`craft.ohlao.cfd` 独立负责在线皮肤包分发。
 

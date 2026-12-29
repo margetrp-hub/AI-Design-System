@@ -265,7 +265,7 @@ function selectFlagship(id: ThemePackName) {
     <section class="overview-hero-showcase" aria-label="主题切换">
       <div class="overview-hero-clean-top">
         <div class="profile-row" style="gap: 10px">
-          <UiAvatar name="OHLAO" fallback="OHLAO" size="sm" color="blue" />
+          <UiAvatar name="Craft UI" fallback="CU" size="sm" color="blue" />
           <h2 style="margin: 0">先定风格，再取组件</h2>
         </div>
         <div class="ui-actions overview-hero-actions">

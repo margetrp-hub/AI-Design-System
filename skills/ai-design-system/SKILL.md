@@ -6,18 +6,18 @@ license: MIT
 
 # Craft UI
 
-Turn a design direction into working, self-explanatory, layered UI on `@ai-design-system/*` (`v26.1229.1`, **600** verified components: 305 Vue 3 + 295 React 18/19). Preserve approved visual choices instead of restarting discovery.
+Turn a design direction into working, self-explanatory, layered UI on `@ai-design-system/*` (`v26.1229.2`, **600** verified components: 305 Vue 3 + 295 React 18/19). Preserve approved visual choices instead of restarting discovery.
 
 ## Skill Routing & Scope Boundary
 
-- **Primary Owner**: In `CraftUI` (formerly `design-assets`) or any Vue/React app consuming `@ai-design-system/*`, `ai-design-system` (+ `ohlao-craft-ui` MCP) is the sole authoritative design & component owner.
+- **Primary Owner**: In `CraftUI` or any Vue/React app consuming `@ai-design-system/*`, `ai-design-system` (+ `ohlao-craft-ui` MCP) is the sole authoritative design & component owner.
 - **Complementary Roles (Never Override Craft UI Tokens)**:
   - `product-flow-architect`: business flows, roles, IA, and low-fidelity page structure *before* visual design.
   - `refero-design`: external competitive visual research for brand-new products or landing pages only.
   - `modern-web-guidance`: supplementary lookup for raw native HTML/CSS/DOM APIs and browser fallbacks.
   - `frontend-design` / `lucian-uxui`: standalone builds *without* `@ai-design-system/*` (or explicit snippet requests).
 
-## Five-Layer Architecture (`L0–L4`, `v1.42+`)
+## Five-Layer Architecture (`L0–L4`)
 
 Keep dependency flow strictly acyclic (`docs/ARCHITECTURE-LAYERS.md`, enforced by `npm run check:layers`):
 

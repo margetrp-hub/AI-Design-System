@@ -97,7 +97,11 @@ test("app shell standard件 export on both frameworks", () => {
     "UiGlowBorder ::before must resolve var(--ui-glow-angle) directly so animation orbits",
   );
   // Regression guard: button/quiet-badge tokens must be theme-adaptive (no cold blue-white hardcodes)
-  const coreBase = read("packages/styles/src/core-base.css");
+  const coreBase = [
+    read("packages/styles/src/primitives/tokens-and-surface.css"),
+    read("packages/styles/src/primitives/buttons-and-fields.css"),
+    read("packages/styles/src/primitives/navigation-and-menus.css"),
+  ].join("\n");
   assert.ok(!coreBase.includes("#f4f7fce0"), "core-base.css must not hardcode cold #f4f7fce0 in --ui-btn-bg");
   assert.ok(!coreBase.includes("#f7fafed1"), "core-base.css must not hardcode cold #f7fafed1 in --ui-badge-quiet-bg");
   assert.ok(!coreBase.includes("#f1f5f9cc"), "core-base.css must not hardcode cold #f1f5f9cc in --ui-neutral-fill");
@@ -111,4 +115,12 @@ test("app shell standard件 export on both frameworks", () => {
   assert.ok(!coreBase.includes("var(--ui-st) 52%"), "core-base.css must not wash buttons with 52% gray --ui-soft gradient");
   const iosLang = read("packages/styles/languages/ios.css");
   assert.ok(iosLang.includes(".ui-table th{background:#0000}"), "languages/ios.css must keep table headers transparent (no muddy gray slab)");
+  // Regression guard: neutral/solid language @scope rules must not paint opaque background over liquid UiSurface
+  for (const lang of ["base", "material", "nexus", "brutal", "geist", "carbon"]) {
+    const langSrc = read(`packages/styles/src/languages/${lang}.css`);
+    assert.ok(
+      langSrc.includes('.ui-surface:not([data-material="liquid"])'),
+      `languages/${lang}.css @scope must exclude [data-material="liquid"] so liquid glass lens stays translucent`,
+    );
+  }
 });

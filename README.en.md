@@ -2,15 +2,15 @@
 
 **Reusable design craft as verified code assets for humans and AI.**
 
-Cross-project **Vue 3 and React 18/19** design system and source component foundation (repo `ohlao/CraftUI` · npm scope `@ai-design-system/*` · baseline **`v26.1229.1`**).
+Cross-project **Vue 3 and React 18/19** design system and source component foundation (repo `ohlao/CraftUI` · npm scope `@ai-design-system/*` · baseline **`v26.1229.2`**).
 
-> **Scope Boundary**: This repository (`Craft UI` / `@ai-design-system/*`) ships cross-framework Vue/React components, W3C DTCG tokens, layered CSS, and native AI tooling; **`craft.ohlao.cfd`** (OHLao Craft Workshop) is the separate cloud hub for desktop/agent online skin packs.
+> **Scope Boundary**: This repository (`Craft UI` / `@ai-design-system/*`, author `OHLao`) ships cross-framework Vue/React components, W3C DTCG tokens, layered CSS, and native AI tooling; **`craft.ohlao.cfd`** (Craft Workshop) is the separate cloud hub for desktop/agent online skin packs.
 
 [Live Demo](https://ohlao.github.io/CraftUI/) · [llms.txt](llms.txt) · [中文](README.md) · [Design Contract](DESIGN.md) · [AI Skill](skills/ai-design-system/SKILL.md) · [MCP Guide](docs/mcp.md) · [API Registry](registry/manifest.json) · [Changelog](CHANGELOG.md)
 
 ![Original studio scene](docs/screenshots/studio.png)
 
-## What Ships in `v26.1229.1`
+## What Ships in `v26.1229.2`
 
 | Dimension | Verified Scale & Architecture |
 | --- | --- |
@@ -48,7 +48,7 @@ Cross-project **Vue 3 and React 18/19** design system and source component found
 ![Centered administrator login](docs/screenshots/admin-login.png)
 ![Five-shape particle homepage](docs/screenshots/particle-home.png)
 
-## Quick Start & Consumption (`v26.1229.1`)
+## Quick Start & Consumption (`v26.1229.2`)
 
 Requires Node.js `22.12+`:
 

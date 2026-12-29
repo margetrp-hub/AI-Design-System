@@ -404,7 +404,7 @@ watchEffect(() => {
         />
         <div class="catalog-preview-header-stage">
           <UiPageHeader
-            eyebrow="OHLAO · HEADER"
+            eyebrow="CRAFT UI · HEADER"
             title="吸顶毛玻璃页头"
             description="支持滚动收缩与背景取色自动反色"
             :frosted="headerFrosted"
@@ -713,7 +713,7 @@ watchEffect(() => {
 
       <div v-else-if="item.name === 'UiAvatar'" class="ui-actions">
         <UiAvatar name="林深" size="sm" color="blue" />
-        <UiAvatar name="OHLao Craft" size="md" color="violet" />
+        <UiAvatar name="Craft UI" size="md" color="violet" />
         <UiAvatar name="AI Agent" size="lg" color="teal" />
       </div>
 
@@ -814,7 +814,7 @@ watchEffect(() => {
       </div>
 
       <div v-else-if="item.name === 'UiQrCode'" class="ui-actions">
-        <UiQrCode value="https://margetrp-hub.github.io/CraftUI/" :size="112" caption="扫码直达线上工坊" />
+        <UiQrCode value="https://ohlao.github.io/CraftUI/" :size="112" caption="扫码直达线上工坊" />
       </div>
 
       <div v-else-if="item.name === 'UiMetadataList'" class="catalog-preview-stack">

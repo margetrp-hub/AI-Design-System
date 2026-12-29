@@ -1328,7 +1328,7 @@
   font-weight: 600;
 }
 .ui-preview-banner-badge {
-  padding: 1px var(--ui-space-2);
+  padding: var(--ui-stroke) var(--ui-space-2);
   border-radius: var(--ui-radius-pill);
   font-size: var(--ui-font-micro);
   background: color-mix(in srgb, currentColor 14%, transparent);
@@ -1365,7 +1365,7 @@
   color: var(--ui-primary-ink);
 }
 .ui-preview-banner-kbd {
-  padding: 1px var(--ui-space-1);
+  padding: var(--ui-stroke) var(--ui-space-1);
   border-radius: var(--ui-radius-xs);
   border: 1px solid color-mix(in srgb, currentColor 26%, transparent);
   font-family: var(--ui-font-mono);

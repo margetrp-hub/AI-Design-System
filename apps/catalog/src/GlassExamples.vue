@@ -600,12 +600,12 @@ function onPuckUp() {
 .glass-study { margin-bottom: 24px; }
 .glass-study-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 4px 4px 14px; }
 .glass-study-heading p { margin: 5px 0 0; font-size: .82em; color: var(--ui-muted); }
-.glass-study-hint { font-size: .78em; color: var(--ui-info, #0e63e5); }
+.glass-study-hint { font-size: .78em; color: var(--ui-info); }
 .glass-study-toggle { padding: 0; border: 0; background: transparent; color: inherit; text-decoration: underline; cursor: pointer; font: inherit; }
 .glass-study-controls { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; }
 .glass-study-controls .ui-field { width: 180px; }
 .glass-wallpapers { display: inline-flex; align-items: center; gap: 6px; padding: 4px 8px; border-radius: 999px; background: color-mix(in srgb, var(--ui-surface) 55%, transparent); border: 1px solid color-mix(in srgb, var(--ui-border) 70%, transparent); }
-.glass-wallpaper-dot { width: 16px; height: 16px; border-radius: 50%; border: 1.5px solid rgba(255, 255, 255, 0.85); cursor: pointer; padding: 0; transition: transform 140ms ease, box-shadow 140ms ease; }
+.glass-wallpaper-dot { width: 16px; height: 16px; border-radius: 50%; border: 1.5px solid color-mix(in srgb, var(--ui-lg-specular) 85%, transparent); cursor: pointer; padding: 0; transition: transform var(--ui-fast) ease, box-shadow var(--ui-fast) ease; }
 .glass-wallpaper-dot[aria-pressed="true"] { transform: scale(1.16); box-shadow: 0 0 0 2px var(--ui-accent); }
 
 .glass-study-scene {
@@ -621,7 +621,7 @@ function onPuckUp() {
   border-radius: 28px;
   background: #c2410c;
   color: #0e1e2b;
-  box-shadow: inset 0 1px 0 #ffffff66, 0 18px 42px -12px #0f23422c;
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--ui-lg-specular) 40%, transparent), 0 18px 42px -12px color-mix(in srgb, var(--ui-text) 18%, transparent);
 }
 .glass-study-art {
   position: absolute;
@@ -725,18 +725,18 @@ function onPuckUp() {
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
   box-shadow: none;
-  color: rgba(29, 29, 31, 0.80);
+  color: color-mix(in srgb, var(--ui-text) 80%, transparent);
   font-size: 11px;
   font-weight: 600;
   line-height: 1.1;
-  transition: color 160ms ease;
+  transition: color var(--ui-fast) ease;
 }
 .glass-study .glass-study-tabs .ui-button.glass-study-tab:hover:not(:disabled):not([aria-pressed="true"]),
 .glass-study .glass-study-tabs .ui-button.glass-study-tab[data-variant="ghost"]:hover:not(:disabled):not([aria-pressed="true"]) {
   background: transparent;
   border-color: transparent;
   box-shadow: none;
-  color: #1d1d1f;
+  color: var(--ui-text);
 }
 .ui-theme .glass-study .glass-study-tabs .ui-button.glass-study-tab:active:not(:disabled),
 .ui-theme .glass-study .glass-study-tabs .ui-button.glass-study-tab[data-variant="ghost"]:active:not(:disabled),
@@ -752,7 +752,7 @@ function onPuckUp() {
   color: transparent;
 }
 .glass-study .glass-study-tabs .ui-button.glass-study-tab:focus-visible {
-  outline: 2px solid #007aff;
+  outline: 2px solid var(--ui-accent);
   outline-offset: -3px;
 }
 .glass-study .glass-study-tabs .ui-button.glass-study-tab .glass-tab-icon,
@@ -773,24 +773,24 @@ function onPuckUp() {
   overflow: hidden;
   border-radius: 999px;
   pointer-events: none;
-  color: #007aff;
+  color: var(--ui-accent);
   background: linear-gradient(
     180deg,
-    rgba(255, 255, 255, 0.90) 0%,
-    rgba(255, 255, 255, 0.72) 56%,
-    rgba(255, 255, 255, 0.82) 100%
+    color-mix(in srgb, var(--ui-lg-specular) 90%, transparent) 0%,
+    color-mix(in srgb, var(--ui-lg-specular) 72%, transparent) 56%,
+    color-mix(in srgb, var(--ui-lg-specular) 82%, transparent) 100%
   );
   -webkit-backdrop-filter: blur(var(--glass-study-frost, 3px)) saturate(1.85) brightness(1.04);
   backdrop-filter: blur(var(--glass-study-frost, 3px)) saturate(1.85) brightness(1.04);
   box-shadow:
-    inset 0 1.5px 0 rgba(255, 255, 255, 0.98),
-    inset 0 -1px 0 rgba(255, 255, 255, 0.45),
-    0 1px 2px rgba(15, 23, 42, 0.08),
-    0 4px 12px -2px rgba(15, 23, 42, 0.16),
-    0 8px 20px -6px rgba(15, 23, 42, 0.12);
+    inset 0 1.5px 0 color-mix(in srgb, var(--ui-lg-specular) 98%, transparent),
+    inset 0 -1px 0 color-mix(in srgb, var(--ui-lg-specular) 45%, transparent),
+    0 1px 2px color-mix(in srgb, var(--ui-text) 8%, transparent),
+    0 4px 12px -2px color-mix(in srgb, var(--ui-text) 16%, transparent),
+    0 8px 20px -6px color-mix(in srgb, var(--ui-text) 12%, transparent);
   transform-origin: center center;
   will-change: transform, width;
-  transition: background 140ms ease, box-shadow 140ms ease, backdrop-filter 140ms ease;
+  transition: background var(--ui-fast) ease, box-shadow var(--ui-fast) ease, backdrop-filter var(--ui-fast) ease;
 }
 .glass-tab-tint::after {
   content: "";
@@ -800,10 +800,10 @@ function onPuckUp() {
   padding: 1px;
   background: linear-gradient(
     135deg,
-    rgba(255, 255, 255, 0.98) 0%,
-    rgba(255, 255, 255, 0.24) 38%,
-    rgba(255, 255, 255, 0.12) 64%,
-    rgba(255, 255, 255, 0.76) 100%
+    color-mix(in srgb, var(--ui-lg-specular) 98%, transparent) 0%,
+    color-mix(in srgb, var(--ui-lg-specular) 24%, transparent) 38%,
+    color-mix(in srgb, var(--ui-lg-specular) 12%, transparent) 64%,
+    color-mix(in srgb, var(--ui-lg-specular) 76%, transparent) 100%
   );
   -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
   -webkit-mask-composite: xor;
@@ -814,17 +814,17 @@ function onPuckUp() {
 .glass-tab-tint[data-lifted="true"] {
   background: linear-gradient(
     180deg,
-    rgba(255, 255, 255, 0.62) 0%,
-    rgba(255, 255, 255, 0.36) 54%,
-    rgba(255, 255, 255, 0.50) 100%
+    color-mix(in srgb, var(--ui-lg-specular) 62%, transparent) 0%,
+    color-mix(in srgb, var(--ui-lg-specular) 36%, transparent) 54%,
+    color-mix(in srgb, var(--ui-lg-specular) 50%, transparent) 100%
   );
   -webkit-backdrop-filter: blur(var(--glass-study-frost, 3px)) saturate(2.1) brightness(1.06);
   backdrop-filter: blur(var(--glass-study-frost, 3px)) saturate(2.1) brightness(1.06);
   box-shadow:
-    inset 0 1.5px 0 rgba(255, 255, 255, 1),
-    inset 0 -1px 0 rgba(255, 255, 255, 0.55),
-    0 4px 10px rgba(15, 23, 42, 0.14),
-    0 14px 32px -4px rgba(15, 23, 42, 0.28);
+    inset 0 1.5px 0 var(--ui-lg-specular),
+    inset 0 -1px 0 color-mix(in srgb, var(--ui-lg-specular) 55%, transparent),
+    0 4px 10px color-mix(in srgb, var(--ui-text) 14%, transparent),
+    0 14px 32px -4px color-mix(in srgb, var(--ui-text) 28%, transparent);
 }
 .glass-tab-row {
   display: flex;
@@ -882,8 +882,8 @@ function onPuckUp() {
   height: 12px;
   flex-shrink: 0;
   border-radius: 50%;
-  background: #38bdf8;
-  box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.28);
+  background: var(--ui-accent);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--ui-accent) 28%, transparent);
 }
 .glass-study-puck small { font-size: 12px; opacity: .88; }
 
@@ -908,7 +908,7 @@ function onPuckUp() {
   gap: 14px;
 }
 .glass-study .glass-study-widgets .ui-button[data-variant="outline"] {
-  color: #1d1d1f;
+  color: var(--ui-text);
 }
 .glass-study .glass-study-caption {
   padding: 14px 20px;
@@ -916,8 +916,8 @@ function onPuckUp() {
   max-width: 100%;
   width: 300px;
   min-height: 0;
-  color: #ffffff;
-  --ui-glass-fill: rgba(15, 23, 42, 0.44);
+  color: var(--ui-lg-specular);
+  --ui-glass-fill: color-mix(in srgb, var(--ui-surface-inverse) 48%, transparent);
   text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
 }
 .glass-study-caption span { font-size: 11px; display: block; margin-bottom: 4px; opacity: .88; }
@@ -925,16 +925,16 @@ function onPuckUp() {
 .glass-study-caption small { font-size: 12px; font-weight: 400; opacity: .9; }
 
 .glass-study-scene .ui-surface {
-  --ui-glass-fill: rgba(15, 23, 42, 0.36);
+  --ui-glass-fill: color-mix(in srgb, var(--ui-surface-inverse) 38%, transparent);
   --ui-glass-blur: var(--glass-study-frost, 3px);
 }
 .ui-theme[data-ui-mode="dark"] .glass-study-scene .ui-surface {
-  color: #f8fafc;
-  --ui-glass-fill: color-mix(in srgb, #181a20 var(--ui-glass-tint, 22%), transparent);
+  color: var(--ui-text);
+  --ui-glass-fill: color-mix(in srgb, var(--ui-surface) var(--ui-glass-tint, 22%), transparent);
   --ui-glass-blur: var(--glass-study-frost, 3px);
 }
 .ui-theme[data-ui-mode="dark"] .glass-study-scene .glass-study-toolbar.ui-surface[data-ui-glass] {
-  --ui-glass-fill: rgba(24, 26, 32, 0.48);
+  --ui-glass-fill: color-mix(in srgb, var(--ui-surface) 48%, transparent);
   --ui-glass-blur: var(--glass-study-toolbar-frost, 3px);
   --ui-glass-saturation: 1.35;
   --ui-glass-brightness: 1.0;
@@ -968,53 +968,60 @@ function onPuckUp() {
   color: transparent;
 }
 .ui-theme[data-ui-mode="dark"] .glass-tab-tint {
-  color: #409cff;
+  color: var(--ui-accent);
   background: linear-gradient(
     180deg,
-    rgba(255, 255, 255, 0.25) 0%,
-    rgba(255, 255, 255, 0.13) 56%,
-    rgba(255, 255, 255, 0.19) 100%
+    color-mix(in srgb, var(--ui-lg-specular) 25%, transparent) 0%,
+    color-mix(in srgb, var(--ui-lg-specular) 13%, transparent) 56%,
+    color-mix(in srgb, var(--ui-lg-specular) 19%, transparent) 100%
   );
   -webkit-backdrop-filter: blur(var(--glass-study-frost, 3px)) saturate(1.75) brightness(1.08);
   backdrop-filter: blur(var(--glass-study-frost, 3px)) saturate(1.75) brightness(1.08);
   box-shadow:
-    inset 0 1.25px 0 rgba(255, 255, 255, 0.54),
-    inset 0 -0.75px 0 rgba(255, 255, 255, 0.16),
+    inset 0 1.25px 0 color-mix(in srgb, var(--ui-lg-specular) 54%, transparent),
+    inset 0 -0.75px 0 color-mix(in srgb, var(--ui-lg-specular) 16%, transparent),
     0 2px 6px rgba(0, 0, 0, 0.36),
     0 8px 20px -4px rgba(0, 0, 0, 0.48);
 }
 .ui-theme[data-ui-mode="dark"] .glass-tab-tint::after {
   background: linear-gradient(
     135deg,
-    rgba(255, 255, 255, 0.62) 0%,
-    rgba(255, 255, 255, 0.12) 42%,
-    rgba(255, 255, 255, 0.08) 64%,
-    rgba(255, 255, 255, 0.38) 100%
+    color-mix(in srgb, var(--ui-lg-specular) 62%, transparent) 0%,
+    color-mix(in srgb, var(--ui-lg-specular) 12%, transparent) 42%,
+    color-mix(in srgb, var(--ui-lg-specular) 8%, transparent) 64%,
+    color-mix(in srgb, var(--ui-lg-specular) 38%, transparent) 100%
   );
 }
 .ui-theme[data-ui-mode="dark"] .glass-tab-tint[data-lifted="true"] {
   background: linear-gradient(
     180deg,
-    rgba(255, 255, 255, 0.18) 0%,
-    rgba(255, 255, 255, 0.08) 54%,
-    rgba(255, 255, 255, 0.14) 100%
+    color-mix(in srgb, var(--ui-lg-specular) 18%, transparent) 0%,
+    color-mix(in srgb, var(--ui-lg-specular) 8%, transparent) 54%,
+    color-mix(in srgb, var(--ui-lg-specular) 14%, transparent) 100%
   );
   -webkit-backdrop-filter: blur(var(--glass-study-frost, 3px)) saturate(2) brightness(1.12);
   backdrop-filter: blur(var(--glass-study-frost, 3px)) saturate(2) brightness(1.12);
   box-shadow:
-    inset 0 1.5px 0 rgba(255, 255, 255, 0.72),
-    inset 0 -0.75px 0 rgba(255, 255, 255, 0.22),
+    inset 0 1.5px 0 color-mix(in srgb, var(--ui-lg-specular) 72%, transparent),
+    inset 0 -0.75px 0 color-mix(in srgb, var(--ui-lg-specular) 22%, transparent),
     0 4px 10px rgba(0, 0, 0, 0.44),
     0 14px 32px -4px rgba(0, 0, 0, 0.62);
 }
 @media (prefers-reduced-transparency: reduce) {
   .glass-study:not([data-ui-force-glass="true"]) .glass-tab-tint {
-    background: #ffffff;
+    background: var(--ui-surface);
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
   }
+  .glass-study:not([data-ui-force-glass="true"]) :is(.glass-study-puck, .glass-study-widgets, .glass-study-caption) {
+    color: var(--ui-text);
+    text-shadow: none;
+  }
+  .glass-study:not([data-ui-force-glass="true"]) .glass-study-puck .ui-surface-content {
+    background: transparent;
+  }
   .ui-theme[data-ui-mode="dark"] .glass-study:not([data-ui-force-glass="true"]) .glass-tab-tint {
-    background: #2c2d32;
+    background: var(--ui-raised);
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
   }

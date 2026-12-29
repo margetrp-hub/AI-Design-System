@@ -1,5 +1,5 @@
 name: Release packages and portable Skill
-# Formal version packages: pushing tag v<x.y.z> publishes the six
+# Formal version packages: pushing tag v<YY.MMDD.N> publishes the six
 # @ai-design-system/* tarballs as GitHub Release assets. Consumers pin the
 # release URLs exactly (see docs/release-and-consumption.md). Packages stay
 # private:true on purpose: nothing is published to npm/GitHub Packages.
@@ -10,7 +10,7 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: 'Existing release tag to (re)build, e.g. v1.44.2'
+        description: 'Existing release tag to (re)build, e.g. v26.1229.2'
         required: true
         type: string
 permissions:

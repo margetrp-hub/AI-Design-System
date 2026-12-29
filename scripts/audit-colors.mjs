@@ -15,7 +15,7 @@
 //   node scripts/audit-colors.mjs --check   report + exit 1 if any status
 //                                           variant is found (the gate)
 //
-// Classification rules and exception policy: docs/hardcoded-colors-audit.md
+// Classification rules and exception policy: docs/archive/hardcoded-colors-audit.md
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -37,11 +37,12 @@ const SKIP_DIRS = new Set(["node_modules", "dist", ".git"]);
 // canonical token source and is definition layer by construction (it is not
 // part of the default scan roots; the rule applies if it is ever added).
 export const DEFINITION_FILES = new Set([
-  "packages/styles/src/appearance-picker.css",
-  "packages/styles/src/core-base.css",
+  "packages/styles/src/appearance-picker-swatches.css",
+  "packages/styles/src/primitives/tokens-and-surface.css",
   "packages/styles/src/ai-base.css",
   "packages/styles/src/desktop-shell.css",
   "packages/styles/src/kinetic.css",
+  "packages/styles/src/studio.css",
 ]);
 
 // liquid-glass.css is a usage-layer file except for its --ui-lg-* custom
@@ -63,7 +64,7 @@ export const KNOWN_STATUS_VARIANTS = {
 
 // Registered exceptions: { file, value, reason }. Empty by design — a status
 // variant is fixed or registered here with a reason (and mirrored in
-// docs/hardcoded-colors-audit.md), never silently whitelisted by pattern.
+// docs/archive/hardcoded-colors-audit.md), never silently whitelisted by pattern.
 export const EXCEPTED_VARIANTS = [];
 
 const STATUS_NAMES = ["success", "warning", "danger", "info"];
@@ -159,6 +160,7 @@ function lineCol(text, index) {
 
 function classify(relFile, inLiquidGlassDefinition) {
   if (relFile.startsWith("packages/tokens/")) return "definition";
+  if (relFile.startsWith("packages/styles/src/languages/")) return "definition";
   if (DEFINITION_FILES.has(relFile)) return "definition";
   if (relFile === LIQUID_GLASS_FILE && inLiquidGlassDefinition) {
     return "definition";

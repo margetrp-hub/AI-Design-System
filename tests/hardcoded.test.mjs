@@ -6,7 +6,7 @@ import { fileURLToPath } from "node:url";
 
 // Gate: usage-layer hardcoded values (color/spacing/radius/shadow/
 // fontSize/duration) must stay within ratchet budgets.
-// See docs/ops-sync-plan.md.
+// See docs/archive/ops-sync-plan.md.
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
 test("hardcoded usage layer within budgets (all categories)", () => {

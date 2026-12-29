@@ -1,0 +1,43 @@
+@container ui-layout (max-width:620px) {
+  .ui-layout[data-ui-design="ios"],.ui-layout[data-ui-design="glass"] {
+    padding:12px;
+    gap:12px
+  }
+  .ui-layout[data-ui-design="ios"]>.ui-layout-header,.ui-layout[data-ui-design="glass"]>.ui-layout-header {
+    border-radius:18px
+  }
+  .ui-layout[data-ui-design="material"],.ui-layout[data-ui-design="astryx"] {
+    padding:10px;
+    gap:10px
+  }
+  .ui-layout[data-ui-design="carbon"]>.ui-layout-content,.ui-layout[data-ui-design="atelier"]>.ui-layout-content {
+    padding:18px
+  }
+}
+
+@media(prefers-reduced-transparency:reduce) {
+  .ui-theme[data-ui-material]:not([data-ui-force-glass="true"]):not([data-ui-force-glass="true"] *),.ui-theme:is([data-ui-design="ios"],[data-ui-design="glass"]):not([data-ui-force-glass="true"]):not([data-ui-force-glass="true"] *) {
+    --ui-rail-fill:var(--ui-surface);
+    --ui-panel-fill:var(--ui-surface);
+    --ui-section-fill:var(--ui-surface);
+    --ui-input-fill:var(--ui-surface);
+    --ui-glass-filter:none;
+    --ui-content-filter:none;
+    --ui-secondary-fill:var(--ui-surface);
+    --ui-secondary-filter:none
+  }
+  .ui-surface[data-material]:not([data-ui-force-glass="true"] *),.ui-theme[data-ui-material="liquid"]:not([data-ui-force-glass="true"]):not([data-ui-force-glass="true"] *) :is(.ui-layout-header,.ui-layout-navigation),.ui-theme:is([data-ui-design="ios"],[data-ui-design="glass"]):not([data-ui-force-glass="true"]):not([data-ui-force-glass="true"] *) :is(.ui-layout-header,.ui-layout-navigation,.ui-layout-aside,.ui-panel,.ui-dialog,.ui-input,.ui-select,.ui-button[data-variant="outline"],.ui-tabs[data-variant="segment"] .ui-tabs-list) {
+    background:var(--ui-surface);
+    -webkit-backdrop-filter:none;
+    backdrop-filter:none
+  }
+  .ui-lens:not([data-ui-force-glass="true"] *) {
+    display:none
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  .ui-theme:is([data-ui-design="ios"],[data-ui-design="glass"],[data-ui-design="astryx"]) .ui-button:active:not(:disabled),.ui-theme:is([data-ui-design="ios"],[data-ui-design="glass"],[data-ui-design="astryx"]) .ui-button:hover:not(:disabled),.ui-theme[data-ui-design="ios"] .ui-slider-thumb:active {
+    transform:none
+  }
+}

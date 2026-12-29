@@ -1,6 +1,6 @@
 {
   "name": "@ai-design-system/tokens",
-  "version": "26.1229.1",
+  "version": "26.1229.2",
   "author": "OHLao",
   "private": true,
   "type": "module",
@@ -60,7 +60,7 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/margetrp-hub/CraftUI.git",
+    "url": "https://github.com/ohlao/CraftUI.git",
     "directory": "packages/tokens"
   }
 }

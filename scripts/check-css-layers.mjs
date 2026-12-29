@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// CSS cascade-layer gate (see docs/css-layer-audit.md).
+// CSS cascade-layer gate (see docs/archive/css-layer-audit.md).
 // Rules: layered entry declares full layer order; every bundle import is
 // layered; !important only for reduced-motion or documented inline-style
 // overrides, within budget; no unlayered @layer blocks in src.
@@ -19,10 +19,19 @@ for (const line of layered.split("\n")) {
   }
 }
 
-const BUDGET = 29; // 24 reduced-motion + 5 split-panel inline-style overrides
+const BUDGET = 45; // 40 reduced-motion + 5 split-panel inline-style overrides (full src/** incl. primitives/languages/effects/studio)
 let important = 0;
 const srcDir = join(root, "packages/styles/src");
-for (const f of readdirSync(srcDir).filter((file) => file.endsWith(".css"))) {
+function walkCss(dir, prefix = "") {
+  const out = [];
+  for (const entry of readdirSync(dir, { withFileTypes: true })) {
+    const rel = prefix ? `${prefix}/${entry.name}` : entry.name;
+    if (entry.isDirectory()) out.push(...walkCss(join(dir, entry.name), rel));
+    else if (entry.name.endsWith(".css")) out.push(rel);
+  }
+  return out;
+}
+for (const f of walkCss(srcDir)) {
   const css = readFileSync(join(srcDir, f), "utf8");
   important += (css.match(/!important/g) || []).length;
   if (/@layer\s/.test(css)) {

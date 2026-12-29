@@ -1,0 +1,25 @@
+.ui-theme[data-ui-design="obsidian"] {
+  --ui-badge-radius:6px;
+  --ui-heading-size:2.6em;
+  --ui-heading-tracking:-.035em;
+  --ui-input-fill:var(--ui-soft)
+}
+
+.ui-layout[data-ui-design="obsidian"] {
+  background:radial-gradient(ellipse at 82% 0%,color-mix(in srgb,var(--ui-accent) 14%,#0000),#0000 55%),var(--ui-canvas)
+}
+
+@scope (.ui-theme[data-ui-design="obsidian"]) to (.ui-theme) {
+  :is(.ui-panel,.ui-surface,.ui-section,.ui-dialog) {
+    border-radius:var(--ui-panel-radius);
+    border:1px solid var(--ui-frame);
+    box-shadow:var(--ui-shadow)
+  }
+  :is(.ui-button,.ui-input,.ui-switch-track,.ui-slider-thumb,.ui-checkbox,.ui-tab) {
+    border-radius:var(--ui-radius);
+    border-color:var(--ui-frame)
+  }
+  .ui-table :where(th,td) {
+    padding:10px
+  }
+}

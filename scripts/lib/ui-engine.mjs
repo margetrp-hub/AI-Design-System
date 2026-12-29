@@ -1250,7 +1250,7 @@ export function runSync({ target, mode = "tgz", framework, dryRun = false } = {}
       `@ai-design-system/tokens ${tokensVersion}`,
       `@ai-design-system/styles ${stylesVersion}`,
       "License: MIT",
-      `Source: https://github.com/margetrp-hub/CraftUI (${commitShort})`,
+      `Source: https://github.com/ohlao/CraftUI (${commitShort})`,
       "Files: tokens.css, appearance-presets.js, primitives.css, domain.css, micro.css, core.css, languages.css, effects.css, ai.css, kinetic.css, desktop-shell.css",
       "",
     ].join("\n");

@@ -890,7 +890,7 @@ const studioSelectedId = ref("fern");
 
   <div v-else-if="name === 'UiTerminal'" class="catalog-preview-stack">
     <UiTerminal
-      title="design-assets · check"
+      title="CraftUI · check"
       live
       :lines="[
         { id: '1', text: '$ npm run typecheck', tone: 'plain' },

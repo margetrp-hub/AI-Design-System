@@ -1,6 +1,6 @@
 # Craft UI 工坊组织与架构分层
 
-**`Craft UI`**（GitHub 仓库 `CraftUI`，npm 包作用域 `@ai-design-system/*`）将每项设计资产收口为“自有实现 + 工坊演示 + 机器可查接口 + 审美与体积门禁”；与云端在线主题/皮肤包发布订阅站 **`craft.ohlao.cfd`（联合创意工坊）** 职责明确区分（本仓负责跨项目 Vue/React 源码组件与设计令牌底座，后者负责客户端皮肤包在线分发）。
+**`Craft UI`**（作者 `OHLao`，GitHub 仓库 `ohlao/CraftUI`，npm 包作用域 `@ai-design-system/*`）将每项设计资产收口为“自有实现 + 工坊演示 + 机器可查接口 + 审美与体积门禁”；严格无环依赖边界规范见 [ARCHITECTURE-LAYERS.md](ARCHITECTURE-LAYERS.md)，与云端在线主题/皮肤包发布订阅站 **`craft.ohlao.cfd`（联合创意工坊）** 职责明确区分（本仓负责跨项目 Vue/React 源码组件与设计令牌底座，后者负责客户端皮肤包在线分发）。
 
 以下是对外部设计系统规划机制的吸收，不包含上游组件源码复制：
 
@@ -13,15 +13,15 @@
 
 核对于 2026-11-14（2026-12-20 随 `v1.27.0` 架构对齐更新）。Origin UI 原地址现跳转 [cosscom/ui](https://github.com/cosscom/ui)。
 
-## 仓库模块分层（`v1.37.0` · 595 导出）
+## 仓库模块分层（`L0–L4` · 600 导出）
 
 | 层 | 职责 | 唯一 Owner |
 | --- | --- | --- |
-| Foundations | 语义色、尺寸、字体栈、密度、动效曲线、22 套色板、12 套 `THEME_PACKS`（默认精选 4 套主风格 + 6 颗点缀色 + 3 字体）与 W3C DTCG 令牌输出 | `packages/tokens`（`tokens.json`、`dtcg.tokens.json`、`tokens.css`、`appearance-presets.js`、`i18n.js`） |
-| Visual languages | **12 套去品牌化中文视觉语言切片**（`base` / `ios` / `material` / `glass` / `geist` / `carbon` / `atelier` / `astryx` / `brutal` / `nexus` / `bento` / `obsidian`），统筹外壳、导航与核心控件解剖结构（映射表见 [DESIGN.md](../DESIGN.md)） | `packages/styles/languages.css`、`packages/styles/languages/*.css`、`packages/ui/src/core/theme.ts`、`packages/ui/src/core/composition.ts` |
-| L1 核心基础层（Core Primitives） | 日常 90% 页面必用的约 30 个高频核心原语（Button、Input、Select、Switch、Slider、Tabs、Checkbox/Radio、DataTable、Dialog、Drawer、Popover、Alert、Theme、AppearancePicker、Surface、Layout 等） | `packages/ui/core`、`packages/react/core`、`packages/styles/core.css` |
-| L2 光学动效层（Optical & Motion） | `UiLens`（`lensDepth` / `lensBend` / `lensDispersion`）、`UiBackdrop`、15+ WebGL2 光学玻璃、着色器抖动与物理微交互原语 | `packages/effects`、`packages/styles/effects.css`、`packages/ui/effects`、`packages/react/effects` |
-| L3 业务与 AI 区块层（AI & Domain Suites） | 14 种页面布局骨架、Agent UI 对话与任务日志套件、10 大通用业务域积木（薄壳区块优先组合复用 L1 基础原语） | `packages/ui/src/{ai,workbench,maas,ops,platform,governance,billing,media}`、`packages/react/src/*`、`packages/styles/ai.css` |
+| Foundations (`L0`) | 语义色、尺寸、字体栈、密度、动效曲线、22 套色板、12 套 `THEME_PACKS`（默认精选 4 套主风格 + 6 颗点缀色 + 3 字体）与 W3C DTCG 令牌输出 | `packages/tokens`（`tokens.json`、`dtcg.tokens.json`、`tokens.css`、`appearance-presets.js`、`i18n.js`） |
+| Visual languages (`L1`) | **12 套去品牌化中文视觉语言切片**（`base` / `ios` / `material` / `glass` / `geist` / `carbon` / `atelier` / `astryx` / `brutal` / `nexus` / `bento` / `obsidian`），统筹外壳、导航与核心控件解剖结构（映射表见 [DESIGN.md](../DESIGN.md)） | `packages/styles/src/languages/*.css` → `languages.css` / `languages/*.css`、`packages/ui/src/core/theme.ts`、`packages/ui/src/core/composition.ts` |
+| 核心基础层 (`L1/L2` Primitives) | 日常 90% 页面必用的约 30 个高频核心原语（Button、Input、Select、Switch、Slider、Tabs、Checkbox/Radio、DataTable、Dialog、Drawer、Popover、Alert、Theme、AppearancePicker、Surface、Layout 等） | `packages/ui/primitives`、`packages/react/primitives`、`packages/styles/src/primitives/*.css` → `primitives.css`（`core.css` 兼容） |
+| 光学动效层 (`L1/L2` Optical & Motion) | `UiLens`（`lensDepth` / `lensBend` / `lensDispersion`）、`UiBackdrop`、15+ WebGL2 光学玻璃、着色器抖动与物理微交互原语 | `packages/effects`、`packages/styles/src/effects.css` → `effects.css`、`packages/ui/effects`、`packages/react/effects` |
+| 业务与 AI 区块层 (`L2` Domain & AI Suites) | 14 种页面布局骨架、Agent UI 对话与任务日志套件、10 大通用业务域积木（薄壳区块优先组合复用 Primitives 基础原语） | `packages/ui/src/{ai,workbench,maas,ops,platform,governance,billing,media}`、`packages/react/src/*`、`packages/styles/{domain,ai}.css` |
 | Workshop Cases | **12 套整页工坊样板**（含 8 套旗舰品牌吸收母版 + 4 套扩展行业样板，仅工坊演示，零体积打入消费包） | `apps/catalog/src/cases`（`design-cases.ts`） |
 | Agent Contract & Gates | 接口提取、三级选型引导、9 大交互标准契约（`interactionStandards`）、意图词检索、`doctor` 体积预算、`audit` 反 AI Slop 与 `optimize` 主动优化 | `registry/manifest.json`、`scripts/ui.mjs`、`scripts/mcp-server.mjs`、`docs/ai.md`、`skills/ai-design-system` |
 

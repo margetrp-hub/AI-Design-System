@@ -1,6 +1,6 @@
 # Repository Instructions for AI Coding Agents
 
-This file provides repository conventions and verification gates for GitHub Copilot and AI coding agents (Grok Build, Claude Code, Codex, Gemini CLI, Antigravity, Cursor) working on **OHLao Craft UI (`CraftUI`)**.
+This file provides repository conventions and verification gates for GitHub Copilot and AI coding agents (Grok Build, Claude Code, Codex, Gemini CLI, Antigravity, Cursor) working on **Craft UI (`ohlao/CraftUI`)**.
 
 ## Repository Structure
 

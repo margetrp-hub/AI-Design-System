@@ -1,0 +1,60 @@
+.ui-theme[data-ui-design="atelier"] {
+  --ui-heading-size:3.8em;
+  --ui-heading-tracking:-.045em;
+  --ui-heading-rule:0;
+  --ui-badge-radius:99px;
+  --ui-section-padding:28px;
+  --ui-section-border:1px;
+  --ui-section-fill:var(--ui-surface)
+}
+
+.ui-scene[data-ui-design="atelier"] {
+  padding:24px;
+  border-radius:22px;
+  background:radial-gradient(60rem 30rem at 85% 0%,color-mix(in srgb,var(--ui-accent) 14%,#0000),#0000 62%),var(--ui-canvas)
+}
+
+.ui-layout[data-ui-design="atelier"] {
+  border:0;
+  box-shadow:none
+}
+
+.ui-layout[data-ui-design="atelier"]>.ui-layout-header {
+  padding:24px 32px;
+  background:#0000;
+  border:0
+}
+
+.ui-layout[data-ui-design="atelier"]>.ui-layout-content {
+  padding:36px;
+  background:var(--ui-surface)
+}
+
+.ui-layout[data-ui-design="atelier"][data-layout="showcase"]>.ui-layout-content {
+  background:radial-gradient(ellipse at 95% 0%,color-mix(in srgb,var(--ui-category-rose-solid) 24%,#0000),#0000 50%),radial-gradient(ellipse at 50% -10%,color-mix(in srgb,var(--ui-accent) 30%,#0000),#0000 65%),var(--ui-surface)
+}
+
+.ui-layout[data-ui-design="atelier"] .ui-section-heading h2 {
+  font-weight:450;
+  line-height:1.15
+}
+
+@scope (.ui-theme[data-ui-design="atelier"]) to (.ui-theme) {
+  .ui-panel {
+    box-shadow:var(--ui-shadow)
+  }
+  .ui-panel-header {
+    border-bottom:0
+  }
+  .ui-panel-header h3 {
+    font-size:1.4em
+  }
+  .ui-button {
+    padding-inline:20px;
+    box-shadow:var(--ui-button-shadow)
+  }
+  .ui-input,.ui-select {
+    border-radius:7px;
+    box-shadow:0 1px 3px #0037700a
+  }
+}

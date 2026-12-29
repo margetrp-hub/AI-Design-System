@@ -5,6 +5,19 @@ All notable changes to **Craft UI** (`@ai-design-system/*`, by OHLao) are docume
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to Calendar Versioning (`YY.MMDD.N`, SemVer-compatible lockstep across all 6 `@ai-design-system/*` packages; migrated from `1.45.4`).
 
+## [26.1229.2] - 2026-12-29
+
+### Changed & Hardened (Repo Modularization, Hardcode Blind-Spot Zeroing, Org/Brand Unification & Docs Archival)
+
+- **Org, Release Manifest & Brand Unification (`packages/*/package.json`, `scripts/release-manifest.mjs`, `scripts/lib/ui-engine.mjs`, `apps/catalog/src/*`, `DESIGN.md`, `docs/*`)**:
+  - Migrated all remaining `margetrp-hub/CraftUI` URLs (including all 6 workspace `package.json` `repository.url` fields and `scripts/release-manifest.mjs` default `--repo`) to `ohlao/CraftUI`, cleaned legacy `design-assets` / `OHLao Craft UI` references across active code and docs, and added a permanent `tests/repo-hygiene.test.mjs` regression gate.
+- **Modular Styles Source Architecture (`packages/styles/src/{primitives,languages}/`, `scripts/build-styles.mjs`, `scripts/check-css-layers.mjs`)**:
+  - Split the 4,086-line `core-base.css` monolith into 8 cohesive modules under `packages/styles/src/primitives/*.css`, separated miniature theme swatches (`appearance-picker-swatches.css`) from the `UiAppearancePicker` component shell (`appearance-picker.css`), de-minified `languages.css` into 15 readable `src/languages/*.css` files, and unified `effects.css` and `studio.css` into `packages/styles/src/` compiled by `build-styles.mjs` and covered by recursive `check-css-layers.mjs`.
+- **Zero Usage-Layer Spacing Hardcodes & Theme-Adaptive Shadows (`packages/styles/src/*`, `scripts/audit-hardcoded.mjs`, `scripts/audit-colors.mjs`)**:
+  - Replaced cold blue-slate `rgba(15, 23, 42, ...)` shadows/hairlines and hardcoded status-dot hexes across `tokens-and-surface.css`, `desktop-shell.css`, `liquid-glass.css`, `appearance-picker.css`, and `effects.css` with semantic `color-mix()` / `--ui-*` tokens; tokenized the entire `appearance-picker.css` shell (removed from `DEFINITION_FILES`); fixed 3 drifted info-blue hexes in `effects.css` & `languages/{glass,ios}.css`; tightened `audit-hardcoded.mjs` usage-layer `spacing` ratchet budget from `37 → 0`.
+- **Catalog Cleanup & Docs Consolidation (`apps/catalog/src/*`, `docs/archive/*`, `skills/ai-design-system/*`)**:
+  - Tokenized remaining UI chrome hardcodes in `GlassExamples.vue`, `cases/design-cases.css`, and `library.css`; archived 5 historical `v1.26`–`v1.33` audit notes into `docs/archive/`; cross-linked architecture & micro-interaction guides; aligned `docs/release-and-consumption.md`, `.github/workflows/release.yml`, and `skills/ai-design-system/` to CalVer `vYY.MMDD.N`.
+
 ## [26.1229.1] - 2026-12-29
 
 ### Changed (CalVer `YY.MMDD.N` Versioning & Full Catalog Tokenization)

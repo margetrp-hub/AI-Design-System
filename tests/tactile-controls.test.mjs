@@ -112,7 +112,7 @@ test("all 6 tactile input controls and carousel render cleanly on React SSR with
 });
 
 test("dark-mode rim & segmented shadows beat .ui-theme specificity and avoid pure-white glare in ios design", () => {
-  const coreBase = read("packages/styles/src/core-base.css");
+  const coreBase = read("packages/styles/src/primitives/tokens-and-surface.css");
   assert.doesNotMatch(
     coreBase,
     /:where\(\.ui-theme\[data-ui-mode="dark"\]\)/,

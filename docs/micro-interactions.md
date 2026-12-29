@@ -1,6 +1,6 @@
 # 日常微交互层（Micro-interactions）
 
-> v1.32.0 新增。补齐高频日常件：导航图标四态、FLIP 列表、拖拽排序、成功对勾、错误抖动、主题 morph、右键菜单、徽章 pop、骨架交叉淡入、滚动入场/回到顶部/进度条。全部走 motion tokens（`--ui-fast/normal/enter`），`prefers-reduced-motion` 与 `data-ui-motion="none"` 自动降级。样式事实源：`packages/styles/src/micro-interactions.css`（并入 `core.css`）。
+> 补齐高频日常微交互件：导航图标四态、FLIP 列表、拖拽排序、成功对勾、错误抖动、主题 morph、右键菜单、徽章 pop、骨架交叉淡入、滚动入场/回到顶部/进度条、共享元素与移动手势。全部走 motion tokens（`--ui-fast/normal/enter`），`prefers-reduced-motion` 与 `data-ui-motion="none"` 自动降级。样式事实源：`packages/styles/src/micro-interactions.css`（编译进 `micro.css` 与 `core.css`）；36 项状态机设计图鉴另见 [microinteractions-catalog.md](microinteractions-catalog.md)。
 
 ## 新增组件（Vue + React 双端对等，core 入口）
 
@@ -27,9 +27,9 @@
 - **UiCommand**：高亮项滑动跟随。
 - **空状态/在线点/头像组**：插图轻浮动、在线呼吸、头像组悬停展开。
 
-## 复核结论（对 v1.31.0）
+## 完整度复核
 
-缺口报告（基于 v1.15.0）20 项高频必备中，v1.31.0 已有：Toast 撤销/暂停/进度、涟漪、按钮反馈状态机（UiActionFeedbackButton）、通知铃铛摆动、收藏爆发。本次补齐其余日常件中的 13 项（导航四态、FLIP、拖拽排序、成功对勾、错误抖动、主题 morph、右键菜单、徽章 pop、骨架交叉淡入、命令面板高亮、开关/复选物理感、滚动三件、空状态动效）。仍未补：共享元素页面过渡组件封装、数字 delta 方向感、搜索框统一变体、coach mark、移动端下拉刷新/滑动删除、底部抽屉拖拽、触觉反馈规范。
+日常微交互高频项（导航四态、FLIP、拖拽排序、成功对勾、错误抖动、主题 morph、右键菜单、徽章 pop、骨架交叉淡入、命令面板高亮、开关/复选物理感、滚动三件、空状态动效、共享元素、数字 delta、搜索统一件、首次引导、移动下拉刷新/滑动删除/底部抽屉与触觉规范）均已双端落地。
 
 ## 语义图标标准（UiIcon）
 

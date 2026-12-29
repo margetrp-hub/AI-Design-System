@@ -184,7 +184,7 @@ UiWordSwitch 和 UiFoldedNote 分别吸收文字切换、纸张折角与渐进�
 - **自有产品实战资产回流（`image-sub2api-studio` & `craft-workshop`）**：将维护者自有图像创作工坊的 `computeWordDiff`（`@ai-design-system/effects`）与 `UiCritiqueCard`（AI 审片/提示词词级 Diff 诊断卡），以及联合创意工坊的 `UiPreviewBanner`（实时试穿/沙盒预览确认条）与 `UiThemeTokenEditor`（可视化语义令牌调色台与对比度沙箱）双端齐平收入 `/ai` 层，供全家族新旧项目直接复用（总导出增至 **489 = 253 Vue + 236 React**）。
 - **可折叠拖拽双栏壳、侧边面板概览与 Cult-UI 交互范式净室沉淀（v1.31.0，2026-12-24）**：升级 `UiDesktopShell` 支持左右独立折叠与自由拖拽调宽，并在 Vue / React 双端新增 `UiPaneResizer`、`UiAutonomySwitch`、`UiSidePanelOverview`（右上角概览菜单 + 半实心面板切换）、`UiDirectionTabs`（方向感知弹簧页签）、`UiFamilyDrawer`（移动端多视图自适应抽屉）与 `/ai` 层 **`UiChoicePoll`**（对话内单/多选决策投票卡），全数自有零依赖实现（总导出增至 **535 = 276 Vue + 259 React**）。
 
-### 2. 7 大外部参考 ↔ `OHLao Craft UI` 现成组件直用映射表
+### 2. 7 大外部参考 ↔ `Craft UI` 现成组件直用映射表
 
 需要实现以下产品触感、动效或微交互时，**直接调用本库已验证的 Vue / React 现成导出与运行时工具**，无需新建平行组件或安装外部 Motion 依赖：
 
@@ -202,6 +202,6 @@ UiWordSwitch 和 UiFoldedNote 分别吸收文字切换、纸张折角与渐进�
 
 ## 分发边界
 
-自有代码与本仓库新写 skill 使用根目录 MIT。Magic UI 改编保留 MIT notice。Vue、React、Reka、Lucide 以及 Fontsource 依赖保留各自声明。字体使用 SIL OFL；分发构建后的字体时仍需保留许可，见 packages/ui/THIRD_PARTY_NOTICES.md。静态站构建自动附带八个字体包的实际版权/OFL全文，可从[在线许可页](https://margetrp-hub.github.io/CraftUI/licenses/)查阅。
+自有代码与本仓库新写 skill 使用根目录 MIT。Magic UI 改编保留 MIT notice。Vue、React、Reka、Lucide 以及 Fontsource 依赖保留各自声明。字体使用 SIL OFL；分发构建后的字体时仍需保留许可，见 packages/ui/THIRD_PARTY_NOTICES.md。静态站构建自动附带八个字体包的实际版权/OFL全文，可从[在线许可页](https://ohlao.github.io/CraftUI/licenses/)查阅。
 
 不包含商标、官方私有字体、付费模板、内部业务数据或用户提供的私有视频。任何后续直接改编，需记录实际文件、版本、许可及修改范围。

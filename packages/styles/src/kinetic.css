@@ -1,4 +1,4 @@
-/* Kinetic Card Material & Non-Bar Data-Viz Standard Layer (OHLao Craft UI v1.29.0, 12-theme tokenized) */
+/* Kinetic Card Material & Non-Bar Data-Viz Standard Layer (Craft UI, 12-theme tokenized) */
 .ui-kinetic-root,.ui-craft-card,.ui-metric-bento,.ui-stacked-deck,.ui-action-triage,.ui-rpc,.ui-spread-chart,.ui-dumbbell,.ui-kring,.ui-waffle,.ui-waterfall{--ui-k-ease:cubic-bezier(0.22,1.28,0.36,1);--ui-k-ms:340ms}
 [data-feel="crisp"]{--ui-k-ease:cubic-bezier(0.2,1.08,0.32,1);--ui-k-ms:210ms}
 [data-feel="fluid"]{--ui-k-ease:cubic-bezier(0.22,1.28,0.36,1);--ui-k-ms:340ms}

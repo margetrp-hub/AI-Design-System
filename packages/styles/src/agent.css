@@ -940,7 +940,7 @@ a.ui-citation-link:hover {
 }
 .ui-choice-poll-mode {
   flex: none;
-  padding: 1px var(--ui-space-2);
+  padding: var(--ui-stroke) var(--ui-space-2);
   border-radius: var(--ui-radius-pill);
   background: var(--ui-soft);
   color: var(--ui-muted);
@@ -1001,7 +1001,7 @@ a.ui-citation-link:hover {
   width: 17px;
   height: 17px;
   flex: none;
-  margin-top: 1px;
+  margin-top: var(--ui-stroke);
   border-radius: var(--ui-radius-pill);
   border: 1.5px solid var(--ui-border);
   display: inline-grid;
@@ -1036,7 +1036,7 @@ a.ui-citation-link:hover {
   line-height: 1.4;
 }
 .ui-choice-poll-rec {
-  padding: 1px var(--ui-space-15);
+  padding: var(--ui-stroke) var(--ui-space-15);
   border-radius: var(--ui-radius-pill);
   background: var(--ui-accent-soft);
   color: var(--ui-accent);

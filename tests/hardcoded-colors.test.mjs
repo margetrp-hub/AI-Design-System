@@ -5,7 +5,7 @@ import path from "node:path";
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 
-// Gate for the hardcoded-color audit (docs/hardcoded-colors-audit.md).
+// Gate for the hardcoded-color audit (docs/archive/hardcoded-colors-audit.md).
 // Written in the post-cleanup shape: the micro-interactions / app-shell
 // assertions fail while non-canonical status fallbacks (#16a34a, #dc2626,
 // #d97706, ...) remain in those files, and pass once every status fallback

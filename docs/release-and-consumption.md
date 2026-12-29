@@ -1,29 +1,24 @@
 # 正式版本包与消费方锁版本（canonical）
 
-状态：v1.44.1 基线（main `39b60c5`）起生效的推荐方案。本文是发版与接入的唯一口径；
-`docs/integration.md` 中 1.27.0 时代的 vendor 拷贝说明为历史遗留，冲突时以本文为准。
+状态：CalVer **`vYY.MMDD.N`**（现行基线 `v26.1229.2`）锁步发版的唯一口径；历史 vendor 拷贝说明若与本文冲突，以本文为准。
 
 ## 现状（已核实）
 
 - 根 `package.json` 为 `private: true`，npm workspaces 共 6 包，锁步同一版本：
   `tokens / styles / effects / stream / ui(Vue) / react(React)`，包内互依赖为精确版本
-  （如 `@ai-design-system/react` 依赖其余四包 `1.44.1`，无 `^`/`~`）。
+  （如 `@ai-design-system/react` 依赖其余四包 `26.1229.2`，无 `^`/`~`）。
 - 6 个子包均为 `private: true`、无 `publishConfig`：`npm pack` 可用，`npm publish` 会被拒绝。
   这是防误发的护栏，保留到明确决定上 registry 为止。
-- 已有 `.github/workflows/release.yml`：推 `v*` tag → `npm run check` → `pack:all` →
-  `check:packages`（隔离消费方沙箱装 tarball 并构建）→ GitHub Release 附全部 `.tgz` + Skill zip。
-  缺口：tag 与 `package.json` 版本无一致性校验、`workflow_dispatch` 可从任意分支发版、
-  无校验和/清单、无构建溯源（provenance）。
-- 消费方现状：ohlao-ops（pnpm）以 `file:vendor/*.tgz` + `pnpm.overrides` 锁 1.44.1；
-  nisoo `go/webui` 以 `file:./vendor/*.tgz` 冻结在 1.25.0，已漂移 19 个小版本。
-  vendor 二进制进下游 git、升级靠手抄拷贝，是漂移的根源，停用。
+- `.github/workflows/release.yml` 已接入完整发版门禁：推 `v*` tag → 校验 tag 与 `package.json` 一致 →
+  `bump-version --check --include-lockfile` → `npm run check` → `pack:all` → `check:packages`
+  → `SHA256SUMS` + `release-manifest.json` → SLSA 构建溯源 attestation → GitHub Release 附 6 个 `.tgz` + Skill zip。
 
 ## 三条路线对比
 
 | 维度 | A. GitHub Release tgz + 锁文件（推荐） | B. GitHub Packages (npm) | C. npm 公开发布 |
 |---|---|---|---|
-| 包名改动 | 无，`@ai-design-system/*` 不变 | **必须改名**：GitHub Packages 要求 scope = 仓库 owner，即 `@margetrp-hub/*`，全部 import 与内部依赖改名；或新建同名 org 迁仓 | 需先在 npm 建 `ai-design-system` org 占 scope（当前该 scope 下无已发布包，但不等于 scope 可用，需实名注册验证） |
-| 消费方鉴权 | 无（公开仓库 Release 直链） | 即使公开包，npm 客户端也要 PAT（`read:packages`）；每个消费方 CI/ Docker 构建都要配 `.npmrc` + secret | 无鉴权，`npm i @ai-design-system/react@1.44.1` 一行 |
+| 包名改动 | 无，`@ai-design-system/*` 不变 | **必须改名**：GitHub Packages 要求 scope = 仓库 owner，即 `@ohlao/*`，全部 import 与内部依赖改名；或新建同名 org 迁仓 | 需先在 npm 建 `ai-design-system` org 占 scope（当前该 scope 下无已发布包，但不等于 scope 可用，需实名注册验证） |
+| 消费方鉴权 | 无（公开仓库 Release 直链） | 即使公开包，npm 客户端也要 PAT（`read:packages`）；每个消费方 CI/ Docker 构建都要配 `.npmrc` + secret | 无鉴权，`npm i @ai-design-system/react@26.1229.2` 一行 |
 | 锁版本强度 | 精确 URL + 锁文件 integrity（sha512）；升级 = 改 5 处 URL 的 PR | 精确版本 + 锁文件 integrity | 同左，且有 dist-tag / deprecate 等 registry 治理 |
 | 离线/可复现 | 锁文件固定 URL+哈希；安装需能访问 GitHub（消费方装依赖本就需要网络） | 需访问 npm.pkg.github.com + token | 需访问 registry.npmjs.org |
 | 暴露面 | 与现在相同（公开仓库） | 同左 | 包进入公共生态：命名占用、被陌生人依赖后的兼容承诺、安全响应预期；`private:true` 须移除 |
@@ -37,9 +32,9 @@ A 复用已跑通的 `pack:all` + `check:packages` + Release 链路，只补 tag
 
 ## 发版流程（维护者）
 
-1. `node scripts/bump-version.mjs <x.y.z> --include-lockfile` 锁步升版（根 + 6 包 + 内部依赖 + 锁文件），
+1. `node scripts/bump-version.mjs <YY.MMDD.N> --include-lockfile` 锁步升版（根 + 6 包 + 内部依赖 + 锁文件），
    更新 CHANGELOG，合并到 main。
-2. 在该提交打 tag `v<x.y.z>` 并推送。tag 必须与根 `package.json` 的 `version` 完全一致，
+2. 在该提交打 tag `v<YY.MMDD.N>` 并推送。tag 必须与根 `package.json` 的 `version` 完全一致，
    否则 release workflow 直接失败（防发错版）。
 3. workflow 自动：`npm ci` → 版本一致性校验 → `npm run check` → `pack:all` → `check:packages`
    → 生成 `SHA256SUMS` 与 `release-manifest.json`（每包文件名/版本/字节/sha256/消费 URL）
@@ -49,8 +44,7 @@ A 复用已跑通的 `pack:all` + `check:packages` + Release 链路，只补 tag
 5. 建议仓库设置：tag protection 规则保护 `v*`（Release 资产技术上可被维护者替换，
    消费方锁文件 integrity + `SHA256SUMS` 是第二道防线）。
 
-版本纪律：锁步单版本不变；破坏性变更升 major（1.x 快速迭代期消费方靠精确锁定自保，
-但不把 breaking 塞进 patch）；已发版本不重打、不覆盖资产，修错发新 patch。
+版本纪律：采用 CalVer `vYY.MMDD.N`（如 `v26.1229.2`），锁步单版本不变；已发版本不重打、不覆盖资产，修错升当日序号发新版。
 
 ## 消费方接入（ohlao-ops / nisoo / 新项目）
 
@@ -61,24 +55,24 @@ pnpm 还必须用 `overrides` 把传递依赖指到同一批 URL。
 
 ### pnpm（ohlao-ops 现行栈）
 
-`frontend/package.json`（以 1.44.1 为例，升级时整组替换版本号）：
+`frontend/package.json`（以 `26.1229.2` 为例，升级时整组替换版本号）：
 
 ```jsonc
 {
   "dependencies": {
-    "@ai-design-system/effects": "https://github.com/margetrp-hub/CraftUI/releases/download/v1.44.1/ai-design-system-effects-1.44.1.tgz",
-    "@ai-design-system/react":   "https://github.com/margetrp-hub/CraftUI/releases/download/v1.44.1/ai-design-system-react-1.44.1.tgz",
-    "@ai-design-system/stream":  "https://github.com/margetrp-hub/CraftUI/releases/download/v1.44.1/ai-design-system-stream-1.44.1.tgz",
-    "@ai-design-system/styles":  "https://github.com/margetrp-hub/CraftUI/releases/download/v1.44.1/ai-design-system-styles-1.44.1.tgz",
-    "@ai-design-system/tokens":  "https://github.com/margetrp-hub/CraftUI/releases/download/v1.44.1/ai-design-system-tokens-1.44.1.tgz"
+    "@ai-design-system/effects": "https://github.com/ohlao/CraftUI/releases/download/v26.1229.2/ai-design-system-effects-26.1229.2.tgz",
+    "@ai-design-system/react":   "https://github.com/ohlao/CraftUI/releases/download/v26.1229.2/ai-design-system-react-26.1229.2.tgz",
+    "@ai-design-system/stream":  "https://github.com/ohlao/CraftUI/releases/download/v26.1229.2/ai-design-system-stream-26.1229.2.tgz",
+    "@ai-design-system/styles":  "https://github.com/ohlao/CraftUI/releases/download/v26.1229.2/ai-design-system-styles-26.1229.2.tgz",
+    "@ai-design-system/tokens":  "https://github.com/ohlao/CraftUI/releases/download/v26.1229.2/ai-design-system-tokens-26.1229.2.tgz"
   },
   "pnpm": {
     "overrides": {
-      "@ai-design-system/effects": "https://github.com/margetrp-hub/CraftUI/releases/download/v1.44.1/ai-design-system-effects-1.44.1.tgz",
-      "@ai-design-system/react":   "https://github.com/margetrp-hub/CraftUI/releases/download/v1.44.1/ai-design-system-react-1.44.1.tgz",
-      "@ai-design-system/stream":  "https://github.com/margetrp-hub/CraftUI/releases/download/v1.44.1/ai-design-system-stream-1.44.1.tgz",
-      "@ai-design-system/styles":  "https://github.com/margetrp-hub/CraftUI/releases/download/v1.44.1/ai-design-system-styles-1.44.1.tgz",
-      "@ai-design-system/tokens":  "https://github.com/margetrp-hub/CraftUI/releases/download/v1.44.1/ai-design-system-tokens-1.44.1.tgz"
+      "@ai-design-system/effects": "https://github.com/ohlao/CraftUI/releases/download/v26.1229.2/ai-design-system-effects-26.1229.2.tgz",
+      "@ai-design-system/react":   "https://github.com/ohlao/CraftUI/releases/download/v26.1229.2/ai-design-system-react-26.1229.2.tgz",
+      "@ai-design-system/stream":  "https://github.com/ohlao/CraftUI/releases/download/v26.1229.2/ai-design-system-stream-26.1229.2.tgz",
+      "@ai-design-system/styles":  "https://github.com/ohlao/CraftUI/releases/download/v26.1229.2/ai-design-system-styles-26.1229.2.tgz",
+      "@ai-design-system/tokens":  "https://github.com/ohlao/CraftUI/releases/download/v26.1229.2/ai-design-system-tokens-26.1229.2.tgz"
     }
   }
 }
