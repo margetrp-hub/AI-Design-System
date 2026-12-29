@@ -3,14 +3,14 @@
 All notable changes to **Craft UI** (`@ai-design-system/*`, by OHLao) are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
-and this project adheres to Calendar Versioning (`YY.M.N`, SemVer-compatible lockstep across all 6 `@ai-design-system/*` packages; migrated from `1.45.4`).
+and this project adheres to Calendar Versioning (`YY.MMDD.N`, SemVer-compatible lockstep across all 6 `@ai-design-system/*` packages; migrated from `1.45.4`).
 
-## [26.12.1] - 2026-12-29
+## [26.1229.1] - 2026-12-29
 
-### Changed (CalVer `YY.M.N` Versioning & Full Catalog Tokenization)
+### Changed (CalVer `YY.MMDD.N` Versioning & Full Catalog Tokenization)
 
-- **Calendar Versioning (`YY.M.N`)**:
-  - Migrated all 6 lockstep `@ai-design-system/*` workspace packages, CLI/MCP metadata, and portable Skill from `1.45.4` to **`26.12.1`** (`v26.12.1`, strictly SemVer-compatible `YY.M.N` aligned with `ohlao/ohlao-ops`).
+- **Calendar Versioning (`YY.MMDD.N`)**:
+  - Migrated all 6 lockstep `@ai-design-system/*` workspace packages, CLI/MCP metadata, and portable Skill to **`26.1229.1`** (`v26.1229.1`, strictly SemVer-compatible `YY.MMDD.N` aligned with `ohlao/ohlao-ops`).
 - **Catalog Homepage Liquid Glass Tokenization (`apps/catalog/src/home.css`)**:
   - Tokenized all 87 literal hex/`rgba(...)` colors in the Liquid Glass homepage CSS into semantic `color-mix()` derivations over `--ui-surface`, `--ui-raised`, `--ui-canvas`, `--ui-text`, `--ui-accent`, `--ui-info`, and `--ui-btn-*` (`0` literal color hardcodes remaining).
 
