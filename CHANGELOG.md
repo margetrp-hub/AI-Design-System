@@ -5,6 +5,17 @@ All notable changes to **Craft UI** (`@ai-design-system/*`, by OHLao) are docume
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.45.4] - 2026-12-29
+
+### Refined (Plan A Ceramic Keycap Buttons, Bare-Track Floating Segmented Controls & Zero-Gray-Slab Surfaces)
+
+- **Ceramic Keycap Secondary Buttons (`packages/styles/src/core-base.css`, `packages/styles/languages.css`)**:
+  - Replaced muddy 52% gray lower-gradient fills, heavy 16% dark-mixed borders, double inset border rings, 12px diffuse blur shadows, and noisy hover sweep sheen on `--ui-btn-*` with clean luminous porcelain surfaces, razor-fine ~10.5% hairline borders, tight architectural bottom-lip micro-shadows, and balanced `500` typography across light, warm paper, liquid glass, and dark themes.
+- **Bare-Track Floating Ceramic Segmented Controls (`core-base.css`, `advanced-inputs.css`, `languages.css`, `apps/catalog/src/home.css`)**:
+  - Removed opaque gray pill tracks from `UiSegmentedControl` and `UiTabs[variant="segment"]` across `base`, `ios`, `glass`, and `astryx`; the active item floats cleanly with a 1px ceramic hairline border + bottom-lip contact shadow while unselected options sit bare in refined muted ink.
+- **Zero-Gray-Slab Table Headers & Crisp `<kbd>` Micro-Keycaps (`core-base.css`, `advanced-inputs.css`, `languages.css`)**:
+  - Replaced opaque `--ui-soft` gray table header bars with transparent / whisper-tinted headers (`ios`/`glass`/`astryx` transparent; neutral `2.2%` ink tint) and upgraded `.ui-kbd` to crisp porcelain keycaps.
+
 ## [1.45.3] - 2026-12-28
 
 ### Fixed & Polished (Theme-Adaptive Porcelain Tokens, Circular Kinetic `UiBackToTop`, Brand & Homepage Craft)

@@ -106,4 +106,9 @@ test("app shell standard件 export on both frameworks", () => {
   assert.ok(read("packages/ui/src/motion/UiBackToTop.vue").includes('data-ui-shape="circle"'));
   assert.ok(read("packages/react/src/motion/micro.tsx").includes('data-ui-shape="circle"'));
   assert.ok(core.includes(".ui-back-to-top-progress") && core.includes("ui-back-to-top-halo"));
+  // Plan A ceramic keycap buttons & bare-track segmented controls (v1.45.4)
+  assert.ok(coreBase.includes("--ui-seg-border:1px solid var(--ui-btn-border)"), "core-base.css must define crisp ceramic --ui-seg-border");
+  assert.ok(!coreBase.includes("var(--ui-st) 52%"), "core-base.css must not wash buttons with 52% gray --ui-soft gradient");
+  const iosLang = read("packages/styles/languages/ios.css");
+  assert.ok(iosLang.includes(".ui-table th{background:#0000}"), "languages/ios.css must keep table headers transparent (no muddy gray slab)");
 });
