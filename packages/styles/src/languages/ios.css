@@ -4,13 +4,13 @@
   --ui-heading-tracking:-.04em;
   --ui-section-padding:24px;
   --ui-section-border:1px;
-  --_gb:color-mix(in srgb,#e6f3ff clamp(0%,calc(var(--ui-glass-tint,14%)*.9),90%),#fff);
-  --_gt:clamp(2%,calc(2% + var(--ui-glass-tint,14%)*.88),90%);
+  --_gb:#ffffff;
+  --_gt:clamp(8%,calc(12% + var(--ui-glass-tint,14%)*.76),88%);
   --ui-section-fill:color-mix(in srgb,var(--_gb) var(--_gt),#0000);
   --ui-panel-fill:var(--ui-section-fill);
   --ui-rail-fill:var(--ui-section-fill);
   --ui-input-fill:color-mix(in srgb,#fff clamp(24%,calc(24% + var(--ui-glass-tint,14%)*.66),88%),#0000);
-  --ui-content-filter:blur(var(--ui-glass-blur,12px)) saturate(var(--ui-glass-saturation,1.8));
+  --ui-content-filter:blur(var(--ui-glass-blur,10px)) saturate(var(--ui-glass-saturation,1.26));
   --ui-glass-filter:var(--ui-content-filter);
   --ui-secondary-fill:var(--ui-btn-bg);
   --ui-secondary-filter:none;
@@ -33,12 +33,12 @@
 }
 
 .ui-theme[data-ui-design="ios"][data-ui-mode="dark"] {
-  --_gd:clamp(6%,calc(6% + var(--ui-glass-tint,14%)*.86),92%);
-  --ui-section-fill:color-mix(in srgb,#131924 var(--_gd),#0000);
+  --_gd:clamp(22%,calc(30% + var(--ui-glass-tint,14%)*.68),90%);
+  --ui-section-fill:color-mix(in srgb,#0b101c var(--_gd),#0000);
   --ui-panel-fill:var(--ui-section-fill);
-  --ui-rail-fill:color-mix(in srgb,#0e1420 var(--_gd),#0000);
-  --ui-input-fill:color-mix(in srgb,#1b2333 clamp(20%,calc(20% + var(--ui-glass-tint,14%)*.72),90%),#0000);
-  --ui-content-filter:blur(var(--ui-glass-blur,14px)) saturate(var(--ui-glass-saturation,1.7));
+  --ui-rail-fill:color-mix(in srgb,#0a0e18 var(--_gd),#0000);
+  --ui-input-fill:color-mix(in srgb,#131926 clamp(26%,calc(30% + var(--ui-glass-tint,14%)*.66),90%),#0000);
+  --ui-content-filter:blur(var(--ui-glass-blur,12px)) saturate(var(--ui-glass-saturation,1.28));
   --ui-glass-filter:var(--ui-content-filter);
   --ui-secondary-fill:var(--ui-btn-bg);
   --ui-secondary-border:var(--ui-btn-border);

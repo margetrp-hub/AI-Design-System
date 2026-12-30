@@ -1,9 +1,9 @@
 /* Liquid Glass material (Apple-grade) — specular edge, refraction tint, squircle corners */
 
 :where(.ui-theme) {
-  --ui-lg-blur: 16px;
-  --ui-lg-saturate: 1.9;
-  --ui-lg-brightness: 1.06;
+  --ui-lg-blur: 14px;
+  --ui-lg-saturate: 1.28;
+  --ui-lg-brightness: 1.03;
   --ui-lg-contrast: 1.02;
   --ui-lg-tint: 26%;
   --ui-lg-fill: color-mix(in srgb, var(--ui-surface) var(--ui-lg-tint), transparent);
@@ -20,13 +20,14 @@
     0 4px 12px -2px color-mix(in srgb, var(--ui-text) 7%, transparent),
     0 16px 40px -12px color-mix(in srgb, var(--ui-text) 16%, transparent);
   --ui-lg-radius: var(--ui-panel-radius, 20px);
+  --ui-lg-lens-bleed: -1px;
   --ui-lg-filter: blur(var(--ui-lg-blur)) saturate(var(--ui-lg-saturate))
     brightness(var(--ui-lg-brightness)) contrast(var(--ui-lg-contrast));
 }
 :where(.ui-theme:is([data-ui-mode="dark"],[data-theme="dark"]),:is([data-ui-mode="dark"],.dark) .ui-theme) {
-  --ui-lg-tint: 34%;
-  --ui-lg-brightness: 1.06;
-  --ui-lg-saturate: 1.6;
+  --ui-lg-tint: 35%;
+  --ui-lg-brightness: 1.04;
+  --ui-lg-saturate: 1.28;
   --ui-lg-edge-light: rgba(255, 255, 255, 0.16);
   --ui-lg-edge-mid: rgba(255, 255, 255, 0.075);
   --ui-lg-edge-shade: rgba(0, 0, 0, 0.55);
@@ -40,8 +41,8 @@
 :where(.ui-theme[data-ui-glass="clear"]){--ui-glass-frost:0.14}
 :where(.ui-theme[data-ui-glass="regular"]){--ui-glass-frost:0.48}
 :where(.ui-theme[data-ui-glass="tinted"]){--ui-glass-frost:0.84}
-:where(.ui-theme[data-ui-glass]){--ui-lg-blur:calc(1.5px + var(--ui-glass-frost,0.14)*14.5px);--ui-lg-tint:clamp(0%,calc(var(--ui-glass-tint,14%)*0.88),90%);--ui-lg-saturate:calc(2.05 - var(--ui-glass-frost,0.14)*0.7);--ui-lg-brightness:calc(1.07 - var(--ui-glass-frost,0.14)*0.06)}
-:root[data-ui-glass-dragging="true"] .ui-lens[data-refraction="true"]{-webkit-backdrop-filter:blur(var(--ui-glass-blur,1.5px)) saturate(var(--ui-glass-saturation,1.85)) brightness(var(--ui-glass-brightness,1.05));backdrop-filter:blur(var(--ui-glass-blur,1.5px)) saturate(var(--ui-glass-saturation,1.85)) brightness(var(--ui-glass-brightness,1.05))}
+:where(.ui-theme[data-ui-glass]){--ui-lg-blur:calc(0.6px + var(--ui-glass-frost,0.14)*14px);--ui-lg-tint:clamp(0%,calc(var(--ui-glass-tint,14%)*0.88),90%);--ui-lg-saturate:calc(1.24 + var(--ui-glass-frost,0.14)*0.24);--ui-lg-brightness:calc(1.03 + var(--ui-glass-frost,0.14)*0.02)}
+:root[data-ui-glass-dragging="true"] .ui-lens[data-refraction="true"]{-webkit-backdrop-filter:blur(var(--ui-glass-blur,1px)) saturate(var(--ui-glass-saturation,1.26)) brightness(var(--ui-glass-brightness,1.03));backdrop-filter:blur(var(--ui-glass-blur,1px)) saturate(var(--ui-glass-saturation,1.26)) brightness(var(--ui-glass-brightness,1.03))}
 
 /* core glass surface recipe */
 .ui-liquid-glass,
@@ -114,15 +115,16 @@
   transform: scale(0.97);
   filter: brightness(1.05);
 }
-/* UiSurface liquid lens upgrade — preserve SVG feDisplacementMap refraction */
+/* UiSurface liquid lens upgrade — neutral optical clarity, inset -1px covers 1px host borders cleanly,
+   and standard circular border-radius avoids Chromium squircle vs SVG feDisplacementMap corner overhang. */
 .ui-surface[data-material="liquid"] .ui-lens,
 .ui-lens[data-refraction="true"] {
-  -webkit-backdrop-filter: blur(var(--ui-glass-blur, 1.5px)) var(--ui-refraction, blur(0)) saturate(var(--ui-glass-saturation, 1.85)) brightness(var(--ui-glass-brightness, 1.06));
-  backdrop-filter: blur(var(--ui-glass-blur, 1.5px)) var(--ui-refraction, blur(0)) saturate(var(--ui-glass-saturation, 1.85)) brightness(var(--ui-glass-brightness, 1.06));
+  inset: var(--ui-lg-lens-bleed, -1px);
+  overflow: hidden;
+  -webkit-backdrop-filter: blur(var(--ui-glass-blur, 1px)) var(--ui-refraction, blur(0)) saturate(var(--ui-glass-saturation, 1.26)) brightness(var(--ui-glass-brightness, 1.03));
+  backdrop-filter: blur(var(--ui-glass-blur, 1px)) var(--ui-refraction, blur(0)) saturate(var(--ui-glass-saturation, 1.26)) brightness(var(--ui-glass-brightness, 1.03));
   box-shadow: var(--ui-lg-inner-glow), var(--ui-lg-shadow);
-  corner-shape: squircle;
 }
-.ui-surface[data-material="liquid"] { corner-shape: squircle; }
 
 /* fallbacks */
 @supports not (backdrop-filter: blur(1px)) {

@@ -2131,10 +2131,12 @@ export function buildLiquidLensMaps(options = {}) {
 
   const halfW = w * 0.5;
   const halfH = h * 0.5;
-  const invHalfW = 1 / Math.max(1, halfW);
-  const invHalfH = 1 / Math.max(1, halfH);
+  const invRatio = 1 / ratio;
   const zoomFadeDenom = Math.max(2, rim * 0.55);
-  const zoomPullBase = clamp(zoomAmount * 1.85, 0, 1, 0) * 0.9;
+  const magFactor = hasZoom ? zoomAmount / zoom : 0;
+  const minSideCss = Math.min(width, height);
+  const maxMagDispCss = hasZoom ? clamp(minSideCss * 0.24 * magFactor * 4.2, 4, 24) : 0;
+  const invReachCss = reach > 0 ? 1 / reach : 0;
   const maxActiveInward = Math.max(rim, rimWidth * 1.6);
 
   for (let y = 0; y < h; y++) {
@@ -2163,11 +2165,16 @@ export function buildLiquidLensMaps(options = {}) {
         dx = nx * strength * bevelScale;
         dy = ny * strength * bevelScale;
       }
-      if (hasZoom && distance < 0) {
+      if (hasZoom && distance < 0 && maxMagDispCss > 0 && invReachCss > 0) {
+        // Isotropic pixel-space convex optical magnification with soft tanh clamping
+        // (prevents vertical/horizontal aspect-ratio stretching on wide bars & tall rails).
         const interiorFade = clamp(-distance / zoomFadeDenom, 0, 1, 0);
-        const pull = zoomPullBase * interiorFade;
-        dx = clamp(dx + px * invHalfW * pull, -1, 1, 0);
-        dy = clamp(dy + py * invHalfH * pull, -1, 1, 0);
+        const rawX = px * invRatio * magFactor;
+        const rawY = py * invRatio * magFactor;
+        const magX = maxMagDispCss * Math.tanh(rawX / maxMagDispCss) * interiorFade * invReachCss;
+        const magY = maxMagDispCss * Math.tanh(rawY / maxMagDispCss) * interiorFade * invReachCss;
+        dx = clamp(dx + magX, -1, 1, 0);
+        dy = clamp(dy + magY, -1, 1, 0);
       }
 
       const idx = (y * w + x) * 4;

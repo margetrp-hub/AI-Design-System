@@ -5,6 +5,18 @@ All notable changes to **Craft UI** (`@ai-design-system/*`, by OHLao) are docume
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to Calendar Versioning (`YY.MMDD.N`, SemVer-compatible lockstep across all 6 `@ai-design-system/*` packages; migrated from `1.45.4`).
 
+## [26.1230.3] - 2026-12-30
+
+### Fixed & Calibrated (Apple HIG Materials Liquid Glass, Isotropic Convex Optical Lens & Corner Seam Elimination)
+
+- **Isotropic Pixel-Space Convex Optical Lens (`packages/effects/optical.js`, `packages/ui/src/motion/UiLens.vue`, `packages/react/src/primitives/primitives.tsx`)**:
+  - Upgraded `buildLiquidLensMaps` interior `zoom` refraction from normalized aspect-coupled offsets to isotropic pixel-space convex magnification with `Math.tanh` clamping, eliminating horizontal/vertical distortion on wide headers and tall sidebars while preserving smooth rim refraction (`reach` invariants intact).
+  - Updated `UiLens` (Vue 3) and `ReactLiquidLens` (React 18/19) defaults to `depth: 0.5`, `bend: 1.05`, `dispersion: 0`, `zoom: 1.12` — rendering a clean single-pass color-faithful `<feDisplacementMap>` by default (eliminating 3-channel premultiplied-alpha RGB blowup while preserving optional `dispersion > 0.01` chromatic fringe support).
+- **Apple HIG Materials Color Fidelity, Dark Dimming & Zero-Seam Lens Corners (`packages/styles/src/liquid-glass.css`, `packages/styles/src/languages/00-shared.css`, `packages/styles/src/languages/ios.css`)**:
+  - Replaced aggressive `saturate(1.88–1.902)` and cyan-tinted `#e6f3ff` backdrop mixes with color-faithful neutral optics (`--ui-lg-saturate: 1.28`, `--ui-lg-brightness: 1.03`, `--_gb: #ffffff`) so glass surfaces stay optically faithful to vivid/photographic wallpapers without neon-cyan color splits.
+  - Raised dark-mode liquid glass dimming tint toward Apple HIG Materials guidance (`--ui-lg-tint: 35%`, `--_gd: clamp(22%, calc(30% + ...))`) for crisp icon and label legibility over bright or high-contrast imagery.
+  - Removed experimental `corner-shape: squircle` from SVG-filtered `.ui-lens[data-refraction="true"]` and `.ui-surface[data-material="liquid"]` and added tokenized `--ui-lg-lens-bleed: -1px` (`inset: var(--ui-lg-lens-bleed, -1px); overflow: hidden;`), fixing Chromium's circular `backdrop-filter: url(#...)` clip mismatch that caused square dark corner overhang.
+
 ## [26.1230.2] - 2026-12-30
 
 ### Performance & Stress-Tested Fixes (GPU Layer Hygiene, `<= 16px` Blur Budget, Passive Scroll/RAF Coalescing & Lean Catalog Boot)

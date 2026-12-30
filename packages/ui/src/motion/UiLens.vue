@@ -3,7 +3,7 @@
 import { computed, ref, useId, watch, onMounted, onUnmounted } from 'vue'
 import { buildLiquidLensMaps, type LiquidLensMaps } from '@ai-design-system/effects'
 import { useUiTheme } from '../core/theme'
-const props=withDefaults(defineProps<{depth?:number;bend?:number;dispersion?:number;zoom?:number}>(),{depth:0.45,bend:0.9,dispersion:1,zoom:1})
+const props=withDefaults(defineProps<{depth?:number;bend?:number;dispersion?:number;zoom?:number}>(),{depth:0.5,bend:1.05,dispersion:0,zoom:1.12})
 const theme=useUiTheme()
 const element=ref<HTMLElement>(),maps=ref<LiquidLensMaps|null>(null),enabled=ref(false),bounds=ref({width:1,height:1}),filterVer=ref(0)
 const id='ui-lens-'+useId().replace(/[^a-zA-Z0-9_-]/g,'')

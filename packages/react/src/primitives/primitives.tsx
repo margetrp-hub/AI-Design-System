@@ -576,10 +576,10 @@ interface ReactLiquidLensProps {
 }
 
 function ReactLiquidLens({
-  depth = 0.45,
-  bend = 0.9,
-  dispersion = 1,
-  zoom = 1,
+  depth = 0.5,
+  bend = 1.05,
+  dispersion = 0,
+  zoom = 1.12,
 }: ReactLiquidLensProps) {
   const themeCtx = useContext(ThemeContext);
   const elementRef = useRef<HTMLSpanElement | null>(null);

@@ -4,7 +4,7 @@
 //
 // Usage (copy this file into the consumer repo):
 //   node scripts/check-consumer-pin.mjs --package-json frontend/package.json \
-//        [--expect 26.1230.2] [--strict]
+//        [--expect 26.1230.3] [--strict]
 //
 // Fails on: missing packages, mixed versions, ^/~/latest ranges, registry
 // specs (packages are not published to npm), pnpm overrides that disagree

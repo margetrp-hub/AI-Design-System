@@ -43,9 +43,9 @@
 }
 
 [data-ui-glass] {
-  --ui-glass-blur:calc(1.5px + var(--ui-glass-frost,0.14)*20.5px);
-  --ui-glass-saturation:calc(2 - var(--ui-glass-frost,0.14)*0.7);
-  --ui-glass-brightness:calc(1.07 - var(--ui-glass-frost,0.14)*0.06)
+  --ui-glass-blur:calc(0.6px + var(--ui-glass-frost,0.14)*16px);
+  --ui-glass-saturation:calc(1.24 + var(--ui-glass-frost,0.14)*0.24);
+  --ui-glass-brightness:calc(1.03 + var(--ui-glass-frost,0.14)*0.02)
 }
 
 .ui-theme[data-ui-material="frosted"] {

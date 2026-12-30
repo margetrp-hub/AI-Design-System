@@ -4,7 +4,7 @@
 :where([data-ui-glass="clear"]){--ui-glass-frost:0.14}
 :where([data-ui-glass="regular"]){--ui-glass-frost:0.48}
 :where([data-ui-glass="tinted"]){--ui-glass-frost:0.84}
-[data-ui-glass]{--ui-glass-blur:calc(1.5px + var(--ui-glass-frost,0.14)*20.5px);--ui-glass-saturation:calc(2 - var(--ui-glass-frost,0.14)*0.7);--ui-glass-brightness:calc(1.07 - var(--ui-glass-frost,0.14)*0.06)}
+[data-ui-glass]{--ui-glass-blur:calc(0.6px + var(--ui-glass-frost,0.14)*16px);--ui-glass-saturation:calc(1.24 + var(--ui-glass-frost,0.14)*0.24);--ui-glass-brightness:calc(1.03 + var(--ui-glass-frost,0.14)*0.02)}
 .ui-theme[data-ui-material="frosted"]{--ui-rail-fill:color-mix(in srgb,var(--ui-surface) 90%,#0000);--ui-glass-filter:blur(16px) saturate(1.1)}
 .ui-theme[data-ui-material="glass"],.ui-theme[data-ui-material="liquid"]{--ui-glass-fill:color-mix(in srgb,var(--ui-surface) var(--ui-glass-tint,28%),#0000);--ui-rail-fill:var(--ui-glass-fill);--ui-panel-fill:var(--ui-glass-fill);--ui-section-fill:var(--ui-glass-fill);--ui-input-fill:var(--ui-glass-fill);--ui-content-filter:blur(var(--ui-glass-blur)) saturate(var(--ui-glass-saturation))}
 .ui-theme[data-ui-material="glass"]{--ui-glass-filter:blur(16px) saturate(1.35)}
