@@ -432,8 +432,8 @@ export const usage = Object.fromEntries(
     ],
     [
       "UiCalendarMonth",
-      "通用月历网格与日期状态标记点选择视图",
-      "calendar month grid date 日历 月视图 排期",
+      "通用月历网格与紧凑排期点标日历（支持今日胶囊、多色语义圆点、跨月重置标记与底部图例联动高亮）",
+      "calendar month grid date schedule reset dot legend 日历 月视图 排期 重置日历 点标 图例",
     ],
     [
       "UiPropertySheet",
@@ -1191,6 +1191,11 @@ export const usage = Object.fromEntries(
       "arc gauge dial pressure meter 仪表盘 弧形 压力 安全区间",
     ],
     [
+      "UiSplitArcChart",
+      "双弧/多弧分段圆形配额环图与内嵌等宽读数托盘，支持同心内环图标槽位、自动阈值语义色与悬停弧段联动",
+      "split arc chart dual ring quota radial progress gauge 圆形图表 双弧环图 配额环图 分段环形图 进度环",
+    ],
+    [
       "UiHeartbeatMatrix",
       "服务心跳与节点延迟色阶矩阵，聚合健康计数并支持点选查看 RTT 明细",
       "heartbeat matrix uptime latency probe 心跳 矩阵 探针 延迟",
@@ -1337,6 +1342,7 @@ export const limits = {
     UiQrCode: ["通过 @ai-design-system/effects encodeQrMatrix 纯函数本地编码 SVG，无外网请求。"],
     UiSparkAreaChart: ["纯 SVG 计算，支持悬停及左右方向键浏览各采样点，不做自动轮询请求。"],
     UiArcGauge: ["根据 safeRange / warningAt / dangerAt 自动切换 semantic tone 色彩。"],
+    UiSplitArcChart: ["基于 computeSplitArcLayout 渲染双弧/多弧圆角分段环图（上下双弧均从左向右推进），内嵌托盘与弧段双向联动高亮且遵循 reduced-motion。"],
     UiHeartbeatMatrix: ["仅展示并筛选传入节点状态数组；探针采样本质归宿主调度。"],
     UiDualCompare: ["支持 split 与 side-by-side 双模式；键盘方向键每次 4% 精确步进对比线。"],
     UiActionFeedbackButton: ["严格受控于 state/progress，点击按当前状态分别触发 trigger / cancel / retry 事件。"],
@@ -1463,6 +1469,7 @@ export const limits = {
     UiQrCode: ["基于 useMemo 计算确定性 ISO/IEC 18004 SVG 矩阵，完全 SSR 兼容。"],
     UiSparkAreaChart: ["客户端悬停与键盘聚焦支持数据点读数；首屏 SSR 安全输出完整 SVG 曲线。"],
     UiArcGauge: ["纯矢量圆弧与指针变换，SSR 安全输出无外部图表库依赖。"],
+    UiSplitArcChart: ["与 Vue 端共用 computeSplitArcLayout 几何引擎，支持 center/footer 插槽、tone='auto' 阈值着色与 SSR 安全渲染。"],
     UiHeartbeatMatrix: ["高密度只读探针格，点击或空格键聚焦查看节点 latencyMs 与 detail。"],
     UiDualCompare: ["通过 beforeSlot/afterSlot 或图片 src 对比，支持受控与非受控 mode/position。"],
     UiActionFeedbackButton: ["通过 onTrigger / onCancel / onRetry 衔接宿主四问状态机回调。"],
@@ -1556,6 +1563,7 @@ export const nativeElements = {
   UiQrCode: "figure",
   UiSparkAreaChart: "figure",
   UiArcGauge: "figure",
+  UiSplitArcChart: "figure",
   UiHeartbeatMatrix: "section",
   UiDualCompare: "section",
   UiActionFeedbackButton: "button",

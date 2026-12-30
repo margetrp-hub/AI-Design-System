@@ -6,7 +6,7 @@ button { -webkit-tap-highlight-color:transparent; }
 .studio-brand:hover { opacity:.88; }
 .brand-mark { display:grid; flex:none; place-items:center; width:30px; height:30px; background:var(--ui-text); color:var(--ui-surface); border-radius:8px; font-size:12px; font-weight:700; letter-spacing:-.04em; font-family:var(--ui-font-sans); box-shadow:inset 0 1px 0 color-mix(in srgb, var(--ui-surface) 22%, transparent); }
 .studio-brand strong { display:block; font-size:calc(13.5px * var(--ui-font-scale, 1)); font-weight:650; letter-spacing:-.02em; line-height:1.2; }
-.studio-brand small { display:block; font-size:calc(10.5px * var(--ui-font-scale, 1)); letter-spacing:.06em; color:var(--ui-muted); margin-top:2px; }
+.studio-brand small { display:block; font-size:calc(11px * var(--ui-font-scale, 1)); letter-spacing:.06em; color:var(--ui-muted); margin-top:2px; }
 .studio-sidebar nav { display:grid; gap:4px; }
 .studio-sidebar nav button { display:flex; gap:11px; align-items:center; text-align:left; border:0; background:none; color:var(--ui-muted); border-radius:7px; padding:8px 10px; font-size:calc(13.5px * var(--ui-font-scale, 1)); cursor:pointer; }
 .studio-sidebar nav button:hover { background:var(--ui-soft); }

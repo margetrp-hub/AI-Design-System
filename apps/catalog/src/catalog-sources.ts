@@ -241,6 +241,7 @@ export const vueSourceMap: Record<string, string> = {
   "UiSlotCounter": "packages/ui/src/effects/UiSlotCounter.vue",
   "UiSortableList": "packages/ui/src/motion/UiSortableList.vue",
   "UiSparkAreaChart": "packages/ui/src/data/UiSparkAreaChart.vue",
+  "UiSplitArcChart": "packages/ui/src/data/UiSplitArcChart.vue",
   "UiSplitInspector": "packages/ui/src/workbench/UiSplitInspector.vue",
   "UiSpotlight": "packages/ui/src/motion/UiSpotlight.vue",
   "UiStackedDeckCard": "packages/ui/src/kinetic/UiStackedDeckCard.vue",

@@ -204,7 +204,7 @@
     font-family:var(--ui-font-mono,monospace)
   }
   .ui-table th {
-    font-size:.8em;
+    font-size:var(--ui-font-caption);
     text-transform:uppercase;
     letter-spacing:.04em;
     font-weight:500;

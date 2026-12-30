@@ -164,6 +164,8 @@ export const EXTERNAL_MOTION_ALIASES = Object.freeze({
   UiProportionBar: ["proportion-bar", "donut-replacement", "pie-replacement", "stacked-bar", "breakdown-bar", "占比拆解条", "替代圆环图"],
   UiMetricBarChart: ["bar-chart", "histogram", "grouped-bar", "recharts-bar", "chartjs-bar", "哑光柱状图", "分布直方图", "渠道收支对比"],
   UiTrendChart: ["trend-chart", "line-chart", "area-chart", "timeseries", "recharts-line", "chartjs-line", "时序折线图", "多序列趋势图"],
+  UiSplitArcChart: ["split-arc", "dual-arc", "quota-ring", "radial-progress", "circular-gauge", "双弧环图", "配额环图", "圆形图表", "分段环形图"],
+  UiCalendarMonth: ["calendar", "reset-calendar", "event-calendar", "month-calendar", "schedule-calendar", "日历", "月度日历", "重置日历", "排期日历"],
   UiChatMessage: ["streamdown", "vercel", "streaming-markdown", "流式markdown", "未闭合markdown修复"],
   UiNumberTicker: ["reactbits", "react-bits", "motion-primitives", "count-up", "animated-number", "数字滚动", "数值跳动"],
   UiSlotCounter: ["motion-primitives", "cult-ui", "reactbits", "react-bits", "number-flow", "barvian", "sliding-number", "count-up", "animated-number", "odometer", "滚轮跳字", "老虎机数字", "丝滑数字"],
@@ -1119,10 +1121,10 @@ export function runDoctor() {
   const budgetSpecs = [
     { id: "tokens/tokens.css", files: [path.join(root, "packages/tokens/tokens.css")], maxRawBytes: 36 * 1024, maxGzipBytes: 10 * 1024 },
     { id: "styles/primitives.css", files: [path.join(root, "packages/styles/primitives.css")], maxRawBytes: 184 * 1024, maxGzipBytes: 32 * 1024 },
-    { id: "styles/domain.css", files: [path.join(root, "packages/styles/domain.css")], maxRawBytes: 112 * 1024, maxGzipBytes: 24 * 1024 },
+    { id: "styles/domain.css", files: [path.join(root, "packages/styles/domain.css")], maxRawBytes: 120 * 1024, maxGzipBytes: 24 * 1024 },
     { id: "styles/micro.css", files: [path.join(root, "packages/styles/micro.css")], maxRawBytes: 80 * 1024, maxGzipBytes: 18 * 1024 },
-    // v26.1230.5: +8KB raw / +1KB gzip on core.css for mobile-first adaptations (UiAppearancePicker bottom-sheet & multi-row segs, UiDataTable touch scroll shadows/nowrap, UiDialog/UiCommand mobile/landscape positioning, UiToast mobile/liquid contrast, UiViewportFrame mobile preset bar).
-    { id: "styles/core.css", files: [path.join(root, "packages/styles/core.css")], maxRawBytes: 344 * 1024, maxGzipBytes: 53 * 1024 },
+    // v26.1231.1: +12KB raw / +3KB gzip on core.css for UiSplitArcChart & UiCalendarMonth schedule/dot/legend mode.
+    { id: "styles/core.css", files: [path.join(root, "packages/styles/core.css")], maxRawBytes: 356 * 1024, maxGzipBytes: 56 * 1024 },
     { id: "styles/languages.css", files: [path.join(root, "packages/styles/languages.css")], maxRawBytes: 68 * 1024, maxGzipBytes: 14 * 1024 },
     { id: "styles/effects.css", files: [path.join(root, "packages/styles/effects.css")], maxRawBytes: 64 * 1024, maxGzipBytes: 14 * 1024 },
     { id: "styles/ai.css", files: [path.join(root, "packages/styles/ai.css")], maxRawBytes: 62 * 1024, maxGzipBytes: 12 * 1024 },
@@ -1131,10 +1133,10 @@ export function runDoctor() {
     { id: "styles/desktop-shell.css", files: [path.join(root, "packages/styles/desktop-shell.css")], maxRawBytes: 28 * 1024, maxGzipBytes: 6 * 1024 },
     { id: "effects/index.js", files: [path.join(root, "packages/effects/index.js")], maxRawBytes: 80 * 1024, maxGzipBytes: 22 * 1024 },
     { id: "stream/index.js", files: [path.join(root, "packages/stream/index.js")], maxRawBytes: 16 * 1024, maxGzipBytes: 6 * 1024 },
-    // v26.1230.1: +4KB raw on ui/dist for UiTabs folder variant & sidebar/ambient shell controls; gzip cap unchanged.
-    { id: "ui/dist/*.js", files: collectJsFiles(path.join(root, "packages/ui/dist")), maxRawBytes: 756 * 1024, maxGzipBytes: 184 * 1024 },
-    // v1.45.0: +5 React parity components (UiSpotlight, UiLayout, UiResizable, UiTransition, UiMotionSurface) + popover calendar/portal select.
-    { id: "react/dist/**/*.js", files: collectJsFiles(path.join(root, "packages/react/dist")), maxRawBytes: 820 * 1024, maxGzipBytes: 180 * 1024 },
+    // v26.1231.1: +12KB raw / +4KB gzip on ui/dist for UiSplitArcChart & UiCalendarMonth schedule/legend upgrade.
+    { id: "ui/dist/*.js", files: collectJsFiles(path.join(root, "packages/ui/dist")), maxRawBytes: 768 * 1024, maxGzipBytes: 188 * 1024 },
+    // v26.1231.1: +8KB raw on react/dist for UiSplitArcChart & UiCalendarMonth parity.
+    { id: "react/dist/**/*.js", files: collectJsFiles(path.join(root, "packages/react/dist")), maxRawBytes: 828 * 1024, maxGzipBytes: 180 * 1024 },
   ];
 
   const missingArtifacts = budgetSpecs

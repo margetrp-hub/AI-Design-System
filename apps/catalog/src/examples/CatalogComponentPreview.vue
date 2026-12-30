@@ -15,6 +15,7 @@ import {
   UiAppearancePicker,
   UiApprovalCard,
   UiArcGauge,
+  UiSplitArcChart,
   UiAvatar,
   UiBadge,
   UiBentoGrid,
@@ -261,6 +262,7 @@ const EXACT_HANDLED = new Set([
   "UiStatCard",
   "UiSparkAreaChart",
   "UiArcGauge",
+  "UiSplitArcChart",
   "UiQrCode",
   "UiMetadataList",
   "UiDataTable",
@@ -829,6 +831,18 @@ watchEffect(() => {
 
       <div v-else-if="item.name === 'UiArcGauge'" class="ui-actions">
         <UiArcGauge label="节点负载" :value="78" :min="0" :max="100" :warning-at="75" :danger-at="90" unit="%" />
+      </div>
+
+      <div v-else-if="item.name === 'UiSplitArcChart'" class="catalog-preview-stack" style="max-width: 260px; margin-inline: auto">
+        <UiSplitArcChart
+          title="Codex"
+          :arcs="[
+            { id: 'p-5h', label: '5h', value: 7, tone: 'auto', meta: '1h 29m' },
+            { id: 'p-7d', label: '7d', value: 85, tone: 'auto', meta: '6d 20h' },
+          ]"
+          center-value="85%"
+          center-label="7d"
+        />
       </div>
 
       <div v-else-if="item.name === 'UiQrCode'" class="ui-actions">

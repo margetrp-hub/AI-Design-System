@@ -119,7 +119,7 @@
   .ui-table {
     th {
       background:color-mix(in srgb,var(--ui-text) 2.2%,transparent);
-      font-size:.82em;
+      font-size:var(--ui-font-caption);
       font-weight:500
     }
     :where(th,td) {

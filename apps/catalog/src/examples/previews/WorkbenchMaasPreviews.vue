@@ -77,6 +77,7 @@ import {
   UiWorkspaceTabs,
   type AvatarStackItem,
   type CalendarDayMark,
+  type CalendarLegendItem,
   type CodeSnippetTab,
   type ModelOption,
   type PricingRow,
@@ -107,10 +108,16 @@ const avatarMax = ref(3);
 // UiCalendarMonth
 const calYear = ref(2026);
 const calMonth = ref(12);
-const calSelected = ref("2026-12-07");
+const calSelected = ref("2026-12-27");
+const calVariant = ref<"schedule" | "grid">("schedule");
+const calSeries = ref<string | null>(null);
 const calMarks: CalendarDayMark[] = [
-  { date: "2026-12-07", count: 3, label: "版本发布日" },
-  { date: "2026-12-15", count: 1, label: "季度巡检" },
+  { date: "2026-12-27", count: 1, label: "Antigravity 重置", meta: "12/27 10:46", tone: "info", series: "antigravity" },
+  { date: "2027-01-02", count: 1, label: "Codex 重置", meta: "1/2 10:52", tone: "success", series: "codex" },
+];
+const calLegend: CalendarLegendItem[] = [
+  { id: "codex", series: "codex", label: "Codex", meta: "1/2 10:52", tone: "success", date: "2027-01-02" },
+  { id: "antigravity", series: "antigravity", label: "Antigravity", meta: "12/27 10:46", tone: "info", date: "2026-12-27" },
 ];
 function onMonthChange(payload: { year: number; month: number }) {
   calYear.value = payload.year;
@@ -401,14 +408,25 @@ function addWorkspaceTab() {
   </div>
 
   <div v-else-if="name === 'UiCalendarMonth'" class="catalog-preview-stack" style="min-width: 0; max-width: 100%">
+    <div class="ui-actions" style="justify-content: space-between">
+      <span class="small muted">已选日期：{{ calSelected || "未选择" }}</span>
+      <UiButton size="sm" variant="ghost" @click="calVariant = calVariant === 'schedule' ? 'grid' : 'schedule'">
+        切换为{{ calVariant === "schedule" ? "标准网格" : "排期点标" }}
+      </UiButton>
+    </div>
     <UiCalendarMonth
       v-model:selected="calSelected"
+      v-model:active-series="calSeries"
+      :variant="calVariant"
+      :locale="calVariant === 'schedule' ? 'en' : 'zh'"
       :year="calYear"
       :month="calMonth"
+      today="2026-12-26"
+      :subtitle="calVariant === 'schedule' ? '7-day resets' : undefined"
       :marks="calMarks"
+      :legend="calVariant === 'schedule' ? calLegend : []"
       @change-month="onMonthChange"
     />
-    <span class="small muted">已选日期：{{ calSelected || "未选择" }}</span>
   </div>
 
   <div v-else-if="name === 'UiCurlPreview'" class="catalog-preview-stack" style="min-width: 0; max-width: 100%">

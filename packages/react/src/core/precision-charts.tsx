@@ -6,15 +6,19 @@ import {
   type CSSProperties,
   type KeyboardEvent as ReactKeyboardEvent,
   type PointerEvent as ReactPointerEvent,
+  type ReactNode,
 } from "react";
 import {
   computeBarChartLayout,
   computeBulletLayout,
   computeProportionLayout,
+  computeSplitArcLayout,
   computeTrendChartLayout,
   formatCompactMetric,
   resolveChartToneColor,
   type ChartTone,
+  type SplitArcComputed,
+  type SplitArcItemInput,
 } from "@ai-design-system/effects";
 import { classes } from "../primitives/primitives.js";
 
@@ -646,6 +650,190 @@ export function UiTrendChart({
           ))}
         </svg>
       )}
+    </figure>
+  );
+}
+
+export type SplitArcItem = SplitArcItemInput;
+
+export interface UiSplitArcChartProps {
+  title?: string;
+  subtitle?: string;
+  arcs: ReadonlyArray<SplitArcItem>;
+  size?: number;
+  strokeWidth?: number;
+  gapDeg?: number;
+  showInnerRing?: boolean;
+  showTray?: boolean;
+  variant?: "card" | "bare";
+  active?: boolean;
+  interactive?: boolean;
+  centerLabel?: string;
+  centerValue?: string;
+  center?: ReactNode;
+  footer?: ReactNode;
+  thresholdMode?: "remaining" | "usage";
+  label?: string;
+  onSelect?: () => void;
+  onSelectArc?: (payload: { arc: SplitArcComputed; index: number }) => void;
+  onHoverArc?: (payload: { arc: SplitArcComputed | null; index: number | null }) => void;
+  className?: string;
+}
+
+export function UiSplitArcChart({
+  title,
+  subtitle,
+  arcs,
+  size = 124,
+  strokeWidth = 8.5,
+  gapDeg = 22,
+  showInnerRing = true,
+  showTray = true,
+  variant = "card",
+  active = false,
+  interactive = true,
+  centerLabel,
+  centerValue,
+  center,
+  footer,
+  thresholdMode = "remaining",
+  label,
+  onSelect,
+  onSelectArc,
+  onHoverArc,
+  className,
+}: UiSplitArcChartProps) {
+  const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
+  const layout = useMemo(
+    () => computeSplitArcLayout(arcs, { gapDeg, thresholdMode }),
+    [arcs, gapDeg, thresholdMode],
+  );
+  const hasAnyMeta = useMemo(() => layout.arcs.some((a) => Boolean(a.meta)), [layout.arcs]);
+  const ariaLabel = label || title || "分段环形图";
+
+  function setHover(idx: number | null) {
+    if (!interactive) return;
+    setHoveredIndex((prev) => {
+      if (prev === idx) return prev;
+      onHoverArc?.({ arc: idx === null ? null : (layout.arcs[idx] ?? null), index: idx });
+      return idx;
+    });
+  }
+
+  return (
+    <figure
+      className={classes("ui-split-arc", className)}
+      data-variant={variant}
+      data-active={active ? "true" : undefined}
+      data-interactive={interactive ? "true" : undefined}
+      aria-label={ariaLabel}
+      onPointerLeave={() => setHover(null)}
+      onClick={() => interactive && onSelect?.()}
+    >
+      <div className="ui-split-arc-visual" style={{ width: size, height: size }}>
+        <svg
+          width={size}
+          height={size}
+          viewBox={layout.viewBox}
+          className="ui-split-arc-svg"
+          role="img"
+          aria-label={ariaLabel}
+        >
+          {showInnerRing ? (
+            <circle className="ui-split-arc-inner" cx={layout.cx} cy={layout.cy} r={layout.innerRadius} />
+          ) : null}
+          {layout.arcs.map((arc) => (
+            <g key={arc.id}>
+              <path
+                className="ui-split-arc-track"
+                d={arc.trackPath}
+                strokeWidth={strokeWidth}
+                strokeLinecap="round"
+              />
+              {arc.hasFill ? (
+                <path
+                  className="ui-split-arc-fill"
+                  d={arc.trackPath}
+                  strokeWidth={strokeWidth}
+                  strokeLinecap="round"
+                  strokeDasharray={arc.dashArray}
+                  strokeDashoffset={arc.dashOffset.toFixed(2)}
+                  style={{ "--_arc-color": arc.color } as CSSProperties}
+                  data-hot={hoveredIndex === arc.index ? "true" : undefined}
+                  data-dim={hoveredIndex !== null && hoveredIndex !== arc.index ? "true" : undefined}
+                  onPointerEnter={() => setHover(arc.index)}
+                  onClick={(e) => {
+                    if (!interactive) return;
+                    e.stopPropagation();
+                    onSelectArc?.({ arc, index: arc.index });
+                  }}
+                />
+              ) : null}
+            </g>
+          ))}
+        </svg>
+        <div className="ui-split-arc-center">
+          {center !== undefined ? (
+            center
+          ) : centerValue || centerLabel ? (
+            <div className="ui-split-arc-center-stack">
+              {centerValue ? <span className="ui-split-arc-center-val">{centerValue}</span> : null}
+              {centerLabel ? <span className="ui-split-arc-center-lbl">{centerLabel}</span> : null}
+            </div>
+          ) : null}
+        </div>
+      </div>
+
+      {title || subtitle ? (
+        <figcaption className="ui-split-arc-head">
+          {title ? <strong className="ui-split-arc-title">{title}</strong> : null}
+          {subtitle ? <span className="ui-split-arc-sub">{subtitle}</span> : null}
+        </figcaption>
+      ) : null}
+
+      {showTray && layout.arcs.length > 0 ? (
+        <div className="ui-split-arc-tray">
+          {layout.arcs.map((arc) => (
+            <div
+              key={`row-${arc.id}`}
+              className="ui-split-arc-row"
+              data-has-meta={hasAnyMeta ? "true" : "false"}
+              data-hot={hoveredIndex === arc.index ? "true" : undefined}
+              data-dim={hoveredIndex !== null && hoveredIndex !== arc.index ? "true" : undefined}
+              style={{ "--_arc-color": arc.color } as CSSProperties}
+              tabIndex={interactive ? 0 : undefined}
+              role={interactive ? "button" : undefined}
+              onPointerEnter={() => setHover(arc.index)}
+              onFocus={() => setHover(arc.index)}
+              onBlur={() => setHover(null)}
+              onClick={(e) => {
+                if (!interactive) return;
+                e.stopPropagation();
+                onSelectArc?.({ arc, index: arc.index });
+              }}
+              onKeyDown={(e) => {
+                if (!interactive) return;
+                if (e.key === "Enter" || e.key === " ") {
+                  e.preventDefault();
+                  e.stopPropagation();
+                  onSelectArc?.({ arc, index: arc.index });
+                }
+              }}
+            >
+              <span className="ui-split-arc-badge">{arc.label}</span>
+              <span className="ui-split-arc-pct">{arc.displayValue}</span>
+              {hasAnyMeta ? (
+                <>
+                  <span className="ui-split-arc-sep" aria-hidden="true" />
+                  <span className="ui-split-arc-meta">{arc.meta}</span>
+                </>
+              ) : null}
+            </div>
+          ))}
+        </div>
+      ) : null}
+
+      {footer}
     </figure>
   );
 }

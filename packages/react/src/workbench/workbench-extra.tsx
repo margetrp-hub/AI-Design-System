@@ -1,5 +1,12 @@
 "use client";
-import { useId, useMemo, useState, type ReactNode } from "react";
+import { useId, useMemo, useState, type CSSProperties, type ReactNode } from "react";
+import {
+  computeCalendarMonthGrid,
+  formatCalendarMonthTitle,
+  getCalendarWeekdays,
+  resolveChartToneColor,
+  type ChartTone,
+} from "@ai-design-system/effects";
 import { classes, UiButton } from "../primitives/primitives.js";
 
 export interface UiToolbarProps {
@@ -90,10 +97,26 @@ export function UiSplitInspector({
   );
 }
 
+export type CalendarMarkTone = ChartTone;
+
 export interface CalendarDayMark {
   date: string;
   count?: number;
   label?: string;
+  tone?: CalendarMarkTone;
+  color?: string;
+  series?: string;
+  meta?: string;
+}
+
+export interface CalendarLegendItem {
+  id?: string;
+  label: string;
+  meta?: string;
+  tone?: CalendarMarkTone;
+  color?: string;
+  date?: string;
+  series?: string;
 }
 
 export interface UiCalendarMonthProps {
@@ -102,13 +125,30 @@ export interface UiCalendarMonthProps {
   selected?: string;
   defaultSelected?: string;
   onSelectedChange?: (date: string) => void;
+  activeSeries?: string | null;
+  defaultActiveSeries?: string | null;
+  onActiveSeriesChange?: (series: string | null) => void;
   marks?: ReadonlyArray<CalendarDayMark>;
+  legend?: ReadonlyArray<CalendarLegendItem>;
   label?: string;
+  subtitle?: string;
+  monthLabel?: string;
+  locale?: "zh" | "en";
+  weekStartsOn?: 0 | 1;
+  weekdays?: ReadonlyArray<string>;
+  variant?: "grid" | "schedule";
+  today?: string;
+  showNavigation?: boolean;
+  fixedWeeks?: boolean;
   onChangeMonth?: (payload: { year: number; month: number }) => void;
+  onSelectDay?: (payload: { date: string; marks: CalendarDayMark[] }) => void;
+  onSelectLegend?: (item: CalendarLegendItem) => void;
   className?: string;
 }
 
-const WEEKDAYS = ["一", "二", "三", "四", "五", "六", "日"] as const;
+function resolveCalendarTone(tone?: CalendarMarkTone, color?: string, idx = 0) {
+  return resolveChartToneColor(tone || "accent", idx, color);
+}
 
 export function UiCalendarMonth({
   year,
@@ -116,79 +156,196 @@ export function UiCalendarMonth({
   selected,
   defaultSelected = "",
   onSelectedChange,
+  activeSeries,
+  defaultActiveSeries = null,
+  onActiveSeriesChange,
   marks = [],
+  legend = [],
   label = "月度日历",
+  subtitle,
+  monthLabel,
+  locale = "zh",
+  weekStartsOn = 1,
+  weekdays,
+  variant = "grid",
+  today,
+  showNavigation = true,
+  fixedWeeks,
   onChangeMonth,
+  onSelectDay,
+  onSelectLegend,
   className,
 }: UiCalendarMonthProps) {
   const [internalSel, setInternalSel] = useState(defaultSelected);
+  const [internalSeries, setInternalSeries] = useState<string | null>(defaultActiveSeries);
+  const [hoveredSeries, setHoveredSeries] = useState<string | null>(null);
   const resolvedSel = selected !== undefined ? selected : internalSel;
+  const controlledSeries = activeSeries !== undefined ? activeSeries : internalSeries;
+  const effectiveSeries = hoveredSeries ?? controlledSeries ?? null;
+
+  const resolvedWeekdays = useMemo(
+    () => (weekdays && weekdays.length === 7 ? weekdays : getCalendarWeekdays(locale, weekStartsOn)),
+    [weekdays, locale, weekStartsOn],
+  );
+
+  const resolvedMonthTitle = monthLabel || formatCalendarMonthTitle(year, month, locale);
 
   const markMap = useMemo(() => {
-    const m = new Map<string, CalendarDayMark>();
-    for (const item of marks) m.set(item.date, item);
+    const m = new Map<string, CalendarDayMark[]>();
+    for (const item of marks) {
+      const list = m.get(item.date);
+      if (list) list.push(item);
+      else m.set(item.date, [item]);
+    }
     return m;
   }, [marks]);
 
   const cells = useMemo(() => {
-    const first = new Date(year, month - 1, 1);
-    const startOffset = (first.getDay() + 6) % 7;
-    const daysInMonth = new Date(year, month, 0).getDate();
-    const out: Array<{ iso: string; day: number; outside: boolean; mark?: CalendarDayMark }> = [];
-    for (let i = 0; i < 42; i++) {
-      const d = new Date(year, month - 1, i - startOffset + 1);
-      const iso = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
-      const outside = i < startOffset || i >= startOffset + daysInMonth;
-      out.push({ iso, day: d.getDate(), outside, mark: markMap.get(iso) });
-    }
-    return out;
-  }, [year, month, markMap]);
+    const useFixed = fixedWeeks !== undefined ? fixedWeeks : variant !== "schedule";
+    const grid = computeCalendarMonthGrid(year, month, { weekStartsOn, fixedWeeks: useFixed });
+    return grid.cells.map((c) => {
+      const dayMarks = markMap.get(c.iso) ?? [];
+      const primary = dayMarks[0];
+      const primaryColor = primary ? resolveCalendarTone(primary.tone, primary.color, 0) : undefined;
+      const seriesList = dayMarks.map((x) => x.series).filter(Boolean) as string[];
+      const tooltip = dayMarks
+        .map((x) => [x.label, x.meta].filter(Boolean).join(" · "))
+        .filter(Boolean)
+        .join(" / ");
+      return {
+        ...c,
+        marks: dayMarks,
+        primary,
+        primaryColor,
+        seriesList,
+        tooltip,
+        isToday: Boolean(today && today === c.iso),
+      };
+    });
+  }, [year, month, weekStartsOn, fixedWeeks, variant, markMap, today]);
 
   function stepMonth(delta: number) {
     const d = new Date(year, month - 1 + delta, 1);
     onChangeMonth?.({ year: d.getFullYear(), month: d.getMonth() + 1 });
   }
 
+  function selectDate(iso: string, dayMarks: CalendarDayMark[]) {
+    if (selected === undefined) setInternalSel(iso);
+    onSelectedChange?.(iso);
+    onSelectDay?.({ date: iso, marks: dayMarks });
+  }
+
+  function handleLegendClick(item: CalendarLegendItem) {
+    const key = item.series ?? item.id ?? item.label;
+    const next = controlledSeries === key ? null : key;
+    if (activeSeries === undefined) setInternalSeries(next);
+    onActiveSeriesChange?.(next);
+    if (item.date) {
+      if (selected === undefined) setInternalSel(item.date);
+      onSelectedChange?.(item.date);
+    }
+    onSelectLegend?.(item);
+  }
+
   return (
-    <section className={classes("ui-calendar-month", className)} aria-label={label}>
+    <section
+      className={classes("ui-calendar-month", className)}
+      data-variant={variant}
+      aria-label={label}
+    >
       <header className="ui-calendar-head">
-        <UiButton size="sm" variant="ghost" aria-label="上一月" onClick={() => stepMonth(-1)}>
-          ‹
-        </UiButton>
-        <strong>
-          {year} 年 {month} 月
-        </strong>
-        <UiButton size="sm" variant="ghost" aria-label="下一月" onClick={() => stepMonth(1)}>
-          ›
-        </UiButton>
+        <div className="ui-calendar-title-group">
+          <strong className="ui-calendar-title">{resolvedMonthTitle}</strong>
+          {showNavigation ? (
+            <span className="ui-calendar-nav">
+              <UiButton className="ui-calendar-nav-prev" size="sm" variant="ghost" aria-label="上一月" onClick={() => stepMonth(-1)}>
+                ‹
+              </UiButton>
+              <UiButton className="ui-calendar-nav-next" size="sm" variant="ghost" aria-label="下一月" onClick={() => stepMonth(1)}>
+                ›
+              </UiButton>
+            </span>
+          ) : null}
+        </div>
+        {subtitle ? <span className="ui-calendar-subtitle">{subtitle}</span> : null}
       </header>
       <div className="ui-calendar-grid">
-        {WEEKDAYS.map((w) => (
+        {resolvedWeekdays.map((w) => (
           <span key={w} className="ui-calendar-weekday">
             {w}
           </span>
         ))}
-        {cells.map((cell) => (
-          <button
-            key={cell.iso}
-            type="button"
-            className="ui-calendar-day"
-            data-outside={cell.outside ? "true" : undefined}
-            aria-pressed={resolvedSel === cell.iso}
-            onClick={() => {
-              if (selected === undefined) setInternalSel(cell.iso);
-              onSelectedChange?.(cell.iso);
-            }}
-          >
-            <span>{cell.day}</span>
-            {cell.mark?.label || cell.mark?.count ? (
-              <span className="ui-calendar-badge">
-                {cell.mark.label || `${cell.mark.count}项`}
-              </span>
-            ) : null}
-          </button>
-        ))}
+        {cells.map((cell) => {
+          const match = Boolean(effectiveSeries && cell.seriesList.length && cell.seriesList.includes(effectiveSeries));
+          const dim = Boolean(effectiveSeries && cell.seriesList.length && !cell.seriesList.includes(effectiveSeries));
+          return (
+            <button
+              key={cell.iso}
+              type="button"
+              className="ui-calendar-day"
+              data-outside={cell.outside ? "true" : undefined}
+              data-today={cell.isToday ? "true" : undefined}
+              data-has-mark={cell.marks.length ? "true" : undefined}
+              data-series-match={match ? "true" : undefined}
+              data-series-dim={dim ? "true" : undefined}
+              style={cell.primaryColor ? ({ "--_cal-tone": cell.primaryColor } as CSSProperties) : undefined}
+              title={cell.tooltip || undefined}
+              aria-pressed={resolvedSel === cell.iso}
+              aria-current={cell.isToday ? "date" : undefined}
+              onClick={() => selectDate(cell.iso, cell.marks)}
+            >
+              <span className="ui-calendar-day-num">{cell.day}</span>
+              {variant === "schedule" ? (
+                <span className="ui-calendar-dots" aria-hidden="true">
+                  {cell.marks.length ? (
+                    cell.marks.slice(0, 3).map((mk, mIdx) => (
+                      <span
+                        key={mIdx}
+                        className="ui-calendar-dot"
+                        style={{ "--_dot-color": resolveCalendarTone(mk.tone, mk.color, mIdx) } as CSSProperties}
+                      />
+                    ))
+                  ) : cell.isToday ? (
+                    <span className="ui-calendar-dot" data-today="true" />
+                  ) : null}
+                </span>
+              ) : cell.primary?.label || cell.primary?.count ? (
+                <span className="ui-calendar-badge">
+                  {cell.primary.label || `${cell.primary.count}项`}
+                </span>
+              ) : null}
+            </button>
+          );
+        })}
       </div>
+      {legend.length ? (
+        <footer className="ui-calendar-legend" onPointerLeave={() => setHoveredSeries(null)}>
+          {legend.map((item, idx) => {
+            const key = item.series ?? item.id ?? item.label;
+            const active = effectiveSeries === key;
+            const dim = effectiveSeries !== null && !active;
+            return (
+              <button
+                key={item.id ?? item.series ?? item.label}
+                type="button"
+                className="ui-calendar-legend-item"
+                data-active={active ? "true" : undefined}
+                data-dim={dim ? "true" : undefined}
+                onPointerEnter={() => setHoveredSeries(key)}
+                onClick={() => handleLegendClick(item)}
+              >
+                <span
+                  className="ui-calendar-legend-dot"
+                  style={{ "--_dot-color": resolveCalendarTone(item.tone, item.color, idx) } as CSSProperties}
+                  aria-hidden="true"
+                />
+                <span className="ui-calendar-legend-label">{item.label}</span>
+                {item.meta ? <span className="ui-calendar-legend-meta">{item.meta}</span> : null}
+              </button>
+            );
+          })}
+        </footer>
+      ) : null}
     </section>
   );
 }

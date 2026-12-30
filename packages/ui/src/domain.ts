@@ -31,7 +31,7 @@ export type { AvatarStackItem } from "./workbench/UiAvatarStack.vue";
 export { default as UiToolbar } from "./workbench/UiToolbar.vue";
 export { default as UiSplitInspector } from "./workbench/UiSplitInspector.vue";
 export { default as UiCalendarMonth } from "./workbench/UiCalendarMonth.vue";
-export type { CalendarDayMark } from "./workbench/UiCalendarMonth.vue";
+export type { CalendarDayMark, CalendarLegendItem, CalendarMarkTone } from "./workbench/UiCalendarMonth.vue";
 export { default as UiPropertySheet } from "./workbench/UiPropertySheet.vue";
 export type { PropertyField } from "./workbench/UiPropertySheet.vue";
 export { default as UiSectionNav } from "./workbench/UiSectionNav.vue";

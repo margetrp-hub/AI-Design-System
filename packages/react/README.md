@@ -1,6 +1,6 @@
-# @ai-design-system/react (`26.1230.5`)
+# @ai-design-system/react (`26.1231.1`)
 
-**295** verified React 18/19 production components (sole external runtime dependency: `@radix-ui/react-slot`) organized into layered subpath entries (`@ai-design-system/react/primitives`, `/domain`, `/charts`, `/kinetic`, `/ai`, `/effects`, plus backward-compatible `/core` and root `.`):
+**296** verified React 18/19 production components (sole external runtime dependency: `@radix-ui/react-slot`) organized into layered subpath entries (`@ai-design-system/react/primitives`, `/domain`, `/charts`, `/kinetic`, `/ai`, `/effects`, plus backward-compatible `/core` and root `.`):
 
 - **primitives (`@ai-design-system/react/primitives`)**: Tier 1 everyday primitives — `UiTheme`, `UiAppearancePicker`, `UiAppShell`, `UiSidebarNav`, `themeAttributes`, `useUiThemeAttributes`, `useUiPortalThemeProps`, `UiPageHeader`, `UiExpandableSearch`, `UiTabs` (`line` / `segment` / `folder`), `UiDataTable`, forms, overlays, and feedback controls.
 - **domain (`@ai-design-system/react/domain`)**: Workbench, MaaS, data-platform, governance, billing, ops, media, and marketing blocks.

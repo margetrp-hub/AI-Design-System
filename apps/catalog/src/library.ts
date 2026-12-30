@@ -386,6 +386,7 @@ export const components = [
   { name: "UiQrCode", group: "data", api: "value / size / scanline", detail: "离线矢量二维码" },
   { name: "UiSparkAreaChart", group: "data", api: "data / labels / unit", detail: "十字准星趋势图" },
   { name: "UiArcGauge", group: "data", api: "value / min / max / safeRange", detail: "安全区间弧形仪表" },
+  { name: "UiSplitArcChart", group: "data", api: "title / arcs / size / showTray / #center", detail: "双弧分段配额环图与内嵌读数托盘" },
   { name: "UiPaginationDots", group: "navigation", api: "v-model / total / label", detail: "胶囊分页圆点" },
   { name: "UiDualCompare", group: "workbench", api: "v-model:mode / v-model:position", detail: "分屏/并排视觉对比器" },
   { name: "UiAnimatedChecklist", group: "workbench", api: "v-model / title / showProgress", detail: "描边划线任务清单" },

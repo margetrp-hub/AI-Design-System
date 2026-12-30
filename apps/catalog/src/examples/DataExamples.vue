@@ -16,6 +16,10 @@ import {
   UiQrCode,
   UiSparkAreaChart,
   UiArcGauge,
+  UiSplitArcChart,
+  UiCalendarMonth,
+  type CalendarDayMark,
+  type CalendarLegendItem,
   type RowId,
   useToast,
 } from "@ai-design-system/ui";
@@ -35,6 +39,20 @@ const qrText = ref("https://ohlao.github.io/CraftUI/");
 const qrScanline = ref(true);
 const gaugePressure = ref(12);
 const sparkSeries = ref([42, 48, 45, 58, 63, 74, 69, 86, 92]);
+const codex5h = ref(7);
+const codex7d = ref(85);
+const agy5h = ref(62);
+const agy7d = ref(61);
+const quotaCalDate = ref("2026-12-27");
+const activeQuotaSeries = ref<string | null>(null);
+const quotaCalMarks: CalendarDayMark[] = [
+  { date: "2026-12-27", label: "Antigravity 重置", meta: "12/27 10:46", tone: "blue", series: "antigravity" },
+  { date: "2027-01-02", label: "Codex 重置", meta: "1/2 10:52", tone: "success", series: "codex" },
+];
+const quotaCalLegend: CalendarLegendItem[] = [
+  { id: "codex", series: "codex", label: "Codex", meta: "1/2 10:52", tone: "success", date: "2027-01-02" },
+  { id: "antigravity", series: "antigravity", label: "Antigravity", meta: "12/27 10:46", tone: "blue", date: "2026-12-27" },
+];
 
 interface WorkspaceRow {
   id: string;
@@ -105,7 +123,7 @@ const columns = [
       label="数据展示筛选"
       variant="segment"
       :items="[
-        { value: 'all', label: '全部 (9)' },
+        { value: 'all', label: '全部 (10)' },
         { value: 'table', label: '数据表与分页' },
         { value: 'focus', label: '聚焦卡与对比' },
       ]"
@@ -366,6 +384,85 @@ const columns = [
     <DemoCard
       v-if="tab === 'all' || tab === 'table'"
       class="settings-demo-card"
+      title="双弧配额环图与重置日历"
+      names="UiSplitArcChart · UiCalendarMonth"
+      :recommended-designs="['obsidian', 'glass', 'ios', 'geist']"
+      :code="`<UiSplitArcChart title=&quot;Codex&quot; :arcs=&quot;[{ label: '5h', value: 7, tone: 'auto', meta: '1h 29m' }, { label: '7d', value: 85, tone: 'auto', meta: '6d 20h' }]&quot; />\n<UiCalendarMonth variant=&quot;schedule&quot; :year=&quot;2026&quot; :month=&quot;12&quot; locale=&quot;en&quot; today=&quot;2026-12-26&quot; subtitle=&quot;7-day resets&quot; :marks=&quot;marks&quot; :legend=&quot;legend&quot; />`"
+    >
+      <div class="quota-calendar-stage">
+        <div class="quota-ring-pair">
+          <UiSplitArcChart
+            title="Codex"
+            :active="activeQuotaSeries === 'codex'"
+            :arcs="[
+              { id: 'c-5h', label: '5h', value: codex5h, tone: 'auto', meta: '1h 29m' },
+              { id: 'c-7d', label: '7d', value: codex7d, tone: 'auto', meta: '6d 20h' },
+            ]"
+            @pointerenter="activeQuotaSeries = 'codex'"
+            @pointerleave="activeQuotaSeries = null"
+            @select="activeQuotaSeries = activeQuotaSeries === 'codex' ? null : 'codex'; quotaCalDate = '2027-01-02'"
+          >
+            <template #center>
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="3" />
+                <path d="M12 3a4.5 4.5 0 0 1 3.9 6.75M19.8 7.5a4.5 4.5 0 0 1-3.9 6.75M19.8 16.5a4.5 4.5 0 0 1-7.8 0M12 21a4.5 4.5 0 0 1-3.9-6.75M4.2 16.5a4.5 4.5 0 0 1 3.9-6.75M4.2 7.5a4.5 4.5 0 0 1 7.8 0" />
+              </svg>
+            </template>
+          </UiSplitArcChart>
+
+          <UiSplitArcChart
+            title="Antigravity"
+            :active="activeQuotaSeries === 'antigravity'"
+            :arcs="[
+              { id: 'a-5h', label: '5h', value: agy5h, tone: 'violet', meta: '1h 29m' },
+              { id: 'a-7d', label: '7d', value: agy7d, tone: 'blue', meta: '20h 23m' },
+            ]"
+            @pointerenter="activeQuotaSeries = 'antigravity'"
+            @pointerleave="activeQuotaSeries = null"
+            @select="activeQuotaSeries = activeQuotaSeries === 'antigravity' ? null : 'antigravity'; quotaCalDate = '2026-12-27'"
+          >
+            <template #center>
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 4.2c1.6 0 2.9 1.6 4.7 6.5l2.5 7.4a1.1 1.1 0 0 1-1.7 1.2c-2.2-1.5-3.8-2.4-5.5-2.4s-3.3.9-5.5 2.4a1.1 1.1 0 0 1-1.7-1.2l2.5-7.4C9.1 5.8 10.4 4.2 12 4.2Zm0 4.4c-.6 0-1.3 1.4-2.4 4.6 1.5-.6 3.3-.6 4.8 0-1.1-3.2-1.8-4.6-2.4-4.6Z" />
+              </svg>
+            </template>
+          </UiSplitArcChart>
+        </div>
+
+        <UiCalendarMonth
+          v-model:selected="quotaCalDate"
+          v-model:active-series="activeQuotaSeries"
+          variant="schedule"
+          locale="en"
+          :year="2026"
+          :month="12"
+          today="2026-12-26"
+          subtitle="7-day resets"
+          :show-navigation="false"
+          :marks="quotaCalMarks"
+          :legend="quotaCalLegend"
+          label="7-day resets calendar"
+        />
+
+        <div class="quota-demo-controls">
+          <div class="quota-demo-controls-head">
+            <span class="small muted">模拟 Codex 5h 余量（{{ codex5h }}%）</span>
+            <span class="small muted ui-tabular-nums">联动日期：{{ quotaCalDate }}</span>
+          </div>
+          <input
+            v-model.number="codex5h"
+            type="range"
+            min="0"
+            max="100"
+            aria-label="模拟 Codex 5h 余量百分比"
+            style="width: 100%; max-width: 100%"
+          />
+        </div>
+      </div>
+    </DemoCard>
+    <DemoCard
+      v-if="tab === 'all' || tab === 'table'"
+      class="settings-demo-card"
       title="趋势面积图"
       names="UiSparkAreaChart"
       :recommended-designs="['nexus', 'carbon', 'atelier']"
@@ -381,3 +478,34 @@ const columns = [
     </DemoCard>
   </div>
 </template>
+
+<style scoped>
+.quota-calendar-stage {
+  display: grid;
+  gap: var(--ui-space-3);
+  max-width: 540px;
+  width: 100%;
+  margin-inline: auto;
+}
+.quota-ring-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--ui-space-3);
+}
+.quota-demo-controls {
+  display: grid;
+  gap: var(--ui-space-15);
+  padding-top: var(--ui-space-1);
+}
+.quota-demo-controls-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ui-space-2);
+}
+@media (max-width: 440px) {
+  .quota-ring-pair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+</style>

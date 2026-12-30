@@ -70,6 +70,8 @@ export {
   type UiToolbarProps,
   type UiSplitInspectorProps,
   type CalendarDayMark,
+  type CalendarLegendItem,
+  type CalendarMarkTone,
   type UiCalendarMonthProps,
   type PropertyField,
   type UiPropertySheetProps,

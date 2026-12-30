@@ -749,17 +749,20 @@
   background:
     radial-gradient(
       14rem 7rem at 16% 12%,
-      color-mix(in srgb, var(--ui-info) 42%, transparent),
+      color-mix(in srgb, var(--ui-info) 24%, transparent),
       transparent 72%
     ),
     radial-gradient(
       12rem 7rem at 88% 88%,
-      color-mix(in srgb, var(--ui-accent) 36%, transparent),
+      color-mix(in srgb, var(--ui-accent) 22%, transparent),
       transparent 72%
     ),
     var(--ui-canvas);
   border-color: color-mix(in srgb, var(--ui-surface) 88%, var(--ui-border));
   box-shadow: inset 0 1px 0 color-mix(in srgb, var(--ui-surface) 95%, transparent);
+}
+.home-style-specimen[data-ui-design="ios"] .home-specimen-chip {
+  color: var(--ui-text);
 }
 
 .home-specimen-top {

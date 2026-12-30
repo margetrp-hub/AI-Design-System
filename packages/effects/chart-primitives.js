@@ -1,10 +1,14 @@
 // Zero-dependency editorial precision data-visualization layout & SVG geometry math.
 // Shared identically by Vue 3 (@ai-design-system/ui) and React 18/19 (@ai-design-system/react).
 
+import { describeArcPath } from "./interaction.js";
+
 export const CHART_TONE_VARS = Object.freeze({
   ink: "var(--ui-text)",
   accent: "var(--ui-accent)",
+  info: "var(--ui-info)",
   muted: "var(--ui-muted)",
+  neutral: "var(--ui-muted)",
   slate: "color-mix(in srgb, var(--ui-text) 46%, var(--ui-surface))",
   soft: "color-mix(in srgb, var(--ui-text) 24%, var(--ui-surface))",
   success: "var(--ui-success)",
@@ -14,6 +18,8 @@ export const CHART_TONE_VARS = Object.freeze({
   amber: "var(--ui-category-amber-solid, var(--ui-warning))",
   blue: "var(--ui-category-blue-solid, var(--ui-accent))",
   rose: "var(--ui-category-rose-solid, var(--ui-danger))",
+  violet: "var(--ui-category-violet-solid, var(--ui-accent))",
+  lime: "var(--ui-category-lime-solid, var(--ui-success))",
 });
 
 export const EDITORIAL_TONE_ORDER = Object.freeze([
@@ -425,5 +431,167 @@ export function computeTrendChartLayout(series = [], labels = [], options = {}) 
     rightTicks,
     xTicks,
     referenceY,
+  };
+}
+
+const SPLIT_ARC_FALLBACK_TONES = Object.freeze(["blue", "teal", "amber", "violet"]);
+
+/**
+ * Computes geometry for UiSplitArcChart: independent multi-arc circular gauges
+ * (hero 2-arc split: top arc sweeps L->R clockwise, bottom arc sweeps L->R counter-clockwise).
+ */
+export function computeSplitArcLayout(items = [], options = {}) {
+  const cx = 64;
+  const cy = 64;
+  const radius = Number.isFinite(Number(options.radius)) ? Math.max(20, Number(options.radius)) : 46;
+  const innerRadius = Number.isFinite(Number(options.innerRadius))
+    ? Math.max(10, Number(options.innerRadius))
+    : 33;
+  const gapDeg = Number.isFinite(Number(options.gapDeg))
+    ? Math.max(4, Math.min(60, Number(options.gapDeg)))
+    : 22;
+  const thresholdMode = options.thresholdMode === "usage" ? "usage" : "remaining";
+  const list = Array.isArray(items) ? items : [];
+  const count = list.length;
+
+  const arcs = list.map((item, idx) => {
+    const rawVal = Number(item?.value);
+    const value = Number.isFinite(rawVal) ? rawVal : 0;
+    const rawMax = Number(item?.max);
+    const max = Number.isFinite(rawMax) && rawMax > 0 ? rawMax : 100;
+    const ratio = Math.max(0, Math.min(1, value / max));
+    const pct = Number((ratio * 100).toFixed(1));
+
+    let startDeg = 0;
+    let endDeg = 359.8;
+    if (count === 2) {
+      const halfGap = gapDeg / 2;
+      if (idx === 0) {
+        // Top arc: upper-left -> 12 o'clock -> upper-right (L->R clockwise)
+        startDeg = -90 + halfGap;
+        endDeg = 90 - halfGap;
+      } else {
+        // Bottom arc: lower-left -> 6 o'clock -> lower-right (L->R counter-clockwise)
+        startDeg = 270 - halfGap;
+        endDeg = 90 + halfGap;
+      }
+    } else if (count >= 3) {
+      const step = 360 / count;
+      const halfGap = Math.min(gapDeg / 2, step * 0.32);
+      startDeg = idx * step + halfGap;
+      endDeg = (idx + 1) * step - halfGap;
+    }
+
+    const spanDeg = endDeg - startDeg;
+    const arcLength = (Math.abs(spanDeg) * Math.PI * radius) / 180;
+    const hasFill = ratio > 0.0005;
+    const visualRatio = hasFill ? Math.max(0.015, ratio) : 0;
+    const dashOffset = hasFill ? arcLength * (1 - visualRatio) : arcLength;
+    const dashArray = `${arcLength.toFixed(2)} ${(arcLength + 6).toFixed(2)}`;
+    const trackPath = describeArcPath(cx, cy, radius, startDeg, endDeg);
+
+    let resolvedTone = item?.tone;
+    if (resolvedTone === "auto") {
+      if (thresholdMode === "usage") {
+        resolvedTone = pct >= 85 ? "danger" : pct >= 70 ? "warning" : "accent";
+      } else {
+        resolvedTone = pct <= 15 ? "danger" : pct <= 35 ? "warning" : "success";
+      }
+    } else if (!resolvedTone && !item?.color) {
+      resolvedTone = SPLIT_ARC_FALLBACK_TONES[idx % SPLIT_ARC_FALLBACK_TONES.length];
+    }
+
+    const color = resolveChartToneColor(resolvedTone, idx, item?.color);
+    const displayValue =
+      item?.displayValue !== undefined && item?.displayValue !== null
+        ? String(item.displayValue)
+        : `${Math.round(pct)}%`;
+
+    return {
+      id: String(item?.id ?? `arc-${idx}`),
+      index: idx,
+      label: String(item?.label ?? ""),
+      value,
+      max,
+      ratio,
+      pct,
+      displayValue,
+      meta: item?.meta ? String(item.meta) : "",
+      tone: resolvedTone || "accent",
+      color,
+      startDeg,
+      endDeg,
+      spanDeg,
+      arcLength,
+      dashArray,
+      dashOffset,
+      hasFill,
+      trackPath,
+    };
+  });
+
+  return {
+    viewBox: "0 0 128 128",
+    cx,
+    cy,
+    radius,
+    innerRadius,
+    arcs,
+  };
+}
+
+const EN_MONTHS = Object.freeze([
+  "January",
+  "February",
+  "March",
+  "April",
+  "May",
+  "June",
+  "July",
+  "August",
+  "September",
+  "October",
+  "November",
+  "December",
+]);
+const ZH_WEEKDAYS_MON = Object.freeze(["一", "二", "三", "四", "五", "六", "日"]);
+const EN_WEEKDAYS_MON = Object.freeze(["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]);
+
+export function formatCalendarMonthTitle(year, month, locale = "zh") {
+  const m = Math.max(1, Math.min(12, Math.round(Number(month) || 1)));
+  if (locale === "en") return `${EN_MONTHS[m - 1]} ${year}`;
+  return `${year} 年 ${m} 月`;
+}
+
+export function getCalendarWeekdays(locale = "zh", weekStartsOn = 1) {
+  const base = locale === "en" ? EN_WEEKDAYS_MON : ZH_WEEKDAYS_MON;
+  if (weekStartsOn === 0) return [base[6], ...base.slice(0, 6)];
+  return [...base];
+}
+
+export function computeCalendarMonthGrid(year, month, options = {}) {
+  const y = Math.round(Number(year) || 2026);
+  const m = Math.max(1, Math.min(12, Math.round(Number(month) || 1)));
+  const weekStartsOn = options.weekStartsOn === 0 ? 0 : 1;
+  const fixedWeeks = Boolean(options.fixedWeeks);
+  const first = new Date(y, m - 1, 1);
+  const startOffset = (first.getDay() - weekStartsOn + 7) % 7;
+  const daysInMonth = new Date(y, m, 0).getDate();
+  const totalCells = fixedWeeks ? 42 : Math.ceil((startOffset + daysInMonth) / 7) * 7;
+  const cells = [];
+  for (let i = 0; i < totalCells; i += 1) {
+    const d = new Date(y, m - 1, i - startOffset + 1);
+    const cy = d.getFullYear();
+    const cm = d.getMonth() + 1;
+    const cd = d.getDate();
+    const iso = `${cy}-${String(cm).padStart(2, "0")}-${String(cd).padStart(2, "0")}`;
+    const outside = i < startOffset || i >= startOffset + daysInMonth;
+    cells.push({ iso, year: cy, month: cm, day: cd, outside });
+  }
+  return {
+    year: y,
+    month: m,
+    rows: totalCells / 7,
+    cells,
   };
 }

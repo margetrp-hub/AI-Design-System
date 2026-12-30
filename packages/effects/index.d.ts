@@ -977,7 +977,9 @@ export function computeWordDiff(
 export type ChartTone =
   | "ink"
   | "accent"
+  | "info"
   | "muted"
+  | "neutral"
   | "slate"
   | "soft"
   | "success"
@@ -986,7 +988,9 @@ export type ChartTone =
   | "teal"
   | "amber"
   | "blue"
-  | "rose";
+  | "rose"
+  | "violet"
+  | "lime";
 
 export declare const CHART_TONE_VARS: Readonly<Record<ChartTone, string>>;
 export declare const EDITORIAL_TONE_ORDER: ReadonlyArray<ChartTone>;
@@ -1400,3 +1404,87 @@ export interface OpticalPointerGlowOptions {
 export function mountOpticalPointerGlow(
   options?: OpticalPointerGlowOptions,
 ): () => void;
+
+export interface SplitArcItemInput {
+  id?: string;
+  label: string;
+  value: number;
+  max?: number;
+  displayValue?: string;
+  meta?: string;
+  tone?: "auto" | ChartTone;
+  color?: string;
+}
+
+export interface SplitArcComputed {
+  id: string;
+  index: number;
+  label: string;
+  value: number;
+  max: number;
+  ratio: number;
+  pct: number;
+  displayValue: string;
+  meta: string;
+  tone: string;
+  color: string;
+  startDeg: number;
+  endDeg: number;
+  spanDeg: number;
+  arcLength: number;
+  dashArray: string;
+  dashOffset: number;
+  hasFill: boolean;
+  trackPath: string;
+}
+
+export interface SplitArcLayoutResult {
+  viewBox: string;
+  cx: number;
+  cy: number;
+  radius: number;
+  innerRadius: number;
+  arcs: SplitArcComputed[];
+}
+
+export function computeSplitArcLayout(
+  items?: ReadonlyArray<SplitArcItemInput>,
+  options?: {
+    radius?: number;
+    innerRadius?: number;
+    gapDeg?: number;
+    thresholdMode?: "remaining" | "usage";
+  },
+): SplitArcLayoutResult;
+
+export interface CalendarMonthGridCell {
+  iso: string;
+  year: number;
+  month: number;
+  day: number;
+  outside: boolean;
+}
+
+export interface CalendarMonthGridResult {
+  year: number;
+  month: number;
+  rows: number;
+  cells: CalendarMonthGridCell[];
+}
+
+export function formatCalendarMonthTitle(
+  year: number,
+  month: number,
+  locale?: "zh" | "en",
+): string;
+
+export function getCalendarWeekdays(
+  locale?: "zh" | "en",
+  weekStartsOn?: 0 | 1,
+): string[];
+
+export function computeCalendarMonthGrid(
+  year: number,
+  month: number,
+  options?: { weekStartsOn?: 0 | 1; fixedWeeks?: boolean },
+): CalendarMonthGridResult;

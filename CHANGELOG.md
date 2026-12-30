@@ -5,6 +5,19 @@ All notable changes to **Craft UI** (`@ai-design-system/*`, by OHLao) are docume
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to Calendar Versioning (`YY.MDD.N`, strict SemVer 2.0.0 without leading month zero — e.g. `26.1230.4` → `27.101.1`, lockstep across all 6 `@ai-design-system/*` packages; migrated from `1.45.4`).
 
+## [26.1231.1] - 2026-12-31
+
+### Added & Improved (`UiSplitArcChart`, `UiCalendarMonth` Schedule Mode & Impeccable 63-Rule Audit Pass)
+
+- **Split Dual/Multi-Arc Circular Gauge (`UiSplitArcChart`, Vue 3 + React 18/19, `@ai-design-system/{ui,react}/charts`, `600 → 602` verified exports)**:
+  - Added pure shared SVG geometry engine `computeSplitArcLayout` in `@ai-design-system/effects` (`packages/effects/chart-primitives.js`): symmetric 2-arc split rings separated by crisp 9/3 o'clock gaps (top arc sweeps L→R clockwise, bottom arc sweeps L→R counter-clockwise; generalizes to 3+ arcs), `stroke-linecap="round"`, zero-fill guard, optional `tone: "auto"` semantic thresholds (`remaining` / `usage`), subtle tinted inner hub ring + `#center`/`center` slot, and borderless recessed tabular readout tray with synchronized hover/focus cross-highlighting.
+- **Compact Schedule & Reset Calendar Mode (`UiCalendarMonth`, Vue 3 + React 18/19, `@ai-design-system/{ui,react}/domain`)**:
+  - Added shared calendar grid helpers `computeCalendarMonthGrid`, `formatCalendarMonthTitle`, and `getCalendarWeekdays` in `@ai-design-system/effects`.
+  - Extended `UiCalendarMonth` (100% backward-compatible with `variant="grid"`) with `variant="schedule"`, compact 5-row layout, centered rounded-square day pills, `today` highlight + indicator dot, multi-tone semantic event dot markers (promoting marked outside-month reset dates to full contrast), localized `zh`/`en` headers & `subtitle`, and interactive bottom `legend` strip supporting series cross-highlighting with `UiSplitArcChart`.
+- **Impeccable 63-Rule Technical & Accessibility Audit Fixes (`packages/styles/src/*`, `apps/catalog/src/*`, `DESIGN.md`)**:
+  - Raised `.ui-table th` in `base.css` and `geist.css` from `.82em` / `.8em` (`10.66px`) to `var(--ui-font-caption)` (`12px`) and catalog brand version text from `10.5px` to `11px`, eliminating all `undersized-ui-text` warnings (`< 11px`).
+  - Replaced `opacity: 0.42` on `UiCalendarMonth` outside-month cells with WCAG AA semantic `var(--ui-muted)` (fixing `2.6:1`/`3.7:1` contrast), ensured `>= 26px` WCAG 2.5.8 target heights on `UiSplitArcChart` readout rows and calendar legend items, softened the homepage `liquid` preview chip backdrop to pass `>= 4.5:1` AA contrast, and documented CraftUI's official CJK serif/calligraphy/mono font stacks in `DESIGN.md`.
+
 ## [26.1230.5] - 2026-12-30
 
 ### Improved & Fixed (Mobile-First Responsive Audit, Touch Craft & Multi-Viewport Polish)

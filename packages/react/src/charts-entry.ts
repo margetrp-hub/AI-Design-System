@@ -12,6 +12,7 @@ export {
   UiProportionBar,
   UiMetricBarChart,
   UiTrendChart,
+  UiSplitArcChart,
   type UiBulletBarProps,
   type ProportionItem,
   type UiProportionBarProps,
@@ -20,6 +21,8 @@ export {
   type UiMetricBarChartProps,
   type TrendSeries,
   type UiTrendChartProps,
+  type SplitArcItem,
+  type UiSplitArcChartProps,
 } from "./core/precision-charts.js";
 
 export {

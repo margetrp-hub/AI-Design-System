@@ -56,7 +56,7 @@ const kind = computed<VisualKind>(() => {
   if (n === "UiRoseChart" || n === "UiArcGauge" || n === "UiQuotaGauge") return "rose";
   if (n === "UiLiveSpreadChart") return "spread";
   if (n === "UiTactileDumbbell") return "dumbbell";
-  if (n === "UiKineticRing") return "ring";
+  if (n === "UiKineticRing" || n === "UiSplitArcChart") return "ring";
   if (n === "UiMagneticWaffle") return "waffle";
   if (n === "UiWaterfallBridge" || n === "UiMetricBarChart" || n === "UiProportionBar") return "waterfall";
   if (n === "UiReleasePipelineCard") return "pipeline";
