@@ -601,6 +601,21 @@
   padding: 0 var(--ui-space-1);
 }
 
+/* Decoration options carry 3–5 character labels and can number eight or
+   more, so they get the full panel width and wrap instead of squeezing
+   into the compact-row seg cap (which overlapped the labels). */
+.ui-ap-seg-group.ui-ap-decoration-seg {
+  display: grid;
+  grid-auto-flow: row;
+  grid-template-columns: repeat(auto-fit, minmax(64px, 1fr));
+  width: 100%;
+  max-width: none;
+}
+
+.ui-ap-seg-group.ui-ap-decoration-seg .ui-ap-seg-btn {
+  padding: 0 var(--ui-space-1);
+}
+
 .ui-ap-seg-btn {
   display: inline-flex;
   align-items: center;

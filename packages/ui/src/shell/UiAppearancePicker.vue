@@ -582,6 +582,10 @@ function labelForDecoration(item: AppearanceDecorationOption): string {
   if (isEn.value && EN_DECORATION_LABELS[item.value]) return EN_DECORATION_LABELS[item.value];
   return item.label;
 }
+const activeDecorationLabel = computed(() => {
+  const found = resolvedDecorations.value.find((item) => item.value === activeDecoration.value);
+  return found ? labelForDecoration(found) : activeDecoration.value;
+});
 function selectDecoration(next: string) {
   guardThemeSwitch();
   localDecoration.value = next;
@@ -1203,9 +1207,12 @@ function handlePanelKeyDown(event: KeyboardEvent) {
           </div>
         </div>
 
-        <div v-if="resolvedDecorations.length" class="ui-ap-compact-row">
-          <span class="ui-ap-section-label">{{ msg.decorationsLabel }}</span>
-          <div class="ui-ap-seg-group" role="group" :aria-label="msg.decorationsLabel">
+        <div v-if="resolvedDecorations.length" class="ui-ap-section">
+          <div class="ui-ap-section-head">
+            <span class="ui-ap-section-label">{{ msg.decorationsLabel }}</span>
+            <span class="ui-ap-section-meta">{{ activeDecorationLabel }}</span>
+          </div>
+          <div class="ui-ap-seg-group ui-ap-decoration-seg" role="group" :aria-label="msg.decorationsLabel">
             <button
               v-for="(item, idx) in resolvedDecorations"
               :key="item.value"

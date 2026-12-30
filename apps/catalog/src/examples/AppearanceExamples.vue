@@ -138,6 +138,8 @@ const fontSize = ref(${fontSize.value})
       v-model:design="design"
       v-model:palette="palette"
       v-model:font-size="fontSize"
+      show-sidebar-controls
+      show-ambient-control
       show-reset
     />
   </UiTheme>
@@ -162,6 +164,8 @@ export function AppearanceControl() {
         onDesignChange={setDesign}
         palette={palette}
         onPaletteChange={setPalette}
+        showSidebarControls
+        showAmbientControl
         showReset
       />
     </UiTheme>
@@ -193,6 +197,8 @@ export function AppearanceControl() {
                 v-model:density="density"
                 :bundles="bundles"
                 :decorations="DEFAULT_DECORATIONS"
+                show-sidebar-controls
+                show-ambient-control
                 align="start"
                 label="顶栏外观弹层示例"
                 show-reset
@@ -226,6 +232,8 @@ export function AppearanceControl() {
             v-model:density="density"
             :bundles="bundles"
             :decorations="DEFAULT_DECORATIONS"
+            show-sidebar-controls
+            show-ambient-control
             show-reset
             @select-bundle="selectBundle"
             @reset="resetAppearance"

@@ -611,6 +611,10 @@ export function UiAppearancePicker({
     if (isEn && EN_DECORATION_LABELS[item.value]) return EN_DECORATION_LABELS[item.value];
     return item.label;
   };
+  const foundDecoration = decorations.find((item) => item.value === activeDecoration);
+  const activeDecorationLabel = foundDecoration
+    ? labelForDecoration(foundDecoration)
+    : activeDecoration;
 
   const activeSidebarVariant: SidebarVariant = sidebarVariant ?? localSidebarVariant;
   const activeAmbientBreath: AmbientBreath = ambientBreath ?? localAmbientBreath;
@@ -1328,9 +1332,16 @@ export function UiAppearancePicker({
           ) : null}
 
           {decorations.length > 0 ? (
-            <div className="ui-ap-compact-row">
-              <span className="ui-ap-section-label">{msg.decorationsLabel}</span>
-              <div className="ui-ap-seg-group" role="group" aria-label={msg.decorationsLabel}>
+            <div className="ui-ap-section">
+              <div className="ui-ap-section-head">
+                <span className="ui-ap-section-label">{msg.decorationsLabel}</span>
+                <span className="ui-ap-section-meta">{activeDecorationLabel}</span>
+              </div>
+              <div
+                className="ui-ap-seg-group ui-ap-decoration-seg"
+                role="group"
+                aria-label={msg.decorationsLabel}
+              >
                 {decorations.map((item, idx) => (
                   <button
                     key={item.value}

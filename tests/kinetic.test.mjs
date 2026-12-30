@@ -7,6 +7,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import {
   KINETIC_SPRING_PRESETS,
   computeDumbbellLayout,
+  computeBottomNavOrbitSlot,
   computeKineticRingLayout,
   computeSpreadRibbonLayout,
   computeWaffleMatrixLayout,
@@ -321,4 +322,54 @@ test("UiBottomNav 10 kinetic motion variants render cleanly under SSR and ship i
     kineticCss.includes(".ui-bottom-nav-scrim::before") && kineticCss.includes("--ui-bn-scrim-mask:linear-gradient"),
     "Expected progressive edge blur & fade scrim utility (.ui-bottom-nav-scrim) in kinetic.css",
   );
+});
+
+test("kinetic effects: computeBottomNavOrbitSlot centers the active item and wraps cyclically", () => {
+  const slotsFor = (activeIndex, count) =>
+    Array.from({ length: count }, (_, index) => computeBottomNavOrbitSlot(index, activeIndex, count));
+
+  // Odd count: active item lands on the center slot, neighbours fan out in order.
+  assert.deepEqual(slotsFor(2, 5), [
+    { slot: 0, dist: 2, centerSlot: 2 },
+    { slot: 1, dist: 1, centerSlot: 2 },
+    { slot: 2, dist: 0, centerSlot: 2 },
+    { slot: 3, dist: 1, centerSlot: 2 },
+    { slot: 4, dist: 2, centerSlot: 2 },
+  ]);
+
+  // Active at the head: earlier slots wrap around to the tail of the orbit.
+  assert.deepEqual(
+    slotsFor(0, 5).map(({ slot, dist }) => [slot, dist]),
+    [[2, 0], [3, 1], [4, 2], [0, 2], [1, 1]],
+  );
+
+  // Active at the tail: the head items wrap to the leading slots.
+  assert.deepEqual(
+    slotsFor(4, 5).map(({ slot, dist }) => [slot, dist]),
+    [[3, 1], [4, 2], [0, 2], [1, 1], [2, 0]],
+  );
+
+  // Even count: centerSlot sits left of middle, slots stay a permutation.
+  assert.deepEqual(
+    slotsFor(0, 4).map(({ slot, dist, centerSlot }) => [slot, dist, centerSlot]),
+    [[1, 0, 1], [2, 1, 1], [3, 2, 1], [0, 1, 1]],
+  );
+  for (const count of [2, 3, 4, 5, 6, 7]) {
+    for (let active = 0; active < count; active += 1) {
+      const slots = slotsFor(active, count).map(({ slot }) => slot);
+      assert.deepEqual(
+        [...slots].sort((a, b) => a - b),
+        Array.from({ length: count }, (_, i) => i),
+        `slots must be a permutation for count=${count} active=${active}`,
+      );
+      assert.equal(computeBottomNavOrbitSlot(active, active, count).dist, 0);
+    }
+  }
+
+  // Degenerate counts collapse to a single centered slot.
+  assert.deepEqual(computeBottomNavOrbitSlot(0, 0, 1), { slot: 0, dist: 0, centerSlot: 0 });
+  assert.deepEqual(computeBottomNavOrbitSlot(0, 0, 0), { slot: 0, dist: 0, centerSlot: 0 });
+
+  // dist is capped at 2 however far around the orbit an item sits.
+  assert.deepEqual(computeBottomNavOrbitSlot(4, 0, 9), { slot: 8, dist: 2, centerSlot: 4 });
 });

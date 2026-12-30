@@ -225,7 +225,7 @@
   color: var(--ui-muted);
   font-size: 11px;
   font-family: var(--ui-font-mono);
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
 }
 .demo-card-heading > .ui-button {
   flex: none;
