@@ -1,7 +1,10 @@
 <script setup lang="ts">
 import { nextTick, onBeforeUnmount, onMounted, ref, watch } from "vue";
 import { TabsRoot, TabsList, TabsTrigger, TabsContent } from "reka-ui";
-import { trackDualSpringIndicator } from "@ai-design-system/effects";
+import {
+  trackDualSpringIndicator,
+  trackFolderTabsIndicator,
+} from "@ai-design-system/effects";
 import type { UiTab } from "../core/types";
 
 const model = defineModel<string>();
@@ -9,14 +12,14 @@ const props = withDefaults(
   defineProps<{
     items: ReadonlyArray<UiTab>;
     label: string;
-    variant?: "line" | "segment";
+    variant?: "line" | "segment" | "folder";
     activationMode?: "automatic" | "manual";
     elastic?: boolean;
     edgeFade?: boolean;
     fadeSize?: string;
     hidePanels?: boolean;
     size?: "sm" | "md";
-    /** 分段控件撑满容器、等宽分布；"responsive" 在窄屏（<=640px）自动撑满。 */
+    /** 分段或文件夹标签撑满容器、等宽分布；"responsive" 在窄屏（<=640px）自动撑满。 */
     block?: boolean | "responsive";
   }>(),
   {
@@ -35,12 +38,15 @@ let stopIndicator: (() => void) | undefined;
 const syncIndicator = () => {
   stopIndicator?.();
   stopIndicator = undefined;
-  if (!props.elastic) return;
   const raw = listRef.value as { $el?: HTMLElement } | HTMLElement | null;
   const host = raw && "$el" in raw ? raw.$el : raw;
-  if (host instanceof HTMLElement) {
-    stopIndicator = trackDualSpringIndicator(host);
+  if (!(host instanceof HTMLElement)) return;
+  if (props.variant === "folder") {
+    stopIndicator = trackFolderTabsIndicator(host, props.elastic ? {} : { leadMs: 0, trailMs: 0 });
+    return;
   }
+  if (!props.elastic) return;
+  stopIndicator = trackDualSpringIndicator(host);
 };
 
 onMounted(() => {
@@ -72,11 +78,14 @@ onBeforeUnmount(() => {
   >
     <TabsList
       ref="listRef"
-      :class="['ui-tabs-list', edgeFade && 'ui-scroll-x']"
-      :data-edge-fade="edgeFade ? 'true' : undefined"
+      :class="['ui-tabs-list', edgeFade && variant !== 'folder' && 'ui-scroll-x']"
+      :data-edge-fade="edgeFade && variant !== 'folder' ? 'true' : undefined"
       :style="fadeSize ? { '--ui-tabs-fade-size': fadeSize } : undefined"
       :aria-label="label"
     >
+      <span v-if="variant === 'folder'" class="ui-tab-folder-active" aria-hidden="true" />
+      <span v-if="variant === 'folder'" class="ui-tab-folder-flank" data-side="left" aria-hidden="true" />
+      <span v-if="variant === 'folder'" class="ui-tab-folder-flank" data-side="right" aria-hidden="true" />
       <TabsTrigger
         v-for="item in items"
         :key="item.value"
@@ -89,7 +98,7 @@ onBeforeUnmount(() => {
           item.badge
         }}</span>
       </TabsTrigger>
-      <span v-if="elastic" class="ui-tabs-indicator" aria-hidden="true" />
+      <span v-if="elastic && variant !== 'folder'" class="ui-tabs-indicator" aria-hidden="true" />
     </TabsList>
     <template v-if="!hidePanels">
       <TabsContent

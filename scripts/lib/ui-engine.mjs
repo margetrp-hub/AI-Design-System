@@ -157,9 +157,9 @@ export const EXTERNAL_MOTION_ALIASES = Object.freeze({
   UiWordSwitch: ["reactbits", "react-bits", "motion-primitives", "aceternity", "flip-words", "rotating-text", "text-loop", "切词轮换", "翻转文字"],
   UiMorphText: ["torph", "lochie", "morph-text", "morphing-text", "text-morph", "丝滑变形文字", "字词变形"],
   UiGenerativeView: ["json-render", "vercel-labs", "generative-ui", "a2ui", "streamdown", "ai-sdk-ui", "生成式界面", "受约束生成UI"],
-  UiCritiqueCard: ["auto-tune", "critique", "word-diff", "prompt-diff", "image-sub2api-studio", "image-agent-studio", "AI审片", "自动调优", "提示词差异"],
-  UiPreviewBanner: ["tryon", "try-on", "live-preview", "preview-banner", "sandbox-bar", "craft-workshop", "ohlao-workshop", "实时试穿", "预览确认条"],
-  UiThemeTokenEditor: ["tweakcn", "token-editor", "color-composer", "theme-builder", "craft-workshop", "ohlao-workshop", "可视化调色台", "主题令牌编辑"],
+  UiCritiqueCard: ["auto-tune", "critique", "word-diff", "prompt-diff", "AI审片", "自动调优", "提示词差异"],
+  UiPreviewBanner: ["tryon", "try-on", "live-preview", "preview-banner", "sandbox-bar", "实时试穿", "预览确认条"],
+  UiThemeTokenEditor: ["tweakcn", "token-editor", "color-composer", "theme-builder", "可视化调色台", "主题令牌编辑"],
   UiBulletBar: ["bullet-chart", "bullet-bar", "benchmark-bar", "kpi-target", "stephen-few", "子弹图", "基准线进度条", "达标对标条"],
   UiProportionBar: ["proportion-bar", "donut-replacement", "pie-replacement", "stacked-bar", "breakdown-bar", "占比拆解条", "替代圆环图"],
   UiMetricBarChart: ["bar-chart", "histogram", "grouped-bar", "recharts-bar", "chartjs-bar", "哑光柱状图", "分布直方图", "渠道收支对比"],
@@ -869,7 +869,7 @@ const DOWNSTREAM_DRIFT_RULES = [
     category: "theme",
     regex: /(?:\banimate-pulse\b[^\n]*\bbg-(?:muted|gray|slate|zinc)|\bbg-(?:muted|gray|slate|zinc)[^\n]*\banimate-pulse\b)/,
     excludeRegex: /^\s*(?:\/\/|\/\*|\*)/,
-    suggestion: "禁止手写 animate-pulse 裸灰块骨架，请统一使用 CraftUI <UiSkeleton variant=\"page|card|table|block|lines\" /> 或 .ui-skeleton。",
+    suggestion: "禁止手写 animate-pulse 裸灰块骨架，请统一使用 Craft UI <UiSkeleton variant=\"page|card|table|block|lines\" /> 或 .ui-skeleton。",
     expectedBenefit: "统一全站扫光骨架与液态玻璃透明卡片壳，根除页面加载时出现多套不统一灰砖骨架。",
     fixable: false,
   },
@@ -1121,8 +1121,8 @@ export function runDoctor() {
     { id: "styles/primitives.css", files: [path.join(root, "packages/styles/primitives.css")], maxRawBytes: 184 * 1024, maxGzipBytes: 32 * 1024 },
     { id: "styles/domain.css", files: [path.join(root, "packages/styles/domain.css")], maxRawBytes: 112 * 1024, maxGzipBytes: 24 * 1024 },
     { id: "styles/micro.css", files: [path.join(root, "packages/styles/micro.css")], maxRawBytes: 80 * 1024, maxGzipBytes: 18 * 1024 },
-    // v1.45.2: +4KB raw on core.css for zero-CLS dense UiTrendChart legend, adaptive single-row UiTopbar/UiPageCommandBar & responsive block UiSegmentedControl; gzip cap unchanged.
-    { id: "styles/core.css", files: [path.join(root, "packages/styles/core.css")], maxRawBytes: 330 * 1024, maxGzipBytes: 52 * 1024 },
+    // v26.1230.1: +6KB raw on core.css for UiTabs variant="folder", 5 desktop sidebar morphologies & zero-blur ambient sweep in app-shell.css; gzip cap unchanged.
+    { id: "styles/core.css", files: [path.join(root, "packages/styles/core.css")], maxRawBytes: 336 * 1024, maxGzipBytes: 52 * 1024 },
     { id: "styles/languages.css", files: [path.join(root, "packages/styles/languages.css")], maxRawBytes: 68 * 1024, maxGzipBytes: 14 * 1024 },
     { id: "styles/effects.css", files: [path.join(root, "packages/styles/effects.css")], maxRawBytes: 64 * 1024, maxGzipBytes: 14 * 1024 },
     { id: "styles/ai.css", files: [path.join(root, "packages/styles/ai.css")], maxRawBytes: 62 * 1024, maxGzipBytes: 12 * 1024 },
@@ -1131,7 +1131,8 @@ export function runDoctor() {
     { id: "styles/desktop-shell.css", files: [path.join(root, "packages/styles/desktop-shell.css")], maxRawBytes: 28 * 1024, maxGzipBytes: 6 * 1024 },
     { id: "effects/index.js", files: [path.join(root, "packages/effects/index.js")], maxRawBytes: 80 * 1024, maxGzipBytes: 22 * 1024 },
     { id: "stream/index.js", files: [path.join(root, "packages/stream/index.js")], maxRawBytes: 16 * 1024, maxGzipBytes: 6 * 1024 },
-    { id: "ui/dist/*.js", files: collectJsFiles(path.join(root, "packages/ui/dist")), maxRawBytes: 752 * 1024, maxGzipBytes: 184 * 1024 },
+    // v26.1230.1: +4KB raw on ui/dist for UiTabs folder variant & sidebar/ambient shell controls; gzip cap unchanged.
+    { id: "ui/dist/*.js", files: collectJsFiles(path.join(root, "packages/ui/dist")), maxRawBytes: 756 * 1024, maxGzipBytes: 184 * 1024 },
     // v1.45.0: +5 React parity components (UiSpotlight, UiLayout, UiResizable, UiTransition, UiMotionSurface) + popover calendar/portal select.
     { id: "react/dist/**/*.js", files: collectJsFiles(path.join(root, "packages/react/dist")), maxRawBytes: 820 * 1024, maxGzipBytes: 180 * 1024 },
   ];

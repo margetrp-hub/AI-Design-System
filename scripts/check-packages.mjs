@@ -73,7 +73,7 @@ writeFileSync(
   path.join(consumer, "package.json"),
   JSON.stringify(
     {
-      name: "design-ui-consumer-check",
+      name: "craft-ui-consumer-check",
       private: true,
       type: "module",
       scripts: {

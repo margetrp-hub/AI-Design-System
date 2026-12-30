@@ -22,6 +22,7 @@
 - **UiBadge**：新增 `value` + `pop`，数值变化时弹性 pop（红点/未读数）。
 - **UiInput**：`error` 出现/变化时抖动一次 + 错误文案滑入，不丢焦点。
 - **UiSkeleton**：内容到达时骨架→内容交叉淡入（blur-up）。
+- **UiTabs**：支持 `variant="line" | "segment" | "folder"`；`folder` 文件夹标签栏以左右夹板圆角扣出外凹连接，切换时文字固定、仅改左右夹板亚像素宽度，向右切右块 `240ms` 先让位、左块 `420ms` 后跟上（向左切互换）形成弹性伸缩感。
 - **UiSwitch / UiCheckbox / UiRadio**：滑块弹簧过冲 + 按压拉伸；复选对勾描出；单选圆点 pop。
 - **Toast**：堆叠成摞、悬停展开（`data-stacked`），撤销/暂停/进度沿用既有 API。
 - **UiCommand**：高亮项滑动跟随。

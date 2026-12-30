@@ -855,6 +855,136 @@ export function trackDualSpringIndicator(host, options = {}) {
   };
 }
 
+export function trackFolderTabsIndicator(host, options = {}) {
+  if (!host || typeof window === "undefined") return () => {};
+  const selector =
+    options.selector ??
+    '[data-state="active"], [aria-selected="true"], [aria-current="page"]';
+  const leadMs = clamp(options.leadMs, 0, 1200, 240);
+  const trailMs = clamp(options.trailMs, 0, 1600, 420);
+  const reduce = window.matchMedia?.("(prefers-reduced-motion: reduce)");
+  let initialized = false;
+  let lastCenter = 0;
+  let measureRaf = 0;
+  let armRaf = 0;
+
+  const isReducedMotion = () => {
+    if (reduce?.matches) return true;
+    const motion = host.closest?.("[data-ui-motion]")?.getAttribute("data-ui-motion");
+    return motion === "none" || motion === "reduced";
+  };
+
+  const applyWidths = (leftW, rightW, instant, movingRight) => {
+    const safeLeft = Math.max(0, leftW);
+    const safeRight = Math.max(0, rightW);
+    const leftDur = instant ? 0 : movingRight ? trailMs : leadMs;
+    const rightDur = instant ? 0 : movingRight ? leadMs : trailMs;
+    host.style.setProperty("--ui-folder-left-w", `${safeLeft.toFixed(2)}px`);
+    host.style.setProperty("--ui-folder-right-w", `${safeRight.toFixed(2)}px`);
+    host.style.setProperty("--ui-folder-left-dur", `${leftDur}ms`);
+    host.style.setProperty("--ui-folder-right-dur", `${rightDur}ms`);
+    if (safeLeft <= 0.5) host.dataset.folderEdgeLeft = "true";
+    else delete host.dataset.folderEdgeLeft;
+    if (safeRight <= 0.5) host.dataset.folderEdgeRight = "true";
+    else delete host.dataset.folderEdgeRight;
+    host.dataset.folderReady = "true";
+  };
+
+  const measure = (forceInstant = false) => {
+    const selected = host.querySelector(selector);
+    if (!selected) {
+      delete host.dataset.folderReady;
+      delete host.dataset.folderAnimated;
+      return;
+    }
+    const hostRect = host.getBoundingClientRect();
+    const tabRect = selected.getBoundingClientRect();
+    const totalW = Math.max(host.scrollWidth || 0, hostRect.width || 0);
+    if (totalW <= 0 || tabRect.width <= 0) return;
+
+    const rawLeft = tabRect.left - hostRect.left + (host.scrollLeft || 0);
+    const leftW = Math.max(0, Math.min(totalW, rawLeft));
+    const rightW = Math.max(0, totalW - (leftW + tabRect.width));
+    const center = leftW + tabRect.width / 2;
+    const instant = forceInstant || !initialized || isReducedMotion() || document.hidden;
+    const movingRight = center >= lastCenter;
+
+    lastCenter = center;
+    applyWidths(leftW, rightW, instant, movingRight);
+
+    if (!initialized) {
+      initialized = true;
+      cancelAnimationFrame(armRaf);
+      armRaf = requestAnimationFrame(() => {
+        armRaf = 0;
+        if (host.isConnected) host.dataset.folderAnimated = "true";
+      });
+    }
+  };
+
+  const scheduleMeasure = (forceInstant = false) => {
+    if (measureRaf) cancelAnimationFrame(measureRaf);
+    measureRaf = requestAnimationFrame(() => {
+      measureRaf = 0;
+      measure(forceInstant);
+    });
+  };
+
+  const observeTargets = () => {
+    resize.disconnect();
+    resize.observe(host);
+    host.querySelectorAll('[role="tab"], button, a').forEach((el) =>
+      resize.observe(el),
+    );
+  };
+
+  const onResize = () => scheduleMeasure(true);
+  const resize = new ResizeObserver(onResize);
+  const mutation = new MutationObserver((records) => {
+    if (
+      !Array.isArray(records) ||
+      records.length === 0 ||
+      records.some((r) => r.type === "childList")
+    ) {
+      observeTargets();
+    }
+    measure(false);
+  });
+
+  observeTargets();
+  mutation.observe(host, {
+    subtree: true,
+    attributes: true,
+    attributeFilter: ["data-state", "aria-selected", "aria-current"],
+    childList: true,
+  });
+  const onReduceChange = () => measure(true);
+  reduce?.addEventListener?.("change", onReduceChange);
+  const onFontsReady = () => {
+    if (host.isConnected) measure(true);
+  };
+  document.fonts?.ready?.then?.(onFontsReady);
+  measure(true);
+
+  return () => {
+    cancelAnimationFrame(measureRaf);
+    cancelAnimationFrame(armRaf);
+    measureRaf = 0;
+    armRaf = 0;
+    resize.disconnect();
+    mutation.disconnect();
+    reduce?.removeEventListener?.("change", onReduceChange);
+    delete host.dataset.folderReady;
+    delete host.dataset.folderAnimated;
+    delete host.dataset.folderEdgeLeft;
+    delete host.dataset.folderEdgeRight;
+    host.style.removeProperty("--ui-folder-left-w");
+    host.style.removeProperty("--ui-folder-right-w");
+    host.style.removeProperty("--ui-folder-left-dur");
+    host.style.removeProperty("--ui-folder-right-dur");
+  };
+}
+
 function parseRgbChannels(color) {
   if (typeof color !== "string") return null;
   const raw = color.trim();

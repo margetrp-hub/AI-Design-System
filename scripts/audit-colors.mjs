@@ -72,7 +72,7 @@ const STATUS_NAMES = ["success", "warning", "danger", "info"];
 // Hex (3/4/6/8 digits) or rgb()/rgba()/hsl()/hsla() functional notation.
 // `color-mix(in srgb, ...)` does not match: there is no `rgb(` token in it.
 const COLOR_RE =
-  /#[0-9a-fA-F]{3,8}\b|\brgba?\([^()]*\)|\bhsla?\([^()]*\)/g;
+  /(?<!&)#[0-9a-fA-F]{3,8}\b|\brgba?\([^()]*\)|\bhsla?\([^()]*\)/g;
 const STATUS_FALLBACK_RE =
   /var\(\s*--ui-(success|warning|danger|info)(-soft)?\s*,\s*(#[0-9a-fA-F]{3,8}\b|rgba?\([^()]*\)|hsla?\([^()]*\))/g;
 const CUSTOM_PROPERTY_RE = /(--[\w-]+)\s*:/g;

@@ -144,7 +144,7 @@
   .ui-liquid-glass::after { display: none; }
 }
 
-/* ---- ops sync: state / overlay / base tokens (definition layer) ---- */
+/* ---- State, overlay & surface interaction tokens (definition layer) ---- */
 :where(.ui-theme) {
   --ui-overlay-surface: color-mix(in srgb, var(--ui-surface) 98.6%, var(--ui-text));
   --ui-overlay-backdrop: rgba(9, 11, 16, 0.62);
@@ -156,7 +156,7 @@
   --ui-state-selected-border: color-mix(in srgb, var(--ui-accent) 28%, transparent);
   --ui-state-dur: calc(var(--ui-normal) * var(--ui-motion-speed, 1));
 }
-:where(.ui-theme[data-ui-mode="dark"]) {
+:where(.ui-theme:is([data-ui-mode="dark"], [data-theme="dark"], .dark)) {
   --ui-overlay-backdrop: rgba(9, 11, 16, 0.74);
   --ui-overlay-muted: color-mix(in srgb, var(--ui-text) 80%, transparent);
 }

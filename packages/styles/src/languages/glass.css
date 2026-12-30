@@ -184,6 +184,11 @@
   .ui-checkbox[data-state="checked"],.ui-radio:checked,.ui-radio[data-state="checked"] {
     box-shadow:0 0 0 3px color-mix(in srgb,var(--_d) 18%,#0000)
   }
+  .ui-tabs[data-variant="folder"] {
+    border-color:var(--ge);
+    --ui-folder-surface:var(--_a);
+    --ui-folder-track:color-mix(in srgb,var(--ui-canvas) 82%,var(--ui-text) 10%)
+  }
   .ui-tabs-list {
     border-bottom-color:var(--ge)
   }

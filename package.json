@@ -1,7 +1,7 @@
 {
   "name": "ai-design-system",
   "private": true,
-  "version": "26.1229.2",
+  "version": "26.1230.1",
   "author": "OHLao",
   "type": "module",
   "workspaces": [

@@ -115,6 +115,10 @@ export interface UiMessageBundle {
     readonly glassRegular: string;
     readonly glassTinted: string;
     readonly glassTransparencyLabel: string;
+    readonly sidebarVariantLabel: string;
+    readonly ambientLightLabel: string;
+    readonly ambientOff: string;
+    readonly ambientSoft: string;
   };
 }
 

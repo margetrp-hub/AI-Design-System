@@ -52,6 +52,17 @@ export function trackDualSpringIndicator(
   host: HTMLElement,
   options?: DualSpringIndicatorOptions,
 ): () => void;
+export interface FolderTabsIndicatorOptions {
+  selector?: string;
+  /** Leading flank duration in ms (default 240). */
+  leadMs?: number;
+  /** Trailing flank duration in ms (default 420). */
+  trailMs?: number;
+}
+export function trackFolderTabsIndicator(
+  host: HTMLElement,
+  options?: FolderTabsIndicatorOptions,
+): () => void;
 export interface HeaderContrastResult {
   luminance: number;
   tone: "dark" | "light";

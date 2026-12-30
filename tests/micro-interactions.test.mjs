@@ -123,4 +123,10 @@ test("app shell standard件 export on both frameworks", () => {
       `languages/${lang}.css @scope must exclude [data-material="liquid"] so liquid glass lens stays translucent`,
     );
   }
+  // Folder Tabs: dual flanking blocks with concave inner fillets and asymmetric lead/trail transitions
+  const navCss = read("packages/styles/src/primitives/navigation-and-menus.css");
+  assert.ok(navCss.includes('.ui-tabs[data-variant="folder"]'), "navigation-and-menus.css must define UiTabs folder variant");
+  assert.ok(navCss.includes("border-bottom-right-radius: var(--ui-folder-fillet)"), "left folder flank must carve outer concave corner via border-bottom-right-radius");
+  assert.ok(navCss.includes("border-bottom-left-radius: var(--ui-folder-fillet)"), "right folder flank must carve outer concave corner via border-bottom-left-radius");
+  assert.ok(navCss.includes("--ui-folder-left-dur") && navCss.includes("--ui-folder-right-dur"), "folder flanks must drive asymmetric lead/trail width transitions");
 });

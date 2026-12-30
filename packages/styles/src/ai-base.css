@@ -1156,7 +1156,7 @@
   }
 }
 
-/* ==================== UiCritiqueCard (image-sub2api-studio) ==================== */
+/* ==================== UiCritiqueCard ==================== */
 .ui-critique-card {
   display: grid;
   gap: var(--ui-space-25);
@@ -1278,7 +1278,7 @@
   justify-content: flex-end;
 }
 
-/* ==================== UiPreviewBanner (craft-workshop) ==================== */
+/* ==================== UiPreviewBanner ==================== */
 .ui-preview-banner {
   display: flex;
   align-items: center;
@@ -1372,7 +1372,7 @@
   font-size: var(--ui-font-xs);
 }
 
-/* ==================== UiThemeTokenEditor (craft-workshop) ==================== */
+/* ==================== UiThemeTokenEditor ==================== */
 .ui-token-editor {
   display: grid;
   gap: var(--ui-space-3);

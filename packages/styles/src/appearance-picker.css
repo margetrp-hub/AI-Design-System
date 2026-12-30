@@ -589,6 +589,18 @@
   background: color-mix(in srgb, var(--ui-soft) 45%, transparent);
 }
 
+.ui-ap-seg-group.ui-ap-sidebar-seg {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  width: 100%;
+  max-width: none;
+}
+
+.ui-ap-seg-group.ui-ap-sidebar-seg .ui-ap-seg-btn {
+  padding: 0 var(--ui-space-1);
+}
+
 .ui-ap-seg-btn {
   display: inline-flex;
   align-items: center;

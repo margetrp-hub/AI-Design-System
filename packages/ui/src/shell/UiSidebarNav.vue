@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { useId } from "vue";
+import type { SidebarVariant } from "@ai-design-system/tokens/appearance-presets";
 
 export type SidebarIconMotion =
   | "swing"
@@ -9,6 +10,8 @@ export type SidebarIconMotion =
   | "bounce"
   | "wiggle"
   | "spin";
+
+export type SidebarNavVariant = SidebarVariant;
 
 export interface SidebarNavItem {
   id: string;
@@ -25,8 +28,9 @@ withDefaults(
     items: ReadonlyArray<SidebarNavItem>;
     label?: string;
     collapsed?: boolean;
+    variant?: SidebarNavVariant;
   }>(),
-  { collapsed: false },
+  { collapsed: false, variant: "classic" },
 );
 
 const uid = useId();
@@ -36,6 +40,7 @@ const uid = useId();
   <nav
     class="ui-sidebar-nav"
     :data-collapsed="collapsed ? 'true' : undefined"
+    :data-variant="variant !== 'classic' ? variant : undefined"
     :aria-label="label || '侧边导航'"
   >
     <button

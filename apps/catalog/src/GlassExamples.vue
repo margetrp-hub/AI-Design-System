@@ -666,7 +666,7 @@ function onPuckUp() {
   height: 320px;
   border: 24px solid rgba(125, 211, 252, 0.28);
   border-radius: 50%;
-  box-shadow: inset 0 2px 10px rgba(255, 255, 255, 0.24), 0 24px 48px rgba(15, 23, 42, 0.35);
+  box-shadow: inset 0 2px 10px rgba(255, 255, 255, 0.24), 0 24px 48px rgba(0, 0, 0, 0.32);
 }
 .glass-art-orb {
   position: absolute;
@@ -676,7 +676,7 @@ function onPuckUp() {
   height: 190px;
   border-radius: 50%;
   background: radial-gradient(circle at 32% 30%, rgba(224, 242, 254, 0.85), rgba(56, 189, 248, 0.65) 58%, rgba(14, 116, 144, 0.8) 100%);
-  box-shadow: 0 20px 44px rgba(15, 23, 42, 0.35);
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.32);
 }
 
 /* Genuine Glisse TabBar: neutral silver-white / deep charcoal capsule + synced blue clip-row + lifted magnifying lens */

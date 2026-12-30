@@ -10,7 +10,10 @@ import {
   type ReactNode,
 } from "react";
 import { createPortal } from "react-dom";
-import { trackDualSpringIndicator } from "@ai-design-system/effects";
+import {
+  trackDualSpringIndicator,
+  trackFolderTabsIndicator,
+} from "@ai-design-system/effects";
 import { classes, useUiPortalThemeProps, UiButton } from "../primitives/primitives.js";
 
 const overlayStack: symbol[] = [];
@@ -64,9 +67,9 @@ export interface UiTabsProps {
   value?: string;
   defaultValue?: string;
   onValueChange?: (value: string) => void;
-  variant?: "line" | "segment";
+  variant?: "line" | "segment" | "folder";
   size?: "sm" | "md";
-  block?: boolean;
+  block?: boolean | "responsive";
   hidePanels?: boolean;
   activationMode?: "automatic" | "manual";
   elastic?: boolean;
@@ -103,7 +106,14 @@ export function UiTabs({
   const listRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
-    if (!elastic || !listRef.current) return;
+    if (!listRef.current) return;
+    if (variant === "folder") {
+      return trackFolderTabsIndicator(
+        listRef.current,
+        elastic ? {} : { leadMs: 0, trailMs: 0 },
+      );
+    }
+    if (!elastic) return;
     return trackDualSpringIndicator(listRef.current);
   }, [elastic, variant, items, block, size]);
 
@@ -136,12 +146,12 @@ export function UiTabs({
       className={classes("ui-tabs", className)}
       data-variant={variant}
       data-size={size}
-      data-block={block ? "true" : undefined}
+      data-block={block === "responsive" ? "responsive" : block ? "true" : undefined}
     >
       <div
         ref={listRef}
-        className={classes("ui-tabs-list", edgeFade && "ui-scroll-x")}
-        data-edge-fade={edgeFade ? "true" : undefined}
+        className={classes("ui-tabs-list", edgeFade && variant !== "folder" && "ui-scroll-x")}
+        data-edge-fade={edgeFade && variant !== "folder" ? "true" : undefined}
         style={
           fadeSize
             ? ({ "--ui-tabs-fade-size": fadeSize } as CSSProperties)
@@ -150,6 +160,13 @@ export function UiTabs({
         role="tablist"
         aria-label={label}
       >
+        {variant === "folder" ? (
+          <>
+            <span className="ui-tab-folder-active" aria-hidden="true" />
+            <span className="ui-tab-folder-flank" data-side="left" aria-hidden="true" />
+            <span className="ui-tab-folder-flank" data-side="right" aria-hidden="true" />
+          </>
+        ) : null}
         {items.map((item, index) => {
           const active = current === item.value;
           return (
@@ -177,7 +194,7 @@ export function UiTabs({
             </button>
           );
         })}
-        {elastic ? (
+        {elastic && variant !== "folder" ? (
           <span className="ui-tabs-indicator" aria-hidden="true" />
         ) : null}
       </div>

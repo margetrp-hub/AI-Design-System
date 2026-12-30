@@ -17,6 +17,7 @@ import {
   ALL_FONTS,
   ALL_PALETTES,
   CURATED_THEME_PACK_IDS,
+  DEFAULT_AMBIENT_MODES,
   DEFAULT_BUNDLES,
   DEFAULT_DECORATIONS,
   DEFAULT_DENSITIES,
@@ -26,6 +27,7 @@ import {
   DEFAULT_FONT_STOPS,
   DEFAULT_GLASS_VARIANTS,
   DEFAULT_PALETTES,
+  DEFAULT_SIDEBAR_VARIANTS,
   EXTENDED_BUNDLES,
   LEGACY_THEME_PACK_ALIASES,
   THEME_PACKS,
@@ -37,6 +39,8 @@ import {
   resolveThemePack,
   suppressThemeSwitchTransitions,
   withThemeTransition,
+  type AmbientBreath,
+  type AppearanceAmbientOption,
   type AppearanceBundleOption,
   type AppearanceBundlePreview,
   type AppearanceDecorationOption,
@@ -47,8 +51,10 @@ import {
   type AppearanceGlassVariantOption,
   type AppearancePaletteOption,
   type AppearanceRootState,
+  type AppearanceSidebarVariantOption,
   type AppearanceTab,
   type ApplyAppearanceOptions,
+  type SidebarVariant,
   type ThemePackName,
   type ThemePackOption,
 } from "@ai-design-system/tokens/appearance-presets";
@@ -59,6 +65,7 @@ export {
   ALL_FONTS,
   ALL_PALETTES,
   CURATED_THEME_PACK_IDS,
+  DEFAULT_AMBIENT_MODES,
   DEFAULT_BUNDLES,
   DEFAULT_DECORATIONS,
   DEFAULT_FONT_STOPS,
@@ -68,6 +75,7 @@ export {
   DEFAULT_GLASS_VARIANTS,
   DEFAULT_PALETTES,
   DEFAULT_FONTS,
+  DEFAULT_SIDEBAR_VARIANTS,
   EXTENDED_BUNDLES,
   LEGACY_THEME_PACK_ALIASES,
   THEME_PACKS,
@@ -77,6 +85,8 @@ export {
   resolveThemePack,
   suppressThemeSwitchTransitions,
   withThemeTransition,
+  type AmbientBreath,
+  type AppearanceAmbientOption,
   type AppearanceTab,
   type AppearanceBundlePreview,
   type AppearanceBundleOption,
@@ -88,7 +98,9 @@ export {
   type AppearanceDensityOption,
   type AppearanceFontSizeStop,
   type AppearanceRootState,
+  type AppearanceSidebarVariantOption,
   type ApplyAppearanceOptions,
+  type SidebarVariant,
   type ThemePackName,
   type ThemePackOption,
 };
@@ -112,6 +124,12 @@ export interface UiAppearancePickerProps {
   font?: string;
   fontSize?: number;
   density?: "comfortable" | "compact";
+  sidebarVariant?: SidebarVariant;
+  sidebarVariants?: ReadonlyArray<AppearanceSidebarVariantOption>;
+  showSidebarControls?: boolean;
+  ambientBreath?: AmbientBreath;
+  ambientModes?: ReadonlyArray<AppearanceAmbientOption>;
+  showAmbientControl?: boolean;
   bundles?: ReadonlyArray<AppearanceBundleOption>;
   moreBundles?: ReadonlyArray<AppearanceBundleOption>;
   showMoreBundles?: boolean;
@@ -152,6 +170,8 @@ export interface UiAppearancePickerProps {
   onFontChange?: (font: string) => void;
   onFontSizeChange?: (fontSize: number) => void;
   onDensityChange?: (density: "comfortable" | "compact") => void;
+  onSidebarVariantChange?: (variant: SidebarVariant) => void;
+  onAmbientBreathChange?: (ambient: AmbientBreath) => void;
   onReset?: () => void;
 }
 
@@ -216,6 +236,15 @@ const EN_STOP_LABELS: Record<number, string> = {
   15: "M",
   16: "L",
   17: "XL",
+};
+
+const EN_SIDEBAR_LABELS: Record<string, string> = {
+  classic: "Classic",
+  "floating-islands": "Islands",
+  frameless: "Open",
+  "magnetic-rail": "Rail",
+  "spatial-capsule": "Pill",
+  "fluid-ribbon": "Ribbon",
 };
 
 function CheckMark() {
@@ -285,6 +314,12 @@ export function UiAppearancePicker({
   font = "geist",
   fontSize = 15,
   density = "comfortable",
+  sidebarVariant,
+  sidebarVariants = DEFAULT_SIDEBAR_VARIANTS,
+  showSidebarControls = false,
+  ambientBreath,
+  ambientModes = DEFAULT_AMBIENT_MODES,
+  showAmbientControl = false,
   bundles = ALL_BUNDLES,
   moreBundles,
   showMoreBundles = false,
@@ -322,6 +357,8 @@ export function UiAppearancePicker({
   onFontChange,
   onFontSizeChange,
   onDensityChange,
+  onSidebarVariantChange,
+  onAmbientBreathChange,
   onReset,
 }: UiAppearancePickerProps) {
   const baseId = useId();
@@ -346,6 +383,12 @@ export function UiAppearancePicker({
   );
   const [localTransparency, setLocalTransparency] = useState<number>(() => clampTransparencyVal(transparency, 86));
   const [localDecoration, setLocalDecoration] = useState<string>(decoration ?? "none");
+  const [localSidebarVariant, setLocalSidebarVariant] = useState<SidebarVariant>(
+    sidebarVariant ?? "floating-islands",
+  );
+  const [localAmbientBreath, setLocalAmbientBreath] = useState<AmbientBreath>(
+    ambientBreath ?? "soft",
+  );
   const isDraggingRef = useRef(false);
   const transparencyRafRef = useRef(0);
   const pendingFrostRef = useRef<number | null>(null);
@@ -387,7 +430,6 @@ export function UiAppearancePicker({
       }
       if (variantChanged) {
         el.setAttribute("data-ui-glass", nextVariant);
-        el.setAttribute("data-ui-glass-variant", nextVariant);
       }
     }
     if (variantChanged && glassSegGroupRef.current) {
@@ -486,6 +528,14 @@ export function UiAppearancePicker({
   }, [decoration]);
 
   useEffect(() => {
+    if (sidebarVariant !== undefined) setLocalSidebarVariant(sidebarVariant);
+  }, [sidebarVariant]);
+
+  useEffect(() => {
+    if (ambientBreath !== undefined) setLocalAmbientBreath(ambientBreath);
+  }, [ambientBreath]);
+
+  useEffect(() => {
     if (forceGlass === undefined || typeof document === "undefined") return;
     for (const el of collectGlassRoots()) {
       if (forceGlass) el.setAttribute("data-ui-force-glass", "true");
@@ -562,6 +612,38 @@ export function UiAppearancePicker({
     return item.label;
   };
 
+  const activeSidebarVariant: SidebarVariant = sidebarVariant ?? localSidebarVariant;
+  const activeAmbientBreath: AmbientBreath = ambientBreath ?? localAmbientBreath;
+
+  const labelForSidebarVariant = (item: AppearanceSidebarVariantOption): string => {
+    if (isEn && EN_SIDEBAR_LABELS[item.value]) return EN_SIDEBAR_LABELS[item.value];
+    return item.label;
+  };
+
+  const labelForAmbientMode = (item: AppearanceAmbientOption): string =>
+    item.value === "off" ? msg.ambientOff : msg.ambientSoft;
+
+  const foundSidebarVariant = sidebarVariants.find((item) => item.value === activeSidebarVariant);
+  const activeSidebarVariantLabel = foundSidebarVariant
+    ? labelForSidebarVariant(foundSidebarVariant)
+    : activeSidebarVariant;
+
+  const selectSidebarVariant = (next: SidebarVariant) => {
+    setLocalSidebarVariant(next);
+    onSidebarVariantChange?.(next);
+    if (!onSidebarVariantChange) {
+      applyAppearanceToRoot({ sidebarVariant: next });
+    }
+  };
+
+  const selectAmbientBreath = (next: AmbientBreath) => {
+    setLocalAmbientBreath(next);
+    onAmbientBreathChange?.(next);
+    if (!onAmbientBreathChange) {
+      applyAppearanceToRoot({ ambientBreath: next });
+    }
+  };
+
   const labelForGlassTier = (tier: "clear" | "regular" | "tinted") =>
     tier === "clear" ? msg.glassClear : tier === "regular" ? msg.glassRegular : msg.glassTinted;
 
@@ -624,6 +706,9 @@ export function UiAppearancePicker({
     guardThemeSwitch();
     setLocalGlassVariant("clear");
     setLocalTransparency(86);
+    setLocalDecoration("none");
+    setLocalSidebarVariant("floating-islands");
+    setLocalAmbientBreath("soft");
     onReset?.();
   };
 
@@ -730,6 +815,8 @@ export function UiAppearancePicker({
   const hasActiveStop = fontSizeStops.some((s) => s.value === safeSize);
   const hasActiveFont = fonts.some((f) => f.value === font);
   const hasActiveDensity = densities.some((d) => d.value === density);
+  const hasActiveSidebarVariant = sidebarVariants.some((s) => s.value === activeSidebarVariant);
+  const hasActiveAmbient = ambientModes.some((a) => a.value === activeAmbientBreath);
 
   const setOpenState = useCallback(
     (next: boolean, restoreFocus = false) => {
@@ -1261,7 +1348,62 @@ export function UiAppearancePicker({
               </div>
             </div>
           ) : null}
+
+          {showAmbientControl && ambientModes.length > 0 ? (
+            <div className="ui-ap-compact-row">
+              <span className="ui-ap-section-label">{msg.ambientLightLabel}</span>
+              <div className="ui-ap-seg-group" role="group" aria-label={msg.ambientLightLabel}>
+                {ambientModes.map((item, idx) => (
+                  <button
+                    key={item.value}
+                    type="button"
+                    className="ui-ap-seg-btn"
+                    title={item.description || labelForAmbientMode(item)}
+                    data-active={activeAmbientBreath === item.value ? "true" : undefined}
+                    aria-pressed={activeAmbientBreath === item.value}
+                    tabIndex={rovingTabIndex(activeAmbientBreath === item.value, idx, hasActiveAmbient)}
+                    onClick={() => selectAmbientBreath(item.value)}
+                  >
+                    {labelForAmbientMode(item)}
+                  </button>
+                ))}
+              </div>
+            </div>
+          ) : null}
         </div>
+
+        {showSidebarControls && sidebarVariants.length > 0 ? (
+          <div className="ui-ap-section">
+            <div className="ui-ap-section-head">
+              <span className="ui-ap-section-label">{msg.sidebarVariantLabel}</span>
+              <span className="ui-ap-section-meta">{activeSidebarVariantLabel}</span>
+            </div>
+            <div
+              className="ui-ap-seg-group ui-ap-sidebar-seg"
+              role="group"
+              aria-label={msg.sidebarVariantLabel}
+            >
+              {sidebarVariants.map((item, idx) => (
+                <button
+                  key={item.value}
+                  type="button"
+                  className="ui-ap-seg-btn"
+                  title={item.description || labelForSidebarVariant(item)}
+                  data-active={activeSidebarVariant === item.value ? "true" : undefined}
+                  aria-pressed={activeSidebarVariant === item.value}
+                  tabIndex={rovingTabIndex(
+                    activeSidebarVariant === item.value,
+                    idx,
+                    hasActiveSidebarVariant,
+                  )}
+                  onClick={() => selectSidebarVariant(item.value)}
+                >
+                  {labelForSidebarVariant(item)}
+                </button>
+              ))}
+            </div>
+          </div>
+        ) : null}
       </div>
 
       <div className="ui-ap-foot">

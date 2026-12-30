@@ -65,6 +65,28 @@ export interface AppearanceGlassVariantOption {
   description?: string;
 }
 
+export type SidebarVariant =
+  | "classic"
+  | "floating-islands"
+  | "frameless"
+  | "magnetic-rail"
+  | "spatial-capsule"
+  | "fluid-ribbon";
+
+export type AmbientBreath = "off" | "soft";
+
+export interface AppearanceSidebarVariantOption {
+  value: SidebarVariant;
+  label: string;
+  description?: string;
+}
+
+export interface AppearanceAmbientOption {
+  value: AmbientBreath;
+  label: string;
+  description?: string;
+}
+
 export interface AppearanceDensityOption {
   value: "comfortable" | "compact";
   label: string;
@@ -113,6 +135,8 @@ export interface AppearanceRootState {
   motion?: string;
   pack?: string | null;
   fontSize?: number;
+  sidebarVariant?: SidebarVariant;
+  ambientBreath?: AmbientBreath;
 }
 
 export interface ApplyAppearanceOptions {
@@ -125,6 +149,8 @@ export const DEFAULT_FONT_STOPS: ReadonlyArray<AppearanceFontSizeStop>;
 export const DEFAULT_FONT_SIZE_STOPS: ReadonlyArray<AppearanceFontSizeStop>;
 export const DEFAULT_GLASS_VARIANTS: ReadonlyArray<AppearanceGlassVariantOption>;
 export const DEFAULT_DENSITIES: ReadonlyArray<AppearanceDensityOption>;
+export const DEFAULT_SIDEBAR_VARIANTS: ReadonlyArray<AppearanceSidebarVariantOption>;
+export const DEFAULT_AMBIENT_MODES: ReadonlyArray<AppearanceAmbientOption>;
 export const DEFAULT_DESIGNS: ReadonlyArray<AppearanceDesignOption>;
 export const DEFAULT_PALETTES: ReadonlyArray<AppearancePaletteOption>;
 export const ALL_PALETTES: ReadonlyArray<AppearancePaletteOption>;

@@ -10,22 +10,20 @@ const checkOnly = process.argv.includes("--check");
 
 const read = (file) => readFileSync(file, "utf8").replaceAll("\r\n", "\n");
 
-const allDesigns = [
+const designLanguages = [
   "base",
   "ios",
-  "glass",
-  "material",
   "geist",
+  "astryx",
   "carbon",
   "atelier",
-  "astryx",
+  "glass",
+  "material",
   "brutal",
   "nexus",
   "bento",
   "obsidian",
 ];
-
-const tier1Designs = ["base", "ios", "geist", "astryx", "carbon", "atelier", "glass", "material", "brutal", "nexus", "bento", "obsidian"];
 
 function splitTopLevelBlocks(cssText) {
   const blocks = [];
@@ -242,9 +240,13 @@ const stripComments = (css) =>
     .join("\n")
     .replace(/,\s+/g, ",")
     .replace(/\s*\{\s*/g, "{")
-    .replace(/((?:--[a-z0-9-]+|padding[a-z-]*|margin[a-z-]*|border[a-z-]*|background[a-z-]*|box-shadow|transition|transform|gap|display|position|width|height|min-[a-z]+|max-[a-z]+|font-[a-z-]+|align-[a-z-]+|justify-[a-z-]+|flex[a-z-]*|grid-[a-z-]+)):\s+/g, "$1:")
+    .replace(/(^|[;{]\s*)(--[a-z0-9-]+|padding[a-z-]*|margin[a-z-]*|border[a-z-]*|background[a-z-]*|box-shadow|transition|transform|gap|display|position|width|height|min-[a-z]+|max-[a-z]+|font-[a-z-]+|align-[a-z-]+|justify-[a-z-]+|flex[a-z-]*|grid-[a-z-]+|color|opacity|overflow[a-z-]*|cursor|z-index|inset[a-z-]*|top|right|bottom|left|line-height|letter-spacing|text-[a-z-]+|white-space|pointer-events|user-select|outline[a-z-]*|animation[a-z-]*|will-change|box-sizing|content|fill|stroke[a-z-]*|vertical-align|visibility|isolation|contain|object-fit|aspect-ratio|scrollbar-[a-z-]+|touch-action|scroll-[a-z-]+|resize|list-style|word-break|overflow-wrap|place-[a-z-]+):\s+/gm, "$1$2:")
+    .replace(/\s*([>~])\s*/g, "$1")
     .replace(/;\s+/g, ";")
-    .replace(/\s*\}/g, "}");
+    .replace(/\{\n/g, "{")
+    .replace(/\s*\}/g, "}")
+    .replace(/\n(?=[.#:\[@a-zA-Z])/g, (m, offset, str) => (str[offset - 1] === "}" ? "" : "\n"))
+    .replace(/\s*\}\n/g, "}");
 const coreOut =
   bannerCore +
   stripComments(coreLayers.join("\n\n")) +
@@ -351,15 +353,11 @@ const expectedFiles = new Map([
   [path.join(stylesDir, "languages.css"), languagesCss],
 ]);
 
-for (const design of tier1Designs) {
+for (const design of designLanguages) {
   expectedFiles.set(
     path.join(langOutDir, `${design}.css`),
     buildLanguageSubset(languagesCss, design),
   );
-}
-
-if (!allDesigns.includes("base")) {
-  throw Error("Unexpected design list");
 }
 
 let stale = [];
@@ -381,5 +379,5 @@ if (checkOnly) {
   }
   console.log(`Generated styles match source layers (${expectedFiles.size} files).`);
 } else {
-  console.log(`Built ${expectedFiles.size} style outputs (core/primitives/domain/micro/ai/kinetic/desktop-shell + ${tier1Designs.length} Tier-1 languages/*.css).`);
+  console.log(`Built ${expectedFiles.size} style outputs (core/primitives/domain/micro/ai/kinetic/desktop-shell/effects/studio/languages + ${designLanguages.length} languages/*.css).`);
 }

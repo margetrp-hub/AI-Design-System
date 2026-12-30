@@ -81,7 +81,7 @@ export { default as UiHoverDetailCard } from "./advanced/UiHoverDetailCard.vue";
 
 export { default as UiPageHeader } from "./shell/UiPageHeader.vue";
 export { default as UiSidebarNav } from "./shell/UiSidebarNav.vue";
-export type { SidebarNavItem, SidebarIconMotion } from "./shell/UiSidebarNav.vue";
+export type { SidebarNavItem, SidebarIconMotion, SidebarNavVariant } from "./shell/UiSidebarNav.vue";
 export { default as UiDesktopShell } from "./shell/UiDesktopShell.vue";
 export { default as UiPaneResizer } from "./shell/UiPaneResizer.vue";
 export { default as UiAppearancePicker } from "./shell/UiAppearancePicker.vue";
@@ -97,6 +97,7 @@ export {
   ALL_FONTS,
   ALL_PALETTES,
   CURATED_THEME_PACK_IDS,
+  DEFAULT_AMBIENT_MODES,
   DEFAULT_BUNDLES,
   DEFAULT_DECORATIONS,
   DEFAULT_DENSITIES,
@@ -105,6 +106,7 @@ export {
   DEFAULT_FONT_SIZE_STOPS,
   DEFAULT_FONT_STOPS,
   DEFAULT_PALETTES,
+  DEFAULT_SIDEBAR_VARIANTS,
   LEGACY_THEME_PACK_ALIASES,
   THEME_PACKS,
   THEME_PACK_LIST,
@@ -113,6 +115,8 @@ export {
   withThemeTransition,
 } from "./shell/UiAppearancePicker.vue";
 export type {
+  AmbientBreath,
+  AppearanceAmbientOption,
   AppearanceTab,
   AppearanceBundlePreview,
   AppearanceBundleOption,
@@ -123,7 +127,9 @@ export type {
   AppearanceDensityOption,
   AppearanceFontSizeStop,
   AppearanceRootState,
+  AppearanceSidebarVariantOption,
   ApplyAppearanceOptions,
+  SidebarVariant,
   ThemePackName,
   ThemePackOption,
 } from "./shell/UiAppearancePicker.vue";

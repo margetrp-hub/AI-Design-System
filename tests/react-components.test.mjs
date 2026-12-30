@@ -718,6 +718,14 @@ test("React themeAttributes, AI className forwarding and layered CSS exports wor
             { value: "b", label: "明细" },
           ],
         }),
+        h(ReactCore.UiTabs, {
+          label: "文件夹页签",
+          variant: "folder",
+          items: [
+            { value: "home", label: "首页", content: "首页内容" },
+            { value: "design", label: "设计稿", content: "设计稿内容" },
+          ],
+        }),
         h(ReactCore.UiFocusCards, {
           items: [
             { id: "c1", title: "主卡", summary: "重点入口" },
@@ -737,10 +745,15 @@ test("React themeAttributes, AI className forwarding and layered CSS exports wor
   assert.match(navbarHtml, /class="ui-expandable-search"/);
   assert.match(navbarHtml, /class="ui-tabs-list ui-scroll-x"/);
   assert.match(navbarHtml, /class="ui-tabs-indicator"/);
+  assert.match(navbarHtml, /data-variant="folder"/);
+  assert.match(navbarHtml, /class="ui-tab-folder-active"/);
+  assert.match(navbarHtml, /class="ui-tab-folder-flank" data-side="left"/);
+  assert.match(navbarHtml, /class="ui-tab-folder-flank" data-side="right"/);
   assert.match(navbarHtml, /class="ui-focus-cards"/);
   assert.match(navbarHtml, /data-primary="true"/);
 
   assert.equal(typeof Effects.trackDualSpringIndicator, "function");
+  assert.equal(typeof Effects.trackFolderTabsIndicator, "function");
   assert.equal(typeof Effects.observeScrollCollapse, "function");
   assert.equal(typeof Effects.observeSmartHeader, "function");
   assert.equal(typeof Effects.enableAutoHideScrollbars, "function");
@@ -847,6 +860,39 @@ test("React UiAppearancePicker SSR renders single-screen curated themes, swatch 
   assert.equal(reactApMod.DEFAULT_DESIGNS, tokenApMod.DEFAULT_DESIGNS);
   assert.equal(reactApMod.DEFAULT_PALETTES, tokenApMod.DEFAULT_PALETTES);
   assert.equal(reactApMod.DEFAULT_FONTS, tokenApMod.DEFAULT_FONTS);
+  assert.equal(reactApMod.DEFAULT_SIDEBAR_VARIANTS, tokenApMod.DEFAULT_SIDEBAR_VARIANTS);
+  assert.equal(reactApMod.DEFAULT_AMBIENT_MODES, tokenApMod.DEFAULT_AMBIENT_MODES);
+
+  const shellControlsHtml = renderToStaticMarkup(
+    h(
+      ReactCore.UiAppShell,
+      {
+        sidebarVariant: "fluid-ribbon",
+        ambient: "soft",
+        sidebar: h(ReactCore.UiSidebarNav, {
+          variant: "fluid-ribbon",
+          activeId: "home",
+          items: [{ id: "home", label: "首页" }],
+        }),
+      },
+      h(ReactCore.UiAppearancePicker, {
+        inline: true,
+        showSidebarControls: true,
+        showAmbientControl: true,
+        sidebarVariant: "fluid-ribbon",
+        ambientBreath: "soft",
+      }),
+    ),
+  );
+  assert.match(shellControlsHtml, /data-ui-sidebar="fluid-ribbon"/);
+  assert.match(shellControlsHtml, /data-ui-ambient="soft"/);
+  assert.match(shellControlsHtml, /ui-ambient-field/);
+  assert.match(shellControlsHtml, /ui-ambient-veil--1/);
+  assert.doesNotMatch(shellControlsHtml, /ui-ambient-veil--2/);
+  assert.match(shellControlsHtml, /data-variant="fluid-ribbon"/);
+  assert.match(shellControlsHtml, /ui-ap-sidebar-seg/);
+  assert.match(shellControlsHtml, /导航栏形态/);
+  assert.match(shellControlsHtml, /呼吸光场/);
 
   const liquidPickerHtml = renderToStaticMarkup(
     h(ReactCore.UiAppearancePicker, {

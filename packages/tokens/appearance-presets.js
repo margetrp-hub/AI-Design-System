@@ -18,6 +18,19 @@ export const DEFAULT_DENSITIES = Object.freeze([
   { value: "compact", label: "紧凑", description: "高密多行视野" },
 ]);
 
+export const DEFAULT_SIDEBAR_VARIANTS = Object.freeze([
+  { value: "floating-islands", label: "悬浮", description: "悬浮玻璃岛 + 无框滑行胶囊" },
+  { value: "frameless", label: "无界", description: "左侧去框融光场，主画布浮起" },
+  { value: "magnetic-rail", label: "磁吸", description: "纤细常态轨，悬停丝滑呼出" },
+  { value: "spatial-capsule", label: "胶囊", description: "垂直居中空间胶囊 + 顶栏二级条" },
+  { value: "fluid-ribbon", label: "流光", description: "丝线轨道 + 弹性流动液滴光柱" },
+]);
+
+export const DEFAULT_AMBIENT_MODES = Object.freeze([
+  { value: "off", label: "静止", description: "静态光场背景" },
+  { value: "soft", label: "轻柔", description: "多相位缓慢呼吸丝绸光场" },
+]);
+
 export const DEFAULT_DESIGNS = Object.freeze([
   { value: "base", label: "静序 · 纯平工作台", description: "零阴影纯平色块分区、1px 发丝边框与高可读极简工作台" },
   { value: "ios", label: "液态 · 玻璃", description: "原生流体折射镜片、悬浮双岛与宽椭圆胶囊" },
@@ -658,7 +671,6 @@ export function applyAppearanceToRoot(state = {}, root, options = {}) {
     if (state.material) el.setAttribute("data-ui-material", state.material);
     if (state.glassVariant) {
       el.setAttribute("data-ui-glass", state.glassVariant);
-      el.setAttribute("data-ui-glass-variant", state.glassVariant);
     }
     if (state.transparency !== undefined && Number.isFinite(state.transparency) && el.style) {
       const clampedTransparency = Math.max(0, Math.min(100, Math.round(state.transparency)));
@@ -682,6 +694,8 @@ export function applyAppearanceToRoot(state = {}, root, options = {}) {
     if (state.decoration) el.setAttribute("data-ui-decoration", state.decoration);
     if (state.buttonFeel) el.setAttribute("data-ui-button-feel", state.buttonFeel);
     if (state.motion) el.setAttribute("data-ui-motion", state.motion);
+    if (state.sidebarVariant) el.setAttribute("data-ui-sidebar", state.sidebarVariant);
+    if (state.ambientBreath) el.setAttribute("data-ui-ambient", state.ambientBreath);
     if (state.pack !== undefined) {
       if (state.pack) el.setAttribute("data-ui-pack", state.pack);
       else el.removeAttribute?.("data-ui-pack");

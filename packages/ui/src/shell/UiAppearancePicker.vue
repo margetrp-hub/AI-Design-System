@@ -4,6 +4,7 @@ export {
   ALL_FONTS,
   ALL_PALETTES,
   CURATED_THEME_PACK_IDS,
+  DEFAULT_AMBIENT_MODES,
   DEFAULT_BUNDLES,
   DEFAULT_DECORATIONS,
   DEFAULT_FONT_STOPS,
@@ -13,6 +14,7 @@ export {
   DEFAULT_GLASS_VARIANTS,
   DEFAULT_PALETTES,
   DEFAULT_FONTS,
+  DEFAULT_SIDEBAR_VARIANTS,
   EXTENDED_BUNDLES,
   LEGACY_THEME_PACK_ALIASES,
   THEME_PACKS,
@@ -22,6 +24,8 @@ export {
   resolveThemePack,
   suppressThemeSwitchTransitions,
   withThemeTransition,
+  type AmbientBreath,
+  type AppearanceAmbientOption,
   type AppearanceTab,
   type AppearanceBundlePreview,
   type AppearanceBundleOption,
@@ -33,7 +37,9 @@ export {
   type AppearanceDensityOption,
   type AppearanceFontSizeStop,
   type AppearanceRootState,
+  type AppearanceSidebarVariantOption,
   type ApplyAppearanceOptions,
+  type SidebarVariant,
   type ThemePackName,
   type ThemePackOption,
 } from "@ai-design-system/tokens/appearance-presets";
@@ -44,6 +50,7 @@ import {
   ALL_BUNDLES,
   ALL_FONTS,
   ALL_PALETTES,
+  DEFAULT_AMBIENT_MODES,
   DEFAULT_BUNDLES,
   DEFAULT_DENSITIES,
   DEFAULT_DESIGNS,
@@ -51,10 +58,13 @@ import {
   DEFAULT_FONT_STOPS,
   DEFAULT_GLASS_VARIANTS,
   DEFAULT_PALETTES,
+  DEFAULT_SIDEBAR_VARIANTS,
   applyAppearanceToRoot,
   normalizeAppearanceFontMetrics,
   resolveAppearanceBundlePreview,
   suppressThemeSwitchTransitions,
+  type AmbientBreath,
+  type AppearanceAmbientOption,
   type AppearanceBundleOption,
   type AppearanceDecorationOption,
   type AppearanceDensityOption,
@@ -63,7 +73,9 @@ import {
   type AppearanceFontSizeStop,
   type AppearanceGlassVariantOption,
   type AppearancePaletteOption,
+  type AppearanceSidebarVariantOption,
   type AppearanceTab,
+  type SidebarVariant,
 } from "@ai-design-system/tokens/appearance-presets";
 import { getUiMessages, type UiLocale } from "@ai-design-system/tokens/i18n";
 import { useUiLocale } from "../core/theme";
@@ -91,6 +103,12 @@ const props = withDefaults(
     font?: string;
     fontSize?: number;
     density?: "comfortable" | "compact";
+    sidebarVariant?: SidebarVariant;
+    sidebarVariants?: ReadonlyArray<AppearanceSidebarVariantOption>;
+    showSidebarControls?: boolean;
+    ambientBreath?: AmbientBreath;
+    ambientModes?: ReadonlyArray<AppearanceAmbientOption>;
+    showAmbientControl?: boolean;
     bundles?: ReadonlyArray<AppearanceBundleOption>;
     moreBundles?: ReadonlyArray<AppearanceBundleOption>;
     showMoreBundles?: boolean;
@@ -134,8 +152,13 @@ const props = withDefaults(
     font: "geist",
     fontSize: 15,
     density: "comfortable",
-    // Theme pack is the sole style entry (ops-proven): all packs shown,
-    // accent/font layers are opt-in via explicit props only.
+    sidebarVariant: undefined,
+    sidebarVariants: () => DEFAULT_SIDEBAR_VARIANTS,
+    showSidebarControls: false,
+    ambientBreath: undefined,
+    ambientModes: () => DEFAULT_AMBIENT_MODES,
+    showAmbientControl: false,
+    // Theme pack is the sole style entry by default; accent/font layers stay opt-in via explicit props.
     bundles: () => ALL_BUNDLES,
     moreBundles: undefined,
     showMoreBundles: false,
@@ -174,6 +197,8 @@ const emit = defineEmits<{
   "update:font": [value: string];
   "update:fontSize": [value: number];
   "update:density": [value: "comfortable" | "compact"];
+  "update:sidebarVariant": [value: SidebarVariant];
+  "update:ambientBreath": [value: AmbientBreath];
   reset: [];
 }>();
 
@@ -330,6 +355,8 @@ function clampTransparencyValue(v: number | undefined, fallback = 86): number {
 const localGlassVariant = ref<"clear" | "regular" | "tinted">(props.glassVariant ?? "clear");
 const localTransparency = ref<number>(clampTransparencyValue(props.transparency, 86));
 const localDecoration = ref<string>(props.decoration ?? "none");
+const localSidebarVariant = ref<SidebarVariant>(props.sidebarVariant ?? "floating-islands");
+const localAmbientBreath = ref<AmbientBreath>(props.ambientBreath ?? "soft");
 const glassMetaRef = ref<HTMLElement | null>(null);
 const glassValRef = ref<HTMLElement | null>(null);
 const glassRangeRef = ref<HTMLInputElement | null>(null);
@@ -375,7 +402,6 @@ function applyGlassFrostFast(frost: number, roots: HTMLElement[], forceVariant =
     }
     if (variantChanged) {
       el.setAttribute("data-ui-glass", nextVariant);
-      el.setAttribute("data-ui-glass-variant", nextVariant);
     }
   }
   if (variantChanged && glassSegGroupRef.value) {
@@ -481,6 +507,18 @@ watch(
   },
 );
 watch(
+  () => props.sidebarVariant,
+  (next) => {
+    if (next !== undefined) localSidebarVariant.value = next;
+  },
+);
+watch(
+  () => props.ambientBreath,
+  (next) => {
+    if (next !== undefined) localAmbientBreath.value = next;
+  },
+);
+watch(
   () => props.forceGlass,
   (next) => {
     if (next === undefined || typeof document === "undefined") return;
@@ -495,6 +533,41 @@ const activeDecoration = computed(() => props.decoration ?? localDecoration.valu
 const resolvedDecorations = computed<ReadonlyArray<AppearanceDecorationOption>>(
   () => props.decorations ?? [],
 );
+const activeSidebarVariant = computed<SidebarVariant>(() => props.sidebarVariant ?? localSidebarVariant.value);
+const activeAmbientBreath = computed<AmbientBreath>(() => props.ambientBreath ?? localAmbientBreath.value);
+const EN_SIDEBAR_LABELS: Record<string, string> = {
+  classic: "Classic",
+  "floating-islands": "Islands",
+  frameless: "Open",
+  "magnetic-rail": "Rail",
+  "spatial-capsule": "Pill",
+  "fluid-ribbon": "Ribbon",
+};
+function labelForSidebarVariant(item: AppearanceSidebarVariantOption): string {
+  if (isEn.value && EN_SIDEBAR_LABELS[item.value]) return EN_SIDEBAR_LABELS[item.value];
+  return item.label;
+}
+function labelForAmbientMode(item: AppearanceAmbientOption): string {
+  return item.value === "off" ? msg.value.ambientOff : msg.value.ambientSoft;
+}
+const activeSidebarVariantLabel = computed(() => {
+  const found = props.sidebarVariants.find((item) => item.value === activeSidebarVariant.value);
+  return found ? labelForSidebarVariant(found) : activeSidebarVariant.value;
+});
+function selectSidebarVariant(next: SidebarVariant) {
+  localSidebarVariant.value = next;
+  emit("update:sidebarVariant", next);
+  if (!instance?.vnode.props?.["onUpdate:sidebarVariant"]) {
+    applyAppearanceToRoot({ sidebarVariant: next });
+  }
+}
+function selectAmbientBreath(next: AmbientBreath) {
+  localAmbientBreath.value = next;
+  emit("update:ambientBreath", next);
+  if (!instance?.vnode.props?.["onUpdate:ambientBreath"]) {
+    applyAppearanceToRoot({ ambientBreath: next });
+  }
+}
 const EN_DECORATION_LABELS: Record<string, string> = {
   none: "None",
   gradient: "Gradient",
@@ -585,6 +658,9 @@ function handleReset() {
   guardThemeSwitch();
   localGlassVariant.value = "clear";
   localTransparency.value = 86;
+  localDecoration.value = "none";
+  localSidebarVariant.value = "floating-islands";
+  localAmbientBreath.value = "soft";
   emit("reset");
 }
 
@@ -712,6 +788,12 @@ const hasActiveFont = computed(() => props.fonts.some((f) => f.value === props.f
 const hasActiveDensity = computed(() => props.densities.some((d) => d.value === props.density));
 const hasActiveDecoration = computed(() =>
   resolvedDecorations.value.some((d) => d.value === activeDecoration.value),
+);
+const hasActiveSidebarVariant = computed(() =>
+  props.sidebarVariants.some((s) => s.value === activeSidebarVariant.value),
+);
+const hasActiveAmbient = computed(() =>
+  props.ambientModes.some((a) => a.value === activeAmbientBreath.value),
 );
 
 function handlePanelKeyDown(event: KeyboardEvent) {
@@ -1139,6 +1221,47 @@ function handlePanelKeyDown(event: KeyboardEvent) {
             </button>
           </div>
         </div>
+
+        <div v-if="showAmbientControl && ambientModes.length" class="ui-ap-compact-row">
+          <span class="ui-ap-section-label">{{ msg.ambientLightLabel }}</span>
+          <div class="ui-ap-seg-group" role="group" :aria-label="msg.ambientLightLabel">
+            <button
+              v-for="(item, idx) in ambientModes"
+              :key="item.value"
+              type="button"
+              class="ui-ap-seg-btn"
+              :title="item.description || labelForAmbientMode(item)"
+              :data-active="activeAmbientBreath === item.value ? 'true' : undefined"
+              :aria-pressed="activeAmbientBreath === item.value"
+              :tabindex="rovingTabIndex(activeAmbientBreath === item.value, idx, hasActiveAmbient)"
+              @click="selectAmbientBreath(item.value)"
+            >
+              {{ labelForAmbientMode(item) }}
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div v-if="showSidebarControls && sidebarVariants.length" class="ui-ap-section">
+        <div class="ui-ap-section-head">
+          <span class="ui-ap-section-label">{{ msg.sidebarVariantLabel }}</span>
+          <span class="ui-ap-section-meta">{{ activeSidebarVariantLabel }}</span>
+        </div>
+        <div class="ui-ap-seg-group ui-ap-sidebar-seg" role="group" :aria-label="msg.sidebarVariantLabel">
+          <button
+            v-for="(item, idx) in sidebarVariants"
+            :key="item.value"
+            type="button"
+            class="ui-ap-seg-btn"
+            :title="item.description || labelForSidebarVariant(item)"
+            :data-active="activeSidebarVariant === item.value ? 'true' : undefined"
+            :aria-pressed="activeSidebarVariant === item.value"
+            :tabindex="rovingTabIndex(activeSidebarVariant === item.value, idx, hasActiveSidebarVariant)"
+            @click="selectSidebarVariant(item.value)"
+          >
+            {{ labelForSidebarVariant(item) }}
+          </button>
+        </div>
       </div>
     </div>
 
@@ -1181,6 +1304,12 @@ function handlePanelKeyDown(event: KeyboardEvent) {
       :font="font"
       :font-size="fontSize"
       :density="density"
+      :sidebar-variant="sidebarVariant"
+      :sidebar-variants="sidebarVariants"
+      :show-sidebar-controls="showSidebarControls"
+      :ambient-breath="ambientBreath"
+      :ambient-modes="ambientModes"
+      :show-ambient-control="showAmbientControl"
       :bundles="bundles"
       :more-bundles="moreBundles"
       :show-more-bundles="showMoreBundles"
@@ -1212,6 +1341,8 @@ function handlePanelKeyDown(event: KeyboardEvent) {
       @update:font="emit('update:font', $event)"
       @update:font-size="emit('update:fontSize', $event)"
       @update:density="emit('update:density', $event)"
+      @update:sidebar-variant="emit('update:sidebarVariant', $event)"
+      @update:ambient-breath="emit('update:ambientBreath', $event)"
       @reset="emit('reset')"
     >
       <template v-if="$slots.more" #more>

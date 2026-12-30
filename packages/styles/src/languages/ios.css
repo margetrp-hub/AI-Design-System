@@ -224,6 +224,11 @@
   .ui-checkbox[data-state="checked"],.ui-radio:checked,.ui-radio[data-state="checked"] {
     box-shadow:inset 0 1px 0 var(--ip,#fff7),0 2px 8px color-mix(in srgb,var(--ui-accent) 35%,#0000)
   }
+  .ui-tabs[data-variant="folder"] {
+    border-color:var(--il);
+    --ui-folder-surface:var(--isa);
+    --ui-folder-track:color-mix(in srgb,var(--ui-canvas) 76%,var(--ui-text) 8%)
+  }
   .ui-tabs-list {
     border-bottom-color:var(--il)
   }

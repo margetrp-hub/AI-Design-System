@@ -1,14 +1,20 @@
 <script setup lang="ts">
+import type { AmbientBreath, SidebarVariant } from "@ai-design-system/tokens/appearance-presets";
+
 withDefaults(
   defineProps<{
     collapsed?: boolean;
     label?: string;
     sidebarWidth?: number;
+    sidebarVariant?: SidebarVariant;
+    ambient?: AmbientBreath;
   }>(),
   {
     collapsed: false,
     label: "应用外壳",
     sidebarWidth: 248,
+    sidebarVariant: undefined,
+    ambient: undefined,
   },
 );
 
@@ -26,8 +32,13 @@ defineSlots<{
     role="group"
     :aria-label="label"
     :data-collapsed="collapsed ? 'true' : undefined"
-    :style="{ '--ui-app-sidebar-w': `${sidebarWidth}px` }"
+    :data-ui-sidebar="sidebarVariant"
+    :data-ui-ambient="ambient"
+    :style="{ '--ui-app-sidebar-width': `${sidebarWidth}px`, '--ui-app-sidebar-w': `${sidebarWidth}px` }"
   >
+    <div v-if="ambient !== 'off'" class="ui-ambient-field" aria-hidden="true">
+      <div class="ui-ambient-veil ui-ambient-veil--1" />
+    </div>
     <a class="ui-skip-link" href="#ui-app-main">跳到主内容</a>
     <aside class="ui-app-shell-sidebar" aria-label="侧栏">
       <slot name="sidebar" />

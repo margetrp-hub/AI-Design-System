@@ -141,6 +141,13 @@
     border:2px solid var(--bs);
     border-radius:4px
   }
+  .ui-tabs[data-variant="folder"] {
+    border-width:2px;
+    border-color:var(--bs);
+    box-shadow:var(--ui-shadow);
+    --ui-folder-radius:10px;
+    --ui-folder-fillet:8px
+  }
   .ui-tabs[data-variant="segment"] {
     --ui-seg-bg:var(--ui-accent);
     --ui-seg-border:2px solid var(--ui-on-accent);

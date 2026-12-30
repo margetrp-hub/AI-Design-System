@@ -138,6 +138,10 @@ export const UI_MESSAGES = Object.freeze({
       glassRegular: "柔霜",
       glassTinted: "冰川",
       glassTransparencyLabel: "雾度",
+      sidebarVariantLabel: "导航栏形态",
+      ambientLightLabel: "呼吸光场",
+      ambientOff: "静止",
+      ambientSoft: "轻柔",
     }),
   }),
   "en-US": Object.freeze({
@@ -246,6 +250,10 @@ export const UI_MESSAGES = Object.freeze({
       glassRegular: "Frosted",
       glassTinted: "Glacier",
       glassTransparencyLabel: "Frost",
+      sidebarVariantLabel: "Navigation",
+      ambientLightLabel: "Ambient Light",
+      ambientOff: "Still",
+      ambientSoft: "Soft",
     }),
   }),
   "ja-JP": Object.freeze({
@@ -354,6 +362,10 @@ export const UI_MESSAGES = Object.freeze({
       glassRegular: "フロスト",
       glassTinted: "グレイシャー",
       glassTransparencyLabel: "フロスト度",
+      sidebarVariantLabel: "ナビゲーション",
+      ambientLightLabel: "背景呼吸光",
+      ambientOff: "静止",
+      ambientSoft: "やわらか",
     }),
   }),
   "ar-SA": Object.freeze({
@@ -462,6 +474,10 @@ export const UI_MESSAGES = Object.freeze({
       glassRegular: "ضبابي",
       glassTinted: "جليدي",
       glassTransparencyLabel: "الضبابية",
+      sidebarVariantLabel: "نمط الشريط الجانبي",
+      ambientLightLabel: "إضاءة الخلفية",
+      ambientOff: "ثابت",
+      ambientSoft: "ناعم",
     }),
   }),
 });

@@ -935,7 +935,7 @@ export function isUndoHotkeyEvent(event) {
 
 /**
  * Lightweight CJK + Latin token-level LCS diff for AI prompt critique and
- * rewrite review (absorbed from image-sub2api-studio). Bounds DP memory at
+ * rewrite review. Bounds DP memory at
  * 40,000 cells with deterministic whole-block fallback for very long inputs.
  */
 export function computeWordDiff(beforeText = "", afterText = "") {

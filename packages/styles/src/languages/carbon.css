@@ -160,17 +160,21 @@
     border-radius:0;
     border-width:1.5px
   }
-  .ui-tabs-list {
+  .ui-tabs[data-variant="folder"] {
+    --ui-folder-radius:0;
+    --ui-folder-fillet:0
+  }
+  .ui-tabs-list:not(.ui-tabs[data-variant="folder"] > .ui-tabs-list) {
     gap:2px;
     padding:0;
     border-bottom:1px solid var(--_b)
   }
-  .ui-tab {
+  .ui-tabs:not([data-variant="folder"]) .ui-tab {
     border-radius:0;
     padding:10px 16px;
     border-bottom:2px solid #0000
   }
-  .ui-tab[data-state="active"] {
+  .ui-tabs:not([data-variant="folder"]) .ui-tab[data-state="active"] {
     border-bottom-color:var(--_d);
     background:var(--_c)
   }

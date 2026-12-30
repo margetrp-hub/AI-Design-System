@@ -22,3 +22,21 @@
   inherits: false;
   initial-value: 0px;
 }
+
+@property --ui-chart-tooltip-x {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --ui-chart-tooltip-y {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --ui-glow-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}

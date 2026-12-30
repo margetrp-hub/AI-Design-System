@@ -5,6 +5,25 @@ All notable changes to **Craft UI** (`@ai-design-system/*`, by OHLao) are docume
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to Calendar Versioning (`YY.MMDD.N`, SemVer-compatible lockstep across all 6 `@ai-design-system/*` packages; migrated from `1.45.4`).
 
+## [26.1230.1] - 2026-12-30
+
+### Added (`UiTabs variant="folder"`, Desktop Sidebar Morphologies & Ambient Sweep)
+
+- **Folder Tab Bar (`UiTabs variant="folder"`) (`packages/effects/index.js`, `packages/styles/src/primitives/navigation-and-menus.css`, `packages/styles/src/languages/{brutal,carbon,geist,glass,ios}.css`, `packages/ui/src/navigation/UiTabs.vue`, `packages/react/src/overlay/overlays.tsx`)**:
+  - Added `trackFolderTabsIndicator(host, { leadMs = 240, trailMs = 420 })` measuring sub-pixel flank widths (`--ui-folder-left-w` / `--ui-folder-right-w`) and swapping asymmetric directional transition durations (`420ms / 240ms` rightward, `240ms / 420ms` leftward) with zero first-frame flash, flush edge collapse (`<= 0.5px`), clean inline-var teardown, and `prefers-reduced-motion` / `data-ui-motion="none"|"reduced"` guards.
+  - Shipped 3-layer seamless outer concave fillet styling across light, warm paper, dark Frost-Gold, and Liquid Glass themes with Vue 3 / React 18/19 parity and interactive catalog demos.
+- **5 Desktop Sidebar Morphologies & Zero-Blur Ambient Compositor Sweep (`packages/tokens/appearance-presets.js`, `packages/tokens/i18n.js`, `packages/styles/src/app-shell.css`, `packages/ui/src/shell/*`, `packages/react/src/shell/*`)**:
+  - Added `sidebarVariant` (`classic` / `floating-islands` / `frameless` / `magnetic-rail` / `spatial-capsule` / `fluid-ribbon`) and `ambient` (`off` / `soft`) across `UiAppShell`, `UiSidebarNav`, `UiAppearancePicker` (`showSidebarControls` / `showAmbientControl`), `applyAppearanceToRoot`, and all 4 locales (`zh-CN` / `en-US` / `ja-JP` / `ar-SA`).
+  - Wired full `:root[data-ui-sidebar]` / `:root[data-ui-ambient]` propagation and responsive auto-column `.ui-ap-sidebar-seg` controls in `app-shell.css` (`domain.css` / `core.css`).
+
+### Cleaned & Hardened (Historical Leftover Removal, Token Single-Source & Repo Hygiene Gates)
+
+- **Single-Source Token Hygiene (`packages/styles/src/theme-foundation.css`, `packages/styles/src/app-shell.css`, `packages/styles/src/effects.css`, `packages/styles/src/liquid-glass.css`, `packages/styles/tailwind-bridge.css`, `packages/styles/layered.css`)**:
+  - Removed duplicate, drifted `[data-ui-font]` / `[data-ui-heading-font]` and `--ui-fast`/`--ui-normal`/`--ui-enter` overrides from `theme-foundation.css` so `@ai-design-system/tokens/tokens.css` is the sole canonical owner (`-2.1 KB` in `primitives.css` & `core.css`).
+  - Deleted 4 dead historical design blocks (`spectrum`, `industrial`, `brutalist`, `kinetic`) in `effects.css`, replaced bare `#fff` with `var(--ui-on-accent)`, unified dark-mode overlay aliases in `liquid-glass.css`, hoisted remaining `@property` rules to top-level in `layered.css`, and replaced raw `9999px` in `tailwind-bridge.css` with `var(--ui-radius-pill, 9999px)`.
+- **Symmetry, Ghost-Attr & Leftover Cleanup (`packages/tokens/appearance-presets.js`, `packages/tokens/desktop-shell.js`, `packages/*/README.md`, `scripts/*`, `registry/usage.mjs`, `apps/catalog/src/*`, `tests/repo-hygiene.test.mjs`)**:
+  - Removed zero-reader ghost attribute `data-ui-glass-variant`, fixed `UiAppearancePicker` `handleReset()` to reset decoration/sidebar/ambient state, unified duplicated `SidebarNavVariant` unions onto `SidebarVariant`, removed dead `.ui-ambient-veil--2` DOM, fixed `audit-colors.mjs` HTML-entity regex false positives (`&#123;`), stripped internal repo slugs from public keywords/comments, replaced remaining cold-slate `rgba(15, 23, 42, ...)` in `desktop-shell.js` and catalog stylesheets, refreshed all 6 outdated package READMEs, and locked every invariant in `tests/repo-hygiene.test.mjs`.
+
 ## [26.1229.2] - 2026-12-29
 
 ### Changed & Hardened (Repo Modularization, Hardcode Blind-Spot Zeroing, Org/Brand Unification & Docs Archival)

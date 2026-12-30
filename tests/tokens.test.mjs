@@ -163,7 +163,7 @@ test('v1.1.0 style modularity, Tier-1 per-language stylesheets, chart palette, v
   assert.match(coreCss, /@media\s*\(hover:\s*hover\)\s*and\s*\(pointer:\s*fine\)/)
   assert.match(coreCss, /:not\(\[aria-expanded="true"\]\)/)
   assert.match(coreCss, /\.ui-switch-track\s*\{[^}]*pointer-events:\s*none/)
-  assert.ok(Buffer.byteLength(coreCss, 'utf8') <= 337920, `core.css exceeds 337920B: ${Buffer.byteLength(coreCss, 'utf8')}`)
+  assert.ok(Buffer.byteLength(coreCss, 'utf8') <= 344064, `core.css exceeds 344064B: ${Buffer.byteLength(coreCss, 'utf8')}`)
   assert.match(effectsCss, /\.ui-orbit-track/)
 })
 
@@ -515,8 +515,12 @@ test('v1.22.0 slimmed curated DEFAULT_BUNDLES/PALETTES/FONTS while preserving fu
   for (const pack of appearancePresets.THEME_PACK_LIST) {
     assert.ok(['comfortable', 'compact'].includes(pack.density), `${pack.id} density`)
   }
+  const tokensCss = readFileSync(new URL('../packages/tokens/tokens.css', import.meta.url), 'utf8')
   const coreCss = readFileSync(new URL('../packages/styles/core.css', import.meta.url), 'utf8')
-  for (const sel of ['data-ui-font="manrope"', 'data-ui-heading-font="noto-serif"', 'data-ui-motion="soft"', 'data-ui-motion="crisp"']) {
+  for (const sel of ["data-ui-font='manrope'", "data-ui-heading-font='noto-serif'"]) {
+    assert.ok(tokensCss.includes(sel), `tokens.css missing ${sel}`)
+  }
+  for (const sel of ['data-ui-motion="soft"', 'data-ui-motion="crisp"']) {
     assert.ok(coreCss.includes(sel), `theme foundation missing ${sel}`)
   }
 
@@ -557,6 +561,8 @@ test('v1.22.0 slimmed curated DEFAULT_BUNDLES/PALETTES/FONTS while preserving fu
       motion: 'crisp',
       pack: 'obsidian',
       fontSize: 17,
+      sidebarVariant: 'floating-islands',
+      ambientBreath: 'soft',
     },
     mockRoot,
     { syncThemeColor: false },
@@ -566,17 +572,27 @@ test('v1.22.0 slimmed curated DEFAULT_BUNDLES/PALETTES/FONTS while preserving fu
   assert.equal(attrs.get('data-palette'), 'obsidian')
   assert.equal(attrs.get('data-ui-palette'), 'obsidian')
   assert.equal(attrs.get('data-ui-pack'), 'obsidian')
+  assert.equal(attrs.get('data-ui-glass'), 'regular')
+  assert.equal(attrs.has('data-ui-glass-variant'), false)
+  assert.equal(attrs.get('data-ui-sidebar'), 'floating-islands')
+  assert.equal(attrs.get('data-ui-ambient'), 'soft')
   assert.equal(classes.has('dark'), true)
   assert.equal(mockRoot.style.fontSize, '17px')
   assert.equal(styles.get('--ui-root-font-size'), '17px')
   assert.equal(styles.get('--ui-glass-tint'), '24%')
+  assert.ok(Object.isFrozen(appearancePresets.DEFAULT_SIDEBAR_VARIANTS))
+  assert.equal(appearancePresets.DEFAULT_SIDEBAR_VARIANTS.length, 5)
+  assert.ok(Object.isFrozen(appearancePresets.DEFAULT_AMBIENT_MODES))
+  assert.equal(appearancePresets.DEFAULT_AMBIENT_MODES.length, 2)
 
   let ran = false
   appearancePresets.withThemeTransition(() => { ran = true })
   assert.equal(ran, true)
 
   assert.equal(i18n.t('zh-CN', 'appearance.title'), '外观设置')
+  assert.equal(i18n.t('zh-CN', 'appearance.sidebarVariantLabel'), '导航栏形态')
   assert.equal(i18n.t('en-US', 'appearance.title'), 'Appearance')
+  assert.equal(i18n.t('en-US', 'appearance.ambientLightLabel'), 'Ambient Light')
   assert.equal(i18n.t('ja-JP', 'appearance.tabTheme'), 'テーマ')
   assert.equal(i18n.t('ar-SA', 'appearance.resetLabel'), 'استعادة الافتراضي')
 })

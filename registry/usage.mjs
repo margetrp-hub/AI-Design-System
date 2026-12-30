@@ -208,17 +208,17 @@ export const usage = Object.fromEntries(
     [
       "UiCritiqueCard",
       "AI 审片与自动调优诊断卡，支持多轮评分轨迹、问题/建议分组与词级提示词 Diff 采纳重跑",
-      "ai critique auto-tune review diff prompt 审片 调优 评分 提示词差异 image-sub2api-studio",
+      "ai critique auto-tune review diff prompt 审片 调优 评分 提示词差异",
     ],
     [
       "UiPreviewBanner",
       "实时试穿与沙盒预览确认条，支持吸顶、快捷动作与 Esc 退出",
-      "preview banner tryon sandbox live 试穿 预览条 确认条 沙盒 craft-workshop",
+      "preview banner tryon sandbox live 试穿 预览条 确认条 沙盒",
     ],
     [
       "UiThemeTokenEditor",
       "可视化语义令牌调色台，支持预设色板、六色拾取、实时对比度沙箱与试穿/导出事件",
-      "theme token editor tweakcn palette composer 调色台 主题令牌 实时预览 craft-workshop",
+      "theme token editor tweakcn palette composer 调色台 主题令牌 实时预览",
     ],
     [
       "UiBulletBar",

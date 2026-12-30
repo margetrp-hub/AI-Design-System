@@ -161,6 +161,10 @@
   .ui-radio:checked::before,.ui-radio-dot {
     background:var(--_a)
   }
+  .ui-tabs[data-variant="folder"] {
+    --ui-folder-radius:6px;
+    --ui-folder-fillet:6px
+  }
   .ui-tabs-indicator {
     height:2px;
     border-radius:0;

@@ -657,6 +657,20 @@ watchEffect(() => {
             { value: 'api', label: '接口' },
           ]"
         />
+        <UiTabs
+          v-model="tabsVal"
+          label="文件夹页签预览"
+          variant="folder"
+          :items="[
+            { value: 'overview', label: '首页' },
+            { value: 'tokens', label: '设计稿' },
+            { value: 'api', label: '会议纪要' },
+          ]"
+        >
+          <template #overview><span class="small muted">首页 · 外凹圆角与正文无缝衔接</span></template>
+          <template #tokens><span class="small muted">设计稿 · 非对称 240ms / 420ms 弹性伸缩</span></template>
+          <template #api><span class="small muted">会议纪要 · 文字零位移</span></template>
+        </UiTabs>
       </div>
 
       <div v-else-if="item.name === 'UiAccordion'" class="catalog-preview-stack">

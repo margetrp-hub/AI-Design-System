@@ -2,7 +2,7 @@
 // Generate SHA256SUMS + release-manifest.json for dist/packs/*.tgz.
 //
 // Usage: node scripts/release-manifest.mjs [--packs-dir dist/packs]
-//        [--repo ohlao/CraftUI] [--version 26.1229.2]
+//        [--repo ohlao/CraftUI] [--version 26.1230.1]
 // Version defaults to the root package.json version. Every tarball must be
 // named ai-design-system-<pkg>-<version>.tgz with the same version; a
 // mismatch fails the release instead of publishing a mixed set.

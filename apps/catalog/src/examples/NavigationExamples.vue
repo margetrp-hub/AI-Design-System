@@ -20,6 +20,7 @@ import { demoComboError, demoMenus, demoOptions } from "./demo-state";
 const selection = ref("team");
 const tab = ref("all");
 const segment = ref("month");
+const folderTab = ref("design");
 const expanded = ref(["sharing"]);
 const menuResult = ref("未执行");
 const navSearchQuery = ref("");
@@ -126,6 +127,32 @@ const accordionItems = [
       >
         <template #default="{ value }">
           <span class="muted small">当前周期：{{ { week: "本周", month: "本月", year: "本年" }[value] ?? value }}</span>
+        </template>
+      </UiTabs>
+    </DemoCard>
+    <DemoCard
+      title="文件夹标签栏"
+      names="UiTabs (variant=folder)"
+      :code="`<UiTabs v-model=&quot;folderTab&quot; variant=&quot;folder&quot; label=&quot;文档工作区&quot; :items=&quot;[\n  { value: 'home', label: '首页' },\n  { value: 'design', label: '设计稿', badge: 3 },\n  { value: 'notes', label: '会议纪要' },\n]&quot;>\n  <template #design>...</template>\n</UiTabs>`"
+    >
+      <UiTabs
+        v-model="folderTab"
+        variant="folder"
+        label="文档工作区"
+        :items="[
+          { value: 'home', label: '首页' },
+          { value: 'design', label: '设计稿', badge: 3 },
+          { value: 'notes', label: '会议纪要' },
+        ]"
+      >
+        <template #home>
+          <p class="small" style="margin: 0">左右背景块普通圆角扣出外凹连接，切换时只改宽度、文字零位移。</p>
+        </template>
+        <template #design>
+          <p class="small" style="margin: 0">向右切右块 240ms 先让位、左块 420ms 后跟上；向左切互换形成橡皮筋拉伸感。</p>
+        </template>
+        <template #notes>
+          <p class="small" style="margin: 0">首末项贴边自动收敛外侧凹角，保留亚像素精度并适配 12 套主题与减少动态模式。</p>
         </template>
       </UiTabs>
     </DemoCard>

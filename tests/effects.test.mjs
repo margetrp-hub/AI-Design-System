@@ -4,6 +4,7 @@ import {
   observeActivity,
   mountCharacters,
   trackDualSpringIndicator,
+  trackFolderTabsIndicator,
   observeScrollCollapse,
   observeSmartHeader,
   quinticEaseOut,
@@ -334,6 +335,80 @@ test("trackDualSpringIndicator converges cleanly without leaking idle RAF loops"
 
     stop();
     assert.equal(env.docListeners.get("visibilitychange")?.size ?? 0, 0);
+  } finally {
+    env.restore();
+  }
+});
+
+test("trackFolderTabsIndicator measures sub-pixel flank widths and swaps asymmetric 240ms/420ms durations by direction", () => {
+  const env = createFakeDomEnv();
+  try {
+    const host = new env.FakeElement();
+    host._rect = { left: 10, top: 0, width: 320.5, height: 42 };
+    host.scrollWidth = 320.5;
+    const t1 = new env.FakeElement("button");
+    t1.setAttribute("data-state", "active");
+    t1._rect = { left: 10, top: 0, width: 80.25, height: 42 };
+    const t2 = new env.FakeElement("button");
+    t2._rect = { left: 90.25, top: 0, width: 104.5, height: 42 };
+    const t3 = new env.FakeElement("button");
+    t3._rect = { left: 194.75, top: 0, width: 125.75, height: 42 };
+    host.children.push(t1, t2, t3);
+
+    const stop = trackFolderTabsIndicator(host);
+    // Initial mount snaps instantly without flash transition and preserves sub-pixel decimals
+    assert.equal(host.dataset.folderReady, "true");
+    assert.equal(host.dataset.folderEdgeLeft, "true");
+    assert.equal(host.dataset.folderEdgeRight, undefined);
+    assert.equal(host.style.getPropertyValue("--ui-folder-left-w"), "0.00px");
+    assert.equal(host.style.getPropertyValue("--ui-folder-right-w"), "240.25px");
+    assert.equal(host.style.getPropertyValue("--ui-folder-left-dur"), "0ms");
+    assert.equal(host.style.getPropertyValue("--ui-folder-right-dur"), "0ms");
+
+    // Next frame enables CSS transitions
+    env.stepFrame(16);
+    assert.equal(host.dataset.folderAnimated, "true");
+
+    // Switch right (t1 -> t2): right flank leads (240ms), left flank trails (420ms)
+    t1.setAttribute("data-state", "inactive");
+    t2.setAttribute("data-state", "active");
+    env.moInstances[0].trigger();
+    assert.equal(host.style.getPropertyValue("--ui-folder-left-w"), "80.25px");
+    assert.equal(host.style.getPropertyValue("--ui-folder-right-w"), "135.75px");
+    assert.equal(host.style.getPropertyValue("--ui-folder-right-dur"), "240ms");
+    assert.equal(host.style.getPropertyValue("--ui-folder-left-dur"), "420ms");
+    assert.equal(host.dataset.folderEdgeLeft, undefined);
+    assert.equal(host.dataset.folderEdgeRight, undefined);
+
+    // Switch right to last tab (t2 -> t3): right edge touches boundary
+    t2.setAttribute("data-state", "inactive");
+    t3.setAttribute("data-state", "active");
+    env.moInstances[0].trigger();
+    assert.equal(host.style.getPropertyValue("--ui-folder-left-w"), "184.75px");
+    assert.equal(host.style.getPropertyValue("--ui-folder-right-w"), "10.00px");
+    assert.equal(host.dataset.folderEdgeRight, undefined);
+
+    // Snap last tab flush to right edge of host (left=194.75, width=135.75 -> right=330.5 == host right)
+    t3._rect = { left: 194.75, top: 0, width: 135.75, height: 42 };
+    env.moInstances[0].trigger();
+    assert.equal(host.style.getPropertyValue("--ui-folder-right-w"), "0.00px");
+    assert.equal(host.dataset.folderEdgeRight, "true");
+
+    // Switch left (t3 -> t1): durations swap — left leads (240ms), right trails (420ms)
+    t3.setAttribute("data-state", "inactive");
+    t1.setAttribute("data-state", "active");
+    env.moInstances[0].trigger();
+    assert.equal(host.style.getPropertyValue("--ui-folder-left-dur"), "240ms");
+    assert.equal(host.style.getPropertyValue("--ui-folder-right-dur"), "420ms");
+    assert.equal(host.dataset.folderEdgeLeft, "true");
+
+    stop();
+    assert.equal(host.dataset.folderReady, undefined);
+    assert.equal(host.dataset.folderAnimated, undefined);
+    assert.equal(host.style.getPropertyValue("--ui-folder-left-w"), "");
+    assert.equal(host.style.getPropertyValue("--ui-folder-right-w"), "");
+    assert.equal(host.style.getPropertyValue("--ui-folder-left-dur"), "");
+    assert.equal(host.style.getPropertyValue("--ui-folder-right-dur"), "");
   } finally {
     env.restore();
   }

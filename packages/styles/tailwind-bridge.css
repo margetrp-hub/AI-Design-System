@@ -34,5 +34,5 @@
 }
 .ui-theme[data-ui-unified-controls="true"] [data-ui-shape="circle"],
 .ui-theme[data-ui-unified-controls="true"] .ui-circle {
-  border-radius: 9999px;
+  border-radius: var(--ui-radius-pill, 9999px);
 }

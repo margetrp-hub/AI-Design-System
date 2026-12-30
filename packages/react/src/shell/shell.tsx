@@ -20,6 +20,7 @@ import {
   type LocaleOption,
   type UiLocale,
 } from "@ai-design-system/tokens/i18n";
+import type { SidebarVariant } from "@ai-design-system/tokens/appearance-presets";
 import { classes, UiButton, useUiLocale } from "../primitives/primitives.js";
 
 export interface UiPageHeaderProps {
@@ -160,6 +161,8 @@ export interface SidebarNavItem {
   iconMotion?: SidebarNavIconMotion;
 }
 
+export type SidebarNavVariant = SidebarVariant;
+
 export interface UiSidebarNavProps {
   items: ReadonlyArray<SidebarNavItem>;
   activeId?: string;
@@ -167,6 +170,7 @@ export interface UiSidebarNavProps {
   onActiveChange?: (id: string) => void;
   label?: string;
   collapsed?: boolean;
+  variant?: SidebarNavVariant;
   className?: string;
 }
 
@@ -238,6 +242,7 @@ export function UiSidebarNav({
   onActiveChange,
   label = "侧边导航",
   collapsed = false,
+  variant = "classic",
   className,
 }: UiSidebarNavProps) {
   const [internal, setInternal] = useState(defaultActiveId);
@@ -252,6 +257,7 @@ export function UiSidebarNav({
     <nav
       className={classes("ui-sidebar-nav", className)}
       data-collapsed={collapsed ? "true" : undefined}
+      data-variant={variant !== "classic" ? variant : undefined}
       aria-label={label}
     >
       {items.map((item) => (

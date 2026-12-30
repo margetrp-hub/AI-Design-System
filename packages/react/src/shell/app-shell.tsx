@@ -9,6 +9,7 @@ import {
   type ReactNode,
   type RefObject,
 } from "react";
+import type { AmbientBreath, SidebarVariant } from "@ai-design-system/tokens/appearance-presets";
 import { classes } from "../primitives/primitives.js";
 
 /* ------------------------------------------------------------------ */
@@ -89,6 +90,8 @@ export interface UiAppShellProps {
    * override it from the stylesheet.
    */
   sidebarWidth?: number | string;
+  sidebarVariant?: SidebarVariant;
+  ambient?: AmbientBreath;
   sidebar?: ReactNode;
   topbar?: ReactNode;
   bottomNav?: ReactNode;
@@ -100,6 +103,8 @@ export function UiAppShell({
   collapsed = false,
   label,
   sidebarWidth,
+  sidebarVariant,
+  ambient,
   sidebar,
   topbar,
   bottomNav,
@@ -118,9 +123,16 @@ export function UiAppShell({
     <div
       className={classes("ui-app-shell", className)}
       data-collapsed={collapsed ? "true" : "false"}
+      data-ui-sidebar={sidebarVariant}
+      data-ui-ambient={ambient}
       aria-label={label}
       style={style}
     >
+      {ambient !== "off" ? (
+        <div className="ui-ambient-field" aria-hidden="true">
+          <div className="ui-ambient-veil ui-ambient-veil--1" />
+        </div>
+      ) : null}
       <a className="ui-skip-link" href="#ui-app-main">
         跳到主内容
       </a>
