@@ -369,6 +369,23 @@ test("bump-version.mjs --check verifies root and all 6 workspace packages are al
   assert.equal(data.version, rootPkgVersion);
   assert.equal(data.packages.length, 6);
   assert.ok(data.internalDependenciesChecked >= 9);
+
+  // Strict SemVer 2.0.0 leading-zero guard for cross-year CalVer (YY.MDD.N):
+  // reject 27.0101.1 (breaks npm & node-semver) while accepting 27.101.1 and 27.1001.1.
+  const badRes = spawnSync(process.execPath, [bumpScript, "27.0101.1", "--dry-run"], {
+    cwd: root,
+    encoding: "utf8",
+  });
+  assert.equal(badRes.status, 2);
+  assert.match(badRes.stdout, /leading zeros/i);
+
+  for (const goodVer of ["27.101.1", "27.930.1", "27.1001.1"]) {
+    const okRes = spawnSync(process.execPath, [bumpScript, goodVer, "--dry-run"], {
+      cwd: root,
+      encoding: "utf8",
+    });
+    assert.equal(okRes.status, 0, `${goodVer} should be accepted: ${okRes.stdout} ${okRes.stderr}`);
+  }
 });
 
 test("core.css includes native-controls.css browser polish & pseudo-elements", () => {

@@ -1,6 +1,6 @@
 # 正式版本包与消费方锁版本（canonical）
 
-状态：CalVer **`vYY.MMDD.N`**（现行基线 `v26.1230.4`）锁步发版的唯一口径；历史 vendor 拷贝说明若与本文冲突，以本文为准。
+状态：CalVer **`vYY.MDD.N`**（无前导零、严格满足 SemVer 2.0.0，如 1 月 1 日为 `v27.101.1`、10 月 1 日为 `v27.1001.1`；现行基线 `v26.1230.4`）锁步发版的唯一口径；历史 vendor 拷贝说明若与本文冲突，以本文为准。
 
 ## 现状（已核实）
 
@@ -32,9 +32,9 @@ A 复用已跑通的 `pack:all` + `check:packages` + Release 链路，只补 tag
 
 ## 发版流程（维护者）
 
-1. `node scripts/bump-version.mjs <YY.MMDD.N> --include-lockfile` 锁步升版（根 + 6 包 + 内部依赖 + 锁文件），
+1. `node scripts/bump-version.mjs <YY.MDD.N> --include-lockfile` 锁步升版（根 + 6 包 + 内部依赖 + 锁文件；禁止前导零，如 1 月 1 日须写 `27.101.1` 而非 `27.0101.1`），
    更新 CHANGELOG，合并到 main。
-2. 在该提交打 tag `v<YY.MMDD.N>` 并推送。tag 必须与根 `package.json` 的 `version` 完全一致，
+2. 在该提交打 tag `v<YY.MDD.N>` 并推送。tag 必须与根 `package.json` 的 `version` 完全一致，
    否则 release workflow 直接失败（防发错版）。
 3. workflow 自动：`npm ci` → 版本一致性校验 → `npm run check` → `pack:all` → `check:packages`
    → 生成 `SHA256SUMS` 与 `release-manifest.json`（每包文件名/版本/字节/sha256/消费 URL）
@@ -44,7 +44,7 @@ A 复用已跑通的 `pack:all` + `check:packages` + Release 链路，只补 tag
 5. 建议仓库设置：tag protection 规则保护 `v*`（Release 资产技术上可被维护者替换，
    消费方锁文件 integrity + `SHA256SUMS` 是第二道防线）。
 
-版本纪律：采用 CalVer `vYY.MMDD.N`（如 `v26.1230.4`），锁步单版本不变；已发版本不重打、不覆盖资产，修错升当日序号发新版。
+版本纪律：采用严格 SemVer 2.0.0 兼容的 CalVer `vYY.MDD.N`（月份不补前导零，如 `v26.1230.4` → 跨年 `v27.101.1` → `v27.930.1` → `v27.1001.1`，禁止 `v27.0101.1`），锁步单版本不变；已发版本不重打、不覆盖资产，修错升当日序号发新版。
 
 ## 消费方接入（ohlao-ops / nisoo / 新项目）
 

@@ -3,7 +3,7 @@
 All notable changes to **Craft UI** (`@ai-design-system/*`, by OHLao) are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
-and this project adheres to Calendar Versioning (`YY.MMDD.N`, SemVer-compatible lockstep across all 6 `@ai-design-system/*` packages; migrated from `1.45.4`).
+and this project adheres to Calendar Versioning (`YY.MDD.N`, strict SemVer 2.0.0 without leading month zero — e.g. `26.1230.4` → `27.101.1`, lockstep across all 6 `@ai-design-system/*` packages; migrated from `1.45.4`).
 
 ## [26.1230.4] - 2026-12-30
 
