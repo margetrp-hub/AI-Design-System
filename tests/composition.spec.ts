@@ -98,7 +98,7 @@ test('liquid transparency changes surfaces and portals, with refraction and acce
  await expect(page.locator('.sample-local-override .ui-panel')).toHaveCSS('background-color','color(srgb 0 0 0 / 0)')
  await slider.press('Home');await expect(page.locator('.ui-layout-content .ui-lens')).toHaveCSS('background-color','color(srgb 0.992157 0.996078 0.996078)')
  await page.getByRole('combobox',{name:'玻璃质感'}).selectOption('regular');await expect(page.locator('.ui-layout-content .ui-lens')).toHaveCSS('backdrop-filter',/blur\(16px\)/)
- await page.getByRole('combobox',{name:'玻璃质感'}).selectOption('clear');await expect(page.locator('.ui-layout-content .ui-lens')).toHaveCSS('backdrop-filter',/blur\(1.5px\)/)
+ await page.getByRole('combobox',{name:'玻璃质感'}).selectOption('clear');await expect(page.locator('.ui-layout-content .ui-lens')).toHaveCSS('backdrop-filter',/blur\((?:0\.98|1\.5)px\)/)
  await page.getByRole('group',{name:'玻璃导航示例'}).getByRole('button',{name:'作品',exact:true}).click();await expect(page.locator('.glass-study-caption strong')).toContainText('作品')
  const background=page.getByRole('slider',{name:'背景位置'});await background.focus();await background.press('End');await expect(background).toHaveAttribute('aria-valuenow','100')
  await page.getByRole('button',{name:'编辑工作室',exact:true}).click();await expect(page.locator('.ui-portal').filter({has:page.getByRole('dialog',{name:'编辑工作室',exact:true})})).toHaveAttribute('data-ui-material','liquid');await page.keyboard.press('Escape')

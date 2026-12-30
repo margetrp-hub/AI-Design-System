@@ -1,8 +1,8 @@
-# Integration & Layered Package Ownership (`v26.1230.3`)
+# Integration & Layered Package Ownership (`v26.1230.4`)
 
 ## 1. Lockstep Packages & 5-Layer Architecture (`L0–L4`)
 
-- **6 Lockstep Packages (`@ai-design-system/*`, `26.1230.3`)**:
+- **6 Lockstep Packages (`@ai-design-system/*`, `26.1230.4`)**:
   - **L0**: `tokens` (DTCG tokens, `tokens.css`, appearance presets — `0` internal deps)
   - **L1**: `stream` (SSE/AG-UI/Markdown repair — `0` internal deps), `effects` (optical/spring/chart/3D-QA engines — L0 only), `styles` (disjoint CSS slices)
   - **L2**: `ui` (Vue 3, **305** components) and `react` (React 18/19, **295** components — `@radix-ui/react-slot` sole external dependency; **600** verified components total). Distributed via local/GitHub Release `.tgz` tarballs rather than the public npm registry.

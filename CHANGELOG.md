@@ -5,6 +5,16 @@ All notable changes to **Craft UI** (`@ai-design-system/*`, by OHLao) are docume
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to Calendar Versioning (`YY.MMDD.N`, SemVer-compatible lockstep across all 6 `@ai-design-system/*` packages; migrated from `1.45.4`).
 
+## [26.1230.4] - 2026-12-30
+
+### Improved (1.36× Crystal Clear Liquid Glass Lensing, Refraction-First Filter Pipeline & Single Fresnel Rim)
+
+- **Full-Scale `1.36×` Convex Optical Lensing (`packages/ui/src/motion/UiLens.vue`, `packages/react/src/primitives/primitives.tsx`)**:
+  - Calibrated Vue `UiLens` and React `ReactLiquidLens` defaults to `depth: 0.44`, `bend: 1.08`, `zoom: 1.36`, `dispersion: 0`, raised displacement map `maxResolution: 256 → 384` to eliminate diagonal rim stair-stepping, and corrected SVG `<feDisplacementMap>` scale from `reach` to exact `reach * 2` (matching SVG's `[-0.5, +0.5]` channel range for true `1.30×–1.36×` real-world convex magnification).
+- **Refraction-Before-Blur Crystal Pipeline & Single Specular Rim (`packages/styles/src/liquid-glass.css`, `packages/styles/src/languages/00-shared.css`)**:
+  - Reordered `.ui-lens` `backdrop-filter` to run `var(--ui-refraction, blur(0))` **before** `blur(var(--ui-glass-blur, 0px))` so optical magnification and curved rim refraction sample sharp underlying backdrop detail instead of pre-blurred haze.
+  - Tuned `[data-ui-glass="clear"]` to a razor-clear low-frost curve (`--ui-glass-blur: calc(var(--ui-glass-frost, 0.14) * 7px)`, `--ui-glass-saturation: 1.32`, `--ui-glass-brightness: 1.04`) and unified `.ui-lens[data-rim="true"]::after` (`opacity: 0.44`) with a single soft caustic glow (`inset 0 0 14px rgba(255, 255, 255, 0.05)`) to eliminate double white borders.
+
 ## [26.1230.3] - 2026-12-30
 
 ### Fixed & Calibrated (Apple HIG Materials Liquid Glass, Isotropic Convex Optical Lens & Corner Seam Elimination)

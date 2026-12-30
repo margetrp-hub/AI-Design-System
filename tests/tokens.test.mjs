@@ -402,11 +402,13 @@ test('google palette, material (Google M3) design slice, and liquid glass RGB ch
   assert.match(glassCss, /\[data-ui-force-glass="true"\]/)
   assert.match(glassCss, /\[data-rim="true"\]/)
   assert.match(glassCss, /--ui-lens-rim/)
+  assert.match(glassCss, /var\(--ui-refraction,\s*blur\(0\)\)\s+blur\(/)
 
   const vueLens = readFileSync(new URL('../packages/ui/src/motion/UiLens.vue', import.meta.url), 'utf8')
   const reactPrimitives = readFileSync(new URL('../packages/react/src/primitives/primitives.tsx', import.meta.url), 'utf8')
   for (const src of [vueLens, reactPrimitives]) {
     assert.match(src, /buildLiquidLensMaps/)
+    assert.match(src, /maxResolution:\s*384/)
     assert.match(src, /feDisplacementMap/)
     assert.match(src, /feComposite/)
     assert.match(src, /feColorMatrix/)
