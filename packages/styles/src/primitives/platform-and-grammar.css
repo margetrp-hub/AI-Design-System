@@ -114,7 +114,7 @@
     grid-template-columns: minmax(0, 1fr);
   }
   .ui-aurora-bg::before {
-    filter: blur(var(--ui-blur-lg));
+    filter: blur(var(--ui-blur-sm));
   }
 }
 

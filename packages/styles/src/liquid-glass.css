@@ -16,6 +16,7 @@
     inset 0 -1px 0 rgba(255, 255, 255, 0.18),
     inset 1px 0 0 rgba(255, 255, 255, 0.22),
     inset -1px 0 0 rgba(255, 255, 255, 0.10);
+  --ui-lg-lens-glow: inset 0 0 14px color-mix(in srgb, var(--ui-lg-specular) 5%, transparent);
   --ui-lg-shadow: 0 1px 2px color-mix(in srgb, var(--ui-text) 5%, transparent),
     0 4px 12px -2px color-mix(in srgb, var(--ui-text) 7%, transparent),
     0 16px 40px -12px color-mix(in srgb, var(--ui-text) 16%, transparent);
@@ -42,6 +43,7 @@
 :where(.ui-theme[data-ui-glass="regular"]){--ui-glass-frost:0.48}
 :where(.ui-theme[data-ui-glass="tinted"]){--ui-glass-frost:0.84}
 :where(.ui-theme[data-ui-glass]){--ui-lg-blur:calc(0.6px + var(--ui-glass-frost,0.14)*14px);--ui-lg-tint:clamp(0%,calc(var(--ui-glass-tint,14%)*0.88),90%);--ui-lg-saturate:calc(1.24 + var(--ui-glass-frost,0.14)*0.24);--ui-lg-brightness:calc(1.03 + var(--ui-glass-frost,0.14)*0.02)}
+:where(.ui-theme[data-ui-glass="clear"]){--ui-lg-blur:calc(var(--ui-glass-frost,0.14)*7px);--ui-lg-saturate:1.32;--ui-lg-brightness:1.04}
 :root[data-ui-glass-dragging="true"] .ui-lens[data-refraction="true"]{-webkit-backdrop-filter:blur(var(--ui-glass-blur,1px)) saturate(var(--ui-glass-saturation,1.26)) brightness(var(--ui-glass-brightness,1.03));backdrop-filter:blur(var(--ui-glass-blur,1px)) saturate(var(--ui-glass-saturation,1.26)) brightness(var(--ui-glass-brightness,1.03))}
 
 /* core glass surface recipe */
@@ -93,6 +95,15 @@
   mask: linear-gradient(var(--ui-lg-specular) 0 0) content-box, linear-gradient(var(--ui-lg-specular) 0 0);
   mask-composite: exclude;
 }
+:where(.ui-theme[data-ui-material="liquid"],.ui-theme[data-ui-design="glass"]) .ui-toast {
+  background:
+    linear-gradient(160deg,
+      color-mix(in srgb, var(--ui-lg-specular) 16%, transparent),
+      transparent 48%),
+    color-mix(in srgb, var(--ui-raised) 88%, transparent);
+  -webkit-backdrop-filter: blur(var(--ui-blur-md)) saturate(1.45);
+  backdrop-filter: blur(var(--ui-blur-md)) saturate(1.45);
+}
 :where(.ui-theme[data-ui-material="liquid"],.ui-theme[data-ui-design="ios"],.ui-theme[data-ui-design="glass"]) .ui-skeleton {
   background: color-mix(in srgb, var(--ui-text) 8%, transparent);
 }
@@ -115,15 +126,15 @@
   transform: scale(0.97);
   filter: brightness(1.05);
 }
-/* UiSurface liquid lens upgrade — neutral optical clarity, inset -1px covers 1px host borders cleanly,
-   and standard circular border-radius avoids Chromium squircle vs SVG feDisplacementMap corner overhang. */
+/* UiSurface liquid lens upgrade — refraction runs BEFORE optional frost blur so convex 1.36x magnification
+   samples crisp backdrop pixels; inset -1px covers 1px host borders cleanly without squircle corner overhang. */
 .ui-surface[data-material="liquid"] .ui-lens,
 .ui-lens[data-refraction="true"] {
   inset: var(--ui-lg-lens-bleed, -1px);
   overflow: hidden;
-  -webkit-backdrop-filter: blur(var(--ui-glass-blur, 1px)) var(--ui-refraction, blur(0)) saturate(var(--ui-glass-saturation, 1.26)) brightness(var(--ui-glass-brightness, 1.03));
-  backdrop-filter: blur(var(--ui-glass-blur, 1px)) var(--ui-refraction, blur(0)) saturate(var(--ui-glass-saturation, 1.26)) brightness(var(--ui-glass-brightness, 1.03));
-  box-shadow: var(--ui-lg-inner-glow), var(--ui-lg-shadow);
+  -webkit-backdrop-filter: var(--ui-refraction, blur(0)) blur(var(--ui-glass-blur, 0px)) saturate(var(--ui-glass-saturation, 1.32)) brightness(var(--ui-glass-brightness, 1.04));
+  backdrop-filter: var(--ui-refraction, blur(0)) blur(var(--ui-glass-blur, 0px)) saturate(var(--ui-glass-saturation, 1.32)) brightness(var(--ui-glass-brightness, 1.04));
+  box-shadow: var(--ui-lg-lens-glow), var(--ui-lg-shadow);
 }
 
 /* fallbacks */

@@ -3,7 +3,7 @@
 import { computed, ref, useId, watch, onMounted, onUnmounted } from 'vue'
 import { buildLiquidLensMaps, type LiquidLensMaps } from '@ai-design-system/effects'
 import { useUiTheme } from '../core/theme'
-const props=withDefaults(defineProps<{depth?:number;bend?:number;dispersion?:number;zoom?:number}>(),{depth:0.5,bend:1.05,dispersion:0,zoom:1.12})
+const props=withDefaults(defineProps<{depth?:number;bend?:number;dispersion?:number;zoom?:number}>(),{depth:0.44,bend:1.08,dispersion:0,zoom:1.36})
 const theme=useUiTheme()
 const element=ref<HTMLElement>(),maps=ref<LiquidLensMaps|null>(null),enabled=ref(false),bounds=ref({width:1,height:1}),filterVer=ref(0)
 const id='ui-lens-'+useId().replace(/[^a-zA-Z0-9_-]/g,'')
@@ -37,13 +37,13 @@ function measure(){
  lastW=roundW;lastH=roundH;lastDesign=design;lastDark=dark;lastDepth=depth;lastBend=bend;lastZoom=zoom
  bounds.value={width,height}
  const radius=parseFloat(getComputedStyle(el).borderTopLeftRadius)||0
- maps.value=buildLiquidLensMaps({width,height,radius,dark,depth,bend,zoom,maxResolution:256})
+ maps.value=buildLiquidLensMaps({width,height,radius,dark,depth,bend,zoom,maxResolution:384})
  filterVer.value++
 }
 const scheduleMeasure=()=>{cancelAnimationFrame(frame);frame=requestAnimationFrame(measure)}
 const hasMaps=computed(()=>enabled.value&&Boolean(maps.value))
 const scales=computed(()=>{
- const r=maps.value?.reach??0
+ const r=(maps.value?.reach??0)*2
  const spread=0.18*Math.max(0,Math.min(3,props.dispersion))
  return {r:(r*(1+spread)).toFixed(2),g:r.toFixed(2),b:(r*Math.max(0,1-spread)).toFixed(2)}
 })

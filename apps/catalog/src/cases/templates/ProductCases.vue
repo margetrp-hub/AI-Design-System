@@ -498,6 +498,24 @@ const spatialLiked = ref(false);
 
         <UiPaginationDots v-model="spatialPage" :total="4" label="空间音频章节" />
       </div>
+
+      <div class="case-spatial-metrics">
+        <div class="case-spatial-card">
+          <span>当前声场通道</span>
+          <strong>CH-0{{ spatialPage + 1 }} · {{ ['前置全景声', '环绕声像', '天空声道', '低频共振'][spatialPage] }}</strong>
+          <small>声学相位校准误差 &lt; 0.12 ms</small>
+        </div>
+        <div class="case-spatial-card">
+          <span>采样与动态范围</span>
+          <strong>96 kHz / 24-bit</strong>
+          <small>SNR 124 dB · 自适应耳道补偿</small>
+        </div>
+        <div class="case-spatial-card">
+          <span>空间追踪模式</span>
+          <strong>{{ spatialLiked ? '已锁定个人声场' : '实时头部追踪' }}</strong>
+          <small>超低延迟光学陀螺仪融合</small>
+        </div>
+      </div>
     </section>
   </article>
 </template>

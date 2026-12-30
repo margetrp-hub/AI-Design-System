@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onBeforeUnmount, ref, useId } from "vue";
+import { computed, onBeforeUnmount, onMounted, ref, useId } from "vue";
 import {
   computeSpreadRibbonLayout,
   formatCompactMetric,
@@ -39,8 +39,35 @@ const uid = useId().replace(/[^a-zA-Z0-9_-]/g, "");
 const scrubU = ref<number | null>(null);
 const showRibbon = ref(true);
 const showSecondary = ref(true);
+const stageRef = ref<HTMLElement | null>(null);
+const stageWidth = ref(760);
+let stageResizeObserver: ResizeObserver | null = null;
 
-const layout = computed(() => computeSpreadRibbonLayout(props.points, { width: 760, height: props.height }));
+onMounted(() => {
+  const el = stageRef.value;
+  if (!el) return;
+  const updateW = (w: number) => {
+    if (w > 0) stageWidth.value = Math.max(300, Math.min(760, Math.round(w)));
+  };
+  updateW(el.getBoundingClientRect().width);
+  if (typeof ResizeObserver !== "undefined") {
+    stageResizeObserver = new ResizeObserver((entries) => {
+      const w = entries[0]?.contentRect?.width ?? 0;
+      updateW(w);
+    });
+    stageResizeObserver.observe(el);
+  }
+});
+
+const layout = computed(() =>
+  computeSpreadRibbonLayout(props.points, { width: stageWidth.value, height: props.height }),
+);
+const visibleXTicks = computed(() => {
+  const ticks = layout.value.xTicks;
+  if (stageWidth.value >= 440 || ticks.length <= 4) return ticks;
+  const step = Math.ceil((ticks.length - 1) / 3);
+  return ticks.filter((_, i) => i === 0 || i === ticks.length - 1 || i % step === 0);
+});
 const primarySeries = computed(() => layout.value.points.map((p) => p.primary));
 const secondarySeries = computed(() => layout.value.points.map((p) => p.secondary));
 
@@ -125,7 +152,11 @@ function onStageLeave() {
   scrubU.value = null;
 }
 
-onBeforeUnmount(onStageLeave);
+onBeforeUnmount(() => {
+  onStageLeave();
+  stageResizeObserver?.disconnect();
+  stageResizeObserver = null;
+});
 </script>
 
 <template>
@@ -159,7 +190,7 @@ onBeforeUnmount(onStageLeave);
         </div>
       </div>
 
-      <div class="ui-spread-stage" role="img" :aria-label="`${primaryLabel}与${secondaryLabel}差值趋势图`" @pointerenter="onStageEnter" @pointermove="onStageMove" @pointerleave="onStageLeave">
+      <div ref="stageRef" class="ui-spread-stage" role="img" :aria-label="`${primaryLabel}与${secondaryLabel}差值趋势图`" @pointerenter="onStageEnter" @pointermove="onStageMove" @pointerleave="onStageLeave">
         <svg :viewBox="`0 0 ${layout.width} ${layout.height}`" class="ui-spread-svg">
           <defs>
             <linearGradient :id="`${uid}-pos`" x1="0" y1="0" x2="0" y2="1">
@@ -196,11 +227,11 @@ onBeforeUnmount(onStageLeave);
           </g>
 
           <text
-            v-for="(xt, xi) in layout.xTicks"
+            v-for="(xt, xi) in visibleXTicks"
             :key="xt.index"
             :x="xt.x"
             :y="layout.height - 8"
-            :text-anchor="xi === 0 ? 'start' : xi === layout.xTicks.length - 1 ? 'end' : 'middle'"
+            :text-anchor="xi === 0 ? 'start' : xi === visibleXTicks.length - 1 ? 'end' : 'middle'"
             font-size="11"
             font-family="var(--ui-font-mono, ui-monospace, monospace)"
             fill="var(--ui-muted)"

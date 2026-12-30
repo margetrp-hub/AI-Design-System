@@ -576,10 +576,10 @@ interface ReactLiquidLensProps {
 }
 
 function ReactLiquidLens({
-  depth = 0.5,
-  bend = 1.05,
+  depth = 0.44,
+  bend = 1.08,
   dispersion = 0,
-  zoom = 1.12,
+  zoom = 1.36,
 }: ReactLiquidLensProps) {
   const themeCtx = useContext(ThemeContext);
   const elementRef = useRef<HTMLSpanElement | null>(null);
@@ -659,7 +659,7 @@ function ReactLiquidLens({
         depth,
         bend,
         zoom,
-        maxResolution: 256,
+        maxResolution: 384,
       });
       setLens((prev) => ({
         enabled: true,
@@ -694,7 +694,7 @@ function ReactLiquidLens({
 
   const hasMap = lens.enabled && Boolean(lens.maps);
   const filterId = `${id}-${lens.version}`;
-  const reach = lens.maps?.reach ?? 0;
+  const reach = (lens.maps?.reach ?? 0) * 2;
   const spread = 0.18 * Math.max(0, Math.min(3, dispersion));
   const rScale = (reach * (1 + spread)).toFixed(2);
   const gScale = reach.toFixed(2);

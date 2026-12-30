@@ -4,7 +4,7 @@
 //
 // Usage (copy this file into the consumer repo):
 //   node scripts/check-consumer-pin.mjs --package-json frontend/package.json \
-//        [--expect 26.1230.3] [--strict]
+//        [--expect 26.1230.5] [--strict]
 //
 // Fails on: missing packages, mixed versions, ^/~/latest ranges, registry
 // specs (packages are not published to npm), pnpm overrides that disagree
@@ -39,13 +39,13 @@ for (const need of ["tokens", "styles", "effects", "stream", framework]) {
 const versions = new Set();
 const parse = (name, spec) => {
   const url = spec.match(
-    /^https:\/\/github\.com\/[\w.-]+\/[\w.-]+\/releases\/download\/v(\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?)\/ai-design-system-([a-z]+)-\1\.tgz$/,
+    /^https:\/\/github\.com\/[\w.-]+\/[\w.-]+\/releases\/download\/v((?:0|[1-9]\d*)\.(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)(?:-[0-9A-Za-z.-]+)?)\/ai-design-system-([a-z]+)-\1\.tgz$/,
   );
   if (url) {
     if (`@ai-design-system/${url[2]}` !== name) errors.push(`${name}: URL tarball is for ${url[2]}`);
     return url[1];
   }
-  const vendor = spec.match(/^file:.*ai-design-system-([a-z]+)-(\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?)\.tgz$/);
+  const vendor = spec.match(/^file:.*ai-design-system-([a-z]+)-((?:0|[1-9]\d*)\.(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)(?:-[0-9A-Za-z.-]+)?)\.tgz$/);
   if (vendor) {
     (strict ? errors : warnings).push(
       `${name}: vendored tarball pin (${spec}) is deprecated; switch to the GitHub Release URL pin`,

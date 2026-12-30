@@ -1031,8 +1031,8 @@ body[data-ui-resizing="true"] {
 }
 
 .ui-family-drawer-icon-btn {
-  width: 28px;
-  height: 28px;
+  width: 34px;
+  height: 34px;
   border: 0;
   border-radius: var(--ui-radius-pill);
   background: var(--ui-desk-subtle);

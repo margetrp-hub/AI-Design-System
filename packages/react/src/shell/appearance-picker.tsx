@@ -840,6 +840,17 @@ export function UiAppearancePicker({
     setPosStyle(computePopoverPosition(anchorRef.current, align));
   }, [align]);
 
+  const [isMobileSheet, setIsMobileSheet] = useState(false);
+
+  useEffect(() => {
+    if (inline || typeof window === "undefined" || typeof window.matchMedia !== "function") return;
+    const mql = window.matchMedia("(max-width: 640px)");
+    setIsMobileSheet(mql.matches);
+    const onChange = (e: MediaQueryListEvent) => setIsMobileSheet(e.matches);
+    mql.addEventListener?.("change", onChange);
+    return () => mql.removeEventListener?.("change", onChange);
+  }, [inline]);
+
   useEffect(() => {
     if (inline || !currentOpen || typeof document === "undefined") return;
     syncPosition();
@@ -966,6 +977,7 @@ export function UiAppearancePicker({
         <span id={titleId} className="ui-ap-title">
           {resolvedTitle}
         </span>
+        <div className="ui-ap-head-actions">
         {!hideMode ? (
           <div className="ui-ap-mode-icons" role="group" aria-label={msg.modeGroupLabel}>
             <button
@@ -1019,6 +1031,17 @@ export function UiAppearancePicker({
             ) : null}
           </div>
         ) : null}
+        {!inline && isMobileSheet ? (
+          <button
+            type="button"
+            className="ui-ap-close-btn"
+            aria-label="关闭外观设置"
+            onClick={() => setOpenState(false, true)}
+          >
+            ×
+          </button>
+        ) : null}
+        </div>
       </div>
 
       <div className="ui-ap-body">
@@ -1509,7 +1532,18 @@ export function UiAppearancePicker({
       {currentOpen && typeof document !== "undefined"
         ? createPortal(
             <div {...portalProps}>
-              <div className="ui-ap-portal-wrap" style={posStyle}>
+              {isMobileSheet ? (
+                <div
+                  className="ui-overlay"
+                  data-state="open"
+                  onClick={() => setOpenState(false, true)}
+                />
+              ) : null}
+              <div
+                className="ui-ap-portal-wrap"
+                data-mobile-sheet={isMobileSheet ? "true" : undefined}
+                style={isMobileSheet ? undefined : posStyle}
+              >
                 {panelBody}
               </div>
             </div>,

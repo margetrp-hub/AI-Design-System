@@ -310,4 +310,22 @@ function simulatePinError() {
   flex: 1;
   min-width: 200px;
 }
+@media (max-width: 520px) {
+  .controls-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+  }
+  .controls-tag {
+    width: auto;
+  }
+  .controls-grow {
+    min-width: 0;
+    width: 100%;
+  }
+  .controls-narrow {
+    max-width: 100%;
+    width: 100%;
+  }
+}
 </style>

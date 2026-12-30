@@ -79,6 +79,7 @@ import {
 } from "@ai-design-system/tokens/appearance-presets";
 import { getUiMessages, type UiLocale } from "@ai-design-system/tokens/i18n";
 import { useUiLocale } from "../core/theme";
+import UiDrawer from "../overlay/UiDrawer.vue";
 import UiPopover from "../overlay/UiPopover.vue";
 
 const open = defineModel<boolean>("open", { default: false });
@@ -780,10 +781,23 @@ function setFontSize(next: number) {
 
 const moreToggleRef = ref<HTMLButtonElement | null>(null);
 const panelRef = ref<HTMLElement | null>(null);
+const isMobileSheet = ref(false);
+let mobileMql: MediaQueryList | null = null;
+const handleMobileMql = (e: MediaQueryListEvent) => {
+  isMobileSheet.value = e.matches;
+};
 onMounted(() => {
   panelRef.value
     ?.querySelector('.ui-ap-card[data-active="true"]')
     ?.scrollIntoView({ block: "nearest" });
+  if (!props.inline && typeof window !== "undefined" && typeof window.matchMedia === "function") {
+    mobileMql = window.matchMedia("(max-width: 640px)");
+    isMobileSheet.value = mobileMql.matches;
+    mobileMql.addEventListener?.("change", handleMobileMql);
+  }
+});
+onUnmounted(() => {
+  mobileMql?.removeEventListener?.("change", handleMobileMql);
 });
 
 function rovingTabIndex(isActive: boolean, index: number, hasAnyActive: boolean): number {
@@ -809,7 +823,7 @@ const hasActiveAmbient = computed(() =>
 function handlePanelKeyDown(event: KeyboardEvent) {
   const panel = event.currentTarget as HTMLElement | null;
   if (event.key === "Escape") {
-    if (moreOpen.value && !panel?.closest(".ui-popover")) {
+    if (moreOpen.value && !panel?.closest(".ui-popover, .ui-dialog")) {
       event.preventDefault();
       event.stopPropagation();
       moreOpen.value = false;
@@ -1326,7 +1340,12 @@ function handlePanelKeyDown(event: KeyboardEvent) {
       <button v-if="shouldShowReset" type="button" class="ui-ap-reset-btn" @click="handleReset">{{ msg.resetLabel }}</button>
     </div>
   </div>
-  <UiPopover v-else v-model:open="open" :label="resolvedLabel" side="bottom" :align="align">
+  <component
+    :is="isMobileSheet ? UiDrawer : UiPopover"
+    v-else
+    v-model:open="open"
+    v-bind="isMobileSheet ? { side: 'bottom', title: resolvedTitle } : { label: resolvedLabel, side: 'bottom', align }"
+  >
     <template #trigger>
       <slot name="trigger">
         <button type="button" class="ui-ap-trigger" :aria-label="resolvedLabel" :aria-expanded="open">
@@ -1405,5 +1424,5 @@ function handlePanelKeyDown(event: KeyboardEvent) {
         <slot name="more" />
       </template>
     </UiAppearancePicker>
-  </UiPopover>
+  </component>
 </template>

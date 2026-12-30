@@ -1028,3 +1028,56 @@
     white-space: normal;
   }
 }
+
+.case-apple-pill-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 10px;
+  margin-bottom: 12px;
+}
+.case-linear-brand {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  min-width: 0;
+}
+.case-spatial-metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+  gap: 12px;
+  margin-top: 24px;
+  text-align: left;
+}
+.case-spatial-card {
+  display: grid;
+  gap: 4px;
+  padding: 14px 16px;
+  border: 1px solid color-mix(in srgb, var(--ui-border) 85%, transparent);
+  border-radius: var(--ui-panel-radius, 14px);
+  background: color-mix(in srgb, var(--ui-surface) 72%, transparent);
+  -webkit-backdrop-filter: blur(var(--ui-blur-sm, 8px));
+  backdrop-filter: blur(var(--ui-blur-sm, 8px));
+}
+.case-spatial-card span {
+  font-size: 11px;
+  color: var(--ui-muted);
+}
+.case-spatial-card strong {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ui-text);
+  font-variant-numeric: tabular-nums;
+}
+.case-spatial-card small {
+  font-size: 12px;
+  color: var(--ui-muted);
+}
+@container design-case (max-width: 560px) {
+  .case-linear-header .ui-actions {
+    width: 100%;
+    justify-content: center;
+  }
+}

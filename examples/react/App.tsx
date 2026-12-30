@@ -100,7 +100,7 @@ export default function App() {
           </UiButton>
         </div>
       </header>
-      <div className="integration-actions">
+      <div className="integration-actions integration-toolbar">
         <UiSelect
           label="入口布局"
           value={layout}

@@ -4,7 +4,10 @@
 }
 .composer-top-bar {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 8px;
+  min-width: 0;
+  max-width: 100%;
   padding: 10px 14px;
   background: var(--ui-surface);
   border: 1px solid var(--ui-border);
@@ -16,9 +19,38 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 6px 10px;
+  min-width: 0;
+  max-width: 100%;
 }
 .composer-top-bar .language-picker-label {
   white-space: nowrap;
+}
+@media (max-width: 640px) {
+  .composer-top-bar .language-picker {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+  }
+  .composer-top-bar .language-picker-options {
+    display: flex;
+    flex-wrap: nowrap;
+    min-width: 0;
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-inline-end: 24px;
+    -webkit-mask-image: linear-gradient(90deg, #000 0, #000 calc(100% - 26px), transparent 100%);
+    mask-image: linear-gradient(90deg, #000 0, #000 calc(100% - 26px), transparent 100%);
+  }
+  .composer-top-bar .language-picker-options::-webkit-scrollbar { display: none; }
+  .composer-actions > .ui-field {
+    width: 100%;
+  }
+  .composer-actions > .ui-field select {
+    flex: 1;
+    min-width: 0;
+  }
 }
 .composer-actions,
 .composer-save {

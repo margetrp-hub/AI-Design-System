@@ -62,11 +62,35 @@ export function UiLiveSpreadChart({
   const [scrubU, setScrubU] = useState<number | null>(null);
   const [showRibbon, setShowRibbon] = useState(true);
   const [showSecondary, setShowSecondary] = useState(true);
+  const stageRef = useRef<HTMLDivElement | null>(null);
+  const [stageWidth, setStageWidth] = useState(760);
+
+  useEffect(() => {
+    const el = stageRef.current;
+    if (!el) return;
+    const updateW = (w: number) => {
+      if (w > 0) setStageWidth(Math.max(300, Math.min(760, Math.round(w))));
+    };
+    updateW(el.getBoundingClientRect().width);
+    if (typeof ResizeObserver === "undefined") return;
+    const ro = new ResizeObserver((entries) => {
+      const w = entries[0]?.contentRect?.width ?? 0;
+      updateW(w);
+    });
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
 
   const layout = useMemo(
-    () => computeSpreadRibbonLayout(points, { width: 760, height }),
-    [points, height],
+    () => computeSpreadRibbonLayout(points, { width: stageWidth, height }),
+    [points, stageWidth, height],
   );
+  const visibleXTicks = useMemo(() => {
+    const ticks = layout.xTicks;
+    if (stageWidth >= 440 || ticks.length <= 4) return ticks;
+    const step = Math.ceil((ticks.length - 1) / 3);
+    return ticks.filter((_, i) => i === 0 || i === ticks.length - 1 || i % step === 0);
+  }, [layout.xTicks, stageWidth]);
 
   const primarySeries = useMemo(() => layout.points.map((p) => p.primary), [layout.points]);
   const secondarySeries = useMemo(() => layout.points.map((p) => p.secondary), [layout.points]);
@@ -221,6 +245,7 @@ export function UiLiveSpreadChart({
       ) : null}
 
       <div
+        ref={stageRef}
         className="ui-spread-stage"
         onPointerEnter={handleEnter}
         onPointerMove={handleMove}
@@ -345,12 +370,12 @@ export function UiLiveSpreadChart({
             </g>
           ) : null}
 
-          {layout.xTicks.map((xt, xi) => (
+          {visibleXTicks.map((xt, xi) => (
             <text
               key={xt.index}
               x={xt.x}
               y={layout.height - 8}
-              textAnchor={xi === 0 ? "start" : xi === layout.xTicks.length - 1 ? "end" : "middle"}
+              textAnchor={xi === 0 ? "start" : xi === visibleXTicks.length - 1 ? "end" : "middle"}
               fontSize="11"
               fontFamily="var(--ui-font-mono, ui-monospace, monospace)"
               fill="var(--ui-muted)"

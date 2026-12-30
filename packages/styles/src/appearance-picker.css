@@ -36,7 +36,7 @@
 
 .ui-ap-panel {
   width: min(320px, calc(100vw - var(--ui-space-4)));
-  max-height: min(86vh, 620px);
+  max-height: min(86dvh, 620px);
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -64,8 +64,59 @@
 .ui-popover > .ui-ap-panel[data-inline="true"] {
   width: min(320px, calc(100vw - var(--ui-space-4)));
   max-width: none;
-  max-height: min(86vh, 620px);
+  max-height: min(86dvh, 620px);
   box-shadow: var(--ui-overlay-shadow);
+}
+
+.ui-dialog[data-placement="bottom"] .ui-ap-panel {
+  width: 100%;
+  max-width: none;
+  max-height: none;
+  flex: 1 1 auto;
+  min-height: 0;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: transparent;
+}
+.ui-dialog[data-placement="bottom"] .ui-ap-panel > .ui-ap-head > .ui-ap-title {
+  font-size: var(--ui-font-micro);
+  font-weight: 500;
+  color: var(--ui-muted);
+}
+.ui-dialog[data-placement="bottom"] .ui-ap-panel > .ui-ap-head {
+  justify-content: space-between;
+  padding-block: var(--ui-space-15);
+}
+.ui-ap-portal-wrap[data-mobile-sheet="true"] {
+  position: fixed;
+  inset: auto var(--ui-space-2) max(var(--ui-space-2), env(safe-area-inset-bottom)) var(--ui-space-2);
+  z-index: calc(var(--ui-overlay-z) + 2);
+}
+.ui-ap-portal-wrap[data-mobile-sheet="true"] .ui-ap-panel {
+  width: 100%;
+  max-width: none;
+  max-height: min(84dvh, 600px);
+}
+.ui-ap-head-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ui-space-15);
+}
+.ui-ap-close-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 1px solid color-mix(in srgb, var(--ui-border) 80%, transparent);
+  border-radius: var(--ui-radius);
+  background: color-mix(in srgb, var(--ui-soft) 55%, transparent);
+  color: var(--ui-text);
+  font-size: var(--ui-font-base);
+  line-height: 1;
+  cursor: pointer;
 }
 
 .ui-ap-panel[data-inline="true"] {
@@ -265,7 +316,7 @@
 }
 
 .ui-ap-card[data-active="true"] {
-  --_ap-card-ring: inset 0 0 0 1px color-mix(in srgb, var(--ui-accent) 45%, transparent);
+  --_ap-card-ring: 0 0 0 1.5px var(--ui-accent), 0 0 0 4px color-mix(in srgb, var(--ui-accent) 16%, transparent);
   border-color: var(--ui-accent);
   background: color-mix(in srgb, var(--ui-accent) 8%, var(--ui-surface));
   box-shadow: var(--_ap-card-ring);
@@ -564,6 +615,12 @@
   gap: var(--ui-space-25);
 }
 
+.ui-ap-compact-row:has(.ui-ap-seg-group > :nth-child(5)) {
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--ui-space-15);
+}
+
 .ui-ap-compact-row > .ui-ap-section-label {
   flex: none;
   white-space: nowrap;
@@ -580,6 +637,32 @@
   border-radius: calc(var(--ui-radius) + var(--ui-stroke));
   border: 1px solid color-mix(in srgb, var(--ui-border) 72%, transparent);
   background: color-mix(in srgb, var(--ui-soft) 45%, transparent);
+}
+
+.ui-ap-seg-group:has(> :nth-child(5)):not(.ui-ap-sidebar-seg):not(.ui-ap-decoration-seg) {
+  display: grid;
+  grid-auto-flow: row;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  width: 100%;
+  max-width: none;
+}
+
+@media (pointer: coarse) {
+  .ui-ap-trigger {
+    min-width: 36px;
+    height: 36px;
+  }
+  .ui-ap-mode-icon-btn {
+    width: 34px;
+    height: 32px;
+  }
+  .ui-ap-seg-btn {
+    min-height: 30px;
+  }
+  .ui-ap-close-btn {
+    width: 36px;
+    height: 36px;
+  }
 }
 
 .ui-ap-seg-group:is(.ui-ap-sidebar-seg, .ui-ap-decoration-seg) {

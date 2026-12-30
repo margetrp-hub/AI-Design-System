@@ -586,12 +586,16 @@ async function copyInstallCommandQuick() {
   }
 }
 
+let viewNavSeq = 0;
+
 async function switchViewFast(next: string, animated = false) {
+  const seq = ++viewNavSeq;
   if (next === view.value) {
     navigationOpen.value = false;
     return;
   }
   const commit = () => {
+    if (seq !== viewNavSeq) return;
     view.value = next;
   };
   if (animated) {
@@ -726,6 +730,9 @@ function navigateView(next?: string) {
   if (!next) return;
   selectedComponentPage.value = "";
   focusedDemoTarget.value = null;
+  if (next !== "component" && initialView() !== next) {
+    location.hash = next;
+  }
   void switchViewFast(next, true);
 }
 
@@ -909,6 +916,9 @@ function syncHubIndicator() {
     w: activeEl.offsetWidth,
     ready: true,
   };
+  if (container.scrollWidth > container.clientWidth + 2) {
+    activeEl.scrollIntoView({ behavior: "auto", inline: "center", block: "nearest" });
+  }
 }
 
 watch(
@@ -934,7 +944,11 @@ const breadcrumbItems = computed(() => {
       { label: selectedComponentPage.value },
     ];
   }
-  if (currentHub.value && currentHub.value.views.length > 1) {
+  if (
+    currentHub.value &&
+    currentHub.value.views.length > 1 &&
+    currentHub.value.label !== currentGroup.value.label
+  ) {
     return [
       { label: "Craft UI", href: "#home" },
       { label: currentHub.value.label, href: "#" + currentHub.value.primaryId },
@@ -1224,6 +1238,36 @@ watch(view, (next, prev) => {
         title="浏览设计库"
         side="right"
       >
+        <div class="catalog-mobile-drawer-tools">
+          <div class="topbar-fw-switch" role="group" aria-label="移动端代码框架视角">
+            <button
+              type="button"
+              class="topbar-fw-btn"
+              :aria-pressed="workshopFramework === 'vue'"
+              @click="setWorkshopFramework('vue')"
+            >
+              Vue
+            </button>
+            <button
+              type="button"
+              class="topbar-fw-btn"
+              :aria-pressed="workshopFramework === 'react'"
+              @click="setWorkshopFramework('react')"
+            >
+              React
+            </button>
+          </div>
+          <UiButton
+            size="sm"
+            variant="ghost"
+            @click="
+              navigationOpen = false;
+              commandOpen = true;
+            "
+          >
+            <Search :size="14" aria-hidden="true" /> 搜索组件
+          </UiButton>
+        </div>
         <CatalogNavigation
           class="catalog-mobile-nav ui-safe-bottom"
           :active="view"
@@ -1299,7 +1343,7 @@ watch(view, (next, prev) => {
                 :mode="mode"
                 :design="visualLanguage"
                 :palette="palette === 'default' ? 'neutral-black' : palette"
-                :pack="activePackId || undefined"
+                :pack="activePackId || (visualLanguage === 'base' && palette === 'default' ? 'clarity' : undefined)"
                 :glass-variant="appearance.glassVariant"
                 :transparency="appearance.transparency"
                 :font="pickerFont"
@@ -1355,6 +1399,24 @@ watch(view, (next, prev) => {
           :data-scrolled="isScrolledCompact ? 'true' : undefined"
         >
           <div class="topbar-left">
+            <button
+              type="button"
+              class="catalog-menu-toggle topbar-mobile-menu"
+              aria-label="打开导航"
+              :aria-expanded="navigationOpen"
+              @click="navigationOpen = true"
+            >
+              <Menu :size="16" aria-hidden="true" />
+              <span class="topbar-mobile-menu-label">导航</span>
+            </button>
+            <a
+              class="topbar-mobile-brand"
+              href="#home"
+              aria-label="返回 Craft UI 首页"
+              @click.prevent="navigateView('home')"
+            >
+              <span class="brand-mark">CU</span>
+            </a>
             <UiBreadcrumbs :items="breadcrumbItems" />
             <button
               v-if="isScrolledCompact && currentComponents.length"
@@ -1409,7 +1471,7 @@ watch(view, (next, prev) => {
               :mode="mode"
               :design="visualLanguage"
               :palette="palette === 'default' ? 'neutral-black' : palette"
-              :pack="activePackId || undefined"
+              :pack="activePackId || (visualLanguage === 'base' && palette === 'default' ? 'clarity' : undefined)"
               :glass-variant="appearance.glassVariant"
               :transparency="appearance.transparency"
               :font="pickerFont"
@@ -1441,7 +1503,7 @@ watch(view, (next, prev) => {
                 <Sun v-else :size="15" aria-hidden="true" />
               </button>
             </UiTooltip>
-            <UiButton size="sm" @click="navigateView('install')">
+            <UiButton size="sm" class="topbar-install-btn" @click="navigateView('install')">
               接入 <ArrowUpRight :size="14" />
             </UiButton>
           </div>
@@ -1692,7 +1754,7 @@ watch(view, (next, prev) => {
           <footer class="studio-footer">
             <span>Craft UI · v{{ release.version }} · by OHLao</span>
             <span class="studio-footer-right">
-              <span>/ 搜索 · {{ isMac ? "⌘K" : "Ctrl+K" }} 指令 · {{ isMac ? "⌘Z" : "Ctrl+Z" }} 撤销</span>
+              <span class="studio-footer-shortcuts">/ 搜索 · {{ isMac ? "⌘K" : "Ctrl+K" }} 指令 · {{ isMac ? "⌘Z" : "Ctrl+Z" }} 撤销</span>
               <a class="demo-llms-link" :href="llmsHref" target="_blank" rel="noopener">llms.txt ↗</a>
             </span>
           </footer>

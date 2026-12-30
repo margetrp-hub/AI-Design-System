@@ -138,12 +138,18 @@
     background:var(--_e)
   }
   .ui-slider-thumb {
-    width:12px;
-    height:12px;
+    width:14px;
+    height:14px;
     border-radius:2px;
     border:1.5px solid var(--_e);
     background:var(--_a);
     box-shadow:none
+  }
+  @media (pointer: coarse) {
+    .ui-slider-thumb {
+      width:20px;
+      height:20px;
+    }
   }
   .ui-checkbox {
     border-radius:3px;

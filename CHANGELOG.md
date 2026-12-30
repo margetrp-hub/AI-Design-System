@@ -3,7 +3,32 @@
 All notable changes to **Craft UI** (`@ai-design-system/*`, by OHLao) are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
-and this project adheres to Calendar Versioning (`YY.MMDD.N`, SemVer-compatible lockstep across all 6 `@ai-design-system/*` packages; migrated from `1.45.4`).
+and this project adheres to Calendar Versioning (`YY.MDD.N`, strict SemVer 2.0.0 without leading month zero — e.g. `26.1230.4` → `27.101.1`, lockstep across all 6 `@ai-design-system/*` packages; migrated from `1.45.4`).
+
+## [26.1230.5] - 2026-12-30
+
+### Improved & Fixed (Mobile-First Responsive Audit, Touch Craft & Multi-Viewport Polish)
+
+- **Mobile Overlays, Touch Controls & Responsive Primitives (`packages/styles/src/*`, `packages/ui/src/*`, `packages/react/src/*`)**:
+  - Upgraded `UiAppearancePicker` (Vue 3 & React 18/19) on mobile viewports (`<= 640px`) from a left-offset popover to a full-width centered bottom sheet with backdrop overlay, close button, `86dvh` scroll container, and auto-wrapping 4-column grid for `>= 5`-option segmented rows (e.g. 8 surface decorations).
+  - Top-docked `UiCommand` / command palette dialogs near the top safe area on mobile (`<= 640px`) so on-screen soft keyboards never occlude search results; tightened `UiDialog` padding and `100dvh` bounds on narrow and short landscape viewports.
+  - Hardened `UiDataTable` / `UiTable` horizontal touch scrolling with pure-CSS scroll edge shadows and mobile `nowrap` cells (preventing CJK single-character column wrap), fixed `UiSegmentedControl` / `UiTabs[data-variant="segment"]` `block` right-edge clipping, centered `UiNumberInput` value+unit pairs symmetrically, and enhanced `UiSwitch` disabled/off contrast.
+  - Added `ResizeObserver`-driven responsive `viewBox` width and sparse X-axis ticks to Vue & React `UiLiveSpreadChart` so mobile axis labels stay crisp 1:1 instead of shrinking to illegible micro-text.
+  - Fixed `UiToast` mobile full-width safe-area anchoring, hid desktop `kbd` shortcuts on coarse/mobile screens to eliminate orphan wraps, and boosted Liquid Glass / Frost toast surface legibility; enlarged `ink` (`geist`) slider thumbs on coarse pointers and thinned crowded narrow-screen slider ticks.
+  - Converted `UiTextScramble` to CSS `inline-grid` stacking (preventing wrapped scramble frames from overlapping adjacent buttons), fixed `.ui-auth-console-card` missing `--ui-panel-fill` white-on-white contrast bug in light mode, expanded `UiPaginationDots` touch targets, made `UiViewportFrame` default to `390×844` phone preview on narrow screens, and tightened `UiAgentShell` mobile header/sidebar layout.
+- **Workshop Mobile Navigation, Viewport Safe Areas & Permanent Guardrails (`apps/catalog/*`, `examples/*`, `tests/mobile-responsive.spec.ts`)**:
+  - Added `viewport-fit=cover` across catalog and example HTML entrypoints; raised persistent sidebar breakpoint to `>= 1024px && height > 520px` (eliminating `844×390` landscape sidebar islands and merging dual 168px mobile headers into a single 53px sticky bar with single-line breadcrumbs).
+  - Stabilized homepage live-stage header across theme switches (`0px` CLS), converted design-case 13-style strip and composer language picker to smooth horizontal scroll rails on mobile, unified 2-row `DemoCard` mobile headers, auto-scrolled active hub pills into view, fixed `switchViewFast` stale ViewTransition race, and added `tests/mobile-responsive.spec.ts` covering `375×667`, `390×844`, `768×1024`, and `844×390` viewports.
+
+## [26.1230.4] - 2026-12-30
+
+### Improved (1.36× Crystal Clear Liquid Glass Lensing, Refraction-First Filter Pipeline & Single Fresnel Rim)
+
+- **Full-Scale `1.36×` Convex Optical Lensing (`packages/ui/src/motion/UiLens.vue`, `packages/react/src/primitives/primitives.tsx`)**:
+  - Calibrated Vue `UiLens` and React `ReactLiquidLens` defaults to `depth: 0.44`, `bend: 1.08`, `zoom: 1.36`, `dispersion: 0`, raised displacement map `maxResolution: 256 → 384` to eliminate diagonal rim stair-stepping, and corrected SVG `<feDisplacementMap>` scale from `reach` to exact `reach * 2` (matching SVG's `[-0.5, +0.5]` channel range for true `1.30×–1.36×` real-world convex magnification).
+- **Refraction-Before-Blur Crystal Pipeline & Single Specular Rim (`packages/styles/src/liquid-glass.css`, `packages/styles/src/languages/00-shared.css`)**:
+  - Reordered `.ui-lens` `backdrop-filter` to run `var(--ui-refraction, blur(0))` **before** `blur(var(--ui-glass-blur, 0px))` so optical magnification and curved rim refraction sample sharp underlying backdrop detail instead of pre-blurred haze.
+  - Tuned `[data-ui-glass="clear"]` to a razor-clear low-frost curve (`--ui-glass-blur: calc(var(--ui-glass-frost, 0.14) * 7px)`, `--ui-glass-saturation: 1.32`, `--ui-glass-brightness: 1.04`) and unified `.ui-lens[data-rim="true"]::after` (`opacity: 0.44`) with a single soft caustic glow (`inset 0 0 14px rgba(255, 255, 255, 0.05)`) to eliminate double white borders.
 
 ## [26.1230.3] - 2026-12-30
 

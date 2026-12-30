@@ -23,7 +23,10 @@ if (unknownFlags.length || (checkMode && positional.length) || (!checkMode && po
   process.exit(2);
 }
 
-const semverRegex = /^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?$/;
+// Strict SemVer 2.0.0 regex (forbids leading zeros on numeric identifiers such as 27.0101.1).
+// For CalVer use YY.MDD.N without leading month zero (e.g. 27.101.1, 27.930.1, 27.1001.1).
+const semverRegex =
+  /^(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)(?:-(?:0|[1-9]\d*|\d*[A-Za-z-][0-9A-Za-z-]*)(?:\.(?:0|[1-9]\d*|\d*[A-Za-z-][0-9A-Za-z-]*))*)?(?:\+[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?$/;
 const rootPkgPath = path.join(root, "package.json");
 const rootPkg = JSON.parse(readFileSync(rootPkgPath, "utf8"));
 const workspaces = Array.isArray(rootPkg.workspaces) ? rootPkg.workspaces : [];
@@ -144,7 +147,7 @@ const nextVersion = positional[0];
 if (!semverRegex.test(nextVersion)) {
   output({
     state: "invalid",
-    message: `Invalid SemVer version: ${nextVersion}`,
+    message: `Invalid SemVer 2.0.0 version: ${nextVersion} (numeric segments must not have leading zeros; for CalVer use YY.MDD.N such as 27.101.1 instead of 27.0101.1)`,
   });
   process.exit(2);
 }

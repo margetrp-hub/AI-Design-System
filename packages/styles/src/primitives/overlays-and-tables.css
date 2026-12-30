@@ -30,6 +30,55 @@
   justify-content: space-between;
   margin-bottom: var(--ui-space-6);
 }
+.ui-dialog-heading > .ui-button[data-variant="ghost"]:last-child {
+  flex: none;
+  min-width: 36px;
+  min-height: 36px;
+  padding: 0;
+  font-size: var(--ui-font-lg);
+  line-height: 1;
+}
+.ui-dialog[data-placement="bottom"]:has(.ui-ap-panel) {
+  padding: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  max-height: min(86dvh, 660px);
+}
+.ui-dialog[data-placement="bottom"]:has(.ui-ap-panel) .ui-dialog-heading {
+  margin: 0;
+  align-items: center;
+  padding: var(--ui-space-25) var(--ui-space-35);
+  border-bottom: 1px solid var(--ui-border);
+}
+.ui-dialog[data-placement="bottom"]:has(.ui-ap-panel) .ui-dialog-title {
+  font-size: var(--ui-font-base);
+}
+@media (max-width: 640px) {
+  .ui-dialog {
+    width: calc(100vw - var(--ui-space-6));
+    max-height: calc(100dvh - var(--ui-space-6));
+    padding: var(--ui-space-4);
+  }
+  .ui-dialog-heading {
+    margin-bottom: var(--ui-space-4);
+  }
+  .ui-dialog:has(.ui-command-list),
+  .ui-dialog:has(.ui-command-empty) {
+    top: max(var(--ui-space-3), env(safe-area-inset-top));
+    transform: translateX(-50%);
+    max-height: min(68dvh, 480px);
+  }
+}
+@media (max-height: 500px) {
+  .ui-dialog {
+    max-height: calc(100dvh - var(--ui-space-4));
+    padding: var(--ui-space-35);
+  }
+  .ui-dialog-heading {
+    margin-bottom: var(--ui-space-3);
+  }
+}
 .ui-dialog-title {
   margin: 0;
   font-size: var(--ui-font-lg);
@@ -65,8 +114,25 @@
   position: relative;
   max-width: 100%;
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
   border: 1px solid var(--ui-border);
   border-radius: min(var(--ui-radius),var(--ui-panel-radius));
+  background:
+    linear-gradient(90deg, var(--ui-surface) 30%, transparent) 0 0 / 32px 100% no-repeat local,
+    linear-gradient(270deg, var(--ui-surface) 30%, transparent) 100% 0 / 32px 100% no-repeat local,
+    radial-gradient(farthest-side at 0 50%, color-mix(in srgb, var(--ui-text) 14%, transparent), transparent) 0 50% / 12px 100% no-repeat scroll,
+    radial-gradient(farthest-side at 100% 50%, color-mix(in srgb, var(--ui-text) 14%, transparent), transparent) 100% 50% / 12px 100% no-repeat scroll,
+    var(--ui-surface);
+}
+@media (max-width: 640px) {
+  .ui-table :where(th, td) {
+    padding: var(--ui-space-2) var(--ui-space-25);
+    white-space: nowrap;
+  }
+  .ui-table :where(th, td)[data-wrap="true"] {
+    white-space: normal;
+  }
 }
 .ui-table-scroll[data-sticky-header="true"] {
   overflow-y: auto;
