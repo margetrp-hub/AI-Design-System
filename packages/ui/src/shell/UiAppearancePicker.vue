@@ -275,6 +275,8 @@ const instance = getCurrentInstance();
 const slots = useSlots();
 const moreOpen = ref(props.defaultMoreOpen);
 const moreDrawerId = `${baseId}-more`;
+const atmosphereOpen = ref(false);
+const atmosphereDrawerId = `${baseId}-atmosphere`;
 const themeLocale = useUiLocale();
 const resolvedLocale = computed(() => props.locale ?? themeLocale.locale.value ?? "zh-CN");
 const isEn = computed(() => String(resolvedLocale.value).toLowerCase().startsWith("en"));
@@ -586,6 +588,10 @@ const activeDecorationLabel = computed(() => {
   const found = resolvedDecorations.value.find((item) => item.value === activeDecoration.value);
   return found ? labelForDecoration(found) : activeDecoration.value;
 });
+const hasAmbientControl = computed(() => props.showAmbientControl && props.ambientModes.length > 0);
+const activeAmbientLabel = computed(() =>
+  activeAmbientBreath.value === "off" ? msg.value.ambientOff : msg.value.ambientSoft,
+);
 function selectDecoration(next: string) {
   guardThemeSwitch();
   localDecoration.value = next;
@@ -1207,29 +1213,72 @@ function handlePanelKeyDown(event: KeyboardEvent) {
           </div>
         </div>
 
-        <div v-if="resolvedDecorations.length" class="ui-ap-section">
-          <div class="ui-ap-section-head">
+        <!-- Decoration + ambient are tertiary: one collapsed row by default,
+             expanding to the full-width chip group (and the ambient row when
+             showAmbientControl is on) instead of a permanent section. -->
+        <div v-if="resolvedDecorations.length" class="ui-ap-fold">
+          <button
+            type="button"
+            class="ui-ap-compact-row ui-ap-fold-toggle"
+            :aria-expanded="atmosphereOpen"
+            :aria-controls="atmosphereDrawerId"
+            :aria-label="hasAmbientControl ? `${msg.decorationsLabel} · ${msg.ambientLightLabel}` : undefined"
+            @click="atmosphereOpen = !atmosphereOpen"
+          >
             <span class="ui-ap-section-label">{{ msg.decorationsLabel }}</span>
-            <span class="ui-ap-section-meta">{{ activeDecorationLabel }}</span>
-          </div>
-          <div class="ui-ap-seg-group ui-ap-decoration-seg" role="group" :aria-label="msg.decorationsLabel">
-            <button
-              v-for="(item, idx) in resolvedDecorations"
-              :key="item.value"
-              type="button"
-              class="ui-ap-seg-btn"
-              :title="item.description || item.label"
-              :data-active="activeDecoration === item.value ? 'true' : undefined"
-              :aria-pressed="activeDecoration === item.value"
-              :tabindex="rovingTabIndex(activeDecoration === item.value, idx, hasActiveDecoration)"
-              @click="selectDecoration(item.value)"
-            >
-              {{ labelForDecoration(item) }}
-            </button>
+            <span class="ui-ap-section-meta ui-ap-fold-meta">
+              {{ hasAmbientControl ? `${activeDecorationLabel} / ${activeAmbientLabel}` : activeDecorationLabel }}
+            </span>
+            <svg class="ui-ap-more-chevron" width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m4 6 4 4 4-4" />
+            </svg>
+          </button>
+          <div
+            :id="atmosphereDrawerId"
+            class="ui-ap-more-drawer"
+            :data-open="atmosphereOpen ? 'true' : undefined"
+            :aria-hidden="!atmosphereOpen || undefined"
+            :inert="!atmosphereOpen || undefined"
+          >
+            <div class="ui-ap-more-inner ui-ap-fold-inner">
+              <div class="ui-ap-seg-group ui-ap-decoration-seg" role="group" :aria-label="msg.decorationsLabel">
+                <button
+                  v-for="(item, idx) in resolvedDecorations"
+                  :key="item.value"
+                  type="button"
+                  class="ui-ap-seg-btn"
+                  :title="item.description || item.label"
+                  :data-active="activeDecoration === item.value ? 'true' : undefined"
+                  :aria-pressed="activeDecoration === item.value"
+                  :tabindex="atmosphereOpen ? rovingTabIndex(activeDecoration === item.value, idx, hasActiveDecoration) : -1"
+                  @click="selectDecoration(item.value)"
+                >
+                  {{ labelForDecoration(item) }}
+                </button>
+              </div>
+              <div v-if="hasAmbientControl" class="ui-ap-compact-row">
+                <span class="ui-ap-section-label">{{ msg.ambientLightLabel }}</span>
+                <div class="ui-ap-seg-group" role="group" :aria-label="msg.ambientLightLabel">
+                  <button
+                    v-for="(item, idx) in ambientModes"
+                    :key="item.value"
+                    type="button"
+                    class="ui-ap-seg-btn"
+                    :title="item.description || labelForAmbientMode(item)"
+                    :data-active="activeAmbientBreath === item.value ? 'true' : undefined"
+                    :aria-pressed="activeAmbientBreath === item.value"
+                    :tabindex="atmosphereOpen ? rovingTabIndex(activeAmbientBreath === item.value, idx, hasActiveAmbient) : -1"
+                    @click="selectAmbientBreath(item.value)"
+                  >
+                    {{ labelForAmbientMode(item) }}
+                  </button>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
 
-        <div v-if="showAmbientControl && ambientModes.length" class="ui-ap-compact-row">
+        <div v-else-if="hasAmbientControl" class="ui-ap-compact-row">
           <span class="ui-ap-section-label">{{ msg.ambientLightLabel }}</span>
           <div class="ui-ap-seg-group" role="group" :aria-label="msg.ambientLightLabel">
             <button

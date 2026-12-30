@@ -364,8 +364,10 @@ export function UiAppearancePicker({
   const baseId = useId();
   const titleId = `${baseId}-title`;
   const moreDrawerId = `${baseId}-more`;
+  const atmosphereDrawerId = `${baseId}-atmosphere`;
   const [internalOpen, setInternalOpen] = useState(defaultOpen);
   const [moreOpen, setMoreOpen] = useState(defaultMoreOpen);
+  const [atmosphereOpen, setAtmosphereOpen] = useState(false);
   const GLASS_PRESET_FROST: Record<"clear" | "regular" | "tinted", number> = {
     clear: 14,
     regular: 48,
@@ -626,6 +628,8 @@ export function UiAppearancePicker({
 
   const labelForAmbientMode = (item: AppearanceAmbientOption): string =>
     item.value === "off" ? msg.ambientOff : msg.ambientSoft;
+  const hasAmbientControl = showAmbientControl && ambientModes.length > 0;
+  const activeAmbientLabel = activeAmbientBreath === "off" ? msg.ambientOff : msg.ambientSoft;
 
   const foundSidebarVariant = sidebarVariants.find((item) => item.value === activeSidebarVariant);
   const activeSidebarVariantLabel = foundSidebarVariant
@@ -1331,36 +1335,82 @@ export function UiAppearancePicker({
             </div>
           ) : null}
 
+          {/* Decoration + ambient are tertiary: one collapsed row by default,
+              expanding to the full-width chip group (and the ambient row when
+              showAmbientControl is on) instead of a permanent section. */}
           {decorations.length > 0 ? (
-            <div className="ui-ap-section">
-              <div className="ui-ap-section-head">
-                <span className="ui-ap-section-label">{msg.decorationsLabel}</span>
-                <span className="ui-ap-section-meta">{activeDecorationLabel}</span>
-              </div>
-              <div
-                className="ui-ap-seg-group ui-ap-decoration-seg"
-                role="group"
-                aria-label={msg.decorationsLabel}
+            <div className="ui-ap-fold">
+              <button
+                type="button"
+                className="ui-ap-compact-row ui-ap-fold-toggle"
+                aria-expanded={atmosphereOpen}
+                aria-controls={atmosphereDrawerId}
+                aria-label={hasAmbientControl ? `${msg.decorationsLabel} · ${msg.ambientLightLabel}` : undefined}
+                onClick={() => setAtmosphereOpen(!atmosphereOpen)}
               >
-                {decorations.map((item, idx) => (
-                  <button
-                    key={item.value}
-                    type="button"
-                    className="ui-ap-seg-btn"
-                    title={item.description || item.label}
-                    data-active={activeDecoration === item.value ? "true" : undefined}
-                    aria-pressed={activeDecoration === item.value}
-                    tabIndex={rovingTabIndex(activeDecoration === item.value, idx, hasActiveDecoration)}
-                    onClick={() => selectDecoration(item.value)}
+                <span className="ui-ap-section-label">{msg.decorationsLabel}</span>
+                <span className="ui-ap-section-meta ui-ap-fold-meta">
+                  {hasAmbientControl
+                    ? `${activeDecorationLabel} / ${activeAmbientLabel}`
+                    : activeDecorationLabel}
+                </span>
+                <svg className="ui-ap-more-chevron" width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="m4 6 4 4 4-4" />
+                </svg>
+              </button>
+              <div
+                id={atmosphereDrawerId}
+                className="ui-ap-more-drawer"
+                data-open={atmosphereOpen ? "true" : undefined}
+                aria-hidden={!atmosphereOpen || undefined}
+                inert={!atmosphereOpen || undefined}
+              >
+                <div className="ui-ap-more-inner ui-ap-fold-inner">
+                  <div
+                    className="ui-ap-seg-group ui-ap-decoration-seg"
+                    role="group"
+                    aria-label={msg.decorationsLabel}
                   >
-                    {labelForDecoration(item)}
-                  </button>
-                ))}
+                    {decorations.map((item, idx) => (
+                      <button
+                        key={item.value}
+                        type="button"
+                        className="ui-ap-seg-btn"
+                        title={item.description || item.label}
+                        data-active={activeDecoration === item.value ? "true" : undefined}
+                        aria-pressed={activeDecoration === item.value}
+                        tabIndex={atmosphereOpen ? rovingTabIndex(activeDecoration === item.value, idx, hasActiveDecoration) : -1}
+                        onClick={() => selectDecoration(item.value)}
+                      >
+                        {labelForDecoration(item)}
+                      </button>
+                    ))}
+                  </div>
+                  {hasAmbientControl ? (
+                    <div className="ui-ap-compact-row">
+                      <span className="ui-ap-section-label">{msg.ambientLightLabel}</span>
+                      <div className="ui-ap-seg-group" role="group" aria-label={msg.ambientLightLabel}>
+                        {ambientModes.map((item, idx) => (
+                          <button
+                            key={item.value}
+                            type="button"
+                            className="ui-ap-seg-btn"
+                            title={item.description || labelForAmbientMode(item)}
+                            data-active={activeAmbientBreath === item.value ? "true" : undefined}
+                            aria-pressed={activeAmbientBreath === item.value}
+                            tabIndex={atmosphereOpen ? rovingTabIndex(activeAmbientBreath === item.value, idx, hasActiveAmbient) : -1}
+                            onClick={() => selectAmbientBreath(item.value)}
+                          >
+                            {labelForAmbientMode(item)}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                  ) : null}
+                </div>
               </div>
             </div>
-          ) : null}
-
-          {showAmbientControl && ambientModes.length > 0 ? (
+          ) : hasAmbientControl ? (
             <div className="ui-ap-compact-row">
               <span className="ui-ap-section-label">{msg.ambientLightLabel}</span>
               <div className="ui-ap-seg-group" role="group" aria-label={msg.ambientLightLabel}>
