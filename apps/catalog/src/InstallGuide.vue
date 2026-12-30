@@ -455,8 +455,9 @@ npm run ui -- show --framework {{ framework }} UiButton --markdown</code></pre>
     justify-content: center;
   }
   .install-guide pre {
-    white-space: pre-wrap;
-    overflow-wrap: anywhere;
+    white-space: pre;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
   }
   .install-theme-quickstart {
     padding: 14px;

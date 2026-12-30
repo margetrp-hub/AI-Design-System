@@ -401,6 +401,8 @@
 }
 .ui-toast-title {
   font-weight: 600;
+  overflow-wrap: break-word;
+  text-wrap: balance;
 }
 .ui-toast-description {
   color: var(--ui-muted);
@@ -434,12 +436,34 @@
   border-color: var(--ui-accent);
 }
 .ui-toast-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 32px;
+  min-height: 32px;
   background: none;
   border: 0;
   color: var(--ui-muted);
   cursor: pointer;
   font-size: var(--ui-font-lg);
-  padding: 0 var(--ui-space-15);
+  padding: 0 var(--ui-space-1);
+}
+@media (max-width: 640px) {
+  .ui-toast-viewport {
+    left: max(var(--ui-space-3), env(safe-area-inset-left));
+    right: max(var(--ui-space-3), env(safe-area-inset-right));
+    bottom: max(var(--ui-space-3), env(safe-area-inset-bottom));
+    width: auto;
+  }
+  .ui-toast {
+    gap: var(--ui-space-25);
+    padding: var(--ui-space-3) var(--ui-space-35);
+  }
+}
+@media (max-width: 640px), (hover: none) and (pointer: coarse) {
+  .ui-toast :is(kbd, .ui-shortcut-key) {
+    display: none;
+  }
 }
 .ui-toast[data-state="open"] {
   animation: ui-pop-in var(--ui-enter) var(--ui-ease-out, var(--ui-ease));
@@ -483,6 +507,18 @@
   display: flex;
   align-items: center;
   gap: var(--ui-space-3);
+}
+.ui-pagination-actions .ui-button {
+  min-width: 36px;
+}
+@media (pointer: coarse) {
+  .ui-pagination-actions .ui-button {
+    min-width: 40px;
+  }
+  .ui-sort-button {
+    min-height: 36px;
+    padding-block: var(--ui-space-1);
+  }
 }
 .ui-data-toolbar {
   display: flex;
@@ -687,6 +723,20 @@
 }
 .ui-slider-tick-label:first-of-type { transform: translateX(0); }
 .ui-slider-tick-label:last-of-type { transform: translateX(-100%); }
+@media (max-width: 480px) {
+  .ui-slider-tick-label {
+    font-size: var(--ui-font-micro);
+  }
+  .ui-slider-ticks:has(.ui-slider-tick-label:nth-of-type(5)) .ui-slider-tick-label:nth-last-of-type(2) {
+    display: none;
+  }
+}
+@media (pointer: coarse) {
+  .ui-slider-thumb {
+    min-width: 20px;
+    min-height: 20px;
+  }
+}
 .ui-slider-scale {
   display: flex;
   justify-content: space-between;

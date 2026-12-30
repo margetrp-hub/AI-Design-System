@@ -1,6 +1,6 @@
 {
   "name": "@ai-design-system/styles",
-  "version": "26.1230.4",
+  "version": "26.1230.5",
   "author": "OHLao",
   "private": true,
   "type": "module",
@@ -33,7 +33,7 @@
     "LICENSE"
   ],
   "dependencies": {
-    "@ai-design-system/tokens": "26.1230.4",
+    "@ai-design-system/tokens": "26.1230.5",
     "@fontsource-variable/manrope": "5.3.0",
     "@fontsource-variable/noto-sans-sc": "5.3.1",
     "@fontsource/ibm-plex-mono": "5.3.0"

@@ -487,6 +487,10 @@
 }
 
 .home-stage-pack-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 30px;
   padding: var(--ui-space-1) var(--ui-space-25);
   border: 1px solid transparent;
   border-radius: var(--ui-radius-pill);
@@ -1983,7 +1987,7 @@
   }
 }
 
-@media (max-width: 960px) {
+@media (max-width: 1023px), (max-height: 520px) {
   .home-navbar-inner {
     display: flex;
     justify-content: space-between;
@@ -2000,6 +2004,18 @@
   }
 }
 
+@media (max-height: 520px) {
+  .home-navbar {
+    min-height: 46px;
+  }
+  .home-navbar-inner {
+    min-height: 46px;
+  }
+  .home-hero {
+    padding: var(--ui-space-4) 0 var(--ui-space-5);
+  }
+}
+
 @media (max-width: 860px) {
   .home-bento-cell.is-controls,
   .home-bento-cell.is-telemetry {
@@ -2013,7 +2029,12 @@
 
 @media (max-width: 600px) {
   .home-navbar {
-    min-height: calc(var(--ui-row) + var(--ui-space-15));
+    min-height: 52px;
+  }
+
+  .home-navbar-inner {
+    min-height: 52px;
+    padding-inline: max(var(--ui-space-3), env(safe-area-inset-left));
   }
 
   .studio-shell.is-home[data-ui-design="ios"] .studio-body {
@@ -2030,7 +2051,27 @@
   }
 
   .home-hero {
-    padding: var(--ui-space-7) 0 var(--ui-space-8);
+    padding: var(--ui-space-5) 0 var(--ui-space-7);
+  }
+
+  .home-stage-bar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--ui-space-2);
+    padding: var(--ui-space-25) var(--ui-space-3);
+  }
+
+  .home-stage-packs {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    width: 100%;
+    gap: 2px;
+  }
+
+  .home-stage-pack-btn {
+    min-height: 32px;
+    padding: var(--ui-space-1) var(--ui-space-1);
+    text-align: center;
   }
 
   .home-controls-inline {

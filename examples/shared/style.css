@@ -32,7 +32,7 @@ body {
   display: grid;
   gap: 18px;
 }
-.integration-stack label {
+.integration-stack label:not(.ui-field > label) {
   font-size: 13px;
   font-weight: 500;
   display: grid;
@@ -40,8 +40,19 @@ body {
 }
 .integration-actions {
   display: flex;
-  gap: 10px;
+  gap: 10px 14px;
   flex-wrap: wrap;
+  align-items: center;
+}
+.integration-toolbar {
+  margin-bottom: 16px;
+  align-items: flex-end;
+}
+@media (max-width: 640px) {
+  .integration-page .ui-auth-visual {
+    min-height: 170px;
+    padding: 18px;
+  }
 }
 .integration-visual-title {
   font: 500 32px/1.35 var(--ui-font-heading);

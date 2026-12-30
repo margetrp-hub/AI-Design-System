@@ -1,12 +1,12 @@
 # 正式版本包与消费方锁版本（canonical）
 
-状态：CalVer **`vYY.MDD.N`**（无前导零、严格满足 SemVer 2.0.0，如 1 月 1 日为 `v27.101.1`、10 月 1 日为 `v27.1001.1`；现行基线 `v26.1230.4`）锁步发版的唯一口径；历史 vendor 拷贝说明若与本文冲突，以本文为准。
+状态：CalVer **`vYY.MDD.N`**（无前导零、严格满足 SemVer 2.0.0，如 1 月 1 日为 `v27.101.1`、10 月 1 日为 `v27.1001.1`；现行基线 `v26.1230.5`）锁步发版的唯一口径；历史 vendor 拷贝说明若与本文冲突，以本文为准。
 
 ## 现状（已核实）
 
 - 根 `package.json` 为 `private: true`，npm workspaces 共 6 包，锁步同一版本：
   `tokens / styles / effects / stream / ui(Vue) / react(React)`，包内互依赖为精确版本
-  （如 `@ai-design-system/react` 依赖其余四包 `26.1230.4`，无 `^`/`~`）。
+  （如 `@ai-design-system/react` 依赖其余四包 `26.1230.5`，无 `^`/`~`）。
 - 6 个子包均为 `private: true`、无 `publishConfig`：`npm pack` 可用，`npm publish` 会被拒绝。
   这是防误发的护栏，保留到明确决定上 registry 为止。
 - `.github/workflows/release.yml` 已接入完整发版门禁：推 `v*` tag → 校验 tag 与 `package.json` 一致 →
@@ -18,7 +18,7 @@
 | 维度 | A. GitHub Release tgz + 锁文件（推荐） | B. GitHub Packages (npm) | C. npm 公开发布 |
 |---|---|---|---|
 | 包名改动 | 无，`@ai-design-system/*` 不变 | **必须改名**：GitHub Packages 要求 scope = 仓库 owner，即 `@ohlao/*`，全部 import 与内部依赖改名；或新建同名 org 迁仓 | 需先在 npm 建 `ai-design-system` org 占 scope（当前该 scope 下无已发布包，但不等于 scope 可用，需实名注册验证） |
-| 消费方鉴权 | 无（公开仓库 Release 直链） | 即使公开包，npm 客户端也要 PAT（`read:packages`）；每个消费方 CI/ Docker 构建都要配 `.npmrc` + secret | 无鉴权，`npm i @ai-design-system/react@26.1230.4` 一行 |
+| 消费方鉴权 | 无（公开仓库 Release 直链） | 即使公开包，npm 客户端也要 PAT（`read:packages`）；每个消费方 CI/ Docker 构建都要配 `.npmrc` + secret | 无鉴权，`npm i @ai-design-system/react@26.1230.5` 一行 |
 | 锁版本强度 | 精确 URL + 锁文件 integrity（sha512）；升级 = 改 5 处 URL 的 PR | 精确版本 + 锁文件 integrity | 同左，且有 dist-tag / deprecate 等 registry 治理 |
 | 离线/可复现 | 锁文件固定 URL+哈希；安装需能访问 GitHub（消费方装依赖本就需要网络） | 需访问 npm.pkg.github.com + token | 需访问 registry.npmjs.org |
 | 暴露面 | 与现在相同（公开仓库） | 同左 | 包进入公共生态：命名占用、被陌生人依赖后的兼容承诺、安全响应预期；`private:true` 须移除 |
@@ -44,7 +44,7 @@ A 复用已跑通的 `pack:all` + `check:packages` + Release 链路，只补 tag
 5. 建议仓库设置：tag protection 规则保护 `v*`（Release 资产技术上可被维护者替换，
    消费方锁文件 integrity + `SHA256SUMS` 是第二道防线）。
 
-版本纪律：采用严格 SemVer 2.0.0 兼容的 CalVer `vYY.MDD.N`（月份不补前导零，如 `v26.1230.4` → 跨年 `v27.101.1` → `v27.930.1` → `v27.1001.1`，禁止 `v27.0101.1`），锁步单版本不变；已发版本不重打、不覆盖资产，修错升当日序号发新版。
+版本纪律：采用严格 SemVer 2.0.0 兼容的 CalVer `vYY.MDD.N`（月份不补前导零，如 `v26.1230.5` → 跨年 `v27.101.1` → `v27.930.1` → `v27.1001.1`，禁止 `v27.0101.1`），锁步单版本不变；已发版本不重打、不覆盖资产，修错升当日序号发新版。
 
 ## 消费方接入（ohlao-ops / nisoo / 新项目）
 
@@ -55,24 +55,24 @@ pnpm 还必须用 `overrides` 把传递依赖指到同一批 URL。
 
 ### pnpm（ohlao-ops 现行栈）
 
-`frontend/package.json`（以 `26.1230.4` 为例，升级时整组替换版本号）：
+`frontend/package.json`（以 `26.1230.5` 为例，升级时整组替换版本号）：
 
 ```jsonc
 {
   "dependencies": {
-    "@ai-design-system/effects": "https://github.com/ohlao/CraftUI/releases/download/v26.1230.4/ai-design-system-effects-26.1230.4.tgz",
-    "@ai-design-system/react":   "https://github.com/ohlao/CraftUI/releases/download/v26.1230.4/ai-design-system-react-26.1230.4.tgz",
-    "@ai-design-system/stream":  "https://github.com/ohlao/CraftUI/releases/download/v26.1230.4/ai-design-system-stream-26.1230.4.tgz",
-    "@ai-design-system/styles":  "https://github.com/ohlao/CraftUI/releases/download/v26.1230.4/ai-design-system-styles-26.1230.4.tgz",
-    "@ai-design-system/tokens":  "https://github.com/ohlao/CraftUI/releases/download/v26.1230.4/ai-design-system-tokens-26.1230.4.tgz"
+    "@ai-design-system/effects": "https://github.com/ohlao/CraftUI/releases/download/v26.1230.5/ai-design-system-effects-26.1230.5.tgz",
+    "@ai-design-system/react":   "https://github.com/ohlao/CraftUI/releases/download/v26.1230.5/ai-design-system-react-26.1230.5.tgz",
+    "@ai-design-system/stream":  "https://github.com/ohlao/CraftUI/releases/download/v26.1230.5/ai-design-system-stream-26.1230.5.tgz",
+    "@ai-design-system/styles":  "https://github.com/ohlao/CraftUI/releases/download/v26.1230.5/ai-design-system-styles-26.1230.5.tgz",
+    "@ai-design-system/tokens":  "https://github.com/ohlao/CraftUI/releases/download/v26.1230.5/ai-design-system-tokens-26.1230.5.tgz"
   },
   "pnpm": {
     "overrides": {
-      "@ai-design-system/effects": "https://github.com/ohlao/CraftUI/releases/download/v26.1230.4/ai-design-system-effects-26.1230.4.tgz",
-      "@ai-design-system/react":   "https://github.com/ohlao/CraftUI/releases/download/v26.1230.4/ai-design-system-react-26.1230.4.tgz",
-      "@ai-design-system/stream":  "https://github.com/ohlao/CraftUI/releases/download/v26.1230.4/ai-design-system-stream-26.1230.4.tgz",
-      "@ai-design-system/styles":  "https://github.com/ohlao/CraftUI/releases/download/v26.1230.4/ai-design-system-styles-26.1230.4.tgz",
-      "@ai-design-system/tokens":  "https://github.com/ohlao/CraftUI/releases/download/v26.1230.4/ai-design-system-tokens-26.1230.4.tgz"
+      "@ai-design-system/effects": "https://github.com/ohlao/CraftUI/releases/download/v26.1230.5/ai-design-system-effects-26.1230.5.tgz",
+      "@ai-design-system/react":   "https://github.com/ohlao/CraftUI/releases/download/v26.1230.5/ai-design-system-react-26.1230.5.tgz",
+      "@ai-design-system/stream":  "https://github.com/ohlao/CraftUI/releases/download/v26.1230.5/ai-design-system-stream-26.1230.5.tgz",
+      "@ai-design-system/styles":  "https://github.com/ohlao/CraftUI/releases/download/v26.1230.5/ai-design-system-styles-26.1230.5.tgz",
+      "@ai-design-system/tokens":  "https://github.com/ohlao/CraftUI/releases/download/v26.1230.5/ai-design-system-tokens-26.1230.5.tgz"
     }
   }
 }
@@ -101,7 +101,7 @@ React 自备 `react ^18.3.0 || ^19.0.0`。
 把 `scripts/check-consumer-pin.mjs` 拷入消费方仓库（或以 raw URL 固定版本引用），CI 里跑：
 
 ```sh
-node scripts/check-consumer-pin.mjs --package-json frontend/package.json --expect 26.1230.4
+node scripts/check-consumer-pin.mjs --package-json frontend/package.json --expect 26.1230.5
 ```
 
 它校验：整组 `@ai-design-system/*` 齐全且同版、全部为 Release URL 精确锁定

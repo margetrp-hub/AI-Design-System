@@ -422,16 +422,53 @@
     margin-inline-start: auto;
   }
   .case-categories {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
     gap: 6px;
+    padding-inline-end: 16px;
+    -webkit-mask-image: linear-gradient(90deg, #000 0, #000 calc(100% - 18px), transparent 100%);
+    mask-image: linear-gradient(90deg, #000 0, #000 calc(100% - 18px), transparent 100%);
   }
+  .case-categories::-webkit-scrollbar { display: none; }
   .case-categories button {
+    flex: none;
+    white-space: nowrap;
     font-size: 12px;
-    padding: 8px 10px;
+    padding: 7px 10px;
+  }
+  .case-design-strip {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-inline-end: 18px;
+    -webkit-mask-image: linear-gradient(90deg, #000 0, #000 calc(100% - 20px), transparent 100%);
+    mask-image: linear-gradient(90deg, #000 0, #000 calc(100% - 20px), transparent 100%);
+  }
+  .case-design-strip::-webkit-scrollbar { display: none; }
+  .case-design-strip button {
+    flex: none;
+    white-space: nowrap;
+    min-height: 32px;
+    padding: 5px 11px;
   }
   .case-detail-heading {
     align-items: flex-start;
     flex-direction: column;
-    gap: 14px;
+    gap: 8px;
+  }
+  .case-detail-toolbar {
+    gap: 8px;
+  }
+  .case-live-controls {
+    width: 100%;
+    gap: 6px;
+  }
+  .case-try {
+    margin: 6px 0 8px;
+    font-size: 12px;
   }
   .case-quick-actions {
     width: 100%;
@@ -529,4 +566,22 @@
   flex-wrap: wrap;
   gap: 6px;
   margin-bottom: 12px;
+}
+@media (max-width: 680px) {
+  .case-design-strip {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-inline-end: 20px;
+    -webkit-mask-image: linear-gradient(90deg, #000 0, #000 calc(100% - 22px), transparent 100%);
+    mask-image: linear-gradient(90deg, #000 0, #000 calc(100% - 22px), transparent 100%);
+  }
+  .case-design-strip::-webkit-scrollbar { display: none; }
+  .case-design-strip button {
+    flex: none;
+    white-space: nowrap;
+    min-height: 32px;
+    padding: 5px 11px;
+  }
 }

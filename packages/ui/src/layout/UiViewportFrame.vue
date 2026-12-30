@@ -31,6 +31,10 @@ function dimension(event: Event, axis: "width" | "height", commit = false) {
   input.value = String(target.value);
 }
 onMounted(() => {
+  if (typeof window !== "undefined" && typeof window.matchMedia === "function" && window.matchMedia("(max-width: 640px)").matches) {
+    width.value = 390;
+    height.value = 844;
+  }
   observer = new ResizeObserver((entries) => {
     const nextAvail = Math.max(1, entries[0].contentRect.width - 32);
     cancelAnimationFrame(resizeRaf);

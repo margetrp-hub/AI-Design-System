@@ -2,6 +2,7 @@
 import { onBeforeUnmount, ref } from "vue";
 import "@ai-design-system/styles/ai.css";
 import "@ai-design-system/styles/effects.css";
+import "./assets.css";
 import {
   UiTaskLog,
   UiCommandDock,

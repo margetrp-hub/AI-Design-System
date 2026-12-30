@@ -72,6 +72,16 @@
   padding-inline-end: var(--ui-space-15);
   white-space: nowrap;
 }
+.ui-number-input:has(.ui-number-unit) .ui-number-value {
+  flex: 1 1 0;
+  text-align: right;
+  padding-inline: var(--ui-space-1);
+}
+.ui-number-input:has(.ui-number-unit) .ui-number-unit {
+  flex: 1 1 0;
+  text-align: left;
+  padding-inline: 0 var(--ui-space-1);
+}
 .ui-number-step {
   flex: none;
   display: grid;
@@ -300,9 +310,12 @@
 .ui-settings-section-fields > *:first-child {
   padding-top: 0;
 }
-.ui-settings-section-fields > *:last-child {
+.ui-settings-section-fields > :where(.ui-field, .ui-switch):last-child {
   border-bottom: 0;
   padding-bottom: 0;
+}
+.ui-settings-section-fields > *:last-child {
+  border-bottom: 0;
 }
 @media (hover: hover) and (pointer: fine) {
   .ui-settings-section-fields > *:not(:last-child):hover {
@@ -470,6 +483,34 @@
   flex: 1;
   min-width: 0;
   accent-color: var(--ui-accent);
+}
+@media (max-width: 640px) {
+  .ui-viewport-toolbar {
+    padding: var(--ui-space-2) var(--ui-space-25);
+    gap: var(--ui-space-2);
+  }
+  .ui-viewport-presets {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    width: 100%;
+  }
+  .ui-viewport-presets::-webkit-scrollbar { display: none; }
+  .ui-viewport-presets button {
+    flex: none;
+    white-space: nowrap;
+  }
+  .ui-viewport-inputs,
+  .ui-viewport-range {
+    display: none;
+  }
+  .ui-viewport-stage {
+    padding: var(--ui-space-25);
+  }
+  .ui-viewport-caption {
+    padding: var(--ui-space-2) var(--ui-space-3);
+  }
 }
 
 /* === Refero Craft Utilities (Typography Balance & Media Slot) === */

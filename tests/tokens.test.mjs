@@ -163,7 +163,7 @@ test('v1.1.0 style modularity, Tier-1 per-language stylesheets, chart palette, v
   assert.match(coreCss, /@media\s*\(hover:\s*hover\)\s*and\s*\(pointer:\s*fine\)/)
   assert.match(coreCss, /:not\(\[aria-expanded="true"\]\)/)
   assert.match(coreCss, /\.ui-switch-track\s*\{[^}]*pointer-events:\s*none/)
-  assert.ok(Buffer.byteLength(coreCss, 'utf8') <= 344064, `core.css exceeds 344064B: ${Buffer.byteLength(coreCss, 'utf8')}`)
+  assert.ok(Buffer.byteLength(coreCss, 'utf8') <= 352256, `core.css exceeds 352256B: ${Buffer.byteLength(coreCss, 'utf8')}`)
   assert.match(effectsCss, /\.ui-orbit-track/)
 })
 

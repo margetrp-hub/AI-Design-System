@@ -130,7 +130,7 @@ const AdditionalExamples = defineAsyncComponent(
         />
         <UiPopover label="命名帮助">
           <template #trigger>
-            <UiButton variant="ghost">打开嵌套浮层</UiButton>
+            <UiButton variant="secondary" size="sm">打开嵌套浮层</UiButton>
           </template>
           <p>Escape 先关闭当前浮层。</p>
         </UiPopover>

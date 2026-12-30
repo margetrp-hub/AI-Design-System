@@ -733,6 +733,17 @@ a.ui-citation-link:hover {
   .ui-agent-sidebar {
     border-right: 0;
     border-bottom: 1px solid var(--ui-border);
+    padding: var(--ui-space-25);
+    max-height: 124px;
+  }
+  .ui-agent-header {
+    flex-wrap: wrap;
+    gap: var(--ui-space-2);
+    padding: var(--ui-space-25) var(--ui-space-3);
+  }
+  .ui-agent-header-actions {
+    width: 100%;
+    justify-content: flex-start;
   }
   .ui-agent-inspector {
     border-left: 0;

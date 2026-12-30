@@ -416,7 +416,7 @@ function openComponent(name: string) {
           </div>
 
           <div class="comp-detail-stage-controls">
-            <div v-if="activeTab === 'preview'" class="demo-fw-pills" role="group" aria-label="预览视口宽度">
+            <div v-if="activeTab === 'preview'" class="demo-fw-pills comp-detail-viewport-switch" role="group" aria-label="预览视口宽度">
               <button
                 type="button"
                 class="demo-fw-pill"

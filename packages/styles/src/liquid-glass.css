@@ -95,6 +95,15 @@
   mask: linear-gradient(var(--ui-lg-specular) 0 0) content-box, linear-gradient(var(--ui-lg-specular) 0 0);
   mask-composite: exclude;
 }
+:where(.ui-theme[data-ui-material="liquid"],.ui-theme[data-ui-design="glass"]) .ui-toast {
+  background:
+    linear-gradient(160deg,
+      color-mix(in srgb, var(--ui-lg-specular) 16%, transparent),
+      transparent 48%),
+    color-mix(in srgb, var(--ui-raised) 88%, transparent);
+  -webkit-backdrop-filter: blur(var(--ui-blur-md)) saturate(1.45);
+  backdrop-filter: blur(var(--ui-blur-md)) saturate(1.45);
+}
 :where(.ui-theme[data-ui-material="liquid"],.ui-theme[data-ui-design="ios"],.ui-theme[data-ui-design="glass"]) .ui-skeleton {
   background: color-mix(in srgb, var(--ui-text) 8%, transparent);
 }

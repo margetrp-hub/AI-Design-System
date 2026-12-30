@@ -12,8 +12,10 @@
   display: inline-flex;
   align-items: center;
   gap: var(--ui-space-05);
+  min-width: 0;
   max-width: 100%;
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
   scrollbar-width: none;
   padding: var(--ui-space-05);
   border: 0;
@@ -26,7 +28,19 @@
 .ui-segmented-ctrl[data-block="true"],
 .ui-view-switcher[data-block="true"] { display: flex; width: 100%; }
 .ui-segmented-ctrl[data-block="true"] .ui-seg-btn,
-.ui-view-switcher[data-block="true"] .ui-seg-btn { flex: 1 1 0; justify-content: center; }
+.ui-view-switcher[data-block="true"] .ui-seg-btn {
+  flex: 1 1 0;
+  min-width: 0;
+  justify-content: center;
+  padding-inline: var(--ui-space-2);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+@media (max-width: 480px) {
+  .ui-seg-btn {
+    padding: var(--ui-space-15) var(--ui-space-25);
+  }
+}
 @media (max-width: 640px) {
   .ui-segmented-ctrl[data-block="responsive"],
   .ui-view-switcher[data-block="responsive"] { display: flex; width: 100%; }
