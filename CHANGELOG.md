@@ -5,6 +5,20 @@ All notable changes to **Craft UI** (`@ai-design-system/*`, by OHLao) are docume
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to Calendar Versioning (`YY.MMDD.N`, SemVer-compatible lockstep across all 6 `@ai-design-system/*` packages; migrated from `1.45.4`).
 
+## [26.1230.2] - 2026-12-30
+
+### Performance & Stress-Tested Fixes (GPU Layer Hygiene, `<= 16px` Blur Budget, Passive Scroll/RAF Coalescing & Lean Catalog Boot)
+
+- **GPU Compositor & Blur Budget Optimization (`packages/styles/src/{app-shell,kinetic,micro-interactions,effects,liquid-glass,charts,shell-marketing}.css`, `packages/styles/src/primitives/{navigation-and-menus,platform-and-grammar}.css`, `packages/styles/src/languages/00-shared.css`)**:
+  - Removed permanent `will-change: transform` from `.ui-app-shell-main` / `.ui-app-shell-sidebar` (eliminating full-page VRAM promotion and `position: fixed` containing-block regressions) and `.ui-ambient-veil` (ending one-shot sweep at `visibility: hidden` so compositor textures release immediately).
+  - Removed permanent `will-change` from `.ui-waffle-cell` (saving 100 permanent GPU layers per waffle chart) and idle `.ui-flip-item` / `.ui-surface[data-interactive]` / `.ui-motion-surface-inner` / `.ui-magnetic-field-inner`, scoping `will-change` strictly to active hover/transition phases; switched `.ui-tabs[data-variant="folder"]` flank/active layers to `contain: layout style`.
+  - Enforced the `<= 16px` GPU blur budget across nebula backdrops (`30px → 16px`), frosted sticky headers (`24px → 14px`), and default liquid-glass/glass filters (`20–22px → 16px`).
+  - Fixed invalid CSS Selectors Level 4 pseudo-elements inside `:is()`/`:where()` (`platform-and-grammar.css`, `effects.css`, `languages/00-shared.css`) so `[data-ui-scrolling="true"]` pauses 100% of ambient animations (`aurora`, `nebula`, `marquee`, `orbit`, `pulse-ring`, `presence-dot`, `empty-illustration`, `ambient-veil`) and `[data-ui-motion="none"]` suppresses pseudo-element transitions/animations too.
+- **Passive Scroll & `requestAnimationFrame` Coalescing (`packages/ui/src/{motion/UiCoachMark.vue,motion/UiContextMenu.vue,core/table-columns.ts,shell/UiPaneResizer.vue}`, `packages/react/src/{motion/gaps.tsx,shell/desktop-shell.tsx}`, `packages/effects/optical.js`)**:
+  - Converted all remaining capture-phase `scroll` and `pointermove` listeners to `{ passive: true }`, coalesced `UiCoachMark` viewport tracking and table/pane drag resizers into `requestAnimationFrame` (cutting 240Hz pointermove commits by 87% with `< 0.5px` no-op bailout).
+- **Lean Workshop Boot & Permanent Performance Gates (`apps/catalog/src/{font-loader.ts,fonts.css,main.ts,App.vue,CasePage.vue,SettingsExamples.vue,home.css,*Examples.vue}`, `vite.config.ts`, `tests/repo-hygiene.test.mjs`)**:
+  - Replaced eager 9-family Fontsource CSS (`211.3 KB`) and monolithic `style.css` (`762.2 KB`) with on-demand `ensureCatalogFont` + route-scoped specialty CSS slices (`fonts.css` `211.3 KB → 1.9 KB`, `index.css` `762.2 KB → 618.2 KB`, total boot CSS `-36.3%`, cold-start transfer `-844 KB`), unified `App.vue` scroll state onto a single timer, added `content-visibility: auto` to below-the-fold `.home-band` sections, and locked all GPU/blur/passive-scroll/`:is(::before)` invariants in `tests/repo-hygiene.test.mjs`.
+
 ## [26.1230.1] - 2026-12-30
 
 ### Added (`UiTabs variant="folder"`, Desktop Sidebar Morphologies & Ambient Sweep)

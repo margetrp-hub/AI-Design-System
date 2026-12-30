@@ -175,11 +175,11 @@
   right: var(--ui-folder-right-w, 0px);
   border-radius: var(--ui-folder-fillet) var(--ui-folder-fillet) 0 0;
   background: var(--ui-folder-surface);
-  will-change: left, right;
+  contain: layout style;
 }
 .ui-tab-folder-flank {
   background: var(--ui-folder-track);
-  will-change: width;
+  contain: layout style;
 }
 .ui-tab-folder-flank[data-side="left"] {
   left: 0;

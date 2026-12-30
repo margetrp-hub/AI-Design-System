@@ -132,3 +132,58 @@ test("no dead historical design selectors, ghost attributes, internal repo slugs
   assert.ok(!desktopShellCss.includes('data-ui-sidebar="floating-islands"'), "desktop-shell.css must not smuggle UiAppShell sidebar variants");
   assert.ok(!effectsCss.includes(".ui-ambient-field"), "effects.css must not smuggle UiAppShell ambient sweep");
 });
+
+test("runtime & GPU performance guards: no layer explosion, <=16px blur budget, passive scroll listeners, lean catalog boot", () => {
+  const appShellCss = read("packages/styles/src/app-shell.css");
+  const kineticCss = read("packages/styles/src/kinetic.css");
+  const microCss = read("packages/styles/src/micro-interactions.css");
+  const sharedLangCss = read("packages/styles/src/languages/00-shared.css");
+  const effectsCss = read("packages/styles/src/effects.css");
+  const liquidGlassCss = read("packages/styles/src/liquid-glass.css");
+
+  assert.ok(
+    !appShellCss.includes("will-change: transform"),
+    "app-shell.css must never apply permanent will-change: transform to .ui-app-shell-main/sidebar or idle ambient veil",
+  );
+  assert.ok(
+    !/\.ui-waffle-cell\{[^}]*will-change:/.test(kineticCss),
+    ".ui-waffle-cell (100 cells per chart) must not promote 100 permanent GPU layers",
+  );
+  assert.ok(
+    !/\.ui-flip-item\s*\{\s*will-change:/.test(microCss),
+    ".ui-flip-item must not pin permanent GPU layers when idle",
+  );
+  assert.ok(
+    !/blur\(\s*(?:2[0-9]|3[0-9]|4[0-9])px\s*\)/.test(sharedLangCss + effectsCss + liquidGlassCss),
+    "shipped CSS must respect the <=16px GPU blur budget",
+  );
+
+  const invalidPseudoInsideIs = [];
+  for (const rel of walkTextFiles("packages/styles/src")) {
+    if (/:(?:is|where)\([^)]*::?(?:before|after)\b/.test(read(rel))) {
+      invalidPseudoInsideIs.push(rel);
+    }
+  }
+  assert.deepEqual(
+    invalidPseudoInsideIs,
+    [],
+    `Found invalid pseudo-element inside :is()/:where() in: ${invalidPseudoInsideIs.join(", ")}`,
+  );
+
+  const nonPassiveScroll = [];
+  for (const dir of ["packages/ui/src", "packages/react/src", "packages/effects"]) {
+    for (const rel of walkTextFiles(dir)) {
+      const src = read(rel);
+      if (/addEventListener\(\s*["']scroll["']\s*,[^)\n]+,\s*(?:true|false)\s*\)/.test(src)) {
+        nonPassiveScroll.push(rel);
+      }
+    }
+  }
+  assert.deepEqual(nonPassiveScroll, [], `Found non-passive scroll listener in: ${nonPassiveScroll.join(", ")}`);
+
+  const catalogFontsCss = read("apps/catalog/src/fonts.css");
+  assert.ok(!catalogFontsCss.includes("lxgw-wenkai"), "catalog boot fonts.css must lazy-load lxgw-wenkai");
+  assert.ok(!catalogFontsCss.includes("noto-serif-sc"), "catalog boot fonts.css must lazy-load noto-serif-sc");
+  const catalogMainTs = read("apps/catalog/src/main.ts");
+  assert.ok(!catalogMainTs.includes("style.css"), "catalog main.ts must load layered CSS slices instead of monolithic style.css");
+});

@@ -1055,7 +1055,7 @@ export function mountMagneticVernier(host, initial = {}) {
       if (!host.hasAttribute("tabindex")) host.setAttribute("tabindex", "0");
       canvas.style.touchAction = "none";
       canvas.addEventListener("pointerdown", onPointerDown);
-      canvas.addEventListener("pointermove", onPointerMove);
+      canvas.addEventListener("pointermove", onPointerMove, { passive: true });
       canvas.addEventListener("pointerup", onPointerUp);
       canvas.addEventListener("pointercancel", onPointerUp);
       host.addEventListener("keydown", onKeyDown);

@@ -1,5 +1,7 @@
 <script setup lang="ts">
 import { defineAsyncComponent, ref, watch } from "vue";
+import "@ai-design-system/styles/desktop-shell.css";
+import "@ai-design-system/styles/effects.css";
 import {
   UiDialog,
   UiInput,

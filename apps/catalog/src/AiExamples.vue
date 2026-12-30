@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, ref } from "vue";
+import "@ai-design-system/styles/ai.css";
 import {
   UiAiComposer,
   UiAiSuggestion,

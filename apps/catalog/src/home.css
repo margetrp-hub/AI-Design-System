@@ -177,9 +177,8 @@
 .home-liquid-orb {
   position: absolute;
   border-radius: var(--ui-radius-pill);
-  filter: blur(var(--ui-blur-xl));
+  filter: blur(var(--ui-blur-md));
   opacity: 0.72;
-  will-change: transform;
 }
 
 .home-liquid-orb.is-a {
@@ -651,6 +650,8 @@
   z-index: var(--ui-z-base);
   padding: clamp(var(--ui-space-10), 5vw, calc(var(--ui-space-12) + var(--ui-space-4))) 0;
   border-bottom: 1px solid color-mix(in srgb, var(--ui-border) 72%, transparent);
+  content-visibility: auto;
+  contain-intrinsic-size: auto 480px;
 }
 
 .home-band-head {

@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { ref } from "vue";
+import "@ai-design-system/styles/effects.css";
 import {
   UiLiquidGlassDock,
   UiOpticalCommandBar,

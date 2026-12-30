@@ -41,16 +41,31 @@ function onPointerDown(ev: PointerEvent) {
     document.body.dataset.uiResizing = "true";
   }
 
-  const onMove = (moveEv: PointerEvent) => {
-    const delta = props.side === "left" ? moveEv.clientX - startX : startX - moveEv.clientX;
+  let raf = 0;
+  let pendingX = startX;
+  const commit = () => {
+    const delta = props.side === "left" ? pendingX - startX : startX - pendingX;
     const next = clamp(startWidth + delta);
     if (next !== latest) {
       latest = next;
       emit("update:width", next);
     }
   };
+  const onMove = (moveEv: PointerEvent) => {
+    pendingX = moveEv.clientX;
+    if (raf) return;
+    raf = window.requestAnimationFrame(() => {
+      raf = 0;
+      commit();
+    });
+  };
 
   const onFinish = () => {
+    if (raf) {
+      window.cancelAnimationFrame(raf);
+      raf = 0;
+      commit();
+    }
     dragging.value = false;
     if (typeof document !== "undefined") {
       delete document.body.dataset.uiResizing;
@@ -61,7 +76,7 @@ function onPointerDown(ev: PointerEvent) {
     emit("resizeEnd", latest);
   };
 
-  window.addEventListener("pointermove", onMove);
+  window.addEventListener("pointermove", onMove, { passive: true });
   window.addEventListener("pointerup", onFinish);
   window.addEventListener("pointercancel", onFinish);
 }

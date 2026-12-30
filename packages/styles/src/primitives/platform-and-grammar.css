@@ -78,8 +78,13 @@
   background:
     radial-gradient(38% 36% at 24% 30%, color-mix(in srgb, var(--ui-accent) 22%, transparent), transparent 72%),
     radial-gradient(34% 38% at 76% 68%, color-mix(in srgb, var(--ui-info, var(--ui-accent)) 18%, transparent), transparent 74%);
-  filter: blur(var(--ui-blur-xl));
+  filter: blur(var(--ui-blur-md));
   animation: ui-aurora-drift var(--ui-dur-ambient) ease-in-out infinite alternate;
+}
+[data-ui-scrolling="true"] .ui-aurora-bg::before,
+[data-ui-scrolling="true"] .ui-pulse-ring::before,
+[data-ui-scrolling="true"] .ui-pulse-ring::after {
+  animation-play-state: paused;
 }
 .ui-grain-overlay {
   position: relative;

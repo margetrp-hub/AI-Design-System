@@ -60,18 +60,33 @@ export function UiPaneResizer({
         document.body.dataset.uiResizing = "true";
       }
 
-      const onMove = (moveEv: PointerEvent) => {
+      let raf = 0;
+      let pendingX = ev.clientX;
+      const commit = () => {
         const state = dragRef.current;
         if (!state) return;
-        const delta = side === "left" ? moveEv.clientX - state.startX : state.startX - moveEv.clientX;
+        const delta = side === "left" ? pendingX - state.startX : state.startX - pendingX;
         const next = clampWidth(state.startWidth + delta, minWidth, maxWidth);
         if (next !== state.latestWidth) {
           state.latestWidth = next;
           onWidthChange?.(next);
         }
       };
+      const onMove = (moveEv: PointerEvent) => {
+        pendingX = moveEv.clientX;
+        if (raf) return;
+        raf = window.requestAnimationFrame(() => {
+          raf = 0;
+          commit();
+        });
+      };
 
       const onFinish = () => {
+        if (raf) {
+          window.cancelAnimationFrame(raf);
+          raf = 0;
+          commit();
+        }
         const state = dragRef.current;
         dragRef.current = null;
         setDragging(false);
@@ -86,7 +101,7 @@ export function UiPaneResizer({
         }
       };
 
-      window.addEventListener("pointermove", onMove);
+      window.addEventListener("pointermove", onMove, { passive: true });
       window.addEventListener("pointerup", onFinish);
       window.addEventListener("pointercancel", onFinish);
     },

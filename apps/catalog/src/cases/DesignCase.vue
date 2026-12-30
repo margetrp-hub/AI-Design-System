@@ -1,5 +1,8 @@
 <script setup lang="ts">
 import { computed, ref, watch } from "vue";
+import "@ai-design-system/styles/ai.css";
+import "@ai-design-system/styles/effects.css";
+import "@ai-design-system/styles/desktop-shell.css";
 import { UiTheme, type Theme } from "@ai-design-system/ui";
 import { designCases, type DesignCaseId } from "./design-cases";
 import ProductCases from "./templates/ProductCases.vue";

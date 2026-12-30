@@ -5,12 +5,15 @@ import UiDesignCase from "./cases/DesignCase.vue";
 import { designCases, type DesignCaseId } from "./cases/design-cases";
 import "./cases/design-cases.css";
 import "./fonts.css";
+import { ensureCatalogFont } from "./font-loader";
 
 const params = new URLSearchParams(location.search);
 const requested = params.get("case");
 const selected = designCases.find((item) => item.id === requested);
 if (selected) {
   document.title = selected.name + " · Craft UI";
+  ensureCatalogFont(selected.theme.font);
+  ensureCatalogFont(selected.theme.headingFont);
 }
 
 const themeOverride = computed<Partial<Theme>>(() => {

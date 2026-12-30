@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { ref, onUnmounted } from "vue";
+import "@ai-design-system/styles/effects.css";
 import {
   UiTransition,
   UiButton,

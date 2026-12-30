@@ -118,7 +118,7 @@
 .ui-kring-row[data-dim="true"]{opacity:0.38}
 .ui-waffle{display:flex;flex-wrap:wrap;align-items:center;gap:var(--ui-space-5);min-width:0}
 .ui-waffle-grid{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:var(--ui-space-1);width:176px;flex-shrink:0;padding:var(--ui-space-1);touch-action:none}
-.ui-waffle-cell{width:100%;aspect-ratio:1;border-radius:var(--ui-kc-cell-r,4.5px);border:0;padding:0;cursor:pointer;will-change:transform,opacity;transition:transform var(--ui-normal) var(--ui-k-ease),opacity var(--ui-normal) ease,border-radius var(--ui-normal) ease}
+.ui-waffle-cell{width:100%;aspect-ratio:1;border-radius:var(--ui-kc-cell-r,4.5px);border:0;padding:0;cursor:pointer;transition:transform var(--ui-normal) var(--ui-k-ease),opacity var(--ui-normal) ease,border-radius var(--ui-normal) ease}
 .ui-waffle-side{flex:1;min-width:176px;display:flex;flex-direction:column;gap:var(--ui-space-25)}
 .ui-waffle-hero{display:flex;align-items:baseline;justify-content:space-between;gap:var(--ui-space-25);padding-bottom:var(--ui-space-2);border-bottom:1px solid color-mix(in srgb,var(--ui-border) 75%,transparent)}
 .ui-waffle-hero-val{font-family:var(--ui-font-mono,ui-monospace,monospace);font-size:var(--ui-font-2xl);font-weight:500;letter-spacing:-0.03em;color:var(--ui-text)}

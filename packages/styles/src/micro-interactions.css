@@ -234,15 +234,17 @@
 
 /* ---------- FLIP list ---------- */
 .ui-flip-group { position: relative; }
-.ui-flip-item { will-change: transform; }
 .ui-flip-move {
+  will-change: transform;
   transition: transform var(--ui-normal, 220ms) var(--ui-ease-out-soft, ease-out);
 }
 .ui-flip-enter-active {
+  will-change: transform, opacity;
   animation: ui-flip-enter var(--ui-normal, 220ms) var(--ui-ease-out-soft, ease-out);
 }
 .ui-flip-enter-from { opacity: 0; transform: translateY(8px) scale(0.98); }
 .ui-flip-leave-active {
+  will-change: transform, opacity;
   transition:
     opacity var(--ui-fast, 140ms) var(--ui-ease-out-soft, ease-out),
     transform var(--ui-fast, 140ms) var(--ui-ease-out-soft, ease-out);
@@ -514,6 +516,9 @@
 }
 .ui-presence-dot[data-online="true"] {
   animation: ui-presence-breath var(--ui-dur-pulse) ease-out infinite;
+}
+:where([data-ui-scrolling="true"]) :is(.ui-empty-state [data-empty-illustration], .ui-empty-illustration, .ui-presence-dot[data-online="true"], .ui-coach-ring) {
+  animation-play-state: paused;
 }
 .ui-avatar-stack > * {
   transition: transform var(--ui-normal, 200ms) var(--ui-ease-spring, ease-out);

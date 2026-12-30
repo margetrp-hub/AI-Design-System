@@ -9,6 +9,7 @@ import {
   UiSwitch,
 } from "@ai-design-system/ui";
 import { pushWorkshopUndo } from "./workshop-context";
+import { ensureCatalogFont } from "./font-loader";
 
 const section = ref("阅读体验");
 const initial = {
@@ -23,6 +24,10 @@ const initial = {
 };
 const saved = ref({ ...initial }),
   draft = ref({ ...initial });
+watch(
+  () => draft.value.font,
+  (next) => ensureCatalogFont(next),
+);
 const dirty = computed(
   () => JSON.stringify(draft.value) !== JSON.stringify(saved.value),
 );

@@ -50,7 +50,22 @@ function measure() {
   }
   try {
     const el = document.querySelector(selector);
-    targetRect.value = el ? el.getBoundingClientRect() : null;
+    if (!el) {
+      targetRect.value = null;
+      return;
+    }
+    const next = el.getBoundingClientRect();
+    const prev = targetRect.value;
+    if (
+      prev &&
+      Math.abs(prev.left - next.left) < 0.5 &&
+      Math.abs(prev.top - next.top) < 0.5 &&
+      Math.abs(prev.width - next.width) < 0.5 &&
+      Math.abs(prev.height - next.height) < 0.5
+    ) {
+      return;
+    }
+    targetRect.value = next;
   } catch {
     targetRect.value = null;
   }
@@ -92,8 +107,23 @@ function onKeydown(event: KeyboardEvent) {
   }
 }
 
+let viewportRaf = 0;
 function onViewportChange() {
-  if (props.open) measure();
+  if (!props.open || viewportRaf) return;
+  viewportRaf = window.requestAnimationFrame(() => {
+    viewportRaf = 0;
+    if (props.open) measure();
+  });
+}
+
+function detachViewportListeners() {
+  if (viewportRaf) {
+    window.cancelAnimationFrame(viewportRaf);
+    viewportRaf = 0;
+  }
+  document.removeEventListener("keydown", onKeydown);
+  window.removeEventListener("resize", onViewportChange);
+  window.removeEventListener("scroll", onViewportChange, true);
 }
 
 watch(
@@ -101,15 +131,13 @@ watch(
   async (open) => {
     if (open) {
       document.addEventListener("keydown", onKeydown);
-      window.addEventListener("resize", onViewportChange);
-      window.addEventListener("scroll", onViewportChange, true);
+      window.addEventListener("resize", onViewportChange, { passive: true });
+      window.addEventListener("scroll", onViewportChange, { capture: true, passive: true });
       await nextTick();
       measure();
       cardEl.value?.focus();
     } else {
-      document.removeEventListener("keydown", onKeydown);
-      window.removeEventListener("resize", onViewportChange);
-      window.removeEventListener("scroll", onViewportChange, true);
+      detachViewportListeners();
       targetRect.value = null;
     }
   },
@@ -123,9 +151,7 @@ watch(index, async () => {
 });
 
 onUnmounted(() => {
-  document.removeEventListener("keydown", onKeydown);
-  window.removeEventListener("resize", onViewportChange);
-  window.removeEventListener("scroll", onViewportChange, true);
+  detachViewportListeners();
 });
 
 function goTo(next: number) {

@@ -1,6 +1,6 @@
 {
   "name": "@ai-design-system/react",
-  "version": "26.1230.1",
+  "version": "26.1230.2",
   "author": "OHLao",
   "private": true,
   "type": "module",
@@ -61,11 +61,11 @@
     "LICENSE"
   ],
   "dependencies": {
-    "@ai-design-system/tokens": "26.1230.1",
-    "@ai-design-system/styles": "26.1230.1",
-    "@ai-design-system/effects": "26.1230.1",
+    "@ai-design-system/tokens": "26.1230.2",
+    "@ai-design-system/styles": "26.1230.2",
+    "@ai-design-system/effects": "26.1230.2",
     "@radix-ui/react-slot": "1.2.4",
-    "@ai-design-system/stream": "26.1230.1"
+    "@ai-design-system/stream": "26.1230.2"
   },
   "peerDependencies": {
     "react": "^18.3.0 || ^19.0.0"

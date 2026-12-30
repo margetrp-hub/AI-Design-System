@@ -12,7 +12,7 @@ export default defineConfig({
   resolve: {
     alias: [
       {
-        find: /^@ai-design-system\/ui\/(core|ai|effects|studio)$/,
+        find: /^@ai-design-system\/ui\/(primitives|domain|charts|kinetic|core|ai|effects|studio)$/,
         replacement: fileURLToPath(
           new URL("./packages/ui/src/$1.ts", import.meta.url),
         ),

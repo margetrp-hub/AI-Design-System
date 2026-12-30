@@ -211,15 +211,29 @@ export function useTableColumns(
         const cell = handle?.closest("th, td") as HTMLElement | null;
         const startWidth = widths.value[key] ?? cell?.offsetWidth ?? minWidth;
         const startX = event.clientX;
+        let raf = 0;
+        let pendingX = startX;
         const onMove = (move: PointerEvent) => {
-          setWidth(key, startWidth + (move.clientX - startX));
+          pendingX = move.clientX;
+          if (raf) return;
+          raf = window.requestAnimationFrame(() => {
+            raf = 0;
+            setWidth(key, startWidth + (pendingX - startX));
+          });
         };
         const onUp = () => {
+          if (raf) {
+            window.cancelAnimationFrame(raf);
+            raf = 0;
+            setWidth(key, startWidth + (pendingX - startX));
+          }
           window.removeEventListener("pointermove", onMove);
           window.removeEventListener("pointerup", onUp);
+          window.removeEventListener("pointercancel", onUp);
         };
-        window.addEventListener("pointermove", onMove);
+        window.addEventListener("pointermove", onMove, { passive: true });
         window.addEventListener("pointerup", onUp);
+        window.addEventListener("pointercancel", onUp);
       },
       onKeydown: (event) => {
         const step = event.shiftKey ? 24 : 8;

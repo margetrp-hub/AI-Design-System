@@ -1,5 +1,8 @@
 import { createApp } from "vue";
-import "../../../packages/ui/src/style.css";
+import "@ai-design-system/styles/tokens.css";
+import "@ai-design-system/styles/core.css";
+import "@ai-design-system/styles/kinetic.css";
+import "@ai-design-system/styles/languages.css";
 import "./fonts.css";
 import "./studio.css";
 import "./library.css";

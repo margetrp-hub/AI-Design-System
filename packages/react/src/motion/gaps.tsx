@@ -1134,6 +1134,7 @@ export function UiCoachMark({
       setRect(null);
       return;
     }
+    let raf = 0;
     const measure = () => {
       let node: Element | null = null;
       try {
@@ -1146,19 +1147,35 @@ export function UiCoachMark({
         return;
       }
       const box = node.getBoundingClientRect();
-      setRect({
-        left: box.left,
-        top: box.top,
-        width: box.width,
-        height: box.height,
+      setRect((prev) =>
+        prev &&
+        Math.abs(prev.left - box.left) < 0.5 &&
+        Math.abs(prev.top - box.top) < 0.5 &&
+        Math.abs(prev.width - box.width) < 0.5 &&
+        Math.abs(prev.height - box.height) < 0.5
+          ? prev
+          : {
+              left: box.left,
+              top: box.top,
+              width: box.width,
+              height: box.height,
+            },
+      );
+    };
+    const scheduleMeasure = () => {
+      if (raf) return;
+      raf = window.requestAnimationFrame(() => {
+        raf = 0;
+        measure();
       });
     };
     measure();
-    window.addEventListener("resize", measure);
-    window.addEventListener("scroll", measure, true);
+    window.addEventListener("resize", scheduleMeasure, { passive: true });
+    window.addEventListener("scroll", scheduleMeasure, { capture: true, passive: true });
     return () => {
-      window.removeEventListener("resize", measure);
-      window.removeEventListener("scroll", measure, true);
+      if (raf) window.cancelAnimationFrame(raf);
+      window.removeEventListener("resize", scheduleMeasure);
+      window.removeEventListener("scroll", scheduleMeasure, true);
     };
   }, [open, targetSelector, current]);
 
@@ -1523,17 +1540,29 @@ export function useTableColumns(
         const startX = event.clientX;
         const startWidth =
           columns.find((column) => column.key === key)?.width ?? defaultWidth;
+        let raf = 0;
+        let pendingX = startX;
         const onMove = (moveEvent: PointerEvent) => {
-          setWidth(key, startWidth + (moveEvent.clientX - startX));
+          pendingX = moveEvent.clientX;
+          if (raf) return;
+          raf = window.requestAnimationFrame(() => {
+            raf = 0;
+            setWidth(key, startWidth + (pendingX - startX));
+          });
         };
         setResizingKey(key);
         const onUp = () => {
+          if (raf) {
+            window.cancelAnimationFrame(raf);
+            raf = 0;
+            setWidth(key, startWidth + (pendingX - startX));
+          }
           setResizingKey(null);
           window.removeEventListener("pointermove", onMove);
           window.removeEventListener("pointerup", onUp);
           window.removeEventListener("pointercancel", onUp);
         };
-        window.addEventListener("pointermove", onMove);
+        window.addEventListener("pointermove", onMove, { passive: true });
         window.addEventListener("pointerup", onUp);
         window.addEventListener("pointercancel", onUp);
       },

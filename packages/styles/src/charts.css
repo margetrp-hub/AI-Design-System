@@ -149,8 +149,8 @@
       color-mix(in srgb, var(--ui-lg-specular) 16%, transparent),
       transparent 45%),
     var(--ui-lg-fill, color-mix(in srgb, var(--ui-surface) 72%, transparent));
-  -webkit-backdrop-filter: var(--ui-lg-filter, blur(var(--ui-lg-blur, 22px)));
-  backdrop-filter: var(--ui-lg-filter, blur(var(--ui-lg-blur, 22px)));
+  -webkit-backdrop-filter: var(--ui-lg-filter, blur(var(--ui-lg-blur, 16px)));
+  backdrop-filter: var(--ui-lg-filter, blur(var(--ui-lg-blur, 16px)));
   box-shadow: var(--ui-lg-inner-glow), var(--ui-lg-shadow, var(--ui-shadow));
   color: var(--ui-text);
   font-size: var(--ui-font-caption, 12px);

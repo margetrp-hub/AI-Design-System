@@ -51,8 +51,8 @@ async function openMenu(event: MouseEvent) {
   };
   open.value = true;
   document.addEventListener("pointerdown", onDocumentPointerDown, true);
-  window.addEventListener("resize", onWindowChange);
-  window.addEventListener("scroll", onWindowChange, true);
+  window.addEventListener("resize", onWindowChange, { passive: true });
+  window.addEventListener("scroll", onWindowChange, { capture: true, passive: true });
   await nextTick();
   const menu = menuEl.value;
   if (menu) {

@@ -1,5 +1,9 @@
 <script setup lang="ts">
 import { computed, defineAsyncComponent, ref, watchEffect } from "vue";
+import "@ai-design-system/styles/ai.css";
+import "@ai-design-system/styles/effects.css";
+import "@ai-design-system/styles/desktop-shell.css";
+import "@ai-design-system/styles/studio.css";
 import release from "../../../../package.json";
 import {
   UiAccordion,

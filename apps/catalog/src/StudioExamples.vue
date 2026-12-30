@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from "vue";
+import "@ai-design-system/styles/studio.css";
 import {
   UiStudioScene,
   UiStudioAvatar,

@@ -335,7 +335,6 @@
   top: 46%;
   width: 130vw;
   height: 120vh;
-  will-change: transform, opacity;
   transform: translate3d(-50%, -50%, 0) scale(0.42);
   opacity: 0;
   background: radial-gradient(
@@ -352,15 +351,10 @@
   animation: ui-ambient-sweep var(--ui-ambient-dur) var(--ui-ease-out, ease-out) 1 both;
 }
 @keyframes ui-ambient-sweep {
-  0% { transform: translate3d(-50%, -50%, 0) scale(0.42); opacity: 0; }
-  24% { transform: translate3d(-50%, -50%, 0) scale(0.68); opacity: 0.9; }
-  62% { transform: translate3d(-50%, -50%, 0) scale(0.88); opacity: 0.52; }
-  100% { transform: translate3d(-50%, -50%, 0) scale(1); opacity: 0; }
-}
-@media (min-width: 1024px) {
-  :where([data-ui-ambient="soft"]) :is(.ui-app-shell-sidebar, .ui-app-shell-main) {
-    will-change: transform;
-  }
+  0% { transform: translate3d(-50%, -50%, 0) scale(0.42); opacity: 0; visibility: visible; }
+  24% { transform: translate3d(-50%, -50%, 0) scale(0.68); opacity: 0.9; visibility: visible; }
+  62% { transform: translate3d(-50%, -50%, 0) scale(0.88); opacity: 0.52; visibility: visible; }
+  100% { transform: translate3d(-50%, -50%, 0) scale(1); opacity: 0; visibility: hidden; }
 }
 @media (min-width: 821px) {
   :where(.ui-app-shell[data-ui-sidebar="floating-islands"], :root[data-ui-sidebar="floating-islands"] .ui-app-shell:not([data-ui-sidebar])) {
@@ -470,6 +464,9 @@
     animation: none;
     opacity: 0;
   }
+}
+:where([data-ui-scrolling="true"]) :is(.ui-instance-dot[data-status="online"], .ui-instance-switcher-status[data-status="online"], .ui-ambient-veil) {
+  animation-play-state: paused;
 }
 :where([data-ui-motion="none"], [data-ui-motion="reduced"]) .ui-ambient-veil {
   animation: none;
