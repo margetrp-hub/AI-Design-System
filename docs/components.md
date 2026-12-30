@@ -170,6 +170,7 @@ conversation 的默认桌面高度为680px，可在布局元素覆盖 `--ui-layo
 | UiTabs | v-model: string；items: UiTab[]；label；variant: line / segment；activationMode；elastic；edgeFade；hidePanels | 具名 slot 对应 value；默认 slot 收到 {value}；隐藏面板退出焦点顺序；`variant="segment"` 为分段切换统一入口：无灰底衬、选中白浮起、同心圆角、弹性滑动指示器；`UiTab.badge` 徽章计数，`size/block` 可选（`UiSegmentedControl` 为其正式封装） |
 | UiAccordion | v-model: string[]；items: UiAccordionItem[] | 多项展开，具名 slot 对应 value；展开高度与减少动态 |
 | UiBreadcrumbs | items: {label,href?}[]；label | 前级原生链接，末级 aria-current；路由拦截由宿主维护 |
+| UiBackToTop | threshold?: number（默认 400）；label?: string（默认「回到顶部」）；showProgress?: boolean（默认 true）；React 另有 className? | 页面滚动超过 threshold 后右下角圆形浮现，点击平滑回顶；showProgress 时外圈 SVG 环按滚动进度填充；prefers-reduced-motion 下直接跳转且无发射动效；未浮现时 aria-hidden 且移出焦点顺序。Vue / React 同名同 API |
 | UiSeparator | label? | 普通分隔或带文字分隔 |
 
 `UiOption = {value,label,description?,disabled?}`。`UiMenuItem = {id,label,shortcut?,disabled?,danger?,separator?}`。`separator` 在该项之前插入分隔。
