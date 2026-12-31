@@ -93,7 +93,7 @@
 }
 
 @scope (.ui-theme[data-ui-design="glass"]) to (.ui-theme) {
-  .ui-panel,.ui-stat-card,.ui-section,.ui-dialog,.ui-popover:not(:has(> .ui-ap-panel)),.ui-menu,.ui-drawer-panel,.ui-table-scroll {
+  .ui-panel,.ui-stat-card,.ui-section,.ui-dialog,.ui-popover:not(:has(> :is(.ui-ap-panel,.ui-col-picker,.ui-ws-customizer-panel))),.ui-menu,.ui-drawer-panel,.ui-table-scroll {
     border-radius:20px;
     border:1px solid var(--e);
     background:var(--ui-panel-fill);

@@ -31,6 +31,13 @@ Pair with [layout-and-disclosure.md](layout-and-disclosure.md) for self-explanat
 ## 4. Motion Tokens, Four-Question Microinteractions & WebGL2 Boundaries
 
 - **Timing & Curves**: Direct press `80–140ms`, hover `120–180ms`, tab/selection slide `160–220ms`, overlay entry `200–240ms` (`--ui-ease-out`), exit `120ms` (`--ui-ease-in`), shared indicator (`--ui-ease-spring`). Animate only compositor properties (`transform`, `opacity`, `color`, `background-color`, `border-color`); never `transition: all`.
+- **Dashboard 6-Motion Standard & 3-Part Spec (`何时动 / 怎么动 / 停在哪`)**: Specify every chart/panel motion with (1) trigger (`首次打开` vs. `数据更新`), (2) element motion, and (3) rest anchor (`到值停住、保留标签、坐标轴不动` — never infinite loops):
+  1. **Count Up (`数字滚动`)**: `UiRollingNumber` / `UiSlotCounter` rolls from `0` to target once on mount with locked unit & card geometry.
+  2. **Bar Growth (`柱条生长`)**: `UiMetricBarChart` (`ui-chart-enter-grow-x` / `grow-y`) extends along a fixed axis and stops at exact values.
+  3. **Line Reveal (`折线描画`)**: `UiTrendChart` / `UiLiveSpreadChart` (`ui-chart-enter-draw`) draws left-to-right and halts while preserving peaks and axes.
+  4. **Donut Reveal (`环图展开`)**: `UiSplitArcChart` / `UiKineticRing` sweeps segments sequentially, keeping percentage labels visible and center total stationary.
+  5. **Staggered Entrance (`面板错峰入场`)**: Wrap top-level dashboard groups in `.ui-stagger-in` (`01 指标 → 02 图表 → 03 明细`, subtle `translate` + fade via `--ui-enter` / `--ui-stagger-step`, auto-disabled under `prefers-reduced-motion` and `motion="none"`).
+  6. **Data Transition (`数据更新平滑过渡`)**: Interpolate live updates from the previous value (`54万 → 60万`) and append new points instead of resetting to zero or re-triggering mount animations.
 - **Four-Question Microinteraction State Machine (`docs/microinteractions-catalog.md`)**:
   1. **Trigger**: explicit gesture or real state delta.
   2. **In-flight**: `pending` / measured `0..100` progress with `aria-busy` and `prefers-reduced-motion` instant fallback.

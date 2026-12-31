@@ -107,7 +107,7 @@
 }
 
 @scope (.ui-theme[data-ui-design="ios"]) to (.ui-theme) {
-  :is(.ui-panel,.ui-stat-card,.ui-dialog,.ui-popover:not(:has(> .ui-ap-panel)),.ui-menu,.ui-drawer-panel,.ui-section,.ui-table-scroll) {
+  :is(.ui-panel,.ui-stat-card,.ui-dialog,.ui-popover:not(:has(> :is(.ui-ap-panel,.ui-col-picker,.ui-ws-customizer-panel))),.ui-menu,.ui-drawer-panel,.ui-section,.ui-table-scroll) {
     border-radius:var(--ui-panel-radius);
     border-color:var(--ib);
     background:var(--ui-panel-fill);

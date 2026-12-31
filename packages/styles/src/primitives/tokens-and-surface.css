@@ -141,3 +141,22 @@
 :where(.ui-theme) :where(code, pre, kbd, samp, input, textarea, .ui-code, .ui-tabular-nums) {
   text-autospace: no-autospace;
 }
+@keyframes ui-stagger-rise {
+  from { opacity: 0; translate: 0 var(--ui-space-2); }
+  to { opacity: 1; translate: 0 0; }
+}
+.ui-stagger-in > * {
+  animation: ui-stagger-rise var(--ui-enter) var(--ui-ease-out) both;
+  animation-delay: calc(var(--ui-stagger-index, 0) * var(--ui-stagger-step, calc(var(--ui-fast) / 2)));
+}
+.ui-stagger-in > :nth-child(2) { --ui-stagger-index: 1; }
+.ui-stagger-in > :nth-child(3) { --ui-stagger-index: 2; }
+.ui-stagger-in > :nth-child(4) { --ui-stagger-index: 3; }
+.ui-stagger-in > :nth-child(5) { --ui-stagger-index: 4; }
+.ui-stagger-in > :nth-child(n+6) { --ui-stagger-index: 5; }
+@media (prefers-reduced-motion: reduce) {
+  .ui-stagger-in > * { animation: none; }
+}
+:where(.ui-theme[data-ui-motion="none"], [data-ui-motion="none"]) .ui-stagger-in > * {
+  animation: none;
+}

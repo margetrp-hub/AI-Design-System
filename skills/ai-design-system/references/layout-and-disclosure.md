@@ -46,6 +46,20 @@ Use when structuring pages, headers, settings, navigation, progressive disclosur
 - **Admin Home 6-Step Standard (`UiAppShell` + `UiWorkspaceCustomizer` + `UiExpandableCard`)**:
   - Pair collapsible navigation with persistent `UiBreadcrumbs`; anchor an actionable hero task strip and widened primary KPI card above unequal secondary cards (avoid flat equal-weight grids).
   - Give charts metric switchers + hover readouts, wire cross-module click drill-down and live task-to-progress sync, use `UiExpandableCard` to inspect module details in place (`Esc` returns focus without page jumps), and offer `UiWorkspaceCustomizer` for per-user section visibility, reordering, and density switching without losing business state on reset.
+- **Plain-Language Layout Terminology Routing (`大白话 → 6 大后台布局术语 → Craft UI`)**:
+  - *"页面没有重点 / 卡片一样大"* → **Hero Module (`主次布局`)**: widen one focal KPI/chart card and shrink supporting metrics (`UiBentoGrid` / `UiScreenKpiHero`).
+  - *"想按大块横向分层"* → **Stacked Bands (`通栏横带`)**: full-width vertical bands with clear section dividers instead of fragmented tiles (`UiSectionNav` + `.ui-stagger-in`).
+  - *"一滚下去提醒/侧栏就没了"* → **Main+Aside + Sticky Positioning (`主区加侧栏 + 粘性定位`)**: 8-col scrolling main area + `~320px` sticky aside rail for alerts/schedules (`UiSplitInspector` / CSS `position: sticky`).
+  - *"需要整屏沉浸画布"* → **Full-Bleed Canvas (`全幅画布`)**: edge-to-edge workspace chrome (`UiAgentShell` / `UiCanvasToolbar`).
+  - *"按状态分列推进任务"* → **Kanban Columns (`看板分列`)**: `UiKanbanBoard`.
+  - *"按时间与资源排期"* → **Timeline Swimlanes (`时间轴泳道`)**: `UiScheduleTimeline`.
+- **Dashboard Archetypes & Cross-Region Linkage (6 Curated Patterns)**:
+  - *Asymmetric Bento*: unequal dark/color-blocked cards with hover-linked bar + tag highlighting (`UiBentoGrid` + `UiMetricBarChart`).
+  - *Industrial Split Inspector*: high-contrast striped header cards + table row selection synced to a fixed right action rail (`UiDataTable` + `UiSplitInspector`).
+  - *Center-Axis Telemetry*: `0px` crisp corners, serif display heading + tabular mono readouts (`font="editorial"`), central orbital viewport synced with side queues (`UiOrbitalMagnifier`).
+  - *Frosted Dot-Matrix*: light glassmorphic cards + LED `5×7` vector scores (`UiDotMatrixNumber`) synced with month/period switcher (`UiCalendarMonth`).
+  - *Warm 3-Column Console*: sidebar + main canvas + status rail where mode/unit toggles synchronize across all three columns (`UiTabs variant="segment"`).
+  - *Dark Growth 12-Col*: KPI strip arrives first (`UiRollingNumber`), followed by staggered 8-col trend + 4-col breakdown reveal (`.ui-stagger-in` + `UiTrendChart` + `UiSplitArcChart`).
 - **Optical Alignment & Concentric Media Geometry**:
   - `.ui-button` automatically shifts horizontal padding toward the icon side and widens the text side (`--ui-btn-opt-shift`, scaling with `--ui-radius-control-capped`) so leading/trailing icon buttons never feel cramped on the text edge—do not hardcode ad-hoc per-button paddings.
   - Use `.ui-media-thumb` (`--ui-radius-media`) for square covers/thumbnails inside rounded cards, rows, or toasts so inner corners stay concentric with outer curves.
