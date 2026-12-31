@@ -175,7 +175,19 @@ export function computeProportionLayout(items = [], options = {}) {
  * Matte precision bar chart layout (single or grouped comparison, horizontal or vertical).
  */
 export function computeBarChartLayout(items = [], series = [], options = {}) {
-  const list = Array.isArray(items) ? items : [];
+  const rawList = Array.isArray(items) ? [...items] : [];
+  if (options.sort === "desc" || options.sort === "asc") {
+    const dir = options.sort === "asc" ? 1 : -1;
+    const score = (row) =>
+      Array.isArray(row?.values)
+        ? row.values.reduce((acc, v) => acc + (Number(v) || 0), 0)
+        : Number(row?.value) || 0;
+    rawList.sort((a, b) => (score(a) - score(b)) * dir);
+  }
+  const list = rawList;
+  const monoRamp = options.colorMode === "monochrome";
+  const monoWeights = [96, 82, 68, 56, 44, 34, 26];
+  const baseMono = resolveChartToneColor(options.tone || "accent", 0, options.color);
   const resolvedSeries =
     Array.isArray(series) && series.length > 0
       ? series.map((s, idx) => ({
@@ -218,7 +230,9 @@ export function computeBarChartLayout(items = [], series = [], options = {}) {
         color:
           !Array.isArray(row?.values) && (row?.color || row?.tone)
             ? resolveChartToneColor(row.tone, idx, row.color)
-            : s.color,
+            : monoRamp && !Array.isArray(row?.values)
+              ? `color-mix(in srgb, ${baseMono} ${monoWeights[Math.min(idx, monoWeights.length - 1)]}%, var(--ui-surface))`
+              : s.color,
       };
     });
     return {
@@ -592,6 +606,148 @@ export function computeCalendarMonthGrid(year, month, options = {}) {
     year: y,
     month: m,
     rows: totalCells / 7,
+    cells,
+  };
+}
+
+const FUNNEL_MONO_WEIGHTS = Object.freeze([96, 80, 64, 50, 38, 28, 22]);
+
+export function computeFunnelLayout(stages = [], options = {}) {
+  const list = Array.isArray(stages) ? stages : [];
+  const colorMode = options.colorMode === "semantic" ? "semantic" : "monochrome";
+  const baseColor = resolveChartToneColor(options.tone || "accent", 0, options.color);
+  const minWidthRatio = Math.max(0.08, Math.min(0.45, Number(options.minWidthRatio) || 0.16));
+  const maxVal = Math.max(1, ...list.map((s) => Math.max(0, Number(s?.value) || 0)));
+  const topVal = Math.max(1, Number(list[0]?.value) || maxVal);
+
+  const items = list.map((stage, idx) => {
+    const value = Math.max(0, Number(stage?.value) || 0);
+    const prevVal = idx > 0 ? Math.max(0, Number(list[idx - 1]?.value) || 0) : value;
+    const widthRatio =
+      value <= 0 ? minWidthRatio : Math.max(minWidthRatio, Math.min(1, value / maxVal));
+    const overallPct = Number(((value / topVal) * 100).toFixed(1));
+    const stepPct =
+      idx === 0
+        ? 100
+        : prevVal > 0
+          ? Number(((value / prevVal) * 100).toFixed(1))
+          : 0;
+    const dropPct = Number(Math.max(0, 100 - stepPct).toFixed(1));
+    const formattedValue =
+      stage?.formattedValue !== undefined && stage?.formattedValue !== null
+        ? String(stage.formattedValue)
+        : formatCompactMetric(value);
+
+    let color;
+    if (stage?.color) {
+      color = String(stage.color);
+    } else if (colorMode === "semantic" || stage?.tone) {
+      color = resolveChartToneColor(stage?.tone, idx);
+    } else {
+      const w = FUNNEL_MONO_WEIGHTS[Math.min(idx, FUNNEL_MONO_WEIGHTS.length - 1)];
+      color = `color-mix(in srgb, ${baseColor} ${w}%, var(--ui-surface))`;
+    }
+
+    return {
+      id: String(stage?.id ?? `stage-${idx}`),
+      index: idx,
+      label: String(stage?.label ?? ""),
+      hint: stage?.hint ? String(stage.hint) : "",
+      value,
+      formattedValue,
+      widthRatio,
+      nextWidthRatio: widthRatio,
+      overallPct,
+      stepPct,
+      dropPct,
+      color,
+    };
+  });
+
+  for (let i = 0; i < items.length; i += 1) {
+    items[i].nextWidthRatio =
+      i < items.length - 1
+        ? items[i + 1].widthRatio
+        : Math.max(minWidthRatio * 0.85, items[i].widthRatio * 0.86);
+  }
+
+  return {
+    max: maxVal,
+    totalConversionPct: items.length > 0 ? items[items.length - 1].overallPct : 0,
+    stages: items,
+  };
+}
+
+const DOT_MATRIX_GLYPHS = Object.freeze({
+  "0": ["01110", "10001", "10011", "10101", "11001", "10001", "01110"],
+  "1": ["00100", "01100", "00100", "00100", "00100", "00100", "01110"],
+  "2": ["01110", "10001", "00001", "00110", "01000", "10000", "11111"],
+  "3": ["01110", "10001", "00001", "00110", "00001", "10001", "01110"],
+  "4": ["00010", "00110", "01010", "10010", "11111", "00010", "00010"],
+  "5": ["11111", "10000", "11110", "00001", "00001", "10001", "01110"],
+  "6": ["00110", "01000", "10000", "11110", "10001", "10001", "01110"],
+  "7": ["11111", "00001", "00010", "00100", "01000", "01000", "01000"],
+  "8": ["01110", "10001", "10001", "01110", "10001", "10001", "01110"],
+  "9": ["01110", "10001", "10001", "01111", "00001", "00010", "01100"],
+  ".": ["00", "00", "00", "00", "00", "11", "11"],
+  ",": ["00", "00", "00", "00", "01", "01", "10"],
+  ":": ["00", "11", "11", "00", "11", "11", "00"],
+  "%": ["11001", "11010", "00100", "00100", "01011", "10011", "00000"],
+  "°": ["0110", "1001", "1001", "0110", "0000", "0000", "0000"],
+  "+": ["00000", "00100", "00100", "11111", "00100", "00100", "00000"],
+  "-": ["00000", "00000", "00000", "11111", "00000", "00000", "00000"],
+  "/": ["00001", "00010", "00100", "00100", "01000", "10000", "00000"],
+  " ": ["00", "00", "00", "00", "00", "00", "00"],
+  K: ["10001", "10010", "10100", "11000", "10100", "10010", "10001"],
+  M: ["10001", "11011", "10101", "10101", "10001", "10001", "10001"],
+  B: ["11110", "10001", "10001", "11110", "10001", "10001", "11110"],
+  W: ["10001", "10001", "10001", "10101", "10101", "11011", "10001"],
+  S: ["01111", "10000", "10000", "01110", "00001", "00001", "11110"],
+  H: ["10001", "10001", "10001", "11111", "10001", "10001", "10001"],
+  C: ["01110", "10001", "10000", "10000", "10000", "10001", "01110"],
+  F: ["11111", "10000", "10000", "11110", "10000", "10000", "10000"],
+});
+
+export function computeDotMatrixLayout(value = "", options = {}) {
+  const text = String(value ?? "").toUpperCase();
+  const dotSize = Math.max(2, Math.min(12, Number(options.dotSize) || 4));
+  const gap = Math.max(1, Math.min(6, Number(options.gap) || 2));
+  const charGap = Math.max(1, Math.min(3, Number(options.charGap) || 1));
+  const step = dotSize + gap;
+  const rows = 7;
+  const cells = [];
+  let colCursor = 0;
+
+  for (let i = 0; i < text.length; i += 1) {
+    const glyph = DOT_MATRIX_GLYPHS[text[i]] || DOT_MATRIX_GLYPHS[" "];
+    const glyphCols = glyph[0].length;
+    for (let r = 0; r < rows; r += 1) {
+      const rowStr = glyph[r];
+      for (let c = 0; c < glyphCols; c += 1) {
+        cells.push({
+          col: colCursor + c,
+          row: r,
+          cx: (colCursor + c) * step + dotSize / 2,
+          cy: r * step + dotSize / 2,
+          on: rowStr[c] === "1",
+        });
+      }
+    }
+    colCursor += glyphCols + (i < text.length - 1 ? charGap : 0);
+  }
+
+  const totalCols = Math.max(1, colCursor);
+  const width = totalCols * step - gap;
+  const height = rows * step - gap;
+  return {
+    text,
+    cols: totalCols,
+    rows,
+    dotSize,
+    radius: dotSize / 2,
+    width,
+    height,
+    viewBox: `0 0 ${width} ${height}`,
     cells,
   };
 }

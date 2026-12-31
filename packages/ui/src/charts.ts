@@ -3,6 +3,8 @@ export { default as UiSparkAreaChart } from "./data/UiSparkAreaChart.vue";
 export { default as UiArcGauge } from "./data/UiArcGauge.vue";
 export { default as UiSplitArcChart } from "./data/UiSplitArcChart.vue";
 export type { SplitArcItem } from "./data/UiSplitArcChart.vue";
+export { default as UiFunnelChart } from "./data/UiFunnelChart.vue";
+export type { FunnelStage } from "./data/UiFunnelChart.vue";
 export { default as UiBulletBar } from "./data/UiBulletBar.vue";
 export { default as UiProportionBar } from "./data/UiProportionBar.vue";
 export type { ProportionItem } from "./data/UiProportionBar.vue";

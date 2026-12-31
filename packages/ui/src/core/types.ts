@@ -37,6 +37,8 @@ export interface DataColumn<T = Record<string, unknown>> {
   pinned?: "left" | "right";
   width?: string | number;
   minWidth?: string | number;
+  defaultHidden?: boolean;
+  locked?: boolean;
   format?: (value: T[keyof T], row: T) => string;
 }
 export type SortState = { key: string; direction: "asc" | "desc" } | null;

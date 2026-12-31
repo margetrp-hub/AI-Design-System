@@ -9,13 +9,14 @@ const props = defineProps<{
   error?: string;
   placeholder?: string;
   required?: boolean;
+  hideLabel?: boolean;
 }>();
 const id = useId();
 const describedby = computed(() => (props.error || props.hint ? `${id}-help` : undefined));
 </script>
 <template>
   <div class="ui-field">
-    <label :for="id">{{ label }}<span v-if="required" aria-hidden="true"> *</span></label
+    <label :for="id" :class="{ 'ui-sr-only': hideLabel }">{{ label }}<span v-if="required" aria-hidden="true"> *</span></label
     ><select
       v-bind="$attrs"
       class="ui-input"

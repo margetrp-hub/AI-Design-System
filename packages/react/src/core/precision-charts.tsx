@@ -11,12 +11,15 @@ import {
 import {
   computeBarChartLayout,
   computeBulletLayout,
+  computeFunnelLayout,
   computeProportionLayout,
   computeSplitArcLayout,
   computeTrendChartLayout,
   formatCompactMetric,
   resolveChartToneColor,
   type ChartTone,
+  type FunnelStageComputed,
+  type FunnelStageInput,
   type SplitArcComputed,
   type SplitArcItemInput,
 } from "@ai-design-system/effects";
@@ -261,6 +264,9 @@ export interface UiMetricBarChartProps {
   items: ReadonlyArray<MetricBarItem>;
   series?: ReadonlyArray<MetricBarSeries>;
   orientation?: "horizontal" | "vertical";
+  sort?: "none" | "desc" | "asc";
+  colorMode?: "semantic" | "monochrome";
+  tone?: ChartTone;
   height?: number;
   prefix?: string;
   unit?: string;
@@ -275,6 +281,9 @@ export function UiMetricBarChart({
   items,
   series = [],
   orientation = "horizontal",
+  sort = "none",
+  colorMode = "semantic",
+  tone,
   height = 176,
   prefix = "",
   unit = "",
@@ -285,7 +294,10 @@ export function UiMetricBarChart({
   className,
 }: UiMetricBarChartProps) {
   const [activeRow, setActiveRow] = useState<number | null>(null);
-  const layout = useMemo(() => computeBarChartLayout(items, series), [items, series]);
+  const layout = useMemo(
+    () => computeBarChartLayout(items, series, { sort, colorMode, tone }),
+    [items, series, sort, colorMode, tone],
+  );
   const fmt = (raw: number, explicit?: string) =>
     explicit ?? `${prefix}${formatCompactMetric(raw)}${unit}`;
 
@@ -834,6 +846,136 @@ export function UiSplitArcChart({
       ) : null}
 
       {footer}
+    </figure>
+  );
+}
+
+export type FunnelStage = FunnelStageInput;
+
+export interface UiFunnelChartProps {
+  stages: ReadonlyArray<FunnelStage>;
+  title?: string;
+  subtitle?: string;
+  colorMode?: "monochrome" | "semantic";
+  tone?: ChartTone;
+  showStepRate?: boolean;
+  showOverallRate?: boolean;
+  interactive?: boolean;
+  emptyText?: string;
+  label?: string;
+  onSelectStage?: (payload: { stage: FunnelStageComputed; index: number }) => void;
+  onHoverStage?: (payload: { stage: FunnelStageComputed | null; index: number | null }) => void;
+  className?: string;
+}
+
+function funnelTrapezoidPoints(stage: FunnelStageComputed): string {
+  const tw = stage.widthRatio * 100;
+  const bw = stage.nextWidthRatio * 100;
+  const x1 = (100 - tw) / 2;
+  const x2 = 100 - x1;
+  const x3 = 100 - (100 - bw) / 2;
+  const x4 = (100 - bw) / 2;
+  return `${x1.toFixed(2)},1 ${x2.toFixed(2)},1 ${x3.toFixed(2)},27 ${x4.toFixed(2)},27`;
+}
+
+export function UiFunnelChart({
+  stages,
+  title,
+  subtitle,
+  colorMode = "monochrome",
+  tone = "accent",
+  showStepRate = true,
+  showOverallRate = false,
+  interactive = true,
+  emptyText = "暂无转化数据",
+  label,
+  onSelectStage,
+  onHoverStage,
+  className,
+}: UiFunnelChartProps) {
+  const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
+  const layout = useMemo(
+    () => computeFunnelLayout(stages, { colorMode, tone }),
+    [stages, colorMode, tone],
+  );
+  const ariaLabel = label || title || "转化漏斗图";
+
+  function setHover(idx: number | null) {
+    if (!interactive) return;
+    setHoveredIndex((prev) => {
+      if (prev === idx) return prev;
+      onHoverStage?.({ stage: idx === null ? null : (layout.stages[idx] ?? null), index: idx });
+      return idx;
+    });
+  }
+
+  return (
+    <figure
+      className={classes("ui-funnel", className)}
+      data-interactive={interactive ? "true" : undefined}
+      aria-label={ariaLabel}
+      onPointerLeave={() => setHover(null)}
+    >
+      {title || subtitle || layout.stages.length > 0 ? (
+        <figcaption className="ui-funnel-head">
+          <div className="ui-funnel-title-wrap">
+            {title ? <strong className="ui-funnel-title">{title}</strong> : null}
+            {subtitle ? <span className="ui-funnel-sub">{subtitle}</span> : null}
+          </div>
+          {layout.stages.length > 1 ? (
+            <span className="ui-funnel-total">总转化 {layout.totalConversionPct}%</span>
+          ) : null}
+        </figcaption>
+      ) : null}
+
+      {!layout.stages.length ? (
+        <div className="ui-viz-empty" role="status">
+          {emptyText}
+        </div>
+      ) : (
+        <ol className="ui-funnel-list">
+          {layout.stages.map((stage) => (
+            <li
+              key={stage.id}
+              className="ui-funnel-row"
+              data-hot={hoveredIndex === stage.index ? "true" : undefined}
+              data-dim={hoveredIndex !== null && hoveredIndex !== stage.index ? "true" : undefined}
+              tabIndex={interactive ? 0 : undefined}
+              role={interactive ? "button" : undefined}
+              aria-label={`${stage.label} ${stage.formattedValue}${stage.index > 0 ? `，转化 ${stage.stepPct}%` : ""}`}
+              onPointerEnter={() => setHover(stage.index)}
+              onFocus={() => setHover(stage.index)}
+              onBlur={() => setHover(null)}
+              onClick={() => interactive && onSelectStage?.({ stage, index: stage.index })}
+              onKeyDown={(e) => {
+                if (!interactive) return;
+                if (e.key === "Enter" || e.key === " ") {
+                  e.preventDefault();
+                  onSelectStage?.({ stage, index: stage.index });
+                }
+              }}
+            >
+              <span className="ui-funnel-label">
+                <span>{stage.label}</span>
+                {stage.hint ? <small className="ui-funnel-hint">{stage.hint}</small> : null}
+              </span>
+              <span className="ui-funnel-band-wrap" aria-hidden="true">
+                <svg className="ui-funnel-band" viewBox="0 0 100 28" preserveAspectRatio="none">
+                  <polygon points={funnelTrapezoidPoints(stage)} fill={stage.color} />
+                </svg>
+              </span>
+              <span className="ui-funnel-metrics">
+                <strong className="ui-funnel-val">{stage.formattedValue}</strong>
+                {showStepRate && stage.index > 0 ? (
+                  <span className="ui-funnel-rate">{stage.stepPct}%</span>
+                ) : showOverallRate ? (
+                  <span className="ui-funnel-rate">{stage.overallPct}%</span>
+                ) : null}
+              </span>
+            </li>
+          ))}
+        </ol>
+      )}
     </figure>
   );
 }

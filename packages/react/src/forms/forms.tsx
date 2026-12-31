@@ -35,6 +35,7 @@ export interface UiFieldProps {
   hint?: string;
   error?: string;
   required?: boolean;
+  hideLabel?: boolean;
   htmlFor?: string;
   className?: string;
   children: ReactNode | ((ctx: UiFieldContext) => ReactNode);
@@ -45,6 +46,7 @@ export function UiField({
   hint,
   error,
   required,
+  hideLabel,
   htmlFor,
   className,
   children,
@@ -55,7 +57,7 @@ export function UiField({
   const invalid = Boolean(error);
   return (
     <div className={classes("ui-field", className)}>
-      <label htmlFor={id}>
+      <label htmlFor={id} className={hideLabel ? "ui-sr-only" : undefined}>
         {label}
         {required && <span aria-hidden="true"> *</span>}
       </label>
@@ -200,6 +202,7 @@ export interface UiSelectProps
   hint?: string;
   error?: string;
   placeholder?: string;
+  hideLabel?: boolean;
   portal?: boolean;
   align?: "start" | "end";
   renderOption?: (
@@ -245,6 +248,7 @@ export const UiSelect = forwardRef<HTMLSelectElement, UiSelectProps>(
       hint,
       error,
       placeholder,
+      hideLabel,
       portal = false,
       align = "start",
       renderOption,
@@ -401,6 +405,7 @@ export const UiSelect = forwardRef<HTMLSelectElement, UiSelectProps>(
           hint={hint}
           error={error}
           required={props.required}
+          hideLabel={hideLabel}
           htmlFor={selectId}
         >
           {props.name ? (
@@ -521,6 +526,7 @@ export const UiSelect = forwardRef<HTMLSelectElement, UiSelectProps>(
         hint={hint}
         error={error}
         required={props.required}
+        hideLabel={hideLabel}
         htmlFor={selectId}
       >
         <select

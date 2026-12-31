@@ -1,6 +1,6 @@
-# @ai-design-system/ui (`26.1231.1`)
+# @ai-design-system/ui (`26.1231.2`)
 
-**306** verified Vue 3 production components organized into layered subpath entries (`@ai-design-system/ui/primitives`, `/domain`, `/charts`, `/kinetic`, `/ai`, `/effects`, `/studio`, plus backward-compatible `/core` and root `.`):
+**310** verified Vue 3 production components organized into layered subpath entries (`@ai-design-system/ui/primitives`, `/domain`, `/charts`, `/kinetic`, `/ai`, `/effects`, `/studio`, plus backward-compatible `/core` and root `.`):
 
 - **primitives (`@ai-design-system/ui/primitives`)**: Tier 1 everyday primitives — `UiTheme`, `UiAppearancePicker`, `UiAppShell`, `UiSidebarNav`, `UiLayout`, `UiPageHeader`, `UiExpandableSearch`, `UiTabs` (`line` / `segment` / `folder`), `UiDataTable`, forms, overlays, and feedback controls.
 - **domain (`@ai-design-system/ui/domain`)**: Workbench (`UiCalendarMonth` grid & compact `schedule` dot/legend mode, `UiKanbanBoard`, `UiSplitInspector`), MaaS, data-platform, governance, billing, ops, media, and marketing blocks.

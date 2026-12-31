@@ -31,7 +31,7 @@ test("modular CSS layers (primitives.css, domain.css, micro.css) build cleanly a
   assert.ok(dom.includes(".ui-bottom-nav"), "domain.css should contain workbench/business domain styles");
   assert.ok(micro.includes(".ui-liquid-glass"), "micro.css should contain liquid glass styles");
   assert.ok(Buffer.byteLength(prim, "utf8") < 185 * 1024, `primitives.css too large: ${Buffer.byteLength(prim, "utf8")}`);
-  assert.ok(Buffer.byteLength(dom, "utf8") < 120 * 1024, `domain.css too large: ${Buffer.byteLength(dom, "utf8")}`);
+  assert.ok(Buffer.byteLength(dom, "utf8") < 132 * 1024, `domain.css too large: ${Buffer.byteLength(dom, "utf8")}`);
   assert.ok(Buffer.byteLength(micro, "utf8") < 80 * 1024, `micro.css too large: ${Buffer.byteLength(micro, "utf8")}`);
 });
 
@@ -88,5 +88,5 @@ test("portable ai-design-system skill stays lean, portable, and synced with laye
   assert.ok(designMd.includes(`version: ${pkgVersion}`), `DESIGN.md frontmatter version out of sync (${pkgVersion})`);
   assert.ok(readmeMd.includes(`v${pkgVersion}`), `README.md version out of sync with package.json (v${pkgVersion})`);
   assert.ok(readmeEnMd.includes(`v${pkgVersion}`), `README.en.md version out of sync with package.json (v${pkgVersion})`);
-  assert.ok(integrationMd.includes("602"), "references/integration.md component count must match 602");
+  assert.ok(integrationMd.includes("610"), "references/integration.md component count must match 610");
 });

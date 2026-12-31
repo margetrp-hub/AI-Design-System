@@ -37,12 +37,16 @@ function usePrefersReducedMotion(): boolean {
 export interface UiSpotlightProps extends ComponentPropsWithoutRef<"section"> {
   label?: string;
   disabled?: boolean;
+  tilt?: boolean;
+  maxTilt?: number;
   children?: ReactNode;
 }
 
 export function UiSpotlight({
   label = "互动表面",
   disabled = false,
+  tilt = false,
+  maxTilt = 4,
   className,
   style,
   children,
@@ -79,11 +83,17 @@ export function UiSpotlight({
     const el = rootRef.current;
     if (!el) return;
     const rect = rectRef.current ?? (rectRef.current = el.getBoundingClientRect());
-    applySpot(
-      `${pendingRef.current.x - rect.left}px`,
-      `${pendingRef.current.y - rect.top}px`,
-    );
-  }, [applySpot]);
+    const lx = pendingRef.current.x - rect.left;
+    const ly = pendingRef.current.y - rect.top;
+    applySpot(`${lx}px`, `${ly}px`);
+    if (tilt && rect.width > 0 && rect.height > 0) {
+      const cap = Math.max(0, Math.min(4, Number(maxTilt) || 4));
+      const nx = (lx / rect.width - 0.5) * 2;
+      const ny = (ly / rect.height - 0.5) * 2;
+      el.style.setProperty("--ui-tilt-x", `${(-ny * cap).toFixed(2)}deg`);
+      el.style.setProperty("--ui-tilt-y", `${(nx * cap).toFixed(2)}deg`);
+    }
+  }, [applySpot, tilt, maxTilt]);
 
   const handlePointerEnter = (event: ReactPointerEvent<HTMLElement>) => {
     if (rootRef.current) {
@@ -104,6 +114,10 @@ export function UiSpotlight({
 
   const handlePointerLeave = (event: ReactPointerEvent<HTMLElement>) => {
     rectRef.current = null;
+    if (tilt && rootRef.current) {
+      rootRef.current.style.setProperty("--ui-tilt-x", "0deg");
+      rootRef.current.style.setProperty("--ui-tilt-y", "0deg");
+    }
     onPointerLeave?.(event);
   };
 
@@ -117,6 +131,7 @@ export function UiSpotlight({
       style={style}
       aria-label={label}
       data-disabled={inactive ? "true" : undefined}
+      data-tilt={tilt && !inactive ? "true" : undefined}
       onPointerEnter={handlePointerEnter}
       onPointerMove={handlePointerMove}
       onPointerLeave={handlePointerLeave}

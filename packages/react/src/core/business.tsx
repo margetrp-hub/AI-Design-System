@@ -140,9 +140,13 @@ export interface UiFilterBarProps {
   searchPlaceholder?: string;
   searchLabel?: string;
   activeFilters?: ReadonlyArray<ActiveFilterChip>;
+  matchedCount?: number;
+  totalCount?: number;
+  countUnit?: string;
   moreLabel?: string;
   clearLabel?: string;
   label?: string;
+  tabs?: ReactNode;
   filters?: ReactNode;
   more?: ReactNode;
   actions?: ReactNode;
@@ -158,9 +162,13 @@ export function UiFilterBar({
   searchPlaceholder = "搜索…",
   searchLabel = "筛选搜索",
   activeFilters = [],
+  matchedCount,
+  totalCount,
+  countUnit = "条",
   moreLabel = "筛选",
   clearLabel = "清空",
   label = "筛选",
+  tabs,
   filters,
   more,
   actions,
@@ -181,6 +189,7 @@ export function UiFilterBar({
 
   return (
     <section className={classes("ui-filter-bar", className)} aria-label={label}>
+      {tabs ? <div className="ui-filter-tabs">{tabs}</div> : null}
       <div className="ui-filter-row">
         <div className="ui-filter-search">
           <input
@@ -199,8 +208,14 @@ export function UiFilterBar({
           />
         </div>
         {filters ? <div className="ui-filter-group">{filters}</div> : null}
-        {more || actions ? (
+        {matchedCount !== undefined || more || actions ? (
           <div className="ui-filter-actions">
+            {matchedCount !== undefined ? (
+              <span className="ui-filter-count" aria-live="polite">
+                匹配 <strong>{matchedCount}</strong>
+                {totalCount !== undefined ? ` / ${totalCount}` : ""} {countUnit}
+              </span>
+            ) : null}
             {more ? (
               <UiButton
                 variant="secondary"

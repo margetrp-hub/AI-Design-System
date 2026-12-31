@@ -159,6 +159,7 @@ export {
   type UiTabsProps,
   type UiDialogProps,
   type UiDrawerProps,
+  type DrawerPager,
   type UiTooltipProps,
   type UiPopoverProps,
   type UiPopconfirmProps,

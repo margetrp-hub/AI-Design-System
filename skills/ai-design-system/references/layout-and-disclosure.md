@@ -35,12 +35,28 @@ Use when structuring pages, headers, settings, navigation, progressive disclosur
 - **Intent-Driven Entry Points**:
   - Group overview shortcuts, command palette actions (`UiCommand`), and asset search (`design_find` / `ui find`) by **user intent** (*"搭建登录认证"*, *"高密数据表与筛选"*, *"接入 AI 对话流"*, *"撤销/乐观更新"*) alongside component names, with stable deep links (`#route?demo=...`).
 
-## 5. Responsive Viewports & Multilingual Edge Polish
+## 5. Admin List 5-Pattern Standard & Optical Control Geometry
+
+- **High-Utility Admin Lists (`UiFilterBar` + `UiDataTable` + `UiDrawer`)**:
+  1. **Composite Primary Cell**: Merge tightly coupled identity fields (thumbnail `.ui-media-thumb` + bold title + mono ID/SKU via `.ui-cell-composite`) instead of sprawling 12+ flat columns.
+  2. **Live Filter Feedback**: Pair status tabs (`#tabs` / `tabs`) with immediate `matchedCount` / `totalCount` readouts and removable filter chips so operators see matching totals while filtering.
+  3. **Inline Light Mutations**: Handle frequent single-field status toggles inline inside rows (`0ms` optimistic update + undo toast) rather than forcing modal dialogs or full page navigation.
+  4. **Sequential Drawer Inspection & Floating Bulk Bar**: Open row details in `UiDrawer` with `pager` (`上一条 / 下一条` + `[` / `]` shortcuts) so list filters and pagination stay intact; pair multi-row checks with `floatingSelection` sticky bulk actions.
+  5. **Customizable Columns**: Enable `columnConfigurable` on dense operational tables so users toggle column visibility and reorder columns to fit their workflow.
+- **Admin Home 6-Step Standard (`UiAppShell` + `UiWorkspaceCustomizer` + `UiExpandableCard`)**:
+  - Pair collapsible navigation with persistent `UiBreadcrumbs`; anchor an actionable hero task strip and widened primary KPI card above unequal secondary cards (avoid flat equal-weight grids).
+  - Give charts metric switchers + hover readouts, wire cross-module click drill-down and live task-to-progress sync, use `UiExpandableCard` to inspect module details in place (`Esc` returns focus without page jumps), and offer `UiWorkspaceCustomizer` for per-user section visibility, reordering, and density switching without losing business state on reset.
+- **Optical Alignment & Concentric Media Geometry**:
+  - `.ui-button` automatically shifts horizontal padding toward the icon side and widens the text side (`--ui-btn-opt-shift`, scaling with `--ui-radius-control-capped`) so leading/trailing icon buttons never feel cramped on the text edge—do not hardcode ad-hoc per-button paddings.
+  - Use `.ui-media-thumb` (`--ui-radius-media`) for square covers/thumbnails inside rounded cards, rows, or toasts so inner corners stay concentric with outer curves.
+  - Multi-line `.ui-toast` and `.ui-alert` anchor status icons to the first headline line (`align-items: flex-start`), never vertically centered across multi-line copy.
+
+## 6. Responsive Viewports & Multilingual Edge Polish
 
 - **Real Viewport Verification**: `UiViewportFrame` resizes actual iframe CSS-pixel dimensions (`390`, `768`, `1366`, `1440`, `1920`) while preserving internal state—shrinking a static screenshot is never responsive testing.
 - **Long Text & CJK/German Growth**: Size buttons from content + padding with `min-height` touch targets (`>=44px` on mobile), `min-width: 0` on flex children, and deliberate toolbar wrapping instead of shrinking font size or truncating action verbs into ambiguity.
 
-## 6. Pre-Delivery 4-Layer Browser Review Checklist (9 Standards Gate)
+## 7. Pre-Delivery 4-Layer Browser Review Checklist (9 Standards Gate)
 
 Before marking any UI task done, verify all 4 layers in a real browser (`1440×900` & `390×844`, light & dark):
 

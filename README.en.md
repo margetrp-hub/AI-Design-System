@@ -2,7 +2,7 @@
 
 **Reusable design craft as verified code assets for humans and AI.**
 
-Cross-project **Vue 3 and React 18/19** layered design system and source component foundation (repo `ohlao/CraftUI` · scope `@ai-design-system/*` · baseline **`v26.1231.1`** · MIT).
+Cross-project **Vue 3 and React 18/19** layered design system and source component foundation (repo `ohlao/CraftUI` · scope `@ai-design-system/*` · baseline **`v26.1231.2`** · MIT).
 
 [Live Workshop](https://ohlao.github.io/CraftUI/) · [中文](README.md) · [Design Contract](DESIGN.md) · [Components](docs/components.md) · [Integration](docs/integration.md) · [MCP Guide](docs/mcp.md) · [llms.txt](llms.txt) · [Changelog](CHANGELOG.md)
 
@@ -12,11 +12,11 @@ Cross-project **Vue 3 and React 18/19** layered design system and source compone
 
 ---
 
-## Highlights (`v26.1231.1`)
+## Highlights (`v26.1231.2`)
 
 | Dimension | Verified Scale & Capabilities |
 | --- | --- |
-| **Vue & React Parity** | **602 verified exports** (`306 Vue 3 + 296 React 18/19`) sharing identical tokens, CSS layers, and math/motion engines; `@ai-design-system/react` keeps `@radix-ui/react-slot` as its sole external runtime dependency |
+| **Vue & React Parity** | **610 verified exports** (`310 Vue 3 + 300 React 18/19`) sharing identical tokens, CSS layers, and math/motion engines; `@ai-design-system/react` keeps `@radix-ui/react-slot` as its sole external runtime dependency |
 | **L0–L4 Acyclic Architecture** | Strictly layered ([ARCHITECTURE-LAYERS.md](docs/ARCHITECTURE-LAYERS.md)): disjoint CSS slices (`primitives.css` / `domain.css` / `micro.css`, `core.css` compat) + subpath exports (`./primitives`, `./domain`, `./charts`, `./kinetic`, `./ai`, `./effects`) enforced by `npm run check:layers` |
 | **4 Primary Themes · 12 Visual Languages** | Zero-tab `UiAppearancePicker` with `paper`, `liquid`, `frost-gold`, and `ink` curated defaults; **12 `languages/<design>.css` slices**, **22 palettes**, **9 font stacks**, **7 surface textures**, W3C DTCG tokens, and a `1.36×` convex optical liquid-glass pipeline |
 | **Tactile Controls & Precision Data Viz** | 6 hardware-crafted controls (including `UiTabs` browser-folder tabs), 10 kinetic `UiBottomNav` modes, plus editorial charts and schedule calendars (`UiLiveSpreadChart`, `UiSplitArcChart`, `UiCalendarMonth`, `UiSparkAreaChart`, `UiKineticRing`, and 8 analytical charts) |
@@ -35,8 +35,8 @@ All six workspace packages ship in lockstep Calendar Versioning (`YY.MDD.N`) via
 | **L1** | `@ai-design-system/styles` | Shared Vue/React CSS: `primitives / domain / micro / core`, 12 standalone `languages/<design>.css` slices, Tailwind v4 `layered.css`, and opt-in packs | [styles README](packages/styles/README.md) |
 | **L1** | `@ai-design-system/effects` | SSR-safe shared math & visual runtime: split-arc/calendar/chart geometry, offline QR, `1.36×` liquid lens maps, spring physics, and WebGL2 shaders | [effects README](packages/effects/README.md) |
 | **L1** | `@ai-design-system/stream` | Framework-neutral Fetch SSE framing, task-log session client, and optional AG-UI event adapter; zero external deps | [stream README](packages/stream/README.md) |
-| **L2** | `@ai-design-system/ui` | **306** Vue 3 components (Reka UI + native controls) across `./primitives`, `./domain`, `./charts`, `./kinetic`, `./ai`, `./effects`, `./studio` | [ui README](packages/ui/README.md) |
-| **L2** | `@ai-design-system/react` | **296** React 18/19 components (sole external dep: `@radix-ui/react-slot`) mirroring the Vue layered subpaths and contracts | [react README](packages/react/README.md) |
+| **L2** | `@ai-design-system/ui` | **310** Vue 3 components (Reka UI + native controls) across `./primitives`, `./domain`, `./charts`, `./kinetic`, `./ai`, `./effects`, `./studio` | [ui README](packages/ui/README.md) |
+| **L2** | `@ai-design-system/react` | **300** React 18/19 components (sole external dep: `@radix-ui/react-slot`) mirroring the Vue layered subpaths and contracts | [react README](packages/react/README.md) |
 
 ---
 

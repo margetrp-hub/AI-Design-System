@@ -35,6 +35,8 @@
   --ui-radius-field: min(var(--ui-radius),12px);
   --ui-radius-inset: min(calc(var(--ui-radius)*1.67),14px);
   --ui-radius-inset-inner: min(var(--ui-radius),max(0px,calc(var(--ui-radius-inset) - var(--ui-space-15))));
+  --ui-radius-media: max(var(--ui-radius-xs),calc(var(--ui-panel-radius) - var(--ui-space-2)));
+  --ui-btn-opt-shift: clamp(0px,calc((var(--ui-radius-control-capped) - var(--ui-space-15)) * 0.25),3px);
   --ui-radius-inner: max(0px,calc(min(var(--ui-radius),14px) - 3px));
   --ui-radius-chip: var(--ui-badge-radius, var(--ui-radius));
   --ui-border-control: color-mix(in srgb, var(--ui-border) 72%, transparent);

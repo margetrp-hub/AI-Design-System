@@ -1094,7 +1094,14 @@ export function computeBarChartLayout(
     tone?: ChartTone;
     color?: string;
   }>,
-  options?: { tickCount?: number; defaultSeriesLabel?: string; tone?: ChartTone; color?: string },
+  options?: {
+    tickCount?: number;
+    defaultSeriesLabel?: string;
+    tone?: ChartTone;
+    color?: string;
+    sort?: "none" | "desc" | "asc";
+    colorMode?: "semantic" | "monochrome";
+  },
 ): BarChartLayoutResult;
 
 export interface TrendChartPoint {
@@ -1488,3 +1495,69 @@ export function computeCalendarMonthGrid(
   month: number,
   options?: { weekStartsOn?: 0 | 1; fixedWeeks?: boolean },
 ): CalendarMonthGridResult;
+
+export interface FunnelStageInput {
+  id?: string;
+  label: string;
+  value: number;
+  formattedValue?: string;
+  hint?: string;
+  tone?: ChartTone;
+  color?: string;
+}
+
+export interface FunnelStageComputed {
+  id: string;
+  index: number;
+  label: string;
+  hint: string;
+  value: number;
+  formattedValue: string;
+  widthRatio: number;
+  nextWidthRatio: number;
+  overallPct: number;
+  stepPct: number;
+  dropPct: number;
+  color: string;
+}
+
+export interface FunnelLayoutResult {
+  max: number;
+  totalConversionPct: number;
+  stages: FunnelStageComputed[];
+}
+
+export function computeFunnelLayout(
+  stages?: ReadonlyArray<FunnelStageInput>,
+  options?: {
+    colorMode?: "monochrome" | "semantic";
+    tone?: ChartTone;
+    color?: string;
+    minWidthRatio?: number;
+  },
+): FunnelLayoutResult;
+
+export interface DotMatrixCell {
+  col: number;
+  row: number;
+  cx: number;
+  cy: number;
+  on: boolean;
+}
+
+export interface DotMatrixLayoutResult {
+  text: string;
+  cols: number;
+  rows: number;
+  dotSize: number;
+  radius: number;
+  width: number;
+  height: number;
+  viewBox: string;
+  cells: DotMatrixCell[];
+}
+
+export function computeDotMatrixLayout(
+  value?: string | number,
+  options?: { dotSize?: number; gap?: number; charGap?: number },
+): DotMatrixLayoutResult;

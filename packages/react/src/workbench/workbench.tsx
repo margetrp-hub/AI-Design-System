@@ -461,6 +461,7 @@ export interface StepperItem {
   id: string;
   title: string;
   description?: string;
+  metric?: string;
   status?: "pending" | "current" | "done" | "error";
 }
 
@@ -469,6 +470,7 @@ export interface UiStepperProps {
   current?: string;
   defaultCurrent?: string;
   onCurrentChange?: (id: string) => void;
+  variant?: "cards" | "dots";
   orientation?: "horizontal" | "vertical";
   clickable?: boolean;
   label?: string;
@@ -480,6 +482,7 @@ export function UiStepper({
   current,
   defaultCurrent = "",
   onCurrentChange,
+  variant = "cards",
   orientation = "horizontal",
   clickable = false,
   label = "流程步骤",
@@ -497,6 +500,7 @@ export function UiStepper({
   return (
     <ol
       className={classes("ui-stepper", className)}
+      data-variant={variant}
       data-orientation={orientation}
       aria-label={label}
     >
@@ -510,32 +514,26 @@ export function UiStepper({
             data-status={st}
             aria-current={st === "current" ? "step" : undefined}
           >
+            {variant === "dots" && step.metric ? (
+              <span className="ui-stepper-metric">{step.metric}</span>
+            ) : null}
             <span className="ui-stepper-marker" aria-hidden="true">
-              {st === "done" ? "✓" : st === "error" ? "!" : idx + 1}
+              {st === "done" ? "✓" : st === "error" ? "!" : variant === "dots" ? "" : idx + 1}
             </span>
-            <div style={{ display: "grid", gap: "var(--ui-space-05)" }}>
+            <div className="ui-stepper-copy">
               {clickable ? (
                 <button
                   type="button"
-                  style={{
-                    border: 0,
-                    background: "transparent",
-                    padding: 0,
-                    font: "inherit",
-                    fontWeight: 600,
-                    textAlign: "left",
-                    color: "inherit",
-                    cursor: "pointer",
-                  }}
+                  className="ui-stepper-trigger"
                   onClick={() => selectStep(step.id)}
                 >
                   {step.title}
                 </button>
               ) : (
-                <strong style={{ fontSize: "var(--ui-font-caption)" }}>{step.title}</strong>
+                <strong className="ui-stepper-title">{step.title}</strong>
               )}
               {step.description ? (
-                <small style={{ color: "var(--ui-muted)" }}>{step.description}</small>
+                <small className="ui-stepper-desc">{step.description}</small>
               ) : null}
             </div>
           </li>

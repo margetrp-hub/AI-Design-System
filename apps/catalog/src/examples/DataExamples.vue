@@ -1,9 +1,11 @@
 <script setup lang="ts">
-import { ref } from "vue";
+import { computed, ref } from "vue";
 import {
   UiMetadataList,
   UiBadge,
   UiDataTable,
+  UiFilterBar,
+  UiDrawer,
   UiSelect,
   UiButton,
   UiPagination,
@@ -17,7 +19,13 @@ import {
   UiSparkAreaChart,
   UiArcGauge,
   UiSplitArcChart,
+  UiFunnelChart,
+  UiMetricBarChart,
+  UiStepper,
   UiCalendarMonth,
+  UiWorkspaceCustomizer,
+  UiExpandableCard,
+  UiDotMatrixNumber,
   type CalendarDayMark,
   type CalendarLegendItem,
   type RowId,
@@ -75,6 +83,91 @@ const initialRows: WorkspaceRow[] = Array.from({ length: 26 }, (_, i) => ({
 }));
 
 const activeRows = ref<WorkspaceRow[]>([...initialRows]);
+const statusFilter = ref("all");
+const inspectedId = ref<string | null>(null);
+const drawerOpen = ref(false);
+const funnelMode = ref<"monochrome" | "semantic">("monochrome");
+const selectedFunnelStage = ref("访问");
+const funnelStages = [
+  { id: "visit", label: "访问", value: 120000, formattedValue: "120,000" },
+  { id: "download", label: "下载", value: 78000, formattedValue: "78,000" },
+  { id: "signup", label: "注册", value: 38500, formattedValue: "38,500" },
+  { id: "trial", label: "试用", value: 16200, formattedValue: "16,200" },
+  { id: "paid", label: "付费", value: 4920, formattedValue: "4,920" },
+];
+const milestoneSteps = [
+  { id: "req", title: "需求", metric: "38/38", status: "done" as const },
+  { id: "des", title: "设计", metric: "26/26", status: "done" as const },
+  { id: "dev", title: "开发", metric: "64/64", status: "done" as const },
+  { id: "qa", title: "测试", metric: "31/47", status: "current" as const },
+  { id: "ship", title: "上线", metric: "0/12", status: "pending" as const },
+];
+const rankedChannels = [
+  { id: "video", label: "短视频", value: 14200, formattedValue: "14,200" },
+  { id: "search", label: "搜索", value: 6400, formattedValue: "6,400" },
+  { id: "live", label: "品牌自播", value: 9800, formattedValue: "9,800" },
+  { id: "community", label: "社群", value: 2500, formattedValue: "2,500" },
+  { id: "offline", label: "线下活动", value: 1300, formattedValue: "1,300" },
+];
+const wsSections = [
+  { id: "telemetry", label: "点阵遥测读数", locked: true },
+  { id: "funnel", label: "转化漏斗", defaultHidden: false },
+  { id: "milestones", label: "节点进度", defaultHidden: false },
+];
+const wsVisible = ref<string[]>(["telemetry", "funnel", "milestones"]);
+const wsOrder = ref<string[]>(["telemetry", "funnel", "milestones"]);
+const wsDensity = ref<"comfortable" | "compact">("comfortable");
+const orderedWsVisible = computed(() =>
+  wsOrder.value.filter((id) => wsVisible.value.includes(id)),
+);
+
+const filteredWorkspaceRows = computed(() => {
+  if (tableState.value === "empty") return [];
+  const q = tableQuery.value.trim().toLowerCase();
+  return activeRows.value.filter((row) => {
+    if (statusFilter.value !== "all" && row.status !== statusFilter.value) return false;
+    if (!q) return true;
+    return (
+      row.name.toLowerCase().includes(q) ||
+      row.id.toLowerCase().includes(q) ||
+      row.owner.toLowerCase().includes(q)
+    );
+  });
+});
+
+const inspectedIndex = computed(() =>
+  inspectedId.value
+    ? filteredWorkspaceRows.value.findIndex((r) => r.id === inspectedId.value)
+    : -1,
+);
+const inspectedRow = computed(() =>
+  inspectedIndex.value >= 0 ? filteredWorkspaceRows.value[inspectedIndex.value] : null,
+);
+
+function openRowDetail(row: WorkspaceRow) {
+  inspectedId.value = row.id;
+  drawerOpen.value = true;
+}
+
+function stepInspectedRow(delta: -1 | 1) {
+  const list = filteredWorkspaceRows.value;
+  const next = inspectedIndex.value + delta;
+  if (next >= 0 && next < list.length) {
+    inspectedId.value = list[next].id;
+  }
+}
+
+function updateRowStatus(row: WorkspaceRow, nextStatus: string) {
+  const prev = row.status;
+  if (prev === nextStatus) return;
+  row.status = nextStatus;
+  pushWorkshopUndo({
+    title: `${row.id} 状态改为「${nextStatus}」`,
+    rollback: () => {
+      row.status = prev;
+    },
+  });
+}
 
 function archiveSingleRow(row: Record<string, unknown>) {
   const id = String(row.id);
@@ -108,11 +201,11 @@ function archiveSelectedRows(ids: RowId[]) {
 }
 
 const columns = [
-  { key: "name", label: "空间名称", sortable: true },
+  { key: "name", label: "空间信息", sortable: true, locked: true },
   { key: "owner", label: "负责人", sortable: true },
   { key: "status", label: "状态", sortable: true },
   { key: "usage", label: "用量", sortable: true, numeric: true },
-  { key: "id", label: "操作" },
+  { key: "id", label: "操作", defaultHidden: false },
 ] as const;
 </script>
 
@@ -154,26 +247,36 @@ const columns = [
   <DemoCard
     v-if="tab === 'all' || tab === 'table'"
     title="数据表格"
-    names="UiDataTable · UiTable · UiPagination"
-    :code="`<UiDataTable :rows=&quot;rows&quot; :columns=&quot;columns&quot; row-key=&quot;id&quot;\n  caption=&quot;空间列表&quot; selectable v-model:selected=&quot;selected&quot;\n  :loading=&quot;loading&quot; :error=&quot;error&quot; @retry=&quot;loadRows&quot;>\n  <template #cell-status=&quot;{value}&quot;><UiBadge>{{ value }}</UiBadge></template>\n</UiDataTable>`"
+    names="UiDataTable · UiFilterBar · UiDrawer · UiPagination"
+    :code="`<UiFilterBar v-model:search=&quot;query&quot; :matched-count=&quot;rows.length&quot; :total-count=&quot;allRows.length&quot; />\n<UiDataTable :rows=&quot;rows&quot; :columns=&quot;columns&quot; row-key=&quot;id&quot; caption=&quot;空间列表&quot;\n  selectable floating-selection column-configurable row-clickable @row-click=&quot;openDetail&quot; />\n<UiDrawer v-model:open=&quot;drawerOpen&quot; :title=&quot;current.name&quot; :pager=&quot;{ current: idx + 1, total: rows.length }&quot; @prev=&quot;step(-1)&quot; @next=&quot;step(1)&quot; />`"
   >
-    <UiDataTable
-      v-model:selected="demoSelectedRows"
-      v-model:query="tableQuery"
-      :rows="tableState === 'empty' ? [] : activeRows"
-      :columns="columns"
-      row-key="id"
-      caption="演示空间列表"
-      selectable
-      :loading="tableState === 'refreshing'"
-      :error="
-        tableState === 'error'
-          ? '加载失败，已有记录与勾选保留。'
-          : undefined
+    <UiFilterBar
+      v-model:search="tableQuery"
+      search-placeholder="搜索空间名、编号或负责人…"
+      :matched-count="filteredWorkspaceRows.length"
+      :total-count="activeRows.length"
+      count-unit="个空间"
+      :active-filters="
+        statusFilter !== 'all'
+          ? [{ id: 'status', label: '状态', value: statusFilter }]
+          : []
       "
-      @retry="tableState = 'ready'"
+      @remove-filter="statusFilter = 'all'"
+      @clear-filters="statusFilter = 'all'; tableQuery = ''"
     >
-      <template #toolbar>
+      <template #tabs>
+        <UiTabs
+          v-model="statusFilter"
+          variant="segment"
+          label="状态分组"
+          :items="[
+            { value: 'all', label: '全部' },
+            { value: '使用中', label: '使用中' },
+            { value: '待处理', label: '待处理' },
+          ]"
+        />
+      </template>
+      <template #actions>
         <UiSelect
           v-model="tableState"
           label="状态演示"
@@ -185,24 +288,63 @@ const columns = [
           ]"
         />
       </template>
-      <template #cell-status="{ value }">
-        <UiBadge :tone="value === '使用中' ? 'success' : 'warning'">
-          {{ value }}
-        </UiBadge>
+    </UiFilterBar>
+    <UiDataTable
+      v-model:selected="demoSelectedRows"
+      :rows="filteredWorkspaceRows"
+      :columns="columns"
+      row-key="id"
+      caption="演示空间列表"
+      :searchable="false"
+      selectable
+      floating-selection
+      column-configurable
+      row-clickable
+      :active-row-id="drawerOpen ? inspectedId : null"
+      :loading="tableState === 'refreshing'"
+      :error="
+        tableState === 'error'
+          ? '加载失败，已有记录与勾选保留。'
+          : undefined
+      "
+      @retry="tableState = 'ready'"
+      @row-click="openRowDetail($event as WorkspaceRow)"
+    >
+      <template #cell-name="{ row }">
+        <div class="ui-cell-composite">
+          <span
+            class="ui-media-thumb"
+            style="width: 30px; height: 30px; display: grid; place-items: center; background: var(--ui-soft); color: var(--ui-accent); font-size: var(--ui-font-micro); font-weight: 600"
+            aria-hidden="true"
+          >
+            {{ String(row.name).slice(0, 1) }}
+          </span>
+          <div class="ui-cell-composite-copy">
+            <span class="ui-cell-composite-title">{{ row.name }}</span>
+            <span class="ui-cell-composite-meta">{{ row.id }}</span>
+          </div>
+        </div>
+      </template>
+      <template #cell-status="{ row }">
+        <UiSelect
+          :model-value="String(row.status)"
+          label="行内状态"
+          hide-label
+          :options="[
+            { value: '使用中', label: '使用中' },
+            { value: '待处理', label: '待处理' },
+          ]"
+          @update:model-value="updateRowStatus(row as WorkspaceRow, String($event))"
+        />
       </template>
       <template #cell-id="{ row }">
         <div class="ui-actions" style="gap: 4px">
           <UiButton
             size="sm"
             variant="ghost"
-            @click="
-              toast.notify({
-                title: String(row.name),
-                description: String(row.id),
-              })
-            "
+            @click="openRowDetail(row as WorkspaceRow)"
           >
-            查看
+            详情
           </UiButton>
           <UiButton
             size="sm"
@@ -237,6 +379,34 @@ const columns = [
         </UiButton>
       </template>
     </UiDataTable>
+    <UiDrawer
+      v-model:open="drawerOpen"
+      :title="inspectedRow ? inspectedRow.name : '空间详情'"
+      :description="inspectedRow ? `${inspectedRow.id} · 按 [ / ] 连续切换` : undefined"
+      :pager="
+        inspectedRow
+          ? {
+              current: inspectedIndex + 1,
+              total: filteredWorkspaceRows.length,
+              prevLabel: '上一条',
+              nextLabel: '下一条',
+            }
+          : undefined
+      "
+      @prev="stepInspectedRow(-1)"
+      @next="stepInspectedRow(1)"
+    >
+      <UiMetadataList
+        v-if="inspectedRow"
+        label="空间明细"
+        :items="[
+          { id: 'id', label: '空间编号', value: inspectedRow.id },
+          { id: 'owner', label: '负责人', value: inspectedRow.owner },
+          { id: 'status', label: '当前状态', value: inspectedRow.status },
+          { id: 'usage', label: '周期用量', value: inspectedRow.usage },
+        ]"
+      />
+    </UiDrawer>
   </DemoCard>
   <div class="demo-grid supplementary">
     <DemoCard
@@ -457,6 +627,111 @@ const columns = [
             aria-label="模拟 Codex 5h 余量百分比"
             style="width: 100%; max-width: 100%"
           />
+        </div>
+      </div>
+    </DemoCard>
+    <DemoCard
+      v-if="tab === 'all' || tab === 'table'"
+      class="settings-demo-card"
+      title="转化漏斗、节点圆点与排行条"
+      names="UiFunnelChart · UiStepper · UiMetricBarChart"
+      :recommended-designs="['geist', 'bento', 'nexus', 'obsidian']"
+      :code="`<UiFunnelChart title=&quot;转化漏斗&quot; :stages=&quot;stages&quot; color-mode=&quot;monochrome&quot; />\n<UiStepper variant=&quot;dots&quot; :steps=&quot;milestones&quot; />\n<UiMetricBarChart :items=&quot;channels&quot; sort=&quot;desc&quot; color-mode=&quot;monochrome&quot; />`"
+    >
+      <div style="display: grid; gap: var(--ui-space-4)">
+        <div class="ui-actions" style="justify-content: space-between; align-items: center">
+          <UiTabs
+            v-model="funnelMode"
+            variant="segment"
+            label="图表配色阶梯"
+            :items="[
+              { value: 'monochrome', label: '单主色阶梯' },
+              { value: 'semantic', label: '语义色' },
+            ]"
+          />
+          <span class="small muted ui-tabular-nums">当前聚焦：{{ selectedFunnelStage }}</span>
+        </div>
+        <UiFunnelChart
+          title="转化漏斗"
+          subtitle="直接标注转化率"
+          :stages="funnelStages"
+          :color-mode="funnelMode"
+          @select-stage="selectedFunnelStage = `${$event.stage.label} (${$event.stage.formattedValue})`"
+        />
+        <UiStepper variant="dots" :steps="milestoneSteps" label="项目节点进度" />
+        <UiMetricBarChart
+          :items="rankedChannels"
+          sort="desc"
+          :color-mode="funnelMode"
+          aria-label="渠道排行"
+        />
+      </div>
+    </DemoCard>
+    <DemoCard
+      v-if="tab === 'all' || tab === 'table'"
+      class="settings-demo-card"
+      title="工作台自定义、就地放大与点阵数字"
+      names="UiWorkspaceCustomizer · UiExpandableCard · UiDotMatrixNumber"
+      :recommended-designs="['bento', 'ios', 'glass', 'obsidian']"
+      :code="`<UiWorkspaceCustomizer :sections=&quot;sections&quot; v-model:visible-ids=&quot;visible&quot; v-model:order=&quot;order&quot; v-model:density=&quot;density&quot; />\n<UiExpandableCard title=&quot;核心遥测&quot;><UiDotMatrixNumber value=&quot;27°&quot; label=&quot;机房温度&quot; /></UiExpandableCard>`"
+    >
+      <div style="display: grid; gap: var(--ui-space-3)">
+        <div class="ui-actions" style="justify-content: space-between; align-items: center">
+          <span class="small muted">当前密度：{{ wsDensity === "compact" ? "紧凑布局" : "舒展布局" }}</span>
+          <UiWorkspaceCustomizer
+            v-model:visible-ids="wsVisible"
+            v-model:order="wsOrder"
+            v-model:density="wsDensity"
+            :sections="wsSections"
+          />
+        </div>
+        <div
+          :data-ui-density="wsDensity"
+          style="display: grid; gap: var(--ui-space-3); grid-template-columns: repeat(auto-fit, minmax(220px, 1fr))"
+        >
+          <template v-for="secId in orderedWsVisible" :key="secId">
+            <UiExpandableCard
+              v-if="secId === 'telemetry'"
+              title="核心遥测读数"
+              subtitle="点击就地展开查看明细"
+            >
+              <div style="display: flex; flex-wrap: wrap; gap: var(--ui-space-5); align-items: flex-end">
+                <UiDotMatrixNumber value="60" label="吞吐指数" unit="%" tone="accent" />
+                <UiDotMatrixNumber value="27°" label="节点温控" tone="success" />
+              </div>
+              <template #detail>
+                <UiMetadataList
+                  label="遥测明细"
+                  :items="[
+                    { id: 'm1', label: '采样频率', value: '500ms' },
+                    { id: 'm2', label: '稳定状态', value: 'Optimal · 0 丢包' },
+                    { id: 'm3', label: '布局密度', value: wsDensity === 'compact' ? '紧凑' : '舒展' },
+                  ]"
+                />
+              </template>
+            </UiExpandableCard>
+            <UiExpandableCard
+              v-else-if="secId === 'funnel'"
+              title="即时转化概览"
+              subtitle="免跳页展开全阶段数据"
+            >
+              <UiFunnelChart :stages="funnelStages.slice(0, 3)" :interactive="false" />
+              <template #detail>
+                <UiFunnelChart title="完整五阶转化漏斗" :stages="funnelStages" />
+              </template>
+            </UiExpandableCard>
+            <UiExpandableCard
+              v-else-if="secId === 'milestones'"
+              title="版本交付进度"
+              subtitle="5 节点里程碑"
+              mode="inline"
+            >
+              <UiStepper variant="dots" :steps="milestoneSteps" />
+              <template #detail>
+                <span class="small muted">需求/设计/开发已全部验收，当前测试完成 31/47 项，恢复默认布局不会丢失任务进度。</span>
+              </template>
+            </UiExpandableCard>
+          </template>
         </div>
       </div>
     </DemoCard>

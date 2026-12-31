@@ -198,6 +198,37 @@
   flex: none;
   transition: transform var(--ui-fast) var(--ui-ease-out, var(--ui-ease));
 }
+/* Optical horizontal padding compensation: tighten concentric icon side and widen text side when corners are rounded */
+.ui-button:not([data-size^="icon"]):not([data-variant="link"]):not([data-block="true"]):has(> svg:first-child:not(:last-child)):not(:has(> svg:last-child)) {
+  padding-inline-start: calc(var(--ui-space-3) - var(--ui-btn-opt-shift, 0px));
+  padding-inline-end: calc(var(--ui-space-35) + var(--ui-btn-opt-shift, 0px));
+}
+.ui-button:not([data-size^="icon"]):not([data-variant="link"]):not([data-block="true"]):has(> svg:last-child:not(:first-child)):not(:has(> svg:first-child)) {
+  padding-inline-start: calc(var(--ui-space-35) + var(--ui-btn-opt-shift, 0px));
+  padding-inline-end: calc(var(--ui-space-3) - var(--ui-btn-opt-shift, 0px));
+}
+.ui-button[data-size="sm"]:not([data-variant="link"]):not([data-block="true"]):has(> svg:first-child:not(:last-child)):not(:has(> svg:last-child)) {
+  padding-inline-start: calc(var(--ui-space-2) - var(--ui-btn-opt-shift, 0px) * 0.5);
+  padding-inline-end: calc(var(--ui-space-25) + var(--ui-btn-opt-shift, 0px) * 0.5);
+}
+.ui-button[data-size="sm"]:not([data-variant="link"]):not([data-block="true"]):has(> svg:last-child:not(:first-child)):not(:has(> svg:first-child)) {
+  padding-inline-start: calc(var(--ui-space-25) + var(--ui-btn-opt-shift, 0px) * 0.5);
+  padding-inline-end: calc(var(--ui-space-2) - var(--ui-btn-opt-shift, 0px) * 0.5);
+}
+.ui-button[data-size="lg"]:not([data-variant="link"]):not([data-block="true"]):has(> svg:first-child:not(:last-child)):not(:has(> svg:last-child)) {
+  padding-inline-start: calc(var(--ui-space-4) - var(--ui-btn-opt-shift, 0px));
+  padding-inline-end: calc(var(--ui-space-5) + var(--ui-btn-opt-shift, 0px));
+}
+.ui-button[data-size="lg"]:not([data-variant="link"]):not([data-block="true"]):has(> svg:last-child:not(:first-child)):not(:has(> svg:first-child)) {
+  padding-inline-start: calc(var(--ui-space-5) + var(--ui-btn-opt-shift, 0px));
+  padding-inline-end: calc(var(--ui-space-4) - var(--ui-btn-opt-shift, 0px));
+}
+.ui-media-thumb {
+  display: block;
+  flex: none;
+  object-fit: cover;
+  border-radius: var(--ui-radius-media, var(--ui-radius-sm));
+}
 .ui-spinner {
   width: 14px;
   height: 14px;

@@ -46,6 +46,7 @@ export type {
 
 export { default as UiDialog } from "./overlay/UiDialog.vue";
 export { default as UiDrawer } from "./overlay/UiDrawer.vue";
+export type { DrawerPager } from "./overlay/UiDrawer.vue";
 export { default as UiPopover } from "./overlay/UiPopover.vue";
 export { default as UiPopconfirm } from "./overlay/UiPopconfirm.vue";
 export { default as UiTooltip } from "./overlay/UiTooltip.vue";

@@ -12,6 +12,7 @@ import UiTable from "./UiTable.vue";
 import UiCheckbox from "../forms/UiCheckbox.vue";
 import UiInput from "../forms/UiInput.vue";
 import UiButton from "../primitives/UiButton.vue";
+import UiPopover from "../overlay/UiPopover.vue";
 import UiPagination from "../navigation/UiPagination.vue";
 import UiAlert from "./UiAlert.vue";
 import UiSkeleton from "./UiSkeleton.vue";
@@ -33,6 +34,10 @@ const props = withDefaults(
     virtual?: boolean;
     rowHeight?: number;
     overscan?: number;
+    columnConfigurable?: boolean;
+    floatingSelection?: boolean;
+    rowClickable?: boolean;
+    activeRowId?: RowId | null;
   }>(),
   { searchable: true, rowHeight: 48, overscan: 4 },
 );
@@ -41,11 +46,104 @@ const query = defineModel<string>("query", { default: "" }),
   pageSize = defineModel<number>("pageSize", { default: 10 });
 const selected = defineModel<RowId[]>("selected", { default: () => [] }),
   sort = defineModel<SortState>("sort", { default: null });
-const emit = defineEmits<{ retry: [] }>();
+const emit = defineEmits<{ retry: []; rowClick: [row: T, index: number] }>();
 const tableRef = ref<InstanceType<typeof UiTable> | null>(null);
+const colPickerOpen = ref(false);
+const columnOrder = ref<string[]>(props.columns.map((c) => c.key));
+const hiddenKeys = ref<string[]>(
+  props.columns.filter((c) => c.defaultHidden && !c.locked).map((c) => c.key),
+);
+const draggingKey = ref<string | null>(null);
+const dragOverKey = ref<string | null>(null);
 const scrollTop = ref(0);
 const viewportHeight = ref(384);
 let scrollRaf = 0;
+
+watch(
+  () => props.columns.map((c) => c.key).join("|"),
+  () => {
+    const valid = new Set(props.columns.map((c) => c.key));
+    const kept = columnOrder.value.filter((k) => valid.has(k));
+    const added = props.columns.map((c) => c.key).filter((k) => !kept.includes(k));
+    columnOrder.value = [...kept, ...added];
+    hiddenKeys.value = hiddenKeys.value.filter((k) => valid.has(k));
+  },
+);
+
+const orderedColumns = computed(() => {
+  const byKey = new Map(props.columns.map((c) => [c.key, c]));
+  const res: DataColumn<T>[] = [];
+  for (const key of columnOrder.value) {
+    const col = byKey.get(key);
+    if (col) res.push(col);
+  }
+  for (const col of props.columns) {
+    if (!res.includes(col)) res.push(col);
+  }
+  return res;
+});
+
+const activeColumns = computed(() => {
+  if (!props.columnConfigurable) return props.columns;
+  const hidden = new Set(hiddenKeys.value);
+  const shown = orderedColumns.value.filter((c) => c.locked || !hidden.has(c.key));
+  return shown.length ? shown : orderedColumns.value.slice(0, 1);
+});
+
+function toggleColumn(key: string, checked: boolean | "indeterminate") {
+  const col = props.columns.find((c) => c.key === key);
+  if (col?.locked) return;
+  const show = checked === true;
+  if (show) {
+    hiddenKeys.value = hiddenKeys.value.filter((k) => k !== key);
+  } else if (activeColumns.value.length > 1 && !hiddenKeys.value.includes(key)) {
+    hiddenKeys.value = [...hiddenKeys.value, key];
+  }
+}
+
+function moveColumn(key: string, delta: -1 | 1) {
+  const order = orderedColumns.value.map((c) => c.key);
+  const idx = order.indexOf(key);
+  const nextIdx = idx + delta;
+  if (idx < 0 || nextIdx < 0 || nextIdx >= order.length) return;
+  const next = [...order];
+  [next[idx], next[nextIdx]] = [next[nextIdx], next[idx]];
+  columnOrder.value = next;
+}
+
+function dropColumn(targetKey: string) {
+  const sourceKey = draggingKey.value;
+  draggingKey.value = null;
+  dragOverKey.value = null;
+  if (!sourceKey || sourceKey === targetKey) return;
+  const order = orderedColumns.value.map((c) => c.key);
+  const from = order.indexOf(sourceKey);
+  const to = order.indexOf(targetKey);
+  if (from < 0 || to < 0) return;
+  order.splice(from, 1);
+  order.splice(to, 0, sourceKey);
+  columnOrder.value = order;
+}
+
+function resetColumns() {
+  columnOrder.value = props.columns.map((c) => c.key);
+  hiddenKeys.value = props.columns
+    .filter((c) => c.defaultHidden && !c.locked)
+    .map((c) => c.key);
+}
+
+function onRowActivate(event: MouseEvent, row: T, index: number) {
+  if (!props.rowClickable) return;
+  const el = event.target as HTMLElement | null;
+  if (
+    el?.closest(
+      'button, a, input, select, textarea, label, [role="checkbox"], [role="combobox"], [role="menuitem"]',
+    )
+  ) {
+    return;
+  }
+  emit("rowClick", row, index);
+}
 
 function syncScrollMetrics() {
   const el = tableRef.value?.scrollEl;
@@ -105,10 +203,10 @@ const visible = computed(() =>
         ),
 );
 const colSpanCount = computed(
-  () => props.columns.length + (props.selectable ? 1 : 0),
+  () => activeColumns.value.length + (props.selectable ? 1 : 0),
 );
 const hasPinnedLeft = computed(() =>
-  props.columns.some((col) => col.pinned === "left"),
+  activeColumns.value.some((col) => col.pinned === "left"),
 );
 function colStyle(column: DataColumn<T>): CSSProperties | undefined {
   if (column.width == null && column.minWidth == null) return undefined;
@@ -147,16 +245,79 @@ function select(ids: RowId[], checked: boolean | "indeterminate") {
     :aria-label="caption"
     :aria-busy="loading || undefined"
   >
-    <div v-if="searchable || $slots.toolbar" class="ui-data-toolbar">
+    <div v-if="searchable || columnConfigurable || $slots.toolbar" class="ui-data-toolbar">
       <UiInput
         v-if="searchable"
         v-model="query"
         label="搜索"
         placeholder="搜索当前表格"
       />
-      <div class="ui-actions"><slot name="toolbar" /></div>
+      <div class="ui-actions">
+        <slot name="toolbar" />
+        <UiPopover
+          v-if="columnConfigurable"
+          v-model:open="colPickerOpen"
+          label="自定义列"
+          side="bottom"
+          align="end"
+        >
+          <template #trigger>
+            <UiButton size="sm" variant="secondary">
+              自定义列 {{ activeColumns.length }}/{{ columns.length }}
+            </UiButton>
+          </template>
+          <div class="ui-col-picker">
+            <div class="ui-col-picker-head">
+              <span>已显示 {{ activeColumns.length }}/{{ columns.length }} 个字段</span>
+              <UiButton size="sm" variant="ghost" @click="resetColumns">恢复默认</UiButton>
+            </div>
+            <ul class="ui-col-picker-list">
+              <li
+                v-for="(col, idx) in orderedColumns"
+                :key="col.key"
+                class="ui-col-picker-item"
+                draggable="true"
+                :data-drag-over="dragOverKey === col.key || undefined"
+                @dragstart="draggingKey = col.key"
+                @dragover.prevent="dragOverKey = col.key"
+                @dragleave="dragOverKey = dragOverKey === col.key ? null : dragOverKey"
+                @drop.prevent="dropColumn(col.key)"
+                @dragend="draggingKey = null; dragOverKey = null"
+              >
+                <UiCheckbox
+                  :model-value="col.locked || !hiddenKeys.includes(col.key)"
+                  :label="col.label"
+                  :disabled="
+                    col.locked ||
+                    (!hiddenKeys.includes(col.key) && activeColumns.length <= 1)
+                  "
+                  @update:model-value="toggleColumn(col.key, $event)"
+                />
+                <span class="ui-col-picker-move">
+                  <button
+                    type="button"
+                    :disabled="idx === 0"
+                    :aria-label="`上移 ${col.label}`"
+                    @click="moveColumn(col.key, -1)"
+                  >
+                    ↑
+                  </button>
+                  <button
+                    type="button"
+                    :disabled="idx === orderedColumns.length - 1"
+                    :aria-label="`下移 ${col.label}`"
+                    @click="moveColumn(col.key, 1)"
+                  >
+                    ↓
+                  </button>
+                </span>
+              </li>
+            </ul>
+          </div>
+        </UiPopover>
+      </div>
     </div>
-    <div v-if="selectable" class="ui-data-selection">
+    <div v-if="selectable && !floatingSelection" class="ui-data-selection">
       <span>已选择 {{ selected.length }} 项</span>
       <div class="ui-actions">
         <slot
@@ -209,7 +370,7 @@ function select(ids: RowId[], checked: boolean | "indeterminate") {
             />
           </th>
           <th
-            v-for="column in columns"
+            v-for="column in activeColumns"
             :key="column.key"
             scope="col"
             :class="{ 'ui-number': column.numeric }"
@@ -251,9 +412,12 @@ function select(ids: RowId[], checked: boolean | "indeterminate") {
         <td :colspan="colSpanCount" :style="{ height: virtualWindow.topPadding + 'px' }" />
       </tr>
       <tr
-        v-for="row in visible"
+        v-for="(row, rowIdx) in visible"
         :key="row[rowKey] as RowId"
         :data-selected="selected.includes(row[rowKey] as RowId) || undefined"
+        :data-clickable="rowClickable || undefined"
+        :data-active="activeRowId != null && activeRowId === (row[rowKey] as RowId) ? 'true' : undefined"
+        @click="onRowActivate($event, row, rowIdx)"
       >
         <td
           v-if="selectable"
@@ -268,7 +432,7 @@ function select(ids: RowId[], checked: boolean | "indeterminate") {
           />
         </td>
         <td
-          v-for="column in columns"
+          v-for="column in activeColumns"
           :key="column.key"
           :class="{ 'ui-number': column.numeric }"
           :data-pinned="column.pinned || undefined"
@@ -303,6 +467,22 @@ function select(ids: RowId[], checked: boolean | "indeterminate") {
       "
       ><UiButton v-if="query" @click="query = ''">清除搜索</UiButton
       ><slot v-else name="empty" /></UiEmptyState
+    ><aside
+      v-if="selectable && floatingSelection && selected.length > 0"
+      class="ui-data-selection-float"
+      aria-label="批量操作"
+    >
+      <span>已选择 <strong>{{ selected.length }}</strong> 项</span>
+      <div class="ui-actions">
+        <slot
+          name="selection"
+          :ids="selected"
+          :clear="() => (selected = [])"
+        /><UiButton size="sm" variant="ghost" @click="selected = []"
+          >清除选择</UiButton
+        >
+      </div>
+    </aside
     ><UiPagination
       v-if="!virtual"
       v-model="page"

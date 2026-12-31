@@ -233,6 +233,7 @@ export interface UiDialogProps {
   onCloseRequest?: () => void;
   placement?: "center" | "right" | "bottom";
   returnFocus?: HTMLElement | null;
+  headerActions?: ReactNode;
   footer?: ReactNode;
   children?: ReactNode;
   className?: string;
@@ -250,6 +251,7 @@ export function UiDialog({
   onCloseRequest,
   placement = "center",
   returnFocus,
+  headerActions,
   footer,
   children,
   className,
@@ -359,14 +361,17 @@ export function UiDialog({
               </p>
             ) : null}
           </div>
-          <UiButton
-            type="button"
-            variant="ghost"
-            aria-label="关闭对话框"
-            onClick={requestClose}
-          >
-            ×
-          </UiButton>
+          <div className="ui-dialog-head-actions">
+            {headerActions}
+            <UiButton
+              type="button"
+              variant="ghost"
+              aria-label="关闭对话框"
+              onClick={requestClose}
+            >
+              ×
+            </UiButton>
+          </div>
         </div>
         {children}
         {footer && <div className="ui-dialog-footer">{footer}</div>}
@@ -376,12 +381,103 @@ export function UiDialog({
   );
 }
 
-export interface UiDrawerProps extends Omit<UiDialogProps, "placement"> {
-  side?: "right" | "bottom";
+export interface DrawerPager {
+  current: number;
+  total: number;
+  prevLabel?: string;
+  nextLabel?: string;
+  hasPrev?: boolean;
+  hasNext?: boolean;
 }
 
-export function UiDrawer({ side = "right", ...props }: UiDrawerProps) {
-  return <UiDialog {...props} placement={side} />;
+export interface UiDrawerProps extends Omit<UiDialogProps, "placement"> {
+  side?: "right" | "bottom";
+  pager?: DrawerPager;
+  onPrev?: () => void;
+  onNext?: () => void;
+}
+
+export function UiDrawer({
+  side = "right",
+  pager,
+  onPrev,
+  onNext,
+  headerActions,
+  open,
+  ...props
+}: UiDrawerProps) {
+  const canPrev = pager ? (pager.hasPrev ?? pager.current > 1) : false;
+  const canNext = pager ? (pager.hasNext ?? pager.current < pager.total) : false;
+
+  useEffect(() => {
+    if (!open || !pager || typeof document === "undefined") return;
+    const onKeyDown = (event: globalThis.KeyboardEvent) => {
+      if (event.isComposing) return;
+      const target = event.target as HTMLElement | null;
+      if (
+        target &&
+        (target.tagName === "INPUT" ||
+          target.tagName === "TEXTAREA" ||
+          target.tagName === "SELECT" ||
+          target.isContentEditable)
+      ) {
+        return;
+      }
+      if ((event.key === "[" || (event.altKey && event.key === "ArrowUp")) && canPrev) {
+        event.preventDefault();
+        onPrev?.();
+      } else if ((event.key === "]" || (event.altKey && event.key === "ArrowDown")) && canNext) {
+        event.preventDefault();
+        onNext?.();
+      }
+    };
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, [open, pager, canPrev, canNext, onPrev, onNext]);
+
+  const pagerNode = pager ? (
+    <div className="ui-drawer-pager" role="group" aria-label="记录切换">
+      <UiButton
+        type="button"
+        size="sm"
+        variant="ghost"
+        disabled={!canPrev}
+        aria-label={pager.prevLabel || "上一条"}
+        onClick={onPrev}
+      >
+        ↑ {pager.prevLabel || "上一条"}
+      </UiButton>
+      <span className="ui-drawer-pager-pos">
+        {pager.current} / {pager.total}
+      </span>
+      <UiButton
+        type="button"
+        size="sm"
+        variant="ghost"
+        disabled={!canNext}
+        aria-label={pager.nextLabel || "下一条"}
+        onClick={onNext}
+      >
+        {pager.nextLabel || "下一条"} ↓
+      </UiButton>
+    </div>
+  ) : null;
+
+  return (
+    <UiDialog
+      {...props}
+      open={open}
+      placement={side}
+      headerActions={
+        pagerNode || headerActions ? (
+          <>
+            {pagerNode}
+            {headerActions}
+          </>
+        ) : undefined
+      }
+    />
+  );
 }
 
 export type FloatingSide = "top" | "right" | "bottom" | "left";

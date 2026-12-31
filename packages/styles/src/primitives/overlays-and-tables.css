@@ -38,6 +38,28 @@
   font-size: var(--ui-font-lg);
   line-height: 1;
 }
+.ui-dialog-head-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ui-space-15);
+  flex: none;
+}
+.ui-drawer-pager {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ui-space-1);
+  padding: var(--ui-space-05);
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-radius-control);
+  background: var(--ui-soft);
+  font-variant-numeric: tabular-nums;
+}
+.ui-drawer-pager-pos {
+  padding-inline: var(--ui-space-15);
+  font-size: var(--ui-font-micro);
+  color: var(--ui-muted);
+  white-space: nowrap;
+}
 .ui-dialog[data-placement="bottom"]:has(.ui-ap-panel) {
   padding: 0;
   overflow: hidden;

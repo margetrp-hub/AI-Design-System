@@ -38,6 +38,10 @@ export { default as UiSectionNav } from "./workbench/UiSectionNav.vue";
 export type { SectionNavItem } from "./workbench/UiSectionNav.vue";
 export { default as UiWorkspaceTabs } from "./workbench/UiWorkspaceTabs.vue";
 export type { WorkspaceTabItem } from "./workbench/UiWorkspaceTabs.vue";
+export { default as UiWorkspaceCustomizer } from "./workbench/UiWorkspaceCustomizer.vue";
+export type { WorkspaceSection } from "./workbench/UiWorkspaceCustomizer.vue";
+export { default as UiExpandableCard } from "./workbench/UiExpandableCard.vue";
+export { default as UiDotMatrixNumber } from "./workbench/UiDotMatrixNumber.vue";
 
 export { default as UiModelSelector } from "./maas/UiModelSelector.vue";
 export type { ModelOption } from "./maas/UiModelSelector.vue";

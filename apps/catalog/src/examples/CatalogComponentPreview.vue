@@ -16,6 +16,7 @@ import {
   UiApprovalCard,
   UiArcGauge,
   UiSplitArcChart,
+  UiFunnelChart,
   UiAvatar,
   UiBadge,
   UiBentoGrid,
@@ -263,6 +264,7 @@ const EXACT_HANDLED = new Set([
   "UiSparkAreaChart",
   "UiArcGauge",
   "UiSplitArcChart",
+  "UiFunnelChart",
   "UiQrCode",
   "UiMetadataList",
   "UiDataTable",
@@ -842,6 +844,18 @@ watchEffect(() => {
           ]"
           center-value="85%"
           center-label="7d"
+        />
+      </div>
+
+      <div v-else-if="item.name === 'UiFunnelChart'" class="catalog-preview-stack">
+        <UiFunnelChart
+          title="转化漏斗"
+          :stages="[
+            { id: 'f1', label: '访问', value: 120000, formattedValue: '120,000' },
+            { id: 'f2', label: '下载', value: 78000, formattedValue: '78,000' },
+            { id: 'f3', label: '注册', value: 38500, formattedValue: '38,500' },
+            { id: 'f4', label: '付费', value: 4920, formattedValue: '4,920' },
+          ]"
         />
       </div>
 

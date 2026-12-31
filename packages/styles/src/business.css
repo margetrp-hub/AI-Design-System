@@ -143,6 +143,30 @@
   background: var(--ui-surface);
   min-width: 0;
 }
+.ui-filter-tabs {
+  display: flex;
+  align-items: center;
+  gap: var(--ui-space-2);
+  padding-bottom: var(--ui-space-2);
+  border-bottom: 1px solid var(--ui-border);
+  overflow-x: auto;
+}
+.ui-filter-count {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ui-space-1);
+  padding: var(--ui-space-05) var(--ui-space-2);
+  border-radius: var(--ui-radius-pill);
+  background: var(--ui-soft);
+  color: var(--ui-muted);
+  font-size: var(--ui-font-caption);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.ui-filter-count strong {
+  color: var(--ui-text);
+  font-weight: 600;
+}
 .ui-filter-search {
   flex: 1 1 200px;
   max-width: 320px;
@@ -562,7 +586,7 @@
 }
 
 /* === Editorial Precision Data-Viz Suite (UiBulletBar / UiProportionBar / UiMetricBarChart / UiTrendChart) === */
-.ui-bullet,.ui-proportion,.ui-mbar,.ui-trend{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--ui-space-2);min-width:0;max-width:100%;color:var(--ui-text);font-variant-numeric:tabular-nums}
+.ui-bullet,.ui-proportion,.ui-mbar,.ui-trend{margin:0;display:grid;grid-template-columns:minmax(0,1fr);gap:var(--ui-space-2);min-width:0;max-width:100%;color:var(--ui-text);font-variant-numeric:tabular-nums}
 .ui-bullet[data-compact="true"]{gap:var(--ui-space-15)}
 .ui-bullet-head,.ui-viz-head,.ui-mbar-row-head{display:flex;align-items:baseline;justify-content:space-between;gap:var(--ui-space-2);min-width:0;max-width:100%;flex-wrap:wrap}
 .ui-viz-head[data-dense-legend="true"]{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--ui-space-15);align-items:stretch}

@@ -4,7 +4,9 @@ export const HANDLED_NAMES = [
   "UiCalendarMonth",
   "UiCurlPreview",
   "UiDiffViewer",
+  "UiDotMatrixNumber",
   "UiEndpointCard",
+  "UiExpandableCard",
   "UiHoverDetailCard",
   "UiInlineEditableText",
   "UiJsonEditorField",
@@ -32,6 +34,7 @@ export const HANDLED_NAMES = [
   "UiTreeView",
   "UiViewSwitcher",
   "UiWebhookLogRow",
+  "UiWorkspaceCustomizer",
   "UiWorkspaceTabs",
 ] as const;
 </script>
@@ -45,7 +48,9 @@ import {
   UiCalendarMonth,
   UiCurlPreview,
   UiDiffViewer,
+  UiDotMatrixNumber,
   UiEndpointCard,
+  UiExpandableCard,
   UiHoverDetailCard,
   UiInlineEditableText,
   UiJsonEditorField,
@@ -74,6 +79,7 @@ import {
   UiTreeView,
   UiViewSwitcher,
   UiWebhookLogRow,
+  UiWorkspaceCustomizer,
   UiWorkspaceTabs,
   type AvatarStackItem,
   type CalendarDayMark,
@@ -719,5 +725,31 @@ function addWorkspaceTab() {
       @add="addWorkspaceTab"
     />
     <span class="small muted">当前激活页签：{{ workspaceActive }}（支持新增与关闭）</span>
+  </div>
+
+  <div v-else-if="name === 'UiWorkspaceCustomizer'" class="catalog-preview-stack">
+    <UiWorkspaceCustomizer
+      :sections="[
+        { id: 'overview', label: '经营概况', locked: true },
+        { id: 'tasks', label: '我的待办' },
+        { id: 'insights', label: '业务洞察', defaultHidden: true },
+      ]"
+    />
+  </div>
+
+  <div v-else-if="name === 'UiExpandableCard'" class="catalog-preview-stack">
+    <UiExpandableCard title="网关吞吐概览" subtitle="免跳页查看时段明细" mode="inline">
+      <UiDotMatrixNumber value="37.9K" unit="req/s" tone="accent" />
+      <template #detail>
+        <span class="small muted">P95 142ms · P99 268ms · 全部 12 节点正常</span>
+      </template>
+    </UiExpandableCard>
+  </div>
+
+  <div v-else-if="name === 'UiDotMatrixNumber'" class="catalog-preview-stack">
+    <div style="display: flex; gap: var(--ui-space-5); align-items: flex-end; flex-wrap: wrap">
+      <UiDotMatrixNumber value="60" label="负载指数" unit="%" tone="accent" />
+      <UiDotMatrixNumber value="27°" label="机房温度" tone="success" />
+    </div>
   </div>
 </template>

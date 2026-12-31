@@ -70,11 +70,14 @@ function restoreFocus(event: Event) {
                 >{{ description }}</DialogDescription
               >
             </div>
-            <DialogClose as-child
-              ><UiButton variant="ghost" aria-label="关闭对话框"
-                >×</UiButton
-              ></DialogClose
-            >
+            <div class="ui-dialog-head-actions">
+              <slot name="headerActions" />
+              <DialogClose as-child
+                ><UiButton variant="ghost" aria-label="关闭对话框"
+                  >×</UiButton
+                ></DialogClose
+              >
+            </div>
           </div>
           <slot />
           <div v-if="$slots.footer" class="ui-dialog-footer">

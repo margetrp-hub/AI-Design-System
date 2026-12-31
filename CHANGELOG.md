@@ -5,6 +5,24 @@ All notable changes to **Craft UI** (`@ai-design-system/*`, by OHLao) are docume
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to Calendar Versioning (`YY.MDD.N`, strict SemVer 2.0.0 without leading month zero — e.g. `26.1230.4` → `27.101.1`, lockstep across all 6 `@ai-design-system/*` packages; migrated from `1.45.4`).
 
+## [26.1231.2] - 2026-12-31
+
+### Added & Improved (Optical Button Padding, Conversion Funnel, Admin Table/Drawer/Filter 5-Pattern Suite, Workspace Customizer, In-Place Expandable Card & 5×7 Dot-Matrix Numerals)
+
+- **L1 Optical Alignment & Concentric Media Geometry (`packages/styles/src/primitives/*`, `packages/styles/src/business.css`)**:
+  - Added `--ui-btn-opt-shift` (scaling smoothly with `--ui-radius-control-capped`) and `:has(> svg)` asymmetric horizontal padding rules on `.ui-button` so leading/trailing icon buttons tighten on the concentric icon edge and compensate on the text edge without shifting total width or requiring per-button overrides.
+  - Added concentric thumbnail helper `.ui-media-thumb` (`--ui-radius-media`), first-line icon anchoring on multi-line `.ui-toast`, and zeroed browser default `<figure>` horizontal margins on `.ui-bullet`, `.ui-proportion`, `.ui-mbar`, and `.ui-trend`.
+- **Charts, Milestones & Telemetry Primitives (`@ai-design-system/{effects,ui,react}`, `602 → 610` verified exports: `310 Vue + 300 React`)**:
+  - Added **`UiFunnelChart`** (Vue 3 + React 18/19, `./charts`) backed by `computeFunnelLayout`: responsive narrowing trapezoids, single-hue `colorMode="monochrome"` tonal ramp by default (optional `semantic`), direct value + step/overall conversion rate callouts, and hover/click/keyboard selection.
+  - Extended **`UiStepper`** with compact `variant="dots"` milestone dot rail & per-stage `metric` ratios (e.g., `31/47`, mobile-safe `44px` minimum step width for 5-node 390px cards) and extended **`UiMetricBarChart`** with `sort="desc" | "asc"` and `colorMode="monochrome"`.
+  - Added **`UiDotMatrixNumber`** (Vue 3 + React 18/19, `./domain`) backed by `computeDotMatrixLayout` (`5×7` pure-SVG vector dot-matrix numerals with ghost grid & semantic tones).
+- **Admin List 5-Pattern Suite, In-Place Expansion & Workspace Customizer (`@ai-design-system/{ui,react}`)**:
+  - Upgraded **`UiDataTable`** with `UiPopover`-portaled `columnConfigurable` (visibility toggle, drag & keyboard ↑/↓ reorder, reset), centered pill `floatingSelection` bar, `rowClickable` / `activeRowId`, and `.ui-cell-composite` identity cell helpers.
+  - Upgraded **`UiFilterBar`** with `#tabs`/`tabs` status grouping and live `matchedCount` / `totalCount` readout; upgraded **`UiDrawer`** with `pager` (`↑ 上一条` / `current / total` / `下一条 ↓` + `[` / `]` / `Alt+↑↓` shortcuts).
+  - Added **`UiWorkspaceCustomizer`** (`UiPopover`-portaled section visibility, drag/keyboard reorder, `comfortable`/`compact` density switcher, non-destructive reset) and **`UiExpandableCard`** (`overlay` / `inline` in-place expansion with `Esc` focus return), plus optional `tilt` (`<=4°`, reduced-motion safe) on **`UiSpotlight`**.
+- **Catalog Showcase & Portable Skill Guidance (`apps/catalog/*`, `skills/ai-design-system/*`)**:
+  - Updated `#data` live demos and component gallery previews for all 4 new components and upgraded admin table/drawer workflows; documented the admin list 5-pattern, admin home 6-step, optical button/media geometry, and chart restraint ("动完要停住", monochrome ramps, direct labeling) rules in `skills/ai-design-system/references/`.
+
 ## [26.1231.1] - 2026-12-31
 
 ### Added & Improved (`UiSplitArcChart`, `UiCalendarMonth` Schedule Mode & Impeccable 63-Rule Audit Pass)

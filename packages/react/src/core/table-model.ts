@@ -20,6 +20,8 @@ export interface ReactDataColumn<T = Record<string, unknown>> {
   pinned?: "left" | "right";
   width?: string | number;
   minWidth?: string | number;
+  defaultHidden?: boolean;
+  locked?: boolean;
   format?: (value: T[keyof T], row: T) => string;
   render?: (value: T[keyof T], row: T) => import("react").ReactNode;
 }

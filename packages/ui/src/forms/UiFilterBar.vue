@@ -15,6 +15,9 @@ withDefaults(
     searchPlaceholder?: string;
     searchLabel?: string;
     activeFilters?: ReadonlyArray<ActiveFilterChip>;
+    matchedCount?: number;
+    totalCount?: number;
+    countUnit?: string;
     moreLabel?: string;
     clearLabel?: string;
     label?: string;
@@ -23,6 +26,7 @@ withDefaults(
     searchPlaceholder: "搜索…",
     searchLabel: "筛选搜索",
     activeFilters: () => [],
+    countUnit: "条",
     moreLabel: "筛选",
     clearLabel: "清空",
     label: "筛选",
@@ -39,6 +43,9 @@ const moreOpen = ref(false);
 
 <template>
   <section class="ui-filter-bar" :aria-label="label">
+    <div v-if="$slots.tabs" class="ui-filter-tabs">
+      <slot name="tabs" />
+    </div>
     <div class="ui-filter-row">
       <div class="ui-filter-search">
         <input
@@ -58,7 +65,10 @@ const moreOpen = ref(false);
       <div v-if="$slots.filters" class="ui-filter-group">
         <slot name="filters" />
       </div>
-      <div v-if="$slots.more || $slots.actions" class="ui-filter-actions">
+      <div v-if="matchedCount !== undefined || $slots.more || $slots.actions" class="ui-filter-actions">
+        <span v-if="matchedCount !== undefined" class="ui-filter-count" aria-live="polite">
+          匹配 <strong>{{ matchedCount }}</strong><template v-if="totalCount !== undefined"> / {{ totalCount }}</template> {{ countUnit }}
+        </span>
         <UiButton
           v-if="$slots.more"
           variant="secondary"

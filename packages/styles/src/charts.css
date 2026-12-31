@@ -512,5 +512,27 @@ html[data-ui-motion="none"] .ui-chart-grow { animation: none; stroke-dashoffset:
 .ui-split-arc-sep{width:1px;height:12px;background:color-mix(in srgb,var(--ui-border-strong,var(--ui-border)) 88%,transparent)}
 .ui-split-arc-meta{color:color-mix(in srgb,var(--ui-text) 84%,var(--ui-muted));white-space:nowrap}
 @media (max-width:480px){.ui-split-arc[data-variant="card"]{padding:var(--ui-space-3);gap:var(--ui-space-25)}.ui-split-arc-tray{padding:var(--ui-space-15) var(--ui-space-2)}.ui-split-arc-row{gap:var(--ui-space-15);font-size:var(--ui-font-micro)}}
-@media (prefers-reduced-motion:reduce){.ui-split-arc-fill,.ui-split-arc-row,.ui-split-arc[data-variant="card"]{transition:none}}
-html[data-ui-motion="none"] .ui-split-arc-fill{transition:none}
+@media (prefers-reduced-motion:reduce){.ui-split-arc-fill,.ui-split-arc-row,.ui-split-arc[data-variant="card"],.ui-funnel-row,.ui-funnel-band polygon{transition:none}}
+html[data-ui-motion="none"] .ui-split-arc-fill,html[data-ui-motion="none"] .ui-funnel-row{transition:none}
+
+/* ---------- UiFunnelChart ---------- */
+.ui-funnel{margin:0;display:grid;gap:var(--ui-space-3);min-width:0;color:var(--ui-text);font-variant-numeric:tabular-nums}
+.ui-funnel-head{display:flex;align-items:baseline;justify-content:space-between;gap:var(--ui-space-2);flex-wrap:wrap}
+.ui-funnel-title-wrap{display:flex;align-items:baseline;gap:var(--ui-space-2);min-width:0}
+.ui-funnel-title{font-size:var(--ui-font-base);font-weight:600;letter-spacing:-0.01em}
+.ui-funnel-sub,.ui-funnel-hint{font-size:var(--ui-font-micro);color:var(--ui-muted)}
+.ui-funnel-total{font-size:var(--ui-font-caption);font-weight:600;color:var(--ui-accent)}
+.ui-funnel-list{list-style:none;margin:0;padding:0;display:grid;gap:var(--ui-space-1)}
+.ui-funnel-row{display:grid;grid-template-columns:minmax(56px,auto) minmax(96px,1fr) minmax(88px,auto);align-items:center;gap:var(--ui-space-25);min-height:30px;padding:var(--ui-space-05) var(--ui-space-15);border-radius:var(--ui-radius);transition:background-color var(--ui-fast) var(--ui-ease-out),opacity var(--ui-fast) var(--ui-ease-out)}
+.ui-funnel[data-interactive="true"] .ui-funnel-row{cursor:pointer}
+.ui-funnel-row[data-hot="true"]{background:color-mix(in srgb,var(--ui-text) 5%,transparent)}
+.ui-funnel-row[data-dim="true"]{opacity:0.42}
+.ui-funnel-row:focus-visible{outline:var(--ui-focus-ring-width,2px) solid var(--ui-accent);outline-offset:var(--ui-focus-ring-offset,2px)}
+.ui-funnel-label{display:flex;align-items:baseline;gap:var(--ui-space-1);font-size:var(--ui-font-caption);font-weight:500;white-space:nowrap}
+.ui-funnel-band-wrap{display:block;width:100%;height:26px}
+.ui-funnel-band{display:block;width:100%;height:100%}
+.ui-funnel-band polygon{transition:fill var(--ui-fast) var(--ui-ease-out)}
+.ui-funnel-metrics{display:inline-flex;align-items:center;justify-content:flex-end;gap:var(--ui-space-15);white-space:nowrap}
+.ui-funnel-val{font-size:var(--ui-font-caption);font-weight:600}
+.ui-funnel-rate{display:inline-flex;align-items:center;padding:var(--ui-space-05) var(--ui-space-15);border-radius:var(--ui-radius-pill);background:var(--ui-soft);color:var(--ui-muted);font-size:var(--ui-font-micro);font-weight:600;line-height:1.1}
+@media (max-width:480px){.ui-funnel-row{grid-template-columns:minmax(48px,auto) minmax(72px,1fr) minmax(76px,auto);gap:var(--ui-space-15)}}

@@ -6,6 +6,9 @@ import { fileURLToPath } from "node:url";
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import {
+  computeBarChartLayout,
+  computeDotMatrixLayout,
+  computeFunnelLayout,
   computeSplitArcLayout,
   computeCalendarMonthGrid,
   formatCalendarMonthTitle,
@@ -13,6 +16,7 @@ import {
 } from "../packages/effects/index.js";
 import * as ReactCharts from "../packages/react/dist/charts-entry.js";
 import * as ReactDomain from "../packages/react/dist/domain-entry.js";
+import * as ReactPrimitives from "../packages/react/dist/primitives-entry.js";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const read = (rel) => fs.readFileSync(path.join(root, rel), "utf8");
@@ -26,6 +30,7 @@ const CHARTS = [
   "UiRiverChart",
   "UiRoseChart",
   "UiSplitArcChart",
+  "UiFunnelChart",
 ];
 
 test("chart components export on Vue + React with micro-interactions and zero hardcoded colors", () => {
@@ -165,4 +170,137 @@ test("React UiSplitArcChart and upgraded UiCalendarMonth schedule mode render SS
   assert.ok(calHtml.includes('data-has-mark="true"'));
   assert.ok(calHtml.includes("ui-calendar-legend"));
   assert.ok(calHtml.includes("1/2 10:52"));
+});
+
+test("computeFunnelLayout, ranked bar sort, optical button CSS, and upgraded React admin/chart components", () => {
+  const funnel = computeFunnelLayout([
+    { id: "v", label: "访问", value: 120000, formattedValue: "120,000" },
+    { id: "d", label: "下载", value: 78000, formattedValue: "78,000" },
+    { id: "p", label: "付费", value: 4920, formattedValue: "4,920" },
+  ]);
+  assert.equal(funnel.stages.length, 3);
+  assert.equal(funnel.stages[1].stepPct, 65);
+  assert.equal(funnel.totalConversionPct, 4.1);
+  assert.ok(funnel.stages[0].color.includes("color-mix"));
+
+  const ranked = computeBarChartLayout(
+    [
+      { label: "搜索", value: 6400 },
+      { label: "短视频", value: 14200 },
+      { label: "社群", value: 2500 },
+    ],
+    [],
+    { sort: "desc", colorMode: "monochrome" },
+  );
+  assert.deepEqual(
+    ranked.rows.map((r) => r.label),
+    ["短视频", "搜索", "社群"],
+  );
+  assert.ok(ranked.rows[0].bars[0].color.includes("color-mix"));
+
+  const funnelHtml = renderToStaticMarkup(
+    React.createElement(ReactCharts.UiFunnelChart, {
+      title: "转化漏斗",
+      stages: [
+        { id: "v", label: "访问", value: 120000, formattedValue: "120,000" },
+        { id: "d", label: "下载", value: 78000, formattedValue: "78,000" },
+      ],
+    }),
+  );
+  assert.ok(funnelHtml.includes("ui-funnel"));
+  assert.ok(funnelHtml.includes("65%"));
+  assert.ok(funnelHtml.includes("总转化 65%"));
+
+  const dotsHtml = renderToStaticMarkup(
+    React.createElement(ReactDomain.UiStepper, {
+      variant: "dots",
+      steps: [
+        { id: "req", title: "需求", metric: "38/38", status: "done" },
+        { id: "qa", title: "测试", metric: "31/47", status: "current" },
+      ],
+    }),
+  );
+  assert.ok(dotsHtml.includes('data-variant="dots"'));
+  assert.ok(dotsHtml.includes("31/47"));
+
+  const filterHtml = renderToStaticMarkup(
+    React.createElement(ReactDomain.UiFilterBar, {
+      matchedCount: 14,
+      totalCount: 26,
+      countUnit: "个空间",
+      tabs: React.createElement("span", null, "全部"),
+    }),
+  );
+  assert.ok(filterHtml.includes("ui-filter-tabs"));
+  assert.ok(filterHtml.includes("ui-filter-count"));
+  assert.ok(filterHtml.includes("14"));
+
+  const tableHtml = renderToStaticMarkup(
+    React.createElement(ReactPrimitives.UiDataTable, {
+      caption: "订单列表",
+      rowKey: "id",
+      rows: [{ id: "O-1", name: "耳机", channel: "线上" }],
+      columns: [
+        { key: "name", label: "商品", locked: true },
+        { key: "channel", label: "渠道", defaultHidden: true },
+      ],
+      selectable: true,
+      selected: ["O-1"],
+      floatingSelection: true,
+      columnConfigurable: true,
+      rowClickable: true,
+    }),
+  );
+  assert.ok(tableHtml.includes("自定义列 1/2"));
+  assert.ok(tableHtml.includes("ui-data-selection-float"));
+  assert.ok(tableHtml.includes('data-clickable="true"'));
+
+  const coreCss = read("packages/styles/core.css");
+  assert.ok(coreCss.includes("--ui-btn-opt-shift"));
+  assert.ok(coreCss.includes(".ui-media-thumb"));
+  assert.ok(coreCss.includes(".ui-funnel"));
+  assert.ok(coreCss.includes(".ui-col-picker"));
+  assert.ok(coreCss.includes(".ui-drawer-pager"));
+  assert.ok(coreCss.includes(".ui-ws-customizer"));
+  assert.ok(coreCss.includes(".ui-expand-card"));
+  assert.ok(coreCss.includes(".ui-dot-matrix"));
+
+  const dm = computeDotMatrixLayout("27°");
+  assert.equal(dm.rows, 7);
+  assert.ok(dm.cells.some((c) => c.on));
+
+  const dmHtml = renderToStaticMarkup(
+    React.createElement(ReactDomain.UiDotMatrixNumber, {
+      value: "60",
+      label: "吞吐指数",
+      unit: "%",
+      tone: "accent",
+    }),
+  );
+  assert.ok(dmHtml.includes("ui-dot-matrix"));
+  assert.ok(dmHtml.includes("吞吐指数"));
+
+  const wsHtml = renderToStaticMarkup(
+    React.createElement(ReactDomain.UiWorkspaceCustomizer, {
+      sections: [
+        { id: "a", label: "核心概况", locked: true },
+        { id: "b", label: "业务洞察", defaultHidden: true },
+      ],
+    }),
+  );
+  assert.ok(wsHtml.includes("自定义工作台 1/2"));
+
+  const expHtml = renderToStaticMarkup(
+    React.createElement(
+      ReactDomain.UiExpandableCard,
+      {
+        title: "核心遥测",
+        defaultExpanded: true,
+        detail: React.createElement("div", null, "展开明细内容"),
+      },
+      React.createElement("span", null, "概要"),
+    ),
+  );
+  assert.ok(expHtml.includes('data-expanded="true"'));
+  assert.ok(expHtml.includes("展开明细内容"));
 });

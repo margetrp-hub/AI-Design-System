@@ -29,6 +29,9 @@ const props = withDefaults(
     items: ReadonlyArray<MetricBarItem>;
     series?: ReadonlyArray<MetricBarSeries>;
     orientation?: "horizontal" | "vertical";
+    sort?: "none" | "desc" | "asc";
+    colorMode?: "semantic" | "monochrome";
+    tone?: ChartTone;
     height?: number;
     prefix?: string;
     unit?: string;
@@ -40,6 +43,8 @@ const props = withDefaults(
   {
     series: () => [],
     orientation: "horizontal",
+    sort: "none",
+    colorMode: "semantic",
     height: 176,
     showValues: true,
     showLegend: true,
@@ -48,7 +53,13 @@ const props = withDefaults(
 );
 
 const activeRow = ref<number | null>(null);
-const layout = computed(() => computeBarChartLayout(props.items, props.series));
+const layout = computed(() =>
+  computeBarChartLayout(props.items, props.series, {
+    sort: props.sort,
+    colorMode: props.colorMode,
+    tone: props.tone,
+  }),
+);
 const fmt = (raw: number, explicit?: string) =>
   explicit ?? `${props.prefix || ""}${formatCompactMetric(raw)}${props.unit || ""}`;
 

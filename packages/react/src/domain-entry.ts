@@ -67,6 +67,9 @@ export {
   UiPropertySheet,
   UiSectionNav,
   UiWorkspaceTabs,
+  UiWorkspaceCustomizer,
+  UiExpandableCard,
+  UiDotMatrixNumber,
   type UiToolbarProps,
   type UiSplitInspectorProps,
   type CalendarDayMark,
@@ -78,6 +81,10 @@ export {
   type SectionNavItem,
   type UiSectionNavProps,
   type WorkspaceTabItem,
+  type WorkspaceSection,
+  type UiWorkspaceCustomizerProps,
+  type UiExpandableCardProps,
+  type UiDotMatrixNumberProps,
   type UiWorkspaceTabsProps,
 } from "./workbench/workbench-extra.js";
 

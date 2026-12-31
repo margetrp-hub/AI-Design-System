@@ -18,6 +18,7 @@ import {
   UiEmptyState,
 } from "../primitives/primitives.js";
 import { UiCheckbox, UiInput, UiSelect } from "../forms/forms.js";
+import { UiPopover } from "../overlay/overlays.js";
 import {
   computeVirtualWindow,
   filterRows,
@@ -201,6 +202,11 @@ export interface UiDataTableProps<T extends Record<string, unknown>> {
   virtual?: boolean;
   rowHeight?: number;
   overscan?: number;
+  columnConfigurable?: boolean;
+  floatingSelection?: boolean;
+  rowClickable?: boolean;
+  activeRowId?: ReactRowId | null;
+  onRowClick?: (row: T, index: number) => void;
   toolbar?: ReactNode;
   selectionActions?: (ctx: {
     ids: ReactRowId[];
@@ -237,6 +243,11 @@ export function UiDataTable<T extends Record<string, unknown>>({
   virtual = false,
   rowHeight = 48,
   overscan = 4,
+  columnConfigurable = false,
+  floatingSelection = false,
+  rowClickable = false,
+  activeRowId,
+  onRowClick,
   toolbar,
   selectionActions,
   empty,
@@ -247,10 +258,89 @@ export function UiDataTable<T extends Record<string, unknown>>({
   const [internalSize, setInternalSize] = useState(10);
   const [internalSelected, setInternalSelected] = useState<ReactRowId[]>([]);
   const [internalSort, setInternalSort] = useState<ReactSortState>(null);
+  const [colPickerOpen, setColPickerOpen] = useState(false);
+  const [columnOrder, setColumnOrder] = useState<string[]>(() =>
+    columns.map((c) => c.key),
+  );
+  const [hiddenKeys, setHiddenKeys] = useState<string[]>(() =>
+    columns.filter((c) => c.defaultHidden && !c.locked).map((c) => c.key),
+  );
+  const [draggingKey, setDraggingKey] = useState<string | null>(null);
+  const [dragOverKey, setDragOverKey] = useState<string | null>(null);
   const scrollElRef = useRef<HTMLDivElement>(null);
   const scrollRafRef = useRef(0);
   const [scrollTop, setScrollTop] = useState(0);
   const [viewportHeight, setViewportHeight] = useState(384);
+
+  const colSignature = columns.map((c) => c.key).join("|");
+  useEffect(() => {
+    const valid = new Set(columns.map((c) => c.key));
+    setColumnOrder((prev) => {
+      const kept = prev.filter((k) => valid.has(k));
+      const added = columns.map((c) => c.key).filter((k) => !kept.includes(k));
+      return [...kept, ...added];
+    });
+    setHiddenKeys((prev) => prev.filter((k) => valid.has(k)));
+  }, [colSignature]);
+
+  const orderedColumns = useMemo(() => {
+    const byKey = new Map(columns.map((c) => [c.key, c]));
+    const res: ReactDataColumn<T>[] = [];
+    for (const key of columnOrder) {
+      const col = byKey.get(key);
+      if (col) res.push(col);
+    }
+    for (const col of columns) {
+      if (!res.includes(col)) res.push(col);
+    }
+    return res;
+  }, [columns, columnOrder]);
+
+  const activeColumns = useMemo(() => {
+    if (!columnConfigurable) return columns;
+    const hidden = new Set(hiddenKeys);
+    const shown = orderedColumns.filter((c) => c.locked || !hidden.has(c.key));
+    return shown.length ? shown : orderedColumns.slice(0, 1);
+  }, [columnConfigurable, columns, orderedColumns, hiddenKeys]);
+
+  function toggleColumn(key: string, checked: boolean) {
+    const col = columns.find((c) => c.key === key);
+    if (col?.locked) return;
+    if (checked) {
+      setHiddenKeys((prev) => prev.filter((k) => k !== key));
+    } else if (activeColumns.length > 1) {
+      setHiddenKeys((prev) => (prev.includes(key) ? prev : [...prev, key]));
+    }
+  }
+
+  function moveColumn(key: string, delta: -1 | 1) {
+    const order = orderedColumns.map((c) => c.key);
+    const idx = order.indexOf(key);
+    const nextIdx = idx + delta;
+    if (idx < 0 || nextIdx < 0 || nextIdx >= order.length) return;
+    const next = [...order];
+    [next[idx], next[nextIdx]] = [next[nextIdx], next[idx]];
+    setColumnOrder(next);
+  }
+
+  function dropColumn(targetKey: string) {
+    const sourceKey = draggingKey;
+    setDraggingKey(null);
+    setDragOverKey(null);
+    if (!sourceKey || sourceKey === targetKey) return;
+    const order = orderedColumns.map((c) => c.key);
+    const from = order.indexOf(sourceKey);
+    const to = order.indexOf(targetKey);
+    if (from < 0 || to < 0) return;
+    order.splice(from, 1);
+    order.splice(to, 0, sourceKey);
+    setColumnOrder(order);
+  }
+
+  function resetColumns() {
+    setColumnOrder(columns.map((c) => c.key));
+    setHiddenKeys(columns.filter((c) => c.defaultHidden && !c.locked).map((c) => c.key));
+  }
 
   useEffect(() => {
     const el = scrollElRef.current;
@@ -327,8 +417,8 @@ export function UiDataTable<T extends Record<string, unknown>>({
           (pagination.current - 1) * pagination.size,
           pagination.current * pagination.size,
         );
-  const hasPinnedLeft = columns.some((column) => column.pinned === "left");
-  const colSpanCount = columns.length + (selectable ? 1 : 0);
+  const hasPinnedLeft = activeColumns.some((column) => column.pinned === "left");
+  const colSpanCount = activeColumns.length + (selectable ? 1 : 0);
   function colStyle(column: ReactDataColumn<T>): CSSProperties | undefined {
     if (column.width == null && column.minWidth == null) return undefined;
     const toSize = (val: string | number | undefined) =>
@@ -363,7 +453,7 @@ export function UiDataTable<T extends Record<string, unknown>>({
       aria-label={caption}
       aria-busy={loading || undefined}
     >
-      {(searchable || toolbar) && (
+      {(searchable || columnConfigurable || toolbar) && (
         <div className="ui-data-toolbar">
           {searchable && (
             <UiInput
@@ -373,10 +463,91 @@ export function UiDataTable<T extends Record<string, unknown>>({
               onValueChange={setQuery}
             />
           )}
-          <div className="ui-actions">{toolbar}</div>
+          <div className="ui-actions">
+            {toolbar}
+            {columnConfigurable && (
+              <UiPopover
+                label="自定义列"
+                open={colPickerOpen}
+                onOpenChange={setColPickerOpen}
+                side="bottom"
+                align="end"
+                trigger={
+                  <UiButton type="button" size="sm" variant="secondary">
+                    自定义列 {activeColumns.length}/{columns.length}
+                  </UiButton>
+                }
+              >
+                <div className="ui-col-picker">
+                  <div className="ui-col-picker-head">
+                    <span>
+                      已显示 {activeColumns.length}/{columns.length} 个字段
+                    </span>
+                    <UiButton type="button" size="sm" variant="ghost" onClick={resetColumns}>
+                      恢复默认
+                    </UiButton>
+                  </div>
+                  <ul className="ui-col-picker-list">
+                    {orderedColumns.map((col, idx) => {
+                      const visibleCol = col.locked || !hiddenKeys.includes(col.key);
+                      return (
+                        <li
+                          key={col.key}
+                          className="ui-col-picker-item"
+                          draggable
+                          data-drag-over={dragOverKey === col.key || undefined}
+                          onDragStart={() => setDraggingKey(col.key)}
+                          onDragOver={(e) => {
+                            e.preventDefault();
+                            setDragOverKey(col.key);
+                          }}
+                          onDragLeave={() => {
+                            if (dragOverKey === col.key) setDragOverKey(null);
+                          }}
+                          onDrop={(e) => {
+                            e.preventDefault();
+                            dropColumn(col.key);
+                          }}
+                          onDragEnd={() => {
+                            setDraggingKey(null);
+                            setDragOverKey(null);
+                          }}
+                        >
+                          <UiCheckbox
+                            checked={visibleCol}
+                            label={col.label}
+                            disabled={col.locked || (visibleCol && activeColumns.length <= 1)}
+                            onCheckedChange={(checked) => toggleColumn(col.key, checked)}
+                          />
+                          <span className="ui-col-picker-move">
+                            <button
+                              type="button"
+                              disabled={idx === 0}
+                              aria-label={`上移 ${col.label}`}
+                              onClick={() => moveColumn(col.key, -1)}
+                            >
+                              ↑
+                            </button>
+                            <button
+                              type="button"
+                              disabled={idx === orderedColumns.length - 1}
+                              aria-label={`下移 ${col.label}`}
+                              onClick={() => moveColumn(col.key, 1)}
+                            >
+                              ↓
+                            </button>
+                          </span>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </div>
+              </UiPopover>
+            )}
+          </div>
         </div>
       )}
-      {selectable && (
+      {selectable && !floatingSelection && (
         <div className="ui-data-selection">
           <span>已选择 {currentSelected.length} 项</span>
           <div className="ui-actions">
@@ -442,7 +613,7 @@ export function UiDataTable<T extends Record<string, unknown>>({
                 />
               </th>
             )}
-            {columns.map((column) => (
+            {activeColumns.map((column) => (
               <th
                 key={column.key}
                 scope="col"
@@ -487,11 +658,29 @@ export function UiDataTable<T extends Record<string, unknown>>({
               <td colSpan={colSpanCount} style={{ height: `${virtualWindow.topPadding}px` }} />
             </tr>
           )}
-          {visible.map((row) => {
+          {visible.map((row, rowIdx) => {
             const id = row[rowKey] as ReactRowId;
             const isSelected = currentSelected.includes(id);
+            const isActive = activeRowId != null && activeRowId === id;
             return (
-              <tr key={String(id)} data-selected={isSelected || undefined}>
+              <tr
+                key={String(id)}
+                data-selected={isSelected || undefined}
+                data-clickable={rowClickable || undefined}
+                data-active={isActive ? "true" : undefined}
+                onClick={(event) => {
+                  if (!rowClickable) return;
+                  const el = event.target as HTMLElement | null;
+                  if (
+                    el?.closest(
+                      'button, a, input, select, textarea, label, [role="checkbox"], [role="combobox"], [role="menuitem"]',
+                    )
+                  ) {
+                    return;
+                  }
+                  onRowClick?.(row, rowIdx);
+                }}
+              >
                 {selectable && (
                   <td
                     className="ui-selection-cell"
@@ -507,7 +696,7 @@ export function UiDataTable<T extends Record<string, unknown>>({
                     />
                   </td>
                 )}
-                {columns.map((column) => {
+                {activeColumns.map((column) => {
                   const val = row[column.key];
                   return (
                     <td
@@ -553,6 +742,27 @@ export function UiDataTable<T extends Record<string, unknown>>({
             empty
           )}
         </UiEmptyState>
+      )}
+      {selectable && floatingSelection && currentSelected.length > 0 && (
+        <aside className="ui-data-selection-float" aria-label="批量操作">
+          <span>
+            已选择 <strong>{currentSelected.length}</strong> 项
+          </span>
+          <div className="ui-actions">
+            {selectionActions?.({
+              ids: currentSelected,
+              clear: () => setSelected([]),
+            })}
+            <UiButton
+              type="button"
+              size="sm"
+              variant="ghost"
+              onClick={() => setSelected([])}
+            >
+              清除选择
+            </UiButton>
+          </div>
+        </aside>
       )}
       {!virtual && (
         <UiPagination

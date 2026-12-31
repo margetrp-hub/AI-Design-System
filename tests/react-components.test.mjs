@@ -18,9 +18,9 @@ import * as ReactAi from "../packages/react/dist/ai-entry.js";
 import * as ReactEffects from "../packages/react/dist/effects-entry.js";
 import * as Effects from "../packages/effects/index.js";
 
-test("React subpath exports expose all 296 components without overlap errors", () => {
+test("React subpath exports expose all 300 components without overlap errors", () => {
   const names = Object.keys(ReactAll).filter((key) => /^Ui[A-Z]/.test(key));
-  assert.equal(names.length, 296, `Expected 296 Ui* exports, got ${names.length}: ${names.join(", ")}`);
+  assert.equal(names.length, 300, `Expected 300 Ui* exports, got ${names.length}: ${names.join(", ")}`);
   assert.ok("UiLayout" in ReactCore);
   assert.ok("UiResizable" in ReactCore);
   assert.ok("UiSpotlight" in ReactEffects);

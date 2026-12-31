@@ -13,6 +13,7 @@ export {
   UiMetricBarChart,
   UiTrendChart,
   UiSplitArcChart,
+  UiFunnelChart,
   type UiBulletBarProps,
   type ProportionItem,
   type UiProportionBarProps,
@@ -23,6 +24,8 @@ export {
   type UiTrendChartProps,
   type SplitArcItem,
   type UiSplitArcChartProps,
+  type FunnelStage,
+  type UiFunnelChartProps,
 } from "./core/precision-charts.js";
 
 export {

@@ -58,11 +58,11 @@ const kind = computed<VisualKind>(() => {
   if (n === "UiTactileDumbbell") return "dumbbell";
   if (n === "UiKineticRing" || n === "UiSplitArcChart") return "ring";
   if (n === "UiMagneticWaffle") return "waffle";
-  if (n === "UiWaterfallBridge" || n === "UiMetricBarChart" || n === "UiProportionBar") return "waterfall";
+  if (n === "UiWaterfallBridge" || n === "UiMetricBarChart" || n === "UiProportionBar" || n === "UiFunnelChart") return "waterfall";
   if (n === "UiReleasePipelineCard") return "pipeline";
   if (n === "UiStackedDeckCard") return "deck";
   if (n === "UiActionTriageCard") return "triage";
-  if (n === "UiMetricBentoCard" || n === "UiCraftCard" || n === "UiBentoGrid" || n === "UiStatCard" || n === "UiRollingNumber") return "bento";
+  if (n === "UiMetricBentoCard" || n === "UiCraftCard" || n === "UiBentoGrid" || n === "UiStatCard" || n === "UiRollingNumber" || n === "UiDotMatrixNumber" || n === "UiExpandableCard") return "bento";
   if (n === "UiSwitch" || n === "UiAutonomySwitch" || n === "UiThemeToggle") return "switch";
   if (n === "UiSegmentedControl" || n === "UiDirectionTabs") return "segmented";
   if (n === "UiSlider" || n === "UiRangeSlider" || n === "UiElasticSlider") return "slider";
