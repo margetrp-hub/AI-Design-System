@@ -1,9 +1,9 @@
-# Shared visual runtime
+# @ai-design-system/effects
 
-Same implementation for Vue and React. Browser-only mount functions are invoked after mount; module imports are SSR safe. `destroy()` removes owned canvas/DOM, observers, listeners, frames and GPU resources. Hidden/offscreen/reduced-motion/paused views stop scheduling. WebGL failure uses the CSS fallback; `retry()` reinitializes and context restoration retries automatically. No credential values or business APIs are read.
+Framework-agnostic geometry, chart math, optical lensing, spring physics, and visual runtime shared identically by `@ai-design-system/ui` (Vue 3) and `@ai-design-system/react` (React 18/19).
 
-Extracted from standalone entry-page visuals and separated from business logic. `grid` renders a four-plane perspective tunnel and travelling scan. `particle-field` morphs across five coordinate shapes with a dependency-free WebGL point renderer: 16,000 points on wide hosts, 5,000 on hosts initially narrower than 720px. The lighter `particles` option remains a separate 64-dot Canvas effect. The four character shapes react to explicit focus modes without reading passwords. Nebula and flow-border use CSS compositions. See repository `docs/design-absorption.md` for provenance.
+- **SSR-safe pure math (`chart-primitives.js`, `kinetic.js`, `interaction.js`, `qr.js`, `ux-primitives.js`)**: `computeSplitArcLayout`, `computeCalendarMonthGrid`, `computeSpreadRibbonLayout`, `computeKineticRingLayout`, `computeBulletLayout`, `computeProportionLayout`, `computeTrendChartLayout`, `describeArcPath`, offline ISO/IEC 18004 `encodeQrMatrix`, safe-triangle hover intent, gesture disambiguators, and forgiving input/fuzzy-search helpers.
+- **Optical & WebGL2 runtime (`optical.js`, `shaders.js`, `particle-shapes.js`, `high-craft.js`)**: Isotropic `1.36×` convex `buildLiquidLensMaps` SVG displacement lensing, pointer specular glow (`mountOpticalPointerGlow`), four-plane `grid` tunnel, five-shape `particle-field` morphing (16,000 points desktop / 5,000 narrow viewports), Bayer dither shader, and spring press physics.
+- **Lifecycle discipline**: Browser mount helpers run only client-side; `destroy()` disposes canvases, observers, listeners, and GPU resources. Hidden, offscreen, paused, or `prefers-reduced-motion` views pause scheduling automatically and degrade cleanly to CSS.
 
-For `particle-field`, set `color: "#ffffff"` for the original monochrome treatment. `progress` maps 0 / .25 / .5 / .75 / 1 to ribbon / sphere / helix / rings / galaxy. Intermediate values morph continuously; new targets retarget the current transition. Paused or reduced-motion updates reach the requested shape directly. Bind progress to the host's selected section or scroll position; this runtime does not install global page-navigation handlers.
-
-Styles live in `@ai-design-system/styles`. Runtime is visual only; controls, labels, authentication and host workflow belong to the consumer.
+Styles live in `@ai-design-system/styles`. Provenance and notices: `docs/design-absorption.md` and `THIRD_PARTY_NOTICES.md`.

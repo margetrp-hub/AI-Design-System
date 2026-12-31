@@ -2,6 +2,13 @@
   "name": "ai-design-system",
   "private": true,
   "version": "26.1231.1",
+  "description": "Craft UI — Cross-project Vue 3 & React 18/19 layered design system, W3C DTCG tokens, 12 visual languages, optical/kinetic motion, and zero-dependency native MCP server.",
+  "homepage": "https://ohlao.github.io/CraftUI/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ohlao/CraftUI.git"
+  },
+  "license": "MIT",
   "author": "OHLao",
   "type": "module",
   "workspaces": [
