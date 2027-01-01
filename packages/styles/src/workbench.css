@@ -301,9 +301,11 @@
 .ui-stepper-desc { color: var(--ui-muted); }
 .ui-stepper-metric { font-size: var(--ui-font-micro); font-weight: 600; font-variant-numeric: tabular-nums; color: var(--ui-muted); line-height: 1.2; }
 .ui-stepper[data-variant="dots"] { flex-wrap: nowrap; align-items: flex-start; gap: 0; overflow-x: auto; padding-block: var(--ui-space-1); }
+.ui-stepper[data-variant="dots"] .ui-stepper-metric { height: var(--ui-space-35); display: inline-flex; align-items: center; }
 .ui-stepper[data-variant="dots"] .ui-stepper-step { position: relative; flex: 1 1 0; min-width: 44px; flex-direction: column; align-items: center; text-align: center; gap: var(--ui-space-15); padding: var(--ui-space-1) var(--ui-space-05); border: 0; border-radius: 0; background: transparent; }
-.ui-stepper[data-variant="dots"] .ui-stepper-step::before { content: ""; position: absolute; left: 50%; right: -50%; top: calc(var(--ui-space-1) + var(--ui-space-6)); height: 2px; background: var(--ui-border); z-index: 0; }
-.ui-stepper[data-variant="dots"] .ui-stepper-step:not(:has(.ui-stepper-metric))::before { top: calc(var(--ui-space-1) + var(--ui-space-25)); }
+.ui-stepper[data-variant="dots"] .ui-stepper-step::before { content: ""; position: absolute; left: 50%; right: -50%; top: calc(var(--ui-space-1) + var(--ui-space-25) - var(--ui-space-05) / 2); height: 2px; background: var(--ui-border); z-index: 0; }
+.ui-stepper[data-variant="dots"]:has(.ui-stepper-metric) .ui-stepper-step::before { top: calc(var(--ui-space-1) + var(--ui-space-35) + var(--ui-space-15) + var(--ui-space-25) - var(--ui-space-05) / 2); }
+.ui-stepper[data-variant="dots"]:has(.ui-stepper-metric) .ui-stepper-step:not(:has(.ui-stepper-metric)) .ui-stepper-marker { margin-top: calc(var(--ui-space-35) + var(--ui-space-15)); }
 .ui-stepper[data-variant="dots"] .ui-stepper-step:last-child::before { display: none; }
 .ui-stepper[data-variant="dots"] .ui-stepper-step[data-status="done"]::before { background: var(--ui-accent); }
 .ui-stepper[data-variant="dots"] .ui-stepper-marker { position: relative; z-index: 1; width: 20px; height: 20px; font-size: var(--ui-font-micro); background: var(--ui-surface); border-width: 2px; }

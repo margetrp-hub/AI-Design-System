@@ -2,7 +2,7 @@
 
 **把好的设计做成资产，让人和 AI 都能直接使用。**
 
-跨项目可复用的 **Vue 3 与 React 18/19 分层设计系统与源码组件底座**（仓库 `ohlao/CraftUI` · 作用域 `@ai-design-system/*` · 基线 **`v26.1231.2`** · MIT）。
+跨项目可复用的 **Vue 3 与 React 18/19 分层设计系统与源码组件底座**（仓库 `ohlao/CraftUI` · 作用域 `@ai-design-system/*` · 基线 **`v27.101.1`** · MIT）。
 
 [在线工坊](https://ohlao.github.io/CraftUI/) · [English](README.en.md) · [设计契约](DESIGN.md) · [组件索引](docs/components.md) · [接入指南](docs/integration.md) · [MCP 工具链](docs/mcp.md) · [llms.txt](llms.txt) · [更新日志](CHANGELOG.md)
 
@@ -12,7 +12,7 @@
 
 ---
 
-## 核心特性（`v26.1231.2`）
+## 核心特性（`v27.101.1`）
 
 | 维度 | 现行规模与工程能力 |
 | --- | --- |

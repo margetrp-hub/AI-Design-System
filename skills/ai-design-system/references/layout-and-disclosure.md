@@ -64,6 +64,11 @@ Use when structuring pages, headers, settings, navigation, progressive disclosur
   - `.ui-button` automatically shifts horizontal padding toward the icon side and widens the text side (`--ui-btn-opt-shift`, scaling with `--ui-radius-control-capped`) so leading/trailing icon buttons never feel cramped on the text edge—do not hardcode ad-hoc per-button paddings.
   - Use `.ui-media-thumb` (`--ui-radius-media`) for square covers/thumbnails inside rounded cards, rows, or toasts so inner corners stay concentric with outer curves.
   - Multi-line `.ui-toast` and `.ui-alert` anchor status icons to the first headline line (`align-items: flex-start`), never vertically centered across multi-line copy.
+- **Overlay Placement Matrix & Control Hierarchy (`弹窗锚位 + 按钮层级铁律`)**:
+  - **Command / Search / Dynamic-Height Pickers** → Top-anchored (`top: clamp(48px, 13vh, 112px)`) so growing/shrinking result lists never jump vertically.
+  - **Short Decisions / QR / 2FA / Compact Forms** → True-centered `UiDialog`; long forms must lock a sticky header & footer (`display: flex; flex-direction: column; overflow: hidden`) paired with a real inner scrollable body (`flex: 1; min-height: 0; overflow-y: auto`)—never clip `.ui-dialog` without an inner scroll container or target nonexistent `> .ui-dialog-body` (`dialog-overflow-hidden-clip`).
+  - **Record Details / Long Config / Multi-Tab Panels** → Right-side `UiDrawer` (with `pager` for list records so underlying filters stay visible); dense row maintenance (`>3` controls) collapses into `UiPopover` / `UiDropdownMenu`.
+  - **Button Hierarchy & Footer Order**: Strictly **one `primary` CTA per viewport** (never a permanent `primary` button in the global topbar); desktop icon-only buttons keep `>= 28×28px` hit targets (`>= 44px` touch); modal footers consistently place `Cancel` left, `Primary` right, and isolate destructive actions far-left.
 
 ## 6. Responsive Viewports & Multilingual Edge Polish
 

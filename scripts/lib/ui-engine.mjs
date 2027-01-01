@@ -689,6 +689,16 @@ const AUDIT_LINE_RULES = [
     expectedBenefit: "消除强权重覆写导致的多配色失效与深色可读性崩塌。",
     fixable: false,
   },
+  {
+    rule: "undefined-ui-warn-token",
+    priority: "high",
+    category: "theme",
+    regex: /--ui-warn(?=$|[^a-zA-Z0-9])/i,
+    excludeRegex: /^\s*(?:\/\/|\/\*|\*)/,
+    suggestion: "Craft UI 不存在 --ui-warn* 词元（未定义会导致告警底色与边框透明失效），请改用规范语义词元 var(--ui-warning) / var(--ui-warning-soft) / var(--ui-warning-border) / var(--ui-warning-ink)。",
+    expectedBenefit: "根治告警卡片与徽章因引用未定义 --ui-warn* 变量而退化为透明无边框的问题。",
+    fixable: false,
+  },
 ];
 
 const OPTIMIZE_EXTRA_LINE_RULES = [
@@ -763,7 +773,202 @@ const OPTIMIZE_EXTRA_LINE_RULES = [
   },
 ];
 
-function scanLinesAndScroll(files, lineRules) {
+function stripCssCommentsPreserveLines(src) {
+  return src.replace(/\/\*[\s\S]*?\*\//g, (match) => match.replace(/[^\r\n]/g, " "));
+}
+
+function extractCssSources(absFile, content) {
+  const lower = absFile.toLowerCase();
+  if (lower.endsWith(".css") || lower.endsWith(".scss")) {
+    return [{ css: content, lineOffset: 0 }];
+  }
+  if (lower.endsWith(".vue")) {
+    const out = [];
+    const styleRe = /<style\b[^>]*>([\s\S]*?)<\/style>/gi;
+    let m;
+    while ((m = styleRe.exec(content)) !== null) {
+      const openEnd = m.index + m[0].indexOf(">") + 1;
+      const lineOffset = content.slice(0, openEnd).split(/\r?\n/).length - 1;
+      out.push({ css: m[1], lineOffset });
+    }
+    return out;
+  }
+  return [];
+}
+
+function extractCssLeafBlocks(css, lineOffset = 0) {
+  const clean = stripCssCommentsPreserveLines(css);
+  const blocks = [];
+  const stack = [];
+  let headerStart = 0;
+  let line = 1 + lineOffset;
+  let headerLine = line;
+  let inQuote = "";
+
+  for (let i = 0; i < clean.length; i += 1) {
+    const ch = clean[i];
+    if (ch === "\n") {
+      line += 1;
+      continue;
+    }
+    if (inQuote) {
+      if (ch === "\\") {
+        i += 1;
+      } else if (ch === inQuote) {
+        inQuote = "";
+      }
+      continue;
+    }
+    if (ch === '"' || ch === "'") {
+      inQuote = ch;
+      continue;
+    }
+    if (ch === "{") {
+      const rawSelector = clean.slice(headerStart, i);
+      const trimmed = rawSelector.trim();
+      const leadingNewlines = rawSelector.slice(0, rawSelector.indexOf(trimmed)).split("\n").length - 1;
+      const isAtWrapper = /^@(?:media|supports|layer|scope|container|document|starting-style)\b/i.test(trimmed);
+      stack.push({
+        selector: trimmed,
+        isAtWrapper,
+        selectorLine: headerLine + Math.max(0, leadingNewlines),
+        bodyStart: i + 1,
+        hasChildBlocks: false,
+      });
+      if (stack.length > 1) {
+        stack[stack.length - 2].hasChildBlocks = true;
+      }
+      headerStart = i + 1;
+      headerLine = line;
+    } else if (ch === "}") {
+      const frame = stack.pop();
+      if (frame && !frame.isAtWrapper && !frame.hasChildBlocks && frame.selector) {
+        blocks.push({
+          selector: frame.selector,
+          body: clean.slice(frame.bodyStart, i),
+          line: frame.selectorLine,
+        });
+      }
+      headerStart = i + 1;
+      headerLine = line;
+    } else if (ch === ";" && (stack.length === 0 || stack[stack.length - 1].isAtWrapper)) {
+      headerStart = i + 1;
+      headerLine = line;
+    }
+  }
+  return blocks;
+}
+
+function scanDownstreamCssBlocks(absFile, content, fileLabel) {
+  const sources = extractCssSources(absFile, content);
+  if (!sources.length) return [];
+  const findings = [];
+  const blocks = sources.flatMap(({ css, lineOffset }) => extractCssLeafBlocks(css, lineOffset));
+  if (!blocks.length) return [];
+
+  const hasValidScrollBodyRule = blocks.some(
+    (b) =>
+      !/\.ui-dialog-body\b/.test(b.selector) &&
+      /\boverflow(?:-y)?\s*:\s*(?:auto|scroll)\b/i.test(b.body),
+  );
+
+  for (const block of blocks) {
+    const sel = block.selector.replace(/\s+/g, " ");
+    const body = block.body;
+
+    // 1. dialog-overflow-hidden-clip: ghost .ui-dialog-body selector OR .ui-dialog/.dialog-content overflow:hidden without inner scroll container
+    if (/\.ui-dialog\b[^{]*\.ui-dialog-body\b/.test(sel)) {
+      findings.push({
+        file: fileLabel,
+        line: block.line,
+        rule: "dialog-overflow-hidden-clip",
+        priority: "high",
+        category: "theme",
+        suggestion:
+          "Craft UI UiDialog 不存在 .ui-dialog-body 子节点（直接子元素为 .ui-dialog-heading、插槽内容与 .ui-dialog-footer）；请勿对 .ui-dialog 设置孤立 overflow: hidden 并把滚动写给不存在的 .ui-dialog-body，请改用真实内部滚动容器（flex: 1; min-height: 0; overflow-y: auto）。",
+        expectedBenefit: "根治弹窗长表单内容被裁切、底部操作栏不可达的 P0 阻断缺陷。",
+        fixable: false,
+        snippet: sel.slice(0, 140),
+      });
+    } else if (
+      /\.(?:ui-dialog|dialog-content)(?![a-zA-Z0-9_-])/.test(sel) &&
+      !/:has\(\.ui-ap-panel\)|\[data-placement=['"]?bottom['"]?\]/.test(sel) &&
+      /\boverflow(?:-y)?\s*:\s*hidden\b/i.test(body) &&
+      !hasValidScrollBodyRule
+    ) {
+      findings.push({
+        file: fileLabel,
+        line: block.line,
+        rule: "dialog-overflow-hidden-clip",
+        priority: "high",
+        category: "theme",
+        suggestion:
+          "对 .ui-dialog / .dialog-content 设置 overflow: hidden 时，必须在同模块提供真实内部滚动体（flex-direction: column + 内部子容器 min-height: 0; overflow-y: auto），否则小屏或长表单会静默裁切内容与底部按钮。",
+        expectedBenefit: "确保任意视口高度下弹窗内容可完整滚动且页眉页脚不丢失。",
+        fixable: false,
+        snippet: `${sel} { overflow: hidden }`.slice(0, 140),
+      });
+    }
+
+    // 2. toast-below-overlay-z: toast container hardcoded z-index in [10, 2199] sits behind CraftUI overlays (--ui-overlay-z: 2200)
+    if (
+      /(?:^|[^a-zA-Z0-9_-])(?:toast|toaster|sonner|snackbar)(?:[-_][a-zA-Z0-9_-]*)?(?![a-zA-Z0-9_-])/i.test(sel) &&
+      !/::(?:before|after)\b/.test(sel)
+    ) {
+      const zMatch = body.match(/\bz-index\s*:\s*(\d+)\b/i);
+      if (zMatch) {
+        const zVal = Number(zMatch[1]);
+        if (zVal >= 10 && zVal < 2200) {
+          findings.push({
+            file: fileLabel,
+            line: block.line,
+            rule: "toast-below-overlay-z",
+            priority: "high",
+            category: "theme",
+            suggestion: `Craft UI 浮层基准 --ui-overlay-z 为 2200，Toast 容器硬编码 z-index: ${zVal} 会被弹窗/抽屉遮挡，请改用 var(--ui-z-toast, 2400) 或 >= 2300。`,
+            expectedBenefit: "确保操作反馈、报错与撤销 Toast 始终位于弹窗和抽屉之上可见。",
+            fixable: false,
+            snippet: `${sel} { z-index: ${zVal} }`.slice(0, 140),
+          });
+        }
+      }
+    }
+
+    // 3. hover-button-vertical-shift: button :hover translating vertically (px/rem/em) or scaling up causes layout jitter
+    const hasButtonSelfHover = sel.split(",").some((part) => {
+      const terminal = part.trim().split(/[\s>+~]+/).pop() ?? "";
+      return (
+        /:hover\b/i.test(terminal) &&
+        !/:active\b/i.test(terminal) &&
+        !/::/.test(terminal) &&
+        /(?:^button\b|\.(?:btn|ui-button|[a-z0-9_-]*-btn(?:-[a-z0-9_-]+)?|[a-z0-9_-]*-button)(?![a-zA-Z0-9_-]))/i.test(
+          terminal,
+        )
+      );
+    });
+    if (
+      hasButtonSelfHover &&
+      /(?:transform\s*:[^;]*(?:translateY\s*\(\s*-(?:0?\.\d+|\d+(?:\.\d+)?)(?:px|rem|em)\b|translate3d\s*\([^,]+,\s*-(?:0?\.\d+|\d+(?:\.\d+)?)(?:px|rem|em)\b|scale\s*\(\s*1\.0[1-9]\d*\s*\))|--[a-z0-9-]*press-offset\s*:\s*-)/i.test(body)
+    ) {
+      findings.push({
+        file: fileLabel,
+        line: block.line,
+        rule: "hover-button-vertical-shift",
+        priority: "medium",
+        category: "aesthetics",
+        suggestion:
+          "按钮 :hover 禁止纵向位移（translateY(-px)）或放大缩放（Zero-Shift 铁律），悬停仅变更背景/边框/阴影，按压缩放仅限 :active（如 scale(0.97)）。",
+        expectedBenefit: "消除悬停时按钮上下跳动与点击热区漂移，保持工具栏与表单操作沉稳精准。",
+        fixable: false,
+        snippet: `${sel} { ${body.replace(/\s+/g, " ").trim().slice(0, 80)} }`.slice(0, 140),
+      });
+    }
+  }
+
+  return findings;
+}
+
+function scanLinesAndScroll(files, lineRules, { checkDownstream = false } = {}) {
   const issues = [];
   for (const absFile of files) {
     const content = readFileSync(absFile, "utf8");
@@ -802,6 +1007,9 @@ function scanLinesAndScroll(files, lineRules) {
         inDemoCaseBlock = false;
       }
     });
+    if (checkDownstream) {
+      issues.push(...scanDownstreamCssBlocks(absFile, content, fileLabel));
+    }
     if (!/\brequestAnimationFrame\b/.test(content)) {
       const scrollRegex = /addEventListener\s*\(\s*['"]scroll['"]/g;
       let match;
@@ -875,6 +1083,26 @@ const DOWNSTREAM_DRIFT_RULES = [
     expectedBenefit: "统一全站扫光骨架与液态玻璃透明卡片壳，根除页面加载时出现多套不统一灰砖骨架。",
     fixable: false,
   },
+  {
+    rule: "toast-below-overlay-z",
+    priority: "high",
+    category: "theme",
+    regex: /(?:toast-host|toast-stack|toast-viewport|<Toaster\b)[^\n]*(?:\bz-(?:10|20|30|40|50)\b|\bz-\[(?:[1-9]\d{1,2}|1\d{3}|2[01]\d{2})\])/i,
+    excludeRegex: /^\s*(?:\/\/|\/\*|\*)/,
+    suggestion: "Craft UI 浮层基准 --ui-overlay-z 为 2200，Toast 容器层级必须高于 2200（推荐 var(--ui-z-toast, 2400) 或 z-[2400]）。",
+    expectedBenefit: "确保 Toast 通知与撤销条不会被弹窗、抽屉或命令面板遮挡。",
+    fixable: false,
+  },
+  {
+    rule: "hover-button-vertical-shift",
+    priority: "medium",
+    category: "aesthetics",
+    regex: /<(?:button|UiButton)\b[^\n]*\bhover:(?:-translate-y-|scale-10[1-9]|scale-110)\b/,
+    excludeRegex: /^\s*(?:\/\/|\/\*|\*)/,
+    suggestion: "按钮 hover 禁止纵向位移或放大（Zero-Shift 铁律），请移除 hover:-translate-y-* / hover:scale-10*，改用背景/边框过渡与 :active 微压。",
+    expectedBenefit: "消除按钮悬停跳动与点击热区抖动。",
+    fixable: false,
+  },
 ];
 
 export function runAudit({ targetPath = "apps/catalog/src/cases", downstream } = {}) {
@@ -889,7 +1117,7 @@ export function runAudit({ targetPath = "apps/catalog/src/cases", downstream } =
     ? [...AUDIT_LINE_RULES, ...DOWNSTREAM_DRIFT_RULES]
     : AUDIT_LINE_RULES;
   const files = collectTargetFiles(resolvedTarget);
-  const rawFindings = scanLinesAndScroll(files, activeRules);
+  const rawFindings = scanLinesAndScroll(files, activeRules, { checkDownstream });
   const issues = rawFindings.map(({ file, line, rule, suggestion, snippet }) => ({
     file,
     line,

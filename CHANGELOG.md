@@ -5,6 +5,24 @@ All notable changes to **Craft UI** (`@ai-design-system/*`, by OHLao) are docume
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to Calendar Versioning (`YY.MDD.N`, strict SemVer 2.0.0 without leading month zero — e.g. `26.1230.4` → `27.101.1`, lockstep across all 6 `@ai-design-system/*` packages; migrated from `1.45.4`).
 
+## [27.101.1] - 2027-01-01
+
+### Fixed & Added (Toast Portal Z-Order, Flush Glass/iOS Drawers, Mixed-Metric `UiStepper` Alignment, `.ui-stagger-in`, 4 Deterministic Downstream P0 Guardrails & Control/Modal Skill Rules)
+
+- **Overlay Stacking, Flush Drawers & Mixed-Metric `UiStepper` (`packages/styles/src/*`)**:
+  - Raised `.ui-portal:has(.ui-toast-viewport)` to `var(--ui-z-toast, 2400)` in `primitives/overlays-and-tables.css` so Toast notifications and undo bars never render behind later `UiDialog` / `UiDrawer` portals.
+  - Preserved flush right/bottom `UiDrawer` border-radius and edge borders inside `@scope ios` and `glass` themes, and excluded `.ui-col-picker` / `.ui-ws-customizer-panel` from translucent glass popover overrides so column and workspace pickers stay crisp and legible.
+  - Fixed `UiStepper[data-variant="dots"]` mixed-metric alignment in `workbench.css`: unified `.ui-stepper-metric` height (`--ui-space-35`), centered the `::before` connector line geometrically on the `20px` marker dot, and auto-compensated top spacing for steps without metrics whenever any sibling step displays a metric—eliminating staircase dot/line jogs across Vue 3 and React 18/19.
+  - Added `.ui-stagger-in` L1 panel entrance utility (`primitives/tokens-and-surface.css`) with `--ui-enter` / `--ui-stagger-step` tokens and automatic `prefers-reduced-motion` / `motion="none"` opt-out.
+- **4 Deterministic Downstream P0 Audit Guardrails (`scripts/lib/ui-engine.mjs`, `tests/ui-cli.test.mjs`)**:
+  - Added a linear-time CSS block scanner and 4 deterministic guardrails to `ui audit --downstream` / `ui optimize` (escalated directly from cross-repo downstream audits):
+    1. `undefined-ui-warn-token`: catches nonexistent `--ui-warn` / `--ui-warn-*` variables and directs consumers to canonical `--ui-warning*`.
+    2. `dialog-overflow-hidden-clip`: catches ghost `.ui-dialog > .ui-dialog-body` selectors and unpaired `.ui-dialog` / `.dialog-content` `overflow: hidden` rules lacking an inner scroll container.
+    3. `toast-below-overlay-z`: catches Toast hosts with hardcoded `z-index < 2200` (below `--ui-overlay-z`) and directs to `var(--ui-z-toast, 2400)`.
+    4. `hover-button-vertical-shift`: catches `:hover` vertical `translateY(-px)` / scale-up shifts on button selectors (excluding inner icon micro-motion and `-50%` centering).
+- **Portable `$ai-design-system` Skill Upgrades (`skills/ai-design-system/references/*`)**:
+  - Codified the Overlay Placement Matrix (top-anchored `clamp(48px, 13vh, 112px)` for command/search/dynamic pickers, true-centered sticky flex-column `UiDialog` for short decisions, right `UiDrawer` for long details/forms), Single Primary CTA + `>= 28×28px` desktop icon hit-target + uniform footer button order, runtime `--ui-*` Canvas/SVG token reading, and Dashboard 6-motion / 6-layout routing.
+
 ## [26.1231.2] - 2026-12-31
 
 ### Added & Improved (Optical Button Padding, Conversion Funnel, Admin Table/Drawer/Filter 5-Pattern Suite, Workspace Customizer, In-Place Expandable Card & 5×7 Dot-Matrix Numerals)

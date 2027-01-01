@@ -710,3 +710,73 @@ test("ui audit --downstream flags local design-token overrides, reverse radius b
     rmSync(tmpDir, { recursive: true, force: true });
   }
 });
+
+test("ui audit --downstream catches undefined --ui-warn*, clipped dialogs, low-z toasts, and hover button vertical shifts without false positives", () => {
+  const tmpDir = mkdtempSync(path.join(os.tmpdir(), "ohlao-p0-guardrails-"));
+  try {
+    const dirtyCss = path.join(tmpDir, "pitfalls.css");
+    writeFileSync(
+      dirtyCss,
+      [
+        ".warn-banner { color: var(--ui-warn); background: var(--ui-warn-soft); }",
+        ".custom-modal.ui-dialog { overflow: hidden; }",
+        ".custom-modal.ui-dialog > .ui-dialog-body { overflow-y: auto; }",
+        ".toast-host { position: fixed; top: 16px; right: 16px; z-index: 65; }",
+        ".action-btn:hover { transform: translateY(-1.5px); }",
+      ].join("\n"),
+    );
+    const dirtyRes = runUi(["audit", dirtyCss, "--downstream"]);
+    assert.equal(dirtyRes.status, 1, dirtyRes.stdout);
+    const dirtyRules = new Set(JSON.parse(dirtyRes.stdout).issues.map((i) => i.rule));
+    assert.ok(dirtyRules.has("undefined-ui-warn-token"), `Missing undefined-ui-warn-token: ${[...dirtyRules]}`);
+    assert.ok(dirtyRules.has("dialog-overflow-hidden-clip"), `Missing dialog-overflow-hidden-clip: ${[...dirtyRules]}`);
+    assert.ok(dirtyRules.has("toast-below-overlay-z"), `Missing toast-below-overlay-z: ${[...dirtyRules]}`);
+    assert.ok(dirtyRules.has("hover-button-vertical-shift"), `Missing hover-button-vertical-shift: ${[...dirtyRules]}`);
+
+    const unpairedClipCss = path.join(tmpDir, "unpaired-clip.css");
+    writeFileSync(unpairedClipCss, ".bare-modal.ui-dialog { max-height: 90vh; overflow: hidden; }\n");
+    const unpairedRes = runUi(["audit", unpairedClipCss, "--downstream"]);
+    assert.equal(unpairedRes.status, 1, unpairedRes.stdout);
+    assert.ok(
+      JSON.parse(unpairedRes.stdout).issues.some((i) => i.rule === "dialog-overflow-hidden-clip"),
+      "Expected unpaired .ui-dialog overflow:hidden to be flagged",
+    );
+
+    const cleanCss = path.join(tmpDir, "healthy.css");
+    writeFileSync(
+      cleanCss,
+      [
+        ".warn-banner { color: var(--ui-warning); background: var(--ui-warning-soft); border-color: var(--ui-warning-border); }",
+        ".ui-dialog.drawer-shell { display: flex; flex-direction: column; overflow: hidden; }",
+        ".drawer-scroll-body { flex: 1; min-height: 0; overflow-y: auto; }",
+        ".toast-host { position: fixed; top: 46px; right: 16px; z-index: var(--ui-z-toast, 2400); }",
+        ".toast-badge { z-index: 1; }",
+        ".icon-btn:hover { background: var(--ui-soft); transform: translateY(-50%); }",
+        ".send-btn:hover svg { transform: translateY(-1.5px); }",
+        ".action-btn:active { transform: scale(0.97); }",
+      ].join("\n"),
+    );
+    const cleanRes = runUi(["audit", cleanCss, "--downstream"]);
+    assert.equal(cleanRes.status, 0, cleanRes.stdout);
+    assert.equal(JSON.parse(cleanRes.stdout).state, "clean");
+  } finally {
+    rmSync(tmpDir, { recursive: true, force: true });
+  }
+});
+
+test("UiStepper dots variant aligns connector line and compensates non-metric markers on one horizontal axis", () => {
+  const domainCss = readFileSync(path.join(root, "packages/styles/domain.css"), "utf8");
+  const coreCss = readFileSync(path.join(root, "packages/styles/core.css"), "utf8");
+  for (const [label, css] of [["domain.css", domainCss], ["core.css", coreCss]]) {
+    assert.match(
+      css,
+      /\.ui-stepper\[data-variant=["']?dots["']?\]:has\(\.ui-stepper-metric\)\s*\.ui-stepper-step::before/,
+      `${label} must align all dot connectors on one axis when any step displays a metric`,
+    );
+    assert.match(
+      css,
+      /\.ui-stepper\[data-variant=["']?dots["']?\]:has\(\.ui-stepper-metric\)\s*\.ui-stepper-step:not\(:has\(\.ui-stepper-metric\)\)\s*\.ui-stepper-marker/,
+      `${label} must reserve metric height on non-metric steps to eliminate staircase jogs`,
+    );
+  }
+});

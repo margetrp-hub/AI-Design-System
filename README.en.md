@@ -2,7 +2,7 @@
 
 **Reusable design craft as verified code assets for humans and AI.**
 
-Cross-project **Vue 3 and React 18/19** layered design system and source component foundation (repo `ohlao/CraftUI` · scope `@ai-design-system/*` · baseline **`v26.1231.2`** · MIT).
+Cross-project **Vue 3 and React 18/19** layered design system and source component foundation (repo `ohlao/CraftUI` · scope `@ai-design-system/*` · baseline **`v27.101.1`** · MIT).
 
 [Live Workshop](https://ohlao.github.io/CraftUI/) · [中文](README.md) · [Design Contract](DESIGN.md) · [Components](docs/components.md) · [Integration](docs/integration.md) · [MCP Guide](docs/mcp.md) · [llms.txt](llms.txt) · [Changelog](CHANGELOG.md)
 
@@ -12,7 +12,7 @@ Cross-project **Vue 3 and React 18/19** layered design system and source compone
 
 ---
 
-## Highlights (`v26.1231.2`)
+## Highlights (`v27.101.1`)
 
 | Dimension | Verified Scale & Capabilities |
 | --- | --- |
