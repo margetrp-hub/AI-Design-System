@@ -137,6 +137,7 @@ test("navigation retains orientation through collapse, history and short windows
   await expect(current).toBeFocused();
   await expect(current).toHaveAttribute("aria-expanded", "false");
   await navigation.getByRole("link", { name: /^按钮与表单/ }).click();
+  await expect(page).toHaveURL(/#forms/);
   await page.goBack();
   await expect(themeHub).toBeVisible();
   await expect(themeHub).toHaveAttribute("aria-current", "page");

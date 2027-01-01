@@ -345,7 +345,7 @@
   gap: var(--ui-space-35);
   padding: var(--ui-space-35) var(--ui-space-4);
   border: 1px solid var(--ui-border);
-  border-radius: var(--ui-panel-radius);
+  border-radius: min(var(--ui-panel-radius), calc(var(--ui-radius-lg) + var(--ui-radius-sm)));
   background: var(--ui-raised);
   box-shadow: var(--ui-toast-shadow);
 }
@@ -365,21 +365,30 @@
   margin-top: var(--ui-space-05);
   flex: none;
 }
+.ui-toast[data-tone] {
+  padding-inline-start: calc(var(--ui-space-4) + var(--ui-space-15));
+}
+.ui-toast[data-tone]::before {
+  content: "";
+  position: absolute;
+  inset-block: var(--ui-space-2);
+  inset-inline-start: var(--ui-space-2);
+  width: var(--ui-radius-xs);
+  border-radius: var(--ui-radius-pill);
+  background: var(--ui-toast-bar);
+  pointer-events: none;
+}
 .ui-toast[data-tone="info"] {
   --ui-toast-bar: var(--ui-info);
-  border-left: 3px solid var(--ui-info);
 }
 .ui-toast[data-tone="success"] {
   --ui-toast-bar: var(--ui-success);
-  border-left: 3px solid var(--ui-success);
 }
 .ui-toast[data-tone="warning"] {
   --ui-toast-bar: var(--ui-warning);
-  border-left: 3px solid var(--ui-warning);
 }
 .ui-toast[data-tone="danger"] {
   --ui-toast-bar: var(--ui-danger);
-  border-left: 3px solid var(--ui-danger);
 }
 .ui-toast-progress {
   position: absolute;

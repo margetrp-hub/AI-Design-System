@@ -67,6 +67,7 @@
   position: absolute;
   inset: 0;
   border-radius: inherit;
+  corner-shape: inherit;
   padding: var(--ui-stroke);
   pointer-events: none;
   background:
@@ -101,15 +102,16 @@
     corner-shape: squircle;
     box-shadow: var(--ui-lg-inner-glow), var(--ui-lg-shadow);
   }
-  /* specular edge: bright top-left rim fading to shade bottom-right */
-  :where(:scope[data-ui-material="liquid"]) :is(.ui-toast, .ui-layout-header, .ui-layout-navigation)::after,
+  /* specular edge: bright top-left rim fading to shade bottom-right (omit .ui-toast / .ui-menu to avoid double-edge artifacts on compact/scrollable popups) */
+  :where(:scope[data-ui-material="liquid"]) :is(.ui-layout-header, .ui-layout-navigation)::after,
   :where(:scope[data-ui-design="glass"]:not([data-ui-material="solid"])) :is(
-    .ui-panel, .ui-dialog, .ui-popover, .ui-menu, .ui-toast
+    .ui-panel, .ui-dialog, .ui-popover
   )::after {
     content: "";
     position: absolute;
     inset: 0;
     border-radius: inherit;
+    corner-shape: inherit;
     padding: var(--ui-stroke);
     pointer-events: none;
     background:
@@ -126,6 +128,9 @@
     mask-composite: exclude;
   }
   .ui-toast {
+    border-radius: min(var(--ui-lg-radius), calc(var(--ui-radius-lg) + var(--ui-radius-sm)));
+    corner-shape: round;
+    border: 1px solid color-mix(in srgb, var(--ui-lg-edge-light) 30%, var(--ui-border));
     background:
       linear-gradient(160deg,
         color-mix(in srgb, var(--ui-lg-specular) 16%, transparent),
@@ -133,6 +138,11 @@
       color-mix(in srgb, var(--ui-raised) 88%, transparent);
     -webkit-backdrop-filter: blur(var(--ui-blur-md)) saturate(1.45);
     backdrop-filter: blur(var(--ui-blur-md)) saturate(1.45);
+  }
+  .ui-menu {
+    border-radius: min(var(--ui-lg-radius), calc(var(--ui-radius-lg) + var(--ui-radius-sm)));
+    corner-shape: round;
+    border: 1px solid color-mix(in srgb, var(--ui-lg-edge-light) 28%, var(--ui-border));
   }
   /* small controls: translucent glass inputs & tools (buttons use unified B2 porcelain bevel tokens) */
   :where(:scope[data-ui-material="liquid"]) :is(.ui-input, .ui-select, .ui-theme-toggle, .ui-back-to-top) {
