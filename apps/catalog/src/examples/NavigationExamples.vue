@@ -231,7 +231,6 @@ const accordionItems = [
       </div>
     </DemoCard>
     <DemoCard
-      class="settings-demo-card"
       title="分页圆点与菜单变形"
       names="UiPaginationDots · .ui-menu-morph"
       :recommended-designs="['ios', 'glass', 'bento']"

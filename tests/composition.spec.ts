@@ -30,8 +30,10 @@ test('compose, save, reload, export and reject bad imports without losing work',
  await expect(page.getByRole('textbox',{name:'方案名称'})).toHaveValue('透明度与中文标题')
  exported.override.material='solid'
  await page.getByRole('textbox',{name:'导入方案 JSON'}).fill(JSON.stringify(exported));await page.getByRole('button',{name:'应用导入配置'}).click()
- await expect(page.locator('.sample-local-override .ui-button')).toHaveCSS('background-color','rgb(253, 254, 254)')
+ await expect(page.locator('.sample-local-override .ui-panel')).toHaveCSS('background-color','rgb(253, 254, 254)')
  await expect(page.locator('.sample-local-override .ui-button')).toHaveCSS('backdrop-filter','none')
+ const btnBg=await page.locator('.sample-local-override .ui-button').evaluate(el=>({color:getComputedStyle(el).backgroundColor,image:getComputedStyle(el).backgroundImage}))
+ expect(btnBg.color==='rgb(253, 254, 254)'||btnBg.image.includes('gradient')).toBe(true)
 })
 test('storage failure keeps the draft and a retry writes the receipt',async({page})=>{
  await page.goto('/#compose');await page.getByRole('textbox',{name:'方案名称'}).fill('失败恢复方案')

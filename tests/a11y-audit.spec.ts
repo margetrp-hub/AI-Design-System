@@ -153,6 +153,7 @@ test("automated a11y audit passes across overview, cases, and motion routes on d
     expect(desktopAudit.overflowX, `${hash} desktop overflow`).toBeLessThanOrEqual(1);
 
     if (["/#overview", "/#forms", "/#navigation", "/#overlays"].includes(hash)) {
+      await page.locator(".overview-grid, .demo-grid").first().waitFor({ state: "visible" });
       const halfRowGaps = await page.evaluate(() => {
         const gaps: string[] = [];
         for (const grid of Array.from(document.querySelectorAll(".overview-grid, .demo-grid"))) {
