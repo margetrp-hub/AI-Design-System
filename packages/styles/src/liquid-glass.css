@@ -46,14 +46,8 @@
 :where(.ui-theme[data-ui-glass="clear"]){--ui-lg-blur:calc(var(--ui-glass-frost,0.14)*7px);--ui-lg-saturate:1.32;--ui-lg-brightness:1.04}
 :root[data-ui-glass-dragging="true"] .ui-lens[data-refraction="true"]{-webkit-backdrop-filter:blur(var(--ui-glass-blur,1px)) saturate(var(--ui-glass-saturation,1.26)) brightness(var(--ui-glass-brightness,1.03));backdrop-filter:blur(var(--ui-glass-blur,1px)) saturate(var(--ui-glass-saturation,1.26)) brightness(var(--ui-glass-brightness,1.03))}
 
-/* core glass surface recipe */
-.ui-liquid-glass,
-:where(.ui-theme[data-ui-material="liquid"]) :is(
-  .ui-toast, .ui-layout-header, .ui-layout-navigation, .ui-skel-card
-),
-:where(.ui-theme[data-ui-design="glass"]) :is(
-  .ui-panel, .ui-dialog, .ui-popover:not(:has(> .ui-ap-panel)), .ui-menu, .ui-toast, .ui-section, .ui-skel-card
-) {
+/* core glass surface recipe — donut-scoped to .ui-theme so nested solid/custom UiTheme overrides never inherit parent glass */
+.ui-liquid-glass {
   position: relative;
   background:
     linear-gradient(160deg,
@@ -68,14 +62,7 @@
   corner-shape: squircle;
   box-shadow: var(--ui-lg-inner-glow), var(--ui-lg-shadow);
 }
-/* specular edge: bright top-left rim fading to shade bottom-right */
-.ui-liquid-glass::after,
-:where(.ui-theme[data-ui-material="liquid"]) :is(
-  .ui-toast, .ui-layout-header, .ui-layout-navigation
-)::after,
-:where(.ui-theme[data-ui-design="glass"]) :is(
-  .ui-panel, .ui-dialog, .ui-popover, .ui-menu, .ui-toast
-)::after {
+.ui-liquid-glass::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -95,36 +82,80 @@
   mask: linear-gradient(var(--ui-lg-specular) 0 0) content-box, linear-gradient(var(--ui-lg-specular) 0 0);
   mask-composite: exclude;
 }
-:where(.ui-theme[data-ui-material="liquid"],.ui-theme[data-ui-design="glass"]) .ui-toast {
-  background:
-    linear-gradient(160deg,
-      color-mix(in srgb, var(--ui-lg-specular) 16%, transparent),
-      transparent 48%),
-    color-mix(in srgb, var(--ui-raised) 88%, transparent);
-  -webkit-backdrop-filter: blur(var(--ui-blur-md)) saturate(1.45);
-  backdrop-filter: blur(var(--ui-blur-md)) saturate(1.45);
+@scope (.ui-theme[data-ui-material="liquid"], .ui-theme[data-ui-design="glass"]:not([data-ui-material="solid"])) to (.ui-theme) {
+  :where(:scope[data-ui-material="liquid"]) :is(.ui-toast, .ui-layout-header, .ui-layout-navigation, .ui-skel-card),
+  :where(:scope[data-ui-design="glass"]:not([data-ui-material="solid"])) :is(
+    .ui-panel, .ui-dialog, .ui-popover:not(:has(> .ui-ap-panel)), .ui-menu, .ui-toast, .ui-section, .ui-skel-card
+  ) {
+    position: relative;
+    background:
+      linear-gradient(160deg,
+        color-mix(in srgb, var(--ui-lg-specular) 14%, transparent),
+        transparent 42%,
+        color-mix(in srgb, var(--ui-accent) 5%, transparent) 100%),
+      var(--ui-lg-fill);
+    -webkit-backdrop-filter: var(--ui-lg-filter);
+    backdrop-filter: var(--ui-lg-filter);
+    border: 1px solid transparent;
+    border-radius: var(--ui-lg-radius);
+    corner-shape: squircle;
+    box-shadow: var(--ui-lg-inner-glow), var(--ui-lg-shadow);
+  }
+  /* specular edge: bright top-left rim fading to shade bottom-right */
+  :where(:scope[data-ui-material="liquid"]) :is(.ui-toast, .ui-layout-header, .ui-layout-navigation)::after,
+  :where(:scope[data-ui-design="glass"]:not([data-ui-material="solid"])) :is(
+    .ui-panel, .ui-dialog, .ui-popover, .ui-menu, .ui-toast
+  )::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: var(--ui-stroke);
+    pointer-events: none;
+    background:
+      linear-gradient(150deg,
+        var(--ui-lg-edge-light) 0%,
+        var(--ui-lg-edge-mid) 28%,
+        transparent 52%,
+        transparent 72%,
+        var(--ui-lg-edge-mid) 100%),
+      linear-gradient(330deg, var(--ui-lg-edge-shade), transparent 40%);
+    -webkit-mask: linear-gradient(var(--ui-lg-specular) 0 0) content-box, linear-gradient(var(--ui-lg-specular) 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(var(--ui-lg-specular) 0 0) content-box, linear-gradient(var(--ui-lg-specular) 0 0);
+    mask-composite: exclude;
+  }
+  .ui-toast {
+    background:
+      linear-gradient(160deg,
+        color-mix(in srgb, var(--ui-lg-specular) 16%, transparent),
+        transparent 48%),
+      color-mix(in srgb, var(--ui-raised) 88%, transparent);
+    -webkit-backdrop-filter: blur(var(--ui-blur-md)) saturate(1.45);
+    backdrop-filter: blur(var(--ui-blur-md)) saturate(1.45);
+  }
+  /* small controls: translucent glass inputs & tools (buttons use unified B2 porcelain bevel tokens) */
+  :where(:scope[data-ui-material="liquid"]) :is(.ui-input, .ui-select, .ui-theme-toggle, .ui-back-to-top) {
+    background:
+      linear-gradient(165deg, color-mix(in srgb, var(--ui-lg-specular) 16%, transparent), transparent 55%),
+      color-mix(in srgb, var(--ui-surface) 38%, transparent);
+    -webkit-backdrop-filter: blur(var(--ui-blur-md)) saturate(var(--ui-lg-saturate)) brightness(var(--ui-lg-brightness));
+    backdrop-filter: blur(var(--ui-blur-md)) saturate(var(--ui-lg-saturate)) brightness(var(--ui-lg-brightness));
+    border: 1px solid color-mix(in srgb, var(--ui-lg-edge-light) 55%, transparent);
+    box-shadow: var(--ui-lg-inner-glow), var(--ui-shadow-md);
+  }
+  :where(:scope[data-ui-material="liquid"]) .ui-button:active:not(:disabled) {
+    transform: scale(0.97);
+    filter: brightness(1.05);
+  }
 }
-:where(.ui-theme[data-ui-material="liquid"],.ui-theme[data-ui-design="ios"],.ui-theme[data-ui-design="glass"]) .ui-skeleton {
-  background: color-mix(in srgb, var(--ui-text) 8%, transparent);
-}
-:where(.ui-theme[data-ui-material="liquid"],.ui-theme[data-ui-design="ios"],.ui-theme[data-ui-design="glass"]) .ui-skeleton::after {
-  background: linear-gradient(100deg, transparent 20%, color-mix(in srgb, var(--ui-lg-specular) 52%, transparent) 50%, transparent 80%);
-}
-/* small controls: translucent glass inputs & tools (buttons use unified B2 porcelain bevel tokens) */
-:where(.ui-theme[data-ui-material="liquid"]) :is(
-  .ui-input, .ui-select, .ui-theme-toggle, .ui-back-to-top
-) {
-  background:
-    linear-gradient(165deg, color-mix(in srgb, var(--ui-lg-specular) 16%, transparent), transparent 55%),
-    color-mix(in srgb, var(--ui-surface) 38%, transparent);
-  -webkit-backdrop-filter: blur(var(--ui-blur-md)) saturate(var(--ui-lg-saturate)) brightness(var(--ui-lg-brightness));
-  backdrop-filter: blur(var(--ui-blur-md)) saturate(var(--ui-lg-saturate)) brightness(var(--ui-lg-brightness));
-  border: 1px solid color-mix(in srgb, var(--ui-lg-edge-light) 55%, transparent);
-  box-shadow: var(--ui-lg-inner-glow), var(--ui-shadow-md);
-}
-:where(.ui-theme[data-ui-material="liquid"]) .ui-button:active:not(:disabled) {
-  transform: scale(0.97);
-  filter: brightness(1.05);
+@scope (.ui-theme[data-ui-material="liquid"], .ui-theme[data-ui-design="ios"]:not([data-ui-material="solid"]), .ui-theme[data-ui-design="glass"]:not([data-ui-material="solid"])) to (.ui-theme) {
+  .ui-skeleton {
+    background: color-mix(in srgb, var(--ui-text) 8%, transparent);
+  }
+  .ui-skeleton::after {
+    background: linear-gradient(100deg, transparent 20%, color-mix(in srgb, var(--ui-lg-specular) 52%, transparent) 50%, transparent 80%);
+  }
 }
 /* UiSurface liquid lens upgrade — refraction runs BEFORE optional frost blur so convex 1.36x magnification
    samples crisp backdrop pixels; inset -1px covers 1px host borders cleanly without squircle corner overhang. */

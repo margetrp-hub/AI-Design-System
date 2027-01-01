@@ -2,6 +2,8 @@ import { test,expect } from '@playwright/test'
 const preview='[data-testid="composition-preview"]'
 test('compose, save, reload, export and reject bad imports without losing work',async({page})=>{
  test.setTimeout(60000)
+ const cdp=await page.context().newCDPSession(page)
+ await cdp.send('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-transparency',value:'no-preference'}]})
  await page.goto('/#compose')
  await page.getByRole('combobox',{name:'整套方案',exact:true}).selectOption('preset:1')
  await page.getByRole('combobox',{name:'局部卡片造型'}).selectOption('carbon')
