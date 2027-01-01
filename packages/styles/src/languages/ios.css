@@ -115,6 +115,14 @@
     backdrop-filter:var(--ui-content-filter);
     box-shadow:var(--is)
   }
+  .ui-dialog[data-placement="right"] {
+    border-radius:var(--ui-panel-radius) 0 0 var(--ui-panel-radius);
+    border-right:0
+  }
+  .ui-dialog[data-placement="bottom"] {
+    border-radius:var(--ui-panel-radius) var(--ui-panel-radius) 0 0;
+    border-bottom:0
+  }
   .ui-panel-header,.ui-dialog-heading {
     border-bottom:1px solid var(--il);
     padding-bottom:12px

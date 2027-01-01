@@ -2,6 +2,9 @@
   position: relative;
   z-index: var(--ui-overlay-z);
 }
+.ui-portal:has(.ui-toast-viewport) {
+  z-index: var(--ui-z-toast, 2400);
+}
 .ui-overlay {
   position: fixed;
   inset: 0;
