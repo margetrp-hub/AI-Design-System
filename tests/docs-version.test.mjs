@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 import { parseDesignRecipe } from "../packages/ui/src/core/composition.ts";
+import { extractReleaseNotes } from "../scripts/extract-release-notes.mjs";
 
 const version = JSON.parse(readFileSync("package.json", "utf8")).version;
 
@@ -54,6 +55,18 @@ test("docs component counts, standalone CLI bin, and CI Playwright E2E stay sync
 
   const ciYml = readFileSync(".github/workflows/ci.yml", "utf8");
   assert.ok(ciYml.includes("test:browser"), ".github/workflows/ci.yml must run Playwright test:browser E2E gate");
+
+  const changelog = readFileSync("CHANGELOG.md", "utf8");
+  const releaseNotes = extractReleaseNotes(changelog, version);
+  assert.ok(
+    releaseNotes.length >= 80,
+    `CHANGELOG.md must contain detailed release notes for current version ${version}`,
+  );
+  const releaseYml = readFileSync(".github/workflows/release.yml", "utf8");
+  assert.ok(
+    releaseYml.includes("scripts/extract-release-notes.mjs") && releaseYml.includes("body_path:"),
+    ".github/workflows/release.yml must populate GitHub Release notes from CHANGELOG.md via body_path",
+  );
 });
 
 test("parseDesignRecipe accepts a valid recipe and trims the name", () => {

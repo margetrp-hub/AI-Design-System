@@ -55,6 +55,10 @@ jobs:
           TAG: ${{ inputs.tag || github.ref_name }}
         run: |
           (cd skills && zip -r "../dist/packs/ai-design-system-skill-${TAG}.zip" ai-design-system)
+      - name: Extract release notes from CHANGELOG.md
+        env:
+          TAG: ${{ inputs.tag || github.ref_name }}
+        run: node scripts/extract-release-notes.mjs --version "$TAG" --out dist/release-notes.md
       - name: Attest build provenance for tarballs
         uses: actions/attest-build-provenance@v2
         with:
@@ -62,9 +66,11 @@ jobs:
       - uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ inputs.tag || github.ref_name }}
+          name: Craft UI ${{ inputs.tag || github.ref_name }}
+          body_path: dist/release-notes.md
           files: dist/packs/*
           fail_on_unmatched_files: true
-          generate_release_notes: true
+          generate_release_notes: false
       - name: Upload tarballs artifact for optional npm publish
         uses: actions/upload-artifact@v4
         with:
