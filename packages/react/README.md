@@ -1,4 +1,4 @@
-# @ai-design-system/react (`27.101.2`)
+# @ai-design-system/react (`27.101.3`)
 
 **300** verified React 18/19 production components (sole external runtime dependency: `@radix-ui/react-slot`) organized into layered subpath entries (`@ai-design-system/react/primitives`, `/domain`, `/charts`, `/kinetic`, `/ai`, `/effects`, plus backward-compatible `/core` and root `.`):
 

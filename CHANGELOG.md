@@ -5,6 +5,19 @@ All notable changes to **Craft UI** (`@ai-design-system/*`, by OHLao) are docume
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to Calendar Versioning (`YY.MDD.N`, strict SemVer 2.0.0 without leading month zero — e.g. `26.1230.4` → `27.101.1`, lockstep across all 6 `@ai-design-system/*` packages; migrated from `1.45.4`).
 
+## [27.101.3] - 2027-01-01
+
+### Fixed (Single-Edge Toast/Menu Glass Corners, Donut-Scoped `liquid-glass.css`, Catalog Lazy Font Loading & 60/60 Ubuntu CI Playwright Parity)
+
+- **Clean Single-Edge Toast & Dropdown Menu Corners (`packages/styles/src/primitives/feedback-and-data.css`, `packages/styles/src/liquid-glass.css`)**:
+  - Replaced the corner-bending `border-left: 3px solid` tone stripe on `.ui-toast[data-tone]` with a pure-token inset vertical pill `::before` bar (`inset-block: var(--ui-space-2)`, `inset-inline-start: var(--ui-space-2)`, `width: var(--ui-radius-xs)`) and tightened compact toast/menu corner radius to `min(var(--ui-panel-radius), calc(var(--ui-radius-lg) + var(--ui-radius-sm)))` (`<= 14px`) with `corner-shape: round`.
+  - Added `corner-shape: inherit` to `.ui-liquid-glass::after` and glass panel/dialog/popover specular rims so `::after` never paints a circular arc inside a squircle host, and removed the redundant `::after` mask overlay from `.ui-toast` and `.ui-menu` to eliminate double-edge and scrollable-menu rim artifacts.
+- **Donut-Scoped Liquid Glass Isolation (`packages/styles/src/liquid-glass.css`)**:
+  - Scoped liquid/glass theme rules inside `@scope (.ui-theme[data-ui-material="liquid"], .ui-theme[data-ui-design="glass"]:not([data-ui-material="solid"])) to (.ui-theme)` so nested `<UiTheme material="solid">` or alternate design overrides stay opaque and never inherit parent glass fills or specular borders.
+- **Catalog & CI E2E Stability (`apps/catalog/src/DesignComposer.vue`, `apps/catalog/src/examples/NavigationExamples.vue`, `playwright.config.ts`, `tests/*.spec.ts`)**:
+  - Wired `ensureCatalogFont` watcher in `DesignComposer.vue` so switching body/heading fonts inside the interactive composer loads dynamic webfont chunks on demand; removed the redundant `settings-demo-card` full-row span on the 8th card in `NavigationExamples.vue` to eliminate the orphan half-row grid hole on `/#navigation`.
+  - Stabilized cross-OS Playwright assertions (`prefers-reduced-transparency: no-preference`, resizable drag viewport alignment, hash navigation wait, and single CI retry), achieving **60/60 green** on GitHub Actions Ubuntu Chromium `browser-e2e`.
+
 ## [27.101.2] - 2027-01-01
 
 ### Added & Changed (Route B Community Open-Source Architecture: Radix React Overlay Parity, Standalone `@ohlao/craft-ui` CLI/MCP Package, CI Playwright E2E Gate & Core-30-First Positioning)
