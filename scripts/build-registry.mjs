@@ -36,6 +36,7 @@ export function inputHashes() {
     })) {
       if (["node_modules", "dist"].includes(item.name)) continue;
       const file = slash(path.join(dir, item.name));
+      if (file === "packages/cli") continue;
       if (item.isDirectory()) walk(file);
       else if (/\.(vue|tsx?|m?js|css|json|html|md)$/.test(file))
         files.push(file);

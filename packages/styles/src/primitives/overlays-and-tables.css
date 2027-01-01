@@ -2,6 +2,9 @@
   position: relative;
   z-index: var(--ui-overlay-z);
 }
+.ui-portal[data-floating="true"] {
+  z-index: calc(var(--ui-overlay-z) + 5);
+}
 .ui-portal:has(.ui-toast-viewport) {
   z-index: var(--ui-z-toast, 2400);
 }

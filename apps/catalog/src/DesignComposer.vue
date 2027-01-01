@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, nextTick, onMounted, ref } from "vue";
+import { computed, nextTick, onMounted, ref, watch } from "vue";
 import { Moon, Sun } from "@lucide/vue";
 import {
   UiTheme,
@@ -30,6 +30,7 @@ import {
   type DesignStyle,
 } from "@ai-design-system/ui";
 import { palettes } from "./library";
+import { ensureCatalogFont } from "./font-loader";
 import {
   pushWorkshopUndo,
   setWorkshopFramework,
@@ -50,6 +51,14 @@ const draft = ref<DesignRecipe>(fresh()),
   failureKind = ref(""),
   importText = ref(""),
   focused = ref(false);
+watch(
+  () => [draft.value.theme.font, draft.value.theme.headingFont] as const,
+  ([bodyFont, headingFont]) => {
+    ensureCatalogFont(bodyFont);
+    ensureCatalogFont(headingFont);
+  },
+  { immediate: true },
+);
 const project = ref("设计系统 v2.0"),
   notes = ref("统一组件规范与多端令牌。"),
   reminder = ref(true),

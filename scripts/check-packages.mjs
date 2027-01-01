@@ -19,13 +19,14 @@ const consumer = path.join(root, ".consumer-check");
 const keepConsumer = process.argv.includes("--keep");
 const npmCli = process.env.npm_execpath;
 if (!npmCli) throw Error("Run through npm run check:packages.");
-const packages = [
-  "tokens",
-  "styles",
-  "effects",
-  "stream",
-  "ui",
-  "react",
+const workspaces = [
+  "@ai-design-system/tokens",
+  "@ai-design-system/styles",
+  "@ai-design-system/effects",
+  "@ai-design-system/stream",
+  "@ai-design-system/ui",
+  "@ai-design-system/react",
+  "@ohlao/craft-ui",
 ];
 const npm = (args, cwd, capture = false) =>
   execFileSync(process.execPath, [npmCli, ...args], {
@@ -39,7 +40,7 @@ const packed = JSON.parse(
   npm(
     [
       "pack",
-      ...packages.map((name) => `--workspace=@ai-design-system/${name}`),
+      ...workspaces.map((name) => `--workspace=${name}`),
       "--pack-destination",
       packDir,
       "--json",
@@ -106,10 +107,10 @@ for (const pkg of packed) {
   const installed = realpathSync(path.join(consumer, "node_modules", pkg.name));
   if (!installed.startsWith(consumer + path.sep))
     throw Error(`Package is not independently installed: ${pkg.name}`);
-  const workspace = path.join(
-    root,
-    `packages/${pkg.name.slice("@ai-design-system/".length)}`,
-  );
+  const workspaceDir = pkg.name === "@ohlao/craft-ui"
+    ? "packages/cli"
+    : `packages/${pkg.name.slice("@ai-design-system/".length)}`;
+  const workspace = path.join(root, workspaceDir);
   for (const file of pkg.files) {
     if (
       !readFileSync(path.join(installed, file.path)).equals(
@@ -122,6 +123,26 @@ for (const pkg of packed) {
   }
 }
 npm(["run", "build"], consumer);
+// Verify standalone craft-ui CLI binary executes cleanly outside monorepo
+const cliBin = path.join(consumer, "node_modules", "@ohlao", "craft-ui", "bin", "craft-ui.mjs");
+const briefOut = JSON.parse(
+  execFileSync(process.execPath, [cliBin, "brief", "--framework", "vue"], {
+    cwd: consumer,
+    encoding: "utf8",
+  }),
+);
+if (briefOut.state !== "matched") {
+  throw Error(`Standalone craft-ui brief failed: ${JSON.stringify(briefOut)}`);
+}
+const doctorOut = JSON.parse(
+  execFileSync(process.execPath, [cliBin, "doctor"], {
+    cwd: consumer,
+    encoding: "utf8",
+  }),
+);
+if (doctorOut.state !== "ready" || doctorOut.mode !== "standalone") {
+  throw Error(`Standalone craft-ui doctor failed: ${JSON.stringify(doctorOut)}`);
+}
 const evidence = packed.map((pkg) => ({
   name: pkg.name,
   version: pkg.version,

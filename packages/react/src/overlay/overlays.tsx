@@ -9,49 +9,14 @@ import {
   type KeyboardEvent,
   type ReactNode,
 } from "react";
-import { createPortal } from "react-dom";
+import * as Dialog from "@radix-ui/react-dialog";
+import * as Popover from "@radix-ui/react-popover";
+import * as Tooltip from "@radix-ui/react-tooltip";
 import {
   trackDualSpringIndicator,
   trackFolderTabsIndicator,
 } from "@ai-design-system/effects";
 import { classes, useUiPortalThemeProps, UiButton } from "../primitives/primitives.js";
-
-const overlayStack: symbol[] = [];
-let bodyScrollLockCount = 0;
-let savedBodyOverflow = "";
-
-function pushOverlay(id: symbol) {
-  const idx = overlayStack.indexOf(id);
-  if (idx >= 0) overlayStack.splice(idx, 1);
-  overlayStack.push(id);
-}
-
-function removeOverlay(id: symbol) {
-  const idx = overlayStack.indexOf(id);
-  if (idx >= 0) overlayStack.splice(idx, 1);
-}
-
-function isTopOverlay(id: symbol) {
-  return overlayStack.length === 0 || overlayStack[overlayStack.length - 1] === id;
-}
-
-function lockBodyScroll() {
-  if (typeof document === "undefined") return () => {};
-  if (bodyScrollLockCount === 0) {
-    savedBodyOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-  }
-  bodyScrollLockCount += 1;
-  let released = false;
-  return () => {
-    if (released) return;
-    released = true;
-    bodyScrollLockCount = Math.max(0, bodyScrollLockCount - 1);
-    if (bodyScrollLockCount === 0 && typeof document !== "undefined") {
-      document.body.style.overflow = savedBodyOverflow;
-    }
-  };
-}
 
 export interface UiTabItem {
   value: string;
@@ -256,13 +221,15 @@ export function UiDialog({
   children,
   className,
 }: UiDialogProps) {
-  const titleId = useId();
   const descriptionId = useId();
   const portalProps = useUiPortalThemeProps();
-  const overlayIdRef = useRef<symbol>(Symbol("ui-dialog"));
-  const dialogRef = useRef<HTMLDivElement>(null);
   const openerRef = useRef<HTMLElement | null>(null);
-  const wasOpen = useRef(false);
+  const prevOpenRef = useRef(false);
+
+  if (open && !prevOpenRef.current && typeof document !== "undefined") {
+    openerRef.current = document.activeElement as HTMLElement | null;
+  }
+  prevOpenRef.current = open;
 
   function requestClose() {
     if (preventClose) {
@@ -272,112 +239,77 @@ export function UiDialog({
     onOpenChange(false);
   }
 
-  useEffect(() => {
-    if (typeof document === "undefined") return;
-    if (open && !wasOpen.current) {
-      openerRef.current = document.activeElement as HTMLElement | null;
-      wasOpen.current = true;
-      const timer = requestAnimationFrame(() => {
-        const focusable = dialogRef.current?.querySelector<HTMLElement>(FOCUSABLE_SELECTOR);
-        (focusable ?? dialogRef.current)?.focus();
-      });
-      return () => cancelAnimationFrame(timer);
-    }
-    if (!open && wasOpen.current) {
-      wasOpen.current = false;
-      const target = returnFocus ?? openerRef.current;
-      if (target?.isConnected) target.focus();
-    }
-  }, [open, returnFocus]);
-
-  useEffect(() => {
-    if (!open || typeof document === "undefined") return;
-    const overlayId = overlayIdRef.current;
-    pushOverlay(overlayId);
-    const unlockScroll = lockBodyScroll();
-    const onKeyDown = (event: globalThis.KeyboardEvent) => {
-      if (!isTopOverlay(overlayId)) return;
-      if (event.key === "Escape") {
-        event.preventDefault();
-        if (preventClose) onCloseRequest?.();
-        else onOpenChange(false);
-        return;
-      }
-      if (event.key === "Tab" && dialogRef.current) {
-        const focusables = Array.from(
-          dialogRef.current.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR),
-        ).filter((el) => el.offsetParent !== null || el === document.activeElement);
-        if (!focusables.length) {
-          event.preventDefault();
-          dialogRef.current.focus();
+  return (
+    <Dialog.Root
+      open={open}
+      onOpenChange={(next) => {
+        if (!next && preventClose) {
+          onCloseRequest?.();
           return;
         }
-        const first = focusables[0];
-        const last = focusables[focusables.length - 1];
-        const active = document.activeElement as HTMLElement | null;
-        if (event.shiftKey) {
-          if (!active || active === first || !dialogRef.current.contains(active)) {
-            event.preventDefault();
-            last.focus();
-          }
-        } else if (!active || active === last || !dialogRef.current.contains(active)) {
-          event.preventDefault();
-          first.focus();
-        }
-      }
-    };
-    document.addEventListener("keydown", onKeyDown);
-    return () => {
-      document.removeEventListener("keydown", onKeyDown);
-      removeOverlay(overlayId);
-      unlockScroll();
-    };
-  }, [open, preventClose, onCloseRequest, onOpenChange]);
-
-  if (!open || typeof document === "undefined") return null;
-
-  return createPortal(
-    <div {...portalProps}>
-      <div className="ui-overlay" onClick={requestClose} />
-      <div
-        ref={dialogRef}
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby={titleId}
-        aria-describedby={description ? descriptionId : undefined}
-        tabIndex={-1}
-        data-placement={placement}
-        data-state="open"
-        className={classes("ui-dialog", className)}
-      >
-        <div className="ui-dialog-heading">
-          <div>
-            <h2 id={titleId} className="ui-dialog-title">
-              {title}
-            </h2>
-            {description ? (
-              <p id={descriptionId} className="ui-dialog-description">
-                {description}
-              </p>
-            ) : null}
-          </div>
-          <div className="ui-dialog-head-actions">
-            {headerActions}
-            <UiButton
-              type="button"
-              variant="ghost"
-              aria-label="关闭对话框"
-              onClick={requestClose}
-            >
-              ×
-            </UiButton>
-          </div>
+        onOpenChange(next);
+      }}
+    >
+      <Dialog.Portal>
+        <div {...portalProps}>
+          <Dialog.Overlay className="ui-overlay" />
+          <Dialog.Content
+            aria-describedby={description ? descriptionId : undefined}
+            data-placement={placement}
+            className={classes("ui-dialog", className)}
+            onEscapeKeyDown={(event) => {
+              if (preventClose) {
+                event.preventDefault();
+                onCloseRequest?.();
+              }
+            }}
+            onPointerDownOutside={(event) => {
+              if (preventClose) {
+                event.preventDefault();
+                onCloseRequest?.();
+              }
+            }}
+            onInteractOutside={(event) => {
+              if (preventClose) {
+                event.preventDefault();
+                onCloseRequest?.();
+              }
+            }}
+            onCloseAutoFocus={(event) => {
+              const target = returnFocus ?? openerRef.current;
+              if (target?.isConnected) {
+                event.preventDefault();
+                target.focus();
+              }
+            }}
+          >
+            <div className="ui-dialog-heading">
+              <div>
+                <Dialog.Title className="ui-dialog-title">{title}</Dialog.Title>
+                {description ? (
+                  <Dialog.Description id={descriptionId} className="ui-dialog-description">
+                    {description}
+                  </Dialog.Description>
+                ) : null}
+              </div>
+              <div className="ui-dialog-head-actions">
+                {headerActions}
+                <UiButton
+                  type="button"
+                  variant="ghost"
+                  aria-label="关闭对话框"
+                  onClick={requestClose}
+                >
+                  ×
+                </UiButton>
+              </div>
+            </div>
+            {children}
+            {footer && <div className="ui-dialog-footer">{footer}</div>}
+          </Dialog.Content>
         </div>
-        {children}
-        {footer && <div className="ui-dialog-footer">{footer}</div>}
-      </div>
-    </div>,
-    document.body,
+      </Dialog.Portal>
+    </Dialog.Root>
   );
 }
 
@@ -561,104 +493,29 @@ export function UiTooltip({
   children,
   className,
 }: UiTooltipProps) {
-  const tipId = useId();
-  const [open, setOpen] = useState(false);
-  const [floatingStyle, setFloatingStyle] = useState<CSSProperties>(() =>
-    computeFloatingStyle(null, side, "center", 220),
-  );
-  const anchorRef = useRef<HTMLSpanElement>(null);
-  const delayTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const portalProps = useUiPortalThemeProps();
-
-  const updatePos = useCallback(() => {
-    setFloatingStyle(computeFloatingStyle(anchorRef.current, side, "center", 220));
-  }, [side]);
-
-  const clearTimer = useCallback(() => {
-    if (delayTimerRef.current !== null) {
-      clearTimeout(delayTimerRef.current);
-      delayTimerRef.current = null;
-    }
-  }, []);
-
-  const showTip = useCallback(() => {
-    clearTimer();
-    const wait = Number.isFinite(delay) && delay > 0 ? delay : 0;
-    if (wait === 0) {
-      updatePos();
-      setOpen(true);
-      return;
-    }
-    delayTimerRef.current = setTimeout(() => {
-      delayTimerRef.current = null;
-      updatePos();
-      setOpen(true);
-    }, wait);
-  }, [clearTimer, delay, updatePos]);
-
-  const hideTip = useCallback(() => {
-    clearTimer();
-    setOpen(false);
-  }, [clearTimer]);
-
-  useEffect(() => clearTimer, [clearTimer]);
-
-  useEffect(() => {
-    if (!open || typeof document === "undefined") return;
-    updatePos();
-    let posRaf = 0;
-    const schedulePos = () => {
-      if (!posRaf) {
-        posRaf = requestAnimationFrame(() => {
-          posRaf = 0;
-          updatePos();
-        });
-      }
-    };
-    const onKeyDown = (event: globalThis.KeyboardEvent) => {
-      if (event.key === "Escape") hideTip();
-    };
-    document.addEventListener("keydown", onKeyDown);
-    window.addEventListener("resize", schedulePos, { passive: true });
-    window.addEventListener("scroll", schedulePos, { capture: true, passive: true });
-    return () => {
-      cancelAnimationFrame(posRaf);
-      document.removeEventListener("keydown", onKeyDown);
-      window.removeEventListener("resize", schedulePos);
-      window.removeEventListener("scroll", schedulePos, true);
-    };
-  }, [open, updatePos, hideTip]);
+  const wait = Number.isFinite(delay) && delay >= 0 ? delay : 0;
 
   return (
-    <span
-      ref={anchorRef}
-      style={{ display: "inline-flex" }}
-      aria-describedby={open ? tipId : undefined}
-      onMouseEnter={showTip}
-      onMouseLeave={hideTip}
-      onFocus={showTip}
-      onBlur={hideTip}
-    >
-      {children}
-      {open &&
-        typeof document !== "undefined" &&
-        createPortal(
-          <div {...portalProps}>
-            <div style={floatingStyle}>
-              <div
-                id={tipId}
-                role="tooltip"
-                data-side={side}
-                data-state="delayed-open"
-                className={classes("ui-tooltip", className)}
-              >
-                {text}
-              </div>
-            </div>
-          </div>,
-          document.body,
-        )}
-    </span>
+    <Tooltip.Provider delayDuration={wait}>
+      <Tooltip.Root>
+        <Tooltip.Trigger asChild>
+          <span style={{ display: "inline-flex" }}>{children}</span>
+        </Tooltip.Trigger>
+        <Tooltip.Portal>
+          <div {...portalProps} data-floating="true">
+            <Tooltip.Content
+              side={side}
+              sideOffset={8}
+              collisionPadding={12}
+              className={classes("ui-tooltip", className)}
+            >
+              {text}
+            </Tooltip.Content>
+          </div>
+        </Tooltip.Portal>
+      </Tooltip.Root>
+    </Tooltip.Provider>
   );
 }
 
@@ -688,12 +545,7 @@ export function UiPopover({
   const titleId = useId();
   const [internal, setInternal] = useState(defaultOpen);
   const currentOpen = open !== undefined ? open : internal;
-  const [floatingStyle, setFloatingStyle] = useState<CSSProperties>(() =>
-    computeFloatingStyle(null, side, align, 320),
-  );
   const anchorRef = useRef<HTMLSpanElement>(null);
-  const contentRef = useRef<HTMLDivElement>(null);
-  const overlayIdRef = useRef<symbol>(Symbol("ui-popover"));
   const portalProps = useUiPortalThemeProps();
 
   const setOpenState = useCallback(
@@ -705,92 +557,38 @@ export function UiPopover({
     [open, onOpenChange],
   );
 
-  const updatePos = useCallback(() => {
-    setFloatingStyle(computeFloatingStyle(anchorRef.current, side, align, 320));
-  }, [side, align]);
-
-  useEffect(() => {
-    if (!currentOpen || typeof document === "undefined") return;
-    const overlayId = overlayIdRef.current;
-    pushOverlay(overlayId);
-    updatePos();
-    const onKeyDown = (event: globalThis.KeyboardEvent) => {
-      if (!isTopOverlay(overlayId)) return;
-      if (event.key === "Escape") {
-        event.preventDefault();
-        event.stopImmediatePropagation?.();
-        setOpenState(false, true);
-      }
-    };
-    const onPointerDown = (event: PointerEvent) => {
-      if (!isTopOverlay(overlayId)) return;
-      const target = event.target as Node | null;
-      if (
-        target &&
-        !anchorRef.current?.contains(target) &&
-        !contentRef.current?.contains(target)
-      ) {
-        setOpenState(false, false);
-      }
-    };
-    let posRaf = 0;
-    const schedulePos = () => {
-      if (!posRaf) {
-        posRaf = requestAnimationFrame(() => {
-          posRaf = 0;
-          updatePos();
-        });
-      }
-    };
-    document.addEventListener("keydown", onKeyDown);
-    document.addEventListener("pointerdown", onPointerDown);
-    window.addEventListener("resize", schedulePos, { passive: true });
-    window.addEventListener("scroll", schedulePos, { capture: true, passive: true });
-    return () => {
-      cancelAnimationFrame(posRaf);
-      document.removeEventListener("keydown", onKeyDown);
-      document.removeEventListener("pointerdown", onPointerDown);
-      window.removeEventListener("resize", schedulePos);
-      window.removeEventListener("scroll", schedulePos, true);
-      removeOverlay(overlayId);
-    };
-  }, [currentOpen, updatePos, setOpenState]);
-
   return (
-    <>
-      <span
-        ref={anchorRef}
-        style={{ display: "inline-flex" }}
-        aria-expanded={currentOpen}
-        onClick={() => setOpenState(!currentOpen, currentOpen)}
-      >
-        {trigger}
-      </span>
-      {currentOpen &&
-        typeof document !== "undefined" &&
-        createPortal(
-          <div {...portalProps}>
-            <div style={floatingStyle}>
-              <div
-                ref={contentRef}
-                role="dialog"
-                aria-labelledby={titleId}
-                data-side={side}
-                data-state="open"
-                className={classes("ui-popover", className)}
-              >
-                <span id={titleId} className="ui-sr-only">
-                  {label}
-                </span>
-                {typeof children === "function"
-                  ? children({ close: () => setOpenState(false, true) })
-                  : children}
-              </div>
-            </div>
-          </div>,
-          document.body,
-        )}
-    </>
+    <Popover.Root open={currentOpen} onOpenChange={(next) => setOpenState(next)}>
+      <Popover.Trigger asChild>
+        <span ref={anchorRef} style={{ display: "inline-flex" }}>
+          {trigger}
+        </span>
+      </Popover.Trigger>
+      <Popover.Portal>
+        <div {...portalProps} data-floating="true">
+          <Popover.Content
+            role="dialog"
+            aria-labelledby={titleId}
+            side={side}
+            align={align}
+            sideOffset={8}
+            collisionPadding={12}
+            className={classes("ui-popover", className)}
+            onCloseAutoFocus={(event) => {
+              event.preventDefault();
+              focusTriggerTarget(anchorRef.current);
+            }}
+          >
+            <span id={titleId} className="ui-sr-only">
+              {label}
+            </span>
+            {typeof children === "function"
+              ? children({ close: () => setOpenState(false, true) })
+              : children}
+          </Popover.Content>
+        </div>
+      </Popover.Portal>
+    </Popover.Root>
   );
 }
 
@@ -839,13 +637,8 @@ export function UiPopconfirm({
   const descId = useId();
   const [internal, setInternal] = useState(defaultOpen);
   const currentOpen = open !== undefined ? open : internal;
-  const [floatingStyle, setFloatingStyle] = useState<CSSProperties>(() =>
-    computeFloatingStyle(null, side, align, 296),
-  );
   const anchorRef = useRef<HTMLSpanElement>(null);
-  const contentRef = useRef<HTMLDivElement>(null);
   const cancelBtnRef = useRef<HTMLButtonElement>(null);
-  const overlayIdRef = useRef<symbol>(Symbol("ui-popconfirm"));
   const portalProps = useUiPortalThemeProps();
 
   const setOpenState = useCallback(
@@ -857,129 +650,79 @@ export function UiPopconfirm({
     [open, onOpenChange],
   );
 
-  const updatePos = useCallback(() => {
-    setFloatingStyle(computeFloatingStyle(anchorRef.current, side, align, 296));
-  }, [side, align]);
-
-  useEffect(() => {
-    if (!currentOpen || typeof document === "undefined") return;
-    const overlayId = overlayIdRef.current;
-    pushOverlay(overlayId);
-    updatePos();
-    const timer = requestAnimationFrame(() => cancelBtnRef.current?.focus());
-    const onKeyDown = (event: globalThis.KeyboardEvent) => {
-      if (!isTopOverlay(overlayId)) return;
-      if (event.key === "Escape") {
-        event.preventDefault();
-        event.stopImmediatePropagation?.();
-        onCancel?.();
-        setOpenState(false, true);
-      }
-    };
-    const onPointerDown = (event: PointerEvent) => {
-      if (!isTopOverlay(overlayId)) return;
-      const target = event.target as Node | null;
-      if (
-        target &&
-        !anchorRef.current?.contains(target) &&
-        !contentRef.current?.contains(target)
-      ) {
-        setOpenState(false, false);
-      }
-    };
-    let posRaf = 0;
-    const schedulePos = () => {
-      if (!posRaf) {
-        posRaf = requestAnimationFrame(() => {
-          posRaf = 0;
-          updatePos();
-        });
-      }
-    };
-    document.addEventListener("keydown", onKeyDown);
-    document.addEventListener("pointerdown", onPointerDown);
-    window.addEventListener("resize", schedulePos, { passive: true });
-    window.addEventListener("scroll", schedulePos, { capture: true, passive: true });
-    return () => {
-      cancelAnimationFrame(timer);
-      cancelAnimationFrame(posRaf);
-      document.removeEventListener("keydown", onKeyDown);
-      document.removeEventListener("pointerdown", onPointerDown);
-      window.removeEventListener("resize", schedulePos);
-      window.removeEventListener("scroll", schedulePos, true);
-      removeOverlay(overlayId);
-    };
-  }, [currentOpen, updatePos, onCancel, setOpenState]);
-
   return (
-    <>
-      <span
-        ref={anchorRef}
-        style={{ display: "inline-flex" }}
-        aria-expanded={currentOpen}
-        onClick={() => setOpenState(!currentOpen, currentOpen)}
-      >
-        {trigger}
-      </span>
-      {currentOpen &&
-        typeof document !== "undefined" &&
-        createPortal(
-          <div {...portalProps}>
-            <div style={floatingStyle}>
-              <div
-                ref={contentRef}
-                role="alertdialog"
-                aria-labelledby={titleId}
-                aria-describedby={description ? descId : undefined}
-                data-tone={tone}
-                data-side={side}
-                data-state="open"
-                className={classes("ui-popconfirm", className)}
-              >
-                <div className="ui-popconfirm-head">
-                  <span className="ui-popconfirm-icon" aria-hidden="true">
-                    {tone === "default" ? "i" : "!"}
-                  </span>
-                  <div className="ui-popconfirm-copy">
-                    <strong id={titleId}>{title}</strong>
-                    {description && <p id={descId}>{description}</p>}
-                    {children}
-                  </div>
-                </div>
-                <div className="ui-popconfirm-actions">
-                  <UiButton
-                    ref={cancelBtnRef}
-                    type="button"
-                    size="sm"
-                    variant="secondary"
-                    disabled={loading}
-                    onClick={() => {
-                      onCancel?.();
-                      setOpenState(false, true);
-                    }}
-                  >
-                    {cancelLabel}
-                  </UiButton>
-                  <UiButton
-                    type="button"
-                    size="sm"
-                    variant={tone === "danger" ? "danger" : "primary"}
-                    loading={loading}
-                    disabled={disabled}
-                    onClick={() => {
-                      if (disabled || loading) return;
-                      onConfirm?.();
-                      if (closeOnConfirm) setOpenState(false, true);
-                    }}
-                  >
-                    {confirmLabel}
-                  </UiButton>
-                </div>
+    <Popover.Root open={currentOpen} onOpenChange={(next) => setOpenState(next)}>
+      <Popover.Trigger asChild>
+        <span ref={anchorRef} style={{ display: "inline-flex" }}>
+          {trigger}
+        </span>
+      </Popover.Trigger>
+      <Popover.Portal>
+        <div {...portalProps} data-floating="true">
+          <Popover.Content
+            role="alertdialog"
+            aria-labelledby={titleId}
+            aria-describedby={description ? descId : undefined}
+            data-tone={tone}
+            side={side}
+            align={align}
+            sideOffset={8}
+            collisionPadding={12}
+            className={classes("ui-popconfirm", className)}
+            onOpenAutoFocus={(event) => {
+              event.preventDefault();
+              cancelBtnRef.current?.focus();
+            }}
+            onEscapeKeyDown={() => {
+              onCancel?.();
+            }}
+            onCloseAutoFocus={(event) => {
+              event.preventDefault();
+              focusTriggerTarget(anchorRef.current);
+            }}
+          >
+            <div className="ui-popconfirm-head">
+              <span className="ui-popconfirm-icon" aria-hidden="true">
+                {tone === "default" ? "i" : "!"}
+              </span>
+              <div className="ui-popconfirm-copy">
+                <strong id={titleId}>{title}</strong>
+                {description && <p id={descId}>{description}</p>}
+                {children}
               </div>
             </div>
-          </div>,
-          document.body,
-        )}
-    </>
+            <div className="ui-popconfirm-actions">
+              <UiButton
+                ref={cancelBtnRef}
+                type="button"
+                size="sm"
+                variant="secondary"
+                disabled={loading}
+                onClick={() => {
+                  onCancel?.();
+                  setOpenState(false, true);
+                }}
+              >
+                {cancelLabel}
+              </UiButton>
+              <UiButton
+                type="button"
+                size="sm"
+                variant={tone === "danger" ? "danger" : "primary"}
+                loading={loading}
+                disabled={disabled}
+                onClick={() => {
+                  if (disabled || loading) return;
+                  onConfirm?.();
+                  if (closeOnConfirm) setOpenState(false, true);
+                }}
+              >
+                {confirmLabel}
+              </UiButton>
+            </div>
+          </Popover.Content>
+        </div>
+      </Popover.Portal>
+    </Popover.Root>
   );
 }

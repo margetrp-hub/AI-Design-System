@@ -1,0 +1,42 @@
+{
+  "name": "@ohlao/craft-ui",
+  "version": "27.101.2",
+  "author": "OHLao",
+  "type": "module",
+  "description": "Zero-dependency CLI and native stdio MCP server for Craft UI (Core 30 + 4 themes + aesthetic/downstream guardrails)",
+  "publishConfig": {
+    "access": "public"
+  },
+  "bin": {
+    "craft-ui": "./bin/craft-ui.mjs",
+    "craft-ui-mcp": "./bin/craft-ui-mcp.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "files": [
+    "bin",
+    "lib",
+    "registry",
+    "llms.txt",
+    "DESIGN.md",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "craft-ui",
+    "design-system",
+    "mcp",
+    "cli",
+    "vue",
+    "react",
+    "ai-design-system"
+  ],
+  "license": "MIT",
+  "homepage": "https://ohlao.github.io/CraftUI/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ohlao/CraftUI.git",
+    "directory": "packages/cli"
+  }
+}

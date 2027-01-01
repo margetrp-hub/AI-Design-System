@@ -32,6 +32,30 @@ test("baseline docs carry the current package version", () => {
   );
 });
 
+test("docs component counts, standalone CLI bin, and CI Playwright E2E stay synced with manifest", () => {
+  const manifest = JSON.parse(readFileSync("registry/manifest.json", "utf8"));
+  const components = manifest.items.filter((i) => i.kind === "component");
+  const vueCount = components.filter((i) => i.framework === "vue").length;
+  const reactCount = components.filter((i) => i.framework === "react").length;
+  const totalCount = components.length;
+
+  for (const file of ["docs/components.md", "docs/mcp.md", "README.md", "README.en.md"]) {
+    const text = readFileSync(file, "utf8");
+    assert.ok(text.includes(String(totalCount)), `${file} must match manifest total component count (${totalCount})`);
+    assert.ok(text.includes(String(vueCount)), `${file} must match manifest Vue count (${vueCount})`);
+    assert.ok(text.includes(String(reactCount)), `${file} must match manifest React count (${reactCount})`);
+  }
+
+  const cliPkg = JSON.parse(readFileSync("packages/cli/package.json", "utf8"));
+  assert.equal(cliPkg.name, "@ohlao/craft-ui");
+  assert.equal(cliPkg.publishConfig?.access, "public");
+  assert.ok(cliPkg.bin?.["craft-ui"], "packages/cli/package.json must expose craft-ui bin");
+  assert.ok(cliPkg.bin?.["craft-ui-mcp"], "packages/cli/package.json must expose craft-ui-mcp bin");
+
+  const ciYml = readFileSync(".github/workflows/ci.yml", "utf8");
+  assert.ok(ciYml.includes("test:browser"), ".github/workflows/ci.yml must run Playwright test:browser E2E gate");
+});
+
 test("parseDesignRecipe accepts a valid recipe and trims the name", () => {
   const recipe = parseDesignRecipe({
     version: 1,

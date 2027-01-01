@@ -261,25 +261,29 @@ test("data table keeps ID selection through sorting, filtering, pagination and f
   await expect(
     table.getByRole("columnheader", { name: "用量" }),
   ).toHaveAttribute("aria-sort", "descending");
-  await table
-    .getByRole("textbox", { name: "搜索", exact: true })
-    .fill("产品设计");
+  const filterBar = page.getByRole("region", { name: "筛选", exact: true });
+  const searchBox = filterBar.getByRole("searchbox", {
+    name: "筛选搜索",
+    exact: true,
+  });
+  await searchBox.fill("产品设计");
   await expect(table.getByText("已选择 2 项")).toBeVisible();
-  await table.getByRole("combobox", { name: "状态演示" }).selectOption("error");
+  await filterBar
+    .getByRole("combobox", { name: "状态演示" })
+    .selectOption("error");
   await expect(table.getByText("加载未完成")).toBeVisible();
   await table.getByRole("button", { name: "重试加载" }).click();
   await expect(table.getByText("加载未完成")).not.toBeVisible();
   await expect(table.getByText("已选择 2 项")).toBeVisible();
-  await table
-    .getByRole("textbox", { name: "搜索", exact: true })
-    .fill("不存在");
-  await expect(table.getByText("没有匹配的结果")).toBeVisible();
-  await table.getByRole("button", { name: "清除搜索", exact: true }).click();
+  await searchBox.fill("不存在");
+  await expect(table.getByText("暂无记录")).toBeVisible();
+  await searchBox.press("Escape");
+  await expect(searchBox).toHaveValue("");
   await table.getByRole("button", { name: "清除选择", exact: true }).click();
-  await expect(table.getByText("已选择 0 项")).toBeVisible();
+  await expect(table.getByText(/已选择/)).toHaveCount(0);
   await table.getByRole("combobox", { name: "每页" }).selectOption("20");
   await expect(table.getByRole("row")).toHaveCount(21);
-  await table
+  await filterBar
     .getByRole("combobox", { name: "状态演示" })
     .selectOption("refreshing");
   await expect(table.getByText("正在刷新，保留现有数据…")).toBeVisible();
@@ -301,10 +305,16 @@ test("feedback has measured progress, unknown progress and dismissible notificat
   await expect(
     page.getByText("失败通知示例", { exact: true }),
   ).not.toBeVisible();
-  await page.getByRole("slider", { name: "演示进度" }).fill("83");
+  const progressSlider = page.getByRole("slider", { name: "演示进度" });
+  await progressSlider.focus();
+  await progressSlider.press("End");
   await expect(
     page.getByRole("progressbar", { name: "可调节的进度示例" }),
-  ).toHaveAttribute("aria-valuenow", "83");
+  ).toHaveAttribute("aria-valuenow", "100");
+  await progressSlider.press("ArrowLeft");
+  await expect(
+    page.getByRole("progressbar", { name: "可调节的进度示例" }),
+  ).toHaveAttribute("aria-valuenow", "99");
   await expect(
     page.getByRole("progressbar", { name: "未知总量示例" }),
   ).not.toHaveAttribute("aria-valuenow", /./);

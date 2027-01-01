@@ -1,4 +1,4 @@
-# @ai-design-system/ui (`27.101.1`)
+# @ai-design-system/ui (`27.101.2`)
 
 **310** verified Vue 3 production components organized into layered subpath entries (`@ai-design-system/ui/primitives`, `/domain`, `/charts`, `/kinetic`, `/ai`, `/effects`, `/studio`, plus backward-compatible `/core` and root `.`):
 

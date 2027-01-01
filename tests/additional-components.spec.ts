@@ -87,7 +87,7 @@ test("tags add, reject duplicates and remove without submitting", async ({
   await tags.fill("复用");
   await tags.press("Enter");
   await expect(
-    page.getByText("标签重复或已达数量上限，请修改后重试。"),
+    page.getByText("这个标签已经有了，换一个试试。"),
   ).toBeVisible();
   await expect(page.getByText("当前 3 / 5 个标签")).toBeVisible();
   await page.getByRole("button", { name: "删除标签 复用" }).click();

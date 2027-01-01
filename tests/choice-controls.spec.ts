@@ -38,8 +38,8 @@ test("quantity boundaries, empty recovery, locale and readonly preserve meaning"
   await expect(seats).toHaveValue("3");
   const decimal = page.getByRole("spinbutton", { name: "预计时长" });
   await decimal.press("ArrowUp");
-  await expect(decimal).toHaveValue("1,75");
-  await decimal.fill("2,5");
+  await expect(decimal).toHaveValue("1.75");
+  await decimal.fill("2.5");
   await decimal.press("Tab");
   await expect(decimal).toHaveAttribute("aria-valuenow", "2.5");
   const readonly = page.getByRole("spinbutton", { name: "已分配席位" });
@@ -114,10 +114,6 @@ test("astryx is independently composed and controls reflow with dark enlarged ty
   await page.goto("/#forms");
   await page.getByRole("button", { name: "快捷外观设置" }).click();
   await page.getByRole("button", { name: /^温润纸墨/ }).click();
-  await page
-    .getByRole("group", { name: "点缀色" })
-    .getByRole("button", { name: "翡翠绿", exact: true })
-    .click();
   await page
     .getByRole("group", { name: "字体大小" })
     .getByRole("button", { name: "特大", exact: true })

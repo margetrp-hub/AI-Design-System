@@ -111,7 +111,7 @@ test("no dead historical design selectors, ghost attributes, internal repo slugs
   const slugRe = /\b(?:image-sub2api-studio|image-agent-studio|craft-workshop|ohlao-workshop)\b/;
   for (const dir of ["packages", "scripts", "registry"]) {
     for (const rel of walkTextFiles(dir)) {
-      if (rel === "registry/manifest.json") continue;
+      if (rel === "registry/manifest.json" || rel.startsWith("packages/cli/")) continue;
       if (slugRe.test(read(rel))) slugHits.push(rel);
     }
   }

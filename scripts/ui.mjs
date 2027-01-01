@@ -17,10 +17,18 @@ import {
 } from "./lib/ui-engine.mjs";
 
 const USAGE =
-  "Usage: npm run ui -- <find|show|list|prompt|install|brief> --framework <vue|react> [--layer <core|ai|effects|studio>] [--dir vendor] [--page <landing|admin|settings|ai|auth>] [--design <name>] [--raw] [--markdown] [query]; npm run ui -- sync --target <dir> [--mode <tgz|css|workspace>] [--framework <vue|react>] [--dry-run]; npm run ui -- audit [targetPath] [--downstream] [--raw]; npm run ui -- optimize [targetPath] [--fix] [--raw]; npm run ui -- doctor";
+  "Usage: craft-ui <find|show|list|prompt|install|brief> --framework <vue|react> [--layer <core|ai|effects|studio>] [--dir vendor] [--page <landing|admin|settings|ai|auth>] [--design <name>] [--raw] [--markdown] [query]; craft-ui sync --target <dir> [--mode <tgz|css|workspace>] [--framework <vue|react>] [--dry-run]; craft-ui audit [targetPath] [--downstream] [--raw]; craft-ui optimize [targetPath] [--fix] [--raw]; craft-ui doctor; craft-ui mcp";
 
 const args = process.argv.slice(2);
 const command = args.shift();
+
+if (command === "mcp") {
+  await import("./mcp-server.mjs");
+} else {
+  runCli();
+}
+
+function runCli() {
 
 function emitAndExit(result, raw = false) {
   if (raw && result.rawText !== undefined) {
@@ -175,3 +183,4 @@ if (command === "prompt") {
 }
 
 emitAndExit(runFind({ framework, layer, query }));
+}

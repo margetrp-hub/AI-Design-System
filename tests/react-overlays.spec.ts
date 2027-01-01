@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-test("React nested overlay closes only the topmost layer on Escape and restores focus", async ({
+test("React Radix Dialog traps Tab/Shift+Tab focus and nested Popconfirm closes topmost layer on Escape", async ({
   page,
 }) => {
   await page.goto(`${process.env.UI_EXAMPLES_URL || "http://127.0.0.1:4319"}/react/`);
@@ -14,6 +14,15 @@ test("React nested overlay closes only the topmost layer on Escape and restores 
   const dialog = page.getByRole("dialog", { name: "工作室预览" });
   await expect(dialog).toBeVisible();
   await expect(dialog.getByText("嵌套浮层栈验证工作室", { exact: true })).toBeVisible();
+
+  // Verify Radix Dialog focus trap keeps Tab & Shift+Tab strictly inside dialog
+  for (let i = 0; i < 6; i++) {
+    await page.keyboard.press("Tab");
+    const inside = await dialog.evaluate((el) => el.contains(document.activeElement));
+    expect(inside).toBe(true);
+  }
+  await page.keyboard.press("Shift+Tab");
+  expect(await dialog.evaluate((el) => el.contains(document.activeElement))).toBe(true);
 
   const resetTrigger = dialog.getByRole("button", { name: "重置示例草稿", exact: true });
   await resetTrigger.click();

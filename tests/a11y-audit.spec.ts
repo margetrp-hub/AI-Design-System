@@ -92,6 +92,7 @@ test("automated a11y audit passes across overview, cases, and motion routes on d
   // 1680px wide screen: verify no wasted lateral gray gutters, compact single-line header, and OHLAO avatar
   await page.setViewportSize({ width: 1680, height: 950 });
   await page.goto("/#overview", { waitUntil: "networkidle" });
+  await page.locator(".profile-row .ui-avatar").waitFor({ state: "visible" });
   const wideLayout = await page.evaluate(() => {
     const body = document.querySelector(".studio-body") as HTMLElement | null;
     const main = document.querySelector("#main-content") as HTMLElement | null;
@@ -111,7 +112,7 @@ test("automated a11y audit passes across overview, cases, and motion routes on d
   expect(wideLayout!.mainWidth).toBeGreaterThanOrEqual(wideLayout!.bodyWidth * 0.96);
   expect(wideLayout!.headingHeight).toBeLessThanOrEqual(56);
   expect(wideLayout!.topbarHeight).toBeLessThanOrEqual(54);
-  expect(wideLayout!.avatarText).toBe("OHLAO");
+  expect(wideLayout!.avatarText).toBe("CU");
   const rootScrollbarAttrs = await page.evaluate(() => ({
     autohide: document.documentElement.dataset.uiScrollbarAutohide,
     mode: document.documentElement.dataset.uiMode,

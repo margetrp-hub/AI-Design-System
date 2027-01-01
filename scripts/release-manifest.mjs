@@ -2,7 +2,7 @@
 // Generate SHA256SUMS + release-manifest.json for dist/packs/*.tgz.
 //
 // Usage: node scripts/release-manifest.mjs [--packs-dir dist/packs]
-//        [--repo ohlao/CraftUI] [--version 27.101.1]
+//        [--repo ohlao/CraftUI] [--version 27.101.2]
 // Version defaults to the root package.json version. Every tarball must be
 // named ai-design-system-<pkg>-<version>.tgz with the same version; a
 // mismatch fails the release instead of publishing a mixed set.
@@ -24,14 +24,24 @@ const version = opt(
   "--version",
   JSON.parse(readFileSync(path.join(root, "package.json"), "utf8")).version,
 );
-const expectedPkgs = ["tokens", "styles", "effects", "stream", "ui", "react"];
+const expectedPkgs = [
+  "@ai-design-system/tokens",
+  "@ai-design-system/styles",
+  "@ai-design-system/effects",
+  "@ai-design-system/stream",
+  "@ai-design-system/ui",
+  "@ai-design-system/react",
+  "@ohlao/craft-ui",
+];
 
 const files = readdirSync(packsDir).filter((f) => f.endsWith(".tgz")).sort();
 const packages = [];
 for (const file of files) {
-  const m = file.match(/^ai-design-system-([a-z]+)-(.+)\.tgz$/);
-  if (!m) throw new Error(`Unexpected tarball name: ${file}`);
-  const [, pkg, fileVersion] = m;
+  const scoped = file.match(/^ai-design-system-([a-z]+)-(.+)\.tgz$/);
+  const cli = file.match(/^ohlao-craft-ui-(.+)\.tgz$/);
+  if (!scoped && !cli) throw new Error(`Unexpected tarball name: ${file}`);
+  const pkgName = scoped ? `@ai-design-system/${scoped[1]}` : "@ohlao/craft-ui";
+  const fileVersion = scoped ? scoped[2] : cli[1];
   if (fileVersion !== version) {
     throw new Error(
       `Tarball ${file} is version ${fileVersion}, expected ${version}. ` +
@@ -40,7 +50,7 @@ for (const file of files) {
   }
   const bytes = readFileSync(path.join(packsDir, file));
   packages.push({
-    name: `@ai-design-system/${pkg}`,
+    name: pkgName,
     version,
     file,
     bytes: bytes.length,
@@ -49,7 +59,7 @@ for (const file of files) {
   });
 }
 const missing = expectedPkgs.filter(
-  (p) => !packages.some((pkg) => pkg.name === `@ai-design-system/${p}`),
+  (name) => !packages.some((pkg) => pkg.name === name),
 );
 if (missing.length) {
   throw new Error(`Missing tarballs for: ${missing.join(", ")} (run npm run pack:all first)`);

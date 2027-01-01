@@ -21,6 +21,7 @@ import {
   type BottomNavKineticVariantMeta,
 } from "@ai-design-system/effects";
 import { classes, useUiPortalThemeProps } from "../primitives/primitives.js";
+import * as DropdownMenu from "@radix-ui/react-dropdown-menu";
 import { computeFloatingStyle, focusTriggerTarget, UiDialog } from "../overlay/overlays.js";
 import type { UiOption } from "../forms/forms.js";
 import { UiIcon, type UiIconName } from "../motion/micro.js";
@@ -54,166 +55,54 @@ export function UiDropdownMenu({
   children,
   className,
 }: UiDropdownMenuProps) {
-  const baseId = useId();
-  const [open, setOpen] = useState(false);
-  const [highlightedIndex, setHighlightedIndex] = useState(-1);
-  const [floatingStyle, setFloatingStyle] = useState<CSSProperties>(() =>
-    computeFloatingStyle(null, "bottom", "end", 240),
-  );
   const anchorRef = useRef<HTMLSpanElement>(null);
-  const menuRef = useRef<HTMLDivElement>(null);
   const portalProps = useUiPortalThemeProps();
 
-  const updatePos = useCallback(() => {
-    setFloatingStyle(computeFloatingStyle(anchorRef.current, "bottom", "end", 240));
-  }, []);
-
-  const closeMenu = useCallback((restore = false) => {
-    setOpen(false);
-    setHighlightedIndex(-1);
-    if (restore) focusTriggerTarget(anchorRef.current);
-  }, []);
-
-  useEffect(() => {
-    if (!open || typeof document === "undefined") return;
-    updatePos();
-    const raf = requestAnimationFrame(() => menuRef.current?.focus());
-    const enabledIndexes = items
-      .map((item, idx) => (!item.disabled ? idx : -1))
-      .filter((idx) => idx >= 0);
-
-    const onKeyDown = (event: globalThis.KeyboardEvent) => {
-      if (event.key === "Escape") {
-        event.preventDefault();
-        closeMenu(true);
-      } else if (event.key === "Tab") {
-        closeMenu(false);
-      } else if (event.key === "Home" && enabledIndexes.length) {
-        event.preventDefault();
-        setHighlightedIndex(enabledIndexes[0]);
-      } else if (event.key === "End" && enabledIndexes.length) {
-        event.preventDefault();
-        setHighlightedIndex(enabledIndexes[enabledIndexes.length - 1]);
-      } else if (event.key === "ArrowDown" && enabledIndexes.length) {
-        event.preventDefault();
-        setHighlightedIndex((prev) => {
-          const pos = enabledIndexes.indexOf(prev);
-          return enabledIndexes[(pos + 1) % enabledIndexes.length];
-        });
-      } else if (event.key === "ArrowUp" && enabledIndexes.length) {
-        event.preventDefault();
-        setHighlightedIndex((prev) => {
-          const pos = enabledIndexes.indexOf(prev);
-          return enabledIndexes[(pos - 1 + enabledIndexes.length) % enabledIndexes.length];
-        });
-      } else if ((event.key === "Enter" || event.key === " ") && highlightedIndex >= 0) {
-        const picked = items[highlightedIndex];
-        if (picked && !picked.disabled) {
-          event.preventDefault();
-          onSelect?.(picked.id);
-          closeMenu(true);
-        }
-      }
-    };
-    const onPointerDown = (event: PointerEvent) => {
-      const target = event.target as Node | null;
-      if (
-        target &&
-        !anchorRef.current?.contains(target) &&
-        !menuRef.current?.contains(target)
-      ) {
-        closeMenu(false);
-      }
-    };
-    let posRaf = 0;
-    const schedulePos = () => {
-      if (!posRaf) {
-        posRaf = requestAnimationFrame(() => {
-          posRaf = 0;
-          updatePos();
-        });
-      }
-    };
-    document.addEventListener("keydown", onKeyDown);
-    document.addEventListener("pointerdown", onPointerDown);
-    window.addEventListener("resize", schedulePos, { passive: true });
-    window.addEventListener("scroll", schedulePos, { capture: true, passive: true });
-    return () => {
-      cancelAnimationFrame(raf);
-      cancelAnimationFrame(posRaf);
-      document.removeEventListener("keydown", onKeyDown);
-      document.removeEventListener("pointerdown", onPointerDown);
-      window.removeEventListener("resize", schedulePos);
-      window.removeEventListener("scroll", schedulePos, true);
-    };
-  }, [open, items, highlightedIndex, onSelect, updatePos, closeMenu]);
-
   return (
-    <>
-      <span
-        ref={anchorRef}
-        style={{ display: "inline-flex" }}
-        aria-haspopup="menu"
-        aria-expanded={open}
-        onClick={() => {
-          if (open) closeMenu(true);
-          else {
-            updatePos();
-            setOpen(true);
-          }
-        }}
-      >
-        {trigger ?? children}
-      </span>
-      {open &&
-        typeof document !== "undefined" &&
-        createPortal(
-          <div {...portalProps}>
-            <div style={floatingStyle}>
-              <div
-                ref={menuRef}
-                role="menu"
-                tabIndex={-1}
-                aria-label={label}
-                aria-activedescendant={
-                  highlightedIndex >= 0 ? `${baseId}-item-${highlightedIndex}` : undefined
-                }
-                data-side="bottom"
-                data-state="open"
-                className={classes("ui-menu", className)}
-              >
-                {label ? <div className="ui-menu-label">{label}</div> : null}
-                {items.map((item, idx) => (
-                  <Fragment key={item.id}>
-                    {item.separator ? <div className="ui-separator" role="separator" /> : null}
-                    <div
-                      id={`${baseId}-item-${idx}`}
-                      role="menuitem"
-                      aria-disabled={item.disabled || undefined}
-                      data-disabled={item.disabled || undefined}
-                      data-danger={item.danger || undefined}
-                      data-highlighted={highlightedIndex === idx || undefined}
-                      className="ui-menu-item"
-                      onMouseEnter={() => {
-                        if (!item.disabled) setHighlightedIndex(idx);
-                      }}
-                      onClick={() => {
-                        if (item.disabled) return;
-                        onSelect?.(item.id);
-                        closeMenu(true);
-                      }}
-                    >
-                      <span>{item.label}</span>
-                      {item.shortcut ? <kbd>{item.shortcut}</kbd> : null}
-                    </div>
-                  </Fragment>
-                ))}
-              </div>
-            </div>
-          </div>,
-          document.body,
-        )}
-    </>
+    <DropdownMenu.Root>
+      <DropdownMenu.Trigger asChild>
+        <span ref={anchorRef} style={{ display: "inline-flex" }}>
+          {trigger ?? children}
+        </span>
+      </DropdownMenu.Trigger>
+      <DropdownMenu.Portal>
+        <div {...portalProps} data-floating="true">
+          <DropdownMenu.Content
+            side="bottom"
+            align="end"
+            sideOffset={8}
+            collisionPadding={12}
+            aria-label={label}
+            className={classes("ui-menu", className)}
+            onCloseAutoFocus={(event) => {
+              event.preventDefault();
+              focusTriggerTarget(anchorRef.current);
+            }}
+          >
+            {label ? (
+              <DropdownMenu.Label className="ui-menu-label">{label}</DropdownMenu.Label>
+            ) : null}
+            {items.map((item) => (
+              <Fragment key={item.id}>
+                {item.separator ? <DropdownMenu.Separator className="ui-separator" /> : null}
+                <DropdownMenu.Item
+                  disabled={item.disabled}
+                  data-danger={item.danger || undefined}
+                  className="ui-menu-item"
+                  onSelect={() => {
+                    if (item.disabled) return;
+                    onSelect?.(item.id);
+                  }}
+                >
+                  <span>{item.label}</span>
+                  {item.shortcut ? <kbd>{item.shortcut}</kbd> : null}
+                </DropdownMenu.Item>
+              </Fragment>
+            ))}
+          </DropdownMenu.Content>
+        </div>
+      </DropdownMenu.Portal>
+    </DropdownMenu.Root>
   );
 }
 

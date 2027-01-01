@@ -97,7 +97,7 @@ onUnmounted(() => {
 });
 
 const cliCommand = computed(
-  () => `npx ohlao-craft-ui brief --framework ${workshopFramework.value}`,
+  () => `npx @ohlao/craft-ui brief --framework ${workshopFramework.value}`,
 );
 
 /* === Live Hero Interactive Stage State === */
@@ -228,18 +228,18 @@ interface GalleryCardItem {
 }
 
 const FEATURED_NAMES = [
+  "UiButton",
+  "UiInput",
+  "UiSelect",
   "UiSwitch",
-  "UiSegmentedControl",
-  "UiSlider",
-  "UiNumberInput",
-  "UiPinInput",
-  "UiSankeyChart",
-  "UiLiveSpreadChart",
-  "UiHeatmapCalendar",
-  "UiReleasePipelineCard",
-  "UiMetricBentoCard",
-  "UiAgentShell",
+  "UiTabs",
+  "UiDialog",
+  "UiDrawer",
+  "UiPopover",
+  "UiPopconfirm",
+  "UiDataTable",
   "UiCommand",
+  "UiToastProvider",
 ] as const;
 
 const CORE_30_SET = new Set(CORE_30_COMPONENTS.map((c) => c.name));
@@ -294,12 +294,12 @@ const FALLBACK_FEATURED: GalleryCardItem[] = FEATURED_NAMES.map((name) => {
 });
 
 const galleryTabs: ReadonlyArray<{ id: GalleryTab; label: string }> = [
-  { id: "featured", label: "精选" },
+  { id: "featured", label: "Core 30 主力" },
   { id: "inputs", label: "输入与表单" },
   { id: "charts", label: "数据与图表" },
   { id: "ai", label: "AI & Agent" },
   { id: "shell", label: "工作台与布局" },
-  { id: "motion", label: "动效与媒体" },
+  { id: "motion", label: "Labs / 动效" },
 ];
 
 const visibleGallery = computed<GalleryCardItem[]>(() => {
@@ -539,16 +539,16 @@ function openComponentPage(name: string) {
 
           <dl class="home-hero-metrics">
             <div class="home-metric-item">
-              <dt>双端组件</dt>
-              <dd>{{ totalCount }}</dd>
+              <dt>Core 主力件</dt>
+              <dd>30</dd>
             </div>
             <div class="home-metric-item">
-              <dt>主题皮肤</dt>
-              <dd>{{ themePackCount }}</dd>
+              <dt>精选主风格</dt>
+              <dd>4</dd>
             </div>
             <div class="home-metric-item">
-              <dt>整页样板</dt>
-              <dd>{{ templateCount }}</dd>
+              <dt>AI / MCP 工具</dt>
+              <dd>9</dd>
             </div>
           </dl>
         </div>

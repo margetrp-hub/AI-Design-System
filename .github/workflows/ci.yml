@@ -29,5 +29,21 @@ jobs:
         run: npm run ui -- audit
       - name: Pack all workspace tarballs
         run: npm run pack:all
-      - name: Verify isolated offline consumer sandbox
+      - name: Verify isolated offline consumer sandbox & standalone CLI binary
         run: npm run check:packages
+
+  browser-e2e:
+    needs: verify
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - run: npm run build:registry
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Run full Playwright browser E2E, a11y, mobile & React/Vue overlay parity suite
+        run: npm run test:browser

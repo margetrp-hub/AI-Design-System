@@ -2,7 +2,7 @@
 
 **把好的设计做成资产，让人和 AI 都能直接使用。**
 
-跨项目可复用的 **Vue 3 与 React 18/19 分层设计系统与源码组件底座**（仓库 `ohlao/CraftUI` · 作用域 `@ai-design-system/*` · 基线 **`v27.101.1`** · MIT）。
+跨项目可复用的 **Vue 3 与 React 18/19 分层设计系统与源码组件底座**（仓库 `ohlao/CraftUI` · 作用域 `@ai-design-system/*` · 基线 **`v27.101.2`** · MIT）。
 
 [在线工坊](https://ohlao.github.io/CraftUI/) · [English](README.en.md) · [设计契约](DESIGN.md) · [组件索引](docs/components.md) · [接入指南](docs/integration.md) · [MCP 工具链](docs/mcp.md) · [llms.txt](llms.txt) · [更新日志](CHANGELOG.md)
 
@@ -12,16 +12,14 @@
 
 ---
 
-## 核心特性（`v27.101.1`）
+## 核心特性（`v27.101.2`）
 
 | 维度 | 现行规模与工程能力 |
 | --- | --- |
-| **双端同源 610 导出** | **`310 Vue 3 + 300 React 18/19`** 共用同一套令牌、分层样式与几何/动效引擎；React 仅保留 `@radix-ui/react-slot` 单一外部运行时依赖 |
+| **核心聚焦：Core 30 + 4 套主风格** | 以 **30 个高频生产原语**（`@ai-design-system/{ui,react}/primitives`）和 **4 套主风格**（`paper` / `liquid` / `frost-gold` / `ink`）为默认主线；全库另含 Tier 2 工作台/AI 套件与 Tier 3 可选 Labs 积木（共 610 导出：`310 Vue 3 + 300 React 18/19`） |
+| **双端浮层无头原语齐平** | Vue 3 浮层基于 `reka-ui`，React 18/19 核心浮层（`UiDialog` / `UiDrawer` / `UiPopover` / `UiPopconfirm` / `UiDropdownMenu` / `UiTooltip`）对齐官方 `@radix-ui/react-*` 原语，统一 WAI-ARIA 焦点陷阱、Esc 分层退出与视口防溢出定位 |
 | **L0–L4 五层无环架构** | [ARCHITECTURE-LAYERS.md](docs/ARCHITECTURE-LAYERS.md) 严守单向依赖：互斥 CSS 切片（`primitives.css` / `domain.css` / `micro.css`，兼容 `core.css`）+ 分层子路径（`./primitives` / `./domain` / `./charts` / `./kinetic` / `./ai` / `./effects`），由 `npm run check:layers` 持续守护 |
-| **4 套精选主风格 · 12 套视觉语言** | 单屏零标签 `UiAppearancePicker` 直出 `paper` / `liquid` / `frost-gold` / `ink` 四套主风格；完整覆盖 **12 套 `languages/<design>.css` 切片**、**22 套色板**、**9 套字体栈**、**7 种肌理** 与 W3C DTCG 令牌，内建 `1.36×` 凸面折射液态玻璃管线 |
-| **触控微雕与数据可视化** | 6 件硬件级触控原语（含 `UiTabs` 浏览器文件夹标签栏）、10 种 `UiBottomNav` 物理动效，以及编辑级精密图表与排期日历（`UiLiveSpreadChart`、`UiSplitArcChart`、`UiCalendarMonth`、`UiSparkAreaChart`、`UiKineticRing` 与 8 大分析图表） |
-| **全端自适应** | 覆盖桌面 Web、无边框桌面壳（WebView2 / Electron 拖拽区与自动隐藏滚动条）与移动 H5（`390px` 底部抽屉式换肤器、安全区、`44px` 触控热区、零横向溢出） |
-| **原生 AI 协议与质量门禁** | 零依赖 **`ohlao-craft-ui` MCP Server**、`/llms.txt` 索引、单组件纯净 Markdown 规格（`ui show --markdown`）、`$ai-design-system` 便携 Skill，以及 `doctor / brief / find / audit / optimize` + Impeccable 63 规则门禁 |
+| **独立零依赖 CLI 与原生 MCP** | 提供独立公开包 `@ohlao/craft-ui`（二进制命令 `craft-ui` / `craft-ui-mcp`，支持 `npx @ohlao/craft-ui brief/find/show/audit/optimize/mcp`）、`/llms.txt` 索引、单组件 Markdown 规格与 `$ai-design-system` 便携 Skill，并由 CI 同步运行单测 + Playwright 浏览器 E2E 门禁 |
 
 ---
 
@@ -122,9 +120,30 @@ npm run dev
 
 打开 `http://127.0.0.1:4318`。
 
-### 2. 下游消费接入（推荐分层按需导入）
+### 2. 安装与接入（推荐从 Core 30 `./primitives` 开始）
 
-从 [GitHub Releases](https://github.com/ohlao/CraftUI/releases) 下载对应版本的锁步 `.tgz` 包，或在本地用 `npm run pack:all` 与 `npm run ui -- sync --target <dir> --mode <tgz|workspace|css> --framework <vue|react>` 一键同步（详见 [接入指南](docs/integration.md) 与 [发版与消费约定](docs/release-and-consumption.md)）：
+**安装路径**：
+- **公开 npm（已开放 `publishConfig: public`，含独立 CLI/MCP 包 `@ohlao/craft-ui`，命令 `craft-ui`）**：
+  ```sh
+  # Vue 3（Core 30 主力包 + 样式 + 词元）
+  npm install @ai-design-system/ui @ai-design-system/styles @ai-design-system/tokens vue reka-ui
+
+  # React 18 / 19（Core 30 主力包 + 样式 + 词元）
+  npm install @ai-design-system/react @ai-design-system/styles @ai-design-system/tokens react react-dom
+
+  # 零依赖 CLI & 原生 stdio MCP（无需克隆仓库；本地安装后可直接运行 npx craft-ui）
+  npx @ohlao/craft-ui brief --framework vue
+  npx @ohlao/craft-ui audit ./src --downstream --raw
+  ```
+- **GitHub Releases 离线/锁版本 `.tgz`（无 npm 依赖）**：从 [GitHub Releases](https://github.com/ohlao/CraftUI/releases) 下载同版本 7 个 `.tgz` 或执行 `npm run ui -- sync --target <dir> --mode tgz --framework <vue|react>`（详见 [接入指南](docs/integration.md) 与 [发版与消费约定](docs/release-and-consumption.md)）。
+
+### 验证分层声明（诚实分级）
+
+| 分层 | 入口 | 验证深度 |
+| --- | --- | --- |
+| **Tier 1 · Core 30 主力原语** | `./primitives` + `primitives.css` + 4 主风格 | **完整浏览器 E2E（CI 必跑）** + 键盘/焦点/无障碍（a11y）+ Vue (`reka-ui`) / React (`@radix-ui/*`) 浮层行为对等 + 移动端 `390px` 实测 |
+| **Tier 2 · AI / 工作台 / 图表套件** | `./ai`、`./domain`、`./charts`、`./kinetic` | 类型检查 + SSR 渲染 + 纯几何/状态机单测 + 重点路径浏览器回归 |
+| **Tier 3 · Labs 与垂直域积木** | `./effects`、`./studio`（显式按需引入） | 编译/导出/SSR 级源码校验，**不包含在默认 Core 包中**，常规后台禁止盲目塞入 |
 
 **Vue 3：**
 

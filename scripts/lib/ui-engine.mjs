@@ -2,7 +2,7 @@ import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statS
 import { execFileSync } from "node:child_process";
 import { gzipSync } from "node:zlib";
 import path from "node:path";
-import { root, manifestPath, inputHashes } from "../build-registry.mjs";
+import { isStandalone, root, manifestPath, llmsPath, inputHashes } from "./runtime-context.mjs";
 
 export const VALID_FRAMEWORKS = ["vue", "react"];
 export const VALID_LAYERS = ["core", "ai", "effects", "studio"];
@@ -550,6 +550,9 @@ export function loadFreshManifest() {
     };
   }
   const manifest = JSON.parse(readFileSync(manifestPath, "utf8"));
+  if (isStandalone || !inputHashes) {
+    return { manifest };
+  }
   const current = inputHashes();
   const changed = [...new Set([...Object.keys(current), ...Object.keys(manifest.inputs)])].filter(
     (file) => current[file] !== manifest.inputs[file],
@@ -1105,13 +1108,15 @@ const DOWNSTREAM_DRIFT_RULES = [
   },
 ];
 
-export function runAudit({ targetPath = "apps/catalog/src/cases", downstream } = {}) {
-  const resolvedTarget = path.resolve(root, targetPath);
+export function runAudit({ targetPath, downstream } = {}) {
+  const effectiveTarget = targetPath ?? (isStandalone ? "." : "apps/catalog/src/cases");
+  const baseDir = isStandalone ? process.cwd() : root;
+  const resolvedTarget = path.resolve(baseDir, effectiveTarget);
   if (!existsSync(resolvedTarget)) {
-    return failResult("invalid", `Audit target does not exist: ${targetPath}`);
+    return failResult("invalid", `Audit target does not exist: ${effectiveTarget}`);
   }
   const relToRoot = path.relative(root, resolvedTarget);
-  const isExternalRepo = relToRoot.startsWith("..") || path.isAbsolute(relToRoot);
+  const isExternalRepo = isStandalone || relToRoot.startsWith("..") || path.isAbsolute(relToRoot);
   const checkDownstream = downstream ?? isExternalRepo;
   const activeRules = checkDownstream
     ? [...AUDIT_LINE_RULES, ...DOWNSTREAM_DRIFT_RULES]
@@ -1252,10 +1257,12 @@ function applySafeFileFixes(absFile) {
   };
 }
 
-export function runOptimize({ targetPath = "apps/catalog/src/cases", fix = false } = {}) {
-  const resolvedTarget = path.resolve(root, targetPath);
+export function runOptimize({ targetPath, fix = false } = {}) {
+  const effectiveTarget = targetPath ?? (isStandalone ? "." : "apps/catalog/src/cases");
+  const baseDir = isStandalone ? process.cwd() : root;
+  const resolvedTarget = path.resolve(baseDir, effectiveTarget);
   if (!existsSync(resolvedTarget)) {
-    return failResult("invalid", `Optimize target does not exist: ${targetPath}`);
+    return failResult("invalid", `Optimize target does not exist: ${effectiveTarget}`);
   }
   const files = collectTargetFiles(resolvedTarget);
   const optimizeRules = [...OPTIMIZE_EXTRA_LINE_RULES, ...AUDIT_LINE_RULES];
@@ -1329,6 +1336,18 @@ export function runOptimize({ targetPath = "apps/catalog/src/cases", fix = false
 export function runDoctor() {
   const { manifest, error } = loadFreshManifest();
   if (error) return error;
+
+  if (isStandalone) {
+    return okResult({
+      state: "ready",
+      mode: "standalone",
+      components: manifest.items.filter((x) => x.kind === "component").length,
+      packages: manifest.packages,
+      platforms: manifest.platforms,
+      optionalPacks: manifest.optionalPacks,
+      priorityHierarchy: buildPriorityHierarchy(manifest),
+    });
+  }
 
   const collectJsFiles = (dirPath) => {
     if (!existsSync(dirPath)) return [];
@@ -2102,7 +2121,7 @@ export function runShow({ framework, layer, query } = {}) {
 
 export function runComponentResource(uri) {
   if (uri === "design://llms") {
-    const llmsFile = path.join(root, "llms.txt");
+    const llmsFile = llmsPath;
     if (!existsSync(llmsFile)) {
       return failResult("unavailable", "llms.txt is missing. Run npm run build:registry.", undefined, 4);
     }

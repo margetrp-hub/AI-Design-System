@@ -357,7 +357,7 @@ test("ui audit exits 0 on clean files and exits 1 with structured issues on AI-s
   }
 });
 
-test("bump-version.mjs --check verifies root and all 6 workspace packages are aligned", () => {
+test("bump-version.mjs --check verifies root and all 7 workspace packages are aligned", () => {
   const bumpScript = path.join(root, "scripts", "bump-version.mjs");
   const res = spawnSync(process.execPath, [bumpScript, "--check"], {
     cwd: root,
@@ -367,7 +367,7 @@ test("bump-version.mjs --check verifies root and all 6 workspace packages are al
   const data = JSON.parse(res.stdout);
   assert.equal(data.state, "consistent");
   assert.equal(data.version, rootPkgVersion);
-  assert.equal(data.packages.length, 6);
+  assert.equal(data.packages.length, 7);
   assert.ok(data.internalDependenciesChecked >= 9);
 
   // Strict SemVer 2.0.0 leading-zero guard for cross-year CalVer (YY.MDD.N):

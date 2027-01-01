@@ -5,6 +5,21 @@ All notable changes to **Craft UI** (`@ai-design-system/*`, by OHLao) are docume
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to Calendar Versioning (`YY.MDD.N`, strict SemVer 2.0.0 without leading month zero — e.g. `26.1230.4` → `27.101.1`, lockstep across all 6 `@ai-design-system/*` packages; migrated from `1.45.4`).
 
+## [27.101.2] - 2027-01-01
+
+### Added & Changed (Route B Community Open-Source Architecture: Radix React Overlay Parity, Standalone `@ohlao/craft-ui` CLI/MCP Package, CI Playwright E2E Gate & Core-30-First Positioning)
+
+- **Headless Overlay Parity Between Vue (`reka-ui`) and React (`@radix-ui/react-*`) (`packages/react/src/overlay/overlays.tsx`, `packages/react/src/navigation/navigation.tsx`, `packages/styles/src/primitives/overlays-and-tables.css`)**:
+  - Migrated React's 5 core floating/modal primitives (`UiDialog`/`UiDrawer`, `UiPopover`, `UiPopconfirm`, `UiDropdownMenu`, `UiTooltip`) from hand-rolled overlay stack / scroll lock / positioning boilerplate (`-376` net LOC) to official `@radix-ui/react-{dialog,popover,dropdown-menu,tooltip}`, bringing WAI-ARIA focus trapping, background inerting, layered `Escape` dismissal, and collision-aware viewport positioning to full parity with Vue's `reka-ui` layer while preserving 100% prop, class, and `UiTheme` portal compatibility.
+- **Publishable Public Packages & Standalone Zero-Dependency CLI/MCP (`packages/cli` → `@ohlao/craft-ui`, `packages/*/package.json`, `.github/workflows/release.yml`)**:
+  - Added zero-dependency workspace package **`@ohlao/craft-ui`** (`packages/cli`, exposing short `craft-ui` and `craft-ui-mcp` binaries; unscoped `craft-ui` is occupied on npm since 2023) bundled with prebuilt `registry/manifest.json`, `llms.txt`, `DESIGN.md`, and W3C DTCG tokens so `npx @ohlao/craft-ui brief/find/show/audit/optimize/mcp` executes standalone outside the monorepo (verified in isolated `check:packages` sandbox).
+  - Removed `"private": true` and added `"publishConfig": { "access": "public" }` across all 7 workspace packages (`@ai-design-system/{tokens,styles,effects,stream,ui,react}` + `@ohlao/craft-ui`), and added an OIDC Trusted Publishing (`--provenance --access public`) job in `.github/workflows/release.yml` gated on `vars.ENABLE_NPM_PUBLISH == 'true'`.
+- **CI Browser E2E Gate & Deterministic Doc/Count Guardrails (`.github/workflows/ci.yml`, `tests/docs-version.test.mjs`, `tests/react-overlays.spec.ts`)**:
+  - Wired `npm run test:browser` (Playwright Chromium) into `.github/workflows/ci.yml` as a required `browser-e2e` job; expanded `tests/react-overlays.spec.ts` to assert Radix `Dialog` Tab/Shift+Tab focus trapping + nested `UiPopconfirm` Escape restoration; fixed `tests/react-interactive.spec.ts` surface-decoration disclosure assertion.
+  - Synced stale `602` counts in `docs/components.md`, `docs/mcp.md`, and GitHub repo description to `610` (`310 Vue + 300 React`), and locked manifest count alignment, CLI bin presence, and CI Playwright coverage in `tests/docs-version.test.mjs`.
+- **Core-30-First Public Positioning & Honest Tiered Verification (`apps/catalog/src/HomeLanding.vue`, `README.md`, `README.en.md`)**:
+  - Refocused homepage hero metrics (`30 Core Primitives / 4 Main Styles / 9 AI & MCP Tools`), defaulted the gallery tab to **Core 30**, isolated Tier 3 experimental widgets under **Labs / 动效**, and added an explicit 3-tier verification scope table across both READMEs.
+
 ## [27.101.1] - 2027-01-01
 
 ### Fixed & Added (Toast Portal Z-Order, Flush Glass/iOS Drawers, Mixed-Metric `UiStepper` Alignment, `.ui-stagger-in`, 4 Deterministic Downstream P0 Guardrails & Control/Modal Skill Rules)

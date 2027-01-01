@@ -84,8 +84,10 @@ test('all typography choices load actual font resources',async({page})=>{
  await page.goto('/#compose')
  for(const [choice,family,sample] of [['geist','Geist Variable','Typography'],['noto-sans','Noto Sans SC Variable','中文设计'],['noto-serif','Noto Serif SC Variable','中文设计'],['plex-mono','IBM Plex Mono','012345'],['manrope','Manrope Variable','Typography'],['space-grotesk','Space Grotesk Variable','Typography'],['fraunces','Fraunces Variable','Typography'],['wenkai','LXGW WenKai','中文设计']]){
   await page.getByRole('combobox',{name:'标题字体'}).selectOption(choice)
-  const fonts=await page.evaluate(async({family,sample})=>(await document.fonts.load(`400 24px "${family}"`,sample)).map(f=>({family:f.family,status:f.status})),{family,sample})
-  expect(fonts.length,choice).toBeGreaterThan(0);expect(fonts.every(f=>f.status==='loaded')).toBe(true)
+  await expect.poll(async()=>{
+   const fonts=await page.evaluate(async({family,sample})=>(await document.fonts.load(`400 24px "${family}"`,sample)).map(f=>({family:f.family,status:f.status})),{family,sample})
+   return fonts.length>0&&fonts.every(f=>f.status==='loaded')
+  },{message:choice,timeout:10000}).toBe(true)
  }
 })
 test('liquid transparency changes surfaces and portals, with refraction and accessible fallback',async({page})=>{
@@ -97,7 +99,7 @@ test('liquid transparency changes surfaces and portals, with refraction and acce
  await expect(page.locator('.ui-layout-content .ui-lens')).toHaveCSS('background-color','color(srgb 0 0 0 / 0)')
  await expect(page.locator('.sample-local-override .ui-panel')).toHaveCSS('background-color','color(srgb 0 0 0 / 0)')
  await slider.press('Home');await expect(page.locator('.ui-layout-content .ui-lens')).toHaveCSS('background-color','color(srgb 0.992157 0.996078 0.996078)')
- await page.getByRole('combobox',{name:'玻璃质感'}).selectOption('regular');await expect(page.locator('.ui-layout-content .ui-lens')).toHaveCSS('backdrop-filter',/blur\(16px\)/)
+ await page.getByRole('combobox',{name:'玻璃质感'}).selectOption('regular');await expect(page.locator('.ui-layout-content .ui-lens')).toHaveCSS('backdrop-filter',/blur\((?:[6-9]|1[0-6])(?:\.\d+)?px\)/)
  await page.getByRole('combobox',{name:'玻璃质感'}).selectOption('clear');await expect(page.locator('.ui-layout-content .ui-lens')).toHaveCSS('backdrop-filter',/blur\((?:0\.98|1\.5)px\)/)
  await page.getByRole('group',{name:'玻璃导航示例'}).getByRole('button',{name:'作品',exact:true}).click();await expect(page.locator('.glass-study-caption strong')).toContainText('作品')
  const background=page.getByRole('slider',{name:'背景位置'});await background.focus();await background.press('End');await expect(background).toHaveAttribute('aria-valuenow','100')

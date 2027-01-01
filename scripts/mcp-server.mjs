@@ -1,7 +1,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { root, manifestPath } from "./build-registry.mjs";
+import { isStandalone, root, manifestPath } from "./lib/runtime-context.mjs";
 import {
   VALID_DESIGNS,
   VALID_FRAMEWORKS,
@@ -210,7 +210,9 @@ export const RESOURCE_DEFINITIONS = [
     title: "W3C DTCG Design Tokens",
     description: "W3C Design Tokens Community Group (DTCG) token source (packages/tokens/dtcg.tokens.json)",
     mimeType: "application/json",
-    filePath: path.join(root, "packages", "tokens", "dtcg.tokens.json"),
+    filePath: isStandalone
+      ? path.join(root, "lib", "tokens", "dtcg.tokens.json")
+      : path.join(root, "packages", "tokens", "dtcg.tokens.json"),
   },
   {
     uri: "design://contract",

@@ -1,8 +1,7 @@
 name: Release packages and portable Skill
-# Formal version packages: pushing tag v<YY.MDD.N> (SemVer 2.0.0, no leading month zero, e.g. v27.101.1) publishes the six
-# @ai-design-system/* tarballs as GitHub Release assets. Consumers pin the
-# release URLs exactly (see docs/release-and-consumption.md). Packages stay
-# private:true on purpose: nothing is published to npm/GitHub Packages.
+# Formal version packages: pushing tag v<YY.MDD.N> (SemVer 2.0.0, no leading month zero, e.g. v27.101.2)
+# publishes all 7 tarballs (6 @ai-design-system/* packages + standalone CLI/MCP) as GitHub Release assets,
+# and optionally publishes them to npmjs.org via OIDC Trusted Publishing when vars.ENABLE_NPM_PUBLISH == 'true'.
 on:
   push:
     tags:
@@ -66,3 +65,45 @@ jobs:
           files: dist/packs/*
           fail_on_unmatched_files: true
           generate_release_notes: true
+      - name: Upload tarballs artifact for optional npm publish
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-packs
+          path: dist/packs/*.tgz
+          retention-days: 1
+
+  publish-npm:
+    needs: release
+    if: ${{ vars.ENABLE_NPM_PUBLISH == 'true' }}
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+      contents: read
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          registry-url: 'https://registry.npmjs.org'
+      - uses: actions/download-artifact@v4
+        with:
+          name: release-packs
+          path: dist/packs
+      - name: Publish packages to npm with provenance in dependency order
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          set -euo pipefail
+          for pattern in \
+            "ai-design-system-tokens-*.tgz" \
+            "ai-design-system-stream-*.tgz" \
+            "ai-design-system-effects-*.tgz" \
+            "ai-design-system-styles-*.tgz" \
+            "ai-design-system-ui-*.tgz" \
+            "ai-design-system-react-*.tgz" \
+            "*craft-ui-*.tgz"; do
+            for tgz in dist/packs/$pattern; do
+              [ -f "$tgz" ] || continue
+              echo "Publishing $tgz..."
+              npm publish "$tgz" --provenance --access public
+            done
+          done

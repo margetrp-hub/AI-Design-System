@@ -2,7 +2,7 @@
 
 **Reusable design craft as verified code assets for humans and AI.**
 
-Cross-project **Vue 3 and React 18/19** layered design system and source component foundation (repo `ohlao/CraftUI` · scope `@ai-design-system/*` · baseline **`v27.101.1`** · MIT).
+Cross-project **Vue 3 and React 18/19** layered design system and source component foundation (repo `ohlao/CraftUI` · scope `@ai-design-system/*` · baseline **`v27.101.2`** · MIT).
 
 [Live Workshop](https://ohlao.github.io/CraftUI/) · [中文](README.md) · [Design Contract](DESIGN.md) · [Components](docs/components.md) · [Integration](docs/integration.md) · [MCP Guide](docs/mcp.md) · [llms.txt](llms.txt) · [Changelog](CHANGELOG.md)
 
@@ -12,16 +12,14 @@ Cross-project **Vue 3 and React 18/19** layered design system and source compone
 
 ---
 
-## Highlights (`v27.101.1`)
+## Highlights (`v27.101.2`)
 
 | Dimension | Verified Scale & Capabilities |
 | --- | --- |
-| **Vue & React Parity** | **610 verified exports** (`310 Vue 3 + 300 React 18/19`) sharing identical tokens, CSS layers, and math/motion engines; `@ai-design-system/react` keeps `@radix-ui/react-slot` as its sole external runtime dependency |
+| **Core-First Focus: Core 30 + 4 Themes** | Start with **30 production primitives** (`@ai-design-system/{ui,react}/primitives`) and **4 curated styles** (`paper`, `liquid`, `frost-gold`, `ink`); Tier 2 AI/workbench suites and Tier 3 optional Labs blocks are isolated in separate subpaths (`610` total exports: `310 Vue 3 + 300 React 18/19`) |
+| **Headless Overlay Parity (Reka + Radix)** | Vue 3 overlays run on `reka-ui` and React 18/19 core overlays (`UiDialog`, `UiDrawer`, `UiPopover`, `UiPopconfirm`, `UiDropdownMenu`, `UiTooltip`) run on official `@radix-ui/react-*` primitives for consistent focus trapping, layered `Escape`, and collision-aware positioning |
 | **L0–L4 Acyclic Architecture** | Strictly layered ([ARCHITECTURE-LAYERS.md](docs/ARCHITECTURE-LAYERS.md)): disjoint CSS slices (`primitives.css` / `domain.css` / `micro.css`, `core.css` compat) + subpath exports (`./primitives`, `./domain`, `./charts`, `./kinetic`, `./ai`, `./effects`) enforced by `npm run check:layers` |
-| **4 Primary Themes · 12 Visual Languages** | Zero-tab `UiAppearancePicker` with `paper`, `liquid`, `frost-gold`, and `ink` curated defaults; **12 `languages/<design>.css` slices**, **22 palettes**, **9 font stacks**, **7 surface textures**, W3C DTCG tokens, and a `1.36×` convex optical liquid-glass pipeline |
-| **Tactile Controls & Precision Data Viz** | 6 hardware-crafted controls (including `UiTabs` browser-folder tabs), 10 kinetic `UiBottomNav` modes, plus editorial charts and schedule calendars (`UiLiveSpreadChart`, `UiSplitArcChart`, `UiCalendarMonth`, `UiSparkAreaChart`, `UiKineticRing`, and 8 analytical charts) |
-| **Cross-Device Ready** | Desktop Web, frameless WebView2/Electron shells (window-drag regions & auto-hiding scrollbars), and mobile-first H5 (`390px` bottom-sheet theme picker, safe areas, `44px` coarse touch targets, zero horizontal overflow) |
-| **Native AI Protocol & Gates** | Zero-dependency **`ohlao-craft-ui` MCP Server**, `/llms.txt` index, per-component Markdown specs (`ui show --markdown`), portable `$ai-design-system` skill, plus `doctor / brief / find / audit / optimize` & Impeccable 63-rule quality gates |
+| **Standalone CLI, Native MCP & CI E2E** | Zero-dependency **`@ohlao/craft-ui`** CLI & stdio MCP package (exposing `craft-ui` / `craft-ui-mcp` bins: `npx @ohlao/craft-ui brief/find/show/audit/optimize/mcp`), `/llms.txt` index, portable `$ai-design-system` skill, and CI running unit tests + Playwright browser E2E on every PR |
 
 ---
 
@@ -120,9 +118,29 @@ npm run dev
 
 Open `http://127.0.0.1:4318`.
 
-### 2. Consume in Vue 3 or React 18/19 (Layered Subpaths)
+### 2. Install & Consume (Start with Core 30 `./primitives`)
 
-Download lockstep `.tgz` tarballs from [GitHub Releases](https://github.com/ohlao/CraftUI/releases) or sync locally via `npm run pack:all` and `npm run ui -- sync --target <dir> --mode <tgz|workspace|css> --framework <vue|react>` (see [Integration](docs/integration.md) and [Release & Consumption](docs/release-and-consumption.md)):
+```sh
+# Vue 3 (Core 30 primitives + layered styles + tokens)
+npm install @ai-design-system/ui @ai-design-system/styles @ai-design-system/tokens vue reka-ui
+
+# React 18 / 19 (Core 30 primitives + layered styles + tokens)
+npm install @ai-design-system/react @ai-design-system/styles @ai-design-system/tokens react react-dom
+
+# Standalone zero-dependency CLI & stdio MCP server (exposes `craft-ui` bin)
+npx @ohlao/craft-ui brief --framework vue
+npx @ohlao/craft-ui audit ./src --downstream --raw
+```
+
+Offline/air-gapped consumers can also pin lockstep `.tgz` tarballs directly from [GitHub Releases](https://github.com/ohlao/CraftUI/releases) (see [Integration](docs/integration.md) and [Release & Consumption](docs/release-and-consumption.md)).
+
+### Honest Tiered Verification Scope
+
+| Tier | Entrypoint | Verification Depth |
+| --- | --- | --- |
+| **Tier 1 · Core 30 Primitives** | `./primitives` + `primitives.css` + 4 themes | **Full CI Playwright E2E** + keyboard/focus/a11y + Vue (`reka-ui`) / React (`@radix-ui/*`) overlay parity + `390px` mobile checks |
+| **Tier 2 · AI, Workbench & Charts** | `./ai`, `./domain`, `./charts`, `./kinetic` | Typecheck + SSR + geometry/state-machine unit tests + targeted browser specs |
+| **Tier 3 · Labs & Vertical Blocks** | `./effects`, `./studio` (opt-in only) | Compile/export/SSR verified; **excluded from default Core bundle** |
 
 **Vue 3:**
 

@@ -1,5 +1,5 @@
 ---
-version: 27.101.1
+version: 27.101.2
 name: Craft UI
 author: OHLao
 description: Multi-framework (Vue 3 & React 18/19) layered design system (@ai-design-system/*, L0–L4) with 4 curated primary themes (12 THEME_PACKS & 12 CSS language slices), 602 verified components (306 Vue + 296 React), disjoint primitives/domain/micro CSS slices, W3C DTCG tokens, 9 interaction standards, and deterministic anti-slop & layer boundary gates.
@@ -69,7 +69,7 @@ components:
 
 # Craft UI · 设计契约
 
-版本：`27.101.1`（2027-01-01 修订）
+版本：`27.101.2`（2027-01-01 修订）
 
 ## 命名与单一事实源
 

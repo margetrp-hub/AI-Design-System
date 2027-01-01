@@ -1,8 +1,10 @@
 {
   "name": "@ai-design-system/stream",
-  "version": "27.101.1",
+  "version": "27.101.2",
   "author": "OHLao",
-  "private": true,
+  "publishConfig": {
+    "access": "public"
+  },
   "type": "module",
   "description": "Fetch SSE parser for host-owned AI runs; explicit cancellation and resume cursor",
   "exports": {

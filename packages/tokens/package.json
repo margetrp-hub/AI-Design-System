@@ -1,8 +1,10 @@
 {
   "name": "@ai-design-system/tokens",
-  "version": "27.101.1",
+  "version": "27.101.2",
   "author": "OHLao",
-  "private": true,
+  "publishConfig": {
+    "access": "public"
+  },
   "type": "module",
   "description": "Framework-neutral design values, scoped web CSS and native token mapping",
   "exports": {

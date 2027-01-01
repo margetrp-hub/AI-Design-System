@@ -207,7 +207,11 @@ test.describe("React 19 Interactive Parity Suite (v1.45.0)", () => {
   }) => {
     await page.goto(LAB_URL);
 
-    // Decoration aurora option
+    // Decoration aurora option (expand surface decoration disclosure if collapsed)
+    const decoToggle = page.getByRole("button", { name: /表面肌理/ });
+    if (await decoToggle.isVisible()) {
+      await decoToggle.click();
+    }
     const auroraBtn = page.getByRole("button", { name: "极光流彩" });
     await expect(auroraBtn).toBeVisible();
     await auroraBtn.click();
