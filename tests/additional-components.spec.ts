@@ -173,10 +173,11 @@ test("resizable keyboard, pointer and reset preserve content when stacked", asyn
     .toBeGreaterThan(before);
   await page.getByRole("button", { name: "重置分栏" }).click();
   await expect(handle).toHaveAttribute("aria-valuenow", "40");
+  await handle.scrollIntoViewIfNeeded();
   const box = await handle.boundingBox();
   await page.mouse.move(box!.x + box!.width / 2, box!.y + box!.height / 2);
   await page.mouse.down();
-  await page.mouse.move(box!.x + 80, box!.y + box!.height / 2, { steps: 5 });
+  await page.mouse.move(box!.x + box!.width / 2 + 80, box!.y + box!.height / 2, { steps: 8 });
   await page.mouse.up();
   await expect
     .poll(async () => Number(await handle.getAttribute("aria-valuenow")))
