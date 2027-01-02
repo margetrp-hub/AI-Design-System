@@ -1,8 +1,8 @@
-# MCP Server 接入与主动优化指南（`Craft UI` · `v27.101.3`）
+# MCP Server 接入与主动优化指南（`Craft UI` · `v27.102.1`）
 
-**`Craft UI`**（`ohlao/CraftUI` · `@ai-design-system/*`）内置**零外部依赖**原生 stdio MCP Server（独立发布包 `@ohlao/craft-ui`，二进制命令 `craft-ui` / `craft-ui-mcp`，可直接 `npx @ohlao/craft-ui mcp` 拉起），直连 **610 个导出索引**（`310 Vue + 300 React`，Core 30 主力优先）、W3C DTCG 令牌、`DESIGN.md` **9 大交互标准契约**，以及 `design_audit` / `design_optimize` 双门禁。
+**`Craft UI`**（`ohlao/CraftUI` · `@ai-design-system/*`）内置**零外部依赖**原生 stdio MCP Server（独立发布包 `@ohlao/craft-ui`，二进制命令 `craft-ui` / `craft-ui-mcp`，可直接 `npx @ohlao/craft-ui mcp` 拉起），直连 **610 个导出索引**（`310 Vue + 300 React`，Core 30 主力优先）、W3C DTCG 令牌、`DESIGN.md` **10 大交互与信息架构标准契约**，以及 `design_audit` / `design_optimize` 双门禁。
 
-> **职责分工**：自有项目统一以 `ohlao-craft-ui` MCP + `ai-design-system` Skill 为默认设计主权（优先 4 套主风格 `paper / liquid / frost-gold / ink` + Core 30 主力件 + 9 大交互标准）；`craft.ohlao.cfd` 独立负责在线皮肤包分发。
+> **职责分工**：自有项目统一以 `ohlao-craft-ui` MCP + `ai-design-system` Skill 为默认设计主权（优先 4 套主风格 `paper / liquid / frost-gold / ink` + Core 30 主力件 + 10 大交互与信息架构标准）；`craft.ohlao.cfd` 独立负责在线皮肤包分发。
 
 ## 运行前置与协议特性
 
@@ -135,9 +135,9 @@ Grok Build 支持标准 `stdio` MCP 接入（自动兼容 NDJSON 与 `Content-Le
 | `design_find` | `{ framework: "vue" \| "react", query: string, layer?: "core" \| "ai" \| "effects" \| "studio" }` | 支持**任务意图词**（如 `撤销`/`undo`、`键盘指令`/`快捷键`、`渐进披露`、`空状态`/`容错`）、关键词与外部动效别名检索，按 Tier 1 → Tier 2 → Tier 3 排序返回。 |
 | `design_show` | `{ framework: "vue" \| "react", query: string, layer?: "core" \| "ai" \| "effects" \| "studio", markdown?: boolean, raw?: boolean }` | 查询单个组件完整类型化 API；传入 `markdown: true` 时直出单组件纯净 AI Markdown 规格（Props 表、`--ui-*` 变量、键盘/无障碍与 `prefers-reduced-motion` 契约）。 |
 | `design_list` | `{ framework: "vue" \| "react", layer?: "core" \| "ai" \| "effects" \| "studio" }` | 列出目标框架（及可选子包分层）下的全部已导出组件清单。 |
-| `design_brief` | `{ framework: "vue" \| "react", page?: "landing" \| "admin" \| "settings" \| "ai" \| "auth", design?: "base" \| "ios" \| "material" \| "glass" \| "geist" \| "carbon" \| "atelier" \| "astryx" \| "brutal" \| "nexus" \| "bento" \| "obsidian", raw?: boolean }` | 生成页面设计简报：含 `Reference Lock`、**9 大交互标准契约（`interactionStandards`）**、三级推荐组件、样式层、`Decision Ledger` 与 `Anti-AI-Slop` 清单。 |
+| `design_brief` | `{ framework: "vue" \| "react", page?: "landing" \| "admin" \| "settings" \| "ai" \| "auth", design?: "base" \| "ios" \| "material" \| "glass" \| "geist" \| "carbon" \| "atelier" \| "astryx" \| "brutal" \| "nexus" \| "bento" \| "obsidian", raw?: boolean }` | 生成页面设计简报：含 `Reference Lock`、**10 大交互与信息架构标准契约（`interactionStandards`）**、三级推荐组件、样式层、`Decision Ledger` 与 `Anti-AI-Slop` 清单。 |
 | `design_prompt` | `{ framework: "vue" \| "react", query: string, layer?: "core" \| "ai" \| "effects" \| "studio", raw?: boolean }` | 为指定组件生成即拷即用的接入与迁移提示词配方，内含真实分层导入语句、配套 CSS 层、API 约束及空态/加载/错误/恢复四态要求。 |
-| `design_audit` | `{ targetPath?: string, raw?: boolean }` | 运行反 AI Slop 与交互门禁：拦截硬编码紫蓝、行内 `#fff`/`#000`、`.ui-* !important`、营销套话、啰嗦副标题 `verbose-explanatory-copy`、`window.alert`、阻塞确认 `window.confirm`（`raw-window-confirm`）、`font-weight: 900`、`transition: all`、`blur(>=30px)` 与未节流 `scroll`。 |
+| `design_audit` | `{ targetPath?: string, raw?: boolean }` | 运行反 AI Slop、交互与信息架构门禁：拦截硬编码紫蓝、行内 `#fff`/`#000`、`.ui-* !important`、营销套话、啰嗦副标题 `verbose-explanatory-copy`、异构中点拼汤 `middot-metadata-soup`、教学废话与内部皮肤 ID 裸露 `bare-copy-filler`、中文界面无义英文角标 `decorative-english-status-in-zh`、`window.alert`、阻塞确认 `window.confirm`（`raw-window-confirm`）、`font-weight: 900`、`transition: all`、`blur(>=30px)` 与未节流 `scroll`。 |
 | `design_optimize` | `{ targetPath?: string, fix?: boolean, raw?: boolean }` | 扫描消费侧代码的性能、主题语义与审美优化点，按 `high` → `medium` → `low` 优先级排序输出 `suggestions` 与 `expectedBenefits`；传入 `fix: true` 时安全执行确定性自动重写。 |
 | `design_tokens` | `{ skin?, mode?, density?, palette?, design?, font?, headingFont?, motion?, scale?, reducedMotion? }` | 调用 `@ai-design-system/tokens` 运行时实时解析设计令牌，返回 `{ state: "resolved", options, tokens, cssVars, native, chartPalette, colorRecipes }`。 |
 
@@ -162,7 +162,7 @@ Grok Build 支持标准 `stdio` MCP 接入（自动兼容 NDJSON 与 `Content-Le
 | --- | --- | --- | --- |
 | `design://manifest` | `application/json` | `registry/manifest.json` | 全量已验证 Vue / React 组件与工具函数的机器可读注册表。 |
 | `design://tokens/dtcg` | `application/json` | `packages/tokens/dtcg.tokens.json` | 符合 W3C DTCG 标准的 `$type` / `$value` 跨平台设计令牌源。 |
-| `design://contract` | `text/markdown` | `DESIGN.md` | Craft UI 架构级设计契约、9 大交互铁律、两层主题对照表、三级组件选用指南、四类颜色分工与排版规范。 |
+| `design://contract` | `text/markdown` | `DESIGN.md` | Craft UI 架构级设计契约、10 大交互与信息架构铁律、两层主题对照表、三级组件选用指南、四类颜色分工与排版规范。 |
 
 > **动态组件规格与 `llms.txt` 资源模板（`resources/templates/list`）**：除上述 3 个核心静态资源外，`resources/read` 原生支持按需读取 `design://llms`（根 `llms.txt` 紧凑全局索引）、`design://component/<framework>/<name>`（如 `design://component/react/UiButton`）与 `design://component/<name>`（跨端合并 Markdown 规格）。
 

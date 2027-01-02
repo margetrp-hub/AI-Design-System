@@ -23,7 +23,7 @@
 | 光学动效层 (`L1/L2` Optical & Motion) | `UiLens`（`lensDepth` / `lensBend` / `lensDispersion`）、`UiBackdrop`、15+ WebGL2 光学玻璃、着色器抖动与物理微交互原语 | `packages/effects`、`packages/styles/src/effects.css` → `effects.css`、`packages/ui/effects`、`packages/react/effects` |
 | 业务与 AI 区块层 (`L2` Domain & AI Suites) | 14 种页面布局骨架、Agent UI 对话与任务日志套件、10 大通用业务域积木（薄壳区块优先组合复用 Primitives 基础原语） | `packages/ui/src/{ai,workbench,maas,ops,platform,governance,billing,media}`、`packages/react/src/*`、`packages/styles/{domain,ai}.css` |
 | Workshop Cases | **12 套整页工坊样板**（含 8 套旗舰品牌吸收母版 + 4 套扩展行业样板，仅工坊演示，零体积打入消费包） | `apps/catalog/src/cases`（`design-cases.ts`） |
-| Agent Contract & Gates | 接口提取、三级选型引导、9 大交互标准契约（`interactionStandards`）、意图词检索、`doctor` 体积预算、`audit` 反 AI Slop 与 `optimize` 主动优化 | `registry/manifest.json`、`scripts/ui.mjs`、`scripts/mcp-server.mjs`、`docs/ai.md`、`skills/ai-design-system` |
+| Agent Contract & Gates | 接口提取、三级选型引导、10 大交互与信息架构标准契约（`interactionStandards`）、意图词检索、`doctor` 体积预算、`audit` 反 AI Slop 与 `optimize` 主动优化 | `registry/manifest.json`、`scripts/ui.mjs`、`scripts/mcp-server.mjs`、`docs/ai.md`、`skills/ai-design-system` |
 
 ### 使用者与 AI 的三级选用纪律 + 历史薄壳收敛
 

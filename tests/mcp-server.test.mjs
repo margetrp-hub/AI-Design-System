@@ -239,8 +239,8 @@ test("MCP server handles NDJSON handshake, 9 tools, 3 resources, 2 prompts, and 
     });
     assert.equal(briefRes.result.isError, false);
     assert.ok(briefRes.result.content[0].text.includes(`# DESIGN.md · ADMIN 设计简报（vue · geist · v${rootPkgVersion}）`));
-    assert.equal(briefRes.result.structuredContent.interactionStandards.length, 9);
-    assert.match(briefRes.result.content[0].text, /九大交互与反说明文标准契约/);
+    assert.equal(briefRes.result.structuredContent.interactionStandards.length, 10);
+    assert.match(briefRes.result.content[0].text, /十大交互、文案与信息架构标准契约/);
 
     // Tools: design_prompt
     const promptRes = await client.request("tools/call", {

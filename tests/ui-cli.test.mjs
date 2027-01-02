@@ -423,7 +423,7 @@ test("ui optimize prioritizes consumer performance/theme/aesthetic suggestions a
         "window.addEventListener('scroll', () => {});",
         "if (window.confirm('Reset settings?')) {}",
         "</script>",
-        "<template><section description=\"Manage, configure, and review all workspace members, billing quotas, and audit policies from this centralized control panel.\"><h1 class=\"font-black from-indigo-500\" style=\"color: #ffffff\">Revolutionize workflow</h1><button>✨ 开始体验 →</button></section></template>",
+        "<template><section description=\"Manage, configure, and review all workspace members, billing quotas, and audit policies from this centralized control panel.\"><h1 class=\"font-black from-indigo-500\" style=\"color: #ffffff\">Revolutionize workflow</h1><button>✨ 开始体验 →</button><p>钱包余额 · 缓存 74% · 1月2日 12:33</p><span>点击编辑配置</span></section></template>",
       ].join("\n"),
       "utf8",
     );
@@ -464,6 +464,8 @@ test("ui optimize prioritizes consumer performance/theme/aesthetic suggestions a
     assert.ok(rules.has("linear-ui-transition"));
     assert.ok(rules.has("hardcoded-indigo-violet"));
     assert.ok(rules.has("decorative-ui-glyphs"));
+    assert.ok(rules.has("middot-metadata-soup"));
+    assert.ok(rules.has("bare-copy-filler"));
     const linearHits = previewData.suggestions.filter((s) => s.rule === "linear-ui-transition");
     assert.equal(linearHits.length, 1, "continuous spin-indicator should be excluded from linear-ui-transition");
     assert.ok(previewData.expectedBenefits.length >= 4);
@@ -623,14 +625,14 @@ test("ui doctor, list, find, brief, and prompt enforce the 3-tier theme & compon
   const rootLlms = readFileSync(path.join(root, "llms.txt"), "utf8").replaceAll("\r\n", "\n");
   const publicLlms = readFileSync(path.join(root, "apps", "catalog", "public", "llms.txt"), "utf8").replaceAll("\r\n", "\n");
   assert.equal(rootLlms, publicLlms, "root llms.txt and apps/catalog/public/llms.txt must match");
-  assert.match(rootLlms, /## Rules for Agents \(9 Interaction & Craft Standards\)/);
+  assert.match(rootLlms, /## Rules for Agents \(10 Interaction, Copy & Micro-Data Standards\)/);
   assert.match(rootLlms, /## Tier 1 — Core 30 Everyday Primitives/);
   assert.match(rootLlms, /UiToastProvider/);
   assert.match(rootLlms, /--markdown/);
 
-  // 9 Interaction Standards contract in brief + intent-driven find mappings
+  // 10 Interaction & Micro-Data Standards contract in brief + intent-driven find mappings
   assert.ok(Array.isArray(briefAdminData.interactionStandards));
-  assert.equal(briefAdminData.interactionStandards.length, 9);
+  assert.equal(briefAdminData.interactionStandards.length, 10);
   assert.deepEqual(
     briefAdminData.interactionStandards.map((s) => s.id),
     [
@@ -643,10 +645,12 @@ test("ui doctor, list, find, brief, and prompt enforce the 3-tier theme & compon
       "polished-edge-states",
       "context-aware",
       "intent-driven",
+      "micro-data-hierarchy",
     ],
   );
-  assert.match(briefAdminData.prompt, /九大交互与反说明文标准契约/);
+  assert.match(briefAdminData.prompt, /十大交互、文案与信息架构标准契约/);
   assert.match(briefAdminData.prompt, /撤销优于确认/);
+  assert.match(briefAdminData.prompt, /信息重力、数值编码与标签徽章纪律/);
 
   const intentChecks = [
     ["vue", "撤销", ["UiToastProvider"]],
@@ -659,6 +663,7 @@ test("ui doctor, list, find, brief, and prompt enforce the 3-tier theme & compon
     ["react", "容错", ["UiEmptyState", "UiAsyncState"]],
     ["vue", "空间连续性", ["UiTabs"]],
     ["react", "上下文感知", ["UiAppearancePicker"]],
+    ["react", "信息重力", ["UiStatCard", "UiMetadataList"]],
   ];
   for (const [fw, q, requiredNames] of intentChecks) {
     const res = engine.runFind({ framework: fw, query: q });
@@ -778,5 +783,61 @@ test("UiStepper dots variant aligns connector line and compensates non-metric ma
       /\.ui-stepper\[data-variant=["']?dots["']?\]:has\(\.ui-stepper-metric\)\s*\.ui-stepper-step:not\(:has\(\.ui-stepper-metric\)\)\s*\.ui-stepper-marker/,
       `${label} must reserve metric height on non-metric steps to eliminate staircase jogs`,
     );
+  }
+});
+
+test("ui audit enforces 10th Iron Law (middot-metadata-soup, bare-copy-filler, decorative-english-status-in-zh) without false positives on peer pairs or protocol nouns", () => {
+  const tmpDir = mkdtempSync(path.join(os.tmpdir(), "ohlao-rule10-audit-"));
+  try {
+    const dirtyTsx = path.join(tmpDir, "DirtyCard.tsx");
+    writeFileSync(
+      dirtyTsx,
+      [
+        "export function DirtyCard() {",
+        "  return (",
+        "    <div>",
+        "      <span>ACTIVE</span>",
+        "      <span>{ok ? 'NATIVE CHANNEL' : 'STANDBY'}</span>",
+        "      <p>钱包余额 · 缓存命中 74% · 1月2日 12:33</p>",
+        "      <small>点击编辑配置</small>",
+        "      <span>craft-material-light</span>",
+        "    </div>",
+        "  );",
+        "}",
+      ].join("\n"),
+    );
+    const dirtyRes = runUi(["audit", dirtyTsx]);
+    assert.equal(dirtyRes.status, 1);
+    const dirtyRules = new Set(JSON.parse(dirtyRes.stdout).issues.map((i) => i.rule));
+    assert.ok(dirtyRules.has("decorative-english-status-in-zh"), "should catch ACTIVE/STANDBY/NATIVE CHANNEL");
+    assert.ok(dirtyRules.has("middot-metadata-soup"), "should catch multi-middot heterogeneous soup");
+    assert.ok(dirtyRules.has("bare-copy-filler"), "should catch instructional filler and exposed skin IDs");
+
+    const cleanTsx = path.join(tmpDir, "CleanCard.tsx");
+    writeFileSync(
+      cleanTsx,
+      [
+        "type ChannelState = 'ACTIVE' | 'STANDBY';",
+        "export function CleanCard({ state }: { state: ChannelState }) {",
+        "  const label = state === 'ACTIVE' ? '运行中' : '待机';",
+        "  return (",
+        "    <div>",
+        "      <span>可用余额</span>",
+        "      <strong>$41,366.60</strong>",
+        "      <span>中文 · 14px</span>",
+        "      <span>PRO</span>",
+        "      <span>MCP</span>",
+        "      <span>{label}</span>",
+        "      <time>12:33 同步</time>",
+        "    </div>",
+        "  );",
+        "}",
+      ].join("\n"),
+    );
+    const cleanRes = runUi(["audit", cleanTsx]);
+    assert.equal(cleanRes.status, 0, cleanRes.stdout);
+    assert.equal(JSON.parse(cleanRes.stdout).state, "clean");
+  } finally {
+    rmSync(tmpDir, { recursive: true, force: true });
   }
 });

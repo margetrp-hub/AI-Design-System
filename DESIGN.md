@@ -1,8 +1,8 @@
 ---
-version: 27.101.3
+version: 27.102.1
 name: Craft UI
 author: OHLao
-description: Multi-framework (Vue 3 & React 18/19) layered design system (@ai-design-system/*, L0–L4) with 4 curated primary themes (12 THEME_PACKS & 12 CSS language slices), 602 verified components (306 Vue + 296 React), disjoint primitives/domain/micro CSS slices, W3C DTCG tokens, 9 interaction standards, and deterministic anti-slop & layer boundary gates.
+description: Multi-framework (Vue 3 & React 18/19) layered design system (@ai-design-system/*, L0–L4) with 4 curated primary themes (12 THEME_PACKS & 12 CSS language slices), 610 verified components (310 Vue + 300 React), disjoint primitives/domain/micro CSS slices, W3C DTCG tokens, 10 interaction & micro-data standards, and deterministic anti-slop & layer boundary gates.
 colors:
   primary: "#282828"
   on-primary: "#ffffff"
@@ -79,14 +79,14 @@ components:
 | **与云端工坊边界** | `craft.ohlao.cfd`（联合创意工坊）仅分发桌面/智能体在线皮肤包（`.craft-pack.json`），与本组件库代码解耦 |
 | **令牌事实源** | [tokens.json](packages/tokens/tokens.json) · [appearance-presets.js](packages/tokens/appearance-presets.js) → 自动构建 [dtcg.tokens.json](packages/tokens/dtcg.tokens.json) 与 `tokens.css` |
 | **分层架构与边界门禁** | [ARCHITECTURE-LAYERS.md](docs/ARCHITECTURE-LAYERS.md)（`L0–L4` 严格无环）：JS 子路径按 `./primitives` / `./domain` / `./charts` / `./kinetic` / `./ai` / `./effects` 分层（`./core` 向后兼容）；CSS 拆为互斥切片 `primitives.css` + `domain.css` + `micro.css`（`core.css` 等价兼容）+ `languages/<design>.css` / `kinetic.css` / `desktop-shell.css` / `layered.css`；由 `npm run check:layers` 守护 |
-| **组件与样式事实源** | [registry/manifest.json](registry/manifest.json)（**602 组件：306 Vue + 296 React**）· [components.md](docs/components.md)；含 6 件触控微雕控件与 10 种 `UiBottomNav` 物理动效模式 |
+| **组件与样式事实源** | [registry/manifest.json](registry/manifest.json)（**610 组件：310 Vue + 300 React**）· [components.md](docs/components.md)；含 6 件触控微雕控件与 10 种 `UiBottomNav` 物理动效模式 |
 | **样板与门禁** | **12 套整页工坊样板**解耦于 `apps/catalog/src/cases/`（零打入消费包）；由 `ui doctor`（含分层切片预算）、`check:layers` 与 `ui audit` / `ui optimize` 守护 |
 
 ---
 
-## 九大交互与产品质感铁律
+## 十大交互、文案与信息架构铁律
 
-所有界面、工坊样板与 AI 生成代码默认执行以下 9 条硬标准：
+所有界面、工坊样板与 AI 生成代码默认执行以下 10 条硬标准：
 
 | # | 标准 | 核心做法 | 可执行判定标准（Pass / Fail） |
 | --- | --- | --- | --- |
@@ -98,7 +98,51 @@ components:
 | 6 | **撤销优于确认** | 可逆删除、归档、重置与批量变更严禁弹确认框，默认直接生效并弹带悬停暂停倒计时的 `撤销` Toast（支持 `⌘Z / Ctrl+Z`） | 常规可逆流 `0` 个 `window.confirm` 或模态确认窗；仅不可逆毁灭性动作使用就近 `UiPopconfirm` 或长按 `holdDuration` |
 | 7 | **边缘状态的同等打磨** | 空结果、首次加载骨架、失败/中断恢复与极长多语言文案按正式主舞台标准设计 | `0` 结果含纠错/意图推荐与一键清空；骨架等高 `0` 跳动；错误态保留草稿原地单键重试；`390px` 与 `1440px` 零溢出 |
 | 8 | **上下文感知** | 持久化记忆框架视角（`Vue | React`）、外观主题、筛选条件与阅读锚点；页面下滚吸顶凝聚快捷动作 | 跨页或刷新无需重选框架与偏好；长流式内容上滚自动停跟并浮现“回到底部”入口 |
-| 9 | **意图驱动** | 按用户“想完成什么任务”组织入口、命令面板与检索词映射，而非强迫记忆底层组件类名 | 命令面板与 `ui find` 支持按“撤销 / 键盘指令 / 渐进披露 / 空状态 / 登录认证”等意图词一步直达动作或原语 |
+| 9 | **意图驱动** | 按用户“想完成什么任务”组织入口、命令面板与检索词映射，而非强迫记忆底层组件类名 | 命令面板与 `ui find` 支持按“撤销 / 键盘指令 / 渐进披露 / 空状态 / 信息重力”等意图词一步直达动作或原语 |
+| 10 | **信息重力、单义单语与数据降噪** | 大号 KPI 必绑中文眉标；异构数据禁中点 `·` 拼汤，强制按 `L1–L4` 四级重力分层；单卡单义单语零回声；隐藏技术内脏；零值自动折叠并统一数字格式 | 见下方 **第 10 条铁律 5 项硬标准**（由 `ui audit` / `design_audit` 配合 4 层浏览器审校共同守护） |
+
+### 第 10 条铁律 · 5 项硬标准（全项目通用）
+
+1. **主指标必有眉标绑定（禁用裸奔主值）**：任何大号 KPI / 余额上方或左上必须贴身给出 `2–4` 字中文主指标名（如 `可用余额`），绝不把主值名字丢到下一行跟其他字段混排。
+2. **严禁异构数据「中点拼汤」**：`·` 仅允许连接同层级、同语义的短词（如 `中文 · 14px`）；跨层信息强制按 **4 级重力** 拆开：
+   - **L1 核心主值**：卡片唯一大数字 / 主标题；
+   - **L2 独立副 KPI**：独立的微胶囊或对齐的 Key-Value 槽位（如 `缓存命中 74%`）；
+   - **L3 实体身份与主操作**：脱敏 Key / 主操作按钮；
+   - **L4 来源与新鲜度元数据**：最低对比度；时间戳必须自带动词（如 `12:33 同步`、`已于 12:28 刷新`），禁止裸放日期。
+3. **单义单语、零回声**：同一状态在一张卡 / 一个顶栏只出现一次；中文主界面禁止无信息量的英文装饰词（`ACTIVE`、`STANDBY`、`NATIVE CHANNEL`、`OFFICIAL OAUTH`、`Weekly` 全部统一为自然中文，仅保留真实产品 / 协议专名如 `PRO`、`MCP`、`Responses`）。
+4. **业务对象优先、隐藏技术内脏**：卡片主标题和摘要行禁止直接暴露原始哈希文件名、UUID `thread_id`、百字系统命令路径、内部皮肤 ID（如 `ohlao-muse` / `craft-material-light`）及“点击编辑配置”类教学废话，全部折叠进详情 / 悬停 / 编辑态。
+5. **零值降噪与数字格式统一**：无采集数据的明细模块（如全 `0%` / `0ms`）自动折叠为单行提示，禁止空占半屏；全站金额、百分比、时间格式保持同一口径（统一千分位如 `\$41,366.60`、`tabular-nums`）。
+6. **四项专业数据边界补丁**：
+   - **三态数值诚实（`0` ≠ `未采集` ≠ `失败`）**：真实零值显示 `\$0.00` / `0%`；未采集或未配置显示 `—`（配低调 `尚未同步`）；刷新失败保留上次成功值并提示异常，严禁 `val ?? 0` 用 `0` 冒充未知或报错。
+   - **异常穿透降噪（Exception-First）**：仅全正常 / 全 0 无数据明细允许折叠；任何报错、限流、余额预警、待审批或临床危急值必须穿透折叠直出首屏顶部。
+   - **涨跌幅必带基线与语义极性**：禁止裸写 `+12.4%`，必须带周期（如 `较昨日 +12.4%`）；区分正向指标（命中率上升=绿）与负向指标（错误率/消耗/耗时上升=红），禁止所有 `+` 号无脑染绿。
+   - **单位降级与同行齐平**：`$ / ¥ / .60 / % / ms` 降字号/降字重弱化，突出整数主干；同行 KPI 卡片 L1–L4 槽位等高对齐，表格数值列右对齐 + `tabular-nums`。
+
+### 数值语义视觉编码（何时用裸数值 vs 何时做设计）
+
+- **用「裸数值 / 纯文本」的 3 类场景**：无阈值、无配额上限、仅用于核对或常规明细的数字（如时间戳 `12:33 同步`、版本号、请求总数、表格常规列、全正常的 `0 异常` 计数），保持安静纯文本 + `tabular-nums`，绝不画蛇添足套胶囊或配图表。
+- **需要「图形 / 组件设计」的 7 类核心数值**（仅把设计预算花在影响判断与动作的数值上）：
+
+| 数值作用 | Craft UI 推荐组件 | 明确禁用 |
+| --- | --- | --- |
+| **核心存量 / 财务余额** | `UiStatCard` + `UiRollingNumber`（必填眉标 + 前缀/小数位弱化） | 塞进进度条/大圆环；金额四舍五入丢分 |
+| **配额 / 容量 / 限额消耗** | 焦点窗口用 `UiQuotaGauge` + `UiQuotaAlertStrip`；行内/紧凑卡用 `UiProgress` | 只写 `18/30` 看不出余量；列表每行塞大饼图 |
+| **实测 vs 目标线（达标对比）** | `UiBulletBar`（当前值 + 目标竖线 + 警戒区） | 孤立百分比看不出是否达标 |
+| **构成占比 / 多维拆解** | 2–4 项用 `UiProportionBar` / `UiSplitArcChart`；>4 项用 `UiMetricBarChart` | 粗圆角彩虹甜甜圈图（`borderRadius: 999`） |
+| **时间波动 / 周期排期** | 卡片内嵌 `UiSparkAreaChart`；分析区 `UiTrendChart` / `UiLiveSpreadChart`；重置日 `UiCalendarMonth` | 纯日期列表替代日历；卡内塞满带坐标轴缩微图 |
+| **离散异常 / 待办队列** | 紧凑 `UiBadge`（仅异常/待办给语义色且可点筛选；`0` 异常静默） | 把 `0 异常` 做成 36px 巨字卡 |
+| **身份属性 / 新鲜度** | `UiMetadataList` 或 L4 低对比次行（时间必带动词） | 用 `·` 把属性与 KPI 揉成中点汤 |
+
+### 标签（Tag）与徽章（Badge）设计铁律
+
+- **职责分家**：**Badge（`UiBadge` / `UiTaskLifecycleBadge`）**= 只读状态、数量或风险信号（默认不可点）；**Tag（`UiTag` / `UiTagInput`）**= 业务分类、筛选条件或可移除属性（支持点击筛选或 `×` 清除）。严禁拿只读 Badge 冒充按钮，也禁止给不可点胶囊加手型/悬停变色。
+- **何时用**：① 实时风险与待办状态（报错/限流/待审批/运行中）；② 同列表中决定动作的高价值区分维度（最多 1–2 个，如 `PRO`、`主账号`）；③ 可交互已选筛选条件。
+- **何时绝不用（反彩虹胶囊病）**：① 常规属性（时间、URL、版本号、脱敏 Key、字号、语言）直接纯文本，**不套胶囊**；② 单张卡片可见彩色胶囊**上限 `<= 2` 个**（最多 1 状态 Badge + 1 关键分类 Tag）；③ 列表 95% 为“正常/启用”时，**正常态静默灰或省略**，只把彩色留给预警/异常/焦点；④ 禁止与标题/绿点形成状态回声复读。
+- **怎么用**：三档权重分明（高危 `danger` 高对比软底/圆点 → 关注 `warning/info` 柔和半透底+细框 → 分类 `neutral` 无彩浅灰/细框）；统一 `11–12px`、`font-weight: 500`、单行不折行（`2–4` 字中文 / `<=12` 字符专名）；状态徽章优先采用 **小圆角（`4–6px` / `--ui-badge-radius`）而非全圆药丸** 以防与按钮混淆，侧栏导航计数采用纯灰裸数字，同一个状态词全站锁死同一语义色；状态 Badge 固定锚定右上角或标题右侧首位。
+- **仪表盘改版闭环与封顶微工艺（吸收 `unslop-dashboard` MIT 方法论）**：
+  - **改前盘点契约（Data-Preservation Inventory）**：重构任何业务页前先清单化记录全部标签、数值、日期、状态与事件，交付前逐项核对确保 0 篡改、0 丢失，严禁捏造假数据或假折线图填补空槽（无真实时序就不画图）。
+  - **5 层施工序与眯眼测试**：按 `间距 → 色彩 → 图标 → 字阶 → 微图与细节` 逐层打磨；页标题克制（`18/600`），主数字为眉标 `2.5–2.7×` 且保持**中性强墨**（语义色仅落 10% 极小锚点），眯眼测试时主数字必须第一个跳出；`UiStatCard` 微图支持 `sparkVariant="area" | "dots" | "ticks"` + `sparkFocusRange` 焦点区间着色。
+  - **Searchable-ID 与首尾脱敏**：用户会拿来搜索核对的业务号（订单号/工单号）小号灰字贴标题右；内部 UUID/哈希直接隐藏；长 Key 保留首尾辨识段（`sk-live-•••9f2a`），禁止尾部盲截断。
 
 ---
 

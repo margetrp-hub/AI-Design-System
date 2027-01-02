@@ -5,6 +5,18 @@ All notable changes to **Craft UI** (`@ai-design-system/*`, by OHLao) are docume
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to Calendar Versioning (`YY.MDD.N`, strict SemVer 2.0.0 without leading month zero — e.g. `26.1230.4` → `27.101.1`, lockstep across all 6 `@ai-design-system/*` packages; migrated from `1.45.4`).
 
+## [27.102.1] - 2027-01-02
+
+### Added & Changed (10th Iron Law: Micro-Data Hierarchy, Semantic Metric Encoding, Tag/Badge Discipline, Upgraded Dual-Framework `UiStatCard` & `unslop-dashboard` Mechanisms)
+
+- **10th Interaction, Copy & Information-Architecture Standard (`DESIGN.md`, `skills/ai-design-system/*`, `scripts/lib/ui-engine.mjs`, `packages/cli`)**:
+  - Upgraded Craft UI's 9 standards to **10 standards** (`interactionStandards` in `ui brief` / `design_brief`, `llms.txt`, and `design://contract`), locking in the 5 hard micro-data rules: mandatory 2–4 CJK eyebrow binding above every big KPI, 4-tier visual gravity (`L1` primary value / `L2` standalone sub-KPI slots / `L3` entity identity & single CTA / `L4` verb-bearing freshness timestamp, banning heterogeneous `·` middot soup), single-meaning single-language zero-echo, business-object-first hiding raw hashes/UUIDs/paths/skin IDs/teaching filler, and all-zero breakdown collapse with unified `$41,366.60` `tabular-nums` formatting.
+  - Added 4 professional data guardrails (3-state numerical honesty `0` ≠ `—` uncollected ≠ `error`, exception-first breakout from collapsed sections, mandatory comparison baseline + polarity on deltas, unit/decimal subordination), the **7-Role Semantic Metric Encoding** table (bare text vs `UiStatCard` / `UiQuotaGauge` / `UiBulletBar` / `UiProportionBar` / `UiSparkAreaChart` / `UiBadge`), **Tag vs Badge discipline** (`<=2` colored pills/card, small-radius `4–6px` read-only badges, plain gray sidebar counts, silent normal states), and **6 mechanisms absorbed from `yasirnoori/unslop-dashboard` (MIT)** (Data-Preservation Inventory, 5-layer fix order `Space → Color → Icons → Type → Charts`, Squint Test, Searchable-ID rule, neutral strong hero ink, and no fake sparklines without real series).
+- **3 Deterministic Static Audit Rules in `ui audit` / `design_audit` & `ui optimize` (`scripts/lib/ui-engine.mjs`, `tests/ui-cli.test.mjs`)**:
+  - Added `middot-metadata-soup` (precision-targeted at heterogeneous metric + timestamp middot soup with 0 false positives on peer pairs like `中文 · 14px` or `CN-SH · JP-TYO · SG-01`), `bare-copy-filler` (catches `点击编辑配置` / `点击右侧刷新` filler & exposed internal skin IDs), and `decorative-english-status-in-zh` (catches decorative `ACTIVE` / `STANDBY` / `NATIVE CHANNEL` / `OFFICIAL OAUTH` in Chinese UIs while preserving `PRO` / `MCP` / `Responses` and TS types).
+- **Dual-Framework `UiStatCard` Structural Upgrade (`packages/ui/src/data/UiStatCard.vue`, `packages/react/src/core/business.tsx`, `packages/styles/src/business.css`)**:
+  - Added backward-compatible L1–L4 semantic props across Vue 3 and React 18/19: subordinated `prefix` (`$` / `¥`), `subMetrics` (L2 independent Key-Value chips), `baseline` (comparison period paired with `delta`), `syncedAt` (L4 verb-bearing freshness slot), `statusBadge`, 3-state numerical honesty (`status: "ready" | "uncollected" | "error"` rendering `—` + `尚未同步` for `null` instead of faking `0`), and zero-dependency SVG micro-chart variants **`sparkVariant: "area" | "dots" | "ticks"`** with `sparkFocusRange` focus highlighting and `sparkNote`.
+
 ## [27.101.3] - 2027-01-01
 
 ### Fixed (Single-Edge Toast/Menu Glass Corners, Donut-Scoped `liquid-glass.css`, Catalog Lazy Font Loading & 60/60 Ubuntu CI Playwright Parity)

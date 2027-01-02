@@ -198,6 +198,13 @@ UiWordSwitch 和 UiFoldedNote 分别吸收文字切换、纸张折角与渐进�
 | **文本逐词聚光、模糊揭示与字符解码** | Text Generate / Blur Reveal / Decrypted Text / Word Switch（`React Bits`、`Motion Primitives`、`Aceternity`） | `UiTaglineReveal`、`UiTextReveal`（`fade`/`rise`/`blur`）、`UiTextScramble`、`UiWordSwitch` | **仅限官网 Hero 标语与章节导语**：严禁用于金额、告警错误、医疗指标或实时日志正文 |
 | **十进制滚轮跳字与可中断数值插值** | Sliding Number / Counter / Elastic Slider（`Motion Primitives`、`React Bits`） | `UiSlotCounter`、`UiNumberTicker`（配 `tabular-nums`）、`UiElasticSlider`、`UiPullCordSwitch` | 滚轮/插值适合大屏核心 KPI 摘要（高频刷新账表直接用静态 `tabular-nums`）；弹性滑条与拉绳限独立创作工具或沙盒 |
 | **AI 思考脉冲、实时语音声波球与流式轨道** | Thinking Indicator / Voice Visualizer / Signal Orbit（`Libraries.dev`、`Cult UI`） | `UiThinkingBlock`、`UiPresenceOrb`、`UiVoiceWaveBar`、`UiVoiceCallBar`、`UiWaveLoader`、`UiSignalOrbit` | **AI 会话与实时语音专属**：离屏、后台标签页与 `prefers-reduced-motion: reduce` 下自动零空转静止 |
+
+## 2027-01-02（`v27.102.1`）第 10 条信息架构铁律、`UiStatCard` 四级槽位与 `unslop-dashboard`（MIT）机制吸收
+
+| 来源 | 核验要点与本轮代码落位 | 使用边界 |
+| --- | --- | --- |
+| 全家族业务控制台实战复盘（`tomodesk` / `ohlao-ops` / `ohlao-sub2api` / `nisoo` / `SmartXAi`） | 升级 `DESIGN.md`、`ai-design-system` Skill、`ui brief`（`INTERACTION_STANDARDS` 扩至 10 条）与 `ui audit` 三项机检规则（`middot-metadata-soup`、`bare-copy-filler`、`decorative-english-status-in-zh`），固化「主指标眉标绑定 + L1–L4 四级重力 + 三态数值诚实（`0 ≠ — ≠ 失败`）+ 异常穿透降噪 + 7 类数值语义视觉编码 + 标签/徽章分家纪律（单卡彩色胶囊 `<=2`、正常态静默）」 | 静态正则严格守住零误报边界（放行 `中文 · 14px`、TS 类型与 `PRO`/`MCP` 专名），结构化防呆直接沉入双端 `UiStatCard` |
+| [`yasirnoori/unslop-dashboard`](https://github.com/yasirnoori/unslop-dashboard)（★1,403，MIT） | 净室吸收其 6 条高杠杆工程机制：① 改版前数据保真盘点契约（严禁篡改数值或造假图填格）；② `Space → Color → Icons → Type → Charts` 五层施工序与眯眼测试（克制 `18/600` 页标题、中性强墨大数字）；③ 只读状态徽章小圆角防误点与侧栏纯灰裸计数；④ Searchable-ID 留存法则；⑤ 无真实时序禁画假图与焦点区间着色；⑥ 零依赖点阵活跃微图与竖线峰值刻度图直接沉淀为双端 `UiStatCard` 原生 `sparkVariant="area" \| "dots" \| "ticks"` + `sparkFocusRange` + `sparkNote` | 仅吸收方法论与极简 SVG 数学机制，**不引入其硬编码单皮肤 CSS 或外部依赖**，100% 绑定 Craft UI `--ui-*` 语义令牌与 12 套视觉语言 |
 | **液态玻璃凸弧折射、景深羽化与有序抖动着色器** | Liquid Glass / Metal / Progressive Blur / Dither Shader（`Libraries.dev`、`React Bits`） | `UiSurface`（`material="liquid"` + `lensDepth`/`lensBend`/`lensDispersion`）、`UiProgressiveBlur`、`UiDitherCanvas`、`UiBackdrop` | **第三级实验室按需点选**：液态折射仅用于悬浮导航/短胶囊控件，全屏着色器仅用于独立品牌封面页 |
 
 ## 分发边界

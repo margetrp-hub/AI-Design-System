@@ -6,7 +6,7 @@ license: MIT
 
 # Craft UI
 
-Turn a design direction into working, self-explanatory, layered UI on `@ai-design-system/*` (`v27.101.3`, **610** verified components: 310 Vue 3 + 300 React 18/19). Preserve approved visual choices instead of restarting discovery.
+Turn a design direction into working, self-explanatory, layered UI on `@ai-design-system/*` (`v27.102.1`, **610** verified components: 310 Vue 3 + 300 React 18/19). Preserve approved visual choices instead of restarting discovery.
 
 ## Skill Routing & Scope Boundary
 
@@ -29,7 +29,7 @@ Keep dependency flow strictly acyclic (`docs/ARCHITECTURE-LAYERS.md`, enforced b
 | **L3** | Downstream Theme Adapters | Repo-local manifest root (`<=45` lines) + concern-split CSS modules (`tokens/base/surfaces/themes`) | Zero unlayered overrides or `.ui-* !important`; guard with repo CSS layer tests |
 | **L4** | Downstream Feature Views | Business pages composing L2 + L3 | Never re-implement Craft UI primitives or hardcode raw `#fff`/`#000`/hex colors |
 
-## Nine Interaction & Copy Craft Standards (`9 大交互与反说明文铁律`)
+## Ten Interaction, Copy & Micro-Data Craft Standards (`10 大交互、反说明文与数据重心铁律`)
 
 | # | Standard | Pass Criterion |
 | --- | --- | --- |
@@ -42,6 +42,7 @@ Keep dependency flow strictly acyclic (`docs/ARCHITECTURE-LAYERS.md`, enforced b
 | 7 | **Polished Edge States** | Equal craft on **empty** (`UiEmptyState` typo/intent recovery + clear), **skeleton** (height-matched `0` CLS), **error/interrupted** (draft-preserving inline retry), and **`390px` / long CJK**. |
 | 8 | **Context-Aware** | Persist `Vue | React` perspective, theme/mode, active filters, and scroll anchor; condense sticky headers on scroll and pin streaming views when scrolled up. |
 | 9 | **Intent-Driven** | Organize commands and lookups around user goals (`撤销`, `键盘指令`, `渐进披露`, `空状态`, `高密数据表`) rather than raw internal class names. |
+| 10 | **Micro-Data Hierarchy, Metric Encoding & Badge Discipline** | Bind every hero number to a crisp **kicker label above it** (ban orphaned big figures) with **3-state numerical honesty** (`0` ≠ `—` uncollected ≠ `error`, never `?? 0`). Separate **4 gravity tiers** (`L1` hero value with subordinated prefix/unit, `L2` standalone sub-KPI slots, `L3` entity/actions, `L4` verb-anchored timestamps like `12:33 同步`)—ban `·` **middot soup**. Match each metric role to its native encoding (bare text for routine metadata vs `UiStatCard` / `UiQuotaGauge` / `UiBulletBar` / `UiProportionBar` / `UiSparkAreaChart` / `UiBadge`). Enforce **Tag vs Badge discipline** (`<=2` colored pills/card, silent normal states, exception-first, no CN+EN echo, hide raw hashes/UUIDs/paths/skin IDs & `点击编辑配置` filler, collapse all-zero breakdowns; see `references/layout-and-disclosure.md §1.5–1.7`). |
 
 ## Three-Tier Theme & Component Priority (`主力优先、三级分层`)
 
@@ -79,7 +80,7 @@ External reference libraries (`Arc UI`, `Animate UI`, `React Bits`, `Motion Prim
 
 1. **Lock Direction**: Run `design_brief` / `ui brief`. Consult [visual-language.md](references/visual-language.md), [integration.md](references/integration.md), [stitch-and-design-md.md](references/stitch-and-design-md.md), or [landing-and-figma.md](references/landing-and-figma.md) as needed.
 2. **Compose Layered Stage**: Import from `./primitives` (+ `./domain` / `./charts` / `./kinetic` / `./ai` only as needed) with `tokens.css` → `primitives.css` (+ optional `domain.css` / `micro.css`) → `languages/<design>.css` (or `layered.css` for Tailwind v4). Wire `0ms` optimistic updates + `⌘Z` undo toasts, IME safety, and all 4 edge states ([layout-and-disclosure.md](references/layout-and-disclosure.md), [interaction.md](references/interaction.md)).
-3. **Run `design_optimize` + `design_audit`**: Apply `--fix` for safe deterministic rewrites (`font-weight: 800/900` → `600`, `transition: all`, `linear` UI transitions, `blur(>=30px)`); eliminate `raw-window-confirm`, `raw-window-alert`, `verbose-explanatory-copy`, `decorative-ui-glyphs`, `full-bundle-style-import`, raw `#fff`/`#000`/indigo hex, `.ui-* !important`, and unthrottled scroll listeners until both report `clean`.
+3. **Run `design_optimize` + `design_audit`**: Apply `--fix` for safe deterministic rewrites (`font-weight: 800/900` → `600`, `transition: all`, `linear` UI transitions, `blur(>=30px)`); eliminate `raw-window-confirm`, `raw-window-alert`, `verbose-explanatory-copy`, `middot-metadata-soup`, `bare-copy-filler`, `decorative-english-status-in-zh`, `decorative-ui-glyphs`, `full-bundle-style-import`, raw `#fff`/`#000`/indigo hex, `.ui-* !important`, and unthrottled scroll listeners until both report `clean`.
 4. **4-Layer Browser Review**: Verify (1) Technical reachability & progressive disclosure, (2) Self-explanatory copy & 4 edge states (`0`-CLS skeleton, draft-preserving retry, `390px` & `1440px` zero overflow), (3) Keyboard commands (`/`/`⌘K`/`Esc`/IME) + `0ms` optimistic `⌘Z` undo, (4) Spatial continuity, light/dark WCAG AA contrast, `:focus-visible`, and `prefers-reduced-motion`.
 
 ## Provenance & Delivery Boundary

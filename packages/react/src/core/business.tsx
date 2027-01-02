@@ -20,18 +20,33 @@ import {
 } from "../primitives/primitives.js";
 import { UiSkeleton } from "../primitives/feedback.js";
 
-export interface UiStatCardProps {
+export interface UiStatSubMetric {
   label: string;
   value: string | number;
+  tone?: "neutral" | "success" | "warning" | "danger";
+}
+
+export interface UiStatCardProps {
+  label: string;
+  value?: string | number | null;
+  prefix?: string;
   unit?: string;
   period?: string;
   delta?: string;
+  baseline?: string;
   deltaTone?: "neutral" | "success" | "warning" | "danger";
+  status?: "ready" | "uncollected" | "error";
+  statusBadge?: string;
+  subMetrics?: ReadonlyArray<UiStatSubMetric>;
+  syncedAt?: string;
   hint?: string;
   loading?: boolean;
   emphasis?: "default" | "primary" | "inverse";
   variant?: "card" | "strip";
   sparkline?: ReadonlyArray<number>;
+  sparkVariant?: "area" | "dots" | "ticks";
+  sparkFocusRange?: readonly [number, number];
+  sparkNote?: string;
   color?: CategoryColor;
   meta?: ReactNode;
   className?: string;
@@ -40,64 +55,181 @@ export interface UiStatCardProps {
 export function UiStatCard({
   label,
   value,
+  prefix,
   unit,
   period,
   delta,
+  baseline,
   deltaTone = "neutral",
+  status = "ready",
+  statusBadge,
+  subMetrics,
+  syncedAt,
   hint,
   loading = false,
   emphasis = "default",
   variant = "card",
   sparkline,
+  sparkVariant = "area",
+  sparkFocusRange,
+  sparkNote,
   color,
   meta,
   className,
 }: UiStatCardProps) {
   const sparkGradId = useId();
+  const hasSpark = Boolean(sparkline && sparkline.length >= 2);
   const spark = useMemo(
-    () => (sparkline && sparkline.length >= 2 ? sampleSparkSeries(sparkline, 68, 22, 3) : null),
-    [sparkline],
+    () => (hasSpark && sparkVariant === "area" ? sampleSparkSeries(sparkline!, 68, 22, 3) : null),
+    [hasSpark, sparkVariant, sparkline],
   );
   const sparkEnd = spark && spark.points.length ? spark.points[spark.points.length - 1] : null;
+  const isFocusedIndex = (idx: number) =>
+    !sparkFocusRange || (idx >= sparkFocusRange[0] && idx <= sparkFocusRange[1]);
+  const dotItems = useMemo(() => {
+    if (!hasSpark || sparkVariant !== "dots" || !sparkline) return [];
+    const max = Math.max(...sparkline, 1);
+    const rows = 5;
+    const gap = 5;
+    const dots: Array<{ key: string; cx: number; cy: number; focused: boolean }> = [];
+    sparkline.forEach((v, i) => {
+      const count = v > 0 ? Math.max(1, Math.round((v / max) * rows)) : 0;
+      const focused = isFocusedIndex(i);
+      for (let k = 0; k < count; k += 1) {
+        dots.push({
+          key: `${i}-${k}`,
+          cx: i * gap + gap / 2,
+          cy: rows * gap - k * gap - gap / 2,
+          focused,
+        });
+      }
+    });
+    return dots;
+  }, [hasSpark, sparkVariant, sparkline, sparkFocusRange]);
+  const tickItems = useMemo(() => {
+    if (!hasSpark || sparkVariant !== "ticks" || !sparkline) return [];
+    const max = Math.max(...sparkline, 1);
+    const gap = 5.5;
+    const height = 22;
+    return sparkline.map((v, i) => {
+      const h = Math.max(2, (v / max) * (height - 2));
+      return {
+        key: i,
+        x: i * gap + gap / 2,
+        y1: height,
+        y2: height - h,
+        focused: isFocusedIndex(i),
+      };
+    });
+  }, [hasSpark, sparkVariant, sparkline, sparkFocusRange]);
+  const dotWidth = Math.max(20, (sparkline?.length ?? 0) * 5);
+  const tickWidth = Math.max(22, (sparkline?.length ?? 0) * 5.5);
+  const isUncollected =
+    status === "uncollected" || value === null || value === undefined || value === "";
+  const resolvedStatus = status === "error" ? "error" : isUncollected ? "uncollected" : "ready";
+  const displayValue = isUncollected ? "—" : value;
+  const formattedDelta = delta ? (baseline ? `${baseline} ${delta}` : delta) : "";
+  const resolvedSyncedAt = syncedAt ?? (resolvedStatus === "uncollected" ? "尚未同步" : "");
 
   return (
     <article
       className={classes("ui-stat-card", className)}
       data-emphasis={emphasis}
       data-variant={variant}
+      data-status={resolvedStatus}
       data-ui-color={color}
       aria-busy={loading || undefined}
     >
       <header className="ui-stat-head">
         <p className="ui-stat-label">{label}</p>
-        {spark && !loading ? (
-          <svg
-            className="ui-stat-spark"
-            data-tone={deltaTone}
-            width={68}
-            height={22}
-            viewBox="0 0 68 22"
-            fill="none"
-            aria-hidden="true"
+        {statusBadge ? (
+          <span
+            className="ui-stat-status-badge"
+            data-tone={resolvedStatus === "error" ? "danger" : deltaTone}
           >
-            <defs>
-              <linearGradient id={sparkGradId} x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor="currentColor" stopOpacity={0.24} />
-                <stop offset="100%" stopColor="currentColor" stopOpacity={0} />
-              </linearGradient>
-            </defs>
-            {spark.areaPath ? <path d={spark.areaPath} fill={`url(#${sparkGradId})`} /> : null}
-            {spark.linePath ? (
-              <path
-                d={spark.linePath}
-                stroke="currentColor"
-                strokeWidth={1.65}
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
+            {statusBadge}
+          </span>
+        ) : hasSpark && !loading ? (
+          <div className="ui-stat-spark-wrap">
+            {sparkNote ? <span className="ui-stat-spark-note">{sparkNote}</span> : null}
+            {sparkVariant === "dots" ? (
+              <svg
+                className="ui-stat-spark"
+                data-spark-variant="dots"
+                data-tone={deltaTone}
+                width={dotWidth}
+                height={25}
+                viewBox={`0 0 ${dotWidth} 25`}
+                fill="none"
+                aria-hidden="true"
+              >
+                {dotItems.map((d) => (
+                  <circle
+                    key={d.key}
+                    cx={d.cx}
+                    cy={d.cy}
+                    r={1.6}
+                    fill="currentColor"
+                    opacity={d.focused ? 1 : 0.26}
+                  />
+                ))}
+              </svg>
+            ) : sparkVariant === "ticks" ? (
+              <svg
+                className="ui-stat-spark"
+                data-spark-variant="ticks"
+                data-tone={deltaTone}
+                width={tickWidth}
+                height={22}
+                viewBox={`0 0 ${tickWidth} 22`}
+                fill="none"
+                aria-hidden="true"
+              >
+                {tickItems.map((tk) => (
+                  <line
+                    key={tk.key}
+                    x1={tk.x}
+                    x2={tk.x}
+                    y1={tk.y1}
+                    y2={tk.y2}
+                    stroke="currentColor"
+                    strokeWidth={2}
+                    strokeLinecap="round"
+                    opacity={tk.focused ? 1 : 0.26}
+                  />
+                ))}
+              </svg>
+            ) : spark ? (
+              <svg
+                className="ui-stat-spark"
+                data-spark-variant="area"
+                data-tone={deltaTone}
+                width={68}
+                height={22}
+                viewBox="0 0 68 22"
+                fill="none"
+                aria-hidden="true"
+              >
+                <defs>
+                  <linearGradient id={sparkGradId} x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stopColor="currentColor" stopOpacity={0.24} />
+                    <stop offset="100%" stopColor="currentColor" stopOpacity={0} />
+                  </linearGradient>
+                </defs>
+                {spark.areaPath ? <path d={spark.areaPath} fill={`url(#${sparkGradId})`} /> : null}
+                {spark.linePath ? (
+                  <path
+                    d={spark.linePath}
+                    stroke="currentColor"
+                    strokeWidth={1.65}
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                ) : null}
+                {sparkEnd ? <circle cx={sparkEnd.x} cy={sparkEnd.y} r={2.2} fill="currentColor" /> : null}
+              </svg>
             ) : null}
-            {sparkEnd ? <circle cx={sparkEnd.x} cy={sparkEnd.y} r={2.2} fill="currentColor" /> : null}
-          </svg>
+          </div>
         ) : period ? (
           <span className="ui-stat-period">{period}</span>
         ) : null}
@@ -107,18 +239,36 @@ export function UiStatCard({
       ) : (
         <>
           <div className="ui-stat-body">
-            <span className="ui-stat-value">{value}</span>
-            {unit ? <span className="ui-stat-unit">{unit}</span> : null}
+            {prefix && !isUncollected ? <span className="ui-stat-prefix">{prefix}</span> : null}
+            <span className="ui-stat-value" data-status={resolvedStatus}>
+              {displayValue}
+            </span>
+            {unit && !isUncollected ? <span className="ui-stat-unit">{unit}</span> : null}
           </div>
-          {delta || hint || meta ? (
+          {subMetrics && subMetrics.length > 0 ? (
+            <div className="ui-stat-submetrics">
+              {subMetrics.map((item) => (
+                <span
+                  key={item.label}
+                  className="ui-stat-submetric"
+                  data-tone={item.tone || "neutral"}
+                >
+                  <span className="ui-stat-submetric-label">{item.label}</span>
+                  <span className="ui-stat-submetric-value">{item.value}</span>
+                </span>
+              ))}
+            </div>
+          ) : null}
+          {formattedDelta || hint || meta || resolvedSyncedAt ? (
             <div className="ui-stat-meta">
-              {delta ? (
+              {formattedDelta ? (
                 <span className="ui-stat-delta" data-tone={deltaTone}>
-                  {delta}
+                  {formattedDelta}
                 </span>
               ) : null}
               {meta}
               {hint ? <p className="ui-stat-hint">{hint}</p> : null}
+              {resolvedSyncedAt ? <span className="ui-stat-synced">{resolvedSyncedAt}</span> : null}
             </div>
           ) : null}
         </>

@@ -285,12 +285,26 @@ export const INTERACTION_STANDARDS = Object.freeze([
     id: "intent-driven",
     title: "意图驱动",
     rule: "按用户“想完成什么任务”而非底层组件类名组织入口、命令面板动作与检索映射，一步直达目标配方。",
-    check: "支持按撤销、键盘指令、渐进披露、空状态、登录认证等意图词直接检索或触发动作。",
+    check: "支持按撤销、键盘指令、渐进披露、空状态、信息重力等意图词直接检索或触发动作。",
     components: ["UiCommand", "UiSearchCommandBar", "UiAgentShell", "UiFilterBar"],
+  }),
+  Object.freeze({
+    id: "micro-data-hierarchy",
+    title: "信息重力、数值编码与标签徽章纪律",
+    rule: "大号 KPI 必配 2–4 字中文眉标且恪守三态诚实（真实 0 ≠ 未采集 — ≠ 失败，严禁 ?? 0）；禁异构中点 · 拼汤，按 L1 主值（前缀/单位弱化）/ L2 独立副 KPI / L3 实体操作 / L4 带动作词时间戳四级拆开；按数值作用选展示形态（常规属性用裸文本，存量/配额/达标/占比/趋势分别映射 UiStatCard / UiQuotaGauge / UiBulletBar / UiProportionBar / UiSparkAreaChart）；标签与徽章严格分家（Badge 只读状态、Tag 分类筛选，单卡彩色胶囊 <=2 个、正常态静默、异常优先穿透折叠、零中英回声、隐藏技术内脏与教学废话）。",
+    check: "大数字上方贴身有眉标且不把空/错伪装成 0；中点仅连同层短词；单卡彩色胶囊 <=2；正常态不抢色；无义英文角标与技术内脏为 0；全 0 明细折叠但异常穿透顶部。",
+    components: ["UiStatCard", "UiQuotaGauge", "UiBulletBar", "UiProportionBar", "UiBadge", "UiTag", "UiMetadataList"],
   }),
 ]);
 
 export const INTENT_COMPONENT_ALIASES = Object.freeze({
+  UiStatCard: ["信息重力", "主指标", "眉标", "数据降噪", "中点拼汤", "三态诚实", "裸数值", "kpi-eyebrow", "micro-data-hierarchy"],
+  UiMetadataList: ["信息重力", "微数据", "元数据", "中点拼汤", "裸数值", "micro-data-hierarchy"],
+  UiQuotaGauge: ["配额", "额度", "容量", "限额", "重置倒计时", "quota", "capacity"],
+  UiBulletBar: ["达标对比", "目标线", "子弹图", "命中率对比", "bullet-chart", "slo"],
+  UiProportionBar: ["构成占比", "占比拆解", "堆叠条", "donut-replacement", "proportion"],
+  UiBadge: ["徽章", "状态信号", "异常计数", "只读状态", "badge", "status-pill"],
+  UiTag: ["标签", "分类标签", "筛选标签", "可移除标签", "tag", "filter-chip"],
   UiToastProvider: [
     "撤销",
     "可撤销",
@@ -702,6 +716,37 @@ const AUDIT_LINE_RULES = [
     expectedBenefit: "根治告警卡片与徽章因引用未定义 --ui-warn* 变量而退化为透明无边框的问题。",
     fixable: false,
   },
+  {
+    rule: "middot-metadata-soup",
+    priority: "medium",
+    category: "aesthetics",
+    regex:
+      /(?:(?:钱包余额|可用余额|总余额|余额|缓存(?:命中)?|\$\s*\d|¥\s*\d|\d+(?:\.\d+)?%|\d+\s*ms)[^<\r\n"']*·[^<\r\n"']*(?:\d{4}-\d{2}-\d{2}|\d{1,2}月\d{1,2}日|\b\d{1,2}:\d{2}\b|(?:分钟|小时|天)前)|(?:\d{4}-\d{2}-\d{2}|\d{1,2}月\d{1,2}日|\b\d{1,2}:\d{2}\b|(?:分钟|小时|天)前)[^<\r\n"']*·[^<\r\n"']*(?:钱包余额|可用余额|总余额|余额|缓存(?:命中)?|\$\s*\d|¥\s*\d|\d+(?:\.\d+)?%|\d+\s*ms|\d{4}-\d{2}-\d{2}))/,
+    excludeRegex: /^\s*(?:\/\/|\/\*|\*|<!--)|regex\s*:|description\s*:|title\s*=/,
+    suggestion: "禁止用中点（·）把主指标/副 KPI 与时间戳拼成「异构中点汤」（第 10 条铁律），· 仅允许连接同层同语义短词（如 中文 · 14px）；请按 L1 主指标眉标、L2 独立副 KPI、L3 实体操作与 L4 带动作词同步时间（如「12:33 同步」）四级拆开。",
+    expectedBenefit: "让主数值与副指标 0.5 秒一眼可辨，消除扁平灰字混排造成的信息失焦。",
+    fixable: false,
+  },
+  {
+    rule: "bare-copy-filler",
+    priority: "low",
+    category: "aesthetics",
+    regex: /(?:>[^<\n]*(?:点击编辑配置|点击修改配置|点击查看详情|点击此处(?:编辑|查看|修改)|点击右侧刷新)[^<\n]*<|["'`][^"'`\n]*(?:点击编辑配置|点击修改配置|点击查看详情|点击此处(?:编辑|查看|修改)|点击右侧刷新)[^"'`\n]*["'`]|>\s*(?:ohlao-muse|craft-(?:material|liquid|paper|frost|ink)-[a-z-]+)\s*<)/,
+    excludeRegex: /^\s*(?:\/\/|\/\*|\*|<!--)|regex\s*:|(?:title|aria-label)\s*=/,
+    suggestion: "删除卡片底栏或副行里的教学废话（如「点击编辑配置」「点击查看详情」）与裸露内部皮肤 ID（如 ohlao-muse / craft-material-light）（第 10 条铁律），通过清晰按钮、悬停态与业务实体名称自解释。",
+    expectedBenefit: "净化卡片正文与底栏重心，隐藏技术内脏并突出业务对象本身。",
+    fixable: false,
+  },
+  {
+    rule: "decorative-english-status-in-zh",
+    priority: "low",
+    category: "aesthetics",
+    regex: /(?:>\s*|['"`]\s*)(?:ACTIVE|STANDBY|NATIVE\s+CHANNEL|OFFICIAL\s+OAUTH)(?:\s*<|\s*['"`])/,
+    excludeRegex: /^\s*(?:\/\/|\/\*|\*|<!--)|regex\s*:|\b(?:type|interface|enum|case)\b|===|!==/,
+    suggestion: "中文主界面禁止无信息量的英文装饰状态词（ACTIVE / STANDBY / NATIVE CHANNEL / OFFICIAL OAUTH，第 10 条铁律），请统一改为自然中文（如 运行中 / 待机 / 原生渠道 / 官方登录），仅保留真实产品/协议专名（PRO / MCP / Responses）。",
+    expectedBenefit: "实现单义单语、零中英状态回声，显著提升中文界面阅读纯粹度。",
+    fixable: false,
+  },
 ];
 
 const OPTIMIZE_EXTRA_LINE_RULES = [
@@ -748,9 +793,9 @@ const OPTIMIZE_EXTRA_LINE_RULES = [
     rule: "decorative-ui-glyphs",
     priority: "low",
     category: "aesthetics",
-    regex: /(?:>[^<\n]*(?:\s•\s|\s→(?=\s*<))[^<\n]*<|["'`][^"'`\n]*(?:\s•\s|\s→\s*$)[^"'`\n]*["'`]|[✨🚀🔥💡🎯⚡🎉📌📁🎭])/,
+    regex: /(?:>[^<\n]*(?:\s•\s|\s→(?=\s*<))[^<\n]*<|["'`][^"'`\n]*(?:\s•\s|\s→\s*$)[^"'`\n]*["'`]|[✨✦🚀🔥💡🎯⚡🎉📌📁🎭])/,
     excludeRegex: /^\s*(?:\/\/|\/\*|\*|<!--)|regex\s*:/,
-    suggestion: "常规产品界面避免使用装饰性中圆点（•）、按钮尾部箭头符号（→）与 UI 装饰 Emoji，请改用统一单一家族矢量图标（默认 Lucide，对外旗舰可整站换 Phosphor/Tabler）、间距与淡分隔线。",
+    suggestion: "常规产品界面避免使用装饰性中圆点（•）、四角星（✦）、按钮尾部箭头符号（→）与 UI 装饰 Emoji，请改用统一单一家族矢量图标（默认 Lucide，对外旗舰可整站换 Phosphor/Tabler）、间距与淡分隔线。",
     expectedBenefit: "消除 AI 拼贴感与跨系统符号基线参差，保持克制一致的视觉秩序。",
     fixable: false,
   },
@@ -1928,7 +1973,7 @@ export function runBrief({ framework, page = "landing", design } = {}) {
     "## 5. Anti-AI-Slop 交付门禁",
     ...antiAiSlopChecklist.map((item) => `- [ ] ${item}`),
     "",
-    "## 6. 九大交互与反说明文标准契约（interactionStandards）",
+    "## 6. 十大交互、文案与信息架构标准契约（interactionStandards）",
     ...INTERACTION_STANDARDS.map(
       (std, idx) => `${idx + 1}. **${std.title}**（\`${std.id}\`）：${std.rule}｜判定：${std.check}`,
     ),
@@ -2207,7 +2252,7 @@ export function runPrompt({ framework, layer, query } = {}) {
     "  2. 遵循固定图标容器档位（16/24/32/40px）、4/8px 间距网格、同心圆角（max(0px, outerRadius - padding)）与行内图标对齐首行文字中心。",
     "  3. 多语言长译文采用按钮自适应增宽、操作栏折行或 block 按钮增高，禁止缩小字号硬塞；完整接入 empty / pending / error / recovery 状态机并保持键盘导航与 prefers-reduced-motion 可用。",
     "  4. 遵守 Token 角色保护与反 AI 味检查：60/30/10 分布、单组件至多 2 色、CTA 强调色禁铺大背景、左侧彩条仅表达真实状态，标题保持 text-wrap: balance 与 :focus-visible。",
-    "  5. 遵守九大交互标准与反说明文铁律：严禁生成解释界面的啰嗦副标题（description 能省则省，确需提示时 <=60 字）；常规可逆增删改/重置采用 0ms 乐观更新 + 带撤销（⌘Z）的 useToast()，禁止使用 window.confirm 阻塞弹窗。",
+    "  5. 遵守十大交互、文案与信息架构铁律：严禁生成解释界面的啰嗦副标题（description 能省则省，确需提示时 <=60 字）；常规可逆增删改/重置采用 0ms 乐观更新 + 带撤销（⌘Z）的 useToast()，禁 window.confirm；大号 KPI 必配 2–4 字中文眉标、禁异构中点 · 拼汤、中文界面禁无义英文装饰状态词、隐藏技术内脏并折叠全 0 明细。",
   );
   if (itemTier === "tier3") {
     lines.push(

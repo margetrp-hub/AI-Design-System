@@ -1469,3 +1469,80 @@ test("v1.24 9-standards primitives: undo normalization, 0-CLS async stage, conci
   assert.match(vizHtml, /ui-trend-svg/);
   assert.match(vizHtml, /ui-trend-ref/);
 });
+
+test("React UiStatCard enforces 10th Iron Law L1-L4 slots, unit subordination, and 3-state numerical honesty", () => {
+  const readyHtml = renderToStaticMarkup(
+    h(ReactCore.UiStatCard, {
+      label: "可用余额",
+      prefix: "$",
+      value: "41,366.60",
+      baseline: "较昨日",
+      delta: "+12.4%",
+      deltaTone: "success",
+      subMetrics: [{ label: "缓存命中", value: "74%", tone: "success" }],
+      syncedAt: "12:33 同步",
+    }),
+  );
+  assert.match(readyHtml, /class="ui-stat-label">可用余额<\/p>/);
+  assert.match(readyHtml, /class="ui-stat-prefix">\$<\/span>/);
+  assert.match(readyHtml, /data-status="ready">41,366\.60<\/span>/);
+  assert.match(readyHtml, /class="ui-stat-submetric-label">缓存命中<\/span>/);
+  assert.match(readyHtml, /class="ui-stat-submetric-value">74%<\/span>/);
+  assert.match(readyHtml, /较昨日 \+12\.4%/);
+  assert.match(readyHtml, /class="ui-stat-synced">12:33 同步<\/span>/);
+
+  const uncollectedHtml = renderToStaticMarkup(
+    h(ReactCore.UiStatCard, {
+      label: "今日消耗",
+      prefix: "$",
+      value: null,
+      status: "uncollected",
+    }),
+  );
+  assert.match(uncollectedHtml, /data-status="uncollected">—<\/span>/);
+  assert.doesNotMatch(uncollectedHtml, /ui-stat-prefix/);
+  assert.match(uncollectedHtml, /class="ui-stat-synced">尚未同步<\/span>/);
+
+  const errorHtml = renderToStaticMarkup(
+    h(ReactCore.UiStatCard, {
+      label: "可用余额",
+      prefix: "$",
+      value: "41,366.60",
+      status: "error",
+      statusBadge: "刷新失败",
+      syncedAt: "12:20 上次同步",
+    }),
+  );
+  assert.match(errorHtml, /data-status="error"/);
+  assert.match(errorHtml, /class="ui-stat-status-badge" data-tone="danger">刷新失败<\/span>/);
+  assert.match(errorHtml, /41,366\.60/);
+
+  const dotsHtml = renderToStaticMarkup(
+    h(ReactCore.UiStatCard, {
+      label: "活跃度",
+      value: "92%",
+      sparkline: [2, 5, 3, 8, 10, 7],
+      sparkVariant: "dots",
+      sparkFocusRange: [3, 5],
+      sparkNote: "近 6 日活跃",
+      deltaTone: "success",
+    }),
+  );
+  assert.match(dotsHtml, /data-spark-variant="dots"/);
+  assert.match(dotsHtml, /class="ui-stat-spark-note">近 6 日活跃<\/span>/);
+  assert.match(dotsHtml, /opacity="0\.26"/);
+
+  const ticksHtml = renderToStaticMarkup(
+    h(ReactCore.UiStatCard, {
+      label: "峰值延迟",
+      value: "184",
+      unit: "ms",
+      sparkline: [120, 140, 210, 184, 150],
+      sparkVariant: "ticks",
+      sparkFocusRange: [2, 3],
+      deltaTone: "warning",
+    }),
+  );
+  assert.match(ticksHtml, /data-spark-variant="ticks"/);
+  assert.match(ticksHtml, /<line /);
+});

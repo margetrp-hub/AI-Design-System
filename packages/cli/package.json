@@ -1,6 +1,6 @@
 {
   "name": "@ohlao/craft-ui",
-  "version": "27.101.3",
+  "version": "27.102.1",
   "author": "OHLao",
   "type": "module",
   "description": "Zero-dependency CLI and native stdio MCP server for Craft UI (Core 30 + 4 themes + aesthetic/downstream guardrails)",

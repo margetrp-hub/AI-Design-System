@@ -1,6 +1,6 @@
 {
   "name": "@ai-design-system/ui",
-  "version": "27.101.3",
+  "version": "27.102.1",
   "author": "OHLao",
   "publishConfig": {
     "access": "public"
@@ -73,10 +73,10 @@
     "**/*.css"
   ],
   "dependencies": {
-    "@ai-design-system/effects": "27.101.3",
-    "@ai-design-system/tokens": "27.101.3",
-    "@ai-design-system/styles": "27.101.3",
-    "@ai-design-system/stream": "27.101.3"
+    "@ai-design-system/effects": "27.102.1",
+    "@ai-design-system/tokens": "27.102.1",
+    "@ai-design-system/styles": "27.102.1",
+    "@ai-design-system/stream": "27.102.1"
   },
   "peerDependencies": {
     "reka-ui": "^2.11.0",

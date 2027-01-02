@@ -2,7 +2,7 @@
 
 **Reusable design craft as verified code assets for humans and AI.**
 
-Cross-project **Vue 3 and React 18/19** layered design system and source component foundation (repo `ohlao/CraftUI` · scope `@ai-design-system/*` · baseline **`v27.101.3`** · MIT).
+Cross-project **Vue 3 and React 18/19** layered design system and source component foundation (repo `ohlao/CraftUI` · scope `@ai-design-system/*` · baseline **`v27.102.1`** · MIT).
 
 [Live Workshop](https://ohlao.github.io/CraftUI/) · [中文](README.md) · [Design Contract](DESIGN.md) · [Components](docs/components.md) · [Integration](docs/integration.md) · [MCP Guide](docs/mcp.md) · [llms.txt](llms.txt) · [Changelog](CHANGELOG.md)
 
@@ -12,7 +12,7 @@ Cross-project **Vue 3 and React 18/19** layered design system and source compone
 
 ---
 
-## Highlights (`v27.101.3`)
+## Highlights (`v27.102.1`)
 
 | Dimension | Verified Scale & Capabilities |
 | --- | --- |
@@ -86,7 +86,7 @@ The live workshop also ships **[12 interactive full-page templates](https://ohla
 
 ---
 
-## Nine Interaction & Craft Standards
+## Ten Interaction, Copy & Information-Architecture Standards
 
 | Standard | Default Contract |
 | --- | --- |
@@ -98,7 +98,8 @@ The live workshop also ships **[12 interactive full-page templates](https://ohla
 | **6. Undo Over Confirm** | Ban `window.confirm()` on reversible actions; apply immediately with an undoable Toast (`UiToastProvider`, hover-paused timer + `⌘Z / Ctrl+Z`) |
 | **7. Polished Edge States** | Equal craft on empty states (typo/intent recovery), height-matched skeletons (`0` CLS), draft-preserving retry, and `390px` / multilingual text |
 | **8. Context-Aware** | Persist `Vue | React` perspective, theme mode, active filters, and scroll anchor across views |
-| **9. Intent-Driven** | Search and invoke by user goal (`undo`, `shortcut`, `quota-ring`, `calendar`) rather than memorizing internal class names |
+| **9. Intent-Driven** | Search and invoke by user goal (`undo`, `shortcut`, `quota-ring`, `calendar`, `information-gravity`) rather than memorizing internal class names |
+| **10. Information Gravity & Data Hygiene** | Bind a 2–4 char eyebrow directly above every big KPI; ban heterogeneous middot `·` soup via L1–L4 gravity tiers (verb-bearing timestamps, never bare dates); single-meaning single-language zero echo (ban decorative `ACTIVE`/`STANDBY`/`NATIVE CHANNEL`/`OFFICIAL OAUTH`/`Weekly` in Chinese UIs); hide hashes/UUIDs/command paths/internal skin IDs & teaching filler; collapse all-zero breakdowns and unify grouped numeric formats (`$41,366.60`) |
 
 ---
 

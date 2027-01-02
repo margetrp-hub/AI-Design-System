@@ -1,6 +1,6 @@
 # Craft UI
 
-> Cross-project Vue 3 & React 18/19 design system by OHLao (`@ai-design-system/*`, v27.101.3). 610 verified production exports (310 Vue + 300 React), W3C DTCG tokens, 12 visual language CSS slices, 14 layout skeletons, 9 interaction standards, and a zero-dependency native stdio MCP server (`ohlao-craft-ui`). Separate from `craft.ohlao.cfd` (online desktop/agent skin-pack hub).
+> Cross-project Vue 3 & React 18/19 design system by OHLao (`@ai-design-system/*`, v27.102.1). 610 verified production exports (310 Vue + 300 React), W3C DTCG tokens, 12 visual language CSS slices, 14 layout skeletons, 9 interaction standards, and a zero-dependency native stdio MCP server (`ohlao-craft-ui`). Separate from `craft.ohlao.cfd` (online desktop/agent skin-pack hub).
 
 ## Install & Layered Styles
 
@@ -16,7 +16,7 @@ npm run ui -- sync --target ../my-app/vendor --mode tgz --framework react
 - **Tailwind CSS v4**: `@import "@ai-design-system/react/layered.css";` (or `ui/layered.css`) after `@import "tailwindcss";`.
 - **Root Theme**: `<UiTheme theme="paper">` or `html.ui-theme` (portals inherit mode/palette/design automatically without altering `1rem`).
 
-## Rules for Agents (9 Interaction & Craft Standards)
+## Rules for Agents (10 Interaction, Copy & Micro-Data Standards)
 
 1. **Self-Explanatory Copy**: Never generate narrating filler subtitles under headers/panels/forms (omit `description` unless stating non-obvious risk/limits <=60 chars). Rely on hierarchy, placeholders, `<kbd>` (`UiShortcutKey`), and 2-5 char CJK / 1-3 word verbs.
 2. **Progressive Disclosure**: Keep the initial stage clean; place code, raw JSON, and low-frequency options inside `UiDrawer`, `UiPopover`, or `UiAccordion` without hiding errors.
@@ -26,7 +26,8 @@ npm run ui -- sync --target ../my-app/vendor --mode tgz --framework react
 6. **Undo Over Confirm**: Never call `window.confirm()` on reversible actions; apply immediately with an undoable `useToast()` (`UiToastProvider`, hover-paused countdown bar + `⌘Z / Ctrl+Z`). Reserve `UiPopconfirm` or `holdDuration` for irreversible destructive actions.
 7. **Polished Edge States**: Deliver equal craft on empty states (`UiEmptyState` typo/intent recovery), height-matched skeletons (`UiSkeleton` / `UiAsyncState`, `0` CLS), draft-preserving inline retry, and `390px` / multilingual text.
 8. **Context-Aware**: Persist `Vue | React` perspective, theme mode, active filters, and reading scroll anchor across views.
-9. **Intent-Driven**: Search and compose by user goal (`撤销`/`undo`, `键盘指令`/`快捷键`, `渐进披露`, `空状态`/`容错`) via `design_find` / `ui find`.
+9. **Intent-Driven**: Search and compose by user goal (`撤销`/`undo`, `键盘指令`/`快捷键`, `渐进披露`, `空状态`/`容错`, `信息重力`) via `design_find` / `ui find`.
+10. **Micro-Data Hierarchy & Data Hygiene**: Bind every hero KPI to a 2-4 char CJK eyebrow label above it; ban heterogeneous middot `·` soup (`middot-metadata-soup`) via L1-L4 gravity tiers and verb-anchored timestamps (`12:33 同步`); enforce single-language zero-echo (`decorative-english-status-in-zh`); hide raw hashes/UUIDs/paths/internal skin IDs & teaching filler (`bare-copy-filler`); collapse all-zero breakdowns and unify grouped numeric formats (`$41,366.60`).
 - **Token & Motion Discipline**: Use `--ui-*` semantic CSS variables (`--ui-canvas`, `--ui-surface`, `--ui-text`, `--ui-muted`, `--ui-border`, `--ui-accent`, `--ui-danger`) — never raw hex or `.ui-* !important`. Gate hover styles on `@media (hover: hover) and (pointer: fine)` and always provide a `prefers-reduced-motion: reduce` branch.
 - **Anti-AI-Slop Typography & Icon Discipline**: Use restrained `400 / 500 / 600` font weights (ban `800–900` black weights and default indigo/purple gradients), avoid decorative middots (`•`), trailing button arrows (`→`), and UI emojis; keep dense consoles sans-serif (reserve serif display headings for editorial/`paper` themes) and use one unified vector icon family site-wide (default Lucide; whole-site Phosphor/Tabler allowed on flagship brands, never mixed).
 
