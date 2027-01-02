@@ -112,6 +112,8 @@ export {
   THEME_PACKS,
   THEME_PACK_LIST,
   applyAppearanceToRoot,
+  pickAppearanceBundles,
+  resolveAllowedThemePack,
   resolveThemePack,
   withThemeTransition,
 } from "./shell/UiAppearancePicker.vue";

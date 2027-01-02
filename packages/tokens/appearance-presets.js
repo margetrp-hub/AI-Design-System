@@ -416,6 +416,42 @@ export function resolveThemePack(idOrAlias) {
   return mapped ? THEME_PACKS[mapped] : undefined;
 }
 
+export function pickAppearanceBundles(ids) {
+  if (!Array.isArray(ids) || ids.length === 0) return DEFAULT_BUNDLES;
+  const seen = new Set();
+  const out = [];
+  for (const raw of ids) {
+    const pack = resolveThemePack(raw);
+    if (!pack || seen.has(pack.id)) continue;
+    seen.add(pack.id);
+    out.push(packToBundle(pack));
+  }
+  return Object.freeze(out.length ? out : [...DEFAULT_BUNDLES]);
+}
+
+export function resolveAllowedThemePack(idOrAlias, allowedIds, fallbackId) {
+  const allowed = [];
+  const allowedSet = new Set();
+  if (Array.isArray(allowedIds)) {
+    for (const raw of allowedIds) {
+      const p = resolveThemePack(raw);
+      if (p && !allowedSet.has(p.id)) {
+        allowedSet.add(p.id);
+        allowed.push(p);
+      }
+    }
+  }
+  const resolved = resolveThemePack(idOrAlias);
+  if (resolved && (allowedSet.size === 0 || allowedSet.has(resolved.id))) {
+    return resolved;
+  }
+  const fallback = resolveThemePack(fallbackId);
+  if (fallback && (allowedSet.size === 0 || allowedSet.has(fallback.id))) {
+    return fallback;
+  }
+  return allowed[0] ?? THEME_PACKS.liquid;
+}
+
 export const THEME_PRESETS = Object.freeze(
   Object.fromEntries(
     Object.entries(THEME_PACKS).map(([key, pack]) => [

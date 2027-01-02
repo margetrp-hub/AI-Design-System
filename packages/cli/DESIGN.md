@@ -1,5 +1,5 @@
 ---
-version: 27.102.1
+version: 27.102.2
 name: Craft UI
 author: OHLao
 description: Multi-framework (Vue 3 & React 18/19) layered design system (@ai-design-system/*, L0–L4) with 4 curated primary themes (12 THEME_PACKS & 12 CSS language slices), 610 verified components (310 Vue + 300 React), disjoint primitives/domain/micro CSS slices, W3C DTCG tokens, 10 interaction & micro-data standards, and deterministic anti-slop & layer boundary gates.
@@ -78,7 +78,7 @@ components:
 | **组件库名称** | **`Craft UI`**（作者 `OHLao`，仓库 `ohlao/CraftUI`，包作用域 `@ai-design-system/{tokens,styles,effects,stream,ui,react}`） |
 | **与云端工坊边界** | `craft.ohlao.cfd`（联合创意工坊）仅分发桌面/智能体在线皮肤包（`.craft-pack.json`），与本组件库代码解耦 |
 | **令牌事实源** | [tokens.json](packages/tokens/tokens.json) · [appearance-presets.js](packages/tokens/appearance-presets.js) → 自动构建 [dtcg.tokens.json](packages/tokens/dtcg.tokens.json) 与 `tokens.css` |
-| **分层架构与边界门禁** | [ARCHITECTURE-LAYERS.md](docs/ARCHITECTURE-LAYERS.md)（`L0–L4` 严格无环）：JS 子路径按 `./primitives` / `./domain` / `./charts` / `./kinetic` / `./ai` / `./effects` 分层（`./core` 向后兼容）；CSS 拆为互斥切片 `primitives.css` + `domain.css` + `micro.css`（`core.css` 等价兼容）+ `languages/<design>.css` / `kinetic.css` / `desktop-shell.css` / `layered.css`；由 `npm run check:layers` 守护 |
+| **分层架构与边界门禁** | [ARCHITECTURE-LAYERS.md](docs/ARCHITECTURE-LAYERS.md)（`L0–L4` 严格无环）：JS 子路径按 `./primitives` / `./domain` / `./charts` / `./kinetic` / `./ai` / `./effects` 分层（`./core` 向后兼容）；CSS 拆为互斥切片 `primitives.css` + `domain.css` + `micro.css`（`core.css` 等价兼容）+ `languages/shared.css` + 12 份纯增量 `languages/<design>.css` / `layered-core.css` / `layered.css`；由 `npm run check:layers` 守护 |
 | **组件与样式事实源** | [registry/manifest.json](registry/manifest.json)（**610 组件：310 Vue + 300 React**）· [components.md](docs/components.md)；含 6 件触控微雕控件与 10 种 `UiBottomNav` 物理动效模式 |
 | **样板与门禁** | **12 套整页工坊样板**解耦于 `apps/catalog/src/cases/`（零打入消费包）；由 `ui doctor`（含分层切片预算）、`check:layers` 与 `ui audit` / `ui optimize` 守护 |
 

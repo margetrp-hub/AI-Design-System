@@ -2,7 +2,7 @@
 
 **把好的设计做成资产，让人和 AI 都能直接使用。**
 
-跨项目可复用的 **Vue 3 与 React 18/19 分层设计系统与源码组件底座**（仓库 `ohlao/CraftUI` · 作用域 `@ai-design-system/*` · 基线 **`v27.102.1`** · MIT）。
+跨项目可复用的 **Vue 3 与 React 18/19 分层设计系统与源码组件底座**（仓库 `ohlao/CraftUI` · 作用域 `@ai-design-system/*` · 基线 **`v27.102.2`** · MIT）。
 
 [在线工坊](https://ohlao.github.io/CraftUI/) · [English](README.en.md) · [设计契约](DESIGN.md) · [组件索引](docs/components.md) · [接入指南](docs/integration.md) · [MCP 工具链](docs/mcp.md) · [llms.txt](llms.txt) · [更新日志](CHANGELOG.md)
 
@@ -12,7 +12,7 @@
 
 ---
 
-## 核心特性（`v27.102.1`）
+## 核心特性（`v27.102.2`）
 
 | 维度 | 现行规模与工程能力 |
 | --- | --- |
@@ -30,7 +30,7 @@
 | 层级 | 工作区包 | 职责与核心产物 | 说明文档 |
 | --- | --- | --- | --- |
 | **L0** | `@ai-design-system/tokens` | 唯一令牌事实源（`tokens.json` → `tokens.css`、`dtcg.tokens.json`、`appearance-presets.js`、4 语种 `i18n`），零内部依赖 | [tokens README](packages/tokens/README.md) |
-| **L1** | `@ai-design-system/styles` | Vue / React 共用样式真源：`primitives / domain / micro / core`、12 套按需 `languages/<design>.css`、Tailwind v4 `layered.css` 与 `ai / kinetic / effects / desktop-shell` | [styles README](packages/styles/README.md) |
+| **L1** | `@ai-design-system/styles` | Vue / React 共用样式真源：`primitives / domain / micro / core`、`languages/shared.css` + 12 套纯增量 `languages/<design>.css`、轻量 Tailwind v4 `layered-core.css` / 全量 `layered.css` 与 `ai / kinetic / effects / desktop-shell` | [styles README](packages/styles/README.md) |
 | **L1** | `@ai-design-system/effects` | 跨框架 SSR 安全纯函数引擎：图表与月历几何、离线二维码、`1.36×` 凸面折射贴图、弹簧微交互与 WebGL2 光学/粒子运行时 | [effects README](packages/effects/README.md) |
 | **L1** | `@ai-design-system/stream` | 框架无关 Fetch SSE 帧解析、任务日志会话客户端与可选 AG-UI 事件适配器，零外部依赖 | [stream README](packages/stream/README.md) |
 | **L2** | `@ai-design-system/ui` | **310** 个 Vue 3 生产组件（基于 Reka UI 与原生控件），按 `./primitives` / `./domain` / `./charts` / `./kinetic` / `./ai` / `./effects` / `./studio` 分层导出 | [ui README](packages/ui/README.md) |
@@ -153,6 +153,7 @@ npm run dev
 import { UiTheme, UiButton } from '@ai-design-system/ui/primitives'
 import '@ai-design-system/styles/tokens.css'
 import '@ai-design-system/styles/primitives.css'
+import '@ai-design-system/styles/languages/shared.css'
 import '@ai-design-system/styles/languages/astryx.css'
 </script>
 <template>
@@ -168,6 +169,7 @@ import '@ai-design-system/styles/languages/astryx.css'
 import { UiTheme, UiButton } from '@ai-design-system/react/primitives'
 import '@ai-design-system/styles/tokens.css'
 import '@ai-design-system/styles/primitives.css'
+import '@ai-design-system/styles/languages/shared.css'
 import '@ai-design-system/styles/languages/ios.css'
 
 export function App() {
@@ -179,7 +181,7 @@ export function App() {
 }
 ```
 
-> 使用 Tailwind CSS v4 时可直接导入 `@ai-design-system/ui/layered.css` 或 `@ai-design-system/react/layered.css`；需要图表或工作台区块时再按需追加 `domain.css` 与 `./charts` / `./domain`。
+> 使用 Tailwind CSS v4 时建议导入轻量 `@ai-design-system/ui/layered-core.css` 或 `@ai-design-system/react/layered-core.css`，再按需追加 `languages/<design>.css`（与可选 `kinetic.css` / `effects.css`）；全量兼容入口 `layered.css` 继续保留。
 
 ---
 

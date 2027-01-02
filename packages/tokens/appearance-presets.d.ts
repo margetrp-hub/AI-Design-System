@@ -206,6 +206,16 @@ export const APPEARANCE_MODE_CARDS: ReadonlyArray<AppearanceModeCard>;
 
 export function resolveThemePack(idOrAlias?: string | null): ThemePackOption | undefined;
 
+export function pickAppearanceBundles(
+  ids: ReadonlyArray<string>,
+): ReadonlyArray<AppearanceBundleOption>;
+
+export function resolveAllowedThemePack(
+  idOrAlias: string | null | undefined,
+  allowedIds: ReadonlyArray<string>,
+  fallbackId?: string,
+): ThemePackOption;
+
 export function resolveAppearanceBundlePreview(
   bundle: AppearanceBundleOption,
   previewMode?: "light" | "dark",

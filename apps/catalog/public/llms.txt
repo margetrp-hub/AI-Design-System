@@ -1,6 +1,6 @@
 # Craft UI
 
-> Cross-project Vue 3 & React 18/19 design system by OHLao (`@ai-design-system/*`, v27.102.1). 610 verified production exports (310 Vue + 300 React), W3C DTCG tokens, 12 visual language CSS slices, 14 layout skeletons, 9 interaction standards, and a zero-dependency native stdio MCP server (`ohlao-craft-ui`). Separate from `craft.ohlao.cfd` (online desktop/agent skin-pack hub).
+> Cross-project Vue 3 & React 18/19 design system by OHLao (`@ai-design-system/*`, v27.102.2). 610 verified production exports (310 Vue + 300 React), W3C DTCG tokens, 12 visual language CSS slices, 14 layout skeletons, 9 interaction standards, and a zero-dependency native stdio MCP server (`ohlao-craft-ui`). Separate from `craft.ohlao.cfd` (online desktop/agent skin-pack hub).
 
 ## Install & Layered Styles
 
@@ -11,9 +11,9 @@ npm run pack:all
 npm run ui -- sync --target ../my-app/vendor --mode tgz --framework react
 ```
 
-- **Layered CSS Slices (Preferred)**: `@ai-design-system/tokens/tokens.css` -> `@ai-design-system/styles/primitives.css` (+ optional `domain.css` / `micro.css`, or backward-compatible `core.css`) -> `@ai-design-system/styles/languages/<design>.css` (+ optional `kinetic.css` / `desktop-shell.css` / `effects.css` / `ai.css` / `studio.css`).
-- **Layered JS Subpaths**: Prefer `@ai-design-system/{ui,react}/primitives` (+ `./domain`, `./charts`, `./kinetic`, `./ai`, `./effects`); `./core` stays backward-compatible.
-- **Tailwind CSS v4**: `@import "@ai-design-system/react/layered.css";` (or `ui/layered.css`) after `@import "tailwindcss";`.
+- **Layered CSS Slices (Preferred)**: `@ai-design-system/tokens/tokens.css` -> `@ai-design-system/styles/primitives.css` (+ optional `domain.css` / `micro.css`, or backward-compatible `core.css`) -> `@ai-design-system/{styles,react,ui}/languages/shared.css` + pure-delta `languages/<design>.css` (+ optional `kinetic.css` / `desktop-shell.css` / `effects.css` / `ai.css` / `studio.css`).
+- **Layered JS Subpaths**: Prefer `@ai-design-system/{ui,react}/primitives` (+ `./domain`, `./charts`, `./kinetic`, `./ai`, `./effects`); `./core` stays backward-compatible. Use `pickAppearanceBundles(ids)` + `resolveAllowedThemePack(...)` to scope per-product theme quotas.
+- **Tailwind CSS v4**: `@import "@ai-design-system/react/layered-core.css";` (or `ui/layered-core.css`) + `@import "@ai-design-system/react/languages/<design>.css" layer(languages);` after `@import "tailwindcss";` (full `layered.css` stays backward-compatible).
 - **Root Theme**: `<UiTheme theme="paper">` or `html.ui-theme` (portals inherit mode/palette/design automatically without altering `1rem`).
 
 ## Rules for Agents (10 Interaction, Copy & Micro-Data Standards)

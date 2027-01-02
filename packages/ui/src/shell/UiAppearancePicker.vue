@@ -21,6 +21,8 @@ export {
   THEME_PACK_LIST,
   THEME_PRESETS,
   applyAppearanceToRoot,
+  pickAppearanceBundles,
+  resolveAllowedThemePack,
   resolveThemePack,
   suppressThemeSwitchTransitions,
   withThemeTransition,

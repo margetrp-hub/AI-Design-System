@@ -1,0 +1,38 @@
+/* Lean Tailwind CSS v4 / CSS Cascade Layers entry: tokens + core + shared language base only.
+   Import only the pure-delta languages/<design>.css slices and optional packs (kinetic/ai/effects/desktop-shell) your app uses. */
+@layer reset, theme, base, components, languages, effects, utilities;
+
+@import "@ai-design-system/tokens/tokens.css" layer(base);
+@import "./core.css" layer(components);
+@import "./languages/shared.css" layer(languages);
+
+/* @property at-rules must remain unlayered top-level per CSS Cascade Layers spec */
+@property --ui-fade-start {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --ui-fade-end {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --ui-chart-tooltip-x {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --ui-chart-tooltip-y {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --ui-glow-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}

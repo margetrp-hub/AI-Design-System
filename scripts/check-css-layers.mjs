@@ -9,13 +9,21 @@ import { fileURLToPath } from "node:url";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 const fail = [];
-const layered = readFileSync(join(root, "packages/styles/layered.css"), "utf8");
-if (!layered.includes("@layer reset, theme, base, components, languages, effects, utilities;")) {
-  fail.push("layered.css: full layer order declaration missing");
+for (const entryName of ["layered.css", "layered-core.css"]) {
+  const layered = readFileSync(join(root, "packages/styles", entryName), "utf8");
+  if (!layered.includes("@layer reset, theme, base, components, languages, effects, utilities;")) {
+    fail.push(`${entryName}: full layer order declaration missing`);
+  }
+  for (const line of layered.split("\n")) {
+    if (line.startsWith("@import") && !line.includes("layer(")) {
+      fail.push(`${entryName}: unlayered import: ${line.trim()}`);
+    }
+  }
 }
-for (const line of layered.split("\n")) {
-  if (line.startsWith("@import") && !line.includes("layer(")) {
-    fail.push(`layered.css: unlayered import: ${line.trim()}`);
+const layeredCore = readFileSync(join(root, "packages/styles/layered-core.css"), "utf8");
+for (const forbidden of ["./ai.css", "./kinetic.css", "./desktop-shell.css", "./languages.css", "./effects.css", "./studio.css"]) {
+  if (layeredCore.includes(forbidden)) {
+    fail.push(`layered-core.css: must stay lean and must not bundle ${forbidden}`);
   }
 }
 

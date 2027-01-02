@@ -766,7 +766,7 @@ const OPTIMIZE_EXTRA_LINE_RULES = [
     category: "performance",
     regex: /@ai-design-system\/(?:ui|react)\/style\.css|@ai-design-system\/styles\/(?:style|languages)\.css/,
     suggestion:
-      "全量样式入口会打包全部视觉语言。宿主若使用 Tailwind v4 建议改用 @ai-design-system/<ui|react>/layered.css，或按需引入 core.css + 单语言切片 @ai-design-system/styles/languages/<name>.css。",
+      "全量样式入口会打包全部视觉语言。宿主若使用 Tailwind v4 建议改用轻量 @ai-design-system/<ui|react>/layered-core.css（或兼容入口 layered.css）+ 所需纯增量 languages/<name>.css，或按需引入 core.css + languages/shared.css + 单语言增量切片 languages/<name>.css。",
     expectedBenefit: "减少 60%–80% 未使用视觉语言 CSS 体积，并避免 Tailwind v4 层叠冲突。",
     fixable: false,
   },

@@ -205,21 +205,22 @@ test('W3C DTCG dtcg.tokens.json and dual-package metadata stay valid and symmetr
   assert.equal(reactPkg.types, './dist/index.d.ts')
 })
 
-test('vermilion palette, paper/brushed/halftone decorations, stamp feel and CJK serif tracking propagate to all language slices', () => {
+test('vermilion palette, paper/brushed/halftone decorations, stamp feel and CJK serif tracking live in shared language base without duplicating across pure-delta slices', () => {
   assert.ok(definitions.palettes.vermilion)
   const dtcg = JSON.parse(readFileSync(new URL('../packages/tokens/dtcg.tokens.json', import.meta.url), 'utf8'))
   assert.equal(dtcg.palettes.vermilion.light.accent.$value, definitions.palettes.vermilion.base.accent)
-  const files = [
-    '../packages/styles/languages.css',
-    ...['base', 'geist', 'astryx', 'carbon', 'atelier', 'glass'].map((id) => `../packages/styles/languages/${id}.css`),
-  ]
-  for (const rel of files) {
+  for (const rel of ['../packages/styles/languages.css', '../packages/styles/languages/shared.css']) {
     const css = readFileSync(new URL(rel, import.meta.url), 'utf8')
     assert.match(css, /data-ui-decoration="paper"/, `${rel} paper`)
     assert.match(css, /data-ui-decoration="brushed"/, `${rel} brushed`)
     assert.match(css, /data-ui-decoration="halftone"/, `${rel} halftone`)
     assert.match(css, /data-ui-button-feel="stamp"/, `${rel} stamp`)
     assert.match(css, /data-ui-heading-font="noto-serif"/, `${rel} CJK serif tracking`)
+  }
+  for (const id of ['base', 'geist', 'astryx', 'carbon', 'atelier', 'glass']) {
+    const css = readFileSync(new URL(`../packages/styles/languages/${id}.css`, import.meta.url), 'utf8')
+    assert.match(css, new RegExp(`data-ui-design="${id}"`), `${id} delta missing own selector`)
+    assert.doesNotMatch(css, /data-ui-decoration="paper"/, `${id} delta must not duplicate shared base`)
   }
 })
 
@@ -394,15 +395,16 @@ test('google palette, material (Google M3) design slice, and liquid glass RGB ch
   assert.equal(dtcg.palettes.google.dark.accent.$value, '#a8c7fa')
   assert.equal(dtcg.radii.designs.material['panel-radius'].$value, '24px')
 
+  const sharedCss = readFileSync(new URL('../packages/styles/languages/shared.css', import.meta.url), 'utf8')
   const materialCss = readFileSync(new URL('../packages/styles/languages/material.css', import.meta.url), 'utf8')
   const glassCss = readFileSync(new URL('../packages/styles/languages/glass.css', import.meta.url), 'utf8')
   assert.match(materialCss, /\[data-ui-design="material"\]/)
   assert.match(materialCss, /data-ui-design="material"/)
   assert.match(glassCss, /\[data-ui-design="glass"\]/)
   assert.match(glassCss, /\[data-ui-force-glass="true"\]/)
-  assert.match(glassCss, /\[data-rim="true"\]/)
-  assert.match(glassCss, /--ui-lens-rim/)
-  assert.match(glassCss, /var\(--ui-refraction,\s*blur\(0\)\)\s+blur\(/)
+  assert.match(sharedCss, /\[data-rim="true"\]/)
+  assert.match(sharedCss, /--ui-lens-rim/)
+  assert.match(sharedCss, /var\(--ui-refraction,\s*blur\(0\)\)\s+blur\(/)
 
   const vueLens = readFileSync(new URL('../packages/ui/src/motion/UiLens.vue', import.meta.url), 'utf8')
   const reactPrimitives = readFileSync(new URL('../packages/react/src/primitives/primitives.tsx', import.meta.url), 'utf8')

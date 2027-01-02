@@ -5,6 +5,18 @@ All notable changes to **Craft UI** (`@ai-design-system/*`, by OHLao) are docume
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to Calendar Versioning (`YY.MDD.N`, strict SemVer 2.0.0 without leading month zero — e.g. `26.1230.4` → `27.101.1`, lockstep across all 6 `@ai-design-system/*` packages; migrated from `1.45.4`).
 
+## [27.102.2] - 2027-01-02
+
+### Added & Changed (Pure-Delta Theme Slices, Lean `layered-core.css`, Adapter `./languages/*.css` Re-exports & Theme Convergence Helpers)
+
+- **Deduplicated Pure-Delta Theme Slices (`scripts/build-styles.mjs`, `packages/styles/languages/*`)**:
+  - Extracted the ~20 KB shared visual-language/material/glass foundation into a single `@ai-design-system/styles/languages/shared.css`, turning all 12 `languages/<design>.css` slices into pure incremental deltas (**~0.5–11 KB** each instead of ~22–31 KB) with zero repeated base CSS across multi-theme or lazy-loaded hosts.
+  - Auto-generated and `--check`-verified 1-line CSS re-export proxies under `packages/react/languages/*.css` and `packages/ui/src/languages/*.css` (`./languages/*.css` subpath export + `sideEffects: ["**/*.css"]`) so Vue and React hosts can import single theme deltas straight from their framework package.
+- **Lean Tailwind v4 Entry (`layered-core.css`)**:
+  - Added `@ai-design-system/{styles,react,ui}/layered-core.css` bundling only `tokens.css + core.css + languages/shared.css` + top-level `@property` rules (excluding `ai.css`, `kinetic.css`, `desktop-shell.css`, `effects.css`, `studio.css`, and all-12 `languages.css`), guarded by `scripts/check-css-layers.mjs` and `tests/architecture-layers.test.mjs`.
+- **Per-Product Theme Convergence Helpers (`@ai-design-system/tokens/appearance-presets`, re-exported by `@ai-design-system/{react,ui}/primitives`)**:
+  - Added `pickAppearanceBundles(ids)` to declaratively build an allowlisted `UiAppearancePicker` bundle set per product, and `resolveAllowedThemePack(idOrAlias, allowedIds, fallbackId)` to migrate legacy persisted `localStorage` themes cleanly onto the host's allowed palette/design subset.
+
 ## [27.102.1] - 2027-01-02
 
 ### Added & Changed (10th Iron Law: Micro-Data Hierarchy, Semantic Metric Encoding, Tag/Badge Discipline, Upgraded Dual-Framework `UiStatCard` & `unslop-dashboard` Mechanisms)

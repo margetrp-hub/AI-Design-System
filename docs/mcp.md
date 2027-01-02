@@ -1,4 +1,4 @@
-# MCP Server 接入与主动优化指南（`Craft UI` · `v27.102.1`）
+# MCP Server 接入与主动优化指南（`Craft UI` · `v27.102.2`）
 
 **`Craft UI`**（`ohlao/CraftUI` · `@ai-design-system/*`）内置**零外部依赖**原生 stdio MCP Server（独立发布包 `@ohlao/craft-ui`，二进制命令 `craft-ui` / `craft-ui-mcp`，可直接 `npx @ohlao/craft-ui mcp` 拉起），直连 **610 个导出索引**（`310 Vue + 300 React`，Core 30 主力优先）、W3C DTCG 令牌、`DESIGN.md` **10 大交互与信息架构标准契约**，以及 `design_audit` / `design_optimize` 双门禁。
 

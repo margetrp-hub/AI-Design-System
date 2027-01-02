@@ -1,6 +1,6 @@
 {
   "name": "@ai-design-system/ui",
-  "version": "27.102.1",
+  "version": "27.102.2",
   "author": "OHLao",
   "publishConfig": {
     "access": "public"
@@ -49,11 +49,13 @@
     "./style.css": "./src/style.css",
     "./tokens.css": "./src/tokens.css",
     "./layered.css": "./src/layered.css",
+    "./layered-core.css": "./src/layered-core.css",
     "./core.css": "./src/core.css",
     "./primitives.css": "./src/primitives.css",
     "./domain.css": "./src/domain.css",
     "./micro.css": "./src/micro.css",
     "./languages.css": "./src/languages.css",
+    "./languages/*.css": "./src/languages/*.css",
     "./effects.css": "./src/effects.css",
     "./ai.css": "./src/ai.css",
     "./kinetic.css": "./src/kinetic.css",
@@ -65,6 +67,7 @@
   "files": [
     "dist",
     "src/*.css",
+    "src/languages/*.css",
     "README.md",
     "THIRD_PARTY_NOTICES.md",
     "LICENSE"
@@ -73,10 +76,10 @@
     "**/*.css"
   ],
   "dependencies": {
-    "@ai-design-system/effects": "27.102.1",
-    "@ai-design-system/tokens": "27.102.1",
-    "@ai-design-system/styles": "27.102.1",
-    "@ai-design-system/stream": "27.102.1"
+    "@ai-design-system/effects": "27.102.2",
+    "@ai-design-system/tokens": "27.102.2",
+    "@ai-design-system/styles": "27.102.2",
+    "@ai-design-system/stream": "27.102.2"
   },
   "peerDependencies": {
     "reka-ui": "^2.11.0",

@@ -35,6 +35,30 @@ test("modular CSS layers (primitives.css, domain.css, micro.css) build cleanly a
   assert.ok(Buffer.byteLength(micro, "utf8") < 80 * 1024, `micro.css too large: ${Buffer.byteLength(micro, "utf8")}`);
 });
 
+test("pure-delta language slices deduplicate shared base, export adapter proxies, and provide lean layered-core.css", async () => {
+  const shared = fs.readFileSync(path.join(root, "packages/styles/languages/shared.css"), "utf8");
+  assert.ok(shared.includes("--_psvg:"), "languages/shared.css must carry the shared material/glass foundation");
+  assert.doesNotMatch(shared, /data-ui-design=["'][a-z-]+["']/, "languages/shared.css must not include design-specific rules");
+
+  for (const design of ["base", "ios", "geist", "astryx", "carbon", "atelier", "glass", "material", "brutal", "nexus", "bento", "obsidian"]) {
+    const delta = fs.readFileSync(path.join(root, "packages/styles/languages", `${design}.css`), "utf8");
+    assert.ok(!delta.includes("--_psvg:"), `languages/${design}.css must not duplicate shared base rules`);
+    assert.ok(Buffer.byteLength(delta, "utf8") < 16 * 1024, `languages/${design}.css pure delta exceeds 16KB (${Buffer.byteLength(delta, "utf8")}B)`);
+    assert.ok(fs.existsSync(path.join(root, "packages/react/languages", `${design}.css`)), `missing react languages/${design}.css proxy`);
+    assert.ok(fs.existsSync(path.join(root, "packages/ui/src/languages", `${design}.css`)), `missing ui src/languages/${design}.css proxy`);
+  }
+
+  for (const entry of ["packages/styles/layered-core.css", "packages/react/layered-core.css", "packages/ui/src/layered-core.css"]) {
+    assert.ok(fs.existsSync(path.join(root, entry)), `missing lean layered entry: ${entry}`);
+  }
+
+  const { pickAppearanceBundles, resolveAllowedThemePack } = await import("../packages/tokens/appearance-presets.js");
+  const opsBundles = pickAppearanceBundles(["liquid", "ink", "ink"]);
+  assert.deepEqual(opsBundles.map((b) => b.id), ["liquid", "ink"]);
+  assert.equal(resolveAllowedThemePack("pop", ["liquid", "ink"], "liquid").id, "liquid");
+  assert.equal(resolveAllowedThemePack("geist", ["liquid", "ink"], "liquid").id, "ink");
+});
+
 test("React & Vue layered subpath exports partition core without overlapping component names", async () => {
   const [rCore, rPrim, rDom, rCharts, rKinetic] = await Promise.all([
     import("../packages/react/dist/core.js"),
