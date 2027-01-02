@@ -5,6 +5,12 @@ All notable changes to **Craft UI** (`@ai-design-system/*`, by OHLao) are docume
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to Calendar Versioning (`YY.MDD.N`, strict SemVer 2.0.0 without leading month zero — e.g. `26.1230.4` → `27.101.1`, lockstep across all 6 `@ai-design-system/*` packages; migrated from `1.45.4`).
 
+## [27.102.3] - 2027-01-02
+
+### Fixed (Workspace Lockfile Alignment & Release Gate Escalation)
+
+- **Lockfile Alignment Gate (`package.json`, `package-lock.json`)**: Aligned `package-lock.json` workspace entries with `27.102.3` via `scripts/bump-version.mjs --include-lockfile` and elevated `node scripts/bump-version.mjs --check --include-lockfile` into the root `npm run check` gate so version/lockfile drift is caught locally before tagging. Includes all `27.102.2` pure-delta theme slices (`languages/shared.css` + 12 pure-delta `languages/<design>.css`), adapter `./languages/*.css` proxies, lean `layered-core.css`, and `pickAppearanceBundles` / `resolveAllowedThemePack` helpers.
+
 ## [27.102.2] - 2027-01-02
 
 ### Added & Changed (Pure-Delta Theme Slices, Lean `layered-core.css`, Adapter `./languages/*.css` Re-exports & Theme Convergence Helpers)

@@ -1,7 +1,7 @@
 {
   "name": "ai-design-system",
   "private": true,
-  "version": "27.102.2",
+  "version": "27.102.3",
   "description": "Craft UI — Cross-project Vue 3 & React 18/19 layered design system, W3C DTCG tokens, 12 visual languages, optical/kinetic motion, and zero-dependency native MCP server.",
   "homepage": "https://ohlao.github.io/CraftUI/",
   "repository": {
@@ -39,7 +39,7 @@
     "test:browser": "playwright test",
     "check:packages": "node scripts/check-packages.mjs",
     "check:layers": "node scripts/check-layers.mjs",
-    "check": "npm run build:ui && npm run build:react && npm run build:cli && npm run check:layers && npm run typecheck && npm test && npm run build && npm run build:examples && node scripts/build-styles.mjs --check && node scripts/build-registry.mjs --check && node scripts/build-cli.mjs --check",
+    "check": "node scripts/bump-version.mjs --check --include-lockfile && npm run build:ui && npm run build:react && npm run build:cli && npm run check:layers && npm run typecheck && npm test && npm run build && npm run build:examples && node scripts/build-styles.mjs --check && node scripts/build-registry.mjs --check && node scripts/build-cli.mjs --check",
     "pack:ui": "npm run build:ui && node -e \"const fs=require('node:fs');fs.rmSync('dist/packs',{recursive:true,force:true});fs.mkdirSync('dist/packs',{recursive:true})\" && npm pack --workspace @ai-design-system/tokens --workspace @ai-design-system/styles --workspace @ai-design-system/effects --workspace @ai-design-system/stream --workspace @ai-design-system/ui --pack-destination dist/packs",
     "pack:react": "npm run build:tokens && npm run build:react && node -e \"const fs=require('node:fs');fs.rmSync('dist/packs',{recursive:true,force:true});fs.mkdirSync('dist/packs',{recursive:true})\" && npm pack --workspace @ai-design-system/tokens --workspace @ai-design-system/styles --workspace @ai-design-system/effects --workspace @ai-design-system/stream --workspace @ai-design-system/react --pack-destination dist/packs",
     "pack:all": "npm run build:ui && npm run build:react && npm run build:cli && node -e \"const fs=require('node:fs');fs.rmSync('dist/packs',{recursive:true,force:true});fs.mkdirSync('dist/packs',{recursive:true})\" && npm pack --workspace @ai-design-system/tokens --workspace @ai-design-system/styles --workspace @ai-design-system/effects --workspace @ai-design-system/stream --workspace @ai-design-system/ui --workspace @ai-design-system/react --workspace @ohlao/craft-ui --pack-destination dist/packs"

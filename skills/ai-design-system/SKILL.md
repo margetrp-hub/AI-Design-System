@@ -6,7 +6,7 @@ license: MIT
 
 # Craft UI
 
-Turn a design direction into working, self-explanatory, layered UI on `@ai-design-system/*` (`v27.102.2`, **610** verified components: 310 Vue 3 + 300 React 18/19). Preserve approved visual choices instead of restarting discovery.
+Turn a design direction into working, self-explanatory, layered UI on `@ai-design-system/*` (`v27.102.3`, **610** verified components: 310 Vue 3 + 300 React 18/19). Preserve approved visual choices instead of restarting discovery.
 
 ## Skill Routing & Scope Boundary
 
